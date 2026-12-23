@@ -3,9 +3,9 @@ id: PROD-BOUNDARY-001
 status: approved
 last_updated: 2026-09-21
 source_refs:
-  - ../../research/Новий Text Document (2).txt
+  - ../../research/sources/client-stack.txt
   - https://github.com/pomazanbohdan/city-portal
-  - ../../_bmad-output/planning-artifacts/prfaq-vida.md
+  - ../../materials/planning-artifacts/prfaq-vida.md
 decision_refs:
   - ADR-0013
   - ADR-0014

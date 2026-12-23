@@ -5,7 +5,7 @@ last_updated: 2026-09-22
 source_refs:
   - ../01-product/composable-workspace-model.md
   - ../../research/vida-current-architecture.md
-  - ../../research/Новий Text Document (10).txt
+  - ../../research/sources/workspace.txt
   - https://linear.app/docs/members-roles
   - https://linear.app/docs/private-teams
   - https://linear.app/docs/conceptual-model

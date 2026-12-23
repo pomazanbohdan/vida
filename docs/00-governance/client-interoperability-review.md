@@ -26,7 +26,7 @@
 | Flutter Web, JS/TS | Rust/Wasm, [wasm-bindgen](https://wasm-bindgen.github.io/wasm-bindgen/) | Worker, сховище, відновлення вкладки |
 | CLI Rust | Прямий API ядра | Ізоляція сховища |
 
-Спочатку узгодити поведінку за [BND](../../_bmad-output/specs/spec-vida-platform-bindings/binding-behavior.md). Окремо версіонувати SDK, протокол та пакет. API не розкриває приватні ключі й типи Flutter.
+Спочатку узгодити поведінку за [BND](../../materials/specs/spec-vida-platform-bindings/binding-behavior.md). Окремо версіонувати SDK, протокол та пакет. API не розкриває приватні ключі й типи Flutter.
 
 ## Сценарій Notes
 

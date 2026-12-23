@@ -4,7 +4,7 @@ status: accepted
 last_updated: 2026-09-20
 source_refs:
   - ../stack-selection-brief.md
-  - ../../../_bmad-output/planning-artifacts/research/technical-vida-ui-platform-and-rust-binding-strate-2026-09-19/research.md
+  - ../../../materials/planning-artifacts/research/technical-vida-ui-platform-and-rust-binding-strate-2026-09-19/research.md
 decision_refs:
   - ADR-0005
   - ADR-0013

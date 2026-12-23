@@ -3,7 +3,7 @@ id: ADR-0006
 status: accepted
 last_updated: 2026-09-19
 source_refs:
-  - ../../../_bmad-output/planning-artifacts/research/technical-iroh-ecosystem-and-project-patterns-for-2026-09-18/research.md
+  - ../../../materials/planning-artifacts/research/technical-iroh-ecosystem-and-project-patterns-for-2026-09-18/research.md
 decision_refs:
   - ADR-0003-offline-revocation.md
   - ADR-0005-iroh-transport-foundation.md

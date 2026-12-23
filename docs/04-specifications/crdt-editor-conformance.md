@@ -11,7 +11,7 @@ decision_refs:
   - ../03-architecture/decisions/ADR-0017-concurrent-status-file-conflict.md
   - ../03-architecture/decisions/ADR-0020-flutter-windows-in-release-1.md
 research_refs:
-  - ../../_bmad-output/planning-artifacts/research/technical-vida-crdt-editor-stack-2026-09-22/research.md
+  - ../../materials/planning-artifacts/research/technical-vida-crdt-editor-stack-2026-09-22/research.md
 ---
 
 # Collaborative document and editor conformance gate

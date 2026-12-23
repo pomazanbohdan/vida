@@ -6,7 +6,7 @@ source_refs:
   - ../../01-product/composable-workspace-model.md
   - ../../02-requirements/access-control-requirements.md
   - ../../../research/vida-current-architecture.md
-  - ../../../research/Новий Text Document (10).txt
+  - ../../../research/sources/workspace.txt
 supersedes: []
 superseded_by: []
 ---

@@ -3,7 +3,7 @@ id: ADR-0013
 status: accepted
 last_updated: 2026-09-20
 source_refs:
-  - ../../../_bmad-output/planning-artifacts/research/technical-vida-open-protocol-specifications-2026-09-20/research.md
+  - ../../../materials/planning-artifacts/research/technical-vida-open-protocol-specifications-2026-09-20/research.md
   - ADR-0005-iroh-transport-foundation.md
 decision_refs:
   - ADR-0005
@@ -36,4 +36,4 @@ VIDA є open-core супер-апом із власними протоколам
 
 ## Джерела для форми процесу (не автоматично прийняті протоколи)
 
-[Nostr NIPs](https://github.com/nostr-protocol/nips), [Matrix MSC process](https://spec.matrix.org/proposals/), [AT Protocol Lexicon](https://atproto.com/specs/lexicon). Порівняння й ризики — у [дослідженні](../../../_bmad-output/planning-artifacts/research/technical-vida-open-protocol-specifications-2026-09-20/research.md).
+[Nostr NIPs](https://github.com/nostr-protocol/nips), [Matrix MSC process](https://spec.matrix.org/proposals/), [AT Protocol Lexicon](https://atproto.com/specs/lexicon). Порівняння й ризики — у [дослідженні](../../../materials/planning-artifacts/research/technical-vida-open-protocol-specifications-2026-09-20/research.md).

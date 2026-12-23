@@ -36,4 +36,4 @@ source_refs:
 - `9` — підтверджено розділення реєстрації node account, запрошення/вступу у Space й activation пакета. Прийнятий учасник використовує призначені роль і default/explicit permissions; exact хто дозволяє activation стороннього пакета лишається `OQ-0039`.
 - `10` — запитано дослідити бібліотеки/алгоритми; одна похідна нотатка вже затверджена `REQ-EFFECT-007`, але pinned rule/outbox/executor не затверджені.
 
-Джерела технічного дослідження: [focused reference report](../../_bmad-output/planning-artifacts/research/technical-vida-recovery-federation-and-sync-refere-2026-09-20/research.md).
+Джерела технічного дослідження: [focused reference report](../../materials/planning-artifacts/research/technical-vida-recovery-federation-and-sync-refere-2026-09-20/research.md).

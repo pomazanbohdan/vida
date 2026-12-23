@@ -3,7 +3,7 @@ id: ADR-0012
 status: accepted
 last_updated: 2026-09-19
 source_refs:
-  - ../../../_bmad-output/planning-artifacts/research/technical-vida-application-logic-triggers-and-exec-2026-09-19/research.md
+  - ../../../materials/planning-artifacts/research/technical-vida-application-logic-triggers-and-exec-2026-09-19/research.md
   - ./ADR-0006-durable-delivery-and-operation-envelope.md
   - ./ADR-0011-instance-trigger-precedence.md
 decision_refs:

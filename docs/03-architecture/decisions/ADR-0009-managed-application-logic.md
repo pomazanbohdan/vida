@@ -4,7 +4,7 @@ status: accepted
 last_updated: 2026-09-19
 source_refs:
   - ../../01-product/composable-workspace-model.md
-  - ../../../research/Новий Text Document (3).txt
+  - ../../../research/sources/app-logic.txt
   - ./ADR-0007-declarative-app-packages.md
   - ./ADR-0008-package-distribution-channels.md
 decision_refs:

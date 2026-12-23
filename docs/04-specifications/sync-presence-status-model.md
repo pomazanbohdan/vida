@@ -9,7 +9,7 @@ requirement_refs:
   - ../02-requirements/platform-nfr.md
 decision_refs:
   - ../03-architecture/decisions/ADR-0016-equal-device-peers.md
-  - ../../_bmad-output/planning-artifacts/architecture/architecture-vida-2026-09-19/ARCHITECTURE-SPINE.md
+  - ../../materials/planning-artifacts/architecture/architecture-vida-2026-09-19/ARCHITECTURE-SPINE.md
 ---
 
 # Чернетка: позначки зв'язку, синхронізації та присутності профілю

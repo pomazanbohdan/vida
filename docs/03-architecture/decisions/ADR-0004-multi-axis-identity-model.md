@@ -3,9 +3,9 @@ id: ADR-0004
 status: accepted
 last_updated: 2026-09-19
 source_refs:
-  - ../../../_bmad-output/planning-artifacts/research/technical-vida-identity-modes-2026-09-18/research.md
-  - ../../../research/Новий Text Document (5).txt
-  - ../../../_bmad-output/planning-artifacts/research/technical-vida-multi-device-federation-ownership-c-2026-09-19/research.md
+  - ../../../materials/planning-artifacts/research/technical-vida-identity-modes-2026-09-18/research.md
+  - ../../../research/sources/federation.txt
+  - ../../../materials/planning-artifacts/research/technical-vida-multi-device-federation-ownership-c-2026-09-19/research.md
   - https://atproto.com/specs/did
   - https://atproto.com/specs/account
   - https://atproto.com/guides/account-migration

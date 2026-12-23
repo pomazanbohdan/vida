@@ -4,9 +4,9 @@ status: approved
 implementation_status: unplanned
 last_updated: 2026-09-22
 source_refs:
-  - ../../_bmad-output/planning-artifacts/research/technical-vida-post-commit-effect-execution-author-2026-09-19/brief.md
-  - ../../_bmad-output/planning-artifacts/research/technical-vida-post-commit-effect-execution-author-2026-09-19/research.md
-  - ../../_bmad-output/planning-artifacts/research/technical-vida-multi-device-federation-ownership-c-2026-09-19/research.md
+  - ../../materials/planning-artifacts/research/technical-vida-post-commit-effect-execution-author-2026-09-19/brief.md
+  - ../../materials/planning-artifacts/research/technical-vida-post-commit-effect-execution-author-2026-09-19/research.md
+  - ../../materials/planning-artifacts/research/technical-vida-multi-device-federation-ownership-c-2026-09-19/research.md
 decision_refs:
   - ADR-0012
 ---

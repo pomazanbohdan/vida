@@ -3,7 +3,7 @@ id: REQ-CONTACT-001
 status: approved
 last_updated: 2026-09-24
 source_refs:
-  - ../../_bmad-output/planning-artifacts/research/technical-vida-contact-cards-and-mobile-store-reso-2026-09-22/research.md
+  - ../../materials/planning-artifacts/research/technical-vida-contact-cards-and-mobile-store-reso-2026-09-22/research.md
 decision_refs:
   - OQ-0074
 ---

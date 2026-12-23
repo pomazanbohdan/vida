@@ -3,11 +3,11 @@ id: PROD-V1-BUNDLE-001
 status: approved
 last_updated: 2026-09-28
 source_refs:
-  - ../../research/Новий Text Document (6).txt
-  - ../../research/Новий Text Document (8).txt
-  - ../../research/Новий Text Document (14).txt
-  - ../../research/Новий Text Document (15).txt
-  - ../../_bmad-output/planning-artifacts/prfaq-vida.md
+  - ../../research/sources/ui-patterns.txt
+  - ../../research/sources/platform-design.txt
+  - ../../research/sources/project-management.txt
+  - ../../research/sources/task-apps.txt
+  - ../../materials/planning-artifacts/prfaq-vida.md
 decision_refs:
   - ADR-0014
   - ADR-0018

@@ -4,7 +4,7 @@ status: approved
 last_updated: 2026-09-20
 source_refs:
   - ../03-architecture/decisions/ADR-0013-open-interoperability.md
-  - ../../_bmad-output/planning-artifacts/research/technical-vida-open-protocol-specifications-2026-09-20/research.md
+  - ../../materials/planning-artifacts/research/technical-vida-open-protocol-specifications-2026-09-20/research.md
 decision_refs:
   - ADR-0005
   - ADR-0013

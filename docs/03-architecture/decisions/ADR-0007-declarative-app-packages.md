@@ -5,7 +5,7 @@ last_updated: 2026-09-19
 source_refs:
   - ../../01-product/composable-workspace-model.md
   - ../../../research/vida-current-architecture.md
-  - ../../../_bmad-output/planning-artifacts/research/technical-vida-ui-platform-and-rust-binding-strate-2026-09-19/research.md
+  - ../../../materials/planning-artifacts/research/technical-vida-ui-platform-and-rust-binding-strate-2026-09-19/research.md
 decision_refs: []
 supersedes: []
 superseded_by: []

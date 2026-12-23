@@ -3,8 +3,8 @@ id: ADR-0021
 status: accepted
 last_updated: 2026-09-25
 source_refs:
-  - ../../../_bmad-output/planning-artifacts/research/technical-iroh-direct-connectivity-uniclipboard-re-2026-09-25/research.md
-  - ../../../_bmad-output/planning-artifacts/prds/prd-vida-2026-09-22/prd.md
+  - ../../../materials/planning-artifacts/research/technical-iroh-direct-connectivity-uniclipboard-re-2026-09-25/research.md
+  - ../../../materials/planning-artifacts/prds/prd-vida-2026-09-22/prd.md
   - https://www.iroh.computer/blog/iroh-and-the-web
   - https://github.com/n0-computer/iroh/discussions/4024
   - https://github.com/anchalshivank/iroh-webrtc-transport

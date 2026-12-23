@@ -3,7 +3,7 @@ id: ADR-0019
 status: superseded
 last_updated: 2026-09-22
 source_refs:
-  - ../../../_bmad-output/planning-artifacts/prfaq-vida.md
+  - ../../../materials/planning-artifacts/prfaq-vida.md
   - ../windows-client-options.md
 decision_refs:
   - ADR-0014

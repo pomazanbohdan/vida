@@ -3,7 +3,7 @@ id: REQ-TOR-001
 status: approved-product-goal-technical-proof-open
 last_updated: 2026-09-28
 source_refs:
-  - ../../_bmad-output/planning-artifacts/research/technical-vida-tor-anonymous-transport-2026-09-28/research.md
+  - ../../materials/planning-artifacts/research/technical-vida-tor-anonymous-transport-2026-09-28/research.md
 decision_refs:
   - ../00-governance/decision-batch-epics-1-2-2026-09-28.md
 ---
@@ -28,4 +28,4 @@ decision_refs:
 | `REQ-TOR-012` | Якщо два Devices однієї Persona незалежно змінили спільний перемикач Tor офлайн, після синхронізації `MUST` застосовуватися дія з пізнішим часом **її створення**, а не отримання чи синхронізації; обидві підписані зміни `MUST` залишитися в історії. Пріоритет Tor-on або першої доставки `MUST NOT` підміняти це правило. Поки не доведено порівняння фактичного часу дій при розбіжності годинників та рівних timestamps, автоматичне вирішення такого security-sensitive конфлікту `MUST NOT` вважатися implementation-ready. |
 | `REQ-TOR-013` | Увімкнення суворого Tor `MUST` змінювати політику того самого Space без копіювання його даних. Перед Space data sync peers `MUST` звірити версію політики; оновлений peer `MUST NOT` приймати або надсилати дані застарілому Device звичайним маршрутом. При наступному контакті застарілий Device `MUST` отримати мінімальне підписане/автентифіковане control update без вмісту Space; для цього `MAY` використовуватися попередній маршрут **лише для control**, не для даних. Device `MUST` перевірити повноваження, підпис і новизну, стійко застосувати політику й зупинити старий data route **до** відновлення data sync через Tor. За відсутності Tor дані лишаються pending; UI `MUST` відображати перехід без додаткового ручного ввімкнення Tor на кожному Device. Поведінку двох ізольованих застарілих Devices до отримання політики не можна називати вже Tor-захищеною. |
 
-Референсна оцінка та межі доказу: [технічний звіт](../../_bmad-output/planning-artifacts/research/technical-vida-tor-anonymous-transport-2026-09-28/research.md). OWASP security verification застосовується до ключів, мережевих викликів, Web-origin і діагностики; Tor-specific anonymity перевіряється окремими leak/correlation tests, а не лише OWASP checklist.
+Референсна оцінка та межі доказу: [технічний звіт](../../materials/planning-artifacts/research/technical-vida-tor-anonymous-transport-2026-09-28/research.md). OWASP security verification застосовується до ключів, мережевих викликів, Web-origin і діагностики; Tor-specific anonymity перевіряється окремими leak/correlation tests, а не лише OWASP checklist.

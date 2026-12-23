@@ -3,8 +3,8 @@ id: REQ-LOCALIZATION-001
 status: approved
 last_updated: 2026-09-22
 source_refs:
-  - ../../_bmad-output/planning-artifacts/prfaq-vida.md
-  - ../../_bmad-output/planning-artifacts/research/market-vida-localization-selection-2026-09-22/research.md
+  - ../../materials/planning-artifacts/prfaq-vida.md
+  - ../../materials/planning-artifacts/research/market-vida-localization-selection-2026-09-22/research.md
 decision_refs: []
 ---
 

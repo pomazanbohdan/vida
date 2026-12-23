@@ -8,7 +8,7 @@ requirement_refs:
   - ../02-requirements/browser-client-requirements.md
   - ../02-requirements/platform-nfr.md
 research_refs:
-  - ../../_bmad-output/planning-artifacts/research/technical-vida-e2ee-media-stack-2026-09-22/research.md
+  - ../../materials/planning-artifacts/research/technical-vida-e2ee-media-stack-2026-09-22/research.md
 contract_refs:
   - operation-finality-contract.md
 ---

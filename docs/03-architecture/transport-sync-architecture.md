@@ -8,7 +8,7 @@ decision_refs:
   - decisions/ADR-0004-multi-axis-identity-model.md
   - decisions/ADR-0016-equal-device-peers.md
 source_refs:
-  - ../../_bmad-output/planning-artifacts/architecture/architecture-vida-2026-09-19/ARCHITECTURE-SPINE.md
+  - ../../materials/planning-artifacts/architecture/architecture-vida-2026-09-19/ARCHITECTURE-SPINE.md
 ---
 
 # Transport and replicated-state architecture

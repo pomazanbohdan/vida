@@ -3,7 +3,7 @@ id: PROD-HOSTED-SPACE-001
 status: approved
 last_updated: 2026-09-25
 source_refs:
-  - ../../_bmad-output/planning-artifacts/prfaq-vida.md
+  - ../../materials/planning-artifacts/prfaq-vida.md
 decision_refs:
   - ADR-0013
 ---

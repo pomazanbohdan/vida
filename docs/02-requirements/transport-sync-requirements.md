@@ -3,7 +3,7 @@ id: REQ-TRANSPORT-SYNC-001
 status: approved
 last_updated: 2026-09-20
 source_refs:
-  - ../../_bmad-output/planning-artifacts/research/technical-iroh-ecosystem-and-project-patterns-for-2026-09-18/research.md
+  - ../../materials/planning-artifacts/research/technical-iroh-ecosystem-and-project-patterns-for-2026-09-18/research.md
 decision_refs:
   - ../03-architecture/decisions/ADR-0005-iroh-transport-foundation.md
   - ../03-architecture/decisions/ADR-0006-durable-delivery-and-operation-envelope.md

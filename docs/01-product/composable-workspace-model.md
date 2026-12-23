@@ -5,10 +5,10 @@ last_updated: 2026-09-22
 source_refs:
   - ./v1-replacement-bundle.md
   - ../../research/vida-current-architecture.md
-  - ../../research/Новий Text Document (6).txt
-  - ../../research/Новий Text Document (10).txt
-  - ../../research/Новий Text Document (12).txt
-  - ../../_bmad-output/planning-artifacts/prfaq-vida.md
+  - ../../research/sources/ui-patterns.txt
+  - ../../research/sources/workspace.txt
+  - ../../research/sources/standards.txt
+  - ../../materials/planning-artifacts/prfaq-vida.md
 decision_refs:
   - ADR-0007
   - ADR-0008
@@ -147,9 +147,9 @@ Knowledge не є зовнішнім сховищем, прикріпленим 
 ## Підтвердження в research
 
 - `vida-current-architecture.md`: Space є межею володіння, членства, ключів, політик і конфігурації; містить projects, channels, forums, private areas та app instances.
-- `Новий Text Document (6).txt`: Account → global views/workspace context → installed apps → resources; Workspace визначає ownership, security і synchronization, але не обов'язково межу UX.
-- `Новий Text Document (10).txt`: `WorkspaceGenesis` містить owner key/signature; grants задають role, scopes та operations; invitations створюють Grant і key envelopes.
-- `Новий Text Document (12).txt`: capability delegation і fine-grained resource/action permissions доповнюють RBAC/ABAC.
+- `sources/ui-patterns.txt`: Account → global views/workspace context → installed apps → resources; Workspace визначає ownership, security і synchronization, але не обов'язково межу UX.
+- `sources/workspace.txt`: `WorkspaceGenesis` містить owner key/signature; grants задають role, scopes та operations; invitations створюють Grant і key envelopes.
+- `sources/standards.txt`: capability delegation і fine-grained resource/action permissions доповнюють RBAC/ABAC.
 
 ## Прийнята access-control модель
 

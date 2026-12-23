@@ -3,7 +3,7 @@ id: REQ-DIAGNOSTICS-001
 status: review
 last_updated: 2026-09-22
 source_refs:
-  - ../../_bmad-output/planning-artifacts/prfaq-vida.md
+  - ../../materials/planning-artifacts/prfaq-vida.md
 decision_refs: []
 ---
 

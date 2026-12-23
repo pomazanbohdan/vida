@@ -3,8 +3,8 @@ id: ADR-0005
 status: accepted
 last_updated: 2026-09-25
 source_refs:
-  - ../../../_bmad-output/planning-artifacts/research/technical-iroh-ecosystem-and-project-patterns-for-2026-09-18/research.md
-  - ../../../_bmad-output/planning-artifacts/research/technical-iroh-direct-connectivity-uniclipboard-re-2026-09-25/research.md
+  - ../../../materials/planning-artifacts/research/technical-iroh-ecosystem-and-project-patterns-for-2026-09-18/research.md
+  - ../../../materials/planning-artifacts/research/technical-iroh-direct-connectivity-uniclipboard-re-2026-09-25/research.md
 decision_refs:
   - ADR-0004-multi-axis-identity-model.md
 supersedes: []
