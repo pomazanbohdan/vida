@@ -2,7 +2,7 @@
 id: SPEC-E2EE-CALLS-CONFORMANCE-DRAFT
 status: draft
 implementation_status: prototype-required
-last_updated: 2026-09-25
+last_updated: 2026-12-23
 requirement_refs:
   - ../02-requirements/native-client-requirements.md
   - ../02-requirements/browser-client-requirements.md

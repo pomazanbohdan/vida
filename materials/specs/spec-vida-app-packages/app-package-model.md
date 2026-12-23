@@ -25,7 +25,7 @@ The app author may compose independent actions on creation, change or save. Wher
 - User clarification, 2026-09-19: packages may carry business logic over schemas; extensions may expand, replace or suppress base-app behavior within their app context.
 - User confirmation, 2026-09-19: this logic is effective only inside the application and its Workspace (VIDA Space).
 - User correction, 2026-09-19: the developer composes non-conflicting logic inside the AppInstance; the instance process wins precedence over the base handler on the same trigger, without a platform conflict picker.
-- [App/plugin research](../../../research/sources/app-logic.txt): Rhai event handlers and WIT/Wasmtime components are researched candidates, not an approved executor; Iroh remains network transport.
+- [App/plugin research](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/sources/app-logic.txt): Rhai event handlers and WIT/Wasmtime components are researched candidates, not an approved executor; Iroh remains network transport.
 - [Approved composition model](../../../docs/01-product/composable-workspace-model.md): standard Space AppInstances, package declarations, Space ownership and access.
 - [Architecture spine](../../planning-artifacts/architecture/architecture-vida-2026-09-19/ARCHITECTURE-SPINE.md): headless Rust core/runtime, platform shells, versioned boundary contracts and conformance.
 - [Raw research audit](../../planning-artifacts/research/technical-vida-ui-platform-and-rust-binding-strate-2026-09-19/digests/research-corpus-cases.md): package/UI schema proposals and historical alternatives are distinguished from approved decisions.

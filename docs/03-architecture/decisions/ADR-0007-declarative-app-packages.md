@@ -1,7 +1,7 @@
 ---
 id: ADR-0007
 status: accepted
-last_updated: 2026-09-19
+last_updated: 2026-12-23
 source_refs:
   - ../../01-product/composable-workspace-model.md
   - ../../../research/vida-current-architecture.md

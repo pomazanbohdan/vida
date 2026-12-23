@@ -1,7 +1,7 @@
 ---
 id: REQ-LOCALIZATION-001
 status: approved
-last_updated: 2026-09-22
+last_updated: 2026-12-23
 source_refs:
   - ../../materials/planning-artifacts/prfaq-vida.md
   - ../../materials/planning-artifacts/research/market-vida-localization-selection-2026-09-22/research.md

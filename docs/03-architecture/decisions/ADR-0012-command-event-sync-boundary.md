@@ -1,7 +1,7 @@
 ---
 id: ADR-0012
 status: accepted
-last_updated: 2026-09-19
+last_updated: 2026-12-23
 source_refs:
   - ../../../materials/planning-artifacts/research/technical-vida-application-logic-triggers-and-exec-2026-09-19/research.md
   - ./ADR-0006-durable-delivery-and-operation-envelope.md

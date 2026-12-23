@@ -2,7 +2,7 @@
 id: SPEC-PRIVACY-RELEASE-EVIDENCE-DRAFT
 status: draft
 implementation_status: evidence-not-produced
-last_updated: 2026-09-23
+last_updated: 2026-12-23
 requirement_refs:
   - ../02-requirements/privacy-compliance-requirements.md
 source_refs:

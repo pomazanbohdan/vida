@@ -1,7 +1,7 @@
 ---
 id: ADR-INDEX
 status: review
-last_updated: 2026-09-25
+last_updated: 2026-12-23
 ---
 
 # Architecture Decision Records
@@ -21,12 +21,11 @@ last_updated: 2026-09-25
 | [ADR-0011](ADR-0011-instance-trigger-precedence.md) | Пріоритет процесу AppInstance над базовим тригером | accepted |
 | [ADR-0012](ADR-0012-command-event-sync-boundary.md) | Межа бізнес-команди, зафіксованого факту та sync apply | accepted |
 | [ADR-0013](ADR-0013-open-interoperability.md) | Відкриті контракти для незалежних клієнтів, вузлів і застосунків | accepted |
-| [ADR-0014](ADR-0014-native-only-vida-clients.md) | Встановлювані клієнти VIDA; browser exclusion superseded ADR-0018/0021 | accepted / partially superseded |
-| [ADR-0015](ADR-0015-v1-device-platforms-and-mobile-flutter.md) | Android/iOS/Windows у v1; Flutter mobile UI | refined by ADR-0020 |
+| [ADR-0014](ADR-0014-native-only-vida-clients.md) | Автономна робота встановлених клієнтів | accepted |
+| [ADR-0015](ADR-0015-v1-device-platforms-and-mobile-flutter.md) | Android/iOS/Windows у v1; Flutter mobile UI | accepted |
 | [ADR-0016](ADR-0016-equal-device-peers.md) | Рівноправні пристрої користувача; немає device-арбітра для sync | accepted |
 | [ADR-0017](ADR-0017-concurrent-status-file-conflict.md) | Явний multi-value conflict для конкурентних статусів задачі й замін файла | accepted |
-| [ADR-0018](ADR-0018-browser-local-and-hosted-modes.md) | Історична free local-only/paid hosted browser модель | partially superseded by ADR-0021 |
-| [ADR-0019](ADR-0019-mobile-release-1-and-post-release-windows.md) | Android/iOS у Release 1; Windows після Release 1 | superseded by ADR-0020 |
+| [ADR-0018](ADR-0018-browser-local-and-hosted-modes.md) | Локальні дані Web та Hosted Space | accepted |
 | [ADR-0020](ADR-0020-flutter-windows-in-release-1.md) | Flutter Android/iOS/Windows у Release 1; WinUI 3 після | accepted |
 | [ADR-0021](ADR-0021-static-web-client-in-release-1.md) | Статичний синхронізований Flutter Web/Rust-Wasm у Release 1 | accepted |
 

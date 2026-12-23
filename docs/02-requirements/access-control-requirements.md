@@ -1,11 +1,11 @@
 ---
 id: REQ-ACCESS-001
 status: approved
-last_updated: 2026-09-22
+last_updated: 2026-12-23
 source_refs:
   - ../01-product/composable-workspace-model.md
   - ../../research/vida-current-architecture.md
-  - ../../research/sources/workspace.txt
+  - https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/sources/workspace.txt
   - https://linear.app/docs/members-roles
   - https://linear.app/docs/private-teams
   - https://linear.app/docs/conceptual-model

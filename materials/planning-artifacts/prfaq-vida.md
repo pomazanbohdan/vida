@@ -5,7 +5,7 @@ created: "2026-09-18"
 updated: "2026-09-22"
 stage: 5
 inputs:
-  - "research/sources/client-stack.txt"
+  - "https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/sources/client-stack.txt"
   - "research/vida-current-architecture.md"
   - "docs/README.md"
   - "docs/00-governance/working-agreement.md"

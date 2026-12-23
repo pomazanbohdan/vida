@@ -1,7 +1,7 @@
 ---
 id: SPEC-INDEX
 status: review
-last_updated: 2026-09-23
+last_updated: 2026-12-23
 ---
 
 # Technical specifications

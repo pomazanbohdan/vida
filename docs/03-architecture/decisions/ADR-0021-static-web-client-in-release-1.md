@@ -1,7 +1,7 @@
 ---
 id: ADR-0021
 status: accepted
-last_updated: 2026-09-25
+last_updated: 2026-12-23
 source_refs:
   - ../../../materials/planning-artifacts/research/technical-iroh-direct-connectivity-uniclipboard-re-2026-09-25/research.md
   - ../../../materials/planning-artifacts/prds/prd-vida-2026-09-22/prd.md
@@ -12,11 +12,6 @@ decision_refs:
   - ADR-0005-iroh-transport-foundation.md
   - ADR-0018-browser-local-and-hosted-modes.md
   - ADR-0020-flutter-windows-in-release-1.md
-supersedes:
-  - ADR-0014-browser-exclusion
-  - ADR-0018-free-browser-local-only-and-post-v1-scope
-  - ADR-0020-browser-post-v1-consequence
-superseded_by: []
 ---
 
 # ADR-0021: статичний Web-клієнт VIDA входить до Release 1
@@ -31,11 +26,7 @@ Web↔peer синхронізація `MUST` бути direct-first: після �
 
 Browser profile `MUST` мати окремі conformance gates для persistent storage/quota/eviction, key custody/recovery, origin/XSS і довіри до статичного коду, offline cold reopen з повним кешованим shell/JS/Wasm, lifecycle/reconnect, Rust/Wasm bridge, accessibility, усіх обов'язкових Core Apps та E2EE calls. Закрита або призупинена вкладка не гарантує фоновий дзвінок, sync чи точне спрацювання нагадування; після відкриття стан узгоджується з Core. Статичні Flutter/JS/Wasm assets і protocol/schema compatibility `MUST` оновлюватися як цілісний версійований release; змішані кешовані версії не можуть мовчки виконувати несумісні дії. Втрата browser keys `MUST NOT` переносити старий DeviceGrant на нові ключі: потрібне нове enrollment, а старий grant має бути доступний для відкликання через чинний Device/recovery. Нестача відповідної browser capability не дає права мовчки замінити його урізаним companion; вона блокує відповідний Release-1 gate до доведеного рішення. Paid Hosted Space, durable mailbox і server-rendered private web залишаються окремими пізнішими можливостями.
 
-## Межа з попередніми рішеннями
-
-- ADR-0014 лишається чинним для offline-поведінки встановлюваних клієнтів, але його browser exclusion скасовано.
-- ADR-0018 лишається історією browser storage/hosted-моделі; його правило «без peer/device sync у free browser» та post-v1 відкладення браузера скасовано. Browser може бути єдиною локальною копією до підключення peer, але після авторизованого підключення має повну sync-модель.
-- ADR-0020 лишається чинним для Flutter Windows/WinUI 3; лише його фраза про browser після Release 1 скасована.
+До підключення іншого пристрою браузер може зберігати єдину локальну копію.
 
 ## Доказ для випуску
 

@@ -1,7 +1,7 @@
 ---
 id: ADR-0013
 status: accepted
-last_updated: 2026-09-20
+last_updated: 2026-12-23
 source_refs:
   - ../../../materials/planning-artifacts/research/technical-vida-open-protocol-specifications-2026-09-20/research.md
   - ADR-0005-iroh-transport-foundation.md

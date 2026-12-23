@@ -1,10 +1,10 @@
 ---
 id: ADR-0009
 status: accepted
-last_updated: 2026-09-19
+last_updated: 2026-12-23
 source_refs:
   - ../../01-product/composable-workspace-model.md
-  - ../../../research/sources/app-logic.txt
+  - https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/sources/app-logic.txt
   - ./ADR-0007-declarative-app-packages.md
   - ./ADR-0008-package-distribution-channels.md
 decision_refs:
@@ -37,7 +37,7 @@ VIDA core `MUST` залишатися владним для перевірки p
 - Потрібні versioned extension contract, пакування логіки та capability negotiation.
 - Потрібні правила для додавання, заміни, вимкнення й композиції обробників та вирішення конфліктів між кількома розширеннями.
 - Потрібні ліміти виконання, контроль побічних ефектів, відтворюваність і conformance на підтримуваних платформах.
-- Вибір Rhai проти Wasm/Wasmtime та виконання на підтримуваних встановлюваних mobile/desktop клієнтах проходять окремий prototype gate (`OQ-0009`). Wasm тут можливий як sandbox прикладної логіки, не як браузерний клієнт VIDA ([ADR-0014](ADR-0014-native-only-vida-clients.md)).
+- Вибір Rhai проти Wasm/Wasmtime та виконання на підтримуваних встановлюваних mobile/desktop клієнтах проходять окремий prototype gate (`OQ-0009`). Ізоляція логіки пакета та Rust/Wasm клієнта Web — різні контракти.
 
 ## Acceptance evidence
 

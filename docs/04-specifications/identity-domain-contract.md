@@ -2,7 +2,7 @@
 id: SPEC-IDENTITY-001
 status: approved
 implementation_status: unplanned
-last_updated: 2026-09-26
+last_updated: 2026-12-23
 requirement_refs:
   - ../02-requirements/identity-requirements.md
 decision_refs:

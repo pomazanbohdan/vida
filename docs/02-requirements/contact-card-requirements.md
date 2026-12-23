@@ -1,7 +1,7 @@
 ---
 id: REQ-CONTACT-001
 status: approved
-last_updated: 2026-09-24
+last_updated: 2026-12-23
 source_refs:
   - ../../materials/planning-artifacts/research/technical-vida-contact-cards-and-mobile-store-reso-2026-09-22/research.md
 decision_refs:

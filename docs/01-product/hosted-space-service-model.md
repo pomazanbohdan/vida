@@ -1,7 +1,7 @@
 ---
 id: PROD-HOSTED-SPACE-001
 status: approved
-last_updated: 2026-09-25
+last_updated: 2026-12-23
 source_refs:
   - ../../materials/planning-artifacts/prfaq-vida.md
 decision_refs:

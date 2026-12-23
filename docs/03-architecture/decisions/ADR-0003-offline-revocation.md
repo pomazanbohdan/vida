@@ -1,11 +1,11 @@
 ---
 id: ADR-0003
 status: accepted
-last_updated: 2026-09-20
+last_updated: 2026-12-23
 source_refs:
   - ./ADR-0001-layered-access-control.md
   - ../../../research/vida-current-architecture.md
-  - ../../../research/sources/workspace.txt
+  - https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/sources/workspace.txt
   - https://www.rfc-editor.org/rfc/rfc9420.html
   - https://spec.matrix.org/v1.18/client-server-api/
   - https://book.keybase.io/docs/teams/clkr

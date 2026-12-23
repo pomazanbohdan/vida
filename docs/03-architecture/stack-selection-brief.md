@@ -1,13 +1,13 @@
 ---
 id: ARCH-STACK-DISCUSSION-001
 status: draft
-last_updated: 2026-09-23
+last_updated: 2026-12-23
 purpose: Обрати реалізаційний стек VIDA за продуктовими сценаріями та вимірюваними capability gates, не підміняючи продуктову вимогу можливістю бібліотеки.
 ---
 
 # Стек VIDA: кандидати, межі та критерії рішення
 
-Це **документ для обговорення**, не ADR і не дозвіл розпочати реалізацію за неперевіреними припущеннями. Джерела `research/` містять і рішення користувача, і історичні пропозиції. Прийняті інваріанти наведено окремо від кандидатів.
+Статус кандидатів визначають чинні ADR.
 
 ## 1. Що вже визначено
 
@@ -59,7 +59,6 @@ purpose: Обрати реалізаційний стек VIDA за продук
 - Iroh вирішує транспорт, не retention чи business acceptance; relay не є authority. `iroh-docs` не підміняє VIDA signed log ([Iroh research](../../materials/planning-artifacts/research/technical-iroh-ecosystem-and-project-patterns-for-2026-09-18/research.md)).
 - [Перевірка залежностей 36 Iroh-прикладів і чотирьох upstream бібліотек](../../materials/planning-artifacts/research/technical-iroh-project-library-inventory-for-vida-2026-09-23/research.md) уточнює кандидати для prototype gates. Вона не відсіює `<1.0` за номером версії; development momentum, breadth, issues, конкретні upstream caveats та conformance мають оцінюватися разом. `iroh-blobs 0.103` має окремий upstream production-quality warning, тому його не можна обрати тільки за поширеністю в інших проєктах. [UniClipboard/Engine](../../materials/planning-artifacts/research/technical-iroh-project-library-inventory-for-vida-2026-09-23/digests/uniclipboard-engine-r6-luna.md) — корисний Rust host/core/lifecycle reference, але не доведений VIDA SyncLog provider; перед reuse потрібні Iroh 1.2/fork, Flutter/OS, file-at-rest і license gates.
 - Наявність Web client не усуває потреби тестувати кожну встановлювану ОС окремо: offline persistence, kill/restart, secure storage, background і reconnect відрізняються; Web також має окремі browser-origin, storage, key і lifecycle gates за ADR-0021.
-- Історичні згадки Dioxus та .NET у raw `research/` не були чинним вибором. Нову пропозицію WinUI 3 + C# розглянуто окремо в [Windows-аналізі](windows-client-options.md). Висновок Flutter/Rust/Tauri з [попереднього UI research](../../materials/planning-artifacts/research/technical-vida-ui-platform-and-rust-binding-strate-2026-09-19/research.md) — історична гіпотеза; він не включав WinUI 3 і ще припускав browser client, тому не є Windows ADR.
 - Безпекові gates звірено з [OWASP Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) та [MASVS](https://mas.owasp.org/MASVS/): поточні права, локальне сховище/ключі, мережа, платформа, приватність. OWASP не обирає UI toolkit або CRDT за VIDA.
 
 ## 5. Питання для наступного рішення

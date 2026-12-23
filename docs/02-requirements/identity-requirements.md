@@ -1,12 +1,12 @@
 ---
 id: REQ-IDENTITY-001
 status: approved
-last_updated: 2026-09-26
+last_updated: 2026-12-23
 source_refs:
   - ../../materials/planning-artifacts/research/technical-vida-identity-modes-2026-09-18/research.md
   - ../../materials/planning-artifacts/research/technical-vida-multi-device-federation-ownership-c-2026-09-19/research.md
   - ../../materials/planning-artifacts/research/technical-persona-bootstrap-recovery-reference-pat-2026-09-26/research.md
-  - ../../research/sources/federation.txt
+  - https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/sources/federation.txt
 decision_refs:
   - ../03-architecture/decisions/ADR-0004-multi-axis-identity-model.md
 ---

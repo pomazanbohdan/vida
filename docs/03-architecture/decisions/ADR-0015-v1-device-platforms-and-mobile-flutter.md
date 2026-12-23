@@ -1,7 +1,7 @@
 ---
 id: ADR-0015
 status: accepted
-last_updated: 2026-09-20
+last_updated: 2026-12-23
 source_refs:
   - ../stack-selection-brief.md
   - ../windows-client-options.md
@@ -14,17 +14,11 @@ superseded_by: []
 
 # ADR-0015: Android, iOS і Windows у v1; Flutter для мобільного UI
 
-> Refined by `ADR-0020`: Android, iOS і Windows входять у Release 1 як Flutter targets; окремий WinUI 3/C# client можливий після Release 1.
-
-## Контекст
-
-ADR-0014 встановив installed-only клієнти, не обираючи перелік ОС або UI toolkit. Користувач 2026-09-20 окремо підтвердив Android та iOS на Flutter і повний Windows-клієнт для першого релізу. Частину технічного стека користувач планує надати з іншого репозиторію для подальшої оцінки.
-
 ## Рішення
 
 - Публічний v1 `MUST` включати встановлювані Android, iOS і Windows-клієнти з усіма трьома базовими Apps та погодженою offline-поведінкою.
 - Android/iOS presentation layer `MUST` використовувати Flutter. Спільна доменна авторизація, синхронізація й обробка операцій залишаються у VIDA core, а не дублюються в Dart UI.
-- Windows `MUST` бути повноцінним клієнтом за `REQ-CLIENT-006`. WinUI 3 + C#, Flutter Windows і Tauri лишаються кандидатами до окремого порівняння; це ADR не обирає Windows toolkit, WebView policy, FFI binding або конкретний повторно використаний репозиторій.
+- Повний профіль Windows визначає [ADR-0020](ADR-0020-flutter-windows-in-release-1.md) та REQ-CLIENT-006.
 
 ## Наслідки й перевірка
 

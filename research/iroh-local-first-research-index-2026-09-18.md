@@ -10,7 +10,7 @@
 
 З них 51 — Iroh або Iroh-oriented references; суміжні lead-и та недоступні репозиторії позначені окремо. Кількість не є оцінкою якості чи зрілості.
 
-Актуалізації за 19–29 вересня 2026 винесені в окремі [addendum 19–21.09](iroh-reference-projects-update-2026-09-21.md), [addendum 21–22.09](iroh-reference-projects-update-2026-09-22.md), [UniClipboard follow-up 23.09](iroh-reference-projects-update-2026-09-23.md), [вечірній addendum 23.09](iroh-reference-projects-update-2026-09-23-evening.md), [addendum 24.09](iroh-reference-projects-update-2026-09-24.md), [addendum 25.09](iroh-reference-projects-update-2026-09-25.md), [addendum 27.09](iroh-reference-projects-update-2026-09-27.md) та [addendum 29.09](iroh-reference-projects-update-2026-09-29.md), щоб зберегти часові зрізи. Перший addendum додає 15 нових references + 5 інших репозиторіїв із помітними оновленнями (BLE reference повторювався у двох секціях) і має 74 distinct repository URLs після de-duplication. Наступні зрізи додають 3 README-підтверджені Iroh implementations і Annoda lead, `UniClipboard/Engine`, 5 нових implementations з AgnView earlier-history reference, 3 нових implementations 24.09, ще 3 нові записи 25.09, 5 project groups / 6 нових URLs 27.09 та ще 5 нових URLs 29.09. Поточний каталог: орієнтовно 102 distinct repository URLs, включно з Annoda як adjacent lead.
+Актуалізації за 19–29 вересня 2026 винесені в окремі [addendum 19–21.09](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-21.md), [addendum 21–22.09](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-22.md), [UniClipboard follow-up 23.09](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-23.md), [вечірній addendum 23.09](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-23-evening.md), [addendum 24.09](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-24.md), [addendum 25.09](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-25.md), [addendum 27.09](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-27.md) та [addendum 29.09](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-29.md), щоб зберегти часові зрізи. Перший addendum додає 15 нових references + 5 інших репозиторіїв із помітними оновленнями (BLE reference повторювався у двох секціях) і має 74 distinct repository URLs після de-duplication. Наступні зрізи додають 3 README-підтверджені Iroh implementations і Annoda lead, `UniClipboard/Engine`, 5 нових implementations з AgnView earlier-history reference, 3 нових implementations 24.09, ще 3 нові записи 25.09, 5 project groups / 6 нових URLs 27.09 та ще 5 нових URLs 29.09. Поточний каталог: орієнтовно 102 distinct repository URLs, включно з Annoda як adjacent lead.
 
 [Зріз бібліотек і розвитку 23.09](iroh-project-library-inventory-2026-09-23.md) перевіряє manifests/code/activity вибірки 59 прикладних репозиторіїв і 4 upstream бібліотек; це доповнення до каталогу, не вибір стека. Він також виправляє хибне попереднє позначення DStore як Rust: фактично це Go-проєкт.
 
@@ -89,14 +89,14 @@ GitHub push dates — знімок metadata перевірок 18.09.2026. Push 
 | 8–12 вересня | Vellum, Android Native, Openstream, DSH Tether, PocketHound, HoloChat, M2M, Ingot Cluster і Zeiroh мали недавню активність. |
 | Розширення огляду | iroh-db, iroh-beekem, Proscenium, Vellum, Kith і Rayfish додали database, group security, messaging, browser/WASM та daemon layers. |
 | Знахідки цього індексу | Iroh HTTP, Tunnel RS та офіційні Iroh ESP32 examples додані як README-backed практичні references. |
-| 19–21 вересня | Новий GitHub-зріз: remote-device-sync, NexaPipe, iroh-tunnel, Portty, Totem, Arachne, iroh-mic, a2a-codex, Protocolo, ghostdrop, Wyrd, OxideSwarm, atproto-iroh та інші; окремо зафіксовані iroh core, BLE, Rayfish, UniClipboard, Chatmail, Ringdrop, iroh-rings і freeq updates. Див. [addendum](iroh-reference-projects-update-2026-09-21.md). |
-| 21–22 вересня | Додано три Iroh implementations: echo (folder sync), arachne-core (portable workspace core) і chess-p2p (Iroh 1.2 protocol example); Annoda залишено adjacent watch lead без Iroh adapter. Див. [addendum](iroh-reference-projects-update-2026-09-22.md). |
-| 23 вересня | Перевірено залежності, код, розвиток та issue/PR-зріз релевантної вибірки; додано [UniClipboard/Engine](iroh-reference-projects-update-2026-09-23.md) як cross-platform engine reference; зафіксовано provider gates і прогалини без production lock. Див. [library addendum](iroh-project-library-inventory-2026-09-23.md). |
-| 22 вересня 18:37 → 23 вересня 22:20 | Додано 5 нових Iroh references: `maplayerdev`, `adbc-proxy`, `audia`, `xivlantern-dalamud`, `mesh-lighthouse`; окремо додано раніше започаткований `AgnView`. Див. [вечірній addendum](iroh-reference-projects-update-2026-09-23-evening.md). |
-| 23 вересня вечір → 24 вересня 20:48 | Додано 3 нові Iroh references: `legato`, `bloop`, `rusty_esp_sense`; imports/forks і старі histories винесені в exclusions. Див. [addendum 24.09](iroh-reference-projects-update-2026-09-24.md). |
-| 24 → 25 вересня | Додано `AfuDesk` (remote desktop), `ajj` (Jujutsu/amber distributed VCS) і `Ultra-Netz` (Iroh/Nostr encrypted-storage design lead); копії, старі histories і Nix packages винесені в exclusions. Див. [addendum 25.09](iroh-reference-projects-update-2026-09-25.md). |
-| 25 → 27 вересня | Додано 5 project groups / 6 нових URLs: `iroh-acp-go`, `Doot`, `acidtrip`, `blirp`, `Grainlift TypeScript` і `Grainlift Go`; окремо зафіксовано native streams, agent collaboration, security hardening і Iroh 1.2 updates у наявних проєктах. Див. [addendum 27.09](iroh-reference-projects-update-2026-09-27.md). |
-| 27 → 29 вересня | Додано `Walkie`, `FarSail`, `Portal`, `ahole` і `ErisAuth`; окремо зафіксовано reconnect/resume, fleet, Collab 0.11, key continuity, convergence, device-sharing, decentralization audit і teardown updates. Див. [addendum 29.09](iroh-reference-projects-update-2026-09-29.md). |
+| 19–21 вересня | Новий GitHub-зріз: remote-device-sync, NexaPipe, iroh-tunnel, Portty, Totem, Arachne, iroh-mic, a2a-codex, Protocolo, ghostdrop, Wyrd, OxideSwarm, atproto-iroh та інші; окремо зафіксовані iroh core, BLE, Rayfish, UniClipboard, Chatmail, Ringdrop, iroh-rings і freeq updates. Див. [addendum](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-21.md). |
+| 21–22 вересня | Додано три Iroh implementations: echo (folder sync), arachne-core (portable workspace core) і chess-p2p (Iroh 1.2 protocol example); Annoda залишено adjacent watch lead без Iroh adapter. Див. [addendum](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-22.md). |
+| 23 вересня | Перевірено залежності, код, розвиток та issue/PR-зріз релевантної вибірки; додано [UniClipboard/Engine](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-23.md) як cross-platform engine reference; зафіксовано provider gates і прогалини без production lock. Див. [library addendum](iroh-project-library-inventory-2026-09-23.md). |
+| 22 вересня 18:37 → 23 вересня 22:20 | Додано 5 нових Iroh references: `maplayerdev`, `adbc-proxy`, `audia`, `xivlantern-dalamud`, `mesh-lighthouse`; окремо додано раніше започаткований `AgnView`. Див. [вечірній addendum](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-23-evening.md). |
+| 23 вересня вечір → 24 вересня 20:48 | Додано 3 нові Iroh references: `legato`, `bloop`, `rusty_esp_sense`; imports/forks і старі histories винесені в exclusions. Див. [addendum 24.09](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-24.md). |
+| 24 → 25 вересня | Додано `AfuDesk` (remote desktop), `ajj` (Jujutsu/amber distributed VCS) і `Ultra-Netz` (Iroh/Nostr encrypted-storage design lead); копії, старі histories і Nix packages винесені в exclusions. Див. [addendum 25.09](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-25.md). |
+| 25 → 27 вересня | Додано 5 project groups / 6 нових URLs: `iroh-acp-go`, `Doot`, `acidtrip`, `blirp`, `Grainlift TypeScript` і `Grainlift Go`; окремо зафіксовано native streams, agent collaboration, security hardening і Iroh 1.2 updates у наявних проєктах. Див. [addendum 27.09](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-27.md). |
+| 27 → 29 вересня | Додано `Walkie`, `FarSail`, `Portal`, `ahole` і `ErisAuth`; окремо зафіксовано reconnect/resume, fleet, Collab 0.11, key continuity, convergence, device-sharing, decentralization audit і teardown updates. Див. [addendum 29.09](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-29.md). |
 
 ## Картки проєктів
 
@@ -1196,7 +1196,7 @@ GitHub push dates — знімок metadata перевірок 18.09.2026. Push 
 
 ## Актуалізація 19–21 вересня 2026
 
-Повний список і caveats винесені в [addendum](iroh-reference-projects-update-2026-09-21.md). Нижче — короткий каталог для пошуку без зміни історичних карток baseline:
+Повний список і caveats винесені в [addendum](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-21.md). Нижче — короткий каталог для пошуку без зміни історичних карток baseline:
 
 | **Шар** | **Нові або додані references** | **Роль у VIDA map** |
 |---|---|---|
@@ -1211,7 +1211,7 @@ GitHub push dates — знімок metadata перевірок 18.09.2026. Push 
 
 ## Актуалізація 21–22 вересня 2026
 
-Деталі README-level review і caveats — в окремому [addendum](iroh-reference-projects-update-2026-09-22.md). Нижче коротке доповнення до reference map:
+Деталі README-level review і caveats — в окремому [addendum](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-22.md). Нижче коротке доповнення до reference map:
 
 | **Шар** | **Репозиторії** | **Що шукати** |
 |---|---|---|
@@ -1224,7 +1224,7 @@ GitHub push dates — знімок metadata перевірок 18.09.2026. Push 
 
 ## Актуалізація 23 вересня 2026
 
-Організаційний follow-up і README/manifest caveats наведені в [UniClipboard addendum](iroh-reference-projects-update-2026-09-23.md):
+Організаційний follow-up і README/manifest caveats наведені в [UniClipboard addendum](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-23.md):
 
 | **Шар** | **Репозиторій** | **Що шукати** |
 |---|---|---|
@@ -1235,7 +1235,7 @@ GitHub push dates — знімок metadata перевірок 18.09.2026. Push 
 
 ## Вечірня актуалізація 23 вересня 2026
 
-Детальний часовий зріз і межі доказу наведені у [вечірньому addendum](iroh-reference-projects-update-2026-09-23-evening.md):
+Детальний часовий зріз і межі доказу наведені у [вечірньому addendum](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-23-evening.md):
 
 | **Шар** | **Репозиторії** | **Що шукати** |
 |---|---|---|
@@ -1248,7 +1248,7 @@ GitHub push dates — знімок metadata перевірок 18.09.2026. Push 
 
 ## Актуалізація 24 вересня 2026
 
-Детальний часовий зріз і exclusions наведені в [addendum 24.09](iroh-reference-projects-update-2026-09-24.md):
+Детальний часовий зріз і exclusions наведені в [addendum 24.09](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-24.md):
 
 | **Шар** | **Репозиторії** | **Що шукати** |
 |---|---|---|
@@ -1260,7 +1260,7 @@ GitHub push dates — знімок metadata перевірок 18.09.2026. Push 
 
 ## Актуалізація 25 вересня 2026
 
-Детальний часовий зріз і exclusions наведені в [addendum 25.09](iroh-reference-projects-update-2026-09-25.md):
+Детальний часовий зріз і exclusions наведені в [addendum 25.09](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-25.md):
 
 | **Шар** | **Репозиторії** | **Що шукати** |
 |---|---|---|
@@ -1272,7 +1272,7 @@ GitHub push dates — знімок metadata перевірок 18.09.2026. Push 
 
 ## Актуалізація 27 вересня 2026
 
-Детальний часовий зріз і межі evidence наведені в [addendum 27.09](iroh-reference-projects-update-2026-09-27.md):
+Детальний часовий зріз і межі evidence наведені в [addendum 27.09](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-27.md):
 
 | **Шар** | **Репозиторії** | **Що шукати** |
 |---|---|---|
@@ -1286,7 +1286,7 @@ GitHub push dates — знімок metadata перевірок 18.09.2026. Push 
 
 ## Актуалізація 29 вересня 2026
 
-Детальний часовий зріз і межі evidence наведені в [addendum 29.09](iroh-reference-projects-update-2026-09-29.md):
+Детальний часовий зріз і межі evidence наведені в [addendum 29.09](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-29.md):
 
 | **Шар** | **Репозиторії** | **Що шукати** |
 |---|---|---|
@@ -1359,7 +1359,7 @@ Kukuri переїхав із [KingYoSun/kukuri](https://github.com/KingYoSun/kuk
 
 ## Метод і свіжість
 
-Індекс поєднує linked ChatGPT research thread, попередні code/repository reports та повторні GitHub repository/README перевірки. [Addendum 19–21.09](iroh-reference-projects-update-2026-09-21.md) — user-supplied snapshot із окремо перевіреним README `iroh-rings`; [addendum 21–22.09](iroh-reference-projects-update-2026-09-22.md) — user-supplied discovery delta, чиї чотири candidate READMEs переглянуті 22.09.2026; [follow-up 23.09](iroh-reference-projects-update-2026-09-23.md) — organization/Engine README, ARCHITECTURE та manifest checks; [вечірній addendum 23.09](iroh-reference-projects-update-2026-09-23-evening.md) — user report із README/manifest spot-checks для agent, RPC, browser, messenger і workspace references; [addendum 24.09](iroh-reference-projects-update-2026-09-24.md) — user report із README/manifest spot-checks для device-sharing, desktop P2P і embedded telemetry; [addendum 25.09](iroh-reference-projects-update-2026-09-25.md) — user report із README/manifest spot-checks для remote desktop, distributed VCS/storage і design-only encrypted storage; [addendum 27.09](iroh-reference-projects-update-2026-09-27.md) — user report із README/manifest/linked-commit spot-checks для ACP, messenger/files, collaboration, agent workspace і typed RPC SDKs; [addendum 29.09](iroh-reference-projects-update-2026-09-29.md) — user report із README/facts spot-checks для agent mesh, remote desktop/execution, blobs transfer і pairing/permissions. Це не code/security audit; детальні твердження і обмеження класифіковані за evidence level.
+Індекс поєднує linked ChatGPT research thread, попередні code/repository reports та повторні GitHub repository/README перевірки. [Addendum 19–21.09](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-21.md) — user-supplied snapshot із окремо перевіреним README `iroh-rings`; [addendum 21–22.09](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-22.md) — user-supplied discovery delta, чиї чотири candidate READMEs переглянуті 22.09.2026; [follow-up 23.09](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-23.md) — organization/Engine README, ARCHITECTURE та manifest checks; [вечірній addendum 23.09](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-23-evening.md) — user report із README/manifest spot-checks для agent, RPC, browser, messenger і workspace references; [addendum 24.09](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-24.md) — user report із README/manifest spot-checks для device-sharing, desktop P2P і embedded telemetry; [addendum 25.09](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-25.md) — user report із README/manifest spot-checks для remote desktop, distributed VCS/storage і design-only encrypted storage; [addendum 27.09](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-27.md) — user report із README/manifest/linked-commit spot-checks для ACP, messenger/files, collaboration, agent workspace і typed RPC SDKs; [addendum 29.09](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/iroh-reference-projects-update-2026-09-29.md) — user report із README/facts spot-checks для agent mesh, remote desktop/execution, blobs transfer і pairing/permissions. Це не code/security audit; детальні твердження і обмеження класифіковані за evidence level.
 
 Push dates взяті з GitHub metadata у перевірках 18.09.2026. Release dates наведені окремо, коли їх підтверджено. README описує заявлену поведінку; гарантії вимагали б актуальних tests, protocol code та issue history.
 

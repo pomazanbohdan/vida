@@ -1,9 +1,9 @@
 ---
 id: PROD-BOUNDARY-001
 status: approved
-last_updated: 2026-09-21
+last_updated: 2026-12-23
 source_refs:
-  - ../../research/sources/client-stack.txt
+  - https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/sources/client-stack.txt
   - https://github.com/pomazanbohdan/city-portal
   - ../../materials/planning-artifacts/prfaq-vida.md
 decision_refs:
@@ -39,7 +39,7 @@ Vida і City Portal є пов'язаними, але окремими проду
 
 - Vida `MUST NOT` повторно реалізовувати весь City Portal backend.
 - City Portal `MUST` залишатися самостійно розгортаним і корисним без клієнтів Vida.
-- Публічний web City Portal лишається окремим продуктом, а не browser mode VIDA. Release-1 Web VIDA визначає [ADR-0021](../03-architecture/decisions/ADR-0021-static-web-client-in-release-1.md), який у цій частині supersedes історичний [ADR-0018](../03-architecture/decisions/ADR-0018-browser-local-and-hosted-modes.md); встановлювані клієнти зберігають offline scope ADR-0014.
+- Публічний web City Portal лишається окремим продуктом, а не browser mode VIDA. Release-1 Web VIDA визначає [ADR-0021](../03-architecture/decisions/ADR-0021-static-web-client-in-release-1.md); встановлювані клієнти зберігають offline scope ADR-0014.
 - City Portal App `MUST` використовувати стабільний інтеграційний контракт, а не напряму залежати від внутрішніх таблиць порталу.
 - Технологічні рішення репозиторію City Portal не стають автоматично рішеннями ядра Vida.
 - Користувацькі, бізнесові, міські та платформні ідентичності мають бути явно зіставлені; tenant/domain не визначає ownership даних Vida автоматично.

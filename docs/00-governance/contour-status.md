@@ -1,7 +1,7 @@
 ---
 id: GOV-CONTOUR-STATUS
 status: review
-last_updated: 2026-09-25
+last_updated: 2026-12-23
 ---
 
 # Стан обговорення контурів VIDA
@@ -37,6 +37,6 @@ last_updated: 2026-09-25
 
 ## Наступні залежні контури — рекомендація, не прийнятий порядок
 
-Impact review 2026-09-25: core Release-1 scope тепер включає статичний Web із peer sync (`ADR-0021`), що замінює browser post-v1 boundary від 2026-09-22. Найближчі gates: Web Rust/Wasm + storage/security/relay/media/UX (`OQ-0035`, `OQ-0075`), operation envelope (`OQ-0028`), peer-equal conflicts (`OQ-0033/0034`), media (`OQ-0072`), collaborative Notes (`OQ-0073`), privacy/legal decisions (`OQ-0078`) і числові NFR (`OQ-0076`).
+Release 1 включає статичний Web із peer sync (`ADR-0021`), що замінює browser post-v1 boundary від 2026-09-22. Найближчі gates: Web Rust/Wasm + storage/security/relay/media/UX (`OQ-0035`, `OQ-0075`), operation envelope (`OQ-0028`), peer-equal conflicts (`OQ-0033/0034`), media (`OQ-0072`), collaborative Notes (`OQ-0073`), privacy/legal decisions (`OQ-0078`) і числові NFR (`OQ-0076`).
 
-Попередні хвилі з відповідями: [decision-batch-2026-09-20.md](decision-batch-2026-09-20.md), [decision-batch-app-center-2026-09-20.md](decision-batch-app-center-2026-09-20.md) і [device-core batch](decision-batch-device-core-2026-09-20.md). Browser modes уже прийняті; paid business variants/retention відкладені, hosted trust і browser security лишаються окремими gates.
+Попередні хвилі з відповідями: [decision-batch-2026-09-20.md](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/docs/00-governance/decision-batch-2026-09-20.md), [decision-batch-app-center-2026-09-20.md](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/docs/00-governance/decision-batch-app-center-2026-09-20.md) і [device-core batch](https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/docs/00-governance/decision-batch-device-core-2026-09-20.md). Browser modes уже прийняті; paid business variants/retention відкладені, hosted trust і browser security лишаються окремими gates.

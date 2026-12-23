@@ -1,7 +1,7 @@
 ---
 id: ARCH-TRANSPORT-SYNC-001
 status: approved
-last_updated: 2026-09-19
+last_updated: 2026-12-23
 decision_refs:
   - decisions/ADR-0005-iroh-transport-foundation.md
   - decisions/ADR-0006-durable-delivery-and-operation-envelope.md

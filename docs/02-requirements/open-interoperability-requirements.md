@@ -1,7 +1,7 @@
 ---
 id: REQ-OPEN-001
 status: approved
-last_updated: 2026-09-20
+last_updated: 2026-12-23
 source_refs:
   - ../03-architecture/decisions/ADR-0013-open-interoperability.md
   - ../../materials/planning-artifacts/research/technical-vida-open-protocol-specifications-2026-09-20/research.md

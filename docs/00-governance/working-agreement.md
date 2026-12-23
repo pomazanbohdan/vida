@@ -1,9 +1,8 @@
 ---
 id: GOV-WORKFLOW
 status: review
-last_updated: 2026-09-18
-source_refs:
-  - ../../research/sources/documentation.txt
+last_updated: 2026-12-23
+source_refs: []
 decision_refs: []
 ---
 

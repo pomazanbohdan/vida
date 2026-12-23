@@ -2,7 +2,7 @@
 id: REQ-EFFECT-001
 status: approved
 implementation_status: unplanned
-last_updated: 2026-09-22
+last_updated: 2026-12-23
 source_refs:
   - ../../materials/planning-artifacts/research/technical-vida-post-commit-effect-execution-author-2026-09-19/brief.md
   - ../../materials/planning-artifacts/research/technical-vida-post-commit-effect-execution-author-2026-09-19/research.md

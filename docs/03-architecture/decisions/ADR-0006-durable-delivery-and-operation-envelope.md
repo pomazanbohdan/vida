@@ -1,7 +1,7 @@
 ---
 id: ADR-0006
 status: accepted
-last_updated: 2026-09-19
+last_updated: 2026-12-23
 source_refs:
   - ../../../materials/planning-artifacts/research/technical-iroh-ecosystem-and-project-patterns-for-2026-09-18/research.md
 decision_refs:

@@ -2,7 +2,7 @@
 id: SPEC-APP-PACKAGE-001
 status: review
 implementation_status: unplanned
-last_updated: 2026-09-23
+last_updated: 2026-12-23
 requirement_refs:
   - ../02-requirements/app-package-requirements.md
 decision_refs:

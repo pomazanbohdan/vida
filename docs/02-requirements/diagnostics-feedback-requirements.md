@@ -1,7 +1,7 @@
 ---
 id: REQ-DIAGNOSTICS-001
 status: review
-last_updated: 2026-09-22
+last_updated: 2026-12-23
 source_refs:
   - ../../materials/planning-artifacts/prfaq-vida.md
 decision_refs: []

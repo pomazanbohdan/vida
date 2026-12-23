@@ -1,7 +1,7 @@
 ---
 id: REQ-TOR-001
 status: approved-product-goal-technical-proof-open
-last_updated: 2026-09-28
+last_updated: 2026-12-23
 source_refs:
   - ../../materials/planning-artifacts/research/technical-vida-tor-anonymous-transport-2026-09-28/research.md
 decision_refs:

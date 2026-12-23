@@ -1,13 +1,13 @@
 ---
 id: PROD-COMPOSITION-001
 status: approved
-last_updated: 2026-09-22
+last_updated: 2026-12-23
 source_refs:
   - ./v1-replacement-bundle.md
   - ../../research/vida-current-architecture.md
-  - ../../research/sources/ui-patterns.txt
-  - ../../research/sources/workspace.txt
-  - ../../research/sources/standards.txt
+  - https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/sources/ui-patterns.txt
+  - https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/sources/workspace.txt
+  - https://github.com/pomazanbohdan/vida/blob/4a6ad7ae31f9f762f6a3a685093a97c2725c6c59/research/sources/standards.txt
   - ../../materials/planning-artifacts/prfaq-vida.md
 decision_refs:
   - ADR-0007

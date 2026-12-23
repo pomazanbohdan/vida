@@ -1,7 +1,7 @@
 ---
 id: REQ-PRIV-001
 status: approved-baseline
-last_updated: 2026-09-22
+last_updated: 2026-12-23
 source_refs:
   - ../../materials/planning-artifacts/research/legal-vida-gdpr-baseline-2026-09-22/research.md
 ---
