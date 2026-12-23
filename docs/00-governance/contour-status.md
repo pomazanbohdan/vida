@@ -10,7 +10,7 @@ last_updated: 2026-12-23
 
 | № | Контур | Що вже є | Що недостатньо / наступний decision gate |
 |---:|---|---|---|
-| 00 | Governance | Процес, статуси, шаблони та трасування описано; scaffold у `review`. | Затвердити ієрархію baseline/evidence (`OQ-0001`) та дисципліну актуалізації. |
+| 00 | Governance | [Пріоритет джерел](../README.md#пріоритет-джерел) погоджено. | OQ-0001 закрито. |
 | 01 | Product boundary і v1 | [Core bundle](../01-product/v1-replacement-bundle.md) і demonstrable release journey затверджені: selectable bundled Apps, Personal/Shared Project placement, Core Contacts/Calendar, resource-scoped note sharing, chat+forum, Space-local search/files, collaborative notes і calls. City/business/booking — post-v1. | Функціональний scope закрито; PRD `final`. Потрібні числові NFR, calls contract (`OQ-0072`) і prototype selection за collaborative-editor conformance gate (`OQ-0073`). |
 | 02 | Glossary і domain | Композиційна модель Space/AppInstance і зв'язки чатів, знань та задач [затверджені](../01-product/composable-workspace-model.md). [BMad Resource domain kernel](../../materials/specs/spec-vida-resource-domain/SPEC.md) зібрав glossary та перевірні cases без вибору структури. | Вирішити Container identity/cardinality, ContactCard scope, cross-Space Relation і copy/move inheritance (`OQ-0003`, `OQ-0034`). |
 | 03 | Trust і quality attributes | Offline/privacy вимоги та [платформні NFR](../02-requirements/platform-nfr.md) зафіксовані; Apple/Google background/store gates і contact privacy tests додані; [resource conformance](../04-specifications/platform-resource-conformance.md) фіксує OQ-4 profiles/method. | Цілісна threat model, виконаний G1 baseline і числові G2 budgets (`OQ-0076`), межі hosted node (`OQ-0026`, `OQ-0077`). |

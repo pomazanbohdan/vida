@@ -19,7 +19,9 @@ purpose: Обрати реалізаційний стек VIDA за продук
 - Першосторонні клієнти Release 1 — встановлювані Flutter Android/iOS/Windows і повноцінний статичний Flutter Web із Rust/Wasm Core. Messenger, Knowledge/Notes і Projects/Tasks працюють локально офлайн; віддалена доставка/acceptance лишається pending. Browser exclusion з [ADR-0014](decisions/ADR-0014-native-only-vida-clients.md) скасовано [ADR-0021](decisions/ADR-0021-static-web-client-in-release-1.md); Web bridge, storage і direct transport мають окремі доказові gates.
 - Windows-клієнт має бути повноцінним: три базові Apps, клавіатура, системні меню, трей і screen reader — перевірювані вимоги, але **не** рішення на користь WinUI 3 чи іншого toolkit ([REQ-CLIENT-006](../02-requirements/native-client-requirements.md)).
 
-## 2. Рекомендований експериментальний стек, не фінальний lock
+## 2. Кандидати
+
+[Версії, ліцензії та сумісність](../../research/ecosystem.md)
 
 | Шар | Робочий вибір | Чому для VIDA | Що ще довести |
 |---|---|---|---|

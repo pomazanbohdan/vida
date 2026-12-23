@@ -108,3 +108,7 @@ Clients `MAY` пропонувати presets `Autonomous anonymous`, `Federated 
 ## Deferred requirements
 
 До окремих ADR/prototypes відкладено: DID method, byte/crypto format погодженої causal controller history та proof reconciliation/freshness, contextual Persona granularity, recovery cryptosystem, alias registry governance та node metadata visibility.
+
+## OQ-0023
+
+За замовчуванням анонімна Persona окрема для кожного співрозмовника в приватних чатах та кожної групової кімнати. Клієнт не використовує спільну Persona на весь Space. Перевірка — два співрозмовники й дві кімнати мають чотири різні Persona, повторне відкриття зберігає відповідність.
