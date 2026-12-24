@@ -5,14 +5,19 @@ for(const p of figma.root.children.filter(p=>/^0[1-9] /.test(p.name))){
  const ox=Math.min(...top.map(b=>b.x)), oy=Math.min(...top.map(b=>b.y))
  for(const s of screens){
   const sb=s.absoluteBoundingBox, hs=[]
-  const add=(n,kind,label)=>{const b=n.absoluteBoundingBox; const x=b.x-sb.x,y=b.y-sb.y; if(x<sb.width&&y<sb.height) hs.push({k:kind,l:label,r:[x,y,Math.min(b.width,sb.width-x),Math.min(b.height,sb.height-y)].map(Math.round)})}
+  const add=(n,kind,label)=>{const b=n.absoluteBoundingBox; let x=b.x-sb.x,y=b.y-sb.y; if(x>=sb.width||y>=sb.height) return
+   // зона дотику не менша за 44×44, навіть якщо видимий елемент менший
+   const w=Math.max(b.width,44), h=Math.max(b.height,44); x=Math.max(0,Math.min(x-(w-b.width)/2,sb.width-w)); y=Math.max(0,Math.min(y-(h-b.height)/2,sb.height-h))
+   hs.push({k:kind,l:label,r:[x,y,Math.min(w,sb.width-x),Math.min(h,sb.height-y)].map(Math.round)})}
   const txt=n=>(n.type==='TEXT'?[n]:n.findAll(c=>c.type==='TEXT')).map(t=>t.characters)
   const icn=n=>n.mainComponent?.name.split('/')[1]?.split(' ')[0]
   const walk=n=>{
    const m=n.name
    if(n.type==='INSTANCE'&&n.mainComponent?.name.startsWith('Icon/')){ let a=n.parent; while(a&&a!==s){ if(/^(Header|Pane header|Composer|Editor toolbar)$/.test(a.name)||/^Control /.test(a.name)){add(n,'icon',icn(n));break} a=a.parent } if(a===s&&s.name.startsWith('WIN'))add(n,'icon',icn(n)); return }
-   if(m.startsWith('Button ')) add(n,'button',txt(n)[0])
-   else if(m.startsWith('Row ')&&m!=='Row Web') add(n,'row',txt(n)[0])
+   if(m.startsWith('FAB ')) add(n,'fab',m)
+   else if(n.type==='INSTANCE'&&m.startsWith('Message')&&!p.name.startsWith('09')){ if(n.children[0]) add(n.children[0],'msg','msg') }
+   else if(m.startsWith('Button ')) add(n,'button',txt(n)[0])
+   else if(m.startsWith('Row ')&&m!=='Row Web') add(n,'row',txt(n.children.find(c=>c.name==='Text')||n)[0])
    else if(/^(Tab|Nav) /.test(m)) add(n,'nav',m.slice(4))
    else if(m==='Persona'||m==='Persona switcher') add(n,'persona','persona')
    else if(m==='Space picker') add(n,'space','space')

@@ -1,18 +1,18 @@
 {
-  "tokens": ["background","card","muted","border","foreground","mutedForeground","primary","accent","primaryForeground","success","warning","warningSoft","destructive","destructiveSoft"],
+  "tokens": ["background","card","muted","border","foreground","mutedForeground","primary","accent","primaryForeground","success","warning","warningSoft","destructive","destructiveSoft","input"],
   "default": "teal",
   "palettes": {
     "teal": {"name":"Бірюза",
-      "light":["#f7faf9","#ffffff","#eef4f3","#dbe5e3","#0f1f1d","#52645f","#0f6b70","#ddf0ef","#ffffff","#27704b","#85580c","#f8edd6","#a92c2c","#f9e3e1"],
-      "dark":["#0d1314","#141c1d","#1e2829","#2d3a3b","#e8f0ef","#9db0ad","#4fc3c8","#143436","#04191a","#74c79a","#e3b762","#3a3120","#f28c8a","#402625"]},
+      "light":["#f7faf9","#ffffff","#eef4f3","#dbe5e3","#0f1f1d","#52645f","#0f6b70","#ddf0ef","#ffffff","#27704b","#85580c","#f8edd6","#a92c2c","#f9e3e1","#83928f"],
+      "dark":["#0d1314","#141c1d","#1e2829","#2d3a3b","#e8f0ef","#9db0ad","#4fc3c8","#143436","#04191a","#74c79a","#e3b762","#3a3120","#f28c8a","#402625","#5c6c6b"]},
     "indigo": {"name":"Індиго",
-      "light":["#f8f8fc","#ffffff","#f0f0f8","#e0e0ec","#17172b","#5b5b73","#4f46c8","#e8e7fb","#ffffff","#27704b","#85580c","#f8edd6","#a92c2c","#f9e3e1"],
-      "dark":["#0f0f17","#16161f","#21212e","#30303f","#ececf6","#a5a5bd","#a5a0ff","#26244a","#14123a","#74c79a","#e3b762","#3a3120","#f28c8a","#402625"]},
+      "light":["#f8f8fc","#ffffff","#f0f0f8","#e0e0ec","#17172b","#5b5b73","#4f46c8","#e8e7fb","#ffffff","#27704b","#85580c","#f8edd6","#a92c2c","#f9e3e1","#8b8b9f"],
+      "dark":["#0f0f17","#16161f","#21212e","#30303f","#ececf6","#a5a5bd","#a5a0ff","#26244a","#14123a","#74c79a","#e3b762","#3a3120","#f28c8a","#402625","#636376"]},
     "matcha": {"name":"Матча",
-      "light":["#f8f9f4","#ffffff","#f0f2e8","#dfe3d3","#1c2115","#5b6350","#4d6b2a","#e8efd9","#ffffff","#27704b","#85580c","#f8edd6","#a92c2c","#f9e3e1"],
-      "dark":["#10130c","#171b12","#222719","#333a27","#edf0e4","#a9b09a","#a6c96f","#29361a","#141c08","#74c79a","#e3b762","#3a3120","#f28c8a","#402625"]},
+      "light":["#f8f9f4","#ffffff","#f0f2e8","#dfe3d3","#1c2115","#5b6350","#4d6b2a","#e8efd9","#ffffff","#27704b","#85580c","#f8edd6","#a92c2c","#f9e3e1","#8b917f"],
+      "dark":["#10130c","#171b12","#222719","#333a27","#edf0e4","#a9b09a","#a6c96f","#29361a","#141c08","#74c79a","#e3b762","#3a3120","#f28c8a","#402625","#626955"]},
     "terracotta": {"name":"Теракота",
-      "light":["#f7f5f3","#ffffff","#efece9","#e0dbd6","#24262a","#62646a","#9c472d","#f6e4dd","#ffffff","#27704b","#85580c","#f8edd6","#a92c2c","#f9e3e1"],
-      "dark":["#17181b","#202226","#2a2d32","#3a3d44","#edebe8","#a7a9af","#e08a69","#3d2a23","#1b1210","#74c79a","#e3b762","#3a3120","#f28c8a","#402625"]}
+      "light":["#f7f5f3","#ffffff","#efece9","#e0dbd6","#24262a","#62646a","#9c472d","#f6e4dd","#ffffff","#27704b","#85580c","#f8edd6","#a92c2c","#f9e3e1","#8d8c8f"],
+      "dark":["#17181b","#202226","#2a2d32","#3a3d44","#edebe8","#a7a9af","#e08a69","#3d2a23","#1b1210","#74c79a","#e3b762","#3a3120","#f28c8a","#402625","#6a6d73"]}
   }
 }

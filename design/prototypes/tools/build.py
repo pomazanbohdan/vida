@@ -25,16 +25,19 @@ for s in screens:
         svg = re.sub(f'"{hexa}"', f'"var(--{name})"', svg, flags=re.I)
     assert not re.search('"#01[0-9A-F]{2}03"', svg, re.I), f"unmapped color in {sid}"
     links = []
+    s["hs"].sort(key=lambda h: h["k"] != "msg")  # повідомлення під посиланнями всередині нього
     desktop = sid.startswith(("WIN", "WEB-02"))
     for h in s["hs"]:
         l, k = h["l"], h["k"]
         t = ROUTES.get(sid, {}).get(l)
         if t: used.add((sid, l))
+        if k == "fab": t = "sheet:" + l[4:]
+        if k == "msg": t = "msg"
         if not t and k == "nav": t = (DESKTOP_NAV if desktop else GLOBAL_NAV).get(l)
         if not t and not (desktop and k == "icon"): t = GLOBAL.get(l)
-        if t and t != sid: links.append({"r": h["r"], "to": t})
+        if t and t != sid: links.append({"r": h["r"], "to": t, "k": k})
     if sid in ("MSG-01", "NOTE-01", "PRJ-01"):
-        links.append({"r": [16, 44, 36, 36], "to": "NAV-01"})
+        links.append({"r": [12, 26, 44, 44], "to": "NAV-01"})
     if sid in SHEETS:
         links.append({"r": [0, 0, 390, 280], "to": "back"})
     data[sid] = {"name": s["name"], "page": s["page"], "w": s["w"], "h": s["h"], "links": links, "svg": svg}
@@ -42,6 +45,7 @@ bad = [(a, b, c) for a, m in ROUTES.items() for b, c in m.items()
        if (c not in ids and c != "back" and not c.startswith(("theme:", "palette:"))) or (a, b) not in used]
 assert not bad, f"routes without a hotspot or with unknown target: {bad}"
 seen, todo = set(), ["ONB-01"]
+# цілі швидкого створення (меню «+») задані в template.html
 while todo:
     i = todo.pop()
     if i in seen: continue
