@@ -9,7 +9,7 @@ body.dark{background:#0d0e10;color:#edebe8}
 header{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;padding:4px 8px}
 button,select{font:inherit;height:30px;padding:0 8px;border-radius:6px;border:1px solid #8886;background:#fff;color:#24262a;cursor:pointer}
 @media (pointer:coarse){button,select{height:44px}}
-#pick{max-width:220px}
+#pick{max-width:220px}header .br{flex-basis:100%}
 main{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;padding:8px}
 #stage{position:relative;box-shadow:0 8px 32px #0004}#stage>svg{width:100%;height:100%;display:block}
 #stage a{position:absolute;border-radius:14px}#stage a:hover,#stage a:focus-visible{outline:2px solid var(--primary)}
@@ -18,8 +18,11 @@ main{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;
 .sw{position:absolute;overflow:hidden;pointer-events:none;background:var(--background)}
 .sw>b{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-radius:14px;color:var(--primaryForeground);font:600 13px Geist,system-ui}
 .sw>svg{position:absolute;inset:0;width:100%;height:100%}
+.sw>b button{width:76px;height:100%;border:0;color:var(--primaryForeground);font:600 12px Geist,system-ui;pointer-events:auto;flex:none}
+.sw>b:has(button){padding:0;gap:0;overflow:hidden}
 .sheet{position:absolute;inset:0;background:#0006;display:flex;flex-direction:column;justify-content:flex-end;font:14px Geist,system-ui}
 .sheet>div{background:var(--card);color:var(--foreground);border-radius:28px 28px 0 0;padding:8px 12px 16px;max-height:80%;overflow:auto}
+.dlg{position:absolute;inset:0;z-index:3;background:#0008;display:flex;align-items:center;justify-content:center;padding:24px;font:14px Geist,system-ui}.dlg>div{width:100%;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px}.dlg h2{margin:0;font-size:17px}.dlg p{margin:0 0 4px;color:var(--mutedForeground)}.dlg button{height:48px;border-radius:24px;border:1px solid var(--border);background:none;color:inherit;font-weight:600}.dlg button.danger{background:var(--destructive);border-color:var(--destructive);color:var(--background)}
 .sheet i{display:block;width:36px;height:4px;border-radius:2px;background:var(--border);margin:0 auto 10px}
 .sheet button{display:block;width:100%;height:48px;border:0;border-radius:14px;background:none;color:inherit;text-align:left;padding:0 14px}
 .sheet button:hover,.sheet button:focus-visible{background:var(--muted)}
@@ -27,10 +30,15 @@ main{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;
 .sheet p{display:flex;gap:4px;margin:0 0 6px}.sheet p button{flex:1;text-align:center;font-size:22px;padding:0;background:var(--muted);border-radius:24px}
 .react{position:absolute;pointer-events:none;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:12px;padding:1px 8px;font-size:13px}
 .toast{position:absolute;left:12px;right:12px;bottom:92px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--foreground);color:var(--background);border-radius:16px;padding:6px 8px 6px 16px;min-height:48px;font:13px Geist,system-ui}
+.in{box-sizing:border-box;border:1px solid var(--primary);border-radius:22px;padding:0 14px;background:var(--card);color:var(--foreground);font:14px Geist,system-ui;opacity:0}
+.in.on{opacity:1}.in.area{border-radius:0 0 15px 15px;padding:12px;resize:none}.md{border:0;padding:0;background:none}
+.send{z-index:2;border:0;border-radius:50%;background:var(--primary);color:var(--primaryForeground);font-size:18px}
+.sent{position:absolute;right:2%;left:25%;display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none}
+.sent p{margin:0;background:var(--primary);color:var(--primaryForeground);border-radius:16px;padding:6px 10px;font:13px Geist,system-ui;overflow-wrap:anywhere;max-width:100%}.sent small{display:block;font-size:11px;opacity:.85}
 .toast button{border:0;background:none;color:inherit;font-weight:700;height:44px}
 .hints #stage a{outline:2px dashed var(--primary);background:#8883}
 </style></head><body>
-<header><button id="back" title="Назад (Esc)" aria-label="Назад">←</button><button id="home" title="На початок" aria-label="На початок">⌂</button><button id="reload" title="Перечитати файли прототипу (R)">⟳ Оновити</button><select id="pick" aria-label="Екран"></select><select id="states" aria-label="Стани екрана" hidden></select><button id="theme">Тема</button><select id="palette" aria-label="Палітра"></select><button id="hint" title="Показати зони кліку (H)">Зони</button></header>
+<header><button id="back" title="Назад (Esc)" aria-label="Назад">←</button><button id="home" title="На початок" aria-label="На початок">⌂</button><button id="reload" title="Перечитати файли прототипу (R)">⟳ Оновити</button><select id="states" aria-label="Стани екрана" hidden></select><button id="theme">Тема</button><select id="palette" aria-label="Палітра"></select><button id="hint" title="Показати зони кліку (H)">Зони</button><span class="br"></span><button id="prev" title="Попередній екран (←)" aria-label="Попередній екран">‹</button><select id="pick" aria-label="Екран"></select><button id="next" title="Наступний екран (→)" aria-label="Наступний екран">›</button></header>
 <main><div id="stage"></div></main>
 <script>
 /*DATA*/
@@ -43,9 +51,11 @@ const dark=()=>mode==='dark'||(mode==='auto'&&media.matches);
 const current=()=>SCREENS[location.hash.slice(1)]?location.hash.slice(1):'ONB-01';
 const groups={};
 for(const [id,s] of Object.entries(SCREENS)){let g=groups[s.page];if(!g){g=groups[s.page]=document.createElement('optgroup');g.label=s.page;$('pick').append(g)}g.append(new Option(s.name,id))}
-// жести: [свайп праворуч, свайп ліворуч]
-const SWIPE={'MSG-01':[['Закріпити','Закріплено'],['Архівувати','В архів']],'NOTE-01':[['Закріпити','Закріплено'],['Видалити','Видалено']],'PRJ-02':[['Позначити готовим','Готово'],['Відкласти','Відкладено']],'FILE-01':[['Зберегти офлайн','Доступно офлайн'],['Видалити','Видалено']],'NAV-07':[['Позначити прочитаним','Прочитано'],['Прибрати','Прибрано']]};
-const CREATE={'Повідомлення':'CON-01','Нотатка':'NOTE-03','Задача':'PRJ-05','Подія':'CAL-02','Контакт':'CON-03','Проєкт':'SPC-01','Файл':''};
+// жести списків: [кнопки після свайпу праворуч, ліворуч]; перша дія — на повний свайп, 'x' прибирає рядок
+const SWIPE={'CHL-01':[[['Закріпити','Закріплено'],['Прочитано','Позначено прочитаним'],['В папку','CHL-14','go']],[['Архів','В архів','x'],['Без звуку','Звук вимкнено']]],
+  'TASK-16':[[['Готово','Позначено готовим']],[['Відкласти','Відкладено','x']]],'TASK-17':[[['Готово','Позначено готовим']],[['Відкласти','Відкладено','x']]],'TASK-18':[[['Готово','Позначено готовим']],[['Відкласти','Відкладено','x']]],'TASK-19':[[['Готово','Позначено готовим']],[['Відкласти','Відкладено','x']]],'NOTE-17':[[['Архів','Заархівовано','x']],[['Архів','Заархівовано','x']]],'TASK-05':[[['Готово','Позначено готовим']],[['Відкласти','Відкладено','x']]],
+  'FILE-01':[[['Поділитися','Відкриється спільний доступ']],[['Видалити','Видалено','x']]]}
+const CREATE={'Повідомлення':'CON-01','Нотатка':'NOTE-12','Задача':'TASK-09','Подія':'CAL-04','Контакт':'CON-11','Проєкт':'SPC-01','Файл':''};
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 let shown='', dir=1;
 function anim(el,frames,ms=260){if(!calm.matches&&el.animate)el.animate(frames,{duration:ms,easing:'cubic-bezier(.2,.8,.2,1)'})}
@@ -64,52 +74,107 @@ function sheet(items,reactions,title){
   d.onclick=e=>{if(e.target===d)d.remove()}; d.append(box); $('stage').append(d);
   anim(box,[{transform:'translateY(100%)'},{}]); box.querySelector('button').focus();
 }
+// як shadcn AlertDialog: назва з обʼєктом, «Скасувати» у фокусі, небезпечна дія залита destructive
+function confirmDialog(title,label,run){
+  const d=document.createElement('div'); d.className='dlg'; const box=document.createElement('div'); box.setAttribute('role','alertdialog'); box.setAttribute('aria-modal','true'); box.setAttribute('aria-label',title)
+  const q=title.indexOf('?')+1, h=document.createElement('h2'); h.textContent=q?title.slice(0,q):title; box.append(h)
+  const more=q?title.slice(q).trim():''; if(more){const p=document.createElement('p');p.textContent=more;box.append(p)}
+  const btn=(text,cls,fn)=>{const b=document.createElement('button');b.textContent=text;b.className=cls;b.onclick=()=>{d.remove();fn&&fn()};box.append(b);return b}
+  btn(label,'danger',run); const cancel=btn('Скасувати','')
+  d.onclick=e=>{if(e.target===d)d.remove()}; d.append(box); $('stage').append(d); anim(box,[{transform:'scale(.95)',opacity:0},{}],160); cancel.focus()
+}
 function createSheet(first){
   sheet([first,...Object.keys(CREATE).filter(k=>k!==first)].map(k=>[k,()=>CREATE[k]?go(CREATE[k]):toast('Тут відкриється системний вибір файлу')]));
 }
 // меню повідомлення: своє й чуже мають різні дії
-function messageSheet(a,l){go(l.r[0]>60?'MSG-28':'MSG-29')}
-// свайп: копія вирізаного фрагмента SVG їде над кольоровою підкладкою
+function messageSheet(a,l){go(l.r[0]>60?'ACT-01':'ACT-02')}
+// свайп: копія вирізаного фрагмента SVG їде над підкладкою з кнопками
 function gestures(a,l,s,img){
-  const msg=l.k==='msg', acts=l.k==='row'?SWIPE[current()]:null;
+  const msg=l.k==='msg', acts=l.k==='row'||l.k==='card'?SWIPE[current()]:null;
   let x0,y0,dx=0,drag=false,held=false,timer,layer,top,under;
-  const drop=()=>{layer?.remove();layer=null};
+  const drop=()=>{layer?.remove();layer=null;a.style.transform=''};
   const build=()=>{drop();
     layer=document.createElement('div'); layer.className='sw'; layer.style.cssText=a.style.cssText;
-    under=document.createElement('b'); under.append(document.createElement('span'),document.createElement('span'));
+    under=document.createElement('b');
     top=img.cloneNode(true); top.setAttribute('viewBox',l.r.join(' ')); top.setAttribute('preserveAspectRatio','none'); top.removeAttribute('aria-label');
     layer.append(under,top); a.before(layer)};
-  const back=()=>{anim(top,[{transform:top.style.transform},{transform:'none'}],180);top.style.transform='';const old=layer;setTimeout(()=>old.remove(),calm.matches?0:180)};
-  // прибрати рядок зі скасуванням — спільне для свайпу й меню
-  const remove=()=>{const from=top.style.transform||'none';top.style.transform='translateX(-110%)';anim(top,[{transform:from},{transform:'translateX(-110%)'}],200);
-    under.style.background='var(--muted)';under.children[0].textContent=under.children[1].textContent='';a.style.visibility='hidden';
-    toast(acts[1][1],()=>{a.style.visibility='';back()})};
-  a.menu=()=>sheet([[acts[0][0],()=>toast(acts[0][1])],[acts[1][0],()=>{build();remove()}],['Відкрити',()=>go(l.to)]],null,SCREENS[l.to]?.name);
+  const slide=to=>{const from=top.style.transform||'none';top.style.transform=to;anim(top,[{transform:from},{transform:to||'none'}],180)};
+  const back=()=>{slide('');const old=layer;setTimeout(()=>old.remove(),calm.matches?0:180)};
+  const run=([,msgText,x])=>{ if(x==='go'){back();return go(msgText)} if(!x){back();return toast(msgText)}
+    if(!layer)build(); slide('translateX(-110%)'); under.replaceChildren(); under.style.background='var(--muted)'; a.style.visibility='hidden';
+    toast(msgText,()=>{a.style.visibility='';back()})};
+  const open=(list,right)=>{under.replaceChildren(...list.map((act,i)=>{const b=document.createElement('button');b.textContent=act[0];
+      b.style.background=act[2]==='x'?'var(--destructive)':i?'var(--mutedForeground)':'var(--primary)';b.onclick=()=>run(act);return b}));
+    under.style.justifyContent=right?'flex-start':'flex-end'; under.style.flexDirection=right?'row':'row-reverse'; under.style.justifyContent='flex-start'};
+  a.menu=()=>sheet([...acts.flat().map(act=>[act[0],()=>{build();run(act)}]),['Відкрити',()=>go(l.to)]],null,SCREENS[l.to]?.name);
   a.draggable=false;
-  a.onpointerdown=e=>{x0=e.clientX;y0=e.clientY;dx=0;drag=held=false;
-    if(msg)timer=setTimeout(()=>{held=true;messageSheet(a,l,s)},450)};
+  a.oncontextmenu=e=>{ if(!msg&&!acts)return; e.preventDefault(); clearTimeout(timer); if(held)return; held=true; msg?messageSheet(a,l,s):a.menu()};
+  a.onpointerdown=e=>{ if(e.button)return; x0=e.clientX;y0=e.clientY;dx=0;drag=held=false;
+    if(msg||acts)timer=setTimeout(()=>{held=true;msg?messageSheet(a,l,s):a.menu()},450)};
   a.onpointermove=e=>{
     if(x0===undefined)return; dx=e.clientX-x0;
     if(!drag){
       if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(e.clientY-y0))return;
       clearTimeout(timer); if(!acts&&!msg)return;
       drag=true; a.setPointerCapture(e.pointerId); build();
+      if(msg){under.style.justifyContent='flex-end'}
     }
-    const shift=msg?Math.max(0,Math.min(dx,72)):dx;
-    top.style.transform=`translateX(${shift}px)`;
-    under.style.background=msg?'transparent':dx>0?'var(--primary)':'var(--destructive)';
-    under.style.color=msg?'var(--foreground)':'';
-    under.children[0].textContent=dx>0?(msg?'↩':acts[0][1]):''; under.children[1].textContent=dx<0&&!msg?acts[1][1]:'';
+    if(msg){const shift=Math.min(0,Math.max(dx,-72)); top.style.transform=`translateX(${shift}px)`; under.textContent=shift?'↩':''; return}
+    top.style.transform=`translateX(${dx}px)`; open(acts[dx>0?0:1],dx>0);
   };
   a.onpointerup=a.onpointercancel=e=>{
     clearTimeout(timer); x0=undefined; if(!drag)return;
-    const far=e.type==='pointerup'&&Math.abs(dx)>(msg?48:a.offsetWidth*.33);
-    if(far&&!msg&&dx<0) remove();
-    else{back(); if(far) toast(msg?'Відповідь на повідомлення':acts[0][1])}
+    const up=e.type==='pointerup';
+    if(msg){back(); if(up&&dx<-48)go('ACT-04'); return}
+    const list=acts[dx>0?0:1], width=list.length*76;
+    if(up&&Math.abs(dx)>a.offsetWidth*.62) run(list[0]);
+    else if(up&&Math.abs(dx)>48){ slide(`translateX(${dx>0?width:-width}px)`); a.style.transform=`translateX(${dx>0?width:-width}px)` }
+    else back();
   };
-  a.onclick=e=>{e.preventDefault(); if(drag||held){drag=held=false;return} msg?messageSheet(a,l,s):go(l.to)};
+  // повідомлення: дотик нічого не відкриває (меню — утримання або права кнопка, з клавіатури — Enter), подвійний дотик — швидка реакція
+  a.onclick=e=>{e.preventDefault(); if(drag||held){drag=held=false;return}
+    if(msg){ if(e.detail===0)messageSheet(a,l,s); return}
+    if(layer?.isConnected&&a.style.transform)return back(); go(l.to)};
+  if(msg)a.ondblclick=()=>toast('Реакцію 👍 додано');
 }
-// ONB-04 показує, що вже зроблено: прапорці ставлять переходи set:/mark:
+// живе введення: поля стають справжніми полями, рядок повідомлення — зі стрілкою й меню надсилання
+const typedText={}, sent={}
+const box=(el,s,[x,y,w,h])=>Object.assign(el.style,{position:'absolute',left:x/s.w*100+'%',top:y/s.h*100+'%',width:w/s.w*100+'%',height:h/s.h*100+'%'})
+function live(l,s,id){
+  const chat=l.k==='input', key=id+':'+l.r.join(), el=document.createElement('input'); el.className='in'; el.value=typedText[key]??''
+  el.setAttribute('aria-label',chat?'Повідомлення':'Поле вводу'); box(el,s,l.r)
+  const wrap=document.createDocumentFragment(); wrap.append(el)
+  if(!chat){ const hint=/знак|Щонайменше|Ім.я|Чат|Стікер|vida:|Нова|Оберіть|Додати|6 цифр/.test(l.v)
+    el.onfocus=()=>{if(!el.value&&!hint)el.value=typedText[key]??l.v; el.classList.add('on')}
+    el.oninput=()=>typedText[key]=el.value; el.onblur=()=>{if(!el.value||el.value===l.v)el.classList.remove('on')}
+    if(el.value&&el.value!==l.v)el.classList.add('on'); return wrap }
+  const send=document.createElement('button'); send.className='send'; send.textContent='➤'; send.setAttribute('aria-label','Способи надсилання')
+  box(send,s,[s.w-48,l.r[1],44,l.r[3]])
+  const sync=()=>{const on=!!el.value; el.classList.toggle('on',on); send.hidden=!on}
+  el.onfocus=()=>el.classList.add('on'); el.onblur=sync
+  el.oninput=()=>{typedText[key]=el.value; sync(); if(el.value.endsWith('@')) toast('Почніть вводити імʼя учасника')}
+  const post=note=>{(sent[id]??=[]).push([el.value,note]); delete typedText[key]; show()}
+  send.onclick=()=>sheet([['✓ Надіслати',()=>post('зараз · збережено для доставки')],['Надіслати без звуку',()=>post('зараз · без звуку')],['Запланувати',()=>go('MSG-05')]])
+  el.onkeydown=e=>{if(e.key==='Enter'&&el.value)post('зараз · збережено для доставки')}
+  sync(); wrap.append(send); return wrap }
+function editor(l,s,id){
+  const key=id+':'+l.r.join(), el=document.createElement('textarea'); el.className='in area'; el.value=typedText[key]??l.v
+  el.setAttribute('aria-label','Текст'); box(el,s,l.r)
+  el.onfocus=()=>el.classList.add('on'); el.oninput=()=>typedText[key]=el.value; el.onblur=()=>{if(el.value===l.v)el.classList.remove('on')}
+  if(el.value!==l.v)el.classList.add('on'); return el }
+// кнопки панелі редактора: розмітка навколо виділеного в полі того самого екрана
+const MD=[['Жирний','**','**'],['Курсив','_','_'],['Заголовок','## ',''],['Список','- ',''],['Чекліст','- [ ] ',''],['Посилання','[','](url)'],['Вкласти файл']]
+function format(l,s){const [name,a,b]=MD[+l.v], el=document.createElement('button'); el.className='md'; el.setAttribute('aria-label',name); box(el,s,l.r)
+  el.onmousedown=e=>e.preventDefault()
+  el.onclick=()=>{const t=document.querySelector('textarea.in'); if(!t||a===undefined) return toast(name)
+    const from=t.selectionStart, to=t.selectionEnd; t.focus(); t.setRangeText(a+t.value.slice(from,to)+b,from,to); t.selectionStart=from+a.length; t.selectionEnd=to+a.length; t.oninput()}
+  return el }
+function bubbles(id,s){
+  const input=s.links.find(l=>l.k==='input'); if(!input||!sent[id]) return
+  const d=document.createElement('div'); d.className='sent'; d.style.bottom=(s.h-input.r[1]+14)/s.h*100+'%'
+  for(const [text,note] of sent[id].slice(-3)){const p=document.createElement('p'),n=document.createElement('small'); p.textContent=text; n.textContent=note; p.append(n); d.append(p)}
+  $('stage').append(d) }
+// RCV-01 показує, що вже зроблено: прапорці ставлять переходи set:/mark:
 let done={}, flipped={};
 function toggle(id,s,i){
   const g=s.tg[i]
@@ -118,13 +183,14 @@ function toggle(id,s,i){
 }
 function variant(id){
   if(id==='ONB-01'||id==='ONB-02') done={}, flipped={};
-  if(id==='ONB-03'&&done.postponed&&!done.confirmed) return 'ONB-32';
-  if(id==='NAV-06') return done.postponed&&!done.confirmed?'NAV-24':id;
-  if(id!=='ONB-04'&&!((id==='ONB-28'||id==='ONB-26')&&done.confirmed)&&!(id==='ONB-27'&&(done.package||done.failed))) return id;
-  return done.confirmed?'ONB-22':done.package?'ONB-26':done.failed?'ONB-23':id;
+  if(id==='ONB-04'&&done.postponed&&!done.confirmed) return 'ONB-05';
+  if(id==='NAV-01') return done.postponed&&!done.confirmed?'NAV-12':id;
+  if(id!=='RCV-01'&&!(id==='RCV-04'&&done.confirmed)&&!(id==='RCV-02'&&(done.package||done.failed))) return id;
+  return done.confirmed?'RCV-05':done.package?'RCV-04':done.failed?'RCV-06':id;
 }
 function show(){
   const id=current(), s=SCREENS[variant(id)], box=document.querySelector('main');
+  $('states').hidden=!s.states.length; // впливає на висоту шапки, тому до вимірювання
   const k=Math.min((box.clientWidth-16)/s.w,(box.clientHeight-16)/s.h,1), st=$('stage');
   st.style.width=s.w*k+'px'; st.style.height=s.h*k+'px';
   document.body.classList.toggle('dark',dark());
@@ -137,18 +203,34 @@ function show(){
     Object.assign(d.style,{position:'absolute',pointerEvents:'none',left:x/s.w*100+'%',top:y/s.h*100+'%',width:w/s.w*100+'%',height:h/s.h*100+'%'})
     Object.assign(d.firstElementChild.style,{width:'100%',height:'100%',display:'block'}); return [d]})
   st.replaceChildren(img,...flips,...s.links.map(l=>{
-    const a=document.createElement('a'),[x,y,w,h]=l.r; a.href='#'+id; a.setAttribute('aria-label',l.to==='back'?'Назад':l.a??SCREENS[l.to]?.name??l.to);
+    if(l.k==='input'||l.k==='field') return live(l,s,id);
+    if(l.k==='area') return editor(l,s,id);
+    if(l.k==='md') return format(l,s);
+    const a=document.createElement('a'),[x,y,w,h]=l.r; a.href='#'+id; if(l.k==='button')a.style.borderRadius='999px'; a.setAttribute('aria-label',l.to==='back'?'Назад':l.a??SCREENS[l.to]?.name??l.to);
     Object.assign(a.style,{left:x/s.w*100+'%',top:y/s.h*100+'%',width:w/s.w*100+'%',height:h/s.h*100+'%'});
     if(l.to==='more'){a.setAttribute('aria-label','Дії з рядком');a.setAttribute('aria-haspopup','menu');
       a.onclick=e=>{e.preventDefault();const [x,y]=[l.r[0]+l.r[2]/2,l.r[1]+l.r[3]/2];
         const row=[...$('stage').querySelectorAll('a')].find(o=>o.row&&x>=o.row[0]&&x<=o.row[0]+o.row[2]&&y>=o.row[1]&&y<=o.row[1]+o.row[3]); row?.menu()}}
     else if(l.to.startsWith('sheet:')){a.setAttribute('aria-label','Створити');a.onclick=e=>{e.preventDefault();createSheet(l.to.slice(6))}}
+    // вкладка власної папки: утримання чи права кнопка відкриває меню папки
+    else if(l.k==='seg'&&l.to==='CHL-05'){let t,held; const menu=()=>{held=true;go('CHL-13')}
+      a.oncontextmenu=e=>{e.preventDefault();clearTimeout(t);if(!held)menu()}
+      a.onpointerdown=()=>{held=false;t=setTimeout(menu,500)}; a.onpointerup=a.onpointerleave=()=>clearTimeout(t)
+      a.onclick=e=>{e.preventDefault();if(!held)go(l.to)}}
+    // картка нотатки: утримання чи права кнопка починає вибір
+    else if(l.k==='card'&&(id==='NOTE-01'||id==='NOTE-17')){gestures(a,l,s,img); let t
+      const pick=()=>{clearTimeout(t);go('NOTE-18')}; const [down,up]=[a.onpointerdown,a.onpointerup]
+      a.oncontextmenu=e=>{e.preventDefault();pick()}
+      a.onpointerdown=e=>{down?.(e); if(!e.button)t=setTimeout(pick,500)}
+      a.onpointermove=(m=>e=>{if(Math.abs(e.movementX)+Math.abs(e.movementY)>2)clearTimeout(t);m?.(e)})(a.onpointermove)
+      a.onpointerup=e=>{clearTimeout(t);up?.(e)}}
     else{if(l.k==='msg')a.setAttribute('aria-label','Повідомлення: дії');gestures(a,l,s,img);if(l.k==='row'&&SWIPE[id])a.row=l.r}
     const g=s.tg?.[l.t]
     if(g){const on=g.on!==!!flipped[id+':'+l.t]; a.setAttribute('role',g.kind); a.setAttribute('aria-checked',on); a.setAttribute('aria-label',g.l)
       // вибір, що веде на інший екран (set:/mark:/ID), показує той екран; решта перемикається на місці
       if(l.to==='toggle'||/^(theme|palette):/.test(l.to)) a.onclick=e=>{e.preventDefault(); toggle(id,s,l.t); if(l.to!=='toggle') go(l.to); else show()}}
     return a}));
+  bubbles(id,s);
   $('pick').value=id;
   $('states').hidden=!s.states.length; $('states').replaceChildren(new Option('Стани…',''),...s.states.map(k=>new Option(SCREENS[k].name,k)));
   if(shown&&shown!==id){
@@ -162,20 +244,21 @@ function show(){
 function act(to){
   const [kind,rest]=[to.slice(0,to.indexOf(':')),to.slice(to.indexOf(':')+1)];
   if(kind==='toast') return toast(rest);
-  if(kind==='confirm'){const [title,label,target]=rest.split('|'); return sheet([[label,()=>go(target)],['Скасувати',()=>{}]],null,title)}
+  if(kind==='confirm'){const [title,label,target]=rest.split('|'); return confirmDialog(title,label,()=>go(target))}
   const [text,target]=rest.split('>'), from=current();
-  if(target) go(target); else back();
+  if(target) go(target); else{while(trail.length>1&&/^(ACT-01|ACT-02|ACT-03)$/.test(trail.at(-1)))trail.pop(); back()}
   setTimeout(()=>toast(text,kind==='undo'?()=>go(from):undefined),80);
 }
 function go(to){
   if(/^(toast|done|undo|confirm):/.test(to)) return act(to);
   if(to==='back') return back();
-  if(to==='CON-01'&&/^CON-(03|11)$/.test(current())&&trail.includes('ONB-05')) to='ONB-06'; // імпорт під час першого запуску
+  if(to==='CON-01'&&/^(CON-19|CON-16|CON-13)$/.test(current())&&trail.includes('ONB-06')) to='ONB-07'; // імпорт під час першого запуску
   if(to.startsWith('set:')){done[to.slice(4)]=1; if(to==='set:package') delete done.failed;
-    if(to==='set:postponed') return go('ONB-03');
+    if(to==='set:postponed') return go('ONB-04');
+    if(to==='set:package') return ['RCV-01','RCV-02'].includes(current())?show():go('RCV-01'); // системне вікно збереження не малюємо
     return back()}
   if(to.startsWith('mark:')){done[to.slice(5)]=1; return show()}
-  if(to.startsWith('unmark:')){delete done[to.slice(7)]; return current()==='ONB-22'?go('ONB-26'):show()}
+  if(to.startsWith('unmark:')){delete done[to.slice(7)]; return current()==='RCV-05'?go('RCV-04'):show()}
   if(to.startsWith('theme:')){mode=to.slice(6);return show()}
   if(to.startsWith('palette:')){palette=to.slice(8);return show()}
   trail.push(current()); location.hash=to;
@@ -186,7 +269,11 @@ $('palette').onchange=e=>{palette=e.target.value;show()};
 $('theme').onclick=()=>{mode=dark()?'light':'dark';show()};
 $('reload').onclick=()=>location.reload();
 $('hint').onclick=()=>document.body.classList.toggle('hints');
-addEventListener('keydown',e=>{if(!e.ctrlKey&&!e.metaKey&&/^[rRкК]$/.test(e.key))location.reload();if(e.key==='h'||e.key==='H')$('hint').click();if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();back()}});
+// гортання всіх екранів у порядку списку; по колу
+function step(n){const ids=[...$('pick').options].map(o=>o.value); dir=n; go(ids[(ids.indexOf(current())+n+ids.length)%ids.length])}
+$('prev').onclick=()=>step(-1); $('next').onclick=()=>step(1);
+addEventListener('keydown',e=>{if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!/^(SELECT|INPUT)$/.test(e.target.tagName)){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+  if(!e.ctrlKey&&!e.metaKey&&/^[rRкК]$/.test(e.key))location.reload();if(e.key==='h'||e.key==='H')$('hint').click();if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();back()}});
 // після перезбирання сторінка перечитується сама; з file:// fetch недоступний — тоді кнопка «Оновити»
 let stamp; setInterval(async()=>{if(document.hidden)return; try{const h=(await fetch(location.href.split('#')[0],{method:'HEAD',cache:'no-store'})).headers; const v=h.get('etag')||h.get('last-modified'); if(stamp&&v&&v!==stamp)location.reload(); stamp=stamp||v}catch{}},3000);
 addEventListener('hashchange',show); addEventListener('resize',show); media.addEventListener('change',show); show();

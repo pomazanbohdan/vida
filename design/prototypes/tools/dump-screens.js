@@ -11,7 +11,7 @@ const flip=(n,page)=>{const [,kind,state]=n.mainComponent.name.match(/^ShadItem\
   i.children[i.children.length-1].swapComponent(lib.findOne(c=>c.name===`Shad${kind}/${other}`))
   i.fills=lib.findOne(c=>c.name===`ShadItem/${kind} ${other}`).fills; i.layoutSizingHorizontal='FILL'
   return {kind:kind.toLowerCase(),on:state==='On',alt:box.id}}
-for(const p of figma.root.children.filter(p=>/^0[1-9] /.test(p.name))){
+for(const p of figma.root.children.filter(p=>/^\d\d /.test(p.name)&&!/^00 |Темна/.test(p.name))){
  const screens=p.findAll(n=>n.type==='FRAME'&&/^[A-Z]+-\d+ /.test(n.name))
  const top=p.children.map(c=>c.absoluteBoundingBox)
  const ox=Math.min(...top.map(b=>b.x)), oy=Math.min(...top.map(b=>b.y))
@@ -28,8 +28,13 @@ for(const p of figma.root.children.filter(p=>/^0[1-9] /.test(p.name))){
    if(n.visible===false) return
    if(n.type==='INSTANCE'&&n.mainComponent?.name.startsWith('Icon/')){ let a=n.parent; if(icn(n)==='ellipsis'){ for(let r=a;r&&r!==s;r=r.parent) if(r.name.startsWith('Row ')){add(n,'more','more');return} } while(a&&a!==s){ if(/^(Header|Pane header|Composer|Editor toolbar)$/.test(a.name)||/^Control /.test(a.name)){add(n,'icon',icn(n));break} a=a.parent } if(a===s&&s.name.startsWith('WIN'))add(n,'icon',icn(n)); return }
    if(n.type==='INSTANCE'&&/^ShadItem\/(Switch|Checkbox|Radio) /.test(n.mainComponent?.name||'')){const b=n.absoluteBoundingBox; tg.push({l:txt(n.children.find(c=>c.name==='Text')||n)[0],g:n.parent.id,r:[b.x-sb.x,b.y-sb.y,b.width,b.height],...flip(n,p)})}
+   // живі поля: рядок повідомлення та ShadInput
+   if(m==='Composer'){const f=n.children.find(c=>c.type==='FRAME'); if(f) add(f,'input',txt(f)[0])}
+   if(m==='Field'&&n.type==='INSTANCE'){const f=n.findOne(c=>c.type==='FRAME'); if(f) add(f,'field',txt(f)[0]||'')}
+   // редактор тексту: багаторядкове поле; кнопки панелі обробляє прототип
+   if(n.type==='INSTANCE'&&m==='Editor'){const f=n.findOne(c=>c.name==='Area'), t=n.findOne(c=>c.name==='Editor toolbar'); add(f,'area',txt(f)[0]||''); t.children.forEach((c,i)=>add(c,'md',String(i))); return }
    if(m.startsWith('FAB ')) add(n,'fab',m)
-   else if(n.type==='INSTANCE'&&m.startsWith('Message')&&!p.name.startsWith('09')){ if(n.children[0]) add(n.children[0],'msg','msg') }
+   else if(n.type==='INSTANCE'&&m.startsWith('Message')&&!p.name.includes('Windows')){ if(n.children[0]) add(n.children[0],'msg','msg') }
    else if(m.startsWith('Button ')) add(n,'button',n.type==='FRAME'?m.slice(7):txt(n)[0])
    else if(m.startsWith('Row ')&&m!=='Row Web') add(n,'row',txt(n.children.find(c=>c.name==='Text')||n)[0])
    else if(/^(Tab|Nav) /.test(m)) add(n,'nav',m.slice(4))
@@ -43,7 +48,7 @@ for(const p of figma.root.children.filter(p=>/^0[1-9] /.test(p.name))){
    else if(m==='Linked resource') add(n,'link',txt(n)[0])
    ;(n.children||[]).forEach(walk)}
   s.children.forEach(walk)
-  out.push({id:s.name.split(' ')[0],name:s.name,page:p.name,x:Math.round(sb.x-ox),y:Math.round(sb.y-oy),w:Math.round(sb.width),h:Math.round(sb.height),hs,tg})
+  out.push({id:s.name.split(' ')[0],name:s.name,page:p.name,x:Math.round(sb.x-ox),y:Math.round(sb.y-oy),w:Math.round(sb.width),h:Math.round(sb.height),hs,tg,top:s.children.find(c=>c.name==="Sheet")?.y})
  }
 }
 return out

@@ -3,7 +3,8 @@ from routes import *
 # usage: python build.py [vida.fig]  — усе за один запуск openpencil (одне читання .fig)
 tools = pathlib.Path(__file__).resolve().parent
 out = tools.parent
-fig = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else out.parent / "screens" / "vida.fig"
+args = [a for a in sys.argv[1:] if not a.startswith("--")]
+fig = pathlib.Path(args[0]) if args else out.parent / "screens" / "vida.fig"
 steps = ("dump-screens", "sentinel-colors", "export-svg")  # порядок важливий: мітки кольорів перед експортом
 code = "".join(f"const r{i}=await (async()=>{{\n{(tools / f'{n}.js').read_text(encoding='utf-8')}\n}})()\n" for i, n in enumerate(steps))
 code += "return {screens:r0,tokens:r1,svg:r2}"
@@ -22,7 +23,7 @@ def clean(svg, who):
     assert not re.search('"#01[0-9A-F]{2}03"', svg, re.I), f"unmapped color in {who}"
     return svg
 ids = {s["id"] for s in screens}
-data, used = {}, set()
+data, used, idle = {}, set(), []
 for s in screens:
     sid = s["id"]
     svg = clean(result["svg"][sid], sid)
@@ -31,6 +32,8 @@ for s in screens:
     desktop = sid.startswith(("WIN", "WEB-02"))
     for h in s["hs"]:
         l, k = h["l"], h["k"]
+        if k in ("input", "field", "area", "md"):
+            links.append({"r": h["r"], "to": "", "k": k, "v": l}); continue
         t = ROUTES.get(sid, {}).get(l)
         if t: used.add((sid, l))
         if k == "fab": t = "sheet:" + l[4:]
@@ -40,9 +43,10 @@ for s in screens:
         if not t and not (desktop and k == "icon"): t = GLOBAL.get(l)
         i = next((n for n, g in enumerate(s["tg"]) if g["l"] == l), None) if k == "row" else None
         if i is not None and not t: t = "toggle"
+        if not t and k not in ("msg", "icon", "seg", "nav"): idle.append(f"{sid}\t{k}\t{l}")
         if t and t != sid: links.append({"r": h["r"], "to": t, "k": k, **({"a": l} if t.startswith(("toast:","done:","undo:","confirm:")) else {}), **({} if i is None else {"t": i})})
     if sid in SHEETS:
-        links.append({"r": [0, 0, 390, 280], "to": "back"})
+        links.insert(0, {"r": [0, 0, 390, round(s.get("top") or 280)], "to": "back"})
     data[sid] = {"name": s["name"], "page": s["page"], "w": s["w"], "h": s["h"], "links": links, "states": STATES.get(sid, []), "svg": svg,
         # префікс id: вбудовані SVG не мають ділити clipPath з основним екраном
         "tg": [{**g, "svg": re.sub(r'(id="|url\(#|href="#)', rf'\g<1>t{n}-', clean(result["svg"]["alt " + g["alt"]], sid))} for n, g in enumerate(s["tg"])]}
@@ -78,8 +82,10 @@ for line in (out.parent / "coverage" / "coverage.md").read_text(encoding="utf-8"
             if i in ids and spec not in cov.setdefault(i, []): cov[i].append(spec)
 rows = ["# Покажчик екранів", "", "Генерує `prototypes/tools/build.py`; руками не правити. Екран у прототипі: `prototypes/index.html#<ID>`. Специфікації — `materials/specs/spec-vida-<назва>`.", "",
         "| ID | Назва | Сторінка `vida.fig` | Специфікації |", "|---|---|---|---|"]
-rows += [f"| {i} | {data[i]['name'].split(' ', 1)[-1]} | {data[i]['page']} | {', '.join(cov.get(i, [])) or '—'} |" for i in sorted(data)]
+rows += [f"| {i} | {data[i]['name'].split(' ', 1)[-1]} | {data[i]['page']} | {', '.join(cov.get(i, [])) or '—'} |" for i in data]
 (out.parent / "coverage" / "screens.md").write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
 print("screens", len(data), "links", sum(len(v["links"]) for v in data.values()), "reachable", len(seen))
 print("unreachable", sorted(ids - seen))
 print("dead ends", sorted(k for k, v in data.items() if not any(l["to"] != "toggle" for l in v["links"])))
+# --audit: елементи, схожі на натискні, але без переходу (інформаційні рядки теж сюди потрапляють)
+if "--audit" in sys.argv: print(*sorted(set(idle)), sep="\n")

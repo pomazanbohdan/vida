@@ -40,7 +40,7 @@ People need one reliable contact card for communication across VIDA identity mod
   - **success:** Each action names its target before confirmation; unlinking does not delete either card or provider record, and provider-token expiry reconciles without losing the VIDA card.
 - **CAP-7**
   - **intent:** A user can keep imported cards up to date from the phone address book without VIDA writing to it.
-  - **success:** Continuous one-way update is off until explicitly enabled; scope is the selected records or all accessible ones; VIDA edits are never silently overwritten, provider deletion never deletes a card, lost permission pauses visibly and disabling keeps the cards (REQ-CONTACT-017).
+  - **success:** The import screen offers continuous one-way update switched on by default (owner decision 2026-12-24); nothing is read or imported until the person confirms and grants platform permission. With it on, all accessible records are imported and kept updated; with it off, the person picks records from a searchable list with select-all, for a one-time import. VIDA edits are never silently overwritten, provider deletion never deletes a card, lost permission pauses visibly and disabling keeps the cards (REQ-CONTACT-017).
 
 ## Constraints
 

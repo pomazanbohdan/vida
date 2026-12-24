@@ -38,6 +38,10 @@ A person needs notes that remain useful alone and become part of a shared projec
 - **CAP-6**
   - **intent:** A user can inspect a note's history and restore an earlier version without erasing later audit.
   - **success:** Restore creates a new durable change; earlier authorship and revisions remain inspectable under current access rights.
+- **CAP-7**
+  - **intent:** A person captures and organizes short notes quickly, in the manner of Google Keep (owner decision 2026-12-25).
+  - **success:** Notes show as cards in a grid or a list with pinned ones first; a note can be a text, a checklist, a drawing, a voice recording or hold a photo, and is started in one tap from the list. It can be pinned, coloured, labelled, given a reminder, copied, archived, or moved to a trash that keeps it 7 days; several notes can be selected and changed at once. Labels are the same folders as in CAP-16 of Messenger and change no access. Archive, colour and pin are personal organization; deleting a shared note follows the current ACL.
+  - **open:** Whether colour, pin and archive are per Persona or shared with collaborators, the trash period, and on-device voice transcription are not decided.
 
 ## Constraints
 

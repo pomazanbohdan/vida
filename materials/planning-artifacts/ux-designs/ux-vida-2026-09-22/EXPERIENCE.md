@@ -185,7 +185,7 @@ One step: password twice, then “Save recovery file” opens the system save. F
 
 ### Device enrollment
 
-The trusted Device always shows the invitation; the new one opens it. Trusted: invitation (QR, file, text, 5-minute single use) → type the code from the new Device → confirm Persona, Device, scope and «Пристрій у ваших руках?» → «Додано пристрій. Це ви?» on every Device with one-step revoke. New: open invitation → show 6-digit code → wait for approval. Wrong code, expiry or reuse grants nothing and offers a new invitation. Image, file and text invitations carry a stronger warning. Screens NAV-04, NAV-05, NAV-10–NAV-14, WEB-01, WEB-03.
+The trusted Device always shows the invitation; the new one opens it. Trusted: invitation (QR, file, text, 5-minute single use) → type the code from the new Device → confirm Persona, Device, scope and «Пристрій у ваших руках?» → «Додано пристрій. Це ви?» on every Device with one-step revoke. New: open invitation → show 6-digit code → wait for approval. Wrong code, expiry or reuse grants nothing and offers a new invitation. Image, file and text invitations carry a stronger warning. Screens PRF-01, DEV-07, DEV-01, DEV-03, DEV-06, DEV-09, DEV-11, WEB-01, WEB-03.
 
 ## State Patterns
 
@@ -337,10 +337,15 @@ Keyboard focus, screen-reader name, enlarged text and reduced-motion treatment a
 - A choice with consequences (system permission, waiting, data exposure) opens the next step with its actions: confirm, system prompt, refused state with retry and a way back. The setting counts as on only after that step succeeds; otherwise the previous value stays.
 - A “saved locally” message names why it is not synced yet: offline, no other device linked, or linked devices unreachable. It never contradicts the connection indicator (REQ-FINALITY-013).
 - First run moves forward only once the Persona exists: no Back into a completed step. A postponed recovery step is reachable through an explicit “set up now” action.
+- An action label is a verb plus its object, and one action keeps one name everywhere. A screen has at most one primary button; equivalent ways to do one thing and navigation targets are identical rows with an icon; text buttons are for declining or postponing.
+- Profile has two layers: the Persona profile with per-field visibility and a “how others see me” preview, and an optional per-Space name and photo. In a work Space, Admin-managed fields show a lock. First run asks only for a name and an optional photo.
+- Messages: an emoji button beside each bubble opens the full picker; long press or right click (Enter from the keyboard) opens the action menu with quick reactions; double tap adds the quick reaction; swipe left replies; a plain tap opens nothing. Chat-list swipes reveal action buttons (archive and mute on the left swipe, pin and mark read on the right), a full swipe runs the first one, and every action is also reachable by long press, right click or the “⋯” button.
+- Composer: the microphone turns into a send arrow once text is typed. Tapping the arrow opens “send”, “send silently” and “schedule”; the attachment button holds everything that goes into a message, as an icon grid.
+- Every long list offers the same “filter and sort” sheet; the calendar switches between month, week and agenda; reply and edit share one bar above the composer; voice recording replaces the composer; “@” suggests participants above it.
 - Explanatory text is shown only where without it a person risks data or security, cannot foresee a consequence, or cannot tell why something failed. Titles, subtitles and notices never restate a visible control or label.
 - Message actions open by long press and have a non-gesture alternative; reactions sit above the list, destructive actions at the bottom, and only permitted actions are listed. Reversible actions apply at once with Undo; irreversible ones ask for a confirmation that names the action.
 - The conversation title opens its details: search, media, notifications, members, leave, block and report.
-- Contacts import is one-time unless the person turns on continuous phone → VIDA update; the phone is never written to, differences are shown, and pause and off states keep the cards.
+- Contacts import offers continuous phone → VIDA update switched on by default; switching it off shows a searchable, alphabetical, virtualised list with select-all and a pinned import button for a one-time import; the phone is never written to, differences are shown, and pause and off states keep the cards.
 - Conversations are personal, group or channel; the list filters by kind. Group topics are chat threads grouped by category. The Forum is a classic forum (sections, topics, paged posts), never a chat.
 - The Persona and Space sheet also joins a Space by invitation (preview, explicit accept, pending, expired; REQ-ACL-021) and adds another Persona: create, restore or connect, always cancellable and kept separate.
 - Channels are public by default, like Telegram: shared by link or QR, subscribing is explicit and names the Persona; private is a choice at creation.

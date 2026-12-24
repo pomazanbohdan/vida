@@ -1,8 +1,8 @@
 """PNG усіх екранів за один запуск openpencil.
 
 usage: python tools/export.py [номери сторінок…] [--out ТЕКА] [--app]
-  python tools/export.py            усі сторінки 01–10 з ../screens/vida.fig
-  python tools/export.py 05 08      лише ці сторінки
+  python tools/export.py            усі сторінки з екранами з ../screens/vida.fig
+  python tools/export.py 09 12      лише ці сторінки
   --app   брати документ, відкритий у редакторі (швидше; він має бути свіжим)
 """
 import argparse, base64, json, os, pathlib, shutil, subprocess, tempfile
@@ -18,12 +18,12 @@ code = "const want=" + json.dumps(a.pages) + r"""
 const out=[]
 for(const p of figma.root.children){
   const num=p.name.split(' ')[0]
-  if(!/^(0[1-9]|10)$/.test(num) || (want.length && !want.includes(num))) continue
+  if(!/^\d\d$/.test(num) || num==='00' || (want.length && !want.includes(num))) continue
   await figma.setCurrentPageAsync?.(p)
   for(const f of p.findAll(n=>n.type==='FRAME'&&/^[A-Z]+-\d+ /.test(n.name))){
     const r=await f.exportAsync({format:'PNG'}); let s=''
     for(let i=0;i<r.length;i+=32768) s+=String.fromCharCode.apply(null,r.subarray(i,i+32768))
-    out.push([(num==='10'?'dark-':'')+f.name.split(' ')[0], btoa(s)])
+    out.push([(p.name.includes('Темна')?'dark-':'')+f.name.split(' ')[0], btoa(s)])
   }
 }
 return out"""

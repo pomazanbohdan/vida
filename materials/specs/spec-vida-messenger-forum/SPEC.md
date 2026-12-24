@@ -48,7 +48,7 @@ People coordinating personal and team work need quick conversation and durable, 
 
 - **CAP-8**
   - **intent:** A person can tell personal chats, groups and channels apart and use the discussion form that fits each.
-  - **success:** The conversation list filters by All, Personal, Groups and Channels. A group may enable topics (separate chat threads grouped by category, like Telegram topics) and a Forum. A channel publishes posts from authorized publishers and is public by default: anyone with its link or QR can read and subscribe, under a named Persona; its owner may make it private (invited Space members only). It may enable a linked discussion chat with per-post comments and a Forum. Personal chats have neither. Public content is not confidential and copies already received cannot be recalled.
+  - **success:** The conversation list filters by All, Personal, Groups and Channels. A group may enable topics (separate chat threads grouped by category, like Telegram topics) and a Forum. A channel publishes posts from authorized publishers and is public by default: anyone with its link or QR can read and subscribe, under a named Persona; its owner may make it private (invited Space members only). It may enable a linked discussion chat with per-post comments and a Forum. Personal chats have neither. Public content is not confidential and copies already received cannot be recalled. Inside an open chat, group, channel or forum there are no folder or section tabs; a linked forum or discussion opens from the conversation details (owner decision 2026-12-25).
 - **CAP-9**
   - **intent:** Participants can hold lasting discussions in a classic forum.
   - **success:** The Forum is sections → topic list (author, replies, views, last post, pinned and closed marks) → paged numbered posts with quoting and a titled composer; it is not presented as a chat (no bubbles or message composer).
@@ -69,9 +69,23 @@ People coordinating personal and team work need quick conversation and durable, 
 - **CAP-14**
   - **intent:** Everyday messenger basics are available.
   - **success:** Send stickers, GIFs and emoji, a location (once or live for a chosen time) and a contact; archive chats and group them in folders; control read receipts, presence, typing and link previews; share the screen in a call. Location and contacts are sent only after an explicit choice; live location and screen sharing show that they are active and can be stopped at once.
+- **CAP-15**
+  - **intent:** A person can find a public channel and add one that search does not show.
+  - **success:** Chat search returns own chats and channels, then public channels known to connected relays and to contacts, each with its origin; when relays are unreachable it says that only the device was searched. A channel can also be added by scanning its QR code, opening a file with the QR code, or pasting its link; the publisher can copy the link and save the QR code to a file. Finding or opening a channel never subscribes without an explicit action. The user sees the connected relays and can add or disable one.
+- **CAP-16**
+  - **intent:** A person organizes long lists into folders shown as tabs above the list (owner decision 2026-12-25).
+  - **success:** Chats offer standard folders (All, always first; Personal, Groups, Channels, which can be hidden), own folders with chosen chats and chat types and with exclusions, suggested folders, reordering, adding a chat from its row, and deletion that keeps the chats. A folder of public groups and channels can be shared by link or QR. Notes, files, contacts and projects use the same tabs and folder management. Folders are a personal view and change no access.
+- **CAP-17**
+  - **intent:** A person keeps notes, links and files for themselves in a chat (owner decision 2026-12-25).
+  - **success:** Every Persona has a built-in self chat "Збережене", pinned first by default in All and Personal; only its owner reads and writes it, it cannot gain other members, and its content is available on the owner’s devices. Saving or forwarding a message to it keeps a copy there.
+- **CAP-18**
+  - **intent:** Owners and administrators manage groups, channels and forums (owner decision 2026-12-25).
+  - **success:** Roles are owner, administrator with separately granted rights, moderator and member. Management covers name and description, private or public type, invite links with expiry, join limit, approval and revocation, join requests, administrators, member permissions, reactions, reports, removed members and a log of recent actions; channels add discussion group, signed posts, subscribers and statistics; forums add sections, moderators, tags, rules and who may start topics. Only the owner transfers ownership or deletes, after confirmation. An action the role does not allow is not offered.
+  - **open:** How peers enforce roles, revocation and history deletion without a central server is not designed.
 
 ## Constraints
 
+- Channels, groups and shared folders have no unique human-readable names or handles, because no single source of truth can guarantee uniqueness (owner decision 2026-12-25). The address is generated from a key and is what links and QR carry; the title is free text that may repeat, so search and join screens show a short key fingerprint beside it.
 - Messenger and Forum are bundled App capabilities composed inside Spaces and Project; they reuse Core identity, membership, ACL, Files, Relations, search and sync rather than inventing a separate authority model.
 - A locally durable message is not thereby published, delivered or read. Iroh/QUIC ACK and mailbox ciphertext storage cannot be promoted to recipient or domain evidence.
 - The primary displayed message time is publication time after synchronization. Canonical order follows causal/topological publication, with a deterministic operation-ID tie-break for incomparable publications; local sender time and recipient arrival order do not select the order.
@@ -96,7 +110,7 @@ On Android, iOS and Windows, two people can exchange a direct message and use a 
 - How does an anonymous poll hide voters from other members in an end-to-end encrypted, locally replicated conversation?
 - Must scheduled sending work while all of the author's devices are offline?
 - Which of CAP-10..CAP-13 may move out of Release 1 if it does not fit?
-- How are public channels discovered and searched without a central server, and which node keeps a public channel reachable when its publishers are offline?
+- Discovery of public channels goes through connected relays and the user’s contacts (owner decision 2026-12-25). Still open: which component indexes and answers a channel query (an Iroh relay only forwards traffic), what a relay or contact learns from a query, and which node keeps a public channel reachable when its publishers are offline.
 - Which moderation, reporting and abuse controls must a public channel and its discussion have before Release 1, and is a public channel readable without a VIDA Persona?
 - Changing a public channel to private: what happens to existing subscribers and already received posts?
 
