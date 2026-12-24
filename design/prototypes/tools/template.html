@@ -1,0 +1,60 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VIDA · клікабельний прототип</title>
+<style>
+@font-face{font-family:Geist;font-weight:100 900;src:url(fonts/geist-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2200-22FF}
+@font-face{font-family:Geist;font-weight:100 900;src:url(fonts/geist-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0}
+@font-face{font-family:Geist;font-weight:100 900;src:url(fonts/geist-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Geist;font-weight:100 900;src:url(fonts/geist-cyrillic-ext-wght-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+2DE0-2DFF,U+A640-A69F}
+*{box-sizing:border-box}body{margin:0;font:13px/1.3 system-ui,sans-serif;background:#d9d5d1;color:#24262a;height:100vh;display:flex;flex-direction:column}
+body.dark{background:#0d0e10;color:#edebe8}
+header{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;padding:4px 8px}
+button,select{font:inherit;height:30px;padding:0 8px;border-radius:6px;border:1px solid #8886;background:#fff;color:#24262a;cursor:pointer}
+@media (pointer:coarse){button,select{height:44px}}
+#pick{max-width:220px}
+main{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;padding:8px}
+#stage{position:relative;box-shadow:0 8px 32px #0004}#stage>svg{width:100%;height:100%;display:block}
+#stage a{position:absolute;border-radius:8px}#stage a:hover,#stage a:focus-visible{outline:2px solid var(--primary)}
+.hints #stage a{outline:2px dashed var(--primary);background:#8883}
+</style></head><body>
+<header><button id="back" title="Назад (Esc)" aria-label="Назад">←</button><button id="home" title="На початок" aria-label="На початок">⌂</button><button id="reload" title="Перечитати файли прототипу (R)">⟳ Оновити</button><select id="pick" aria-label="Екран"></select><button id="theme">Тема</button><select id="palette" aria-label="Палітра"></select><button id="hint" title="Показати зони кліку (H)">Зони</button></header>
+<main><div id="stage"></div></main>
+<script>
+/*DATA*/
+// sandbox-переглядачі забороняють sessionStorage
+let store={}; try{store=sessionStorage}catch(e){}
+const $=id=>document.getElementById(id), media=matchMedia('(prefers-color-scheme: dark)');
+let mode=store.mode||'auto', palette=PALETTES.palettes[store.palette]?store.palette:PALETTES.default, trail=[];
+for(const [k,p] of Object.entries(PALETTES.palettes)) $('palette').append(new Option(p.name,k));
+const dark=()=>mode==='dark'||(mode==='auto'&&media.matches);
+const current=()=>SCREENS[location.hash.slice(1)]?location.hash.slice(1):'ONB-01';
+const groups={};
+for(const [id,s] of Object.entries(SCREENS)){let g=groups[s.page];if(!g){g=groups[s.page]=document.createElement('optgroup');g.label=s.page;$('pick').append(g)}g.append(new Option(s.name,id))}
+function show(){
+  const id=current(), s=SCREENS[id], box=document.querySelector('main');
+  const k=Math.min((box.clientWidth-16)/s.w,(box.clientHeight-16)/s.h,1), st=$('stage');
+  st.style.width=s.w*k+'px'; st.style.height=s.h*k+'px';
+  document.body.classList.toggle('dark',dark());
+  PALETTES.palettes[palette][dark()?'dark':'light'].forEach((c,i)=>document.documentElement.style.setProperty('--'+PALETTES.tokens[i],c));
+  const holder=document.createElement('div'); holder.innerHTML=s.svg;
+  const img=holder.firstElementChild; img.setAttribute('role','img'); img.setAttribute('aria-label',s.name);
+  $('palette').value=palette; store.mode=mode; store.palette=palette;
+  st.replaceChildren(img,...s.links.map(l=>{
+    const a=document.createElement('a'),[x,y,w,h]=l.r; a.href='#'+id; a.setAttribute('aria-label',l.to==='back'?'Назад':SCREENS[l.to]?.name??l.to);
+    Object.assign(a.style,{left:x/s.w*100+'%',top:y/s.h*100+'%',width:w/s.w*100+'%',height:h/s.h*100+'%'});
+    a.onclick=e=>{e.preventDefault();go(l.to)}; return a}));
+  $('pick').value=id;
+}
+function go(to){
+  if(to==='back') return back();
+  if(to.startsWith('theme:')){mode=to.slice(6);return show()}
+  if(to.startsWith('palette:')){palette=to.slice(8);return show()}
+  trail.push(current()); location.hash=to;
+}
+function back(){const p=trail.pop(); if(p) location.hash=p}
+$('back').onclick=back; $('home').onclick=()=>go('ONB-01'); $('pick').onchange=e=>go(e.target.value);
+$('palette').onchange=e=>{palette=e.target.value;show()};
+$('theme').onclick=()=>{mode=dark()?'light':'dark';show()};
+$('reload').onclick=()=>location.reload();
+$('hint').onclick=()=>document.body.classList.toggle('hints');
+addEventListener('keydown',e=>{if(!e.ctrlKey&&!e.metaKey&&/^[rRкК]$/.test(e.key))location.reload();if(e.key==='h'||e.key==='H')$('hint').click();if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();back()}});
+addEventListener('hashchange',show); addEventListener('resize',show); media.addEventListener('change',show); show();
+</script></body></html>

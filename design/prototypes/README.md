@@ -1,15 +1,14 @@
 # Клікабельний прототип VIDA
 
-Відкрити `index.html` у браузері (сервер не потрібен). `H` — показати зони кліку, `Esc` — назад.
+Відкрити `index.html` (один самодостатній файл; згенерований із `tools/template.html`) у браузері (сервер не потрібен). `H` — показати зони кліку, `R` або «Оновити» — перечитати після перезбирання, `Esc` — назад.
 
 Джерело: `../screens/vida.fig`. OpenPencil 0.19 не моделює прототипні переходи, тому вони описані в `tools/routes.py`.
 
+Кнопка «Тема» перемикає світлу й темну, список поруч — палітри з `../system/palettes.json`. Шрифт Geist (OFL) — у `fonts/`.
+
 ## Перезібрати після змін у .fig
-Потрібні `@open-pencil/cli` 0.19, Python із Pillow. У тимчасовій теці:
+Потрібні Node.js і Python:
 
-1. `openpencil eval vida.fig --stdin --json < dump-screens.js > screens.json`
-2. Експортувати сторінки 01–09 з `--scale 2` у `light2/01.png` … `09.png`.
-3. `openpencil eval vida.fig --stdin -o dark.fig < dark.js`, потім експортувати `dark.fig` так само в `dark2/`.
-4. `python build.py screens.json light2 dark2`
+    python tools/build.py
 
-`componentize.js` — одноразовий скрипт, яким створено компоненти; повторно не запускати.
+Скрипт сам читає `../screens/vida.fig` (або шлях з аргументу) і за один запуск `@open-pencil/cli` 0.19 збирає `index.html`. Встановлений `openpencil` (`npm i -g @open-pencil/cli@0.19.0`) робить збірку в кілька разів швидшою за `npx`; інший бінарник — змінна `OPENPENCIL`.

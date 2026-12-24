@@ -2,7 +2,7 @@
 name: VIDA
 description: Visual identity for the VIDA local-first super-app.
 status: discovery
-updated: 2026-09-25
+updated: 2026-12-24
 sources:
   - ../../prds/prd-vida-2026-09-22/prd.md
   - ../../prfaq-vida.md
@@ -27,6 +27,8 @@ This document owns how VIDA looks. [EXPERIENCE.md](EXPERIENCE.md) owns screens, 
 **[APPROVED — mobile composition]** The user selected [mobile chat direction 1](.working/mobile-chat-selected-2026-09-22.png) and approved the relative information density and block order of its [Knowledge](.working/mobile-knowledge-concept-2026-09-22.png) and [Project](.working/mobile-project-concept-2026-09-22.png) extensions. Carry forward their quiet content-first hierarchy and compact but readable grouping across the other Apps. Their blue palette is superseded by visual direction A; font, icon set, radius, exact spacing tokens and per-screen layout remain open.
 
 ## Colors
+
+**[APPROVED 2026-12-24 — selectable palettes; supersedes the single graphite/terracotta family.]** A person picks a palette in settings; each palette has light and dark variants: teal (default), indigo, matcha, graphite/terracotta. Palette choice is independent of the light/dark mode setting. Components follow shadcn_ui; the mockup typeface is Geist. Current values: [palettes.json](../../../../design/system/palettes.json); proof on real devices is still pending.
 
 **[APPROVED — family and mode behavior.]** Use the graphite/terracotta family from candidate A across light and dark themes. Follow the operating-system light/dark setting by default and allow a manual theme override in settings. The side-by-side example establishes the intended relationship of neutral canvas, readable graphite ink and sparse terracotta emphasis, not final numeric colors. **[DEFERRED TO IMPLEMENTATION — tokens and proof.]** Validate literal palettes and contrast per platform and screen; define semantic status colors separately. A status remains distinguishable through text/icon/position when color is unavailable. Persona and Space cues must never suggest that separate Personas are one identity.
 

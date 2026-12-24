@@ -1,0 +1,4 @@
+const out={}
+for(const p of figma.root.children) if(/^0[1-9] /.test(p.name)) for(const n of p.findAll(n=>n.type==='FRAME'&&/^[A-Z]+-\d+ /.test(n.name))){
+  const r=await n.exportAsync({format:'SVG'}); out[n.name.split(' ')[0]]=typeof r==='string'?r:new TextDecoder().decode(r)}
+return out
