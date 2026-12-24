@@ -38,6 +38,9 @@ People need one reliable contact card for communication across VIDA identity mod
 - **CAP-6**
   - **intent:** A user can manage a connector link, a VIDA card and an external provider record as separate objects.
   - **success:** Each action names its target before confirmation; unlinking does not delete either card or provider record, and provider-token expiry reconciles without losing the VIDA card.
+- **CAP-7**
+  - **intent:** A user can keep imported cards up to date from the phone address book without VIDA writing to it.
+  - **success:** Continuous one-way update is off until explicitly enabled; scope is the selected records or all accessible ones; VIDA edits are never silently overwritten, provider deletion never deletes a card, lost permission pauses visibly and disabling keeps the cards (REQ-CONTACT-017).
 
 ## Constraints
 

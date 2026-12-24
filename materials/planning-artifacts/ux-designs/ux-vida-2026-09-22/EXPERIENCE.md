@@ -336,3 +336,5 @@ Keyboard focus, screen-reader name, enlarged text and reduced-motion treatment a
 - Every visible control responds. A switch, checkbox or radio changes its own state in place unless the choice has consequences.
 - A choice with consequences (system permission, waiting, data exposure) opens the next step with its actions: confirm, system prompt, refused state with retry and a way back. The setting counts as on only after that step succeeds; otherwise the previous value stays.
 - A “saved locally” message names why it is not synced yet: offline, no other device linked, or linked devices unreachable. It never contradicts the connection indicator (REQ-FINALITY-013).
+- First run moves forward only once the Persona exists: no Back into a completed step. A postponed recovery step is reachable through an explicit “set up now” action.
+- Contacts import is one-time unless the person turns on continuous phone → VIDA update; the phone is never written to, differences are shown, and pause and off states keep the cards.

@@ -121,6 +121,7 @@ function toggle(id,s,i){
 }
 function variant(id){
   if(id==='ONB-01'||id==='ONB-02') done={}, flipped={};
+  if(id==='ONB-03'&&done.postponed&&!done.confirmed) return 'ONB-32';
   if(id==='NAV-06') return done.postponed&&!done.confirmed?'NAV-24':id;
   if(id!=='ONB-04'&&!((id==='ONB-28'||id==='ONB-26')&&done.confirmed)&&!(id==='ONB-27'&&(done.package||done.failed))) return id;
   return done.confirmed?'ONB-22':done.package?'ONB-26':done.failed?'ONB-23':id;
@@ -161,7 +162,7 @@ function show(){
 }
 function go(to){
   if(to==='back') return back();
-  if(to==='CON-01'&&current()==='CON-03'&&trail.at(-1)==='ONB-05') to='ONB-06'; // імпорт під час першого запуску
+  if(to==='CON-01'&&/^CON-(03|11)$/.test(current())&&trail.includes('ONB-05')) to='ONB-06'; // імпорт під час першого запуску
   if(to.startsWith('set:')){done[to.slice(4)]=1; if(to==='set:package') delete done.failed;
     if(to==='set:postponed') return go('ONB-03');
     return back()}

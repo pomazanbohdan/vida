@@ -46,6 +46,7 @@ A new user must reach useful private, local-first work without registering with 
 - The new Persona is active after its durable local creation. Recovery status is `recovery_unconfirmed` until explicit confirmation; postponing is allowed only for the whole step and after a loss warning. This is VIDA product policy.
 - A provisioned `AppInstance` is not activated, visible or granted resource access merely because its package ships with VIDA. First-run activation is scoped to the Personal Space.
 - First-run order: Profile → offer to save and confirm recovery material (may be postponed) → choose bundled Apps → optional Contacts and Android availability.
+- Once the Persona is durably created, first run moves forward only: no on-screen or system Back returns to a completed or committed step, and an interrupted setup resumes at the first unfinished step. Choices are changed later in Settings. While recovery is postponed, the next step offers an explicit action to set it up now instead of Back. Back exists only before creation and inside an unfinished step.
 - Recovery handling follows the [Persona recovery contract](../spec-vida-persona-recovery/SPEC.md); key/bundle format and production proof remain `OQ-0024`, not a choice made by onboarding.
 - Contacts connector and Android high-availability permissions are optional. iOS suspension or push reachability must not be represented as an active Online connection.
 - A personal Project remains in Personal Space; inviting a team requires an explicit separate Shared Space, while sharing a Note/Section can be resource-scoped without sharing the Space.
@@ -59,7 +60,7 @@ A new user must reach useful private, local-first work without registering with 
 
 ## Success signal
 
-On Android, iOS and Flutter Windows, a new autonomous Persona can complete setup without a server or optional Contacts permission, keep the same identity and recovery material after interruption, and save or postpone the recovery step; a postponed step keeps a visible risk indicator. The owner can activate selected bundled Apps, create and reopen a local Note, then activate a deferred App without losing its Space. [ONB-F01–F14](first-run-cases.md) are planned acceptance cases, not executed evidence.
+On Android, iOS and Flutter Windows, a new autonomous Persona can complete setup without a server or optional Contacts permission, keep the same identity and recovery material after interruption, and save or postpone the recovery step; a postponed step keeps a visible risk indicator. The owner can activate selected bundled Apps, create and reopen a local Note, then activate a deferred App without losing its Space. [ONB-F01–F15](first-run-cases.md) are planned acceptance cases, not executed evidence.
 
 ## Open Questions
 

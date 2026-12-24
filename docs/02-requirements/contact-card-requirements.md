@@ -1,7 +1,7 @@
 ---
 id: REQ-CONTACT-001
 status: approved
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 source_refs:
   - ../../materials/planning-artifacts/research/technical-vida-contact-cards-and-mobile-store-reso-2026-09-22/research.md
 decision_refs:
@@ -34,6 +34,7 @@ decision_refs:
 | `REQ-CONTACT-013` | Sharing `MUST` пропонувати два явно названі режими: immutable snapshot і live share. Snapshot `MUST` бути default; зміни owner card після надсилання snapshot `MUST NOT` змінювати отриману копію. |
 | `REQ-CONTACT-014` | Live share `MUST` синхронізувати лише дозволені поля/bindings до revoke. Одержувач `MUST NOT` редагувати canonical owner card; власні локальні notes/tags одержувача `MUST` зберігатися окремо й `MUST NOT` повертатися власнику як зміни картки. |
 | `REQ-CONTACT-015` | Перше підключення connector `MUST` за замовчуванням бути `read/import to VIDA`. Майбутні `export from VIDA` і `two-way sync` `MUST` вимагати окремого явного вибору користувача та preview перед зовнішнім записом; їх не слід вважати вже включеними в Release 1. |
+| `REQ-CONTACT-017` | У Release 1 користувач `MAY` увімкнути постійне одностороннє оновлення system contacts → Personal Space: окремим явним вибором після preview, за замовчуванням вимкнено. Обсяг — лише вибрані записи (default) або всі доступні, зокрема нові. Оновлення `MUST NOT` писати в provider, `MUST NOT` мовчки перезаписувати поле, змінене у VIDA (розбіжність показується), `MUST NOT` видаляти картку через видалення чи зникнення запису в provider. Відкликаний або обмежений доступ призупиняє оновлення з видимим станом; вимкнення лишає картки. UI `MUST` показувати час останнього оновлення й `MUST NOT` обіцяти миттєвість у фоні. |
 
 ## OWASP gate
 
