@@ -44,7 +44,31 @@ People coordinating personal and team work need quick conversation and durable, 
   - **success:** Search filters by Space, author and type; offline coverage is explicit; revocation removes inaccessible content and metadata from results.
 - **CAP-7**
   - **intent:** Conversation participants can initiate or join 1:1 and group E2EE audio/video calls.
-  - **success:** Call controls obey the separate call-control/media conformance contract, support up to eight total participants and contain no screen-sharing or recording action in Release 1.
+  - **success:** Call controls obey the separate call-control/media conformance contract, support up to eight total participants and offer screen sharing but no recording action in Release 1.
+
+- **CAP-8**
+  - **intent:** A person can tell personal chats, groups and channels apart and use the discussion form that fits each.
+  - **success:** The conversation list filters by All, Personal, Groups and Channels. A group may enable topics (separate chat threads grouped by category, like Telegram topics) and a Forum. A channel publishes posts from authorized publishers and is public by default: anyone with its link or QR can read and subscribe, under a named Persona; its owner may make it private (invited Space members only). It may enable a linked discussion chat with per-post comments and a Forum. Personal chats have neither. Public content is not confidential and copies already received cannot be recalled.
+- **CAP-9**
+  - **intent:** Participants can hold lasting discussions in a classic forum.
+  - **success:** The Forum is sections → topic list (author, replies, views, last post, pinned and closed marks) → paged numbered posts with quoting and a titled composer; it is not presented as a chat (no bubbles or message composer).
+
+- **CAP-10**
+  - **intent:** A person can act on a message and reuse it.
+  - **success:** From a message menu (long press, with a non-gesture alternative) a person can react, reply, forward, copy, edit and delete own message, delete for self, pin with a chosen duration, save to a private Saved list, set a reminder, create a Task or Note linked to it, select several and open delivery details. Only permitted actions are shown. Forwarding creates a new message and never widens access to linked resources.
+- **CAP-11**
+  - **intent:** A person can control a conversation and protect themselves in it.
+  - **success:** The conversation header opens its details: search inside it, media and files, notification mute for a chosen duration or forever, disappearing messages, leave or delete, block a person or channel, report. Reversible actions apply at once with Undo; irreversible ones require a named confirmation.
+- **CAP-12**
+  - **intent:** A composer can send more than plain text.
+  - **success:** Attach a file or media, create a poll (single or multiple choice, optionally anonymous), schedule a send and set disappearing messages. A scheduled message is published when a device that holds it is online; a timer cannot erase copies others already saved.
+- **CAP-13**
+  - **intent:** Admins and moderators can keep groups, channels and forums in order.
+  - **success:** A group sets member rights and slow mode, restricts, removes or bans a member, and members carry their own tag. A channel publisher edits, pins, deletes and schedules posts and sees subscriber, comment and reaction counts, never who viewed. A forum topic can be followed or muted, pinned, closed and reopened, tagged, moved, merged, archived and reported; merging cannot be undone. Rights are checked for every action.
+
+- **CAP-14**
+  - **intent:** Everyday messenger basics are available.
+  - **success:** Send stickers, GIFs and emoji, a location (once or live for a chosen time) and a contact; archive chats and group them in folders; control read receipts, presence, typing and link previews; share the screen in a call. Location and contacts are sent only after an explicit choice; live location and screen sharing show that they are active and can be stopped at once.
 
 ## Constraints
 
@@ -57,7 +81,7 @@ People coordinating personal and team work need quick conversation and durable, 
 
 ## Non-goals
 
-- City/business booking conversations, full Telegram/Discord feature parity, screen sharing and call recording in Release 1.
+- City/business booking conversations, full Telegram/Discord feature parity and call recording in Release 1.
 - Choosing direct-chat Space/container topology, forum moderation or retention defaults without an explicit decision.
 - Defining OQ-0065 receipt bytes, operation envelope serialization or the E2EE media implementation in this product spec.
 
@@ -66,6 +90,15 @@ People coordinating personal and team work need quick conversation and durable, 
 On Android, iOS and Windows, two people can exchange a direct message and use a Shared Project's Chat and Forum; one drafts offline, restarts, reconnects, observes publication and recipient delivery accurately, links a permitted Task/File, finds the topic locally, and completes an E2EE call. Revoked content does not appear in search or previews, and no unsent message is shown as delivered.
 
 ## Open Questions
+
+- Who receives a report without a central server, especially for a public channel, and what may they see?
+- How are slow mode, bans and member rights enforced when a modified or offline client publishes anyway?
+- How does an anonymous poll hide voters from other members in an end-to-end encrypted, locally replicated conversation?
+- Must scheduled sending work while all of the author's devices are offline?
+- Which of CAP-10..CAP-13 may move out of Release 1 if it does not fit?
+- How are public channels discovered and searched without a central server, and which node keeps a public channel reachable when its publishers are offline?
+- Which moderation, reporting and abuse controls must a public channel and its discussion have before Release 1, and is a public channel readable without a VIDA Persona?
+- Changing a public channel to private: what happens to existing subscribers and already received posts?
 
 - Where does a new direct 1:1 conversation live, and how are its initial membership, encryption and Space rights created without exposing either person's Personal Space?
 - Which forum taxonomy, moderation actions, pin/archive rules and retention defaults should Owner/Admin and ordinary participants have?

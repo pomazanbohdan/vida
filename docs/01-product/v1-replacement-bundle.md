@@ -30,7 +30,7 @@ Vida першої версії має об'єднати три категорі�
 
 Contacts є обов'язковим Core service, а не четвертим optional AppPackage. Core зберігає canonical Contact Cards і дозволяє вручну створити картку. У Release 1 користувач може за явним вибором імпортувати системні контакти до Personal Space; export і двосторонню provider sync відкладено. Core не виконує deduplication контактів.
 
-Calendar також є обов'язковою Core capability, незалежною від Project App: Personal/Shared Space події, часові пояси, одноразові й прості щоденні/щотижневі повторення, нагадування та запрошення наявних VIDA Personas з RSVP. Пункт «Календар» можна приховати в меню Space, не вимикаючи саму capability. `.vcf`/`.ics` file exchange і provider calendar sync не входять у Release 1.
+Calendar також є обов'язковою Core capability, незалежною від Project App: Personal/Shared Space події, часові пояси, одноразові й прості щоденні/щотижневі повторення, нагадування та запрошення наявних VIDA Personas з RSVP. Пункт «Календар» можна приховати в меню Space, не вимикаючи саму capability. `.vcf`/`.ics` import/export і provider calendar sync з явним вибором напряму входять у Release 1 (рішення власника 2026-12-24).
 
 Messenger і Notes/Knowledge є базовими компонентами, а `Project App` — стандартним композиційним застосунком, який поєднує задачі, знання, чати, форуми та файли в одному робочому контексті.
 
@@ -49,7 +49,7 @@ Messenger і Notes/Knowledge є базовими компонентами, а `P
 
 Кожна група й Project App `MUST` мати швидкий безперервний чат і структурований форум з окремими темами для довготривалих обговорень.
 
-Продуктова вимога про 1:1 та групові аудіо-/відеодзвінки затверджена: до 8 total participants, UX optimized for 4–6. Screen sharing і запис дзвінків не входять до v1. Media/signaling stack, measured conformance, E2EE, OS call integration та межа Iroh/WebRTC/MoQ лишаються окремим технічним decision gate (`OQ-0072`).
+Продуктова вимога про 1:1 та групові аудіо-/відеодзвінки затверджена: до 8 total participants, UX optimized for 4–6. Показ екрана входить до v1 (рішення власника 2026-12-24); запис дзвінків не входить. Media/signaling stack, measured conformance, E2EE, OS call integration та межа Iroh/WebRTC/MoQ лишаються окремим технічним decision gate (`OQ-0072`).
 
 Автор може редагувати власне повідомлення з видимою позначкою «редаговано». «Видалити для всіх» поширює tombstone й після sync прибирає вміст із керованих поверхонь сумісних клієнтів; VIDA не обіцяє стерти вже експортовану копію або дані пристрою до отримання tombstone.
 

@@ -3,11 +3,14 @@ const lib=figma.root.children.find(p=>p.name.startsWith('00'))
 await Promise.all(['Regular','Medium','SemiBold','Bold'].map(s=>figma.loadFontAsync({family:'Geist',style:s})))
 // другий стан кожного перемикача, прапорця й радіо: прототип накладає його поверх рядка
 const flip=(n,page)=>{const [,kind,state]=n.mainComponent.name.match(/^ShadItem\/(Switch|Checkbox|Radio) (On|Off)$/)
-  const i=lib.findOne(c=>c.name===`ShadItem/${kind} ${state==='On'?'Off':'On'}`).createInstance(); page.appendChild(i); i.name='__alt'; i.x=-100000; i.resize(n.width,n.height)
-  const words=x=>x.children.find(c=>c.name==='Text').findAll(t=>t.type==='TEXT'), b=words(i); words(n).forEach((t,k)=>{if(b[k]){b[k].characters=t.characters; b[k].visible=t.visible}})
-  const lead=n.children[0]; i.children[0].visible=lead.visible; if(lead.type==='INSTANCE') i.children[0].swapComponent(lead.mainComponent)
-  for(const c of ['topLeftRadius','topRightRadius','bottomLeftRadius','bottomRightRadius']) i[c]=n[c]
-  return {kind:kind.toLowerCase(),on:state==='On',alt:i.id}}
+  const other=state==='On'?'Off':'On'
+  // копія самого рядка: розмір і переноси ті самі, міняється лише керування та тло
+  // обгортка точного розміру: інакше після заміни керування рядок вертається до ширини компонента
+  const box=figma.createFrame(); page.appendChild(box); box.name='__alt'; box.x=-100000; box.fills=[]; box.resize(n.width,n.height); box.layoutMode='VERTICAL'; box.primaryAxisSizingMode='FIXED'; box.counterAxisSizingMode='FIXED'
+  const i=n.clone(); box.appendChild(i)
+  i.children[i.children.length-1].swapComponent(lib.findOne(c=>c.name===`Shad${kind}/${other}`))
+  i.fills=lib.findOne(c=>c.name===`ShadItem/${kind} ${other}`).fills; i.layoutSizingHorizontal='FILL'
+  return {kind:kind.toLowerCase(),on:state==='On',alt:box.id}}
 for(const p of figma.root.children.filter(p=>/^0[1-9] /.test(p.name))){
  const screens=p.findAll(n=>n.type==='FRAME'&&/^[A-Z]+-\d+ /.test(n.name))
  const top=p.children.map(c=>c.absoluteBoundingBox)
@@ -27,10 +30,11 @@ for(const p of figma.root.children.filter(p=>/^0[1-9] /.test(p.name))){
    if(n.type==='INSTANCE'&&/^ShadItem\/(Switch|Checkbox|Radio) /.test(n.mainComponent?.name||'')){const b=n.absoluteBoundingBox; tg.push({l:txt(n.children.find(c=>c.name==='Text')||n)[0],g:n.parent.id,r:[b.x-sb.x,b.y-sb.y,b.width,b.height],...flip(n,p)})}
    if(m.startsWith('FAB ')) add(n,'fab',m)
    else if(n.type==='INSTANCE'&&m.startsWith('Message')&&!p.name.startsWith('09')){ if(n.children[0]) add(n.children[0],'msg','msg') }
-   else if(m.startsWith('Button ')) add(n,'button',txt(n)[0])
+   else if(m.startsWith('Button ')) add(n,'button',n.type==='FRAME'?m.slice(7):txt(n)[0])
    else if(m.startsWith('Row ')&&m!=='Row Web') add(n,'row',txt(n.children.find(c=>c.name==='Text')||n)[0])
    else if(/^(Tab|Nav) /.test(m)) add(n,'nav',m.slice(4))
    else if(m==='Persona'||m==='Persona switcher') add(n,'persona','persona')
+   else if(m==='Switcher'){ add(n,'space','space'); return }
    else if(m==='Space picker') add(n,'space','space')
    else if(m==='Segmented') n.children.forEach(c=>add(c,'seg',txt(c)[0]))
    else if(m.startsWith('Chip ')) add(n,'chip',txt(n)[0])

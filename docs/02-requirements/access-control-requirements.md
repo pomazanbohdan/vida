@@ -1,7 +1,7 @@
 ---
 id: REQ-ACCESS-001
 status: approved
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 source_refs:
   - ../01-product/composable-workspace-model.md
   - ../../research/vida-current-architecture.md
@@ -127,6 +127,10 @@ VIDA `MUST NOT` відхиляти, приховувати або поміщат
 Owner Personal Space `MUST` мати змогу надати контакту доступ до конкретного resource або container, наприклад однієї нотатки чи розділу нотаток, без доступу до решти Personal Space. Core `MUST` представити такого отримувача scope-bound `Guest` membership і explicit grant, застосувати звичайні key epoch/revocation rules та заборонити inference через search, backlinks, attachments або notifications до ресурсів поза grant scope.
 
 Клієнт `MUST` показати точний поширений scope і effective permissions до підтвердження share. Такий share `MUST NOT` неявно перетворювати Personal Space на Shared Space. Для спільного командного Project клієнт `MUST` створити або використати окремий Shared Space.
+
+### REQ-ACL-021 — Приєднання до Space за запрошенням
+
+Приєднання за запрошенням (QR, картинка/файл або текст) `MUST` до прийняття показати Space, хто запрошує, Persona, що приєднується, роль, обсяг і заборони; особисті Spaces лишаються закритими. Приєднання `MUST` бути явною дією, членство `MUST NOT` вважатися чинним до підтвердження authority: до того видимий стан «очікує», який можна скасувати. Прострочене, відкликане чи використане запрошення `MUST` fail closed без змін.
 
 ## Галузеві орієнтири
 

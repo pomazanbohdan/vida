@@ -224,6 +224,10 @@ Owner або уповноважений Admin може відкликати до
 - Chat і Forum можуть співіснувати в одному Shared Space.
 - Topic має стабільний ID, історію та Relations до інших Resources.
 
+#### FR-10a: Види розмов і канали
+
+Список розмов розрізняє особисті чати, групи й канали. Група може ввімкнути теми (окремі чати за категоріями) та класичний Forum. Канал — дописи від уповноважених авторів; за замовчуванням публічний (читати й підписатися може кожен із посиланням або QR), власник може зробити його приватним. Канал може мати повʼязаний чат обговорення та Forum. Спосіб пошуку публічних каналів і модерація ще не визначені.
+
 #### FR-11: Пошук у Messenger і Forum
 
 Користувач може локально шукати доступні Messages і Topics поточного Space із фільтрами за автором і типом.
@@ -520,9 +524,7 @@ Developer може підписати й опублікувати AppPackage, а
 - Hosted paid Space, durable mailbox/S3 service та server-rendered private web client; прямий peer transport і транспортні VIDA-operated Iroh relay fallbacks для Web/native входять до Release 1.
 - WinUI 3 client; Release 1 Windows client реалізується Flutter.
 - CRM, платежі, accounting, inventory.
-- Експорт або двостороння provider-синхронізація контактів і зовнішня calendar sync із Google/Microsoft/OS; у Release 1 системні контакти лише імпортуються до Personal Space за явним вибором.
-- Файлові `.vcf` import/export контактів і `.ics` exchange календарних подій; це окремий майбутній interchange contour.
-- Screen sharing і call recording.
+- Call recording.
 - Повна Notion database/formula parity; Gantt, budgeting, time tracking, advanced analytics.
 - Загальний імпорт Telegram, Signal, WhatsApp, Notion або Drive.
 - Довільний downloadable executable code для iOS App Store profile.
@@ -538,6 +540,15 @@ Developer може підписати й опублікувати AppPackage, а
 - Forums та E2EE 1:1/group audio-video calls.
 - 18 мов / 21 locale profiles.
 
+### 6.1a Базові функції референсів (рішення власника 2026-12-24)
+
+Те, що є базовим у поширених застосунках, входить до Release 1, навіть якщо раніше було відкладене:
+
+- Messenger: стікери, GIF та емодзі, надсилання місця (разового й наживо) і контакту, архів і папки чатів, налаштування приватності (прочитання, присутність, набір тексту, перегляд посилань).
+- Дзвінки: показ екрана.
+- Контакти: експорт і двостороння синхронізація з явним вибором і переглядом змін; імпорт та експорт `.vcf`.
+- Календар: синхронізація з Google, Microsoft і календарем телефона; імпорт та експорт `.ics`.
+
 ### 6.2 Обов'язковий vertical slice
 
 Release 1 не готовий, доки автоматизований сценарій не доведе: дві Personas, щонайменше три Devices (включно з Android і Web), Personal Space, Shared Space, Chat, Note, Task, File, offline writes, restart/reopen, reconnect, deterministic merge, explicit Conflict, повторний sync без дублювання та 1:1 E2EE call. Окремі Web↔Android сценарії перевіряють авторизоване підключення браузера, локальне durable save, прямий sync без relay data forwarding, encrypted relay fallback за недоступності direct, перемикання маршруту без дублювання та pending за втрати обох шляхів.
@@ -550,7 +561,7 @@ Release 1 не готовий, доки автоматизований сцен�
 - Contact connector/card suite доводить FR-4, включно з preview system import до Personal Space на платформах із конформним connector, ручним створенням та sync карток на Web, незалежністю карток між Spaces, явною копією, team-visible work card, snapshot/live share, private bindings і unlink semantics; `.vcf` file import/export і provider export/two-way не заявляються як Release-1 pass.
 - Calendar suite доводить FR-37–FR-38: Personal/Shared ownership, часовий пояс, Core availability без Project, одноразові й прості повторювані події та нагадування, existing-VIDA-only invitations, обмежений invitee preview, RSVP, proposal часу й повторне погодження після перенесення; `.ics` file exchange не є Release-1 pass.
 - Access-control/sharing suite доводить FR-5–FR-8 для Member, Guest, ServicePrincipal і всіх Role Presets, включно з точковим поширенням Note/Section та забороною відкривати Personal Space.
-- Messenger/Forum suite доводить FR-9–FR-11: direct/group Chat, voice messages, replies/reactions/edit/delete/pin, локальний пошук, Forum Topics і Relations до Project/Note/Task/File.
+- Messenger/Forum suite доводить FR-9–FR-11: direct/group Chat, voice messages, replies/reactions/edit/delete/pin, пересилання й вибір кількох, збережені та нагадування, вимкнення сповіщень, блокування й скарги, опитування, відкладене надсилання, зникаючі повідомлення, права учасників, модерацію тем форуму (CAP-10..CAP-13 у SPEC-vida-messenger-forum), локальний пошук, Forum Topics і Relations до Project/Note/Task/File.
 - Calls suite доводить увесь FR-12, зокрема 1:1 і group audio/video до 8 учасників, через чинні F01–F18 у `docs/04-specifications/fixtures/e2ee-calls-v1.yaml`, включно з Web media boundary, без hard-gate failure.
 - Notes/Project/Search suite доводить FR-13–FR-18 і FR-21, включно зі structured Notes, revisions, live cursors/selections, list/board views та workflow; editor pair проходить чинні F01–F14 у `docs/04-specifications/fixtures/crdt-editor-v1.yaml`.
 - Files/Relations/Conflict/effects suite доводить FR-19–FR-26: повторне прикріплення без дубля, download/error states, revision проти окремої копії, durable save, proofs sync/delivery, merge, читання всіх Conflict variants і confirmation перед незворотним effect.

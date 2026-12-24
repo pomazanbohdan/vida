@@ -40,24 +40,28 @@ for s in screens:
         if not t and not (desktop and k == "icon"): t = GLOBAL.get(l)
         i = next((n for n, g in enumerate(s["tg"]) if g["l"] == l), None) if k == "row" else None
         if i is not None and not t: t = "toggle"
-        if t and t != sid: links.append({"r": h["r"], "to": t, "k": k, **({} if i is None else {"t": i})})
-    if sid in ("MSG-01", "NOTE-01", "PRJ-01"):
-        links.append({"r": [12, 26, 44, 44], "to": "NAV-01"})
+        if t and t != sid: links.append({"r": h["r"], "to": t, "k": k, **({"a": l} if t.startswith(("toast:","done:","undo:","confirm:")) else {}), **({} if i is None else {"t": i})})
     if sid in SHEETS:
         links.append({"r": [0, 0, 390, 280], "to": "back"})
     data[sid] = {"name": s["name"], "page": s["page"], "w": s["w"], "h": s["h"], "links": links, "states": STATES.get(sid, []), "svg": svg,
         # префікс id: вбудовані SVG не мають ділити clipPath з основним екраном
         "tg": [{**g, "svg": re.sub(r'(id="|url\(#|href="#)', rf'\g<1>t{n}-', clean(result["svg"]["alt " + g["alt"]], sid))} for n, g in enumerate(s["tg"])]}
-bad = [(a, b, c) for a, m in ROUTES.items() for b, c in m.items()
-       if (c not in ids and c != "back" and not c.startswith(("theme:", "palette:", "set:", "mark:", "unmark:"))) or (a, b) not in used]
+tail = lambda c: (re.findall(r"(?:[>|])([A-Z]{3,4}-\d\d)$", c) or [c])[0]
+bad = [(a, b, "target "+c) for a, m in ROUTES.items() for b, c in m.items() if c.startswith(("done:","undo:","confirm:")) and tail(c) != c and tail(c) not in ids]
+bad += [(a, b, c) for a, m in ROUTES.items() for b, c in m.items()
+       if (c not in ids and c != "back" and not c.startswith(("theme:", "palette:", "set:", "mark:", "unmark:", "sheet:", "toast:", "done:", "undo:", "confirm:"))) or (a, b) not in used]
 bad += [(a, "STATES", c) for a, m in STATES.items() for c in [a, *m] if c not in ids]
+for sid, d in data.items():  # накладка другого стану мусить збігатися з рядком за розміром
+    for g in d["tg"]:
+        w, h = (float(v) for v in re.search(r'<svg[^>]*?width="([\d.]+)"[^>]*?height="([\d.]+)"', g["svg"]).groups())
+        assert abs(w - g["r"][2]) < 2 and abs(h - g["r"][3]) < 2, f"toggle overlay size differs on {sid} {g['l']}: {w}x{h} vs {g['r']}"
 assert not bad, f"routes without a hotspot or with unknown target: {bad}"
 seen, todo = set(), ["ONB-01"]
 # цілі швидкого створення (меню «+») задані в template.html
 while todo:
     i = todo.pop()
     if i in seen: continue
-    seen.add(i); todo += [l["to"] for l in data[i]["links"] if l["to"] in ids] + data[i]["states"]
+    seen.add(i); todo += [tail(l["to"]) for l in data[i]["links"] if tail(l["to"]) in ids] + data[i]["states"]
 payload = "const PALETTES=" + json.dumps(palettes, ensure_ascii=False) + ";\nconst SCREENS=" + json.dumps(data, ensure_ascii=False) + ";"
 html = (out/"tools"/"template.html").read_text(encoding="utf-8")
 for font in (out/"fonts").glob("*.woff2"):

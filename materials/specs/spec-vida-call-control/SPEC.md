@@ -43,7 +43,7 @@ One Persona can receive a call on several equal Devices, including during a netw
 - Devices of one Persona are equal peers; Device ID, client clock, delivery order and SFU arrival cannot choose an answer winner.
 - Exclusive answer/transfer without the required `AuthorityOutcome` remains pending, including in a serverless partition; a pending answer cannot receive publish-capable admission.
 - Durable call facts survive restart. Ringing, track state and network presence are transient observations and cannot establish finality; sync replay never launches a fresh call command.
-- Release 1 requires E2EE 1:1 and up-to-eight-person group audio/video on Android, iOS and Windows; recording/screen sharing are absent. Autonomous anonymous mode has no external push registration.
+- Release 1 requires E2EE 1:1 and up-to-eight-person group audio/video on Android, iOS and Windows; recording is absent; screen sharing is included (owner decision 2026-12-24), is visibly indicated and can be stopped at once. Autonomous anonymous mode has no external push registration.
 - Media admission and local key storage must pass the adopted E2EE fixtures and OWASP mobile authorization, cryptography, storage and network checks; transport encryption alone is insufficient.
 
 ## Non-goals

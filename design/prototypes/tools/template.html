@@ -12,7 +12,7 @@ button,select{font:inherit;height:30px;padding:0 8px;border-radius:6px;border:1p
 #pick{max-width:220px}
 main{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;padding:8px}
 #stage{position:relative;box-shadow:0 8px 32px #0004}#stage>svg{width:100%;height:100%;display:block}
-#stage a{position:absolute;border-radius:8px}#stage a:hover,#stage a:focus-visible{outline:2px solid var(--primary)}
+#stage a{position:absolute;border-radius:14px}#stage a:hover,#stage a:focus-visible{outline:2px solid var(--primary)}
 #stage{overflow:hidden}
 #stage a{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
 .sw{position:absolute;overflow:hidden;pointer-events:none;background:var(--background)}
@@ -67,11 +67,8 @@ function sheet(items,reactions,title){
 function createSheet(first){
   sheet([first,...Object.keys(CREATE).filter(k=>k!==first)].map(k=>[k,()=>CREATE[k]?go(CREATE[k]):toast('Тут відкриється системний вибір файлу')]));
 }
-function messageSheet(a,l,s){
-  sheet([['Відповісти',()=>toast('Відповідь на повідомлення')],['Копіювати',()=>toast('Скопійовано')],['Деталі',()=>go('MSG-06')]],r=>{
-    const c=document.createElement('span');c.className='react';c.textContent=r+' 1';
-    c.style.left=(l.r[0]+8)/s.w*100+'%';c.style.top=(l.r[1]+l.r[3]-10)/s.h*100+'%';$('stage').append(c)});
-}
+// меню повідомлення: своє й чуже мають різні дії
+function messageSheet(a,l){go(l.r[0]>60?'MSG-28':'MSG-29')}
 // свайп: копія вирізаного фрагмента SVG їде над кольоровою підкладкою
 function gestures(a,l,s,img){
   const msg=l.k==='msg', acts=l.k==='row'?SWIPE[current()]:null;
@@ -140,7 +137,7 @@ function show(){
     Object.assign(d.style,{position:'absolute',pointerEvents:'none',left:x/s.w*100+'%',top:y/s.h*100+'%',width:w/s.w*100+'%',height:h/s.h*100+'%'})
     Object.assign(d.firstElementChild.style,{width:'100%',height:'100%',display:'block'}); return [d]})
   st.replaceChildren(img,...flips,...s.links.map(l=>{
-    const a=document.createElement('a'),[x,y,w,h]=l.r; a.href='#'+id; a.setAttribute('aria-label',l.to==='back'?'Назад':SCREENS[l.to]?.name??l.to);
+    const a=document.createElement('a'),[x,y,w,h]=l.r; a.href='#'+id; a.setAttribute('aria-label',l.to==='back'?'Назад':l.a??SCREENS[l.to]?.name??l.to);
     Object.assign(a.style,{left:x/s.w*100+'%',top:y/s.h*100+'%',width:w/s.w*100+'%',height:h/s.h*100+'%'});
     if(l.to==='more'){a.setAttribute('aria-label','Дії з рядком');a.setAttribute('aria-haspopup','menu');
       a.onclick=e=>{e.preventDefault();const [x,y]=[l.r[0]+l.r[2]/2,l.r[1]+l.r[3]/2];
@@ -160,7 +157,18 @@ function show(){
   }
   shown=id; dir=1;
 }
+// toast:текст — дія на місці; done:/undo:текст>ID — виконати й перейти (без ID назад), undo — зі скасуванням
+// confirm:назва|кнопка|ціль — незворотна дія лише після підтвердження
+function act(to){
+  const [kind,rest]=[to.slice(0,to.indexOf(':')),to.slice(to.indexOf(':')+1)];
+  if(kind==='toast') return toast(rest);
+  if(kind==='confirm'){const [title,label,target]=rest.split('|'); return sheet([[label,()=>go(target)],['Скасувати',()=>{}]],null,title)}
+  const [text,target]=rest.split('>'), from=current();
+  if(target) go(target); else back();
+  setTimeout(()=>toast(text,kind==='undo'?()=>go(from):undefined),80);
+}
 function go(to){
+  if(/^(toast|done|undo|confirm):/.test(to)) return act(to);
   if(to==='back') return back();
   if(to==='CON-01'&&/^CON-(03|11)$/.test(current())&&trail.includes('ONB-05')) to='ONB-06'; // імпорт під час першого запуску
   if(to.startsWith('set:')){done[to.slice(4)]=1; if(to==='set:package') delete done.failed;

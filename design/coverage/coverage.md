@@ -10,7 +10,7 @@
 
 | Специфікація | Тека `materials/specs/` | Екрани |
 |---|---|---|
-| Перший запуск | [spec-vida-first-run](../../materials/specs/spec-vida-first-run/SPEC.md) | CON-03, CON-05, CON-08, NAV-01, NOTE-03, NOTE-05, NOTE-08, ONB-01, ONB-02, ONB-03, ONB-04, ONB-05, ONB-06, ONB-07, ONB-09, ONB-10, ONB-11, ONB-12, ONB-17, SET-01, SPC-01, SPC-06, SPC-07, SPC-08 |
+| Перший запуск | [spec-vida-first-run](../../materials/specs/spec-vida-first-run/SPEC.md) | CON-03, CON-05, CON-08, NAV-01, NOTE-03, NOTE-05, NOTE-08, ONB-01, ONB-02, ONB-03, ONB-04, ONB-05, ONB-06, ONB-07, ONB-09, ONB-10, ONB-11, ONB-17, SET-01, SPC-01, SPC-06, SPC-07, SPC-08 |
 | Відновлення Persona | [spec-vida-persona-recovery](../../materials/specs/spec-vida-persona-recovery/SPEC.md) | ONB-04, ONB-07, ONB-09, ONB-10, ONB-13, ONB-14, ONB-15, ONB-16, ONB-17, SET-08, SET-09, SET-10, SET-11, SET-12, SET-13, SET-14, SET-15, SET-16, SET-17, SET-18, SET-19 |
 | Підключення пристрою | [spec-vida-persona-recovery](../../materials/specs/spec-vida-persona-recovery/SPEC.md) | NAV-04, NAV-05, NAV-10, NAV-11, NAV-12, NAV-13, NAV-14, NAV-15, NAV-16, NAV-17, NAV-18, NAV-19, NAV-20, WEB-01, WEB-02, WEB-03, WEB-04 |
 | Доступність | [spec-vida-accessibility](../../materials/specs/spec-vida-accessibility/SPEC.md) | SET-20, WIN-01, WIN-02, WIN-03 |
@@ -24,7 +24,7 @@
 | Файли | [spec-vida-files](../../materials/specs/spec-vida-files/SPEC.md) | FILE-01, FILE-02, FILE-03, FILE-04, FILE-05, FILE-06, FILE-07, NOTE-03 |
 | Пошук | [spec-vida-local-search](../../materials/specs/spec-vida-local-search/SPEC.md) | FILE-07, NAV-08, NAV-09, NAV-22 |
 | Локалізація | [spec-vida-localization](../../materials/specs/spec-vida-localization/SPEC.md) | SET-20 |
-| Месенджер і форум | [spec-vida-messenger-forum](../../materials/specs/spec-vida-messenger-forum/SPEC.md) | CALL-01, CALL-02, MSG-01, MSG-02, MSG-03, MSG-04, MSG-05, MSG-06, MSG-07, MSG-08, MSG-09, MSG-10, NAV-08 |
+| Месенджер і форум | [spec-vida-messenger-forum](../../materials/specs/spec-vida-messenger-forum/SPEC.md) | CALL-01, CALL-02, MSG-01, MSG-02, MSG-03, MSG-04, MSG-05, MSG-06, MSG-07, MSG-08, MSG-09, MSG-10, MSG-28, MSG-32, MSG-40, MSG-54, NAV-08 |
 | Доступність на мобільних | [spec-vida-mobile-availability](../../materials/specs/spec-vida-mobile-availability/SPEC.md) | CALL-03, NAV-04, NAV-07, ONB-06, SET-22 |
 | Нотатки | [spec-vida-notes-knowledge](../../materials/specs/spec-vida-notes-knowledge/SPEC.md) | NAV-08, NOTE-01, NOTE-02, NOTE-03, NOTE-04, NOTE-05, NOTE-06, NOTE-07, NOTE-09 |
 | Конверт операції | [spec-vida-operation-envelope](../../materials/specs/spec-vida-operation-envelope/SPEC.md) | NOTE-09, SET-06 |
@@ -63,7 +63,8 @@
 | ONB-F15 | Кроки лише вперед; відкладене відновлення має «Налаштувати зараз»; поновлення після перезапуску | ONB-03, ONB-32, ONB-06, ONB-22 |
 | ONB-F11 | Нотатка офлайн, «Збережено локально» | NOTE-03, NOTE-08 |
 | REQ-FINALITY-013 | Причина «лише на цьому пристрої»: офлайн, немає пристроїв, пристрої не в мережі; потім синхронізовано | NOTE-03, NOTE-10, NOTE-11, NOTE-12. Для чатів, задач і файлів **Немає**: той самий блок |
-| ONB-F12 | Перша співпраця за бажанням | ONB-12, NOTE-05, SPC-01 |
+| ONB-F12 | Перша співпраця за бажанням | NAV-06, NOTE-05, SPC-01 |
+| ONB-F16 | Після першого запуску одразу головний екран, наступні кроки на ньому | NAV-06, NAV-24 |
 | ONB-F13 | Android, iOS, Windows | **Немає:** макетів першого запуску для Windows та iOS |
 
 ## Відновлення Persona — `spec-vida-persona-recovery`
@@ -216,6 +217,15 @@
 | CAP-4–CAP-6 | MSG-04, MSG-05, NAV-08 |
 | CAP-7: дзвінки | CALL-01, CALL-02 |
 | MSG-10: немає місця | MSG-07 |
+| CAP-8: види чатів, фільтри, теми груп, канали й обговорення | MSG-01, MSG-09, MSG-10, MSG-11, MSG-12, MSG-13, MSG-17, MSG-18, MSG-19, MSG-21, MSG-22, MSG-23, MSG-24 |
+| Публічний канал за замовчуванням: посилання, підписка, приватний вибір. **Немає:** пошук каналів, модерація, зміна публічного на приватний | MSG-12, MSG-24, MSG-25, MSG-26, MSG-27 |
+| CAP-9: класичний форум (розділи, теми, дописи) | MSG-04, MSG-14, MSG-05, MSG-15, MSG-16, MSG-20, MSG-55 (закрита тема) |
+| CAP-10: дії з повідомленням | MSG-28, MSG-29, MSG-30, MSG-31, MSG-32, MSG-33, MSG-38, MSG-06, MSG-08 |
+| CAP-11: керування розмовою й захист | MSG-39, MSG-40, MSG-41, MSG-42, MSG-43, MSG-47, MSG-48, MSG-49, MSG-50, MSG-63, SET-37 |
+| CAP-12: вкладення, опитування, відкладене, таймер | MSG-34, MSG-35, MSG-36, MSG-37, MSG-60, MSG-61, MSG-62 |
+| CAP-13: права, модерація, канал, форум | MSG-44, MSG-45, MSG-46, MSG-51, MSG-52, MSG-53, MSG-54, MSG-56, MSG-57, MSG-58, MSG-59, MSG-64, MSG-65, MSG-66 |
+| CAP-14: базові функції | MSG-67, MSG-68, MSG-69, MSG-70, MSG-71, MSG-72, SET-38, SET-39, CALL-08 |
+| Календарі й файли контактів (базові, PRD 6.1a) | CAL-04, CAL-05, CON-15, CON-05 |
 
 ## Доступність на мобільних — `spec-vida-mobile-availability`
 
@@ -356,3 +366,10 @@
 - Темні копії нових екранів на сторінці `10`.
 - Desktop-варіанти нових екранів, крім `WEB-04`.
 - Виміри швидкості KDF і byte-формат файла (`OQ-0024`).
+
+## Простір і Persona — `spec-vida-first-run`
+
+| Вимога | Екран / стан |
+|---|---|
+| REQ-ACL-021: приєднання до простору за запрошенням | NAV-02, NAV-25, NAV-26, NAV-27, NAV-28, NAV-29 |
+| Додати ще одну Persona зі шторки | NAV-01, NAV-02, NAV-31, NAV-30 |
