@@ -57,6 +57,19 @@ html = (out/"tools"/"template.html").read_text(encoding="utf-8")
 for font in (out/"fonts").glob("*.woff2"):
     html = html.replace(f"url(fonts/{font.name})", "url(data:font/woff2;base64," + base64.b64encode(font.read_bytes()).decode() + ")")
 (out/"index.html").write_text(html.replace("/*DATA*/", payload.replace("</", "<\\/")), encoding="utf-8", newline="\n")
+# coverage/screens.md: покажчик екранів; специфікації беруться з таблиць coverage.md
+cov, spec = {}, None
+for line in (out.parent / "coverage" / "coverage.md").read_text(encoding="utf-8").splitlines():
+    m = re.match(r"## .*?`spec-vida-([a-z-]+)`", line)
+    if m: spec = m[1]
+    elif line.startswith("## "): spec = "persona-recovery" if "Підключення пристрою" in line else None
+    elif spec and line.startswith("|"):
+        for i in re.findall(r"[A-Z]{3,4}-\d\d(?!\d)", line):
+            if i in ids and spec not in cov.setdefault(i, []): cov[i].append(spec)
+rows = ["# Покажчик екранів", "", "Генерує `prototypes/tools/build.py`; руками не правити. Екран у прототипі: `prototypes/index.html#<ID>`. Специфікації — `materials/specs/spec-vida-<назва>`.", "",
+        "| ID | Назва | Сторінка `vida.fig` | Специфікації |", "|---|---|---|---|"]
+rows += [f"| {i} | {data[i]['name'].split(' ', 1)[-1]} | {data[i]['page']} | {', '.join(cov.get(i, [])) or '—'} |" for i in sorted(data)]
+(out.parent / "coverage" / "screens.md").write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
 print("screens", len(data), "links", sum(len(v["links"]) for v in data.values()), "reachable", len(seen))
 print("unreachable", sorted(ids - seen))
 print("dead ends", sorted(k for k, v in data.items() if not v["links"]))
