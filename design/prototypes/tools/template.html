@@ -30,7 +30,7 @@ main{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;
 .toast button{border:0;background:none;color:inherit;font-weight:700;height:44px}
 .hints #stage a{outline:2px dashed var(--primary);background:#8883}
 </style></head><body>
-<header><button id="back" title="Назад (Esc)" aria-label="Назад">←</button><button id="home" title="На початок" aria-label="На початок">⌂</button><button id="reload" title="Перечитати файли прототипу (R)">⟳ Оновити</button><select id="pick" aria-label="Екран"></select><button id="theme">Тема</button><select id="palette" aria-label="Палітра"></select><button id="hint" title="Показати зони кліку (H)">Зони</button></header>
+<header><button id="back" title="Назад (Esc)" aria-label="Назад">←</button><button id="home" title="На початок" aria-label="На початок">⌂</button><button id="reload" title="Перечитати файли прототипу (R)">⟳ Оновити</button><select id="pick" aria-label="Екран"></select><select id="states" aria-label="Стани екрана" hidden></select><button id="theme">Тема</button><select id="palette" aria-label="Палітра"></select><button id="hint" title="Показати зони кліку (H)">Зони</button></header>
 <main><div id="stage"></div></main>
 <script>
 /*DATA*/
@@ -131,6 +131,7 @@ function show(){
     else{if(l.k==='msg')a.setAttribute('aria-label','Повідомлення: дії');gestures(a,l,s,img);if(l.k==='row'&&SWIPE[id])a.row=l.r}
     return a}));
   $('pick').value=id;
+  $('states').hidden=!s.states.length; $('states').replaceChildren(new Option('Стани…',''),...s.states.map(k=>new Option(SCREENS[k].name,k)));
   if(shown&&shown!==id){
     const sheetLike=SCREENS[id].links.some(l=>l.to==='back'&&l.r[2]===390);
     anim(img,sheetLike?[{transform:'translateY(40%)',opacity:.4},{}]:[{transform:`translateX(${24*dir}%)`,opacity:.3},{}]);
@@ -144,7 +145,7 @@ function go(to){
   trail.push(current()); location.hash=to;
 }
 function back(){const p=trail.pop(); if(p){dir=-1;location.hash=p}}
-$('back').onclick=back; $('home').onclick=()=>go('ONB-01'); $('pick').onchange=e=>go(e.target.value);
+$('back').onclick=back; $('home').onclick=()=>go('ONB-01'); $('pick').onchange=e=>go(e.target.value); $('states').onchange=e=>e.target.value&&go(e.target.value);
 $('palette').onchange=e=>{palette=e.target.value;show()};
 $('theme').onclick=()=>{mode=dark()?'light':'dark';show()};
 $('reload').onclick=()=>location.reload();

@@ -45,7 +45,7 @@ The [DESIGN.md](DESIGN.md) spine owns visual identity, including the selected pr
 | Calendar | Mandatory Core Personal/Shared Space events, simple recurrence/reminders, existing-VIDA-only invitations and RSVP; external calendar sync deferred | Contact card or Calendar → event in current Space by default → scoped invite/RSVP status |
 | Search | Local results from the selected Space only, with permitted App/type/resource filters | Space search → source resource only after access check |
 | Activity and sync | Pending work, replication state, conflicts, attention and errors | Status → affected resource and available next action |
-| Web Device enrollment | Static-origin trust, browser-profile storage/recovery limits and explicit equal-Device authorization | Existing trusted Device → authorize Web → same permitted Personal Space and Note; lost profile/keys → new enrollment, not inherited access |
+| Web Device enrollment | Static-origin trust, browser-profile storage/recovery limits and explicit equal-Device authorization | Existing trusted Device shows invitation → Web opens it → code typed on trusted Device → same permitted Personal Space and Note; lost profile/keys → new enrollment, not inherited access |
 | Settings and Apps | Component activation, per-user Calendar menu visibility, system-following or manual light/dark theme, Space settings, permissions, contact import, diagnostics and recovery | Explicit configuration → preview → apply |
 
 ### Approved navigation model; exact sizes and breakpoints awaiting prototype
@@ -179,6 +179,10 @@ List and Board are two views of the same Task ID and local commit, not copies. A
 
 Discovering, downloading and activating an AppPackage are separate steps. Activation shows its target Space, enabled dependencies and compatibility result. A package never obtains access to another Space from its publisher identity. Compatible automatic updates should identify what changed; an incompatible package affects only its AppInstance and gives a clear update action. iOS shows only packages that fit the approved declarative Release-1 capability profile.
 
+### Device enrollment
+
+The trusted Device always shows the invitation; the new one opens it. Trusted: invitation (QR, file, text, 5-minute single use) → type the code from the new Device → confirm Persona, Device, scope and «Пристрій у ваших руках?» → «Додано пристрій. Це ви?» on every Device with one-step revoke. New: open invitation → show 6-digit code → wait for approval. Wrong code, expiry or reuse grants nothing and offers a new invitation. Image, file and text invitations carry a stronger warning. Screens NAV-04, NAV-05, NAV-10–NAV-14, WEB-01, WEB-03.
+
 ## State Patterns
 
 | User-visible state | Trigger | What the person can do |
@@ -261,8 +265,8 @@ Keyboard focus, screen-reader name, enlarged text and reduced-motion treatment a
 ### UJ-1 — Олена налаштовує VIDA
 
 1. On first launch Олена creates an autonomous Persona and chooses visible Profile fields; the app explains that this Persona is independent of other accounts.
-2. VIDA creates her Personal Space. Олена chooses Messenger and Notes; Project remains available for later activation.
-3. Олена separately stores the recovery secret and encrypted bundle, then confirms that she did so; VIDA does not claim to verify those external copies. She then chooses whether to connect system contacts. Import preview is the default; declining optional contact permission does not block setup.
+2. VIDA stages her Personal Space. Олена separately stores the recovery secret and encrypted bundle, then confirms that she did so; VIDA does not claim to verify those external copies.
+3. Only after that confirmation she chooses Messenger and Notes; Project remains available for later activation. She then chooses whether to connect system contacts. Import preview is the default; declining optional contact permission does not block setup.
 4. On a supported Android Device, she sees the optional per-device high-availability mode. The screen explains ordinary wake/reconnect behavior versus more battery use and a possible persistent system notification; neither promises continuous Online. She can decline now or disable the mode later in Settings without losing locally saved work. This choice never applies to another Persona or Device by implication.
 5. She writes a note and sees “Збережено локально”. **Climax:** after app restart, the note reopens without a server.
 
@@ -284,7 +288,7 @@ Keyboard focus, screen-reader name, enlarged text and reduced-motion treatment a
 
 1. Олена creates a Persona and one plain-text Note on Android. The Note has a stable Resource ID; the richer Notes App will later extend this same record rather than import or copy it.
 2. She opens the static Web client. Before pairing, VIDA identifies the Web origin as a code-delivery trust boundary and explains that browser-profile data can be cleared or evicted. Web does not silently inherit Android's keys or Device grant.
-3. From an already trusted Device, she explicitly authorizes this browser profile as an equal Device. Only permitted Personal Space data appears; “Синхронізовано” requires an application-level receipt from an independent durable replica, not a relay/connection acknowledgement.
+3. On the trusted Android Device she creates an invitation, opens it in Web, types the 6-digit code from Web on Android and confirms this browser profile as an equal Device. Only permitted Personal Space data appears; “Синхронізовано” requires an application-level receipt from an independent durable replica, not a relay/connection acknowledgement.
 4. She edits the Note in Web without a connection. Only after a durable browser write does it say “Збережено локально”. She closes and reopens the cached Web client offline and sees the Note and pending change; this cold reopen is available only if the complete shell/JS/Wasm and local data remain present.
 5. On reconnect, Web first attempts a verified direct peer path to Android; if unavailable, it uses VIDA-operated encrypted Iroh relay fallback for the same operations. **Climax:** both Devices show the same Note ID and converged content, or an explicit preserved Conflict if incompatible edits were concurrent. The UI progresses from local save through synchronization to proven synchronized receipt; only loss of both available paths leaves work pending. A transport switch does not duplicate a Note or count as a receipt.
 6. If browser quota prevents a write, VIDA states that the draft was not saved and offers a recovery action. If the profile or keys are lost, the old grant is not transferred to a fresh profile: Олена re-enrolls from a trusted Device or recovery path and can revoke the old grant. The UI does not promise recovery of bytes that existed only in the lost profile.

@@ -271,7 +271,6 @@ So that I can later prove control of my Persona after losing a Device.
 **Then** the old kit remains valid until the signed controller transition commits; a restart before that commit resumes the pending rotation without blocking ordinary edits
 **And** after the commit the old kit cannot grant new shared-accepted recovery authority to peers that have verified the current controller history; an isolated stale peer may only create a provisional local branch until reconciliation. Suspected compromise uses a separate urgent-revocation flow; commit atomicity, epoch binding and distribution proofs remain `OQ-0022/0024`.
 
-**Additional approved acceptance, 2026-09-29:**
 - **Given** I opt into scheduled encrypted resource backup for this Persona on a configured Device and choose a destination, **when** the schedule runs or fails, **then** the secret is not automatically uploaded, manual backup remains available, failure is visible and local edits continue.
 - **Given** no verified independent off-Device copy exists or its verified frontier lags my local edits, **when** I open Persona recovery settings, **then** a persistent nonmodal risk indicator explains the gap; no modal appears after every Note edit.
 - **Given** a newer resource snapshot passed verification, **when** VIDA marks it current, **then** the previous verified snapshot remains until a separate explicit cleanup action; a revoked recovery kit does not regain authority.
@@ -358,7 +357,6 @@ So that I can regain control of the same Persona without a server account.
 **Then** both local branches remain provisional and their data are preserved until I review both and explicitly choose the outcome
 **And** no Device-clock winner or unverified claim of shared authority is shown; the exact reconciliation proof remains an `OQ-0022/0024` production gate.
 
-**Additional approved acceptance, 2026-09-29:**
 - **Given** the first data-bearing backup or a rotated kit, **when** the release conformance suite runs, **then** automated fresh-profile restoration must pass before release; a user's guided restore is optional, and their untested copy is not called test-restored.
 - **Given** a postcommit fresh-profile test fails, **when** I inspect recovery, **then** I see critical risk and may repair via a currently trusted Device without silently reactivating the revoked kit; if none exists, VIDA explains the recovery limit. Repair proof remains `OQ-0024`.
 - **Given** a bundle requires a version this client does not support, **when** I import it, **then** VIDA preserves the file unchanged, refuses partial activation, requests update and keeps unrelated functions usable.
@@ -397,29 +395,24 @@ So that I can use the same Persona on a second equal Device without a hosted acc
 **Acceptance Criteria:**
 
 **Given** my Persona is active on a trusted Android Device and I open the static Web client
-**When** Web requests enrollment
-**Then** VIDA shows the Web origin, requested Persona/scope and browser-profile storage risk before approval
-**And** the request does not itself expose private Personal Space data.
+**When** I create an invitation on Android and open it in Web (camera, image, file or text)
+**Then** Web shows its origin and browser-profile storage risk and a 6-digit verification code
+**And** nothing exposes private Personal Space data before approval.
 
-**Given** I review that request on Android
-**When** I explicitly approve it
+**Given** Web shows the verification code
+**When** I type it on Android and confirm the Web Device, Persona and scope
 **Then** Core issues a signed DeviceGrant for Web's distinct Device ID and keys within the approved Persona/scope
-**And** Android and Web show the new Device without assigning priority to either platform.
+**And** every Device of the Persona is notified and can revoke the new one in one step.
 
 **Given** Web has been authorized but has not applied the Note from an independent replica
 **When** it shows its connection and content state
 **Then** it identifies the Persona and shows synchronization as pending where applicable
 **And** it does not label the Note “Синхронізовано” merely because enrollment or transport succeeded.
 
-**Given** I cancel the request or its authorization is invalid or replayed
+**Given** the code is wrong, the invitation expired or was already used, or I cancel
 **When** Web attempts to enter the Personal Space
-**Then** no valid DeviceGrant or private data access is conferred
+**Then** no DeviceGrant or private data access is conferred and a new invitation is required
 **And** hidden Space names and Note content are not disclosed.
-
-**Given** the Web enrollment invitation was copied, expired or already consumed
-**When** another browser profile presents it
-**Then** it cannot silently inherit the approved Web Device's grant
-**And** the trusted Android Device must explicitly approve a fresh request bound to that browser's new Device key.
 
 **Given** the authorized browser profile loses its keys
 **When** I open a fresh browser profile
@@ -431,7 +424,7 @@ So that I can use the same Persona on a second equal Device without a hosted acc
 **Then** both Personas may coexist with independent logical Device IDs, keys and scoped grants
 **And** neither approval expands the other Persona's or Space's access.
 
-**Additional approved acceptance, 2026-09-29:** **Given** one logical Device/key of my Persona has separately valid Personal and Project Space grants, **when** both grants reconcile or one is revoked, **then** access is the union of only currently granted scopes; revoking one leaves the other unchanged. Wire/merge proof remains `OQ-0022`.
+**Given** one logical Device/key of my Persona has separately valid Personal and Project Space grants, **when** both grants reconcile or one is revoked, **then** access is the union of only currently granted scopes; revoking one leaves the other unchanged. Wire/merge proof remains `OQ-0022`.
 
 ### Story 2.2: Synchronize the first Note directly between Android and Web
 
@@ -690,7 +683,7 @@ So that I do not mistake a connection for a completed synchronization.
 **Then** only currently proven reachable Devices count as online; the owner may see that Device reconnecting, while other viewers do not see its internal reconnect attempt
 **And** the count never aggregates another Persona, bot or ServicePrincipal or exposes raw Device IDs. Expiry timings follow a measured platform profile, not an invented constant; receipt/presence/privacy fixtures prove FR-23 and UX-DR-7.
 
-**Additional approved acceptance, 2026-09-29:** **Given** two authorized browser profiles share one physical host, **when** the second durably applies a Note and issues an application receipt, **then** VIDA may show the copy in details but does not label the Note «Синхронізовано» under the default independent-replica rule or claim off-Device recoverability from that receipt alone. Independent-host proof remains a conformance gate.
+**Given** two authorized browser profiles share one physical host, **when** the second durably applies a Note and issues an application receipt, **then** VIDA may show the copy in details but does not label the Note «Синхронізовано» under the default independent-replica rule or claim off-Device recoverability from that receipt alone. Independent-host proof remains a conformance gate.
 
 ### Story 2.12: Recover trust after a Web Device or static origin is compromised
 
@@ -720,7 +713,7 @@ So that its old grant cannot authorize future synchronization.
 **Then** it suspends that Web Device's new protected reads, writes, key distribution and accepted operations until I explicitly resolve the conflict on an unaffected verified Device
 **And** the decision references both branches without implying that previously copied plaintext was erased.
 
-**Additional approved acceptance, 2026-09-29:** **Given** Web holds the sole unsynchronized edit, **when** I voluntarily unlink it, **then** VIDA warns and offers synchronization or encrypted export before proceeding. **Given** urgent compromise revocation, **when** I revoke that Web Device, **then** revocation is not delayed by the export flow and any resulting local loss is explained.
+**Given** Web holds the sole unsynchronized edit, **when** I voluntarily unlink it, **then** VIDA warns and offers synchronization or encrypted export before proceeding. **Given** urgent compromise revocation, **when** I revoke that Web Device, **then** revocation is not delayed by the export flow and any resulting local loss is explained.
 
 ### Story 2.13: Toggle Tor routing for an Android Persona
 
@@ -763,10 +756,18 @@ So that it can receive a distinct authorized DeviceGrant without confusing a con
 
 **Acceptance Criteria:**
 
-**Given** I open an enrollment invitation on the new Android Device through any supported representation
-**When** the trusted existing Device verifies the new Device key, Persona, intent, freshness and my explicit confirmation
-**Then** it issues one signed DeviceGrant for that Device and the new Device may join the Persona under equal-device rules
-**And** the short-lived, single-use invitation binds that Device key; a copied, expired, mismatched or replayed invitation cannot silently enroll another Device.
+**Given** I create an invitation on the trusted existing Device and open it on the new Android Device as a scanned QR, imported image/file or pasted text
+**When** the new Device commits its key and shows the 6-digit code, and I type that code on the trusted Device and confirm Persona, Device and scope
+**Then** one signed DeviceGrant is issued and the new Device joins the Persona under equal-device rules
+**And** every Device of the Persona is notified and can revoke the new one in one step; no recovery material or private keys are transferred.
+
+**Given** the code is wrong, the invitation is older than 5 minutes, or a second key tries to use it
+**When** the trusted Device verifies it
+**Then** no grant is issued, the invitation is cancelled and the failure is shown.
+
+**Given** the Persona is anonymous or Tor routing is enabled
+**When** an invitation is created
+**Then** it contains no IP addresses.
 
 **Given** I instead scan/import/paste a contact locator
 **When** VIDA parses its typed payload
@@ -781,7 +782,7 @@ So that it can receive a distinct authorized DeviceGrant without confusing a con
 **Then** both valid compatible grants are accepted without a priority for either existing Device
 **And** neither new Device is accepted solely because it presented a copied invitation.
 
-**Additional approved acceptance, 2026-09-29:** **Given** another Android Device/key of my Persona is separately authorized for Personal and Project Space, **when** both grants reconcile or one is revoked, **then** the Device receives only the union of current scopes, without revoking or expanding the other grant. Exact merge proof remains `OQ-0022`.
+**Given** another Android Device/key of my Persona is separately authorized for Personal and Project Space, **when** both grants reconcile or one is revoked, **then** the Device receives only the union of current scopes, without revoking or expanding the other grant. Exact merge proof remains `OQ-0022`.
 
 ### Story 2.15: Synchronize a simple Note over Tor between Android Devices
 

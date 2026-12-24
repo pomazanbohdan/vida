@@ -45,6 +45,7 @@ A new user must reach useful private, local-first work without registering with 
 - Autonomous setup cannot require a federated node; new-Persona and restore flows must remain distinct, with no automatic cross-Persona data linkage.
 - The `setup_pending` Persona and Space keep their stable IDs after interruption; only durable recovery confirmation activates them and permits protected work. This strict gate is VIDA product policy, not a requirement inferred from reference apps or OWASP.
 - A provisioned `AppInstance` is not activated, visible or granted resource access merely because its package ships with VIDA. First-run activation is scoped to the Personal Space.
+- First-run order: Profile → save and confirm recovery material → choose bundled Apps → optional Contacts and Android availability. Apps are not offered for activation before durable recovery confirmation.
 - Recovery handling follows the [Persona recovery contract](../spec-vida-persona-recovery/SPEC.md); key/bundle format and production proof remain `OQ-0024`, not a choice made by onboarding.
 - Contacts connector and Android high-availability permissions are optional. iOS suspension or push reachability must not be represented as an active Online connection.
 - A personal Project remains in Personal Space; inviting a team requires an explicit separate Shared Space, while sharing a Note/Section can be resource-scoped without sharing the Space.
