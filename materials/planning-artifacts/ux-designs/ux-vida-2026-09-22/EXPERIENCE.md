@@ -181,7 +181,7 @@ Discovering, downloading and activating an AppPackage are separate steps. Activa
 
 ### Recovery material step
 
-One step: password twice, then “Save recovery file” opens the system save. Fields are masked with a temporary “show” action a character counter (“N of 15” until the minimum) and a strength indicator; a weak password is explained inline. After a verified save, one explicit confirmation (file kept off this device, password known) enables “Continue”; offering to keep the password in the system password manager is optional. The whole step can be postponed after a loss warning, leaving a reminder on the home screen and in Recovery settings.
+One step: password twice, then “Save recovery file” opens the system save. Fields are masked with a temporary “show” action a character counter (“N of 15” until the minimum) and a strength indicator; a weak password is explained inline. After a verified save, one explicit checkbox (file kept off this device, password known) sits right above “Continue”; tapping “Continue” without it explains what is missing instead of being disabled; offering to keep the password in the system password manager is optional. The whole step can be postponed after a loss warning, leaving a reminder on the home screen and in Recovery settings.
 
 ### Device enrollment
 
@@ -330,3 +330,9 @@ Keyboard focus, screen-reader name, enlarged text and reduced-motion treatment a
 4. OQ-2 may alter how mandatory live cursors/selections are implemented, not whether they ship; OQ-3 may alter incoming-call UI details without changing the approved journey.
 5. The per-surface state walk above covers the approved Release-1 behavior at contract level. Its exact layouts, accessible control order and platform-specific cold-load presentations still require prototype review before UX finalization.
 6. The Web first-slice behavior in UJ-2W reconciles this spine with ADR-0021 and Epics 1–2. Exact Web layout, browser storage/key mechanism, supported-browser matrix and cached-shell implementation remain prototype/conformance decisions; they do not reduce Web's full Release-1 scope.
+
+## Controls, choices and sync reasons
+
+- Every visible control responds. A switch, checkbox or radio changes its own state in place unless the choice has consequences.
+- A choice with consequences (system permission, waiting, data exposure) opens the next step with its actions: confirm, system prompt, refused state with retry and a way back. The setting counts as on only after that step succeeds; otherwise the previous value stays.
+- A “saved locally” message names why it is not synced yet: offline, no other device linked, or linked devices unreachable. It never contradicts the connection indicator (REQ-FINALITY-013).

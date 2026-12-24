@@ -113,11 +113,16 @@ function gestures(a,l,s,img){
   a.onclick=e=>{e.preventDefault(); if(drag||held){drag=held=false;return} msg?messageSheet(a,l,s):go(l.to)};
 }
 // ONB-04 показує, що вже зроблено: прапорці ставлять переходи set:/mark:
-let done={};
+let done={}, flipped={};
+function toggle(id,s,i){
+  const g=s.tg[i]
+  if(g.kind==='radio') s.tg.forEach((o,n)=>{if(o.g===g.g&&o.kind==='radio') flipped[id+':'+n]=(n===i)!==o.on})
+  else flipped[id+':'+i]=!flipped[id+':'+i]
+}
 function variant(id){
-  if(id==='ONB-01'||id==='ONB-02') done={};
+  if(id==='ONB-01'||id==='ONB-02') done={}, flipped={};
   if(id==='NAV-06') return done.postponed&&!done.confirmed?'NAV-24':id;
-  if(id!=='ONB-04'&&!(id==='ONB-27'&&(done.package||done.failed))) return id;
+  if(id!=='ONB-04'&&!((id==='ONB-28'||id==='ONB-26')&&done.confirmed)&&!(id==='ONB-27'&&(done.package||done.failed))) return id;
   return done.confirmed?'ONB-22':done.package?'ONB-26':done.failed?'ONB-23':id;
 }
 function show(){
@@ -129,7 +134,11 @@ function show(){
   const holder=document.createElement('div'); holder.innerHTML=s.svg;
   const img=holder.firstElementChild; img.setAttribute('role','img'); img.setAttribute('aria-label',s.name);
   $('palette').value=palette; store.mode=mode; store.palette=palette;
-  st.replaceChildren(img,...s.links.map(l=>{
+  const flips=(s.tg||[]).flatMap((g,i)=>{ if(!flipped[id+':'+i]) return []
+    const d=document.createElement('div'); d.innerHTML=g.svg; const [x,y,w,h]=g.r; d.setAttribute('aria-hidden','true')
+    Object.assign(d.style,{position:'absolute',pointerEvents:'none',left:x/s.w*100+'%',top:y/s.h*100+'%',width:w/s.w*100+'%',height:h/s.h*100+'%'})
+    Object.assign(d.firstElementChild.style,{width:'100%',height:'100%',display:'block'}); return [d]})
+  st.replaceChildren(img,...flips,...s.links.map(l=>{
     const a=document.createElement('a'),[x,y,w,h]=l.r; a.href='#'+id; a.setAttribute('aria-label',l.to==='back'?'Назад':SCREENS[l.to]?.name??l.to);
     Object.assign(a.style,{left:x/s.w*100+'%',top:y/s.h*100+'%',width:w/s.w*100+'%',height:h/s.h*100+'%'});
     if(l.to==='more'){a.setAttribute('aria-label','Дії з рядком');a.setAttribute('aria-haspopup','menu');
@@ -137,6 +146,10 @@ function show(){
         const row=[...$('stage').querySelectorAll('a')].find(o=>o.row&&x>=o.row[0]&&x<=o.row[0]+o.row[2]&&y>=o.row[1]&&y<=o.row[1]+o.row[3]); row?.menu()}}
     else if(l.to.startsWith('sheet:')){a.setAttribute('aria-label','Створити');a.onclick=e=>{e.preventDefault();createSheet(l.to.slice(6))}}
     else{if(l.k==='msg')a.setAttribute('aria-label','Повідомлення: дії');gestures(a,l,s,img);if(l.k==='row'&&SWIPE[id])a.row=l.r}
+    const g=s.tg?.[l.t]
+    if(g){const on=g.on!==!!flipped[id+':'+l.t]; a.setAttribute('role',g.kind); a.setAttribute('aria-checked',on); a.setAttribute('aria-label',g.l)
+      // вибір, що веде на інший екран (set:/mark:/ID), показує той екран; решта перемикається на місці
+      if(l.to==='toggle'||/^(theme|palette):/.test(l.to)) a.onclick=e=>{e.preventDefault(); toggle(id,s,l.t); if(l.to!=='toggle') go(l.to); else show()}}
     return a}));
   $('pick').value=id;
   $('states').hidden=!s.states.length; $('states').replaceChildren(new Option('Стани…',''),...s.states.map(k=>new Option(SCREENS[k].name,k)));
@@ -148,10 +161,12 @@ function show(){
 }
 function go(to){
   if(to==='back') return back();
+  if(to==='CON-01'&&current()==='CON-03'&&trail.at(-1)==='ONB-05') to='ONB-06'; // імпорт під час першого запуску
   if(to.startsWith('set:')){done[to.slice(4)]=1; if(to==='set:package') delete done.failed;
     if(to==='set:postponed') return go('ONB-03');
     return back()}
   if(to.startsWith('mark:')){done[to.slice(5)]=1; return show()}
+  if(to.startsWith('unmark:')){delete done[to.slice(7)]; return current()==='ONB-22'?go('ONB-26'):show()}
   if(to.startsWith('theme:')){mode=to.slice(6);return show()}
   if(to.startsWith('palette:')){palette=to.slice(8);return show()}
   trail.push(current()); location.hash=to;

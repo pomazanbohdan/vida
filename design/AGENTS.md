@@ -61,6 +61,9 @@
 | Рядок людини, чату | Аватар з ініціалами 46, назва й підрядок, час і лічильник; у списку чатів праворуч «⋯» (`More`) | `ShadItem/Avatar` | `ShadItem` + `ShadAvatar` | fig | концепт |
 | Рядок дії, ресурсу | Значок на тонованій плитці 40, праворуч шеврон чи дія | `ShadItem/Tile` | `ShadItem` | fig | [Drive M3E](https://9to5google.com/2025/08/16/google-drive-material-3-expressive/) |
 | Рядок з керуванням | Перемикач, прапорець, радіо праворуч | `ShadItem/Switch`, `Checkbox`, `Radio` (`On`/`Off`) | `ShadSwitch`, `ShadCheckbox`, `ShadRadio` | fig | — |
+| Вибір із наслідками | Радіо чи перемикач веде на крок із діями: підтвердити, системне вікно, відмова з повтором і виходом; увімкнено лише після успіху (`ONB-29`–`ONB-31`, `SET-33`–`SET-36`) | `ShadItem/Radio` + `ShadButton` | `ShadRadio`, `ShadButton` | fig | `EXPERIENCE.md` |
+| Головна кнопка з умовою | Не вимикати: натискання пояснює, чого бракує; прапорець одразу над кнопкою (`ONB-26`, `ONB-28`) | `ShadItem/Checkbox`, `ShadAlert` | `ShadCheckbox`, `ShadButton` | fig | `ui-ux-pro-max`, домен ux |
+| Стан синхронізації | «Збережено локально» з причиною: офлайн / немає інших пристроїв / вони не в мережі; не суперечить шапці; дія «Під’єднати» чи «Мої пристрої» (`NOTE-03`, `NOTE-10`–`NOTE-12`) | `ShadAlert` | `ShadAlert` | fig | `REQ-FINALITY-013` |
 | Шапка | Без рамки, на фоні, великий заголовок 28; Persona, Space, стан зʼєднання | `Header` | `SliverAppBar` (Stac) | fig | `EXPERIENCE.md` |
 | Нижня навігація | Плаваюча пігулка: Чати, Нотатки, Проєкти, Ще | `Bottom nav` | власний віджет | fig | [Apple](https://developer.apple.com/videos/play/wwdc2025/356/), [Linear](https://linear.app/changelog/2025-10-16-mobile-app-redesign) |
 | Створення | Кнопка «+» поруч із навігацією; меню зі створенням, контекстне першим | `ShadFab` у фреймі `Dock` | `FloatingActionButton` (Stac) + `ShadSheet` | fig, меню — прототип | Todoist, Things ([огляд](https://theappaudit.com/notion-vs-todoist-vs-things-3)) |
@@ -101,6 +104,7 @@
 
 ## Прототип
 - Перезібрати після змін: `python tools/build.py` з `prototypes/` ([деталі](prototypes/README.md)).
+- Кожен перемикач, прапорець і радіо реагує: збірка сама експортує другий стан рядка `ShadItem/Switch|Checkbox|Radio`. Тому керування малювати лише цими компонентами (не значком «вибрано»). Якщо вибір веде на інший екран, задати маршрут за підписом рядка.
 - Переходи в `.fig` не зберігаються: вони в `tools/routes.py`. Після зміни підписів чи екранів оновити маршрути; `build.py` падає на зламаному маршруті.
 - `index.html` руками не правити. Він має лишатися одним самодостатнім файлом: переглядачі в пісочниці не вантажать сусідні файли й забороняють `sessionStorage`.
 - Кроки збірки виконувати в одному запуску `openpencil`, не окремо на кожен екран.

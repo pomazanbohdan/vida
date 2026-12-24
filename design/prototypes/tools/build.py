@@ -15,15 +15,17 @@ result = json.loads(run.stdout)
 screens = result["screens"]
 tokens = {hexa.upper(): name for name, hexa in result["tokens"]}
 palettes = json.load(open(out.parent / "system" / "palettes.json", encoding="utf-8"))
+def clean(svg, who):
+    svg = svg[svg.index("<svg"):]
+    for hexa, name in tokens.items():
+        svg = re.sub(f'"{hexa}"', f'"var(--{name})"', svg, flags=re.I)
+    assert not re.search('"#01[0-9A-F]{2}03"', svg, re.I), f"unmapped color in {who}"
+    return svg
 ids = {s["id"] for s in screens}
 data, used = {}, set()
 for s in screens:
     sid = s["id"]
-    svg = result["svg"][sid]
-    svg = svg[svg.index("<svg"):]
-    for hexa, name in tokens.items():
-        svg = re.sub(f'"{hexa}"', f'"var(--{name})"', svg, flags=re.I)
-    assert not re.search('"#01[0-9A-F]{2}03"', svg, re.I), f"unmapped color in {sid}"
+    svg = clean(result["svg"][sid], sid)
     links = []
     s["hs"].sort(key=lambda h: h["k"] != "msg")  # повідомлення під посиланнями всередині нього
     desktop = sid.startswith(("WIN", "WEB-02"))
@@ -36,14 +38,18 @@ for s in screens:
         if k == "more": t = "more"
         if not t and k == "nav": t = (DESKTOP_NAV if desktop else GLOBAL_NAV).get(l)
         if not t and not (desktop and k == "icon"): t = GLOBAL.get(l)
-        if t and t != sid: links.append({"r": h["r"], "to": t, "k": k})
+        i = next((n for n, g in enumerate(s["tg"]) if g["l"] == l), None) if k == "row" else None
+        if i is not None and not t: t = "toggle"
+        if t and t != sid: links.append({"r": h["r"], "to": t, "k": k, **({} if i is None else {"t": i})})
     if sid in ("MSG-01", "NOTE-01", "PRJ-01"):
         links.append({"r": [12, 26, 44, 44], "to": "NAV-01"})
     if sid in SHEETS:
         links.append({"r": [0, 0, 390, 280], "to": "back"})
-    data[sid] = {"name": s["name"], "page": s["page"], "w": s["w"], "h": s["h"], "links": links, "states": STATES.get(sid, []), "svg": svg}
+    data[sid] = {"name": s["name"], "page": s["page"], "w": s["w"], "h": s["h"], "links": links, "states": STATES.get(sid, []), "svg": svg,
+        # префікс id: вбудовані SVG не мають ділити clipPath з основним екраном
+        "tg": [{**g, "svg": re.sub(r'(id="|url\(#|href="#)', rf'\g<1>t{n}-', clean(result["svg"]["alt " + g["alt"]], sid))} for n, g in enumerate(s["tg"])]}
 bad = [(a, b, c) for a, m in ROUTES.items() for b, c in m.items()
-       if (c not in ids and c != "back" and not c.startswith(("theme:", "palette:", "set:", "mark:"))) or (a, b) not in used]
+       if (c not in ids and c != "back" and not c.startswith(("theme:", "palette:", "set:", "mark:", "unmark:"))) or (a, b) not in used]
 bad += [(a, "STATES", c) for a, m in STATES.items() for c in [a, *m] if c not in ids]
 assert not bad, f"routes without a hotspot or with unknown target: {bad}"
 seen, todo = set(), ["ONB-01"]
@@ -72,4 +78,4 @@ rows += [f"| {i} | {data[i]['name'].split(' ', 1)[-1]} | {data[i]['page']} | {',
 (out.parent / "coverage" / "screens.md").write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
 print("screens", len(data), "links", sum(len(v["links"]) for v in data.values()), "reachable", len(seen))
 print("unreachable", sorted(ids - seen))
-print("dead ends", sorted(k for k, v in data.items() if not v["links"]))
+print("dead ends", sorted(k for k, v in data.items() if not any(l["to"] != "toggle" for l in v["links"])))

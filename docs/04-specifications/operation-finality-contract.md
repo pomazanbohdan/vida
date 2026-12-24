@@ -65,6 +65,7 @@ source_refs:
 | REQ-FINALITY-010 | External effect `MUST` мати stable idempotency key і окремий receipt/status. Якщо API не підтримує lookup або безпечний retry, невідомий результат `MUST` лишатися `effect.unknown`. |
 | REQ-FINALITY-011 | Evidence receipt `MUST` бути ідемпотентним, перевіряти чинний protocol/version/signature domain і fail closed для невідомих mandatory fields або invalid bindings. |
 | REQ-FINALITY-012 | Поява пізньої authority-accepted incomparable branch `MAY` повторно відкрити Conflict; UI `MUST NOT` обіцяти «остаточно для всіх назавжди». |
+| REQ-FINALITY-013 | Доки operation лишається `Saved locally`, UI `MUST` називати чинну причину: (а) пристрій офлайн; (б) інших пристроїв або replica ще не під'єднано; (в) під'єднані пристрої недосяжні. Причина `MUST NOT` суперечити показаному стану з'єднання. Для (б) `MUST` пропонуватися під'єднання пристрою, для (в) — перегляд своїх пристроїв. Це обчислюваний поточний view, не evidence; локальна робота не блокується. |
 
 ## Data and state model
 
