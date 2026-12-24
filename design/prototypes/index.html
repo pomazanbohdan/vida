@@ -1,0 +1,45 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VIDA · клікабельний прототип</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.4 system-ui,sans-serif;background:#d9d5d1;color:#24262a;height:100vh;display:flex;flex-direction:column}
+body.dark{background:#0d0e10;color:#edebe8}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px}
+button,select{font:inherit;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #8886;background:#fff;color:#24262a;cursor:pointer}
+main{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;padding:8px}
+#stage{position:relative;box-shadow:0 8px 32px #0004}#stage img{width:100%;height:100%;display:block}
+#stage a{position:absolute;border-radius:8px}#stage a:hover,#stage a:focus-visible{outline:2px solid #e08a69;background:#e08a6922}
+.hints #stage a{outline:2px dashed #d0532f;background:#d0532f1f}
+</style></head><body>
+<header><button id="back">← Назад</button><button id="home">На початок</button><select id="pick" aria-label="Екран"></select><button id="theme">Тема</button><button id="hint">Показати зони (H)</button></header>
+<main><div id="stage"></div></main>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id), media=matchMedia('(prefers-color-scheme: dark)');
+let mode='auto', trail=[];
+const dark=()=>mode==='dark'||(mode==='auto'&&media.matches);
+const current=()=>SCREENS[location.hash.slice(1)]?location.hash.slice(1):'ONB-01';
+const groups={};
+for(const [id,s] of Object.entries(SCREENS)){let g=groups[s.page];if(!g){g=groups[s.page]=document.createElement('optgroup');g.label=s.page;$('pick').append(g)}g.append(new Option(s.name,id))}
+function show(){
+  const id=current(), s=SCREENS[id], box=document.querySelector('main');
+  const k=Math.min((box.clientWidth-16)/s.w,(box.clientHeight-16)/s.h,1), st=$('stage');
+  st.style.width=s.w*k+'px'; st.style.height=s.h*k+'px';
+  document.body.classList.toggle('dark',dark());
+  const img=new Image(); img.src=`img/${dark()?'dark':'light'}/${id}.png`; img.alt=s.name;
+  st.replaceChildren(img,...s.links.map(l=>{
+    const a=document.createElement('a'),[x,y,w,h]=l.r; a.href='#'+id; a.setAttribute('aria-label',l.to==='back'?'Назад':SCREENS[l.to]?.name??'Тема');
+    Object.assign(a.style,{left:x/s.w*100+'%',top:y/s.h*100+'%',width:w/s.w*100+'%',height:h/s.h*100+'%'});
+    a.onclick=e=>{e.preventDefault();go(l.to)}; return a}));
+  $('pick').value=id;
+}
+function go(to){
+  if(to==='back') return back();
+  if(to.startsWith('theme:')){mode=to.slice(6);return show()}
+  trail.push(current()); location.hash=to;
+}
+function back(){const p=trail.pop(); if(p) location.hash=p}
+$('back').onclick=back; $('home').onclick=()=>go('ONB-01'); $('pick').onchange=e=>go(e.target.value);
+$('theme').onclick=()=>{mode=dark()?'light':'dark';show()};
+$('hint').onclick=()=>document.body.classList.toggle('hints');
+addEventListener('keydown',e=>{if(e.key==='h'||e.key==='H')$('hint').click();if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();back()}});
+addEventListener('hashchange',show); addEventListener('resize',show); media.addEventListener('change',show); show();
+</script></body></html>
