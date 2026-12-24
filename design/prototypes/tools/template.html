@@ -23,6 +23,7 @@ main{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;
 .sheet i{display:block;width:36px;height:4px;border-radius:2px;background:var(--border);margin:0 auto 10px}
 .sheet button{display:block;width:100%;height:48px;border:0;border-radius:14px;background:none;color:inherit;text-align:left;padding:0 14px}
 .sheet button:hover,.sheet button:focus-visible{background:var(--muted)}
+.sheet h2{font-size:13px;font-weight:600;color:var(--mutedForeground);margin:0 14px 4px}
 .sheet p{display:flex;gap:4px;margin:0 0 6px}.sheet p button{flex:1;text-align:center;font-size:22px;padding:0;background:var(--muted);border-radius:24px}
 .react{position:absolute;pointer-events:none;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:12px;padding:1px 8px;font-size:13px}
 .toast{position:absolute;left:12px;right:12px;bottom:92px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--foreground);color:var(--background);border-radius:16px;padding:6px 8px 6px 16px;min-height:48px;font:13px Geist,system-ui}
@@ -43,7 +44,7 @@ const current=()=>SCREENS[location.hash.slice(1)]?location.hash.slice(1):'ONB-01
 const groups={};
 for(const [id,s] of Object.entries(SCREENS)){let g=groups[s.page];if(!g){g=groups[s.page]=document.createElement('optgroup');g.label=s.page;$('pick').append(g)}g.append(new Option(s.name,id))}
 // жести: [свайп праворуч, свайп ліворуч]
-const SWIPE={'MSG-01':['Закріплено','В архів'],'NOTE-01':['Закріплено','Видалено'],'PRJ-02':['Готово','Відкладено'],'FILE-01':['Доступно офлайн','Видалено'],'NAV-07':['Прочитано','Прибрано']};
+const SWIPE={'MSG-01':[['Закріпити','Закріплено'],['Архівувати','В архів']],'NOTE-01':[['Закріпити','Закріплено'],['Видалити','Видалено']],'PRJ-02':[['Позначити готовим','Готово'],['Відкласти','Відкладено']],'FILE-01':[['Зберегти офлайн','Доступно офлайн'],['Видалити','Видалено']],'NAV-07':[['Позначити прочитаним','Прочитано'],['Прибрати','Прибрано']]};
 const CREATE={'Повідомлення':'CON-01','Нотатка':'NOTE-03','Задача':'PRJ-05','Подія':'CAL-02','Контакт':'CON-03','Проєкт':'SPC-01','Файл':''};
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 let shown='', dir=1;
@@ -54,8 +55,9 @@ function toast(text,undo){
   if(undo){const b=document.createElement('button');b.textContent='Скасувати';b.onclick=()=>{d.remove();undo()};d.append(b)}
   $('stage').append(d); anim(d,[{transform:'translateY(12px)',opacity:0},{}],200); setTimeout(()=>d.remove(),4000);
 }
-function sheet(items,reactions){
+function sheet(items,reactions,title){
   const d=document.createElement('div'); d.className='sheet'; const box=document.createElement('div'); box.append(document.createElement('i'));
+  if(title){const h=document.createElement('h2');h.textContent=title;box.append(h)}
   const btn=(label,fn,into)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{d.remove();fn()};into.append(b)};
   if(reactions){const p=document.createElement('p');for(const r of ['👍','❤️','😂','🎉','👀'])btn(r,()=>reactions(r),p);box.append(p)}
   for(const [label,fn] of items)btn(label,fn,box);
@@ -75,6 +77,17 @@ function gestures(a,l,s,img){
   const msg=l.k==='msg', acts=l.k==='row'?SWIPE[current()]:null;
   let x0,y0,dx=0,drag=false,held=false,timer,layer,top,under;
   const drop=()=>{layer?.remove();layer=null};
+  const build=()=>{drop();
+    layer=document.createElement('div'); layer.className='sw'; layer.style.cssText=a.style.cssText;
+    under=document.createElement('b'); under.append(document.createElement('span'),document.createElement('span'));
+    top=img.cloneNode(true); top.setAttribute('viewBox',l.r.join(' ')); top.setAttribute('preserveAspectRatio','none'); top.removeAttribute('aria-label');
+    layer.append(under,top); a.before(layer)};
+  const back=()=>{anim(top,[{transform:top.style.transform},{transform:'none'}],180);top.style.transform='';const old=layer;setTimeout(()=>old.remove(),calm.matches?0:180)};
+  // прибрати рядок зі скасуванням — спільне для свайпу й меню
+  const remove=()=>{const from=top.style.transform||'none';top.style.transform='translateX(-110%)';anim(top,[{transform:from},{transform:'translateX(-110%)'}],200);
+    under.style.background='var(--muted)';under.children[0].textContent=under.children[1].textContent='';a.style.visibility='hidden';
+    toast(acts[1][1],()=>{a.style.visibility='';back()})};
+  a.menu=()=>sheet([[acts[0][0],()=>toast(acts[0][1])],[acts[1][0],()=>{build();remove()}],['Відкрити',()=>go(l.to)]],null,SCREENS[l.to]?.name);
   a.draggable=false;
   a.onpointerdown=e=>{x0=e.clientX;y0=e.clientY;dx=0;drag=held=false;
     if(msg)timer=setTimeout(()=>{held=true;messageSheet(a,l,s)},450)};
@@ -83,24 +96,19 @@ function gestures(a,l,s,img){
     if(!drag){
       if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(e.clientY-y0))return;
       clearTimeout(timer); if(!acts&&!msg)return;
-      drag=true; a.setPointerCapture(e.pointerId); drop();
-      layer=document.createElement('div'); layer.className='sw'; layer.style.cssText=a.style.cssText;
-      under=document.createElement('b'); under.append(document.createElement('span'),document.createElement('span'));
-      top=img.cloneNode(true); top.setAttribute('viewBox',l.r.join(' ')); top.setAttribute('preserveAspectRatio','none'); top.removeAttribute('aria-label');
-      layer.append(under,top); a.before(layer);
+      drag=true; a.setPointerCapture(e.pointerId); build();
     }
     const shift=msg?Math.max(0,Math.min(dx,72)):dx;
     top.style.transform=`translateX(${shift}px)`;
     under.style.background=msg?'transparent':dx>0?'var(--primary)':'var(--destructive)';
     under.style.color=msg?'var(--foreground)':'';
-    under.children[0].textContent=dx>0?(msg?'↩':acts[0]):''; under.children[1].textContent=dx<0&&!msg?acts[1]:'';
+    under.children[0].textContent=dx>0?(msg?'↩':acts[0][1]):''; under.children[1].textContent=dx<0&&!msg?acts[1][1]:'';
   };
   a.onpointerup=a.onpointercancel=e=>{
     clearTimeout(timer); x0=undefined; if(!drag)return;
-    const far=e.type==='pointerup'&&Math.abs(dx)>(msg?48:a.offsetWidth*.33), back=()=>{anim(top,[{transform:top.style.transform},{transform:'none'}],180);top.style.transform='';setTimeout(drop,calm.matches?0:180)};
-    if(far&&!msg&&dx<0){top.style.transform='translateX(-110%)';under.style.background='var(--muted)';under.children[1].textContent='';a.style.pointerEvents='none';
-      toast(acts[1],()=>{a.style.pointerEvents='';back()})}
-    else{back(); if(far) toast(msg?'Відповідь на повідомлення':acts[0])}
+    const far=e.type==='pointerup'&&Math.abs(dx)>(msg?48:a.offsetWidth*.33);
+    if(far&&!msg&&dx<0) remove();
+    else{back(); if(far) toast(msg?'Відповідь на повідомлення':acts[0][1])}
   };
   a.onclick=e=>{e.preventDefault(); if(drag||held){drag=held=false;return} msg?messageSheet(a,l,s):go(l.to)};
 }
@@ -116,8 +124,11 @@ function show(){
   st.replaceChildren(img,...s.links.map(l=>{
     const a=document.createElement('a'),[x,y,w,h]=l.r; a.href='#'+id; a.setAttribute('aria-label',l.to==='back'?'Назад':SCREENS[l.to]?.name??l.to);
     Object.assign(a.style,{left:x/s.w*100+'%',top:y/s.h*100+'%',width:w/s.w*100+'%',height:h/s.h*100+'%'});
-    if(l.to.startsWith('sheet:')){a.setAttribute('aria-label','Створити');a.onclick=e=>{e.preventDefault();createSheet(l.to.slice(6))}}
-    else{if(l.k==='msg')a.setAttribute('aria-label','Повідомлення: дії');gestures(a,l,s,img)}
+    if(l.to==='more'){a.setAttribute('aria-label','Дії з рядком');a.setAttribute('aria-haspopup','menu');
+      a.onclick=e=>{e.preventDefault();const [x,y]=[l.r[0]+l.r[2]/2,l.r[1]+l.r[3]/2];
+        const row=[...$('stage').querySelectorAll('a')].find(o=>o.row&&x>=o.row[0]&&x<=o.row[0]+o.row[2]&&y>=o.row[1]&&y<=o.row[1]+o.row[3]); row?.menu()}}
+    else if(l.to.startsWith('sheet:')){a.setAttribute('aria-label','Створити');a.onclick=e=>{e.preventDefault();createSheet(l.to.slice(6))}}
+    else{if(l.k==='msg')a.setAttribute('aria-label','Повідомлення: дії');gestures(a,l,s,img);if(l.k==='row'&&SWIPE[id])a.row=l.r}
     return a}));
   $('pick').value=id;
   if(shown&&shown!==id){

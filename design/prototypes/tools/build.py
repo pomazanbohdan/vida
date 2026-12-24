@@ -33,6 +33,7 @@ for s in screens:
         if t: used.add((sid, l))
         if k == "fab": t = "sheet:" + l[4:]
         if k == "msg": t = "msg"
+        if k == "more": t = "more"
         if not t and k == "nav": t = (DESKTOP_NAV if desktop else GLOBAL_NAV).get(l)
         if not t and not (desktop and k == "icon"): t = GLOBAL.get(l)
         if t and t != sid: links.append({"r": h["r"], "to": t, "k": k})

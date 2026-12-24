@@ -13,7 +13,8 @@ for(const p of figma.root.children.filter(p=>/^0[1-9] /.test(p.name))){
   const icn=n=>n.mainComponent?.name.split('/')[1]?.split(' ')[0]
   const walk=n=>{
    const m=n.name
-   if(n.type==='INSTANCE'&&n.mainComponent?.name.startsWith('Icon/')){ let a=n.parent; while(a&&a!==s){ if(/^(Header|Pane header|Composer|Editor toolbar)$/.test(a.name)||/^Control /.test(a.name)){add(n,'icon',icn(n));break} a=a.parent } if(a===s&&s.name.startsWith('WIN'))add(n,'icon',icn(n)); return }
+   if(n.visible===false) return
+   if(n.type==='INSTANCE'&&n.mainComponent?.name.startsWith('Icon/')){ let a=n.parent; if(icn(n)==='ellipsis'){ for(let r=a;r&&r!==s;r=r.parent) if(r.name.startsWith('Row ')){add(n,'more','more');return} } while(a&&a!==s){ if(/^(Header|Pane header|Composer|Editor toolbar)$/.test(a.name)||/^Control /.test(a.name)){add(n,'icon',icn(n));break} a=a.parent } if(a===s&&s.name.startsWith('WIN'))add(n,'icon',icn(n)); return }
    if(m.startsWith('FAB ')) add(n,'fab',m)
    else if(n.type==='INSTANCE'&&m.startsWith('Message')&&!p.name.startsWith('09')){ if(n.children[0]) add(n.children[0],'msg','msg') }
    else if(m.startsWith('Button ')) add(n,'button',txt(n)[0])
