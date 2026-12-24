@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "penpot": {
-      "type": "http",
-      "url": "https://opc3.tailb86d.ts.net:8446/mcp/stream?userToken=${PENPOT_USER_TOKEN}"
-    }
-  }
-}
