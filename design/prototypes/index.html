@@ -152,5 +152,7 @@ $('theme').onclick=()=>{mode=dark()?'light':'dark';show()};
 $('reload').onclick=()=>location.reload();
 $('hint').onclick=()=>document.body.classList.toggle('hints');
 addEventListener('keydown',e=>{if(!e.ctrlKey&&!e.metaKey&&/^[rRкК]$/.test(e.key))location.reload();if(e.key==='h'||e.key==='H')$('hint').click();if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();back()}});
+// після перезбирання сторінка перечитується сама; з file:// fetch недоступний — тоді кнопка «Оновити»
+let stamp; setInterval(async()=>{if(document.hidden)return; try{const h=(await fetch(location.href.split('#')[0],{method:'HEAD',cache:'no-store'})).headers; const v=h.get('etag')||h.get('last-modified'); if(stamp&&v&&v!==stamp)location.reload(); stamp=stamp||v}catch{}},3000);
 addEventListener('hashchange',show); addEventListener('resize',show); media.addEventListener('change',show); show();
 </script></body></html>
