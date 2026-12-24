@@ -1,8 +1,0 @@
-{
-  "$schema": "https://pi.dev/schemas/mcp.schema.json",
-  "mcpServers": {
-    "penpot": {
-      "url": "https://opc3.tailb86d.ts.net:8446/mcp/stream?userToken=${PENPOT_USER_TOKEN}"
-    }
-  }
-}

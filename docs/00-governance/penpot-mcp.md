@@ -16,7 +16,7 @@
 | Харнес | Де | Примітки |
 |---|---|---|
 | Claude Code та сумісні | `.mcp.json` у корені (type http) | `${VAR}` підставляє сам |
-| Pi-Bolt | `.pi/mcp.json` | після `/reload` перевірити `/mcp`; якщо URL не розгорнеться — перенести запис з literal-токеном у user-level `~/.pi/agent/mcp.json` |
+| Pi-Bolt | user-level `~/.pi/agent/mcp.json` (literal-токен) | Перевірено: Pi НЕ розгортає `${…}` в URL; проєктний `.pi/mcp.json` прибрано, токен лише у user-конфізі поза репо |
 | Codex | `~/.codex/config.toml`: `[mcp_servers.penpot]`, `url = "…"` | user-level |
 | T3 Code | через `t3_mcp_server_update` | user-level |
 | Claude Desktop (stdio-only) | `bunx -y mcp-remote "https://opc3.tailb86d.ts.net:8446/mcp/stream?userToken=…"` | проксі до streamable HTTP |
