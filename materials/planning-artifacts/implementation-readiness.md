@@ -30,7 +30,7 @@ verdict: FAIL-for-production-implementation; bounded-prototypes-allowed
 | Етап спільного контракту | Мінімальний доказ | Що дозволено показати | Чого доказ **не** означає |
 |---|---|---|---|
 | Pending Persona/Space bootstrap | Повний локальний staging commit; після restart ті самі IDs | «Налаштування не завершено» | Активну Persona, захищену Note або перевірений recovery backup |
-| Активована Persona і локальна Note | Durable recovery confirmation; потім окремий durable Note/operation commit | «Збережено локально» | Наявність другої копії або доступність іншому Device |
+| Активована Persona і локальна Note | Durable створення Persona; потім окремий durable Note/operation commit (стан комплекту на це не впливає) | «Збережено локально» | Наявність другої копії або доступність іншому Device |
 | Authority acceptance | Перевірений controller/grant, causal base і політика Personal Space | Прийнятий локальний стан за визначеним frontier | Peer replication, recipient delivery або незворотний зовнішній effect |
 | Peer apply і application receipt | Незалежна authorized replica перевірила й durably applied точний operation/frontier та підписала receipt | «Синхронізовано» в оголошеному scope | Поточну наявність backup назавжди або прийняття будь-якою третьою стороною |
 | Непорівнювані несумісні acceptances | Обидва докази чинні; безпечного merge немає | Явний Conflict із дозволеними варіантами | Автоматичного winner за часом, Device ID чи порядком доставки |
@@ -44,7 +44,7 @@ verdict: FAIL-for-production-implementation; bounded-prototypes-allowed
 | Story | Вимога / продуктова обіцянка | Основний незакритий контракт або доказ | Gate |
 |---|---|---|---|
 | 1.1 | FR-1: локальна Persona/Space, pending setup, ті самі IDs після restart | OQ-0024 controller/bundle lifecycle; OQ-0036 атомарний bootstrap, захист ключів | P, D, E |
-| 1.2 | FR-3: окремо збережені secret і bundle; активація після durable confirmation | OQ-0024 формат, integrity, ротація/re-export; відрізнити підтвердження користувача від перевіреної копії | P, D, E |
+| 1.2 | FR-3: окремо збережені secret і bundle; активація після durable створення, `recovery_confirmed` після явного підтвердження | OQ-0024 формат, integrity, ротація/re-export; відрізнити підтвердження користувача від перевіреної копії | P, D, E |
 | 1.3 | FR-1 + ранній FR-22: видима проста Note, durable reopen, Persona isolation | OQ-0036 transaction/failed-write; стабільний мінімальний Resource/Note profile без demo-only моделі | P, D, E |
 | 1.4 | FR-3: повернути authority без старого Device; контент лише з доступного ciphertext | OQ-0022/24 поточний ControllerState, stale bundle, два concurrent restores, новий DeviceGrant | D, E |
 | 2.1 | FR-2 + FR-39: схвалити Web як рівнозначний Device | OQ-0022/24 grant/epoch; OQ-0035 native/Wasm boundary; origin/key binding, replay | P, D, E |

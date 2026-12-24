@@ -68,6 +68,7 @@
 | NAV-21 | Сповіщення | 02 Оболонка та ідентичність | cross-device-notifications |
 | NAV-22 | Нічого не знайдено | 02 Оболонка та ідентичність | local-search |
 | NAV-23 | Чернетка без перегляду | 02 Оболонка та ідентичність | rights-reconciliation-proof |
+| NAV-24 | Нагадування про комплект | 02 Оболонка та ідентичність | first-run, persona-recovery |
 | NOTE-01 | Список нотаток | 05 Нотатки | notes-knowledge |
 | NOTE-02 | Редактор спільний | 05 Нотатки | notes-knowledge, resource-domain |
 | NOTE-03 | Збережено офлайн | 05 Нотатки | first-run, files, notes-knowledge, project-app |
@@ -84,7 +85,6 @@
 | ONB-05 | Контакти | 01 Перший запуск | first-run |
 | ONB-06 | Доступність Android | 01 Перший запуск | first-run, mobile-availability |
 | ONB-07 | Відновлення помилка | 01 Перший запуск | first-run, persona-recovery |
-| ONB-08 | Секрет відновлення | 01 Перший запуск | first-run, persona-recovery |
 | ONB-09 | Пакет перевірено | 01 Перший запуск | first-run, persona-recovery |
 | ONB-10 | Налаштування не завершено | 01 Перший запуск | first-run, persona-recovery |
 | ONB-11 | Не вдалося зберегти | 01 Перший запуск | first-run |
@@ -94,6 +94,13 @@
 | ONB-15 | Відновлено без даних | 01 Перший запуск | persona-recovery |
 | ONB-16 | Тимчасове відновлення | 01 Перший запуск | persona-recovery |
 | ONB-17 | Пакет лише експортовано | 01 Перший запуск | first-run, persona-recovery |
+| ONB-18 | Вікно збереження | 01 Перший запуск | first-run, persona-recovery |
+| ONB-22 | Збереження підтверджено | 01 Перший запуск | first-run, persona-recovery |
+| ONB-23 | Пакет не збережено | 01 Перший запуск | first-run, persona-recovery |
+| ONB-24 | Відкласти збереження | 01 Перший запуск | first-run, persona-recovery |
+| ONB-25 | Пароль не підходить | 01 Перший запуск | first-run, persona-recovery |
+| ONB-26 | Файл збережено | 01 Перший запуск | first-run, persona-recovery |
+| ONB-27 | Пароль показано | 01 Перший запуск | persona-recovery |
 | PRJ-01 | Проєкти | 06 Проєкти | project-app |
 | PRJ-02 | Список задач | 06 Проєкти | project-app |
 | PRJ-03 | Дошка | 06 Проєкти | project-app |
@@ -137,6 +144,7 @@
 | SET-29 | Звіт не надіслано | 08 Налаштування та система | diagnostics |
 | SET-30 | Tor на інших пристроях | 08 Налаштування та система | tor-network-mode |
 | SET-31 | Два вибори Tor | 08 Налаштування та система | tor-network-mode |
+| SET-32 | Комплект не збережено | 08 Налаштування та система | first-run, persona-recovery |
 | SPC-01 | Новий спільний простір | 03 Простори та доступ | first-run |
 | SPC-02 | Учасники | 03 Простори та доступ | exclusive-authority |
 | SPC-03 | Запрошення перегляд доступу | 03 Простори та доступ | — |

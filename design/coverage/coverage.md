@@ -10,8 +10,8 @@
 
 | Специфікація | Тека `materials/specs/` | Екрани |
 |---|---|---|
-| Перший запуск | [spec-vida-first-run](../../materials/specs/spec-vida-first-run/SPEC.md) | CON-03, CON-05, CON-08, NAV-01, NOTE-03, NOTE-05, NOTE-08, ONB-01, ONB-02, ONB-03, ONB-04, ONB-05, ONB-06, ONB-07, ONB-08, ONB-09, ONB-10, ONB-11, ONB-12, ONB-17, SET-01, SPC-01, SPC-06, SPC-07, SPC-08 |
-| Відновлення Persona | [spec-vida-persona-recovery](../../materials/specs/spec-vida-persona-recovery/SPEC.md) | ONB-04, ONB-07, ONB-08, ONB-09, ONB-10, ONB-13, ONB-14, ONB-15, ONB-16, ONB-17, SET-08, SET-09, SET-10, SET-11, SET-12, SET-13, SET-14, SET-15, SET-16, SET-17, SET-18, SET-19 |
+| Перший запуск | [spec-vida-first-run](../../materials/specs/spec-vida-first-run/SPEC.md) | CON-03, CON-05, CON-08, NAV-01, NOTE-03, NOTE-05, NOTE-08, ONB-01, ONB-02, ONB-03, ONB-04, ONB-05, ONB-06, ONB-07, ONB-09, ONB-10, ONB-11, ONB-12, ONB-17, SET-01, SPC-01, SPC-06, SPC-07, SPC-08 |
+| Відновлення Persona | [spec-vida-persona-recovery](../../materials/specs/spec-vida-persona-recovery/SPEC.md) | ONB-04, ONB-07, ONB-09, ONB-10, ONB-13, ONB-14, ONB-15, ONB-16, ONB-17, SET-08, SET-09, SET-10, SET-11, SET-12, SET-13, SET-14, SET-15, SET-16, SET-17, SET-18, SET-19 |
 | Підключення пристрою | [spec-vida-persona-recovery](../../materials/specs/spec-vida-persona-recovery/SPEC.md) | NAV-04, NAV-05, NAV-10, NAV-11, NAV-12, NAV-13, NAV-14, NAV-15, NAV-16, NAV-17, NAV-18, NAV-19, NAV-20, WEB-01, WEB-02, WEB-03, WEB-04 |
 | Доступність | [spec-vida-accessibility](../../materials/specs/spec-vida-accessibility/SPEC.md) | SET-20, WIN-01, WIN-02, WIN-03 |
 | Пакети застосунків | [spec-vida-app-packages](../../materials/specs/spec-vida-app-packages/SPEC.md) | ONB-03, SET-06, SPC-06, SPC-07, SPC-08, SPC-09, SPC-10, SPC-11, SPC-12, SPC-13, SPC-14 |
@@ -50,9 +50,10 @@
 |---|---|---|
 | ONB-F01 | Нова автономна Persona без акаунта | ONB-01, ONB-02 |
 | ONB-F02 | Друга Persona, перемикання | NAV-01, ONB-01 |
-| ONB-F03 | Збереження секрету й пакета до активації | ONB-04, ONB-08, ONB-09, ONB-17 (лише експорт) |
-| ONB-F03 | Перезапуск із незавершеним налаштуванням | ONB-10 |
-| `setup_pending` | Локальний запис не вдався | ONB-11 |
+| ONB-F03 | Збереження секрету й пакета до активації | ONB-04, ONB-18, ONB-09, ONB-17 (лише експорт) |
+| ONB-F14 | Кроки позначаються самі, пакет зберігається з дотику | ONB-04, ONB-18, ONB-22, ONB-23, ONB-25, ONB-26 |
+| ONB-F03 | Відкласти крок, нагадування, повернення до нього | ONB-24, NAV-24, ONB-10, SET-32 |
+| Атомарне створення | Локальний запис не вдався | ONB-11 |
 | ONB-F04 | Відновлення без чинних матеріалів | ONB-07 |
 | ONB-F05, F06 | Вибір Apps після збереження; ввімкнення пізніше | ONB-03, SPC-06, SPC-07, SPC-08 |
 | ONB-F07 | Відмова в контактах | ONB-05 |
@@ -69,7 +70,9 @@
 
 | Вимога | Сценарій | Екран / стан |
 |---|---|---|
-| REC-F01 | Створення, перезапуск, підтвердження | ONB-04, ONB-08, ONB-09, ONB-10 |
+| REC-F01 | Створення, перезапуск, відкладення, підтвердження | ONB-04, ONB-18, ONB-09, ONB-10, ONB-24, NAV-24, SET-32 |
+| REC-F35 | Умови пароля, показ, надійність | ONB-04, ONB-25, ONB-27, SET-11 |
+| REC-F34 | Позначки кроків, системне збереження, скасування | ONB-04, ONB-18, ONB-22, ONB-23, ONB-25, ONB-26 |
 | REC-F03 | Відновлення: керування, ключі, дані окремо | ONB-14 |
 | REC-F03, F07 | Тимчасовий (provisional) стан | ONB-16 |
 | REC-F04 | Немає копії даних | ONB-15 |
@@ -349,4 +352,4 @@
 
 - Темні копії нових екранів на сторінці `10`.
 - Desktop-варіанти нових екранів, крім `WEB-04`.
-- Формат секрету (`OQ-0024`): у ONB-08 показано умовний приклад.
+- Виміри швидкості KDF і byte-формат файла (`OQ-0024`).

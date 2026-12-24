@@ -179,6 +179,10 @@ List and Board are two views of the same Task ID and local commit, not copies. A
 
 Discovering, downloading and activating an AppPackage are separate steps. Activation shows its target Space, enabled dependencies and compatibility result. A package never obtains access to another Space from its publisher identity. Compatible automatic updates should identify what changed; an incompatible package affects only its AppInstance and gives a clear update action. iOS shows only packages that fit the approved declarative Release-1 capability profile.
 
+### Recovery material step
+
+One step: password twice, then “Save recovery file” opens the system save. Fields are masked with a temporary “show” action a character counter (“N of 15” until the minimum) and a strength indicator; a weak password is explained inline. After a verified save, one explicit confirmation (file kept off this device, password known) enables “Continue”; offering to keep the password in the system password manager is optional. The whole step can be postponed after a loss warning, leaving a reminder on the home screen and in Recovery settings.
+
 ### Device enrollment
 
 The trusted Device always shows the invitation; the new one opens it. Trusted: invitation (QR, file, text, 5-minute single use) → type the code from the new Device → confirm Persona, Device, scope and «Пристрій у ваших руках?» → «Додано пристрій. Це ви?» on every Device with one-step revoke. New: open invitation → show 6-digit code → wait for approval. Wrong code, expiry or reuse grants nothing and offers a new invitation. Image, file and text invitations carry a stronger warning. Screens NAV-04, NAV-05, NAV-10–NAV-14, WEB-01, WEB-03.
@@ -265,7 +269,7 @@ Keyboard focus, screen-reader name, enlarged text and reduced-motion treatment a
 ### UJ-1 — Олена налаштовує VIDA
 
 1. On first launch Олена creates an autonomous Persona and chooses visible Profile fields; the app explains that this Persona is independent of other accounts.
-2. VIDA stages her Personal Space. Олена separately stores the recovery secret and encrypted bundle, then confirms that she did so; VIDA does not claim to verify those external copies.
+2. VIDA creates her Personal Space. Олена sets a password, saves the recovery file and confirms it, or postpones the whole step and sees a persistent reminder; VIDA does not claim to verify external copies.
 3. Only after that confirmation she chooses Messenger and Notes; Project remains available for later activation. She then chooses whether to connect system contacts. Import preview is the default; declining optional contact permission does not block setup.
 4. On a supported Android Device, she sees the optional per-device high-availability mode. The screen explains ordinary wake/reconnect behavior versus more battery use and a possible persistent system notification; neither promises continuous Online. She can decline now or disable the mode later in Settings without losing locally saved work. This choice never applies to another Persona or Device by implication.
 5. She writes a note and sees “Збережено локально”. **Climax:** after app restart, the note reopens without a server.

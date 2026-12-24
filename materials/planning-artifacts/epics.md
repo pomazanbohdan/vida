@@ -121,7 +121,7 @@ This document decomposes Release-1 requirements into user-valued epics and, afte
 - **UX-DR-3 Navigation:** active Chats, Knowledge, Projects and More are compact mobile destinations; Calendar, Files and Contacts remain reachable auxiliary surfaces. App entries appear only in the Space where activated and may be hidden from the menu without deactivation.
 - **UX-DR-4 Layout:** one-pane compact, list/detail medium and optional three-pane wide profiles preserve selected Space/resource, draft, filter, scroll position and return path across resize.
 - **UX-DR-5 Accessibility:** every state and action has text/accessibility semantics, visible focus, predictable focus return, dynamic-text support and reduced-motion treatment; compactness cannot reduce native touch targets.
-- **UX-DR-6 First run/recovery:** support local Persona setup, selective bundled App activation, user-confirmed separate storage of recovery secret and encrypted bundle, and optional contact/Android high-availability permissions. Refusal of optional permissions cannot block Personal Space; unconfirmed recovery storage keeps protected Space work pending under the approved VIDA setup policy. Confirmation is not proof that either external copy exists or restores current data.
+- **UX-DR-6 First run/recovery:** support local Persona setup, selective bundled App activation, user-confirmed separate storage of a password-protected recovery file, and optional contact/Android high-availability permissions. Refusal of optional permissions cannot block Personal Space; the whole recovery step may be postponed after a loss warning, leaving a persistent risk indicator until confirmed. Confirmation is not proof that either external copy exists or restores current data.
 - **UX-DR-7 State vocabulary:** distinguish durable local save, pending, transfer, independent replica sync, mailbox storage, recipient delivery/read, approval/rejection, unknown outcome, conflict, file not downloaded and rights expiry by actual evidence.
 - **UX-DR-8 Collaboration:** show transparent compatible text merge and recent edit indication; preserve variants in a keyboard-accessible conflict comparison, with explicit authorized choice and separate file revision/copy actions.
 - **UX-DR-9 Sharing:** preview precise Note/Section, attachment and recipient scope before grant; link/navigation does not confer access and inaccessible backlinks/titles remain hidden.
@@ -208,7 +208,7 @@ The user can create a Persona and Personal Space without a server account, write
 
 **Implementation considerations:** Build identity/key/recovery and minimal local owner-authorization APIs first. A thin Rust–Flutter binding and a persistent plain-text Note backed by a generic Resource demonstrate the complete local path; this does not imply rich text, collaboration or the full Notes App yet. Give that Note a stable Resource ID and durable content that Epic 5 extends in place, without a demo-only model or manual import. This is not registration on a mandatory central service; a future federated account remains a separate identity context.
 
-**Recovery acceptance path:** After loss of every prior Device, an independently stored secret and versioned encrypted recovery bundle must support restoring Persona authority on a new Device without a mandatory account service. Resource bytes can be restored only from an actually available authorized replica, encrypted export or backup; the kit alone is not a data backup. Show the user clearly when no recoverable data copy exists. This is an explicit FR-3 story proof, not a claim that the proof has already passed; current-controller, crypto, rotation and atomic persistence remain `OQ-0024` gates.
+**Recovery acceptance path:** After loss of every prior Device, a versioned encrypted recovery file kept off the device, with its password, must support restoring Persona authority on a new Device without a mandatory account service. Resource bytes can be restored only from an actually available authorized replica, encrypted export or backup; the kit alone is not a data backup. Show the user clearly when no recoverable data copy exists. This is an explicit FR-3 story proof, not a claim that the proof has already passed; current-controller, crypto, rotation and atomic persistence remain `OQ-0024` gates.
 
 ### Story 1.1: Create an autonomous Persona and Personal Space
 
@@ -220,13 +220,13 @@ So that I can prepare a Space under my own control and complete its recovery set
 
 **Given** a fresh installation with no network connection
 **When** I create an autonomous Persona
-**Then** VIDA durably stages one Persona, its keys, a random owner-held recovery secret, a versioned encrypted recovery bundle, Personal Space and Owner authority under stable IDs, and shows that setup is incomplete
-**And** no external account or server registration is required; protected Space work is not enabled before the recovery confirmation in Story 1.2.
+**Then** VIDA durably stages one Persona, its keys, a versioned encrypted recovery file awaiting an owner password, Personal Space and Owner authority under stable IDs, and shows that setup is incomplete
+**And** no external account or server registration is required; the Persona is active after its durable local creation.
 
-**Given** the pending Persona and Personal Space were durably staged but recovery storage was not confirmed
+**Given** the Persona was durably created but recovery storage was not confirmed
 **When** I restart the app
-**Then** setup resumes for the same Persona and Space IDs without generating replacement keys, secret or bundle
-**And** the UI does not report `PersonaCreated`, active setup or a completed backup.
+**Then** the same Persona and Space IDs remain without generating replacement keys or recovery material
+**And** the UI does not report a completed backup.
 
 **Given** local persistence fails during creation
 **When** VIDA reports the result
@@ -248,17 +248,21 @@ So that I can later prove control of my Persona after losing a Device.
 
 **Given** a durably staged autonomous Persona whose setup is incomplete
 **When** I open its recovery step
-**Then** VIDA presents the already generated secret privately, makes the encrypted bundle exportable, and asks me to store both separately from this Device and from each other
-**And** the secret is not automatically sent to a federated node, embedded in the bundle or included in diagnostics.
+**Then** VIDA asks me for a password (at least 15 characters, no composition rules, known passwords refused) and saves the encrypted recovery file through the system dialog
+**And** the password is never sent to a federated node, stored in the file or included in diagnostics.
+
+**Given** the recovery step is open
+**When** I save the recovery file
+**Then** the system save starts from that action, a verified save is marked without extra input, a cancelled or failed save stays incomplete, and the storage confirmation is never set automatically.
 
 **Given** I have not confirmed separate storage
 **When** I leave setup or restart the app
-**Then** setup remains incomplete and I can resume the recovery step
-**And** VIDA does not imply that a safe copy was made.
+**Then** I can use VIDA, a persistent risk indicator leads back to the recovery step, and the same material is offered
+**And** VIDA does not imply that a safe copy was made; postponing applies to the whole step and follows a loss warning.
 
-**Given** I explicitly confirm that I stored the secret and encrypted bundle
-**When** I finish setup
-**Then** VIDA durably records my confirmation, finalizes `PersonaCreated` and activates the existing Persona, Owner authority and Personal Space without changing their IDs
+**Given** I explicitly confirm that I stored the recovery file and know its password
+**When** I finish the recovery step
+**Then** VIDA durably records my confirmation and removes the risk indicator without changing Persona, Space or grant IDs
 **And** it explains that this confirmation does not verify either stored copy, and Note bytes still require an available authorized encrypted data copy; a two-part-material/confirmation/no-escrow fixture verifies these FR-3 outcomes.
 
 **Given** I export a recovery/data copy to a destination VIDA can reopen
@@ -267,7 +271,7 @@ So that I can later prove control of my Persona after losing a Device.
 **And** verification of a local file does not prove independent off-Device recoverability. If the destination cannot be reopened, VIDA reports only a completed export, not a verified backup. Neither outcome changes the confirmation-only activation gate above.
 
 **Given** I start an ordinary recovery-kit rotation for an active Persona
-**When** VIDA prepares a new secret and encrypted bundle, verifies the export if its destination permits readback (otherwise reports export only), and records my confirmation of separate custody
+**When** VIDA prepares a new recovery file with a new password, verifies the export if its destination permits readback (otherwise reports export only), and records my confirmation of separate custody
 **Then** the old kit remains valid until the signed controller transition commits; a restart before that commit resumes the pending rotation without blocking ordinary edits
 **And** after the commit the old kit cannot grant new shared-accepted recovery authority to peers that have verified the current controller history; an isolated stale peer may only create a provisional local branch until reconciliation. Suspected compromise uses a separate urgent-revocation flow; commit atomicity, epoch binding and distribution proofs remain `OQ-0022/0024`.
 
@@ -317,12 +321,12 @@ So that I can regain control of the same Persona without a server account.
 
 **Acceptance Criteria:**
 
-**Given** the valid owner-held secret, current encrypted recovery bundle and a replacement Device
+**Given** the current encrypted recovery file, its password and a replacement Device
 **When** I complete the recovery flow
 **Then** VIDA restores the same Persona identity with distinct newly generated keys and a new DeviceGrant for the replacement Device
 **And** when a verifiably current controller frontier is unavailable, the grant and subsequent local work remain explicitly provisional until reconciliation rather than claiming shared authority; no mandatory federated or organizational account is required.
 
-**Given** the secret or encrypted bundle is invalid or missing
+**Given** the file or password is invalid or missing
 **When** I attempt recovery
 **Then** VIDA does not open the Persona or grant access to its Personal Space
 **And** it does not reveal private Space names, Note content or other protected metadata.
@@ -771,7 +775,7 @@ So that it can receive a distinct authorized DeviceGrant without confusing a con
 
 **Given** I instead scan/import/paste a contact locator
 **When** VIDA parses its typed payload
-**Then** it may prepare a contact or conversation invitation but does not issue a DeviceGrant or reveal a recovery secret.
+**Then** it may prepare a contact or conversation invitation but does not issue a DeviceGrant or reveal a recovery password or file.
 
 **Given** the second Device is offline
 **When** I prepare enrollment or a Note change

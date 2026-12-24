@@ -112,8 +112,16 @@ function gestures(a,l,s,img){
   };
   a.onclick=e=>{e.preventDefault(); if(drag||held){drag=held=false;return} msg?messageSheet(a,l,s):go(l.to)};
 }
+// ONB-04 показує, що вже зроблено: прапорці ставлять переходи set:/mark:
+let done={};
+function variant(id){
+  if(id==='ONB-01'||id==='ONB-02') done={};
+  if(id==='NAV-06') return done.postponed&&!done.confirmed?'NAV-24':id;
+  if(id!=='ONB-04'&&!(id==='ONB-27'&&(done.package||done.failed))) return id;
+  return done.confirmed?'ONB-22':done.package?'ONB-26':done.failed?'ONB-23':id;
+}
 function show(){
-  const id=current(), s=SCREENS[id], box=document.querySelector('main');
+  const id=current(), s=SCREENS[variant(id)], box=document.querySelector('main');
   const k=Math.min((box.clientWidth-16)/s.w,(box.clientHeight-16)/s.h,1), st=$('stage');
   st.style.width=s.w*k+'px'; st.style.height=s.h*k+'px';
   document.body.classList.toggle('dark',dark());
@@ -140,6 +148,10 @@ function show(){
 }
 function go(to){
   if(to==='back') return back();
+  if(to.startsWith('set:')){done[to.slice(4)]=1; if(to==='set:package') delete done.failed;
+    if(to==='set:postponed') return go('ONB-03');
+    return back()}
+  if(to.startsWith('mark:')){done[to.slice(5)]=1; return show()}
   if(to.startsWith('theme:')){mode=to.slice(6);return show()}
   if(to.startsWith('palette:')){palette=to.slice(8);return show()}
   trail.push(current()); location.hash=to;

@@ -23,10 +23,10 @@ A new user must reach useful private, local-first work without registering with 
 
 - **CAP-1**
   - **intent:** A person creates an autonomous Persona, chooses visible Profile fields and receives a Personal Space without external registration.
-  - **success:** Offline setup durably stages an isolated Personal Space; it becomes usable for protected work only after the owner confirms separate storage of recovery material. Recovery is a distinct entry path and switching Personas does not combine their data.
+  - **success:** Offline setup durably creates an isolated Personal Space that is usable immediately; recovery material is offered for separate storage during setup and may be postponed as a whole. Recovery is a distinct entry path and switching Personas does not combine their data.
 - **CAP-2**
   - **intent:** The new Persona owner records recovery material separately from the current Device before completing setup.
-  - **success:** The material is shown with a loss warning; until explicit, durably recorded confirmation of separate storage, the same pending Persona resumes after restart and cannot create a protected Note. The UI does not claim that confirmation proves a copy exists or that the secret alone restores missing history.
+  - **success:** The material is shown with a loss warning. The owner either sets a password, saves the encrypted recovery file and explicitly confirms storage, or postpones the whole step after a warning; until confirmation a persistent nonmodal risk indicator stays visible and the same material remains available after restart. The UI does not claim that confirmation proves a copy exists or that the file alone restores missing history.
 - **CAP-3**
   - **intent:** The person chooses which bundled Messenger, Knowledge/Notes and Projects/Tasks instances to use and show now.
   - **success:** Each choice explains user value rather than package internals; all three packages are installed and their standard instances provisioned; only selected instances become active and visible, while an unselected one can be activated later without reinstalling VIDA or recreating the Space.
@@ -43,9 +43,9 @@ A new user must reach useful private, local-first work without registering with 
 ## Constraints
 
 - Autonomous setup cannot require a federated node; new-Persona and restore flows must remain distinct, with no automatic cross-Persona data linkage.
-- The `setup_pending` Persona and Space keep their stable IDs after interruption; only durable recovery confirmation activates them and permits protected work. This strict gate is VIDA product policy, not a requirement inferred from reference apps or OWASP.
+- The new Persona is active after its durable local creation. Recovery status is `recovery_unconfirmed` until explicit confirmation; postponing is allowed only for the whole step and after a loss warning. This is VIDA product policy.
 - A provisioned `AppInstance` is not activated, visible or granted resource access merely because its package ships with VIDA. First-run activation is scoped to the Personal Space.
-- First-run order: Profile → save and confirm recovery material → choose bundled Apps → optional Contacts and Android availability. Apps are not offered for activation before durable recovery confirmation.
+- First-run order: Profile → offer to save and confirm recovery material (may be postponed) → choose bundled Apps → optional Contacts and Android availability.
 - Recovery handling follows the [Persona recovery contract](../spec-vida-persona-recovery/SPEC.md); key/bundle format and production proof remain `OQ-0024`, not a choice made by onboarding.
 - Contacts connector and Android high-availability permissions are optional. iOS suspension or push reachability must not be represented as an active Online connection.
 - A personal Project remains in Personal Space; inviting a team requires an explicit separate Shared Space, while sharing a Note/Section can be resource-scoped without sharing the Space.
@@ -59,7 +59,7 @@ A new user must reach useful private, local-first work without registering with 
 
 ## Success signal
 
-On Android, iOS and Flutter Windows, a new autonomous Persona can stage setup without a server or optional Contacts permission, resume the same pending identity after interruption, and cannot create a protected Note before durable recovery confirmation. After confirmation, the owner can activate selected bundled Apps, create and reopen a local Note, then activate a deferred App without losing its Space. [ONB-F01–F13](first-run-cases.md) are planned acceptance cases, not executed evidence.
+On Android, iOS and Flutter Windows, a new autonomous Persona can complete setup without a server or optional Contacts permission, keep the same identity and recovery material after interruption, and save or postpone the recovery step; a postponed step keeps a visible risk indicator. The owner can activate selected bundled Apps, create and reopen a local Note, then activate a deferred App without losing its Space. [ONB-F01–F14](first-run-cases.md) are planned acceptance cases, not executed evidence.
 
 ## Open Questions
 

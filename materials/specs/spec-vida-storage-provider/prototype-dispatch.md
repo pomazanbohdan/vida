@@ -40,7 +40,7 @@ Every runner records exact source/build/provider/browser/OS tuple, fixture seed,
 | SPV-01 | child writer dies before authoritative commit | fresh reader sees previous checkpoint, no partial action or saved result | STO-01/13 |
 | SPV-02 | child writer commits then dies before callback | fresh reader resolves original ID to one full operation/outbox/dedupe/checkpoint; same-ID retry adds none | STO-02/13, D6 |
 | SPV-03 | quota/IO failure during transaction, with ambiguous commit variant | recover to required checkpoint before absence assertion; result remains unknown until lookup; no fresh-ID retry | STO-13 |
-| SPV-04 | staged Persona bootstrap dies at recovery/activation cuts | same Persona/Space/key identities reopen as complete pending or complete active, no usable partial grant | STO-20, REC-F01/F08 |
+| SPV-04 | staged Persona bootstrap dies at recovery/activation cuts | same Persona/Space/key identities reopen as complete active with its recovery status, or absent, no usable partial grant | STO-20, REC-F01/F08 |
 | SPV-05 | two writers contend; leader suspends, closes/dies, then stale leader resumes | exactly one effective writer; old-generation write denied; one Device and original outbox survive | STO-16, BND-16, D5 |
 | SPV-06 | browser persistence denied, then tab closed/reopened; separately clear synthetic origin | denial does not block saves; reopen preserves state when bytes exist; clearing gives truthful restore/enrollment path, no invented replication | D4, BND-W02 |
 | SPV-07 | wrong key/tampered ciphertext; inspect DB/WAL/temp/search/log/backup artifacts | safe typed failure and no unauthorized plaintext; no automatic empty-vault reset | STO-15 |

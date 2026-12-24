@@ -43,7 +43,7 @@ for s in screens:
         links.append({"r": [0, 0, 390, 280], "to": "back"})
     data[sid] = {"name": s["name"], "page": s["page"], "w": s["w"], "h": s["h"], "links": links, "states": STATES.get(sid, []), "svg": svg}
 bad = [(a, b, c) for a, m in ROUTES.items() for b, c in m.items()
-       if (c not in ids and c != "back" and not c.startswith(("theme:", "palette:"))) or (a, b) not in used]
+       if (c not in ids and c != "back" and not c.startswith(("theme:", "palette:", "set:", "mark:"))) or (a, b) not in used]
 bad += [(a, "STATES", c) for a, m in STATES.items() for c in [a, *m] if c not in ids]
 assert not bad, f"routes without a hotspot or with unknown target: {bad}"
 seen, todo = set(), ["ONB-01"]
