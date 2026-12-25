@@ -185,7 +185,7 @@ One step: password twice, then “Save recovery file” opens the system save. F
 
 ### Device enrollment
 
-The trusted Device always shows the invitation; the new one opens it. Trusted: invitation (QR, file, text, 5-minute single use) → type the code from the new Device → confirm Persona, Device, scope and «Пристрій у ваших руках?» → «Додано пристрій. Це ви?» on every Device with one-step revoke. New: open invitation → show 6-digit code → wait for approval. Wrong code, expiry or reuse grants nothing and offers a new invitation. Image, file and text invitations carry a stronger warning. Screens PRF-01, DEV-07, DEV-01, DEV-03, DEV-06, DEV-09, DEV-11, WEB-01, WEB-03.
+The trusted Device always shows the invitation; the new one opens it. Trusted: invitation (QR, file, text, 5-minute single use) → type the code from the new Device → confirm Persona, Device, scope and «Пристрій у ваших руках?» → «Додано пристрій. Це ви?» on every Device with one-step revoke. New: open invitation → show 6-digit code → wait for approval. Wrong code, expiry or reuse grants nothing and offers a new invitation. Image, file and text invitations carry a stronger warning. Screens PRF-01, DEV-06, DEV-01, DEV-02, DEV-05, DEV-09, DEV-11, WEB-01, WEB-03.
 
 ## State Patterns
 

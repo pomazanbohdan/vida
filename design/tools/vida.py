@@ -160,9 +160,10 @@ def remap(s, mapping):
 
 def renumber(*flags):
     flows = pencil(lib() + "return PAGES.flatMap(p=>p.children.filter(c=>c.name.startsWith('Flow ')&&!c.name.includes('Desktop')&&!p.name.includes('Темна')).map(f=>f.children.filter(isScreen).map(s=>s.name.split(' ')[0])))")
-    mapping = {}
-    for ids in flows:
-        prefix = ids[0].split("-")[0]
+    mapping, by_prefix = {}, {}
+    for ids in flows:  # один префікс може мати кілька сторінок — нумерація наскрізна
+        by_prefix.setdefault(ids[0].split("-")[0], []).extend(ids)
+    for prefix, ids in by_prefix.items():
         mapping.update({old: f"{prefix}-{n:02d}" for n, old in enumerate(ids, 1)})
     assert len(set(mapping.values())) == len(mapping), "дубльовані ID"
     mapping = {a: b for a, b in mapping.items() if a != b}
