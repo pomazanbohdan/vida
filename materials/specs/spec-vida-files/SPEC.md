@@ -47,7 +47,7 @@ People need files that belong to their Spaces and can be reused in messages, not
 
 - Immutable large payload transfer is separate from the signed operation log. The manifest binds digest, byte count/chunks, encryption/key reference, Space/resource authorization and pin/retention ownership.
 - Possession of bytes or a stale transfer ticket never grants future fetch access. Fetch, revision, copy and removal require current Space/resource/action authorization.
-- A readable message, note or task containing a File relation never grants access to that File. The exact creation and recipient-display UX when rights differ is still open; clients cannot infer a sharing grant from the link.
+- A readable message, note or task containing a File relation never grants access to that File. Clients cannot infer a sharing grant from the link. Creation and recipient display when rights differ follow `REQ-ACL-024`.
 - Sensitive stored payloads must satisfy [OWASP MASVS-STORAGE-1](https://mas.owasp.org/MASVS/controls/MASVS-STORAGE-1/); resource actions must pass the [OWASP Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) deny-by-default and per-request checks. Exact cryptography remains prototype-gated.
 - The auto-download size setting controls admission to download, not permission to discard a retained variant. Disk/quota/I/O/verification failure is a local “not downloaded” state and cannot mutate shared manifests or justify remote GC.
 - Conflict payloads and pins remain recoverable until a safe retention frontier. Local conflict resolution or removal of one reference alone does not prove a variant is safe to collect.
@@ -69,4 +69,3 @@ On two devices, a user attaches a photo offline to a note and task, restarts, th
 - Which digest, encryption, key wrapping, manifest and transfer-ticket format pass the blob security prototype (`OQ-0029`)?
 - Which comparable authority proof orders or exposes conflicting File acceptances without treating sync arrival as authority (`OQ-0033`)?
 - What retention frontier and proof permit GC after conflicting revisions, and how do copies inherit metadata and ACL (`OQ-0034`)?
-- In a readable group chat, Богдан attaches a private File that Олена cannot read: should VIDA offer Богдан an explicit grant to the chat audience, allow an inaccessible relation, or require another action before attaching? What access-safe placeholder, if any, should Олена see (`OQ-0083`)?
