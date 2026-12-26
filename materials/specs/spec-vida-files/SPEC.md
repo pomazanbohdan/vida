@@ -56,7 +56,7 @@ People need files that belong to their Spaces and can be reused in messages, not
 ## Non-goals
 
 - General-purpose OS folder synchronization like OneDrive in Release 1.
-- A fixed numerical auto-download threshold or a selected digest, chunk, key-wrap and ticket format before the corresponding decision gates.
+- A selected digest, chunk, key-wrap and ticket format before the corresponding decision gates.
 - Guaranteed immediate erasure of all copies after deleting a reference.
 
 ## Success signal
@@ -65,7 +65,6 @@ On two devices, a user attaches a photo offline to a note and task, restarts, th
 
 ## Open Questions
 
-- Is the auto-download threshold per device or profile, and what default/mobile-data/low-space policy applies (`OQ-0066`)?
 - Which digest, encryption, key wrapping, manifest and transfer-ticket format pass the blob security prototype (`OQ-0029`)?
 - Which comparable authority proof orders or exposes conflicting File acceptances without treating sync arrival as authority (`OQ-0033`)?
 - What retention frontier and proof permit GC after conflicting revisions, and how do copies inherit metadata and ACL (`OQ-0034`)?

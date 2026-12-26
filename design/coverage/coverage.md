@@ -450,3 +450,4 @@
 | Колишні заглушки прототипу | NOTE-43–NOTE-45, TASK-81–TASK-83, FRM-21, FILE-11, FILE-12, CON-26, CON-27, CAL-25 |
 | `REQ-L10N-010–013`: мова, регіон, приклади en/de/ar | SET-03, SET-21, ONB-01, SET-22–SET-24, TASK-84–TASK-86, NOTE-46–NOTE-48, CALL-19–CALL-21 |
 | `REQ-ACL-024`: вкладення без доступу | MSG-23–MSG-32, MSG-11, NOTE-49–NOTE-51, TASK-87–TASK-89, CAL-26–CAL-28 |
+| `REQ-DL-001–008`: автозавантаження й мобільна мережа | SET-01, SET-25–SET-30, MSG-32–MSG-36 |
