@@ -106,6 +106,8 @@ await act("MSG-01", "Enter на повідомленні", `q('a[aria-label="П�
 await act("MSG-01", "свайп повідомлення — відповідь", `await swipe(q('a[aria-label="Повідомлення: дії"]'),-90);await wait(200);return location.hash`, /^#ACT-04$/);
 await act("MSG-01", "утримання повідомлення", `const el=q('a[aria-label="Повідомлення: дії"]');pe(el,'pointerdown',100,300);await wait(600);return location.hash`, /^#ACT-0[12]$/);
 await act("MSG-01", "надсилання", `const i=q('input[aria-label="Повідомлення"]');await type(i,'Перевірка');q('button[aria-label="Способи надсилання"]').click();await wait(150);button('Надіслати без звуку').click();await wait(150);return q('main').innerText+'|'+i.value`, /Перевірка[\s\S]*без звуку[\s\S]*\|$/);
+await act("MSG-01", "надіслане збережено", `return q('main').innerText`, /Перевірка[\s\S]*без звуку/);
+await view.evaluate(`localStorage.removeItem('vida:text')`);
 await act("NOTE-01", "утримання картки нотатки", `const el=q('main a[data-press]');pe(el,'pointerdown',100,300);await wait(700);return location.hash`, /^#NOTE-03$/);
 await act("ACT-09", "прапорець на місці", `const a=q('main a[role=checkbox]'),was=a.getAttribute('aria-checked');a.click();await wait(150);const b=q('main a[role=checkbox]');return [was!==b.getAttribute('aria-checked'),location.hash].join()`, /^true,#ACT-09$/);
 // задачі: дія переживає перезавантаження (spec/data/tasks.yaml)

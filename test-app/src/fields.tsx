@@ -1,11 +1,29 @@
 import { useState, type CSSProperties } from "react";
 
-/** Чернетки й надіслане живуть, доки відкрите демо. */
-export const drafts = new Map<string, string>();
-const sent = new Map<string, [string, string][]>();
+/** Чернетки й надіслане переживають перезавантаження; паролі не зберігаються. */
+const KEY = "vida:text";
+function load(): { drafts: [string, string][]; sent: [string, [string, string][]][] } {
+  try {
+    return { drafts: [], sent: [], ...JSON.parse(localStorage.getItem(KEY) ?? "null") };
+  } catch {
+    return { drafts: [], sent: [] };
+  }
+}
+const stored = load();
+export const drafts = new Map<string, string>(stored.drafts);
+const sent = new Map<string, [string, string][]>(stored.sent);
+const secret = new Set<string>();
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ drafts: [...drafts].filter(([id]) => !secret.has(id)), sent: [...sent] }));
+  } catch {
+    // сховище заповнене чи заборонене: демо працює далі без збереження
+  }
+}
 export function reset() {
   drafts.clear();
   sent.clear();
+  save();
 }
 const HINT = /знак|Щонайменше|Ім.я|Чат|Стікер|vida:|Нова|Оберіть|Додати|6 цифр/;
 
@@ -22,8 +40,10 @@ interface FieldProps {
 export function Field({ id, kind, hint, style, label, mask }: FieldProps) {
   const [value, setValue] = useState(() => drafts.get(id) ?? (kind === "area" && !HINT.test(hint) && !hint.endsWith("…") ? hint : ""));
   const set = (v: string) => {
+    if (mask !== undefined || /пароль|PIN|6 цифр|знак/i.test(`${label ?? ""} ${hint}`)) secret.add(id);
     drafts.set(id, v);
     setValue(v);
+    save();
   };
   const Tag = kind === "area" ? "textarea" : "input";
   return (
@@ -52,10 +72,11 @@ export function Composer({ id, hint, style, menu, schedule, mention }: ComposerP
   const set = (v: string) => {
     drafts.set(id, v);
     setValue(v);
+    save();
   };
   const post = (note: string) => {
     const next = [...list, [value, note] as [string, string]];
-    sent.set(id, next);
+    sent.set(id, next.slice(-3));
     setList(next);
     set("");
   };
