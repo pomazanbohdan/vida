@@ -1,0 +1,29 @@
+# Вигадані дані домену «Задачі» для test-app. Вигляд — design/screens/vida.fig:
+# tests/tasks.test.ts перевіряє, що назви, підписи й стан тут збігаються з макетом.
+id: data-tasks
+actions:
+  toggle: кружок ліворуч позначає виконаною або повертає в роботу; «Скасувати» в повідомленні
+  complete: свайп «Готово» позначає виконаною
+  postpone: свайп «Відкласти» прибирає зі списків; «Скасувати» повертає
+  add: TASK-29 «Додати» створює задачу у списку, з якого його відкрито (типово TASK-23)
+screens: [TASK-06, TASK-22, TASK-23, TASK-24]
+add:   # підпис нової задачі за списком
+  TASK-22: Сьогодні
+  TASK-23: Без дати
+  TASK-24: Сьогодні
+tasks:
+  - {id: print-pay, title: Оплатити друк, meta: Вчора · Фестиваль}
+  - {id: print-call, title: Подзвонити друкарні, meta: "10:00 · Фестиваль · #друк"}
+  - {id: ribbons, title: Купити стрічки, meta: Покупки · 1 з 3}
+  - {id: flowers, title: Полити квіти, meta: Щодня · Дім}
+  - {id: stage-book, title: Забронювати сцену, meta: Фестиваль, done: true}
+  - {id: poster-idea, title: Ідея для афіші, meta: Без дати}
+  - {id: sound-ask, title: Запитати про звук, meta: Без дати}
+  - {id: estimate, title: Надіслати кошторис, meta: Фестиваль}
+  - {id: stage-setup, title: Монтаж сцени, meta: 10:00 · Фестиваль}
+  - {id: yard, title: Прибрати двір, meta: Дім}
+  - {id: invite, title: Макет запрошення, meta: Ви · 2 червня · 2/4 підзадач}
+  - {id: poster, title: Фінальна афіша, meta: Андрій · 5 червня}
+  - {id: stage-order, title: Замовити сцену, meta: Марко · 1 червня}
+  - {id: volunteers, title: Волонтери, meta: Без виконавця}
+  - {id: permit, title: Дозвіл міської ради, meta: Софія · 20 травня, done: true}

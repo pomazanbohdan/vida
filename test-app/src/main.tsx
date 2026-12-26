@@ -6,6 +6,7 @@ import palettes from "./generated/palettes.json";
 import { rowMenu, View, type Ctx } from "./render.tsx";
 import type { Action } from "./behaviour.ts";
 import { reset } from "./fields.tsx";
+import { showTasks, withTasks } from "./tasks-ui.ts";
 import type { Link, Node, Screen } from "./types.ts";
 
 const START = "ONB-01";
@@ -111,7 +112,7 @@ function useFit(w: number, h: number) {
 function App() {
   const theme = usePalette();
   const [tick, setTick] = useState(0);
-  const screen = useScreen(tick);
+  const screen = showTasks(useScreen(tick));
   const fit = useFit(screen?.r[2] ?? 1, screen?.r[3] ?? 1);
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
@@ -192,7 +193,7 @@ function App() {
 
   if (!screen) return <p className="p-6">Завантаження…</p>;
   const flipKey = (n: Node) => `${screen.id}:${n.l?.t ?? n.r}`;
-  const ctx: Ctx = {
+  const ctx: Ctx = withTasks({
     screen: screen.id,
     follow: (l: Link) => {
       if (l.to === "more") {
@@ -239,7 +240,7 @@ function App() {
       if (n.role !== "radio") flipped.set(flipKey(n), !ctx.checked(n));
       setTick((t) => t + 1);
     },
-  };
+  }, screen, (text, undo) => setToast({ text, undo }), () => setTick((t) => t + 1));
   const sheet = screen.backdrop !== undefined;
   // десктопні екрани (WIN, WEB) мають власні колонки й ширину, мобільні тягнуться за вікном
   const wide = screen.r[2] > 430;

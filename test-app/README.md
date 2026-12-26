@@ -10,3 +10,5 @@ PWA, згенерована з макета `design/screens/vida.fig` і пер�
 Публікація — `.github/workflows/pages.yml` на кожен push у `main`.
 
 Поведінка поза макетом (жести, меню, поля, перемикачі) — за `spec/behaviour.yaml`; `app:test` перевіряє її в браузері. Дії класу `action` у `spec/stubs.yaml` поки лише показують повідомлення.
+
+Задачі (TASK-06, 22, 23, 24, 29) зберігаються в `localStorage` (`vida:tasks`): виконання, відкладення, швидке додавання. Дані — `spec/data/tasks.yaml`, логіка — `src/tasks.ts`, сценарії — `bun test test-app/tests` і `app:test`. Вхід на ONB-01/02 збережених задач не скидає; щоб почати спочатку, очистіть дані сайту.
