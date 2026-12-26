@@ -59,7 +59,7 @@ export function Composer({ id, hint, style, menu, schedule, mention }: ComposerP
     setList(next);
     set("");
   };
-  const normal = "зараз · збережено для доставки";
+  const normal = "зараз · на пристрої";
   return (
     <div className="relative flex items-center gap-1" style={style}>
       {list.length > 0 && (

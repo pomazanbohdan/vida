@@ -118,7 +118,7 @@ export function Icon({ name, color }: { name: string; color?: string }) {
 }
 
 /** особисті розмови 1:1 мають власне меню повідомлення */
-const DIRECT = ["MSG-02", "MSG-19", "INF-11"];
+const DIRECT = ["MSG-02", "MSG-19", "INF-11", "MSG-52"];
 
 const hasText = (n: Node): boolean => Boolean(n.t) || (n.ch?.some(hasText) ?? false);
 
