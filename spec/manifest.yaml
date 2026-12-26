@@ -24,5 +24,6 @@ rules:
   - {path: "spec/**", fate: keep}
   - {path: "tools/**", fate: keep}
   - {path: "test-app/**", fate: keep}
+  - {path: ".github/**", fate: keep}
   - {path: ".agents/**", fate: keep}
   - {path: "{AGENTS.md,README.md,work.md,package.json,bun.lock,tsconfig.json,.gitignore,skills-lock.json}", fate: keep}

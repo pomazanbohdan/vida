@@ -5,5 +5,6 @@
 - Новий код — лише TypeScript. Усе дає системний Bun 1.5: `bun run`, `bun test`, `bun check` (типи), `bun lint --type-aware`, `bun fmt`, `bun build`. Без `npm`, `npx`, `pnpm`, Vite, `tsc`; пакет додавати, лише коли в Bun цього немає.
 - ID екранів сталі: не перенумеровувати й не видавати вдруге. Реєстр — `spec/screens.yaml`.
 - `test-app/` — демонстраційна PWA, не продуктовий клієнт. `test-app/src/generated/` руками не правити.
+- Демо: `bun run app:generate` після зміни `.fig` чи `spec/nav.yaml`, далі `bun run app:test`.
 - Крок закрито, коли пройшли `bun run verify` і незалежний сліпий агент; звіт — у `spec/verify/`.
 - Пошук по специфікаціях: `bun run spec find|show|screen|ids`.

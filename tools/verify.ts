@@ -2,6 +2,7 @@ import { join } from "node:path";
 import { ROOT, prototype } from "./lib.ts";
 import { capture, paths } from "./baseline.ts";
 import { navPath, type Nav } from "./build.ts";
+import { sourceHash } from "./generate.ts";
 import { fateOf, files, manifest } from "./repo.ts";
 import { features, registry, screensOf, shots } from "./spec.ts";
 import { existsSync } from "node:fs";
@@ -72,6 +73,11 @@ for (const [id, map] of Object.entries(nav.routes))
   for (const to of Object.values(map))
     if (to.startsWith("toast:") && !stubs.has(to.slice(6)))
       fail("заглушки", `${id}: ${to} без класу в spec/stubs.yaml`);
+
+// згенероване демо не відстає від макета й переходів
+const { meta } = await import("../test-app/src/generated/index.ts");
+if (meta.source !== (await sourceHash()))
+  fail("демо", "test-app/src/generated застарів: bun run app:generate");
 
 const all = await features();
 const ruleIds = new Map<string, string>();

@@ -6,9 +6,22 @@
     "moduleResolution": "bundler",
     "strict": true,
     "noEmit": true,
-    "types": ["bun"],
+    "types": [
+      "bun"
+    ],
     "allowImportingTsExtensions": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "jsx": "react-jsx",
+    "resolveJsonModule": true,
+    "lib": [
+      "esnext",
+      "dom",
+      "dom.iterable"
+    ]
   },
-  "include": ["tools/**/*.ts"]
+  "include": [
+    "tools/**/*.ts",
+    "test-app/src/**/*.ts",
+    "test-app/src/**/*.tsx"
+  ]
 }

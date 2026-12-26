@@ -49,6 +49,7 @@ export interface Link {
   to: string;
   k: string;
   a?: string;
+  t?: number;
 }
 export interface ProtoScreen {
   name: string;
