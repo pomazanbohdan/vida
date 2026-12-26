@@ -6,6 +6,7 @@ import palettes from "./generated/palettes.json";
 import { rowMenu, View, type Ctx } from "./render.tsx";
 import type { Action } from "./behaviour.ts";
 import { reset } from "./fields.tsx";
+import { showTasks, withTasks } from "./tasks-ui.ts";
 import type { Link, Node, Screen } from "./types.ts";
 
 const START = "ONB-01";
@@ -100,7 +101,7 @@ const nodes = (n: Node): Node[] => [n, ...(n.ch?.flatMap(nodes) ?? [])];
 function App() {
   const theme = usePalette();
   const [tick, setTick] = useState(0);
-  const screen = useScreen(tick);
+  const screen = showTasks(useScreen(tick));
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       if (e.defaultPrevented || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target as Element).tagName)) return;
@@ -180,7 +181,7 @@ function App() {
 
   if (!screen) return <p className="p-6">Завантаження…</p>;
   const flipKey = (n: Node) => `${screen.id}:${n.l?.t ?? n.r}`;
-  const ctx: Ctx = {
+  const ctx: Ctx = withTasks({
     screen: screen.id,
     follow: (l: Link) => {
       if (l.to === "more") {
@@ -227,7 +228,7 @@ function App() {
       if (n.role !== "radio") flipped.set(flipKey(n), !ctx.checked(n));
       setTick((t) => t + 1);
     },
-  };
+  }, screen, (text, undo) => setToast({ text, undo }), () => setTick((t) => t + 1));
   const sheet = screen.backdrop !== undefined;
   return (
     <main data-screen={screen.name} className="mx-auto flex h-dvh max-w-[430px] flex-col bg-(--background) pt-[env(safe-area-inset-top)]">

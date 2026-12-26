@@ -97,6 +97,16 @@ await act("MSG-01", "утримання повідомлення", `const el=q('
 await act("MSG-01", "надсилання", `const i=q('input[aria-label="Повідомлення"]');await type(i,'Перевірка');q('button[aria-label="Способи надсилання"]').click();await wait(150);button('Надіслати без звуку').click();await wait(150);return q('main').innerText+'|'+i.value`, /Перевірка[\s\S]*без звуку[\s\S]*\|$/);
 await act("NOTE-01", "утримання картки нотатки", `const el=q('main a[data-press]');pe(el,'pointerdown',100,300);await wait(700);return location.hash`, /^#NOTE-03$/);
 await act("ACT-09", "прапорець на місці", `const a=q('main a[role=checkbox]'),was=a.getAttribute('aria-checked');a.click();await wait(150);const b=q('main a[role=checkbox]');return [was!==b.getAttribute('aria-checked'),location.hash].join()`, /^true,#ACT-09$/);
+// задачі: дія переживає перезавантаження (spec/data/tasks.yaml)
+const main = `q('main').innerText`;
+await view.evaluate(`localStorage.removeItem('vida:tasks')`);
+await act("TASK-22", "кружок виконує задачу", `q('main a[aria-label="Виконати"]').click();await wait(200);return ${main}+'|'+status()`, /ВИКОНАНІ · 2[\s\S]*Оплатити друк[\s\S]*\|[\s\S]*Скасувати/);
+await act("TASK-22", "виконане збережено", `return ${main}`, /ВИКОНАНІ · 2/);
+await act("TASK-23", "свайп «Відкласти»", `await swipe(${row},-320);return String(${main}.includes('Ідея для афіші'))`, /^false$/);
+await act("TASK-23", "відкладене збережено", `return String(${main}.includes('Ідея для афіші'))`, /^false$/);
+await act("TASK-23", "швидке додавання", `q('main a[href="#TASK-29"]').click();await wait(500);const i=q('main input');i.focus();await type(i,'Купити воду');all('main a').find(a=>a.textContent.trim()==='Додати').click();await wait(600);return location.hash+'|'+${main}`, /^#TASK-23\|[\s\S]*Купити воду/);
+await act("TASK-23", "створене збережено", `return ${main}`, /Купити воду/);
+await view.evaluate(`localStorage.removeItem('vida:tasks')`);
 for (const id of shots) {
   await settle(id);
   await Bun.sleep(300);
