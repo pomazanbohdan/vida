@@ -1,10 +1,11 @@
 sources:
   - {"file":"materials/specs/spec-vida-resource-domain/SPEC.md"}
   - {"file":"materials/specs/spec-vida-resource-domain/domain-cases.md"}
+  - {"file":"materials/specs/spec-vida-resource-domain/domain-glossary.md"}
 entries:
   "ef9e6a9a61": "drop: службова примітка про незакриті рішення"   # **Decision-gated OQ-0003 kernel.** Approved Resource/Space/Relation be
   "c06a2ecd37": "rule: RES-N01"   # Container identity, ContactCard placement, cross-Space edges and copy/
-  "0f97b966c7": "rule: RES-R04"   # Messenger, Notes, Projects, Files and external Apps must point to the 
+  "0f97b966c7": "rule: RES-R04"   # Messenger, Notes, Projects, Files and external Apps must point to the
   "ff896d6834": "rule: RES-R01; rule: RES-R04"   # A shared domain contract lets a task reference a note or file, support
   "1ab2c83bad": "drop: назва пункту списку"   # - **CAP-1**
   "4e72392c2f": "rule: RES-R01"   # - **intent:** Every Resource can be addressed and revisited under a st
@@ -13,18 +14,18 @@ entries:
   "f6154e845c": "rule: RES-R06"   # - **intent:** People can organize Resources in containers while config
   "2ee04a3571": "rule: RES-R06"   # - **success:** Effective permissions are explainable across Space, App
   "28fdc6741d": "drop: назва пункту списку"   # - **CAP-3**
-  "4349db1ce7": "rule: RES-R04"   # - **intent:** Apps can relate Resources without copying their content 
+  "4349db1ce7": "rule: RES-R04"   # - **intent:** Apps can relate Resources without copying their content
   "1d625aa069": "rule: RES-R04"   # - **success:** A Task can link a Note, Forum Topic and File; each dest
   "9c7dc60a80": "drop: назва пункту списку"   # - **CAP-4**
   "038bc65152": "rule: RES-R07"   # - **intent:** The same File can serve multiple conversations, notes an
-  "b53ac1fd2b": "rule: RES-R07"   # - **success:** Several attachments reference one stable File identity 
+  "b53ac1fd2b": "rule: RES-R07"   # - **success:** Several attachments reference one stable File identity
   "bb2f597a65": "drop: назва пункту списку"   # - **CAP-5**
   "11ff4092c0": "rule: RES-R09; rule: RES-R10"   # - **intent:** A Resource remains readable and editable across supporte
   "9c5ffe9e8f": "rule: RES-R09"   # - **success:** Historical payload retains its writer schema/version; r
   "ef03374dd0": "drop: назва пункту списку"   # - **CAP-6**
   "76da04301e": "rule: RES-R11"   # - **intent:** A person can find and carry authorized related data acro
   "34b1626341": "rule: RES-R11"   # - **success:** Local search and portable export include only accessibl
-  "e6681d1f0f": "rule: RES-R02"   # - Space is the approved top-level boundary for ownership, membership, 
+  "e6681d1f0f": "rule: RES-R02"   # - Space is the approved top-level boundary for ownership, membership,
   "5aa5d29cb6": "rule: RES-R03; rule: RES-R04"   # - App schemas declare Resource types and actions; Core applies the sam
   "3d1b5efca2": "rule: RES-R05"   # - Knowing or guessing a Resource ID never substitutes for object-level
   "4f654c8041": "rule: RES-R06"   # - Access inheritance follows Platform → Space → AppInstance → Containe
@@ -32,11 +33,11 @@ entries:
   "556f115891": "rule: RES-R08"   # - File metadata and Resource relations are distinct from immutable blo
   "4a405a3ed3": "rule: RES-N01"   # - Choosing whether Container is itself a Resource, allowing multiple s
   "c0054dbfa9": "rule: RES-N01"   # - Defining cross-Space Relation replication/ownership, ContactCard vau
-  "506ed32ebd": "rule: RES-R04; rule: RES-N01"   # - Giving linked content, external Apps or search providers additional 
+  "506ed32ebd": "rule: RES-R04; rule: RES-N01"   # - Giving linked content, external Apps or search providers additional
   "50bdbaf064": "rule: RES-S01"   # On two devices, a user creates a Note, Task and File offline, links th
   "83feae89c6": "rule: RES-S01"   # The same IDs and one File appear on both devices; a participant who ca
   "4fdf5d596b": "rule: RES-S01"   # After a compatible schema update, the Note opens and its next valid ed
-  "51d9458d95": "oq: OQ-0003"   # - Is Container a Resource with its own schema/history or a structural 
+  "51d9458d95": "oq: OQ-0003"   # - Is Container a Resource with its own schema/history or a structural
   "5d79135979": "oq: OQ-0003"   # - Where does a canonical ContactCard live relative to Persona and Pers
   "451e6887a9": "oq: OQ-0003"   # - Who owns/authorizes a Relation, and how do cross-Space edges and bac
   "56e3e92a2f": "oq: OQ-0034"   # - How do move, copy and revision actions determine destination scope a
@@ -44,14 +45,30 @@ entries:
   "63c6154231": "rule: RES-R07"   # | RES-02 | One File is attached to a message, note and task | Three au
   "d357ddaeb5": "rule: RES-R04"   # | RES-03 | Viewer can read a Task but not its linked Note | Task remai
   "667ba425ab": "rule: RES-R11"   # | RES-04 | Revocation arrives while a Resource is shown in search or a
-  "814d1b953d": "rule: RES-R06"   # | RES-05 | Lower Resource rule says allow, upper Container/Space rule 
+  "814d1b953d": "rule: RES-R06"   # | RES-05 | Lower Resource rule says allow, upper Container/Space rule
   "cc6850a021": "rule: RES-R09"   # | RES-06 | AppPackage v2 adds optional field with safe default to an o
   "fffac10f09": "rule: RES-R09"   # | RES-07 | AppPackage v2 adds required field without safe default | Ol
   "562c962f11": "rule: RES-R10"   # | RES-08 | Old client receives a Resource with mandatory unknown schem
   "d37ded5193": "rule: RES-R08"   # | RES-09 | File payload cannot be downloaded to this Device | File met
   "aef8ef4a00": "rule: RES-R11"   # | RES-10 | Export selected accessible Resources and Relations | Export
-  "043b7b337b": "rule: RES-R05"   # | RES-11 | Actor supplies a known or guessed ID of a Resource outside 
+  "043b7b337b": "rule: RES-R05"   # | RES-11 | Actor supplies a known or guessed ID of a Resource outside
   "d8c37076f2": "rule: RES-N01"   # Decision-dependent future fixtures: Container move/multi-parent behavi
   "4d059d2ee2": "oq: OQ-0003; oq: OQ-0034"   # These cannot be specified as passing outcomes until their OQ-0003/OQ-0
   "b2598f9169": "rule: RES-R05"   # Security reference: [OWASP IDOR Prevention](https://cheatsheetseries.o
   "d3abeae904": "drop: межа посилання на OWASP: звʼязків і формату не визначає"   # These support RES-03/04/10/11; they do not define VIDA's Relation owne
+  "3509484d75": "drop: пояснення глосарію, не окрема норма"   # `Approved` means the meaning is already supported by an appr
+  "6c5a305d63": "drop: пояснення глосарію, не окрема норма"   # `Open` means the term is useful but its exact domain shape s
+  "1ac670aa9b": "drop: пояснення глосарію, не окрема норма"   # | Persona | Separate cryptographic user identity with its ow
+  "f37eb8183b": "rule: RES-R02"   # | Space | Top-level ownership, membership, keys, policy, App
+  "45cf066789": "rule: RES-R02; rule: RES-R03"   # | AppPackage / AppInstance | Signed package definition / one
+  "dad2449846": "rule: RES-R01"   # | Resource | Stable addressed schema record. PRD examples: M
+  "392269cfd9": "rule: RES-R02"   # | Author / Owner | Author created a Resource; Owner is the r
+  "632beb7482": "rule: RES-R09"   # | ResourceType / Schema | Declared record kind and versioned
+  "1509b2433e": "oq: OQ-0003"   # | Container | Organizing and permission-inheritance scope wi
+  "cba35be1bd": "rule: RES-R04; oq: OQ-0003"   # | Relation | Typed edge between Resources, not a copied payl
+  "398b9ab9e7": "rule: RES-R07"   # | Attachment | Relation to a File Resource. Reusing a File d
+  "0445f7040b": "rule: RES-R12"   # | Backlink | Reverse navigation/projection from a Relation;
+  "14becc1856": "rule: RES-R08"   # | File / Blob | File is a versioned Resource with stable ID
+  "213a4212c0": "rule: RES-R12"   # | Conflict | Incompatible causally concurrent versions that
+  "d89453f3f3": "drop: пояснення глосарію, не окрема норма"   # `ContactCard` and `File` are Core-level records, so this glo
+  "b0fb3ca32c": "drop: пояснення глосарію, не окрема норма"   # A record's exact owner scope must be explicit in its contrac
