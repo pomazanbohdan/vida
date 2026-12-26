@@ -1,0 +1,85 @@
+sources:
+  - {"file":"materials/specs/spec-vida-files/SPEC.md"}
+  - {"file":"materials/specs/spec-vida-files/file-conformance-cases.md"}
+  - {"file":"docs/02-requirements/access-control-requirements.md","section":"### REQ-ACL-024 — Вкладення файла для аудиторії без доступу"}
+  - {"file":"docs/02-requirements/transport-sync-requirements.md","section":"## Автозавантаження та мобільна мережа"}
+entries:
+  "ab7be72236": "rule: FILE-N02; oq: OQ-0029; rule: REQ-DL-002"   # **Decision-gated contract.** File behavior approved for Release 1 is a
+  "40b17c11b5": "drop: мотивація розділу, поведінку несуть FILE-R01–R07"   # People need files that belong to their Spaces and can be reused in mes
+  "9ced508e49": "rule: FILE-R04; rule: FILE-R07"   # Offline capture and resumable transfer must not create a false “saved”
+  "0e91edade5": "drop: назва пункту списку"   # - **CAP-1**
+  "28a6a88c8f": "rule: FILE-R01"   # - **intent:** A user can browse the Files view of an authorized Space 
+  "b0a8fea9ee": "rule: FILE-R01"   # - **success:** Each file retains a stable ID, versions and permissions
+  "50115ef863": "drop: назва пункту списку"   # - **CAP-2**
+  "cb0d07a68b": "rule: FILE-R02"   # - **intent:** A user can attach the same file to several messages, not
+  "f806363acf": "rule: FILE-R02; rule: FILE-R03"   # - **success:** Relations reuse one File resource without duplicating i
+  "0d802fa163": "drop: назва пункту списку"   # - **CAP-3**
+  "38c94db4bb": "rule: FILE-R04"   # - **intent:** A user can add a file offline and send it when a route b
+  "7931a6f669": "rule: FILE-R04"   # - **success:** “Saved locally” appears only after recoverable staged b
+  "f823b60369": "drop: назва пункту списку"   # - **CAP-4**
+  "741c3e9fdc": "rule: REQ-DL-002"   # - **intent:** A user can control whether a large remote file downloads
+  "7c83aff42a": "rule: REQ-DL-005; rule: FILE-R09"   # - **success:** Metadata remains visible, a payload above the configure
+  "efe72bb5e3": "drop: назва пункту списку"   # - **CAP-5**
+  "ca3fb8353f": "rule: FILE-R05"   # - **intent:** A user can receive a file despite interrupted transfer.
+  "acf0f08cff": "rule: FILE-R05"   # - **success:** The client verifies the manifest and chunks, rejects co
+  "20a0a35847": "drop: назва пункту списку"   # - **CAP-6**
+  "01a0e68cb0": "rule: FILE-R07"   # - **intent:** A user can compare incompatible file replacements and ke
+  "293ddfcb3e": "rule: FILE-R07"   # - **success:** Incomparable accepted variants remain recoverable and v
+  "a3197152ca": "rule: FILE-R11"   # - Immutable large payload transfer is separate from the signed operati
+  "5d18a19a1a": "rule: FILE-R06"   # - Possession of bytes or a stale transfer ticket never grants future f
+  "2b326dd7ef": "rule: FILE-R03; rule: REQ-ACL-024.2; rule: REQ-ACL-024.5"   # - A readable message, note or task containing a File relation never gr
+  "cc65b9d005": "rule: FILE-R06; rule: FILE-R12"   # - Sensitive stored payloads must satisfy [OWASP MASVS-STORAGE-1](https
+  "b090e70e9a": "rule: FILE-R09"   # - The auto-download size setting controls admission to download, not p
+  "1a753b6c0e": "rule: FILE-R08"   # - Conflict payloads and pins remain recoverable until a safe retention
+  "beccfc185e": "rule: FILE-R10; rule: FILE-R12"   # - Deletion and revocation cannot promise physical erasure of already e
+  "79f184e08f": "rule: FILE-N01"   # - General-purpose OS folder synchronization like OneDrive in Release 1
+  "e9d5534275": "rule: FILE-N02"   # - A selected digest, chunk, key-wrap and ticket format before the corr
+  "b96646a5fa": "rule: FILE-N02"   # - Guaranteed immediate erasure of all copies after deleting a referenc
+  "5921e1fd42": "rule: FILE-S01"   # On two devices, a user attaches a photo offline to a note and task, re
+  "e84ba1d646": "rule: FILE-S01"   # The receiving device verifies the bytes and the same File ID remains l
+  "ffd4fd0fa4": "rule: FILE-S01"   # A second, incompatible replacement does not erase either version; the 
+  "bd309d015b": "drop: посилання на файл кейсів, тепер files-cases.yaml"   # The [conformance cases](file-conformance-cases.md) make each result ob
+  "54f5153724": "oq: OQ-0029"   # - Which digest, encryption, key wrapping, manifest and transfer-ticket
+  "afee5edd9b": "oq: OQ-0033"   # - Which comparable authority proof orders or exposes conflicting File 
+  "097d421f9b": "oq: OQ-0034"   # - What retention frontier and proof permit GC after conflicting revisi
+  "9f96549ade": "norm: docs/04-specifications/blob-store-contract.md; norm: docs/03-architecture/decisions/ADR-0017-concurrent-status-file-conflict.md"   # These scenarios trace the approved [Release-1 bundle](../../../docs/01
+  "4fb75fbc27": "drop: статус «цілі приймання» записано в назві files-cases"   # They are acceptance targets, not an implemented transfer claim.
+  "eb7b9eba0e": "rule: FILE-F01"   # | FILE-F01 | Open Files view in each authorized Space. A File has one 
+  "25a2f2dfc4": "rule: FILE-F02"   # | FILE-F02 | Attach the same File to message, note and task. Each rela
+  "a915541039": "rule: FILE-F03"   # | FILE-F03 | Add a photo while offline; kill the process after confirm
+  "3fc7a9a563": "rule: FILE-F04"   # | FILE-F04 | Fill disk before recoverable payload commit. The UI repor
+  "280e453a2b": "rule: FILE-F05"   # | FILE-F05 | Receive metadata for a file above configured auto-downloa
+  "71a9078e98": "rule: FILE-F06"   # | FILE-F06 | Inbound payload write fails from quota, disk or I/O. Shar
+  "f247f42ea2": "rule: FILE-F07"   # | FILE-F07 | Interrupt transfer after some chunks and reconnect. Resum
+  "826312ce73": "rule: FILE-F08"   # | FILE-F08 | Expire or leak a transfer ticket, or revoke File access b
+  "35a7407ab3": "rule: FILE-F09"   # | FILE-F09 | Two incompatible replacement versions have incomparable v
+  "dfc1d7679a": "rule: FILE-F10"   # | FILE-F10 | Resolve an alternative as revision or separate copy. Revi
+  "2538630a5f": "rule: FILE-F11"   # | FILE-F11 | Two offline incompatible resolutions later reconcile or a
+  "d5eb11b702": "rule: FILE-F12"   # | FILE-F12 | Remove one relation or resolve one local branch. GC does 
+  "e72dd6003b": "rule: FILE-F13"   # | FILE-F13 | Delete a File reference or revoke access. A formerly auth
+  "194bdca048": "rule: FILE-F14"   # | FILE-F14 | Inspect retained sensitive payload and local temporary ch
+  "567444d83c": "rule: FILE-F15"   # | FILE-F15 | A reader may open a message, note or task linked to a Fil
+  "9a0fa67b47": "rule: FILE-F16"   # | FILE-F16 | A File was previously authorized, locally indexed and vis
+  "044894c286": "rule: FILE-C02; norm: docs/04-specifications/blob-store-contract.md"   # - Use the adopted BlobStore manifest, interface and acceptance contrac
+  "2698ad3bad": "rule: FILE-R01; rule: FILE-R07; rule: FILE-N02"   # - The sources approve per-Space Files views, stable File identity, ver
+  "ff65e901a1": "oq: OQ-0033; oq: OQ-0034"   # - The exact conflict acceptance proof is still `OQ-0033/0034`; transpo
+  "4dd3fa40da": "rule: FILE-C03"   # - `FILE-F15` asserts the existing access boundary, not a sharing flow.
+  "da8f88410f": "rule: FILE-C01"   # - Unless a scenario is explicitly OS-specific, these cases run on inst
+  "52159e1aac": "drop: заголовок, правила — REQ-ACL-024.1–6"   # ### REQ-ACL-024 — Вкладення файла для аудиторії без доступу
+  "5ddb14179f": "drop: дата, OQ й сфера — поля decided, question, applies"   # Рішення власника продукту 2026-12-26 (`OQ-0083`).
+  "df4edfa783": "drop: дата, OQ й сфера — поля decided, question, applies"   # Правило діє в чатах, каналах, нотатках, задачах і подіях.
+  "8ef0bcf209": "rule: REQ-ACL-024.1"   # - Новий файл, доданий із пристрою прямо в розмову чи ресурс, `MUST` от
+  "1d0888d1ff": "rule: REQ-ACL-024.2"   # - Коли наявний File читають не всі з аудиторії, клієнт `MUST` до надси
+  "28f4bc60f1": "rule: REQ-ACL-024.3"   # - Доступ, виданий аудиторії, `MUST` поширюватися на тих, хто приєднаєт
+  "f064f276e1": "rule: REQ-ACL-024.4"   # - Якщо аудиторія відкрита для всіх, клієнт `MUST` окремо попередити, щ
+  "7259f1f5a1": "rule: REQ-ACL-024.5"   # - Читач без доступу `MUST` бачити «Файл без доступу» без назви, розмір
+  "4707d82c79": "rule: REQ-ACL-024.6"   # - Відправник `MUST` бачити, скільком адресатам файл недоступний, і мат
+  "4b2bc61835": "drop: дата, OQ й сфера — поля decided, question, applies"   # Рішення власника продукту 2026-12-26 (`OQ-0066`): окрема межа для кожн
+  "53b1cc040f": "rule: REQ-DL-001"   # - `REQ-DL-001`: налаштування автозавантаження `MUST` бути окремим для 
+  "5883dff62e": "rule: REQ-DL-002"   # - `REQ-DL-002`: межа задається окремо для Wi-Fi, мобільної мережі та р
+  "995e6c8010": "rule: REQ-DL-003"   # - `REQ-DL-003`: текст, мініатюри й голосові повідомлення `MUST` завант
+  "7d53dfeafe": "rule: REQ-DL-004"   # - `REQ-DL-004`: в ощадному режимі платформи вкладення `MUST NOT` заван
+  "031bf0aada": "rule: REQ-DL-005"   # - `REQ-DL-005`: файл понад межу `MUST` показувати розмір і дію заванта
+  "b94da84f6c": "rule: REQ-DL-006"   # - `REQ-DL-006`: перед надсиланням понад 20 МБ мобільною мережею клієнт
+  "7bd5eed296": "rule: REQ-DL-007"   # - `REQ-DL-007`: коли вільно менше 1 ГБ, автозавантаження `MUST` зупиня
+  "5354f56f70": "rule: REQ-DL-008"   # - `REQ-DL-008`: під час дзвінка передавання вкладень `MUST` призупинят

@@ -1,0 +1,9 @@
+# VIDA
+
+- Джерела правди по черзі: графіка (`design/screens/vida.fig` і переходи), правила (`spec/features/`), ADR і `docs/04-specifications/`. PRD, epics, UX-тексти й дослідження — не норма.
+- Щодо вигляду й взаємодії перемагає графіка; щодо безпеки, прав і даних — правило. Суперечність — дефект.
+- Новий код — лише TypeScript. Усе дає системний Bun 1.5: `bun run`, `bun test`, `bun check` (типи), `bun lint --type-aware`, `bun fmt`, `bun build`. Без `npm`, `npx`, `pnpm`, Vite, `tsc`; пакет додавати, лише коли в Bun цього немає.
+- ID екранів сталі: не перенумеровувати й не видавати вдруге. Реєстр — `spec/screens.yaml`.
+- `test-app/` — демонстраційна PWA, не продуктовий клієнт. `test-app/src/generated/` руками не правити.
+- Крок закрито, коли пройшли `bun run verify` і незалежний сліпий агент; звіт — у `spec/verify/`.
+- Пошук по специфікаціях: `bun run spec find|show|screen|ids`.

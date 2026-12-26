@@ -1,0 +1,28 @@
+# Доля кожного файла репозиторію. Перше правило, що збіглося, перемагає. Перевіряє `bun run verify`.
+# norm — лишається нормою; migrate — правила переносяться в spec/, потім архів;
+# archive — доказ, не норма; keep — інструменти, дизайн, службове.
+rules:
+  - {path: "docs/03-architecture/decisions/**", fate: norm}
+  - {path: "docs/04-specifications/**", fate: norm}
+  - {path: "docs/00-governance/**", fate: norm}
+  - {path: "docs/01-product/feature-candidates.md", fate: archive, note: "невибрані можливості"}
+  - {path: "docs/01-product/**", fate: norm}
+  - {path: "docs/02-requirements/**", fate: migrate}
+  - {path: "docs/03-architecture/**", fate: norm}
+  - {path: "docs/_templates/**", fate: keep}
+  - {path: "docs/README.md", fate: keep}
+  - {path: "materials/specs/**", fate: migrate}
+  - {path: "materials/planning-artifacts/research/**", fate: archive}
+  - {path: "materials/planning-artifacts/ux-designs/**", fate: migrate}
+  - {path: "materials/planning-artifacts/prds/**", fate: migrate}
+  - {path: "materials/planning-artifacts/architecture/**", fate: migrate, note: "AD без ADR переносяться в ADR"}
+  - {path: "materials/planning-artifacts/**", fate: migrate}
+  - {path: "materials/implementation-artifacts/**", fate: migrate, note: "відкрите → OQ"}
+  - {path: "materials/**", fate: archive}
+  - {path: "research/**", fate: archive}
+  - {path: "design/**", fate: keep}
+  - {path: "spec/**", fate: keep}
+  - {path: "tools/**", fate: keep}
+  - {path: "test-app/**", fate: keep}
+  - {path: ".agents/**", fate: keep}
+  - {path: "{AGENTS.md,README.md,work.md,package.json,bun.lock,tsconfig.json,.gitignore,skills-lock.json}", fate: keep}

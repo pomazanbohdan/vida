@@ -1,0 +1,72 @@
+import { join } from "node:path";
+
+export const ROOT = join(import.meta.dir, "..");
+export const FIG = join(ROOT, "design/screens/vida.fig");
+const CLI = Bun.which("openpencil", {
+  PATH: join(ROOT, "node_modules/.bin"),
+});
+
+/** Виконує JS усередині .fig; `out` — куди записати змінений макет. */
+export async function evaluate<T>(code: string, out?: string): Promise<T> {
+  const cli = process.env.OPENPENCIL || CLI || "openpencil";
+  const proc = Bun.spawn(
+    [cli, "eval", FIG, "--stdin", "--json", ...(out ? ["-o", out] : [])],
+    { stdin: new Blob([code]), stdout: "pipe", stderr: "pipe" },
+  );
+  const [text, err, exit] = await Promise.all([
+    new Response(proc.stdout).text(),
+    new Response(proc.stderr).text(),
+    proc.exited,
+  ]);
+  if (exit !== 0 || (out && !(await Bun.file(out).exists())))
+    throw new Error((text + err).slice(-1500));
+  // після JSON CLI може дописати «Written to …» чи попередження
+  const start = text.search(/[[{"]/);
+  const close = { "[": "]", "{": "}", '"': '"' }[text[start] ?? "{"] ?? "}";
+  // лише перше значення: у попередженнях після нього теж бувають дужки
+  for (
+    let end = text.indexOf(close, start + 1);
+    end >= 0;
+    end = text.indexOf(close, end + 1)
+  )
+    try {
+      return JSON.parse(text.slice(start, end + 1)) as T;
+    } catch {}
+  return JSON.parse(text.slice(start)) as T;
+}
+
+export const transpile = (source: string) =>
+  new Bun.Transpiler({ loader: "ts" }).transformSync(source);
+
+/** Виконує TS-скрипт із `tools/figma`: файл оголошує `main`, результат — JSON. */
+export async function pencil<T>(script: string): Promise<T> {
+  const source = await Bun.file(join(ROOT, "tools/figma", script)).text();
+  return evaluate<T>(`${transpile(source)}\nreturn await main()`);
+}
+
+export interface Link {
+  r: number[];
+  to: string;
+  k: string;
+  a?: string;
+}
+export interface ProtoScreen {
+  name: string;
+  page: string;
+  w: number;
+  h: number;
+  links: Link[];
+  states: string[];
+}
+
+/** Екрани зібраного прототипу: переходи й стани вже розгорнуті. */
+export async function prototype(): Promise<Record<string, ProtoScreen>> {
+  const html = await Bun.file(
+    join(ROOT, "design/prototypes/index.html"),
+  ).text();
+  const from = html.indexOf("const SCREENS=") + "const SCREENS=".length;
+  return JSON.parse(html.slice(from, html.indexOf("};\n", from) + 1));
+}
+
+export const screenKey = (name: string, page: string) =>
+  (page.includes("Темна") ? "dark-" : "") + name.split(" ")[0];

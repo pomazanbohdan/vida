@@ -1,4 +1,4 @@
-// Помічники для `vida.py run`: додаються перед кожним скриптом. Не посилатися на ID екранів — вони змінюються.
+// Помічники для `bun run design run`: додаються перед кожним скриптом. Не посилатися на ID екранів — вони змінюються.
 for(const s of ['Regular','Medium','SemiBold','Bold'])await figma.loadFontAsync({family:'Geist',style:s})
 const V={};for(const v of figma.variables.getLocalVariables())V[v.name]=v
 const MODE=figma.variables.getLocalVariableCollections()[0].modes.find(m=>m.name==='Light').modeId
@@ -10,7 +10,7 @@ const screens=()=>PAGES.flatMap(p=>p.findAll(isScreen))
 const F=id=>{const s=screens().find(f=>f.name.startsWith(id+' '));if(!s)throw new Error('немає екрана '+id);return s}
 const body=s=>(typeof s==='string'?F(s):s).children.find(c=>c.name==='Content'||c.name==='Sheet')
 const comp=(name,variant)=>{const c=LIB.findOne(x=>x.name===name&&(x.type==='COMPONENT'||x.type==='COMPONENT_SET'));const r=variant?c?.children.find(k=>k.name===variant):c;if(!r)throw new Error('немає компонента '+name+' '+(variant||''));return r}
-const icon=n=>{const c=LIB.findOne(x=>x.type==='COMPONENT'&&x.name.startsWith('Icon/'+n+' '));if(!c)throw new Error('немає значка '+n+' (див. vida.py icons)');return c}
+const icon=n=>{const c=LIB.findOne(x=>x.type==='COMPONENT'&&x.name.startsWith('Icon/'+n+' '));if(!c)throw new Error('немає значка '+n+' (див. design icons)');return c}
 const texts=n=>n.findAll(t=>t.type==='TEXT')
 const put=(par,node)=>{par.appendChild(node);node.layoutSizingHorizontal='FILL';return node}
 const paint=(node,color)=>{for(const v of node.findAll(n=>n.type==='VECTOR')){if(v.strokes.length)v.strokes=fill(color);if(v.fills!==figma.mixed&&v.fills.length)v.fills=fill(color)}}
@@ -36,7 +36,8 @@ const sheetRow=(sh,ic,label,danger)=>{const c=LIB.findOne(x=>x.type==='COMPONENT
 const headerTitle=(s,title,sub)=>{const t=texts(s.children[0]),big=t.reduce((a,b)=>b.fontSize>a.fontSize?b:a);big.characters=title;big.fontSize=28
   const st=t[t.indexOf(big)+1];if(st&&!/Онлайн|Офлайн/.test(st.characters)){st.characters=sub||' ';st.fontSize=13;st.visible=!!sub}}
 const flowOf=prefix=>{const s=screens().find(f=>f.name.startsWith(prefix+'-'));if(!s)throw new Error('немає розділу '+prefix);return s.parent}
-const nextId=prefix=>prefix+'-'+String(Math.max(0,...screens().filter(f=>f.name.startsWith(prefix+'-')).map(f=>+f.name.split(/[- ]/)[1]))+1).padStart(2,'0')
+const ISSUED={"ACT":10,"APP":16,"APR":6,"BKP":25,"CAL":28,"CALL":21,"CHL":27,"CHN":19,"CON":27,"DATA":31,"DEV":14,"FILE":12,"FRM":21,"INF":35,"MSG":36,"NAV":16,"NOTE":51,"ONB":11,"PRF":11,"RCV":14,"SET":30,"SPC":65,"TASK":89,"WEB":11,"WIN":5} // пише `bun run spec ids`
+const nextId=prefix=>prefix+'-'+String(Math.max(ISSUED[prefix]||0,...screens().filter(f=>f.name.startsWith(prefix+'-')).map(f=>+f.name.split(/[- ]/)[1]))+1).padStart(2,'0')
 // шаблони шукаємо за будовою, а не за ID
 const template=sheet=>screens().find(s=>sheet?s.children.some(c=>c.name==='Sheet'):/^Type=Back, Actions=0, Lines=4, Variant=1/.test(s.children[0]?.mainComponent?.name||'')&&s.children.length===2&&s.children[1].name==='Content')
 // новий екран розділу; ID призначається сам. after — ID, після якого стати (інакше в кінець)
@@ -51,9 +52,13 @@ const newComp=(name,dir,gap)=>{const c=figma.createComponent();c.name=name;LIB.a
 const ensure=(name,build)=>LIB.findOne(c=>c.type==='COMPONENT'&&c.name===name)||build()
 const inst=(par,c,fillW=true)=>{const i=c.createInstance();par.appendChild(i);if(fillW)i.layoutSizingHorizontal='FILL';return i}
 const plain=(c,str,size,style,color)=>{const t=text(c,str,size,style,color);return t}
-// панель дій: actionBar(c,'Нотатки · швидке створення',[[значок,підпис]])
-const actionBar=(par,name,items)=>inst(par,ensure('Action bar/'+name,()=>{const r=newComp('Action bar/'+name,'HORIZONTAL',4);r.resize(366,56);r.primaryAxisSizingMode='FIXED';r.counterAxisSizingMode='AUTO';r.paddingTop=r.paddingBottom=r.paddingLeft=r.paddingRight=4;r.cornerRadius=20;r.fills=fill('muted')
-  for(const [ic,label] of items){const b=box(r,'Button '+label,'VERTICAL',2);b.layoutSizingHorizontal='FILL';b.counterAxisAlignItems='CENTER';b.paddingTop=b.paddingBottom=6;const i=icon(ic).createInstance();b.appendChild(i);i.resize(20,20);paint(i,'foreground');plain(b,label,10,'Medium','mutedForeground').textAlignHorizontal='CENTER'}return r}))
+// панелі: toolbar(c,[[значок,підпис]]) — дії; choiceBar(c,[[значок,підпис]],вибраний) — вибір одного
+const bar=(par,kind,items,selected)=>{const i=inst(par,comp(kind,'Items='+items.length));i.name=kind
+  items.forEach(([ic,label],j)=>{const b=i.children[j];b.name='Button '+label;const k=b.children[0];k.swapComponent(icon(ic));k.resize(22,22)
+    const danger=kind==='Toolbar'&&ic==='trash-2', on=label===selected
+    paint(k,danger?'destructive':on?'primary':'foreground');const s=b.children[1];s.characters=label;s.fills=fill(danger?'destructive':on?'primary':kind==='Toolbar'?'mutedForeground':'foreground');b.fills=on?fill('card'):[]});return i}
+const toolbar=(par,items)=>bar(par,'Toolbar',items)
+const choiceBar=(par,items,selected)=>bar(par,'Choice bar',items,selected)
 const createButton=par=>{const c=ensure('Create button',()=>{const b=newComp('Create button','HORIZONTAL',8);b.primaryAxisSizingMode=b.counterAxisSizingMode='AUTO';b.paddingLeft=b.paddingRight=18;b.paddingTop=b.paddingBottom=14;b.cornerRadius=18;b.counterAxisAlignItems='CENTER';b.fills=fill('primary');const i=icon('plus').createInstance();b.appendChild(i);i.resize(20,20);paint(i,'primaryForeground');const t=figma.createText();t.fontName={family:'Geist',style:'SemiBold'};t.characters='Створити';t.fontSize=15;t.fills=fill('primaryForeground');b.appendChild(t);return b})
   const row=box(par,'Create','HORIZONTAL',0);row.primaryAxisAlignItems='MAX';const i=c.createInstance();row.appendChild(i);i.name='Button Створити';return row}
 // рядок задачі: дотик по кружку — «done», по рядку — деталь

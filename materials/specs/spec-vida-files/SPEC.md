@@ -14,7 +14,7 @@ companions:
 sources: []
 ---
 
-> **Decision-gated contract.** File behavior approved for Release 1 is assembled here; cryptographic byte profile, download defaults and safe retention frontier remain open.
+> **Decision-gated contract.** File behavior approved for Release 1 is assembled here; cryptographic byte profile and safe retention frontier remain open; download defaults follow `REQ-DL-001–008`.
 
 # VIDA Files
 

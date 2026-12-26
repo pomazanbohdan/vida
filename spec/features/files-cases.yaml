@@ -1,0 +1,25 @@
+id: files-cases
+title: Перевірки файлів (цілі приймання, не виконаний тест)
+status: review
+norm: docs/04-specifications/blob-store-contract.md
+rules:
+  - {id: FILE-C01, text: "Кейси без позначки ОС виконуються на встановлених release-збірках Android, iOS і Windows; невиконана платформа не є проходженням (REQ-CLIENT-005/006)."}
+  - {id: FILE-C02, text: "Байтовий рівень — за прийнятими маніфестом, інтерфейсом і приймальним контрактом BlobStore; кейси лише додають міжзастосункові й клієнтські спостереження і не замінюють його правил перевіреного передавання, pin і GC."}
+  - {id: FILE-C03, text: "FILE-F15 перевіряє чинну межу доступу, а не потік надання: пропозиції відправнику дати доступ, створення зв'язку й заглушка отримувача — за REQ-ACL-024 і тут не виконуються."}
+  - {id: FILE-F01, text: "Open Files view in each authorized Space. A File has one stable ID, versions and permissions; metadata-only and local-payload-available states differ. [джерела: REQ-CLIENT-023; PROD-V1-BUNDLE-001]"}
+  - {id: FILE-F02, text: "Attach the same File to message, note and task. Each relation points to that File without duplicating payload; a reader lacking File access cannot fetch it through a link. [джерела: REQ-CLIENT-023; SPEC-BLOB-STORE-001]"}
+  - {id: FILE-F03, text: "Add a photo while offline; kill the process after confirmed local save. Recoverable staged payload, manifest reference and outbox intent reopen together. [джерела: REQ-CLIENT-007/009; SPEC-BLOB-STORE-001]"}
+  - {id: FILE-F04, text: "Fill disk before recoverable payload commit. The UI reports save failure, never “saved locally”, and no published manifest references missing local bytes. [джерела: REQ-CLIENT-009; SPEC-BLOB-STORE-001]"}
+  - {id: FILE-F05, text: "Receive metadata for a file above configured auto-download size. Payload does not fetch until explicit user action; confirmation still rechecks current authorization. [джерела: SPEC-BLOB-STORE-001]"}
+  - {id: FILE-F06, text: "Inbound payload write fails from quota, disk or I/O. Shared manifest and other replicas stay unchanged; local state is “not downloaded” with reason. [джерела: SPEC-BLOB-STORE-001]"}
+  - {id: FILE-F07, text: "Interrupt transfer after some chunks and reconnect. Resume uses only verified chunks; corrupt chunk or manifest is rejected. [джерела: REQ-SYNC-003; SPEC-BLOB-STORE-001]"}
+  - {id: FILE-F08, text: "Expire or leak a transfer ticket, or revoke File access before fetch. The stale capability cannot reveal the current payload merely because the caller has bytes or a ticket. [джерела: SPEC-BLOB-STORE-001; OWASP authorization gate]"}
+  - {id: FILE-F09, text: "Two incompatible replacement versions have incomparable valid authority acceptances. All authorized peers show unresolved conflict with both retained payloads and no automatic winner. [джерела: REQ-SYNC-007; ADR-0017]"}
+  - {id: FILE-F10, text: "Resolve an alternative as revision or separate copy. Revision keeps original File ID; copy receives a new ID and independent current-rights check; neither silently replaces primary. [джерела: REQ-SYNC-013; ADR-0017]"}
+  - {id: FILE-F11, text: "Two offline incompatible resolutions later reconcile or a previously unknown accepted branch arrives. Required variants/pins survive and the conflict reopens where acceptance is incomparable. [джерела: REQ-SYNC-009/011; ADR-0017]"}
+  - {id: FILE-F12, text: "Remove one relation or resolve one local branch. GC does not collect a live or potentially needed variant merely because that peer removed a pin; storage pressure is visible without silent deletion. [джерела: REQ-BLOB-002/003; SPEC-BLOB-STORE-001]"}
+  - {id: FILE-F13, text: "Delete a File reference or revoke access. A formerly authorized actor cannot fetch after effective revocation; UI does not claim deletion of prior exports, offline replicas or backups. [джерела: SPEC-BLOB-STORE-001; REQ-MEM-003]"}
+  - {id: FILE-F14, text: "Inspect retained sensitive payload and local temporary chunks on Android, iOS and Windows release builds; validate protected storage and current authorization for fetch/copy/revision after revocation. [джерела: REQ-CLIENT-005/006; OWASP MASVS-STORAGE-1; Authorization Cheat Sheet]"}
+  - {id: FILE-F15, text: "A reader may open a message, note or task linked to a File but lacks File read rights. Fetch through every relation and a stale ticket is denied; preview, search and notification paths reveal no protected File content or metadata. The recipient sees the access-safe placeholder of `REQ-ACL-024`. [джерела: ADR-0001; REQ-ACL-020; SPEC-BLOB-STORE-001; SPEC-vida-resource-domain CAP-3/6; OQ-0083]"}
+  - {id: FILE-F16, text: "A File was previously authorized, locally indexed and visible in global search. After effective revocation, repeat search in Files, Messenger, Notes and Project contexts, including after process restart. The inaccessible File and its name/content snippets no longer appear; a stale index entry cannot bypass the current read gate. This does not decide whether an unrelated, readable relation gets an access-safe placeholder. [джерела: REQ-CLIENT-022; REQ-ACL-020; OQ-0083]"}
+decisions: [ADR-0001, ADR-0017]
