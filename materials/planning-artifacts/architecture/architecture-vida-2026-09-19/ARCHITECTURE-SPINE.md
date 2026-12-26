@@ -102,7 +102,7 @@ flowchart TB
 | ADR-0001 | Layered access control | Authorization remains application policy, not transport state |
 | ADR-0002 | Default role presets | Transport and sync MUST NOT encode role presets as protocol authority |
 | ADR-0003 | Offline revocation | Removal affects future authorization; offline devices may retain old plaintext |
-| ADR-0004 | Multi-axis identity | `PersonaId`, `DeviceId`, `EndpointId`, `ServiceAccountId` stay distinct; corporate account context does not expose private identifiers or revoke unrelated Personas; Persona/controller choice remains OQ-0049 |
+| ADR-0004 | Multi-axis identity | `PersonaId`, `DeviceId`, `EndpointId`, `ServiceAccountId` stay distinct; corporate account context does not expose private identifiers or revoke unrelated Personas; the person controls the corporate Persona (REQ-ID-022) |
 
 ## Invariants & Rules
 
@@ -282,8 +282,8 @@ flowchart TB
 
 - **Binds:** AppPackage repositories, `AppInstance`, schema migration, host compatibility and installed shells.
 - **Prevents:** one incompatible App disabling all VIDA, an external publisher silently gaining auto-update trust, and ambiguous rollback meaning.
-- **Rule:** update modes are `compatible-auto`, `security-auto`, `manual` and `pinned`; bundled first-party Apps default to compatible/security auto, while external sources default to manual until publisher trust is explicit. Owner/Admin with ordinary App-management authority selects the AppInstance mode. Activation performs signed compatibility/migration preflight and commits package, current schema and converter set atomically. A failed gate cannot activate partially and surfaces an actionable error. After successful activation there is no package/schema downgrade or runtime fallback flow in the current baseline; an observed post-activation defect is a release nonconformance, not a designed operating state. TUF-style anti-rollback against stale/revoked metadata remains mandatory. An incompatible client blocks or makes read-only only the affected AppInstance; the remaining VIDA client continues.
-- **Compatibility rule:** `compatible-auto` may change UI, add optional/defaulted fields or optimize managed logic only when existing data, declared workflows, dependency contracts, supported host API and authorized outcomes remain forward-compatible. A new mandatory capability, breaking schema/converter, dependency-contract expansion or newly reachable data scope is not `compatible-auto`.
+- **Rule:** AppPackage updates are a rolling release (owner decision 2026-12-26): only the current version is supported, for bundled and external sources alike. Activation performs signed compatibility/migration preflight and commits package, current schema and converter set atomically. A failed gate keeps the previous version and is retried. There is no downgrade or rollback; a defect is fixed by the next release. TUF-style anti-rollback against stale/revoked metadata remains mandatory. An incompatible client blocks or makes read-only only the affected AppInstance.
+- **Consent rule:** a new mandatory capability, permission, dependency access or newly reachable data scope waits for Owner/Admin consent; until then the instance is read-only.
 
 ### AD-30 — Package publisher and Space authority are orthogonal [ADOPTED]
 
@@ -399,7 +399,7 @@ flowchart TB
 - Group-chat release conformance is blocked until `OQ-0065` and operation-envelope `OQ-0028` specify application publication receipt fields, epoch/frontier encoding and canonical ID bytes for the adopted causal/topological order + operation-ID tie-break, with clock skew, duplicate/replay, unread frontier, offline/reordered and incomparable publication fixtures. Automatic file downloads are blocked until `OQ-0066` specifies size-threshold scope, explicit over-threshold confirmation, authorization and retry; full-disk/crash fixtures MUST prove origin payload+manifest+outbox atomicity and inbound failure cannot unpin/GC remote data.
 - Production App schema activation/migration is blocked until `OQ-0040`/`OQ-0037` specify authority, converter ABI, eager/lazy materialization, mixed-version write behavior, crash-resume/idempotency, unknown-field preservation, partial-blob behavior, late offline vN operations and a safe migration frontier with conformance fixtures. Mandatory preflight failure MUST preserve the active version and surface an actionable error; no post-activation failure/rollback behavior is adopted.
 - Every AppInstance rule that creates a durable shared Space resource from a fact is blocked until `OQ-0048` defines immutable source-fact rule-version binding, availability of that version, one logical resource identity and convergent accepted outcome across duplicate receive, rejected/pending source facts, offline execution, crashes and mixed AppInstance versions without violating ADR-0012; candidate-operation count remains open.
-- Corporate Persona enrollment, controller transitions, suspension and recovery are blocked for independent production implementations until `OQ-0049` fixes authority, key custody, portability and dependent-grant/session termination without affecting unrelated account contexts.
+- Corporate Persona is controlled by the person (`REQ-ID-022`): company suspension ends only its own memberships and grants; there is no company-held recovery.
 - Production platform bindings are blocked until `OQ-0035` defines one versioned FFI/API contract, ownership/threading/cancellation/error rules and supported compatibility window.
 - Replaceable storage providers are blocked until `OQ-0036` defines transaction, migration, snapshot, encryption, recovery and failure-injection contracts with conformance fixtures.
 - Mixed-version production rollout is blocked until `OQ-0037` defines the compatibility manifest, activation rules and supported version window. Downgrade/runtime fallback is not a recovery path in the current baseline; anti-rollback security checks remain required.
@@ -482,7 +482,7 @@ shells/
 - Release-1 AppPackage UI-port fixture encoding (`OQ-0056`) and allowed browser AppPackage execution profile remain to specify before the mandatory four-shell parity proof under AD-39; Web binding/storage/security/media proof is a Release-1 gate under ADR-0021. Native WinUI client design is a later separate increment.
 - Mixed-version window and feature activation — resolve in `OQ-0037` before production rollout; post-activation package/schema rollback or runtime fallback is excluded.
 - Authority proof, concurrent/equivalent conflict resolution, safe retention and old pending-candidate rebase remain `OQ-0033`/`OQ-0034`; effect proof/delegation remains `OQ-0045`.
-- Corporate Persona controller/recovery remains `OQ-0049`; seven-day shared-rights freshness proof/time source remains `OQ-0053`.
+- Seven-day shared-rights freshness proof/time source remains `OQ-0053`.
 - Profile presence proof/TTL (`OQ-0064`), publication receipt encoding (`OQ-0065`), file-download threshold/retry (`OQ-0066`) and platform reconnect/push thresholds (`OQ-0067`) await measured conformance.
 - App schema authority/mixed-version/forward repair (`OQ-0037`/`OQ-0040`), external executable iOS package policy (`OQ-0068`) and Core semantic-class catalog (`OQ-0069`) remain separate decisions.
 - Open-spec publication license, IPR, contribution and governance policy remain `OQ-0055`; neither NIP numbering nor a particular schema language is yet selected.

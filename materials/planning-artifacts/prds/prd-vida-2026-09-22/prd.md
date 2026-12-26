@@ -416,17 +416,13 @@ Admin може обрати для кожного named process один із Co
 
 #### FR-30: Оновлення AppPackage
 
-AppInstance підтримує `compatible-auto`, `security-auto`, `manual` і `pinned` update modes.
+Оновлення пакетів — **роллінг-реліз** (рішення власника 2026-12-26): підтримується лише актуальна версія, активний AppInstance оновлюється автоматично; вибору режиму, закріплення версії та downgrade/rollback немає; дефект виправляється наступною версією.
 
 **Перевірні наслідки:**
-- Режим для конкретного AppInstance змінює лише Owner або Admin із `manage_apps`; оновлення native host binary і AppPackage залишаються різними процесами.
-- `compatible-auto` може активуватися автоматично лише за збереження сумісності старих даних, workflows, dependency contracts, supported host API та authorized outcomes; нова mandatory capability, breaking migration, розширений dependency contract або новий data scope не проходять цей режим.
-- `manual` не активує знайдений release без окремої дії уповноваженого користувача; `pinned` зберігає обрану версію до явної зміни налаштування/версії уповноваженим користувачем. Сам факт discovery/download не змінює active version або grants.
-- `security-auto` не обходить чинну Space activation authority, migration/conformance preflight або host capability checks. Позначка видавця «security» сама не робить пакет auto-eligible: автоматично може активуватися лише перевірене сумісне виправлення без розширення capabilities, data scope або dependency access. Новий доступ чи несумісна migration вимагає окремого підтвердження уповноваженим Owner/Admin; точний proof/manifest profile лишається `OQ-0043`.
+- Нова capability, дозвіл, data scope чи dependency access чекають згоди Owner/Admin з `manage_apps`; до згоди AppInstance працює лише для читання.
+- Оновлення native host binary і AppPackage залишаються різними процесами; host-застосунок оновлюється каналом магазину чи desktop.
 - Якщо preflight/activation не пройдено, при оновленні попередня версія лишається активною, а при першій активації AppInstance лишається неактивним; часткової міграції немає, уповноважений користувач бачить причину. Downgrade після успішної activation не входить у baseline.
 - Оновлення одного AppInstance не блокує решту VIDA.
-- First-party Core Apps за замовчуванням отримують compatible/security updates.
-- Зовнішній repository/package за замовчуванням лишається в `manual`, доки довіру до source/publisher не налаштовано явно; виявлення чи завантаження release саме не активує його.
 
 #### FR-31: Schema evolution
 
@@ -648,7 +644,7 @@ Release 1 не готовий, доки автоматизований сцен�
 | OQ-8 | Які method/sample валідовують SM-3 без behavioral tracking? | Product Research | consented research protocol, що визначає одиницю й denominator завершення Chat → Note/Task/File task та кодування assistance, + baseline report і затвердження target після baseline | before Release-1 product-value decision |
 | OQ-9 | Що стається, якщо capability proof не проходить? | Product/Architecture | правило §6.4: replace stack/isolate implementation; release blocked; scope change only by new decision | resolved in this draft |
 | OQ-10 | Який документ нормативний при conflict зі старим Architecture Spine? | Architecture/Governance | accepted ADR/approved requirement wins; Spine reconciliation change | before architecture handoff |
-| OQ-11 | Які releases справді належать до `security-auto`, коли вони можуть активуватися автоматично і як це пояснюється Owner/Admin? | Product/Architecture/Security | Product rule у FR-30: лише перевірене сумісне виправлення без нових capabilities/data access; publisher label недостатній. `OQ-0043` signed proof profile і negative/positive fixtures лишаються технічним gate. | product rule resolved 2026-09-24; proof before security-auto release claim |
+| OQ-11 | Закрито 2026-12-26: роллінг-реліз, режимів `security-auto` немає (FR-30). | Product | closed |
 | OQ-12 | Хто саме з Owner/Admin може активувати/вимикати AppInstance і надавати його capabilities? | Product/Architecture | `OQ-0039` Space activation authority + negative ACL fixtures | before AppPackage implementation fan-out |
 | OQ-13 | Який точний зовнішній repository/package format і trust/update profile забезпечить Release 1 без неявних grants? | Architecture/Security | `OQ-0043` versioned manifest/trust contract, signature/freshness/anti-downgrade та cross-platform fixtures | before external Marketplace implementation fan-out |
 | OQ-14 | Чи є Contact Cards у Shared Space спільною адресною книгою, приватними картками учасників у робочому контексті або обома варіантами? | Product/Privacy | Team-visible under App/Project ACL; no per-author private Shared Space Notes; app-specific per-user resources remain possible. FR-4, `REQ-CONTACT-016`. | resolved 2026-09-24 |

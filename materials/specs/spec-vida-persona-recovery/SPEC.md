@@ -98,4 +98,4 @@ sources:
 
 - `OQ-0022/0024`: сумісні signed grants різних Space scopes для того самого логічного Device/key однієї Persona складаються лише у своїх дозволених межах; відкриті їх wire representation та merge proof. Також відкриті: proof чинності підписувача reconciliation і frontier без привілейованого Device/сервера; одноразовість запрошення при partition; proof відкликання старого комплекту; byte format, KDF/AEAD/nonce, causal-cut/closure backup, bundle-to-controller/key-epoch binding, commit-time guard і crash-safe repair/rotation, integrity/version/ownership validation, manifest visibility та cross-platform restore fixtures.
 - `OQ-0022/0024`, підключення: чи Iroh handshake автентифікує EndpointId так, як припускає схема; точне кодування запрошення, commitment і транскрипту; робота без інтернету в одній мережі.
-- `OQ-0049`: хто контролює окрему корпоративну Persona і які саме grants може відновити або припинити компанія?
+- `OQ-0049`: Закрито 2026-12-26 (`REQ-ID-022`): компанія керує лише доступом; ключі й recovery — у людини, після втрати доступу — нове запрошення.

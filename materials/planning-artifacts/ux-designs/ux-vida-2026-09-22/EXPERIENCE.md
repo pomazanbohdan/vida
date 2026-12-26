@@ -187,6 +187,8 @@ One step: password twice, then “Save recovery file” opens the system save. F
 
 The trusted Device always shows the invitation; the new one opens it. Trusted: invitation (QR, file, text, 5-minute single use) → type the code from the new Device → confirm Persona, Device, scope and «Пристрій у ваших руках?» → «Додано пристрій. Це ви?» on every Device with one-step revoke. New: open invitation → show 6-digit code → wait for approval. Wrong code, expiry or reuse grants nothing and offers a new invitation. Image, file and text invitations carry a stronger warning. Screens PRF-01, DEV-06, DEV-01, DEV-02, DEV-05, DEV-09, DEV-11, WEB-01, WEB-03.
 
+**[APPROVED — one person per installation, 2026-12-26.]** Persona switching separates one person's contexts and is not protection against another person. A second person uses a separate OS account or their own device. An optional app lock (Settings → Security) uses the device PIN, with fingerprint or face unlock as a separate opt-in that falls back to the PIN; it locks on leaving the app, and while locked neither the screen nor notifications show content or names.
+
 ## State Patterns
 
 | User-visible state | Trigger | What the person can do |

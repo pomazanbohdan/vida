@@ -56,7 +56,7 @@ updated: 2026-09-25
 - Lifecycle hook усередині AppInstance може розширити або замінити default hook цього AppInstance; Core governance не перевизначається.
 - Від одного accepted source fact пристрої мають зійтися на одному logical derived Resource зі стабільною identity. Детерміноване виведення ID чи authority-issued ID, executor і поведінка для ще не обробленого fact після оновлення логіки лишаються `OQ-0048`.
 - iOS Release 1 виконує сумісні bundled і зовнішні declarative packages, які викликають вбудовані VIDA capabilities; завантажуваний код і окремий Apple 4.7 mini-app runtime потребують нового post-v1 контуру.
-- Update modes: compatible-auto, security-auto, manual, pinned. `security-auto` requires verified compatible security change; publisher label alone is insufficient. Expanded capabilities, data scope or dependency access require authorized Owner/Admin confirmation; exact signed proof profile remains `OQ-0043`.
+- Оновлення пакетів — **роллінг-реліз** (рішення власника 2026-12-26): підтримується лише актуальна версія, активний AppInstance оновлюється автоматично; вибору режиму, закріплення версії та downgrade/rollback немає; дефект виправляється наступною версією. Нові дозволи й data scope вимагають згоди Owner/Admin.
 - Release-1 Marketplace/repository trust потребує publisher keys, signed metadata, anti-downgrade protection і dependency resolution; exact format/profile лишається `OQ-0043`.
 - Developer є publisher role; вона не тотожна Owner або Admin конкретного Space.
 - Release 1 включає вбудований керований Marketplace, external repository connection і сумісні зовнішні AppPackages за тим самим conformance contract, що й bundled Core Apps; розширені комерційні інструменти видавця не входять у baseline.

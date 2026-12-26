@@ -37,7 +37,7 @@ VIDA must update bundled and external Apps while Android, iOS and Windows Device
 ## Constraints
 
 - Native host and `AppPackage` have separate release channels. Discovery, acquisition and local cache do not activate an AppInstance or grant Space access.
-- Approved package modes are `compatible-auto`, `security-auto`, `manual` and `pinned`; the exact eligibility of `security-auto` is still open. `compatible-auto` cannot add a mandatory capability, breaking converter, broader dependency contract or new data scope.
+- Package updates are a rolling release (owner decision 2026-12-26): only the current version is supported and active instances update automatically; new capabilities, permissions, data scope or dependency access wait for Owner/Admin consent, read-only until then.
 - Retrieval must verify provenance, freshness and artifact integrity before isolated deterministic migration preflight. TUF-style anti-rollback is required; trusted retrieval does not establish converter correctness.
 - Activation requires current Space authority and successful compatibility/migration gates. A failed pre-activation update keeps the old active version; failed first activation stays inactive with an explicit error. The exact approving actor and receipt remain OQ-0039.
 - Post-activation downgrade, package/schema rollback and runtime fallback are outside the current baseline. A discovered post-activation defect is release nonconformance, not permission for silent fallback.
@@ -61,4 +61,4 @@ One public fixture set covers the approved Android/iOS/Windows host Ã— package Ã
 - Which exact host/API/FFI/schema/protocol versions coexist, for how long, and when does an affected old AppInstance become read-only/update-required?
 - Who accepts schema/package activation in a shared Space, and what signed proof makes the transition current for equal Devices?
 - Which old offline writes are losslessly convertible, and which must remain pending until the client is updated?
-- Which version/platform combinations are mandatory pre-activation tests, and what makes a `security-auto` release eligible without widened access?
+- Which version/platform combinations are mandatory pre-activation tests?

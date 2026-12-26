@@ -119,8 +119,37 @@ On Android, iOS and Windows, two people can exchange a direct message and use a 
 - Should a Project-linked 1:1 chat be a separate private conversation linked to the Project, or a resource governed inside the Project Space?
 - Which exact OQ-0065 application receipt fields, epoch/frontier and unread-frontier rules implement the already approved publication ordering?
 
+## Invitations (owner decision 2026-12-26)
+
+| Invitation | Uses | Default life | Revoked by |
+|---|---|---|---|
+| Device (`spec-vida-persona-recovery`, unchanged) | 1 | 5 minutes | owner |
+| Contact without VIDA | 1 | 7 days | sender |
+| Person into a space (role and scope fixed) | 1 | 7 days | Owner, Admin or the inviter |
+| Group or private channel link | many, optional limit | 30 days; 1 day, 7 days or no expiry | administrator with that right |
+| Public channel | many | no expiry | administrator (replaces the link) |
+
+- Expiry and revocation are checked when the space accepts the join, not when the person pressed accept offline; such an acceptance can therefore fail with “invitation no longer valid”, and a new one can be requested.
+- Revocation does not remove people who have already joined.
+- An expired invitation stays in the list with an action to send a new one.
+
 ## Owner additions 2026-12-25
 
 - Mentions (`@`) work in chats, channel comments, forum topics and notes; the mentioned person is notified.
-- A space defines relays; groups, channels and forums inherit them and may add their own. Open: who may change community relays without a central server.
+- Community relays (owner decision 2026-12-26). Levels: space, group chat, channel, forum. A space defines relays; group chats, channels and forums inherit them, may add their own and cannot remove inherited ones.
+  - Space relays are changed by a space Owner or Admin; relays added by a group, channel or forum — by its owner or an administrator with that right. A change is a signed action accepted by the current authority, as other policy changes; until accepted it is pending and the previous relays stay in effect.
+  - A removed relay keeps receiving and serving data for 7 days so offline members can get the new list.
+  - The last relay in use cannot be removed.
+  - Personal Space relays (owner addition 2026-12-26). The relay owner chooses who may use it: only themselves, favourite contacts, selected contacts or all added contacts; which apps go through it (chats, notes, projects, tasks, files, calendar); retention period, storage per person and in total, with per-contact overrides. For a relay owned by someone else the user sees its limits and chooses only their own apps. When a storage limit is reached, the oldest data on the relay is removed to accept new data; copies on devices are kept (owner decision 2026-12-26). Only the relay owner sets the limits. A contact connected to a relay receives an informational notification: who connected them, for which apps, with what limits and what it enables.
+  - A community sets retention, storage per member and in total for its relays (owner or administrator).
+  - Relay functions approved for Release 1 (owner decision 2026-12-26):
+    1. Data evicted before the recipient received it is shown to the sender as not delivered and can be sent again.
+    2. Relays can be switched off entirely: only direct connections, the rest waits.
+    3. Calls use a relay when no direct path exists; an option always relays calls to hide the IP address.
+    4. Before connecting a relay the user sees its owner, functions, limits and what the owner can observe (IP address, time, volume; content stays encrypted).
+    5. Relay status, last synchronization and switch to a backup relay.
+    6. The relay owner sees usage per contact and can disconnect a contact.
+    7. Contentless wake-up push through a relay, only where mobile availability allows it (never for an autonomous anonymous Persona).
+  - Deferred, not in Release 1: temporary large-file storage; encrypted backup on a relay; a managed replica holding space keys; paid relay hosting.
+  - Members see the list read-only; changes appear in recent actions. Channel subscribers receive the list with the link.
 - Multiple reminders per item, including a custom offset.

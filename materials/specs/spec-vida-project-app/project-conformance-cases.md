@@ -16,9 +16,14 @@ These cases preserve approved [Release-1](../../../docs/01-product/v1-replacemen
 | PROJECT-F10 | An authorized actor resolves both visible status variants. The resolution causally covers both and becomes a new operation; prior operations remain in history. An actor unable to read a variant sees a safe conflict signal only. | ADR-0017 |
 | PROJECT-F11 | Two offline actors independently resolve one conflict incompatibly and neither acceptance dominates. Reconciliation opens a new explicit conflict; equivalent decisions with equal consequences show one result but retain both audits. | ADR-0017 |
 | PROJECT-F12 | Activate Project later in Personal Space, then use it on Android, iOS and Windows. Other bundled Apps remain usable; Windows keyboard/screen-reader journeys and all three offline/restart paths pass. | REQ-CLIENT-001/005/006/016/024 |
+| PROJECT-F13 | Link and unlink a note, file and chat. Access rights and the object itself do not change. | CAP-8 |
+| PROJECT-F14 | Set a dependency cycle: it is rejected. A waiting task can still change status after a warning. | CAP-11 |
+| PROJECT-F15 | Track time offline with a timer, restart, reconnect. One timer per Persona; the entry survives. | CAP-12 |
+| PROJECT-F16 | A guest opens the project: no other Space content, no create, settings or delete actions. | CAP-15 |
+| PROJECT-F17 | Archive, restore and delete a project. Archive is read-only; delete keeps notes, files and chats. | CAP-14 |
 
 ## Evidence and preservation boundary
 
 - Each case needs durable local state, signed actor/current-rights proof and cross-device application receipts. A transport ACK or CRDT materialization alone does not establish Project acceptance.
 - The product sources approve tasks, subtasks, list/board, team Space separation and composition with Notes, Messenger/Forum and Files. They do **not** settle exact Project Container nesting, dependent-App manifest, cross-Space grants or serverless authority topology.
-- CRM, City Portal/business booking, Gantt, time tracking, budgeting and advanced analytics are explicitly outside this Release-1 kernel.
+- CRM, City Portal/business booking, budgeting and advanced analytics are explicitly outside this Release-1 kernel.

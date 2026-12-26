@@ -39,7 +39,7 @@ Messenger, Notes and Projects must retain readable data while their AppPackages 
 ## Constraints
 
 - Accepted: one `AppInstance` has one active current schema for new writes; obtaining a package does not activate that schema or rewrite existing data. Each durable resource/operation has a schema version.
-- Accepted: `compatible-auto` is limited to forward-compatible data, workflows, dependencies, host capabilities and authorized outcomes. A breaking converter, new mandatory capability or expanded data scope needs another update classification.
+- Accepted: package updates roll forward automatically after successful preflight (2026-12-26); new permissions, mandatory capabilities or data scope wait for consent.
 - Accepted: migration/compatibility preflight precedes activation; failure preserves the prior active version without partial rewrite. Post-activation downgrade/rollback is outside the baseline.
 - Draft conformance target: shared Resource-schema activation and Device-local store migration are different operations. Local SQLite success does not itself make a shared schema current; immutable original `ContractId/SchemaId` remains a proposed payload invariant.
 - Draft conformance target: unknown fields round-trip or cause explicit incompatibility; field identities are not silently reused; renames/deprecations retain audit provenance. Exact converter/retention profile still needs adoption.

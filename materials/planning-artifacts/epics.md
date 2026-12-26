@@ -63,7 +63,7 @@ This document decomposes Release-1 requirements into user-valued epics and, afte
 - **FR-27** Per-named-process approval configured by Admin from one approver, sequential stages or M-of-N; Core deduplicates votes and records outcome.
 - **FR-28** AppInstance/Space-scoped automation on lifecycle events creates one logical derived Resource; remote apply never reruns a business command.
 - **FR-29** Authorized AppPackage activation with versioned dependencies, scoped authorization and atomic migration/conformance preflight.
-- **FR-30** AppPackage update modes compatible-auto, security-auto, manual and pinned; discovery/download do not grant access or activate; failure affects only its AppInstance.
+- **FR-30** AppPackage updates are a rolling release: active instances update automatically; new permissions or data scope wait for consent; failure affects only its AppInstance.
 - **FR-31** Versioned schema evolution with lazy/default fields, migration on write, required-field validation, no silent data loss and incompatible old AppInstance read-only.
 - **FR-32** Signed bundled/external AppPackage contract, application/extension distinction, managed Marketplace and external repository discovery; iOS Release-1 declarative packages only.
 - **FR-33** Onboarding for Persona/Profile, chosen Core Apps, contacts, recovery and optional per-Device Android high availability without blocking local use.

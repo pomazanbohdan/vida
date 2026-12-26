@@ -34,7 +34,7 @@
 | REC-F09 | Втрата або компрометація старого Device | Його `DeviceGrant` відкликаний, affected envelopes/epochs змінені; майбутні protected reads старим Device відхилені. |
 | REC-F09a | Підозрюваний витік recovery file і пароля | Власник може запустити термінове відкликання старого комплекту, новий комплект і переузгодження Devices; точний протокол і доказ ефективності ще `OQ-0024`. Уже скопійований plaintext не обіцяється стерти. |
 | REC-F10 | OS/cloud backup вимкнено, застарів, недоступний, або інша платформа/перевстановлена ОС | Явна помилка та межа доступних даних; manual owner-held route не підмінюється неіснуючим backup. |
-| REC-F11 | Компанія блокує чи відновлює виданий акаунт | Лише залежні робочі grants змінюються; незалежні приватна/анонімна Persona та їхні Spaces не відкриваються. Controller/recovery окремої корпоративної Persona — `OQ-0049`. |
+| REC-F11 | Компанія блокує чи відновлює виданий акаунт | Лише залежні робочі grants змінюються; незалежні приватна/анонімна Persona та їхні Spaces не відкриваються. Controller/recovery — у людини (`REQ-ID-022`). |
 | REC-F12 | Перевірка logging/export/telemetry на кожному шляху | Немає recovery material, ключів або прихованих cross-Persona linkage у logs/public projections/telemetry. Видимість bundle manifest — окремий кандидатний тест після рішення `OQ-0024`. |
 | REC-F13 | Два нові Devices офлайн відновилися одним комплектом і змінили controller та Notes | Сумісні дані об'єднуються; несумісні authority-дії призупинені до перевірного reconciliation, локальні Notes не губляться. Немає clock/Device winner. |
 | REC-F14 | Після provisional роботи peer доводить попереднє відкликання комплекту | Старий grant не публікує чи не керує Persona; незасинхронізований локальний текст можна скопіювати або перенести лише після нової авторизації. |
@@ -63,5 +63,5 @@
 ## Необрані design decisions
 
 - `OQ-0022/0024`: byte encoding, виміри KDF, AEAD/key wrapping and nonce policy, bundle portability and atomic custody, concrete destination readback/coverage proof, integrity/version/ownership validation and manifest visibility, verified current-controller/concurrent-restore reconciliation, effective compromise cut and crash-safe re-export. Product behavior above is approved; these mechanisms are not.
-- `OQ-0049`: корпоративний controller, account recovery, portability і точна залежність grants від node account.
+- `OQ-0049`: Закрито 2026-12-26 (`REQ-ID-022`): компанія керує лише доступом; ключі й recovery — у людини, після втрати доступу — нове запрошення.
 - До закриття цих питань не обіцяти відновлення після будь-якої втрати пристроїв. [OWASP Key Management](https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html) вимагає планувати key lifecycle, backup і compromise response; [OWASP MASVS-STORAGE-1](https://mas.owasp.org/MASVS/controls/MASVS-STORAGE-1/) — захищати локальні чутливі дані. Це вимоги до перевірки, не готовий recovery-протокол.
