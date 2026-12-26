@@ -27,11 +27,15 @@ const settle = (id: string) =>
     if(s&&s.dataset.screen.startsWith(${JSON.stringify(id + " ")}))return requestAnimationFrame(()=>done({
       links:[...document.querySelectorAll('main a[href^="#"]:not([href="#"])')].map(a=>a.getAttribute('href').slice(1)),
       text:document.querySelector('main').innerText.length,
-      wide:document.documentElement.scrollWidth>innerWidth}));
+      wide:document.documentElement.scrollWidth>innerWidth,
+      // ширина екрана в пікселях макета й місце, яке він займає у вікні
+      frame:(f=>{const r=f.getBoundingClientRect();return{w:f.offsetWidth,inside:r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1,
+        fill:Math.max(r.width/innerWidth,r.height/innerHeight),spill:f.scrollWidth>f.clientWidth+1}})(document.querySelector('main [data-frame]')??document.querySelector('main'))}));
     if(Date.now()-t0>3000)return done(null);setTimeout(wait,10)})()})`) as Promise<{
     links: string[];
     text: number;
     wide: boolean;
+    frame: { w: number; inside: boolean; fill: number; spill: boolean };
   } | null>;
 
 let links = 0;
@@ -43,6 +47,13 @@ for (const id of Object.keys(proto)) {
   }
   if (r.text < 1 && !r.links.length) problems.push(`${id}: порожній`);
   if (r.wide) problems.push(`${id}: горизонтальна прокрутка`);
+  // десктопний екран тримає ширину макета й цілком вписаний у вікно
+  const { w } = proto[id]!;
+  if (w > 430) {
+    const f = r.frame;
+    if (f.w !== w || !f.inside || f.fill < 0.99 || f.spill)
+      problems.push(`${id}: ширина ${f.w} замість ${w}${f.inside ? "" : ", не вміщається у вікно"}${f.spill ? ", вміст ширший за екран" : ""}`);
+  }
   for (const to of r.links)
     if (!proto[to]) problems.push(`${id}: перехід на невідомий ${to}`);
   // кожен простий перехід прототипу мусить мати посилання на сторінці
@@ -98,6 +109,9 @@ await act("MSG-01", "надсилання", `const i=q('input[aria-label="Пов
 await act("NOTE-01", "утримання картки нотатки", `const el=q('main a[data-press]');pe(el,'pointerdown',100,300);await wait(700);return location.hash`, /^#NOTE-03$/);
 await act("ACT-09", "прапорець на місці", `const a=q('main a[role=checkbox]'),was=a.getAttribute('aria-checked');a.click();await wait(150);const b=q('main a[role=checkbox]');return [was!==b.getAttribute('aria-checked'),location.hash].join()`, /^true,#ACT-09$/);
 for (const id of shots) {
+  // десктопні знімаються у вікні ноутбука
+  const desk = proto[id]!.w > 430;
+  await view.resize(desk ? 1280 : 390, desk ? 800 : 872);
   await settle(id);
   await Bun.sleep(300);
   await Bun.write(join(ROOT, "build/app", `${id}.png`), await view.screenshot());

@@ -97,10 +97,22 @@ const rect = (n: Node, x: number, y: number) =>
   x >= n.r[0] && x <= n.r[0] + n.r[2] && y >= n.r[1] && y <= n.r[1] + n.r[3];
 const nodes = (n: Node): Node[] => [n, ...(n.ch?.flatMap(nodes) ?? [])];
 
+/** Масштаб, за якого екран макета цілком вміщається у вікно; більшим за макет не стає. */
+function useFit(w: number, h: number) {
+  const [, resized] = useState(0);
+  useEffect(() => {
+    const on = () => resized((n) => n + 1);
+    addEventListener("resize", on);
+    return () => removeEventListener("resize", on);
+  }, []);
+  return Math.min(1, innerWidth / w, innerHeight / h);
+}
+
 function App() {
   const theme = usePalette();
   const [tick, setTick] = useState(0);
   const screen = useScreen(tick);
+  const fit = useFit(screen?.r[2] ?? 1, screen?.r[3] ?? 1);
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       if (e.defaultPrevented || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target as Element).tagName)) return;
@@ -229,8 +241,15 @@ function App() {
     },
   };
   const sheet = screen.backdrop !== undefined;
+  // десктопні екрани (WIN, WEB) мають власні колонки й ширину, мобільні тягнуться за вікном
+  const wide = screen.r[2] > 430;
   return (
-    <main data-screen={screen.name} className="mx-auto flex h-dvh max-w-[430px] flex-col bg-(--background) pt-[env(safe-area-inset-top)]">
+    <main data-screen={screen.name} className={`flex h-dvh flex-col pt-[env(safe-area-inset-top)] ${wide ? "items-center justify-center overflow-hidden" : "mx-auto max-w-[430px] bg-(--background)"}`}>
+      {wide ? (
+        <div key={screen.id} data-frame className={`flex shrink-0 flex-col bg-(--background) ${direction}`} style={{ width: screen.r[2], height: screen.r[3], zoom: fit }}>
+          <View n={{ ...screen, sh: "FIXED", sv: "FIXED" }} parent={{ ...screen, d: "column" }} ctx={ctx} />
+        </div>
+      ) : (
       <div className={`relative min-h-0 flex-1 overflow-hidden ${sheet ? "" : direction}`} key={screen.id}>
         {sheet && (
           <button type="button" aria-label="Закрити" className="absolute inset-0 bg-black/60" onClick={back} />
@@ -241,6 +260,7 @@ function App() {
           ))}
         </div>
       </div>
+      )}
       {toast && (
         <div role="status" className="fixed inset-x-4 bottom-24 mx-auto flex max-w-[398px] items-center gap-3 rounded-2xl bg-(--foreground) px-4 py-3 text-sm text-(--background)">
           <span className="flex-1">{toast.text}</span>
