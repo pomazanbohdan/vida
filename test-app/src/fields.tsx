@@ -15,9 +15,11 @@ interface FieldProps {
   hint: string;
   style: CSSProperties;
   label?: string;
+  /** прихований пароль: що показати замість порожнього поля */
+  mask?: string;
 }
 
-export function Field({ id, kind, hint, style, label }: FieldProps) {
+export function Field({ id, kind, hint, style, label, mask }: FieldProps) {
   const [value, setValue] = useState(() => drafts.get(id) ?? (kind === "area" && !HINT.test(hint) && !hint.endsWith("…") ? hint : ""));
   const set = (v: string) => {
     drafts.set(id, v);
@@ -27,7 +29,8 @@ export function Field({ id, kind, hint, style, label }: FieldProps) {
   return (
     <Tag
       aria-label={label || hint || "Поле вводу"}
-      placeholder={hint}
+      placeholder={mask ?? hint}
+      type={mask === undefined ? undefined : "password"}
       value={value}
       style={{ ...style, padding: kind === "area" ? 12 : "0 14px", color: "var(--foreground)", resize: "none" }}
       onChange={(e) => set(e.target.value)}

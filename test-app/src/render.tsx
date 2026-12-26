@@ -121,23 +121,34 @@ const hasText = (n: Node): boolean => Boolean(n.t) || (n.ch?.some(hasText) ?? fa
 
 const adder = (n: Node): Node | undefined =>
   LOCAL[n.l?.to ?? ""] === "add" ? n : n.ch?.map(adder).find(Boolean);
-/** Копія попереднього рядка з порожнім написом; посилань не несе. */
+/** Копія рядка з порожнім написом; лишає лише поля вводу й перемикачі. */
 const blank = (n: Node, i: number): Node => ({
   ...n,
   r: [n.r[0], n.r[1] + (i + 1) * n.r[3], n.r[2], n.r[3]],
-  l: undefined,
+  l: n.l && (n.l.k === "field" || n.l.k === "area") ? { ...n.l, v: "" } : n.l?.to === "toggle" ? { ...n.l, t: undefined } : undefined,
   t: n.t === undefined ? undefined : n.t.length > 1 ? "Новий пункт" : n.t,
   ch: n.ch?.map((c) => blank(c, i)),
 });
 /** Дописує перед кнопкою «Додати» стільки рядків, скільки разів її натиснули. */
 function grown(list: Node[], ctx: Ctx): Node[] {
-  return list.flatMap((c, k) => {
+  let out = list;
+  list.forEach((c) => {
     const link = adder(c);
-    const prev = list[k - 1];
-    if (!link || !prev) return [c];
+    const k = out.indexOf(c);
+    if (!link || k < 1) return;
     const times = ctx.count(`${ctx.screen}:${link.r}`);
-    return [...Array.from({ length: times }, (_, i) => blank(prev, i)), c];
+    if (!times) return;
+    const copies = (of: Node) => Array.from({ length: times }, (_, i) => blank(of, i));
+    // новий пункт іде в найближчий список із прапорцями, а не в сусідню картку
+    const g = out.slice(0, k).findLastIndex((n) => n.ch?.at(-1)?.role === "checkbox");
+    if (g < 0) out = out.toSpliced(k, 0, ...copies(out[k - 1]!));
+    else {
+      const group = out[g]!, rows = [...group.ch!, ...copies(group.ch!.at(-1)!)];
+      const grow = (rows.length - group.ch!.length) * group.ch!.at(-1)!.r[3];
+      out = out.with(g, { ...group, r: [group.r[0], group.r[1], group.r[2], group.r[3] + grow], sv: "HUG", ch: rows });
+    }
   });
+  return out;
 }
 
 /** caption — видимий підпис перед вузлом: назва поля для читача екрана. */
@@ -166,8 +177,12 @@ export function View({ n, parent, ctx, caption }: { n: Node; parent?: Node; ctx:
   if (link && (link.k === "field" || link.k === "area"))
     {
     const secret = /^[•●]+$/.test(link.v ?? "");
-    const hint = secret && ctx.revealed ? "demo-password" : (link.v ?? "");
-    return <Field key={key + hint} id={key + hint} kind={link.k} label={caption} hint={hint} style={s} />;
+    return (
+      <Field
+        key={key} id={key} kind={link.k} label={caption} hint={secret ? "demo-password" : (link.v ?? "")} style={s}
+        mask={secret && !ctx.revealed ? link.v : undefined}
+      />
+    );
   }
   if (n.t !== undefined)
     body = n.t;

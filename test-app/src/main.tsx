@@ -17,6 +17,9 @@ const done: Record<string, boolean> = {};
 const flipped = new Map<string, boolean>();
 const removed = new Set<string>();
 const acted = new Map<string, number>();
+// різновиди одного екрана: вибір між ними не додає крок «Назад»
+const VARIANTS = [["SPC-09", "SPC-71", "SPC-72", "SPC-73", "SPC-74"], ["CON-14", "CON-29"]];
+const sameScreen = (a: string, b: string) => VARIANTS.some((v) => v.includes(a) && v.includes(b));
 let direction: "slide-next" | "slide-back" = "slide-next";
 function variant(id: string): string {
   if (id === "ONB-01" || id === "ONB-02") {
@@ -196,7 +199,9 @@ function App() {
         // імпорт контактів під час першого запуску
         const next = to === "CON-01" && /^(CON-24|CON-21|CON-19)$/.test(from) && trail.includes("ONB-06") ? "ONB-07" : to;
         if (next !== from) {
-          trail.push(from);
+          // з аркуша ролі попередній різновид замінюється вибраним
+          if (from === "SPC-70" && sameScreen(trail.at(-1) ?? "", next)) trail.pop();
+          else if (!sameScreen(from, next)) trail.push(from);
           direction = "slide-next";
           location.hash = next;
         }
@@ -246,6 +251,8 @@ function App() {
       const [kind, value] = n.l?.to.split(":") ?? [];
       if (kind === "theme") return theme.mode === (value === "system" ? "auto" : value);
       if (kind === "palette") return theme.name === value;
+      // аркуш ролі позначає роль того екрана, з якого його відкрито
+      if (screen.id === "SPC-70" && n.role === "radio") return n.l?.to === trail.at(-1);
       return flipped.get(flipKey(n)) ?? n.checked!;
     },
     toggle: (n, group) => {
