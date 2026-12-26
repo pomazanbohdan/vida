@@ -49,8 +49,8 @@ export function withTasks(
       if (screen.id === "TASK-29" && l.to.startsWith("done:")) {
         // незмінене поле означає намальоване в ньому значення
         const input = document.querySelector<HTMLInputElement>("main input");
-        if (input)
-          tasks.add(localStorage, input.value || input.placeholder, list);
+        if (input && !tasks.add(localStorage, input.value, list))
+          return notify("Введіть назву задачі");
         for (const k of drafts.keys())
           if (k.startsWith("TASK-29:")) drafts.delete(k);
       }

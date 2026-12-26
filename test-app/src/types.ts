@@ -6,6 +6,8 @@ export interface Link {
   v?: string;
 }
 export interface Node {
+  /** ID задачі рядка, накладений доменом «Задачі» */
+  task?: string;
   n: string;
   r: [number, number, number, number];
   i?: string;

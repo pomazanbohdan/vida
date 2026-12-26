@@ -206,6 +206,7 @@ export function project(screen: Screen, s: State): Screen {
       const row = paint(i.row, i);
       return {
         ...move(row, 1000 + at++ * 60 - row.r[1]),
+        task: i.id,
         rad: [top, top, bottom, bottom],
       };
     });
@@ -226,5 +227,5 @@ export function taskAt(
   s: State,
 ): string | undefined {
   const row = find(screen, (n) => isRow(n) && `${screen.id}:${String(n.r)}` === key);
-  return row && (idOf(row, s) ?? titleOf(row));
+  return row && (row.task ?? idOf(row, s) ?? titleOf(row));
 }

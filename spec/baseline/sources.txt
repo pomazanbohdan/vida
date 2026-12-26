@@ -24,6 +24,7 @@ docs/02-requirements/identity-requirements.md
 docs/02-requirements/localization-requirements.md
 docs/02-requirements/native-client-requirements.md
 docs/02-requirements/open-interoperability-requirements.md
+docs/02-requirements/owner-decisions-2026-12-26.md
 docs/02-requirements/platform-nfr.md
 docs/02-requirements/privacy-compliance-requirements.md
 docs/02-requirements/tor-anonymous-mode-requirements.md

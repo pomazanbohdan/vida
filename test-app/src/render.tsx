@@ -235,7 +235,7 @@ export function View({ n, parent, ctx, caption }: { n: Node; parent?: Node; ctx:
         message={message ? { reply: () => ctx.go("ACT-04"), react: () => ctx.toast("Реакцію 👍 додано") } : undefined}
         open={() => ctx.follow(link)}
         // своє повідомлення притиснуте праворуч і має інше меню
-        hold={message ? () => ctx.go(n.r[0] > 60 ? "ACT-01" : "ACT-02") : note ? () => ctx.go("NOTE-03") : folder ? () => ctx.go("CHL-14") : rowMenu(n, ctx)}
+        hold={message ? () => ctx.go(ctx.screen === "MSG-02" ? "MSG-45" : n.r[0] > 60 ? "ACT-01" : "ACT-02") : note ? () => ctx.go("NOTE-03") : folder ? () => ctx.go("CHL-14") : rowMenu(n, ctx)}
         delay={message ? 450 : 500}
         gone={ctx.gone(key)}
         run={(a) => ctx.run(a, key)}

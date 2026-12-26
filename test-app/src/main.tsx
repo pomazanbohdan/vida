@@ -163,8 +163,14 @@ function App() {
         setAsk({ kind: "confirm", title: title!, action: action!, target: rest.join("|") });
       } else if (kind === "done" || kind === "undo") {
         const [text, target] = value.split(">");
-        if (target) go(target);
-        else {
+        if (target) {
+          // виконана дія не лишає в історії ні аркуша, ні екрана підтвердження
+          const i = trail.lastIndexOf(target);
+          if (target === START) trail.length = 0;
+          else if (i >= 0) trail.length = i;
+          direction = i >= 0 ? "slide-back" : "slide-next";
+          location.hash = target;
+        } else {
           while (trail.length > 1 && /^(ACT-0[123]|NOTE-52)$/.test(trail.at(-1)!)) trail.pop();
           back();
         }
