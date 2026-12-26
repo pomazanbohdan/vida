@@ -1,0 +1,109 @@
+sources:
+  - {"file":"docs/02-requirements/identity-requirements.md"}
+entries:
+  "c3c047a9c4": "drop: вказівник на нове місце норми"   # Норму розділів «Підтверджені вимоги» та «OQ-0023» перенесено
+  "63b918360e": "rule: REQ-ID-001"   # ### REQ-ID-001 — Автономне створення
+  "159b48d92e": "rule: REQ-ID-001"   # Vida `MUST` дозволяти створити `LocalVault` і щонайменше одн
+  "c25fbc1122": "rule: REQ-ID-002"   # ### REQ-ID-002 — Незалежні axes
+  "a7ef7cb14a": "rule: REQ-ID-002"   # Identity scope, hosting, discoverability, verification, netw
+  "c129c38000": "rule: REQ-ID-002"   # Взаємовиключний `AccountType = Anonymous | Federated | Publi
+  "c42e0d7535": "rule: REQ-ID-003"   # ### REQ-ID-003 — Стабільна Persona
+  "d308718290": "rule: REQ-ID-003"   # `PersonaId` `MUST` залишатися стабільним при зміні handle, d
+  "d71c911bec": "rule: REQ-ID-004"   # ### REQ-ID-004 — Контекстна приватність
+  "87aa97073a": "rule: REQ-ID-004"   # Anonymous interactions `MUST` підтримувати pairwise/contextu
+  "0b8615ce17": "rule: REQ-ID-004"   # Network data `MUST NOT` автоматично розкривати, що дві Perso
+  "70a1067a29": "rule: REQ-ID-005"   # ### REQ-ID-005 — Service binding
+  "d673ce21b3": "rule: REQ-ID-005"   # Підключення Persona до federated node `MUST` створювати окре
+  "6fe8602dcf": "rule: REQ-ID-005"   # Node account, address, mailbox, quotas і retention `MUST` на
+  "29d24ef567": "rule: REQ-ID-006"   # ### REQ-ID-006 — Portability
+  "10bf2ef1f1": "rule: REQ-ID-006"   # Federated service contract `MUST` дозволяти export/migration
+  "5960351605": "rule: REQ-ID-006"   # Відкликання старого binding `MUST NOT` автоматично відкликат
+  "5741628cda": "rule: REQ-ID-007"   # ### REQ-ID-007 — Явна публікація
+  "1d2d8667c7": "rule: REQ-ID-007"   # `PublicProfile` і `AliasBinding` `MUST` створюватися лише пі
+  "7726fa66b2": "rule: REQ-ID-007"   # Preview `MUST` показувати поля та contact entry points, які
+  "281afd1fe6": "rule: REQ-ID-008"   # ### REQ-ID-008 — Anonymous-to-public transition
+  "c4a6e6211f": "rule: REQ-ID-008"   # Під час переходу anonymous → public система `MUST` за замовч
+  "98b2949159": "rule: REQ-ID-008"   # Link/merge `MAY` бути доступним лише з окремим підтвердження
+  "6569e56e82": "rule: REQ-ID-009"   # ### REQ-ID-009 — Межа депублікації
+  "5027dacce1": "rule: REQ-ID-009"   # Вимкнення public profile `MUST` припиняти подальшу Vida-cont
+  "7c8436f297": "rule: REQ-ID-009"   # UI `MUST` пояснювати, що зовнішні копії, screenshots, caches
+  "8b9cad83ac": "rule: REQ-ID-010"   # ### REQ-ID-010 — Device separation
+  "d61c305d5b": "rule: REQ-ID-010"   # `PersonaId`, `DeviceId`, `EndpointId` та `ServiceAccountId`
+  "1d30714b97": "rule: REQ-ID-010"   # Кожний device `MUST` мати окремі keys і revocable `DeviceGra
+  "949080cb5a": "rule: REQ-ID-010"   # Підписані controller-події кожного Device `MUST` зберігати п
+  "360f4f8981": "rule: REQ-ID-010"   # Два сумісні grants різних Devices `MUST` сходитися автоматич
+  "50a8e1f6fe": "rule: REQ-ID-010"   # Peer, який виявив несумісні renewal/revoke чинного Device, `
+  "4c7d98458a": "rule: REQ-ID-010"   # Device-enrollment QR, файл і текст `MUST` бути представлення
+  "854b787c9c": "rule: REQ-ID-010"   # Відновлення після втрати всіх Devices — окремий provisional
+  "8fae16a38e": "rule: REQ-ID-011"   # ### REQ-ID-011 — Recovery boundary
+  "3eaea472bb": "rule: REQ-ID-011"   # Recovery через trusted device або recovery package `MUST` ві
+  "10d8d0f992": "rule: REQ-ID-011"   # До затвердження recovery contract Vida `MUST` чесно попередж
+  "d087460189": "rule: REQ-ID-012"   # ### REQ-ID-012 — Preset UX
+  "1b676c99f7": "rule: REQ-ID-012"   # Clients `MAY` пропонувати presets `Autonomous anonymous`, `F
+  "1a946c44e6": "rule: REQ-ID-013"   # ### REQ-ID-013 — Окремий корпоративний акаунт
+  "edae7a4d1b": "rule: REQ-ID-013"   # Реєстрація в корпоративному federated node `MUST` дозволяти
+  "db227621d2": "rule: REQ-ID-013"   # Користувач `MUST` мати змогу перемикатися між ним та іншими
+  "b1f1acd211": "rule: REQ-ID-013"   # Локальне зберігання кількох контекстів або повторне використ
+  "cf61bddc02": "rule: REQ-ID-014"   # ### REQ-ID-014 — Обмежене блокування
+  "84b164d604": "rule: REQ-ID-014"   # Блокування або відкликання корпоративного node account `MUST
+  "57667d6e6d": "rule: REQ-ID-014"   # Воно `MUST NOT` автоматично блокувати інші анонімні, персона
+  "b19b9ff99b": "rule: REQ-ID-014"   # Controller визначає REQ-ID-022; це правило фіксує межу ефект
+  "52fd3b175e": "rule: REQ-ID-015"   # ### REQ-ID-015 — Обов'язковий матеріал відновлення автономно
+  "f0b558663a": "rule: REQ-ID-015"   # При створенні автономної Persona клієнт `MUST` підготувати o
+  "74884cf2d4": "rule: REQ-ID-015"   # Пароль `MUST` мати щонайменше 15 символів, перевірятися за л
+  "6019b36467": "rule: REQ-ID-015"   # Ключ із пароля виводиться memory-hard KDF; параметри зберіга
+  "d415de8fb9": "rule: REQ-ID-015"   # Пароль `MUST NOT` передаватися вузлу, потрапляти у файл, лог
+  "876b2689e3": "rule: REQ-ID-015"   # Історія відновлюється лише за доступної encrypted resource c
+  "95698d94f5": "rule: REQ-ID-015"   # Правило VIDA: Persona і Personal Space активуються після над
+  "f6f62ab36c": "rule: REQ-ID-015"   # Клієнт `MUST` запропонувати збереження комплекту під час ств
+  "4c1c973ab4": "rule: REQ-ID-015"   # До підтвердження окремого збереження обох частин стан компле
+  "8c5a2bf192": "rule: REQ-ID-015"   # Це продуктове рішення VIDA, а не вимога OWASP чи поведінка,
+  "99d71771e5": "rule: REQ-ID-016"   # ### REQ-ID-016 — Додаткові місця зберігання recovery
+  "990286e5e0": "rule: REQ-ID-016"   # Клієнт `MUST` дозволяти власникові portable export зашифрова
+  "f02e6d4cca": "rule: REQ-ID-016"   # Такий канал `MUST NOT` бути єдиним документованим способом в
+  "1899d9dc05": "rule: REQ-ID-016"   # Відновлення виданого компанією акаунта є незалежним процесом
+  "bd292433ad": "rule: REQ-ID-017"   # ### REQ-ID-017 — Чесна межа анонімності
+  "f443d0734b": "rule: REQ-ID-017"   # Автономна Persona `MUST` створюватися без реєстрації на зовн
+  "bc97a469e4": "rule: REQ-ID-017"   # Product/UI claims `MUST NOT` називати це повною мережевою не
+  "7afe678b40": "rule: REQ-ID-017"   # Телеметрія й журнали `MUST NOT` автоматично корелювати таку
+  "961d6f5f52": "rule: REQ-ID-018"   # ### REQ-ID-018 — Push boundary для anonymous/public Persona
+  "e3ed32bbc2": "rule: REQ-ID-018"   # `Autonomous anonymous` Persona `MUST NOT` реєструвати push t
+  "21f202367c": "rule: REQ-ID-018"   # Повідомлення та вхідний дзвінок для неї можуть бути отримані
+  "0f40def168": "rule: REQ-ID-018"   # Push `MAY` бути ввімкнений лише для явно активованого `Publi
+  "305f55a934": "rule: REQ-ID-018"   # Push registration, keys і logs `MUST` бути Persona-scoped та
+  "e7abdc5e43": "rule: REQ-ID-019"   # ### REQ-ID-019 — Профіль Persona
+  "ac0f524d94": "rule: REQ-ID-019"   # Клієнт `MUST` дозволяти налаштувати для Persona фото, імʼя,
+  "25652400a8": "rule: REQ-ID-019"   # Для кожного поля `MUST` обиратися видимість: усі з посилання
+  "5a69b5cd70": "rule: REQ-ID-019"   # Власник `MUST` мати перегляд «як мене бачать».
+  "47f4c9f86c": "rule: REQ-ID-019"   # Перший запуск `MUST` просити лише імʼя та пропонувати необов
+  "988f367d35": "rule: REQ-ID-019"   # UI `MUST NOT` обіцяти прибирання вже отриманих копій.
+  "2ef74c0ee9": "rule: REQ-ID-020"   # ### REQ-ID-020 — Профіль у Space
+  "b154f3ae72": "rule: REQ-ID-020"   # Persona `MAY` мати в окремому Space інше імʼя та фото; порож
+  "646738bf3d": "rule: REQ-ID-020"   # Зміна в одному Space `MUST NOT` впливати на інші та `MUST NO
+  "b72139d821": "rule: REQ-ID-021"   # ### REQ-ID-021 — Робочі поля Space
+  "025451e348": "rule: REQ-ID-021"   # Owner/Admin Space `MAY` визначати поля профілю (посада, відд
+  "13fe8986da": "rule: REQ-ID-021"   # Права перевіряються на кожну операцію.
+  "ef0b5b054e": "rule: REQ-ID-021"   # Значення `MUST` належати Space, бути видимими лише його учас
+  "b8fe86f667": "rule: REQ-ID-021"   # Зовнішній каталог (SCIM/IdP) не потрібен і не входить до Rel
+  "82605a3abb": "rule: REQ-ID-022"   # ### REQ-ID-022 — Компанія керує доступом, а не Persona
+  "bea7095048": "rule: REQ-ID-022"   # Controller окремої корпоративної Persona `MUST` бути сама лю
+  "a4305a0c4f": "rule: REQ-ID-022"   # - Блокування припиняє членство й grants у Spaces компанії. Р
+  "121c5b17ba": "rule: REQ-ID-022"   # - Окремого корпоративного відновлення немає: після втрати до
+  "92ca559b97": "rule: REQ-ID-022"   # - Людина `MUST` бачити, що доступ припинено компанією.
+  "c21d852e79": "rule: REQ-ID-022"   # - Клієнт `MUST` попереджати того, хто блокує, що експортован
+  "a7a69e4c36": "rule: REQ-ID-001"   # - offline-first onboarding без server registration;
+  "e237e0bcb9": "rule: REQ-ID-007"   # - private federation без directory listing;
+  "1922ede109": "rule: REQ-ID-007"   # - opt-in publication preview і audit event;
+  "877d9e2f43": "rule: REQ-ID-006"   # - node migration зі стабільною Persona;
+  "c5a70e2330": "rule: REQ-ID-010"   # - multiple devices з незалежним revoke;
+  "f108aba6b5": "rule: REQ-ID-002"   # - automated schema check, що забороняє canonical three-value
+  "83e8cc280b": "rule: REQ-ID-004"   # - metadata test не знаходить спільного parent identifier між
+  "0513e6ffea": "rule: REQ-ID-017"   # - customer-facing anonymous-mode text не обіцяє network untr
+  "b550baaf8d": "rule: REQ-ID-013"   # - окремий корпоративний акаунт показує тільки доступні йому
+  "eba14b5408": "rule: REQ-ID-015"   # - нова автономна Persona отримує recovery file під паролем,
+  "300d4eadf2": "rule: REQ-ID-015"   # - перерваний або відкладений крок збереження повертає той са
+  "69e76ad9a2": "oq: OQ-0021; oq: OQ-0024"   # До окремих ADR/prototypes відкладено: DID method, byte/crypt
+  "8149b83d14": "oq: OQ-0021; oq: OQ-0024"   # ## OQ-0023
+  "a6e4b7ee53": "rule: REQ-ID-023"   # За замовчуванням анонімна Persona окрема для кожного співроз
+  "4609944f17": "rule: REQ-ID-023"   # Клієнт не використовує спільну Persona на весь Space.
+  "37fb9e048a": "rule: REQ-ID-023"   # Перевірка — два співрозмовники й дві кімнати мають чотири рі
