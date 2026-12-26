@@ -1,0 +1,82 @@
+sources:
+  - {"file":"docs/02-requirements/localization-requirements.md"}
+  - {"file":"materials/specs/spec-vida-localization/SPEC.md"}
+  - {"file":"materials/specs/spec-vida-localization/localization-conformance-cases.md"}
+entries:
+  "54224b6aa4": "rule: REQ-L10N-001"   # Release 1 підтримує **18 мов** через **21 початковий locale profile**.
+  "32f2851ca8": "rule: REQ-L10N-001"   # Українська обов'язкова; російська не входить до підтримуваного набору.
+  "c19a798f75": "rule: REQ-L10N-001"   # | Українська | `uk` |
+  "9d09e1f9ff": "rule: REQ-L10N-001"   # | English | `en` |
+  "212ef52b93": "rule: REQ-L10N-001"   # | Español | `es-419`, `es-ES` |
+  "ff7682767f": "rule: REQ-L10N-001"   # | Português | `pt-BR`, `pt-PT` |
+  "b83bb50c36": "rule: REQ-L10N-001"   # | हिन्दी | `hi-IN` |
+  "00b919fb34": "rule: REQ-L10N-001"   # | Bahasa Indonesia | `id-ID` |
+  "c653b4e21f": "rule: REQ-L10N-001"   # | العربية | `ar` |
+  "c8a3da53f1": "rule: REQ-L10N-001"   # | Deutsch | `de-DE` |
+  "3c35819a6a": "rule: REQ-L10N-001"   # | Français | `fr-FR` |
+  "da23c0bb0d": "rule: REQ-L10N-001"   # | 日本語 | `ja-JP` |
+  "fe42bcd65c": "rule: REQ-L10N-001"   # | 한국어 | `ko-KR` |
+  "1b7ec648be": "rule: REQ-L10N-001"   # | Türkçe | `tr-TR` |
+  "d611a949fd": "rule: REQ-L10N-001"   # | 中文 | `zh-Hans`, `zh-Hant` |
+  "7e209de314": "rule: REQ-L10N-001"   # | Polski | `pl-PL` |
+  "820118f038": "rule: REQ-L10N-001"   # | Italiano | `it-IT` |
+  "eabfccd305": "rule: REQ-L10N-001"   # | Română | `ro-RO` |
+  "5f2ae2acfb": "rule: REQ-L10N-001"   # | Čeština | `cs-CZ` |
+  "0b421018f3": "rule: REQ-L10N-001"   # | Nederlands | `nl-NL` |
+  "79b771a3b2": "rule: REQ-L10N-001"   # | `REQ-L10N-001` | Android, iOS і Windows Release-1 clients `MUST` поста
+  "04dede6438": "rule: REQ-L10N-002"   # | `REQ-L10N-002` | Language selection `MUST` бути окремим від country/re
+  "3c28507f15": "rule: REQ-L10N-003"   # | `REQ-L10N-003` | Locale resolution `MUST` використовувати BCP 47 та de
+  "6d62e2c26d": "rule: REQ-L10N-004"   # | `REQ-L10N-004` | Arabic profile `MUST` пройти RTL layout/navigation/ic
+  "2ab87ffecb": "rule: REQ-L10N-005"   # | `REQ-L10N-005` | Plurals, grammatical variables, dates, time, numbers,
+  "8c82d30c75": "rule: REQ-L10N-006"   # | `REQ-L10N-006` | CI `MUST` перевіряти missing/obsolete keys, placehold
+  "8bb6704952": "rule: REQ-L10N-007"   # | `REQ-L10N-007` | Store listing, onboarding, privacy/security notices, 
+  "e3603232f4": "rule: REQ-L10N-008"   # | `REQ-L10N-008` | AppPackage `MAY` підтримувати підмножину мов, але `MU
+  "ca35b8f80a": "rule: REQ-L10N-009"   # | `REQ-L10N-009` | Додавання нової мови `MUST` бути data/config change б
+  "3d1eee9534": "rule: REQ-L10N-010"   # | `REQ-L10N-010` | Мова інтерфейсу за замовчуванням `MUST` бути «Як у те
+  "025fc6b7f3": "rule: REQ-L10N-011"   # | `REQ-L10N-011` | Запасна мова не налаштовується: спершу близький варіа
+  "063c82b7c1": "rule: REQ-L10N-012"   # | `REQ-L10N-012` | Регіон і формати (дата, час, перший день тижня, одини
+  "12590d888d": "rule: REQ-L10N-013"   # | `REQ-L10N-013` | Перший запуск `MUST NOT` питати мову окремим кроком; 
+  "dbcdda6332": "rule: L10N-R01"   # - `zh-Hans` і `zh-Hant` означають мовну готовність, але не автоматичний 
+  "5592acff2e": "rule: L10N-R02"   # - Regional English, Arabic, French та інші variants можуть додаватися че
+  "5d4f434c1d": "oq: OQ-0087; rule: L10N-N01"   # - Конкретна canonical source locale, translation workflow і review owner
+  "dc54074e7a": "drop: вступ чернетки про план перевірок, кейси в localization-cases.yaml"   # This kernel distills approved `REQ-LOCALIZATION-001` into a Release-1 te
+  "97bbbcc876": "rule: L10N-C01"   # It neither changes the 18-language/21-profile set nor claims that instal
+  "5985c439a3": "rule: L10N-R04"   # One shared Rust core and three installed Flutter clients must not produc
+  "e186b10b64": "drop: мотивація розділу"   # A translated screen is insufficient when RTL navigation, CJK input, sign
+  "914d4f6c7a": "drop: назва пункту"   # - **CAP-1**
+  "478894985c": "rule: L10N-R03"   # - **intent:** Every bundled Release-1 workflow is usable in each approve
+  "982ba78b48": "rule: L10N-R03; rule: REQ-L10N-001"   # - **success:** The 21-profile × three-client release matrix covers shell
+  "acff7d226e": "drop: назва пункту"   # - **CAP-2**
+  "925c6d9753": "rule: L10N-R04"   # - **intent:** Locale choice and fallback are deterministic without chang
+  "48d8f339f9": "rule: L10N-R04; rule: REQ-L10N-002; rule: REQ-L10N-003"   # - **success:** BCP 47 resolution, explicit language/country separation, 
+  "5ba426005f": "drop: назва пункту"   # - **CAP-3**
+  "f271ed62c7": "rule: REQ-L10N-004; rule: REQ-L10N-005"   # - **intent:** Layout, input, search and language-dependent values remain
+  "0f9f2a86cd": "rule: REQ-L10N-004; rule: REQ-L10N-005; rule: REQ-L10N-006; rule: L10N-F07"   # - **success:** Arabic RTL, CJK glyph/wrapping/IME/search, plural and var
+  "1b62ed6abb": "drop: назва пункту"   # - **CAP-4**
+  "44e5a87397": "rule: REQ-L10N-008; rule: REQ-L10N-007"   # - **intent:** Optional AppPackages and release-critical messages expose 
+  "6c7c4bfdf6": "rule: REQ-L10N-008; rule: REQ-L10N-007"   # - **success:** A package declares supported locales and fallback in its 
+  "b2f0511c44": "rule: REQ-L10N-001; rule: L10N-R01"   # - The approved source of truth is `REQ-L10N-001–009`: 18 languages, 21 i
+  "758aab5f2a": "rule: REQ-L10N-009"   # - Locale changes are data/configuration changes, not forks of domain log
+  "aa1eb2b87c": "rule: L10N-C01"   # - The tests run against installed Android, iOS and Windows release build
+  "cdcf67953c": "rule: L10N-N01"   # - Translation-source locale, review ownership and workflow remain implem
+  "20d4ac4ff8": "rule: L10N-N01"   # - Adding locales, selecting a translation vendor or claiming GDPR/store 
+  "821b188c9d": "rule: L10N-N01"   # - Translating user-authored messages, notes, files or third-party AppPac
+  "286fe4c7cf": "rule: L10N-N01"   # - Choosing Rust/Dart localization libraries or a concrete ICU bundle bef
+  "692c484c8b": "rule: L10N-C01"   # The same traceable `L10N-F01–F10` suite runs on all three installed rele
+  "24d032adff": "rule: L10N-C01"   # No suite has run yet.
+  "33d290b8a1": "oq: OQ-0087"   # - Which canonical source locale, review owners and translation workflow 
+  "2cc4d85784": "oq: OQ-0076"   # - Which representative device/font/IME matrix and measured resource budg
+  "890bc6e0ca": "drop: посилання на норму, тепер поле norm у localization-cases"   # The [approved requirement](../../../docs/02-requirements/localization-re
+  "138ee3da70": "rule: L10N-C01"   # A fixture is passed only with installed-build evidence on Android, iOS a
+  "2195593e2d": "rule: L10N-F01"   # | L10N-F01 | Enumerate all 21 approved locale profiles and traverse bund
+  "664616df4f": "rule: L10N-F02"   # | L10N-F02 | Select language independently of country, then change count
+  "b4e394969e": "rule: L10N-F03"   # | L10N-F03 | Resolve BCP 47 exact, regional and missing-key fallback; in
+  "18ccd4979d": "rule: L10N-F04"   # | L10N-F04 | Exercise Arabic navigation, back/forward affordances, direc
+  "5e5617f9dd": "rule: L10N-F05"   # | L10N-F05 | Enter, edit, search and display Japanese, Korean, Simplifie
+  "96087a8246": "rule: L10N-F06"   # | L10N-F06 | Automate zero/one/few/many quantities, grammatical variable
+  "efdd68c683": "rule: L10N-F07"   # | L10N-F07 | Run missing/obsolete-key, placeholder-type/count, plural-co
+  "c6188d38f8": "rule: L10N-F08"   # | L10N-F08 | Audit store listing, onboarding, privacy/security, recovery
+  "36aa2a4228": "rule: L10N-F09"   # | L10N-F09 | Install AppPackages declaring a locale subset and fallback;
+  "569837fd89": "rule: L10N-F10"   # | L10N-F10 | Replay the same seeded signed resource operation before/aft
+  "730ef7184c": "rule: L10N-N01"   # The suite does not set a source-locale vendor, sample-device count or re
+  "257909e1e6": "rule: L10N-N01"   # Those require implementation-plan evidence, not a new product decision h
