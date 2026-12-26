@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { AlertDialog, Dialog } from "radix-ui";
 import { load, type Screens } from "./generated/index.ts";
@@ -60,9 +60,11 @@ function usePalette() {
   useEffect(() => {
     const all = palettes.palettes as Record<string, { light: string[]; dark: string[] }>;
     const set = all[name] ?? all[palettes.default]!;
-    palettes.tokens.forEach((t, i) =>
-      document.documentElement.style.setProperty(`--${t}`, set[dark ? "dark" : "light"][i]!),
-    );
+    const colors = set[dark ? "dark" : "light"];
+    palettes.tokens.forEach((t, i) => document.documentElement.style.setProperty(`--${t}`, colors[i]!));
+    // системні смуги встановленої PWA — у кольорі чинного тла
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", colors[0]!);
+    document.documentElement.style.colorScheme = dark ? "dark" : "light";
     localStorage.setItem("palette", name);
   }, [name, dark]);
   return { name, mode, setName, setMode };
@@ -103,7 +105,9 @@ function App() {
   const screen = useScreen(tick);
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target as Element).tagName)) return;
+      const el = e.target as Element;
+      // у меню й підтвердженні клавіші належать діалогу
+      if (e.defaultPrevented || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.closest?.("[data-modal]")) return;
       if (e.key === "Escape" || e.key === "Backspace") {
         e.preventDefault();
         back();
@@ -121,6 +125,16 @@ function App() {
     const t = setTimeout(() => setToast(null), 4000);
     return () => clearTimeout(t);
   }, [toast]);
+
+  // новий екран: назва у вкладці, фокус на екран, щоб читач його оголосив
+  const root = useRef<HTMLElement>(null);
+  const shown = useRef("");
+  useEffect(() => {
+    if (!screen) return;
+    document.title = `${screen.name.slice(screen.id.length + 1)} · VIDA`;
+    if (shown.current && shown.current !== screen.id) root.current?.focus({ preventScroll: true });
+    shown.current = screen.id;
+  }, [screen]);
 
   const go = useCallback(
     (to: string) => {
@@ -230,19 +244,21 @@ function App() {
   };
   const sheet = screen.backdrop !== undefined;
   return (
-    <main data-screen={screen.name} className="mx-auto flex h-dvh max-w-[430px] flex-col bg-(--background) pt-[env(safe-area-inset-top)]">
+    <main ref={root} tabIndex={-1} aria-label={screen.name.slice(screen.id.length + 1)} data-screen={screen.name} className="outline-none! mx-auto flex h-dvh max-w-[430px] flex-col bg-(--background) pt-[env(safe-area-inset-top)]">
       <div className={`relative min-h-0 flex-1 overflow-hidden ${sheet ? "" : direction}`} key={screen.id}>
         {sheet && (
           <button type="button" aria-label="Закрити" className="absolute inset-0 bg-black/60" onClick={back} />
         )}
-        <div className={`relative flex h-full flex-col overflow-y-auto ${sheet ? "sheet-in pointer-events-none justify-end *:pointer-events-auto" : ""}`}>
+        <div role={sheet ? "dialog" : undefined} aria-label={sheet ? screen.name.slice(screen.id.length + 1) : undefined} className={`relative flex h-full flex-col overflow-y-auto ${sheet ? "sheet-in pointer-events-none justify-end *:pointer-events-auto" : ""}`}>
           {screen.ch?.map((n, i) => (
             <View key={i} n={n} parent={{ ...screen, d: "column" }} ctx={ctx} />
           ))}
         </div>
       </div>
+      {/* живий регіон присутній завжди, інакше читач пропускає перше повідомлення */}
+      <div role="status">
       {toast && (
-        <div role="status" className="fixed inset-x-4 bottom-24 mx-auto flex max-w-[398px] items-center gap-3 rounded-2xl bg-(--foreground) px-4 py-3 text-sm text-(--background)">
+        <div className="fixed inset-x-4 bottom-24 mx-auto flex max-w-[398px] items-center gap-3 rounded-2xl bg-(--foreground) px-4 py-3 text-sm text-(--background)">
           <span className="flex-1">{toast.text}</span>
           {toast.undo && (
             <button type="button" className="min-h-11 font-semibold" onClick={() => { toast.undo!(); setToast(null); }}>
@@ -251,10 +267,11 @@ function App() {
           )}
         </div>
       )}
+      </div>
       <Dialog.Root open={ask?.kind === "menu"} onOpenChange={(o) => !o && setAsk(null)}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 bg-black/60" />
-          <Dialog.Content aria-describedby={undefined} className="sheet-in fixed inset-x-0 bottom-0 mx-auto flex max-w-[430px] flex-col gap-2 rounded-t-4xl bg-(--card) p-4">
+          <Dialog.Content data-modal aria-describedby={undefined} className="sheet-in fixed inset-x-0 bottom-0 mx-auto flex max-w-[430px] flex-col gap-2 rounded-t-4xl bg-(--card) p-4">
             <Dialog.Title className={ask?.kind === "menu" && ask.title ? "text-lg font-semibold" : "sr-only"}>
               {(ask?.kind === "menu" && ask.title) || "Дії"}
             </Dialog.Title>
@@ -272,7 +289,7 @@ function App() {
       <AlertDialog.Root open={ask?.kind === "confirm"} onOpenChange={(o) => !o && setAsk(null)}>
         <AlertDialog.Portal>
           <AlertDialog.Overlay className="fixed inset-0 bg-black/60" onClick={() => setAsk(null)} />
-          <AlertDialog.Content aria-describedby={undefined} className="fixed top-1/2 left-1/2 flex w-[min(340px,90vw)] -translate-1/2 flex-col gap-2 rounded-3xl bg-(--card) p-4">
+          <AlertDialog.Content data-modal aria-describedby={undefined} className="fixed top-1/2 left-1/2 flex w-[min(340px,90vw)] -translate-1/2 flex-col gap-2 rounded-3xl bg-(--card) p-4">
             <AlertDialog.Title className="text-lg font-semibold">{ask?.kind === "confirm" && (/^[^?]*\?/.exec(ask.title)?.[0] ?? ask.title)}</AlertDialog.Title>
             {ask?.kind === "confirm" && /\?\s*\S/.test(ask.title) && (
               <p className="text-sm text-(--mutedForeground)">{ask.title.replace(/^[^?]*\?\s*/, "")}</p>
@@ -289,5 +306,6 @@ function App() {
 }
 
 createRoot(document.getElementById("root")!).render(<App />);
-if ("serviceWorker" in navigator && location.protocol === "https:")
+// на localhost — лише з ?sw (перевірка офлайну), щоб кеш не заважав розробці
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.search.includes("sw")))
   void navigator.serviceWorker.register("./sw.js");

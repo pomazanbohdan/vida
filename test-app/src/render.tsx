@@ -27,7 +27,7 @@ export interface Ctx {
 // кнопки редактора: розмітка навколо виділеного в полі того самого екрана
 const MD: [string, string?, string?][] = [
   ["Жирний", "**", "**"], ["Курсив", "_", "_"], ["Заголовок", "## ", ""], ["Список", "- ", ""],
-  ["Чекліст", "- [ ] ", ""], ["Посилання", "[", "](url)"], ["Вкласти файл"],
+  ["Чекліст", "- [ ] ", ""], ["Посилання", "[", "](url)"], ["Вкласти файл"], ["Згадати"],
 ];
 function format(index: string, toast: Ctx["toast"]) {
   const [name, a, b] = MD[Number(index)] ?? [index];
@@ -43,6 +43,10 @@ function format(index: string, toast: Ctx["toast"]) {
   t.setSelectionRange(from + a.length, to + a.length);
 }
 
+/** Назва переходу без ID екрана: читач і меню не мають озвучувати «MSG-02». */
+const nameOf = (n: Node) =>
+  n.l?.to === "more" ? "Інші дії" : n.l?.to.startsWith("sheet:") ? "Створити" : (n.label?.replace(/^[A-Z]{3,4}-\d\d /, "") ?? "Дія");
+
 /** Меню рядка: ті самі дії, що й у свайпа, та «Відкрити». */
 export function rowMenu(n: Node, ctx: Ctx) {
   const swipe = SWIPE[ctx.screen];
@@ -51,7 +55,7 @@ export function rowMenu(n: Node, ctx: Ctx) {
   return () =>
     ctx.menu(
       [...all.map((a): [string, () => void] => [a.label, () => ctx.run(a, `${ctx.screen}:${n.r}`)]), ["Відкрити", () => ctx.follow(n.l!)]],
-      n.label,
+      nameOf(n),
     );
 }
 
@@ -136,7 +140,8 @@ function grown(list: Node[], ctx: Ctx): Node[] {
   });
 }
 
-export function View({ n, parent, ctx }: { n: Node; parent?: Node; ctx: Ctx }) {
+/** caption — видимий підпис перед вузлом: назва поля для читача екрана. */
+export function View({ n, parent, ctx, caption }: { n: Node; parent?: Node; ctx: Ctx; caption?: string }) {
   const on = n.role ? ctx.checked(n) : undefined;
   if (on !== undefined && on !== n.checked) {
     // контрол у протилежному стані береться зі зразка
@@ -162,12 +167,17 @@ export function View({ n, parent, ctx }: { n: Node; parent?: Node; ctx: Ctx }) {
     {
     const secret = /^[•●]+$/.test(link.v ?? "");
     const hint = secret && ctx.revealed ? "demo-password" : (link.v ?? "");
-    return <Field key={key + hint} id={key + hint} kind={link.k} hint={hint} style={s} />;
+    return <Field key={key + hint} id={key + hint} kind={link.k} label={caption} hint={hint} style={s} />;
   }
   if (n.t !== undefined)
     body = n.t;
   else if (n.i) body = <Icon name={n.i} color={n.c} />;
-  else body = n.ch && grown(n.ch, ctx).map((c, k) => <View key={k} n={c} parent={n} ctx={ctx} />);
+  else
+    body =
+      n.ch &&
+      grown(n.ch, ctx).map((c, k, list) => (
+        <View key={k} n={c} parent={n} ctx={ctx} caption={list[k - 1]?.t ?? caption} />
+      ));
   if (n.t !== undefined)
     Object.assign(s, {
       fontSize: n.fs,
@@ -205,7 +215,7 @@ export function View({ n, parent, ctx }: { n: Node; parent?: Node; ctx: Ctx }) {
         style={s}
         href={ctx.href(link) ?? "#"}
         layer={n.set}
-        label={message ? "Повідомлення: дії" : hasText(n) ? undefined : (n.label ?? "Дія")}
+        label={message ? "Повідомлення: дії" : hasText(n) ? undefined : nameOf(n)}
         swipe={swipe}
         message={message ? { reply: () => ctx.go("ACT-04"), react: () => ctx.toast("Реакцію 👍 додано") } : undefined}
         open={() => ctx.follow(link)}
@@ -220,19 +230,21 @@ export function View({ n, parent, ctx }: { n: Node; parent?: Node; ctx: Ctx }) {
     );
   // мала ціль дістає зону дотику 44×44
   const small = n.r[2] < 44 || n.r[3] < 44;
+  // дія без адреси — кнопка, а не посилання
+  const role = n.role ?? (ctx.href(link) ? undefined : "button");
   return (
     <a
       className={small ? "hit" : undefined}
       aria-pressed={local === "press" ? pressed : undefined}
       onKeyDown={(e) => {
-        if (!n.role || e.key !== " ") return;
+        if (!role || e.key !== " ") return;
         e.preventDefault();
         e.currentTarget.click();
       }}
       href={ctx.href(link) ?? "#"}
-      role={n.role}
+      role={role}
       aria-checked={n.role ? n.checked : undefined}
-      aria-label={n.role || !hasText(n) ? (n.label ?? "Дія") : undefined}
+      aria-label={n.role || !hasText(n) ? nameOf(n) : undefined}
       data-layer={n.set}
       style={{ ...s, cursor: "pointer", position: s.position ?? (small ? "relative" : undefined) }}
       onClick={(e) => {

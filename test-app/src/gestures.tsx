@@ -93,6 +93,12 @@ export function Press(p: PressProps) {
   const link = (
     <a
       href={p.href}
+      role={p.href === "#" && !p.message ? "button" : undefined}
+      onKeyDown={(e) => {
+        if (e.key !== " " || p.href !== "#") return;
+        e.preventDefault();
+        e.currentTarget.click();
+      }}
       draggable={false}
       aria-label={p.label}
       data-layer={p.layer}
