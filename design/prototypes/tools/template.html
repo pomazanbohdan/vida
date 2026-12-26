@@ -246,7 +246,7 @@ function act(to){
   if(kind==='toast') return toast(rest);
   if(kind==='confirm'){const [title,label,target]=rest.split('|'); return confirmDialog(title,label,()=>go(target))}
   const [text,target]=rest.split('>'), from=current();
-  if(target) go(target); else{while(trail.length>1&&/^(ACT-01|ACT-02|ACT-03)$/.test(trail.at(-1)))trail.pop(); back()}
+  if(target) go(target); else{while(trail.length>1&&/^(ACT-01|ACT-02|ACT-03|NOTE-52)$/.test(trail.at(-1)))trail.pop(); back()}
   setTimeout(()=>toast(text,kind==='undo'?()=>go(from):undefined),80);
 }
 function go(to){

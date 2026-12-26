@@ -43,10 +43,10 @@ more:
   create_order: меню «+» ставить пункт поточного розділу першим
   double_tap: подвійний дотик по повідомленню показує «Реакцію 👍 додано»
   reset: вхід на ONB-01 або ONB-02 скидає зроблене й усі перемикачі
-  history: done чи undo без цілі спершу прибирає з історії ACT-01–ACT-03
+  history: done чи undo без цілі спершу прибирає з історії ACT-01–ACT-03 і NOTE-52
   transitions: шторка виїжджає знизу; екран зсувається вбік за напрямком переходу
   sheet_backdrop: тло шторки веде назад
 source_sha:
-  design/prototypes/tools/template.html: "aa5b386cfa"
+  design/prototypes/tools/template.html: "44ad265894"
   design/prototypes/tools/dump-screens.js: "1cb8b47c17"
   tools/build.ts: "4f1b484834"

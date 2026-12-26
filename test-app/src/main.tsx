@@ -15,12 +15,14 @@ const idAt = (to: string) => /(?:^|[>|])([A-Z]{3,4}-\d\d)$/.exec(to)?.[1];
 const done: Record<string, boolean> = {};
 const flipped = new Map<string, boolean>();
 const removed = new Set<string>();
+const acted = new Map<string, number>();
 let direction: "slide-next" | "slide-back" = "slide-next";
 function variant(id: string): string {
   if (id === "ONB-01" || id === "ONB-02") {
     for (const k of Object.keys(done)) delete done[k];
     flipped.clear();
     removed.clear();
+    acted.clear();
     reset();
   }
   if (id === "ONB-04" && done.postponed && !done.confirmed) return "ONB-05";
@@ -133,7 +135,7 @@ function App() {
         const [text, target] = value.split(">");
         if (target) go(target);
         else {
-          while (trail.length > 1 && /^ACT-0[123]$/.test(trail.at(-1)!)) trail.pop();
+          while (trail.length > 1 && /^(ACT-0[123]|NOTE-52)$/.test(trail.at(-1)!)) trail.pop();
           back();
         }
         setToast({ text: text!, undo: kind === "undo" ? () => go(from) : undefined });
@@ -194,6 +196,14 @@ function App() {
     toast: (text) => setToast({ text }),
     menu: (items, title) => setAsk({ kind: "menu", items, title }),
     gone: (key) => removed.has(key),
+    count: (key) => acted.get(key) ?? 0,
+    act: (key) => {
+      acted.set(key, (acted.get(key) ?? 0) + 1);
+      setTick((t) => t + 1);
+    },
+    revealed: nodes(screen).some(
+      (n) => n.l?.to === "toast:Пароль показано" && (acted.get(`${screen.id}:${n.r}`) ?? 0) % 2 === 1,
+    ),
     run: (a: Action, key) => {
       if (a.go) return go(a.go);
       if (a.remove) removed.add(key);

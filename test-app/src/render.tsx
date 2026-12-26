@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import controls from "./generated/controls.json";
 import icons from "./generated/icons.json";
-import { SWIPE, type Action } from "./behaviour.ts";
+import { LOCAL, SWIPE, type Action } from "./behaviour.ts";
 import { Composer, Field } from "./fields.tsx";
 import { Press } from "./gestures.tsx";
 import type { Link, Node } from "./types.ts";
@@ -18,6 +18,10 @@ export interface Ctx {
   /** поточний стан перемикача, якщо його змінювали */
   checked: (node: Node) => boolean;
   toggle: (node: Node, group: Node[]) => void;
+  /** скільки разів виконано локальну дію */
+  count: (key: string) => number;
+  act: (key: string) => void;
+  revealed: boolean;
 }
 
 // кнопки редактора: розмітка навколо виділеного в полі того самого екрана
@@ -111,6 +115,27 @@ export function Icon({ name, color }: { name: string; color?: string }) {
 
 const hasText = (n: Node): boolean => Boolean(n.t) || (n.ch?.some(hasText) ?? false);
 
+const adder = (n: Node): Node | undefined =>
+  LOCAL[n.l?.to ?? ""] === "add" ? n : n.ch?.map(adder).find(Boolean);
+/** Копія попереднього рядка з порожнім написом; посилань не несе. */
+const blank = (n: Node, i: number): Node => ({
+  ...n,
+  r: [n.r[0], n.r[1] + (i + 1) * n.r[3], n.r[2], n.r[3]],
+  l: undefined,
+  t: n.t === undefined ? undefined : n.t.length > 1 ? "Новий пункт" : n.t,
+  ch: n.ch?.map((c) => blank(c, i)),
+});
+/** Дописує перед кнопкою «Додати» стільки рядків, скільки разів її натиснули. */
+function grown(list: Node[], ctx: Ctx): Node[] {
+  return list.flatMap((c, k) => {
+    const link = adder(c);
+    const prev = list[k - 1];
+    if (!link || !prev) return [c];
+    const times = ctx.count(`${ctx.screen}:${link.r}`);
+    return [...Array.from({ length: times }, (_, i) => blank(prev, i)), c];
+  });
+}
+
 export function View({ n, parent, ctx }: { n: Node; parent?: Node; ctx: Ctx }) {
   const on = n.role ? ctx.checked(n) : undefined;
   if (on !== undefined && on !== n.checked) {
@@ -134,11 +159,15 @@ export function View({ n, parent, ctx }: { n: Node; parent?: Node; ctx: Ctx }) {
       />
     );
   if (link && (link.k === "field" || link.k === "area"))
-    return <Field key={key} id={key} kind={link.k} hint={link.v ?? ""} style={s} />;
+    {
+    const secret = /^[•●]+$/.test(link.v ?? "");
+    const hint = secret && ctx.revealed ? "demo-password" : (link.v ?? "");
+    return <Field key={key + hint} id={key + hint} kind={link.k} hint={hint} style={s} />;
+  }
   if (n.t !== undefined)
     body = n.t;
   else if (n.i) body = <Icon name={n.i} color={n.c} />;
-  else body = n.ch?.map((c, k) => <View key={k} n={c} parent={n} ctx={ctx} />);
+  else body = n.ch && grown(n.ch, ctx).map((c, k) => <View key={k} n={c} parent={n} ctx={ctx} />);
   if (n.t !== undefined)
     Object.assign(s, {
       fontSize: n.fs,
@@ -157,6 +186,9 @@ export function View({ n, parent, ctx }: { n: Node; parent?: Node; ctx: Ctx }) {
         {body}
       </button>
     );
+  const local = link && LOCAL[link.to];
+  const pressed = local === "press" && ctx.count(key) % 2 === 1;
+  if (pressed) Object.assign(s, { background: "var(--accent)", boxShadow: "inset 0 0 0 2px var(--primary)" });
   if (!link || link.to === "")
     return (
       <div style={s} data-layer={n.set}>
@@ -191,6 +223,7 @@ export function View({ n, parent, ctx }: { n: Node; parent?: Node; ctx: Ctx }) {
   return (
     <a
       className={small ? "hit" : undefined}
+      aria-pressed={local === "press" ? pressed : undefined}
       onKeyDown={(e) => {
         if (!n.role || e.key !== " ") return;
         e.preventDefault();
@@ -208,7 +241,8 @@ export function View({ n, parent, ctx }: { n: Node; parent?: Node; ctx: Ctx }) {
         // вибір, що веде на інший екран, показує той екран; решта перемикається на місці
         if (n.role && (link.to === "toggle" || /^(theme|palette):/.test(link.to)))
           ctx.toggle(n, parent?.ch ?? []);
-        if (link.to !== "toggle") ctx.follow(link);
+        if (local) ctx.act(key);
+        else if (link.to !== "toggle") ctx.follow(link);
       }}
     >
       {body}

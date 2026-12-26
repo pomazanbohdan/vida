@@ -10,6 +10,16 @@ export interface Swipe {
   right: Action[];
   left: Action[];
 }
+/** Дії з видимим результатом; решта заглушок лишається повідомленням. */
+export const LOCAL: Record<string, "add" | "press" | "reveal"> = {
+  "toast:Пункт додано": "add",
+  "toast:Додано рядок підзадачі": "add",
+  "toast:Додано ще одне поле варіанта": "add",
+  "toast:Мікрофон увімкнено": "press",
+  "toast:Мікрофон вимкнено": "press",
+  "toast:Камеру вимкнено": "press",
+  "toast:Пароль показано": "reveal",
+};
 const tasks: Swipe = {
   right: [{ label: "Готово", toast: "Позначено готовим" }],
   left: [{ label: "Відкласти", toast: "Відкладено", remove: true }],
