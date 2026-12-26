@@ -46,6 +46,14 @@ One Persona can receive a call on several equal Devices, including during a netw
 - Release 1 requires E2EE 1:1 and up-to-eight-person group audio/video on Android, iOS and Windows; recording is absent; screen sharing is included (owner decision 2026-12-24), is visibly indicated and can be stopped at once. Autonomous anonymous mode has no external push registration.
 - Media admission and local key storage must pass the adopted E2EE fixtures and OWASP mobile authorization, cryptography, storage and network checks; transport encryption alone is insufficient.
 
+## Caller outcomes (owner decision 2026-12-26)
+
+- No answer: the outgoing screen shows «Немає відповіді» with call again, record a voice message and close.
+- Busy: a contact sees that the callee is in another call; a non-contact sees only «Немає відповіді».
+- A second incoming call during a call offers decline or end-and-answer; call hold is not in Release 1.
+- The caller Device stops ringing after 45 seconds. This stops only the local signal and `MUST NOT` by itself establish the outcome of the call.
+- Without network the caller sees that the call could not be placed, not «Немає відповіді».
+
 ## Non-goals
 
 - Choosing LiveKit, direct WebRTC or Iroh-native media by inference from this control contract.

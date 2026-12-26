@@ -43,6 +43,13 @@ A person needs notes that remain useful alone and become part of a shared projec
   - **success:** Notes show as cards in a grid or a list with pinned ones first; a note can be a text, a checklist, a drawing, a voice recording or hold a photo, and is started in one tap from the list. It can be pinned, coloured, labelled, given a reminder, copied, archived, or moved to a trash that keeps it 7 days; several notes can be selected and changed at once. Labels are the same folders as in CAP-16 of Messenger and change no access. Archive, colour and pin are personal organization; deleting a shared note follows the current ACL.
   - **open:** Whether colour, pin and archive are per Persona or shared with collaborators, the trash period, and on-device voice transcription are not decided.
 
+## Folders and backlinks (owner decision 2026-12-26)
+
+- A note lives in at most one folder; folders are not nested; labels remain. A folder is the shareable section of CAP scoped sharing.
+- Deleting a folder keeps its notes without a folder.
+- A note shows «Згадано в»: notes, tasks and messages that link to it, inserted with «@».
+- Objects the person may not open are not shown, not even as a count. The block is hidden when empty.
+
 ## Constraints
 
 - Bundled Notes/Knowledge is a schema-driven `AppInstance` in a Space, composable with Messenger and Project. Its package logic cannot redefine Core authorization, keys or synchronization.

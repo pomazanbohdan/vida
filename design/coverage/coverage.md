@@ -437,3 +437,9 @@
 | Функції релеїв Release 1 (1–7) | MSG-19, MSG-20, DATA-08, DATA-27, DATA-28, DATA-29, DATA-30, DATA-31, CALL-12, SET-18, SET-19, NAV-13. Відкладено: великі файли, копія на релеї, managed replica, платний хостинг |
 | Строки й відкликання запрошень (рішення 2026-12-26) | CON-11, CON-12, CON-25, SPC-09, SPC-03, SPC-20, SPC-21, SPC-14, INF-19, INF-20, INF-35 |
 | Блокування робочого акаунта компанією | `REQ-ID-022`: SPC-27, NAV-07 |
+| `REQ-BROWSER-010`: створення Persona у Web | WEB-01, WEB-08, WEB-09, WEB-10, WEB-04 |
+| `REQ-ACL-023`: доступ і відкликання | NOTE-31–NOTE-36, NOTE-11, FILE-05, TASK-50 |
+| `REQ-CLIENT-030`: відмова в дозволах | CALL-13, CALL-14, DEV-14, MSG-21, MSG-22, SET-20, CON-21, SET-09 |
+| Дзвінок без відповіді, зайнятий, другий вхідний | CALL-15–CALL-18 |
+| Теки нотаток і «Згадано в» | NOTE-37–NOTE-42, NOTE-06, NOTE-07, NOTE-11, NOTE-16 |
+| Колишні заглушки прототипу | NOTE-43–NOTE-45, TASK-81–TASK-83, FRM-21, FILE-11, FILE-12, CON-26, CON-27, CAL-25 |

@@ -42,5 +42,6 @@ decision_refs:
 - `REQ-CLIENT-027`: General-purpose import existing notes/tasks/chats/files `MUST NOT` бути release blocker поточного v1. Contacts connector/sync є окремою capability і не вважається прийняттям загального import scope.
 - `REQ-CLIENT-028`: перед першим system/cloud contact write клієнт `MUST` показати preview creates/updates/merges/deletes і дозволити скасувати або змінити напрямок sync. Permission denial/revocation `MUST` залишити локальні VIDA contact cards доступними.
 - `REQ-CLIENT-029`: customer-facing offline promise `MUST` розрізняти локальне збереження і віддалену доставку/підтвердження: синхронізовані дані читаються й дозволені зміни зберігаються без мережі; дія іншій людині або authority лишається pending до зв'язку.
+- `REQ-CLIENT-030`: дозвіл пристрою (камера, мікрофон, фото, сповіщення, контакти) `MUST` запитуватися в момент дії. Після відмови клієнт `MUST` пояснити, що не працюватиме, запропонувати відкрити системні налаштування та, де можливо, обхідний шлях (картинка, файл чи текст замість камери; участь у дзвінку без мікрофона чи відео; вибір файлу замість фото). Відмова `MUST NOT` блокувати решту застосунку.
 
 Межі кешування, точний UX незавантаженого ресурсу й перелік офлайн-команд ще потребують окремих специфікацій. Три Apps `MUST` бути offline-корисними на Android, iOS і Windows у Release 1.
