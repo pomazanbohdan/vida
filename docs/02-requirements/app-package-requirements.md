@@ -1,7 +1,7 @@
 ---
 id: REQ-APP-PACKAGE-001
 status: approved
-last_updated: 2026-09-23
+last_updated: 2026-12-26
 source_refs:
   - ../01-product/composable-workspace-model.md
   - ../03-architecture/decisions/ADR-0007-declarative-app-packages.md
@@ -44,5 +44,8 @@ decision_refs:
 | REQ-APP-019 | AppPackage/handler `MUST NOT` змінювати або обходити Core-governance: Owner/Admin invariants, membership revocation, key rotation/revocation, hard deny та control-log ordering. | Пакет, який намагається надати Admin право видалити Owner або скасувати revocation, відхиляється незалежно від manifest/handler result. |
 | REQ-APP-020 | Складний App `MAY` запропонувати уповноваженому користувачу створити dedicated Space і використовувати Messenger, Knowledge/Notes та Projects/Tasks як залежні `AppInstance` у цьому Space. Користувач `MUST` підписати звичайний `WorkspaceGenesis` і стати початковим Owner; AppPackage/Developer `MUST NOT` отримати ownership через цю дію. | Тестовий «Міста України» створює Space лише після дії користувача, активує три стандартні залежності та не реалізує окремий несумісний messenger/notes/tasks stack; початковим Owner є користувач. |
 | REQ-APP-021 | iOS v1 `MUST` виконувати лише декларативні AppPackages, що посилаються на вбудовані VIDA capabilities; завантажувані Rhai/Wasm/JavaScript handlers `MUST` відхилятися цим profile. Apple 4.7 mini-app runtime не входить у v1. | iOS v1 запускає package із schemas/forms/workflows, але повертає явну compatibility failure для code-bearing payload; Android/Windows capability не маскується як підтримана на iOS. |
+| REQ-APP-022 | Порядок застосунків `MUST` бути окремим для кожного Space: Owner/Admin задає порядок за замовчуванням, людина `MAY` змінити його для себе. Власний порядок `MUST` синхронізуватися між пристроями Persona й `MUST NOT` бути видимим іншим; «Повернути порядок простору» прибирає власні зміни. Personal Space має лише власний порядок. | Зміна порядку простору видна учасникові без власного порядку й не перетирає власний. |
+| REQ-APP-023 | Нижня панель `MUST` показувати перші три доступні застосунки списку та «Ще»; решта — у «Ще», де пошук, активність і налаштування не сортуються. На широкому екрані `MUST` зберігатися той самий порядок. Клієнт `MUST NOT` переставляти пункти за частотою використання. Новий застосунок `MUST` додаватися в кінець; прихований, деактивований чи недоступний за правами пропускається. | Активація нового застосунку не зсуває наявні; деактивація першого піднімає наступний. |
+| REQ-APP-024 | Зміна порядку `MUST` мати спосіб без перетягування («вище», «нижче»). Прибирання з меню `MUST NOT` деактивувати застосунок чи зупиняти синхронізацію; повернути його можна в Центрі застосунків. | Порядок змінюється клавіатурою чи дотиками; дані прибраного застосунку доступні. |
 
 Точні repository/package manifest, Developer/publisher verification, підписи, право активації відкриті. Post-activation rollback не входить у baseline; недопущення дефектного release є mandatory gate, а recovery після невиявленого production defect ще не затверджено. Так само не обрано Rhai/Wasmtime, повний hook protocol, sandbox і поведінку базового handler після instance override. Cross-App dependency grants та співвідношення Space/AppInstance відкриті в `OQ-0070`.

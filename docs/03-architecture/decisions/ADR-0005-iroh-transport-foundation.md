@@ -1,7 +1,7 @@
 ---
 id: ADR-0005
 status: accepted
-last_updated: 2026-12-23
+last_updated: 2026-12-26
 source_refs:
   - ../../../materials/planning-artifacts/research/technical-iroh-ecosystem-and-project-patterns-for-2026-09-18/research.md
   - ../../../materials/planning-artifacts/research/technical-iroh-direct-connectivity-uniclipboard-re-2026-09-25/research.md
@@ -42,6 +42,8 @@ VIDA `MUST` використовувати Iroh core 1.2 як primary transport 
 Нативні VIDA peers `MUST` пробувати прямий досяжний Iroh шлях перед relay fallback. `VidaNodeHost` `MUST` підтримувати окремий relay-disabled LAN/known-address profile для автономного прямого з'єднання; відсутність досяжного шляху лишає outbound operation локально pending, а не «доставленою». Для cross-network NAT coordination і fallback VIDA `MUST` використовувати керовані VIDA protocol-compatible Iroh relay instances, а не Delta Chat/Chatmail relay чи власний несумісний relay wire. Точні relay deployment/availability і Address Lookup provider policy лишаються окремими implementation gates; налаштування власного relay `MUST NOT` мовчки залишати залежність від публічного lookup, якщо профіль обіцяє інфраструктурну автономність.
 
 Transport relay `MUST NOT` трактувати як durable mailbox, Space authority або підтвердження синхронізації. Release-1 browser client має окремий direct-first target за ADR-0021: stock Iroh/Wasm на момент дослідження 2026-09-25 є relay-only, тому прямий Web шлях потребує перевіреного browser-compatible transport adapter; без такого доказу Web direct-first не вважається реалізованим. Relay лишається дозволеним зашифрованим fallback для Web і native, а не обов'язковим першим data path. Вибір browser release scope не визначається цим ADR.
+
+Уточнення 2026-12-26 (`OQ-0088`): Tailscale та `rayfish` не вбудовуються, VIDA не створює VPN. Системний VPN людини може давати звичайний прямий шлях (потребує перевірки). Shared Space може обмежити маршрут власними релеями (`REQ-ROUTE-001–008`); це дозволений виняток із direct-first. Сервіси компанії публікуються поверх Iroh (`REQ-SVC-001–007`, після v1).
 
 ## Rationale
 

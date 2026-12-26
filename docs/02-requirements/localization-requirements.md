@@ -46,6 +46,10 @@ Release 1 підтримує **18 мов** через **21 початковий 
 | `REQ-L10N-007` | Store listing, onboarding, privacy/security notices, recovery, permissions і destructive-action warnings `MUST` мати перевірений переклад кожного supported locale до public release. |
 | `REQ-L10N-008` | AppPackage `MAY` підтримувати підмножину мов, але `MUST` оголошувати locales і fallback у manifest; host `MUST` чітко показувати fallback language. |
 | `REQ-L10N-009` | Додавання нової мови `MUST` бути data/config change без fork доменної логіки; переклад `MUST NOT` змінювати schema IDs, permission IDs, operation IDs або signatures. |
+| `REQ-L10N-010` | Мова інтерфейсу за замовчуванням `MUST` бути «Як у телефоні»; вибір у VIDA та системне налаштування мови застосунку `MUST` давати той самий результат. Список `MUST` показувати всі locale profiles їхніми назвами з пошуком. |
+| `REQ-L10N-011` | Запасна мова не налаштовується: спершу близький варіант тієї ж мови, далі `en`. |
+| `REQ-L10N-012` | Регіон і формати (дата, час, перший день тижня, одиниці) `MUST` налаштовуватися окремо від мови, типово «Як у телефоні». |
+| `REQ-L10N-013` | Перший запуск `MUST NOT` питати мову окремим кроком; мову можна змінити з вітального екрана. |
 
 ## Межі рішення
 
