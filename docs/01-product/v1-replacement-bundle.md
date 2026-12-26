@@ -28,7 +28,7 @@ Vida першої версії має об'єднати три категорі�
 - перший контакт з іншим користувачем;
 - створення або підключення до групи.
 
-Contacts є обов'язковим Core service, а не четвертим optional AppPackage. Core зберігає canonical Contact Cards і дозволяє вручну створити картку. У Release 1 користувач може за явним вибором імпортувати системні контакти до Personal Space; export і двосторонню provider sync відкладено. Core не виконує deduplication контактів.
+Contacts є обов'язковим Core service, а не четвертим optional AppPackage. Core зберігає canonical Contact Cards і дозволяє вручну створити картку. У Release 1 користувач може за явним вибором імпортувати системні контакти до Personal Space; export і двостороння provider sync теж входять, за окремим явним вибором і з переглядом змін (рішення власника 2026-12-24). Core не виконує deduplication контактів.
 
 Calendar також є обов'язковою Core capability, незалежною від Project App: Personal/Shared Space події, часові пояси, одноразові й прості щоденні/щотижневі повторення, нагадування та запрошення наявних VIDA Personas з RSVP. Пункт «Календар» можна приховати в меню Space, не вимикаючи саму capability. `.vcf`/`.ics` import/export і provider calendar sync з явним вибором напряму входять у Release 1 (рішення власника 2026-12-24).
 

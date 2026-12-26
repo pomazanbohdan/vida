@@ -1,0 +1,150 @@
+sources:
+  - {"file":"docs/02-requirements/contact-card-requirements.md"}
+  - {"file":"materials/specs/spec-vida-contact-core/SPEC.md"}
+  - {"file":"materials/specs/spec-vida-contact-core/contact-connector-contract.md"}
+  - {"file":"materials/specs/spec-vida-contact-core/contact-conformance-cases.md"}
+entries:
+  "0aeb6da4f2": "rule: CONTACT-N01"   # Загальний імпорт нотаток, задач, чатів і файлів не входить у поточний 
+  "313e3ae83a": "rule: REQ-CONTACT-001"   # Контакти є обов'язковим Core service: користувач працює з контактною к
+  "0fc1fc2308": "drop: подання Contacts у Core несе REQ-CONTACT-001"   # First-party Contacts view може відображати Core service, але Contacts 
+  "c32dfc8f68": "rule: REQ-CONTACT-018"   # У Release 1 імпорт системних контактів спрямований до Personal Space.
+  "7586ffc86d": "rule: REQ-CONTACT-018"   # ContactCard, створена всередині робочого Space, лишається окремим ресу
+  "8637d0b1d9": "rule: REQ-CONTACT-018"   # Явне копіювання між Spaces показує поля перед дією, створює нову картк
+  "7ad2313c8f": "rule: REQ-CONTACT-016"   # У Shared Space картка видима учасникам із доступом до відповідного App
+  "1d5d6b5e9d": "rule: REQ-CONTACT-005; rule: REQ-CONTACT-010"   # Export, двостороння provider-синхронізація та `.vcf` file interchange 
+  "4d0eb9d2a1": "rule: REQ-CONTACT-001"   # | `REQ-CONTACT-001` | VIDA `MUST` мати власний canonical `ContactCard`
+  "82ca4d50eb": "rule: REQ-CONTACT-002"   # | `REQ-CONTACT-002` | Картка `MUST` підтримувати ім'я/відображуване ім
+  "1d36842a98": "rule: REQ-CONTACT-003"   # | `REQ-CONTACT-003` | `identity_bindings[]` `MUST` дозволяти прив'язат
+  "5594b5ba77": "rule: REQ-CONTACT-004"   # | `REQ-CONTACT-004` | VIDA Core `MUST NOT` дедублікувати, автоматично 
+  "023b8c587b": "rule: REQ-CONTACT-005"   # | `REQ-CONTACT-005` | У Release 1 системний connector `MUST` підтримув
+  "eeb9d7bb3a": "rule: REQ-CONTACT-006"   # | `REQ-CONTACT-006` | Connector metadata `MUST` зберігати provider/acc
+  "4b9cc8481b": "rule: REQ-CONTACT-007"   # | `REQ-CONTACT-007` | Android adapter `MAY` публікувати VIDA-owned raw
+  "7a67938f5b": "rule: REQ-CONTACT-008"   # | `REQ-CONTACT-008` | Apple adapter `MUST` використовувати лише підтри
+  "17c9feb580": "rule: REQ-CONTACT-009"   # | `REQ-CONTACT-009` | Якщо в майбутньому додається Google Contacts syn
+  "e9b89e2f73": "rule: REQ-CONTACT-010"   # | `REQ-CONTACT-010` | vCard 4.0 `MUST` бути baseline field-mapping for
+  "fac24b1942": "rule: REQ-CONTACT-016"   # | `REQ-CONTACT-016` | ContactCard у Shared Space `MUST` бути доступною
+  "dea841f205": "rule: REQ-CONTACT-011"   # | `REQ-CONTACT-011` | Sharing картки `MUST` бути field- і binding-scop
+  "d46cf1e1b9": "rule: REQ-CONTACT-012"   # | `REQ-CONTACT-012` | Видалення connector link `MUST` відокремлюватися
+  "c2dac0b90f": "rule: REQ-CONTACT-013"   # | `REQ-CONTACT-013` | Sharing `MUST` пропонувати два явно названі режи
+  "b4c728702c": "rule: REQ-CONTACT-014"   # | `REQ-CONTACT-014` | Live share `MUST` синхронізувати лише дозволені 
+  "9b1d9250b5": "rule: REQ-CONTACT-015"   # | `REQ-CONTACT-015` | Перше підключення connector `MUST` за замовчуван
+  "a05809f0dd": "rule: REQ-CONTACT-017"   # | `REQ-CONTACT-017` | У Release 1 користувач `MAY` увімкнути постійне 
+  "e98e0b9a36": "rule: CONTACT-R06"   # - Контакти є персональними даними; permission і collection flows `MUST
+  "94f5cb745f": "rule: CONTACT-R06"   # - Tests `MUST` покривати denial/revocation, partial contact access, te
+  "b7aaebe4f8": "oq: OQ-0074; rule: CONTACT-C01"   # - Точний UI, platform permission mapping і conflict behavior для `read
+  "9697d488f7": "drop: статус чернетки записано в заголовку правил"   # **Decision-gated contract.** The approved ContactCard behavior is asse
+  "c150f09f4e": "oq: OQ-0003"   # Its canonical owning scope and exact connector conflict behavior remai
+  "ea5507b161": "drop: мотивація розділу"   # People need one reliable contact card for communication across VIDA id
+  "6dbb090811": "rule: REQ-CONTACT-001; rule: REQ-CONTACT-005"   # Contacts must work without a platform address-book account, and option
+  "e44bdd4d3e": "drop: назва пункту"   # - **CAP-1**
+  "0da735dbb1": "rule: REQ-CONTACT-001"   # - **intent:** A user can create and retain a canonical VIDA ContactCar
+  "b21fff8b31": "rule: REQ-CONTACT-001"   # - **success:** The card keeps its VIDA ID and data after a connector i
+  "6e8741c967": "drop: назва пункту"   # - **CAP-2**
+  "9b254f6fc7": "rule: REQ-CONTACT-002; rule: REQ-CONTACT-003"   # - **intent:** A user can maintain contact details and several typed VI
+  "64952d5383": "rule: REQ-CONTACT-002; rule: REQ-CONTACT-003"   # - **success:** One card can carry name, organization, communication fi
+  "7b8d841c5d": "drop: назва пункту"   # - **CAP-3**
+  "19c2873b5e": "rule: REQ-CONTACT-005"   # - **intent:** A user can choose whether each address-book connector re
+  "980b204bf8": "rule: REQ-CONTACT-015; rule: REQ-CONTACT-005"   # - **success:** First connection defaults to read/import; export and tw
+  "be789ef8c4": "drop: назва пункту"   # - **CAP-4**
+  "1e7efa704b": "rule: REQ-CONTACT-010"   # - **intent:** A user can exchange compatible contact fields with suppo
+  "d0123f11f9": "rule: REQ-CONTACT-010"   # - **success:** Standard fields round-trip through an applicable connec
+  "4bd7cd4384": "drop: назва пункту"   # - **CAP-5**
+  "a9f88fe7c0": "rule: REQ-CONTACT-013; rule: REQ-CONTACT-014"   # - **intent:** A user can share selected card fields as a fixed snapsho
+  "1c5170262e": "rule: REQ-CONTACT-011; rule: REQ-CONTACT-013; rule: REQ-CONTACT-014"   # - **success:** The recipient sees exactly the previewed fields and bin
+  "6c64ffcf15": "drop: назва пункту"   # - **CAP-6**
+  "e3f033fa9f": "rule: REQ-CONTACT-012"   # - **intent:** A user can manage a connector link, a VIDA card and an e
+  "3ca7769240": "rule: REQ-CONTACT-012; rule: REQ-CONTACT-006"   # - **success:** Each action names its target before confirmation; unlin
+  "c2fa3a69e4": "drop: назва пункту"   # - **CAP-7**
+  "2242b87b11": "rule: REQ-CONTACT-017"   # - **intent:** A user can keep imported cards up to date from the phone
+  "e5d314093a": "rule: REQ-CONTACT-017"   # - **success:** The import screen offers continuous one-way update swit
+  "09291694c6": "rule: REQ-CONTACT-001"   # - Contacts is a mandatory Core service, not an optional AppPackage. A 
+  "247e27d99f": "rule: REQ-CONTACT-004"   # - Core never deduplicates, merges or suggests merging cards from a mat
+  "ed97244bb8": "rule: CONTACT-R01"   # - A vCard `UID` or OS aggregate contact ID may identify a source objec
+  "8e03231f43": "rule: REQ-CONTACT-010"   # - Anonymous/private bindings stay VIDA-local and never enter a system/
+  "6645593949": "rule: CONTACT-R02"   # - Connectors need explicit, minimal, revocable permission; a preview p
+  "6394a0d8ba": "rule: REQ-CONTACT-008; rule: REQ-CONTACT-009"   # - Android, Apple, Windows and Google adapters use only fields and sync
+  "f515a35b50": "rule: CONTACT-R06"   # - Contact access and permission flows must satisfy the [OWASP MASVS-PR
+  "4069177c79": "drop: посилання на контракт конектора, зміст у правилах CONTACT-R і CONTACT-P"   # - The [connector contract](contact-connector-contract.md) separates ca
+  "81b0b2e4cd": "rule: CONTACT-N01"   # - Generic import of notes, tasks, chats and files; automatic contact m
+  "acc9588ada": "rule: CONTACT-N01"   # - Choosing the canonical ContactCard owning scope, cross-Space live-sh
+  "0f2f877503": "rule: CONTACT-N01"   # - Treating vCard/CardDAV, an OS address book or a cloud account as the
+  "2d755889eb": "rule: CONTACT-S01"   # With two isolated Personas, a user creates a card carrying a local-onl
+  "9e403d720b": "rule: CONTACT-S01"   # A second device receives the permitted snapshot or live update; the pr
+  "0051d0bcfb": "rule: CONTACT-S01"   # Disconnecting the provider leaves the canonical card intact.
+  "ebe12a7499": "drop: посилання на кейси, тепер contacts-cases.yaml"   # The [conformance cases](contact-conformance-cases.md) make each part o
+  "20bcce65a6": "oq: OQ-0003"   # - Does a canonical card belong to each Persona's Personal Space or to 
+  "6162dcdc2e": "oq: OQ-0074"   # - For each connector, which exact field mapping, partial-permission UX
+  "43602003fb": "rule: CONTACT-N01"   # - For a live share across Spaces, what owns and authorizes the recipie
+  "eda156c764": "oq: OQ-0074"   # - How should an imported vCard `UID` be retained, if at all, and which
+  "4afc699bc2": "rule: REQ-CONTACT-019"   # - A VIDA contact can be added by QR, link or search over contacts and 
+  "a6d94e2200": "rule: REQ-CONTACT-020"   # - A contact without VIDA can be invited with a single-use link; the ca
+  "9f33e75378": "drop: вступ супровідного файла"   # This companion details [CAP-1–CAP-6](SPEC.md) without selecting the ca
+  "2672b342a4": "drop: посилання на джерела вимог"   # It derives product obligations from [REQ-CONTACT-001–015](../../../doc
+  "22b487c848": "rule: REQ-CONTACT-001; rule: REQ-CONTACT-002; rule: REQ-CONTACT-003"   # | `ContactCard` | Stable VIDA ID; human fields, per-field provenance/v
+  "00c508ecd9": "rule: REQ-CONTACT-006"   # | `ConnectorLink` | For one selected provider/account, retain external
+  "6968b9f98a": "rule: REQ-CONTACT-001; rule: REQ-CONTACT-012"   # | Provider record | Exists under Android, Apple, Windows, Google or Ca
+  "b892b95d43": "rule: REQ-CONTACT-003"   # One `ContactCard` may have more than one identity binding.
+  "9160e8e008": "rule: REQ-CONTACT-004"   # A matching phone, email, name, provider ID or vCard UID never creates 
+  "aa7940ca1b": "oq: OQ-0074"   # The unresolved external-ID mapping must not be disguised as the canoni
+  "b058d89aa2": "drop: перелік посилань"   # [REQ-CONTACT-003–004, 010](../../../docs/02-requirements/contact-card-
+  "f1543f79c8": "rule: CONTACT-R01"   # Apply the active account context, effective resource grant and field/b
+  "178fff595e": "rule: CONTACT-R01"   # This obligation is independent of whether the card eventually resides 
+  "15949cf068": "drop: перелік посилань"   # [SPEC-ID-009](../../../docs/04-specifications/identity-domain-contract
+  "ba47b9d669": "rule: CONTACT-R01"   # | Card list, detail, recent and local search | No card or field from a
+  "d4c788096f": "rule: CONTACT-R01; rule: REQ-CONTACT-011; rule: REQ-CONTACT-014"   # | Share preview, snapshot and live projection | Show only explicitly s
+  "66ea90a115": "rule: CONTACT-R01"   # | Notification preview, backlink and attachment | No name, identifier 
+  "0f4af18602": "rule: REQ-CONTACT-010"   # | vCard/platform export | Project only compatible ordinary fields that
+  "8363eaa4e5": "drop: застереження: стан і алгоритм конфлікту не обрано, несе CONTACT-N01"   # These are observable obligations, **not** a chosen persisted state enu
+  "476284abea": "rule: REQ-CONTACT-005; rule: REQ-CONTACT-015"   # | First connect | Ask for the smallest applicable permission and begin
+  "cf02da38ae": "rule: REQ-CONTACT-015; rule: CONTACT-R02"   # | Choose `export` or `two-way` | Record the explicit selection; previe
+  "4872bc97e0": "rule: CONTACT-R03"   # | Permission narrows or is revoked | Stop operations outside the curre
+  "0665fe6ad2": "rule: CONTACT-R04"   # | Revision mismatch, invalid cursor or lost change history | Re-read/r
+  "00b116bc19": "rule: CONTACT-R05"   # | Partial external write or uncertain response | Keep per-record outco
+  "c9ade8c377": "rule: REQ-CONTACT-012"   # | Unlink/delete | Distinguish `unlink ConnectorLink`, `delete ContactC
+  "f9e512840e": "rule: CONTACT-C02"   # For every adapter and each enabled direction (`read/import`, `export`,
+  "db08cd2130": "drop: застереження таблиці: матриця не погоджує mapping, несе CONTACT-N01"   # The table identifies source-backed hazards; it does not approve a mapp
+  "c09195cf29": "rule: CONTACT-P01"   # | Android Contacts Provider | A visible `Contact` aggregates account-o
+  "d975a274ff": "rule: CONTACT-P02"   # | Google People API | `resourceName` can change after source linkage; 
+  "da0c19433f": "rule: CONTACT-P03"   # | Apple Contacts | Authorization may expose only a selected subset; fe
+  "1c32b8440b": "rule: CONTACT-P04"   # | Windows ContactStore | `AppContactsReadWrite` covers app contacts; o
+  "54833c54db": "rule: CONTACT-P05"   # | CardDAV | Address-book object `UID`, resource URL and strong ETag ha
+  "598d95dbaf": "oq: OQ-0003"   # - `OQ-0003`: card owning scope; all tests above run with that scope pa
+  "3abb60df01": "oq: OQ-0074"   # - `OQ-0074`: exact provider ID/field mapping, permission UX, concurren
+  "a2a16de989": "rule: CONTACT-R06; rule: CONTACT-C01"   # - No adapter is accepted by documentation alone: run [CONTACT-F01–F23]
+  "1001a0d735": "drop: вступ, кейси в contacts-cases.yaml"   # These cases preserve the behavioral detail in [REQ-CONTACT-001–015](..
+  "8277c8d392": "drop: статус «цілі приймання» записано в назві contacts-cases"   # They are acceptance scenarios, not evidence that any connector has bee
+  "4606fd99db": "rule: CONTACT-C01"   # Run each applicable connector case on Android, iOS and Windows with th
+  "330b8a73e0": "drop: пояснення скорочень колонки джерел"   # In the Source column, a bare number such as `001` means `REQ-CONTACT-0
+  "afce767151": "rule: CONTACT-F01"   # | CONTACT-F01 | Create a manual card while all address-book permission
+  "9b46649d39": "rule: CONTACT-F02"   # | CONTACT-F02 | Fill name/display name, organization/job, phones, emai
+  "59c8969d5a": "rule: CONTACT-F03"   # | CONTACT-F03 | Add anonymous, private/personal, public and federated 
+  "bdb823752b": "rule: CONTACT-F04"   # | CONTACT-F04 | Create two cards with the same phone/email/name, then 
+  "2d0041ad15": "rule: CONTACT-F05"   # | CONTACT-F05 | Connect a platform book. Initial mode is read/import; 
+  "694d95884c": "rule: CONTACT-F06"   # | CONTACT-F06 | Inspect connector metadata separately from canonical c
+  "660c43ee72": "rule: CONTACT-F07"   # | CONTACT-F07 | On Android, VIDA-owned raw contact/custom MIME is perm
+  "5006d2090c": "rule: CONTACT-F08"   # | CONTACT-F08 | On Apple, exercise limited/full Contacts authorization
+  "15b9cb5388": "rule: CONTACT-F09"   # | CONTACT-F09 | Google connector uses consented People API/CardDAV pro
+  "1138e1d332": "rule: CONTACT-F10"   # | CONTACT-F10 | Export compatible standard fields in vCard 4.0. Anonym
+  "e566d4b828": "rule: CONTACT-F11"   # | CONTACT-F11 | Preview a share field by field and binding by binding.
+  "35a00dee20": "rule: CONTACT-F12"   # | CONTACT-F12 | Snapshot is the default sharing mode and remains fixed
+  "a05015065e": "rule: CONTACT-F13"   # | CONTACT-F13 | Compare unlink connector, delete VIDA card and delete 
+  "8e523330db": "rule: CONTACT-F14"   # | CONTACT-F14 | Exercise permission denial/revocation, partial contact
+  "096d783ca3": "rule: CONTACT-F15"   # | CONTACT-F15 | Export/import a vCard 4.0 card with required `VERSION`
+  "3b76a44e44": "rule: CONTACT-F16"   # | CONTACT-F16 | Present a non-v4 or malformed vCard to the contact imp
+  "eeb2e9fe11": "rule: CONTACT-F17"   # | CONTACT-F17 | Reaggregate an Android contact or change its linked ra
+  "22851afe1c": "rule: CONTACT-F18"   # | CONTACT-F18 | In Google People, exercise a changed `resourceName`, s
+  "623fbcaf8d": "rule: CONTACT-F19"   # | CONTACT-F19 | On Apple, switch between full and limited authorizatio
+  "2104d07031": "rule: CONTACT-F20"   # | CONTACT-F20 | On Windows, demonstrate app-owned write capability sep
+  "c9bb128119": "rule: CONTACT-F21"   # | CONTACT-F21 | On CardDAV, reject a stale `If-Match` write and recove
+  "8373836760": "rule: CONTACT-F22"   # | CONTACT-F22 | Switch active account after seeing a permitted card. I
+  "881ad72206": "rule: CONTACT-F23"   # | CONTACT-F23 | Simulate a connector batch in which one provider recor
+  "291002d0f1": "rule: CONTACT-F24"   # | CONTACT-F24 | Import selected records, enable continuous update, cha
+  "052c546e1e": "rule: CONTACT-C02"   # - For each connector and direction (`read/import`, `export`, `two-way`
+  "d7b20ee3a7": "drop: вказівка застосувати контракт: несуть кейси F17–F23"   # - Apply the [connector contract](contact-connector-contract.md) to all
+  "873349a4d2": "rule: CONTACT-C02; rule: CONTACT-F15; rule: CONTACT-F16"   # - For vCard, record accepted format versions, any candidate UID mappin
+  "4bf2f3c5dd": "rule: CONTACT-R06"   # - Apply the [OWASP permission-minimization control](https://mas.owasp.
+  "76746b6b4c": "rule: CONTACT-C03"   # - Parameterize storage and live-share tests by the still-open ContactC
+  "ad526b1d0b": "drop: твердження про покриття REQ і PRD, перевіряється реєстром"   # REQ-CONTACT-001–015 and PRD FR-4 are represented above and in the adop
+  "8066c04d67": "rule: CONTACT-C03"   # The prior research's generic preview example of automatic merge is **s
+  "730624d278": "drop: межа джерел: дослідження не є вимогою"   # Research narrative, platform histories and discovery lists are not req
+  "8fc08f08c8": "rule: CONTACT-N01"   # Exact provider conflict algorithms, permission UX and cross-Space proj
