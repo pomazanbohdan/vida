@@ -93,6 +93,7 @@
 | Перемикач Persona і Space | Окрема кнопка праворуч від нижньої навігації: ініціали Persona й назва Space; шторка «Простори» (`NAV-03`): «+» у заголовку відкриває список створити / приєднатися / Persona (`NAV-05`), Persona — ряд аватарів, простори — список унизу, ближче до пальця. Без стосу великих кнопок і прихованого довгого натискання. Досліджено 2026-12-24 | `ShadSwitcher` | власний віджет + `ShadSheet` | fig | [Apple tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars); [Slack: один вхід «Додати»](https://www.suptask.com/blog/use-multiple-accounts-workspaces-slack); офіційної норми не знайдено |
 | Шторка | Знизу, кути 32, виїжджає знизу | фрейм шторки | `ShadSheet` | fig | [Apple](https://developer.apple.com/videos/play/wwdc2025/356/) |
 | Кнопка | Пігулка 48 px; головна одна на екран | `ShadButton` | `ShadButton` | fig | — |
+| Вибір значення зі списку | Шторка з радіо, вибір повертає назад; кілька значень — прапорці й «Готово»; зміна прав — окрема кнопка збереження (`SET-31`, `CAL-32`, `SPC-69`) | `ShadItem/Radio`, `ShadItem/Checkbox` | `ShadSheet` | fig | — |
 | Вкладки, фільтри | Пігулки в тонованому контейнері | `ShadTabs`, `ShadBadge` | `ShadTabs`, `ShadBadge` | fig | концепт |
 | Поле, вибір | Кути 16, межа токеном `input` | `ShadInput`, `ShadSelect` | `ShadInput`, `ShadSelect` | fig | — |
 | Попередження | Тонований блок без рамки зі значком | `ShadAlert` | `ShadAlert` | fig | — |

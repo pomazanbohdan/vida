@@ -8,7 +8,7 @@ screens:
   add: [CON-05, CON-06, CON-07, CON-08, CON-13]
   card: [CON-09, CON-10, CON-26, CON-27]
   invite: [CON-11, CON-12, CON-25]
-  share: [CON-14, CON-15]
+  share: [CON-14, CON-15, CON-28]
   connector: [CON-16, CON-17, CON-18, CON-19, CON-20, CON-21, CON-22, CON-23, CON-24]
 rules:
   - {id: REQ-CONTACT-001, text: "VIDA має власну канонічну ContactCard зі сталим VIDA ID; запис Android, iOS, Windows чи Google не є її ідентичністю чи єдиним джерелом правди. Контакти — обов'язковий сервіс Core, не застосунок, який можна прибрати."}
