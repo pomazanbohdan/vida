@@ -50,7 +50,7 @@ function usePalette() {
     );
     localStorage.setItem("palette", name);
   }, [name, dark]);
-  return { name, setName, dark, setMode };
+  return { setName, setMode };
 }
 
 function useScreen(tick: number) {
@@ -96,6 +96,8 @@ function App() {
   }, []);
   const [toast, setToast] = useState<{ text: string; undo?: string } | null>(null);
   const [ask, setAsk] = useState<Ask | null>(null);
+  // діалог не переживає перехід на інший екран
+  useEffect(() => setAsk(null), [screen?.id]);
   useEffect(() => {
     if (!toast) return;
     const t = setTimeout(() => setToast(null), 4000);
@@ -103,7 +105,7 @@ function App() {
   }, [toast]);
 
   const go = useCallback(
-    (to: string, label?: string) => {
+    (to: string) => {
       const [kind, value = ""] = to.split(/:(.*)/s);
       const from = screenOf();
       if (to === "back") back();
@@ -143,7 +145,7 @@ function App() {
           trail.push(from);
           location.hash = next;
         }
-      } else if (label) setToast({ text: label });
+      }
     },
     [theme],
   );
@@ -151,29 +153,13 @@ function App() {
   if (!screen) return <p className="p-6">Завантаження…</p>;
   const ctx: Ctx = {
     follow: (l: Link) =>
-      l.to === "msg" || l.to === "more" || l.to === "toggle"
-        ? setToast({ text: "Ця дія ще не відтворена в демо" })
-        : go(l.to, l.a),
+      void (["msg", "more", "toggle"].includes(l.to) || go(l.to)),
     href: (l) => (idAt(l.to) === l.to ? `#${l.to}` : undefined),
     toggled: () => false,
   };
   const sheet = screen.backdrop !== undefined;
   return (
-    <main className="mx-auto flex h-dvh max-w-[430px] flex-col bg-(--background)">
-      <header className="flex items-center gap-2 px-3 py-1 text-xs text-(--mutedForeground)">
-        <strong className="rounded-full bg-(--accent) px-2 py-0.5 text-(--primary)">Демо</strong>
-        <span className="truncate">{screen.name}</span>
-        <span className="flex-1" />
-        {screen.states.length > 0 && (
-          <select aria-label="Стани екрана" value="" onChange={(e) => go(e.target.value)} className="min-h-11 w-24 bg-transparent">
-            <option value="">Стани…</option>
-            {screen.states.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
-          </select>
-        )}
-        <button type="button" className="min-h-11 min-w-11" onClick={() => theme.setMode(theme.dark ? "light" : "dark")}>
-          {theme.dark ? "Світла" : "Темна"}
-        </button>
-      </header>
+    <main data-screen={screen.name} className="mx-auto flex h-dvh max-w-[430px] flex-col bg-(--background) pt-[env(safe-area-inset-top)]">
       <div className="relative min-h-0 flex-1 overflow-hidden" key={screen.id}>
         {sheet && (
           <button type="button" aria-label="Закрити" className="absolute inset-0 bg-black/60" onClick={back} />
@@ -201,7 +187,7 @@ function App() {
             <Dialog.Title className="text-lg font-semibold">Створити</Dialog.Title>
             {ask?.kind === "create" &&
               [ask.first, ...Object.keys(CREATE).filter((k) => k !== ask.first)].map((k) => (
-                <button type="button" key={k} className="min-h-12 text-left" onClick={() => { setAsk(null); if (CREATE[k]) go(CREATE[k]); else setToast({ text: "Тут відкриється системний вибір файлу" }); }}>
+                <button type="button" key={k} className="min-h-12 text-left" onClick={() => { setAsk(null); if (CREATE[k]) go(CREATE[k]); }}>
                   {k}
                 </button>
               ))}

@@ -23,8 +23,8 @@ const shots = process.argv.slice(2);
 
 const settle = (id: string) =>
   view.evaluate(`new Promise(done=>{location.hash=${JSON.stringify(id)};const t0=Date.now();(function wait(){
-    const s=document.querySelector('header span.truncate');
-    if(s&&s.textContent.startsWith(${JSON.stringify(id + " ")}))return requestAnimationFrame(()=>done({
+    const s=document.querySelector('main[data-screen]');
+    if(s&&s.dataset.screen.startsWith(${JSON.stringify(id + " ")}))return requestAnimationFrame(()=>done({
       links:[...document.querySelectorAll('main a[href^="#"]:not([href="#"])')].map(a=>a.getAttribute('href').slice(1)),
       text:document.querySelector('main').innerText.length,
       wide:document.documentElement.scrollWidth>innerWidth}));
@@ -41,7 +41,7 @@ for (const id of Object.keys(proto)) {
     problems.push(`${id}: не відрендерився`);
     continue;
   }
-  if (r.text < 20) problems.push(`${id}: порожній`);
+  if (r.text < 1 && !r.links.length) problems.push(`${id}: порожній`);
   if (r.wide) problems.push(`${id}: горизонтальна прокрутка`);
   for (const to of r.links)
     if (!proto[to]) problems.push(`${id}: перехід на невідомий ${to}`);

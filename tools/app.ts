@@ -23,7 +23,7 @@ export async function buildApp(): Promise<string[]> {
   await Bun.write(
     join(DIST, "manifest.webmanifest"),
     JSON.stringify({
-      name: "VIDA · демо", short_name: "VIDA демо", lang: "uk", start_url: "./", scope: "./",
+      name: "VIDA", short_name: "VIDA", lang: "uk", start_url: "./", scope: "./",
       display: "standalone", background_color: "#f7faf9", theme_color: "#0f6b70",
       icons: [{ src: "icon.svg", sizes: "any", type: "image/svg+xml" }],
     }),
