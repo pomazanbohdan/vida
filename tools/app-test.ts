@@ -130,7 +130,7 @@ for (const id of shots) {
 await view.navigate(`${base}?a11y#ONB-02`);
 await Bun.sleep(400);
 const field = String(await view.evaluate(`document.querySelector('main input').getAttribute('aria-label')`));
-if (field !== "Ім’я") problems.push(`ONB-02: назва поля «${field}»`);
+if (field !== "Імʼя") problems.push(`ONB-02: назва поля «${field}»`);
 for (const id of ["CHL-01", "NAV-06", "SET-01"]) {
   await settle(id);
   await Bun.sleep(150);
