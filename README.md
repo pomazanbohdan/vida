@@ -12,3 +12,7 @@
 | Підготувати розробку | [План](docs/00-governance/development-readiness.md) · [Правила](docs/00-governance/working-agreement.md) |
 
 [Документація](docs/README.md) · [Дослідження](research/README.md) · [Проєктні матеріали](materials/README.md)
+
+## Ліцензії
+
+Код — MIT, документи й макети — CC BY 4.0: [LICENSES](LICENSES/README.md). Внески — [CONTRIBUTING](CONTRIBUTING.md).
