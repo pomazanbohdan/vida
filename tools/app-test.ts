@@ -126,8 +126,31 @@ for (const id of shots) {
   await Bun.sleep(300);
   await Bun.write(join(ROOT, "build/app", `${id}.png`), await view.screenshot());
 }
-view.close();
+// доступність: кожна ціль має назву без ID, поле — підпис, зміна екрана — фокус і заголовок вкладки
+await view.navigate(`${base}?a11y#ONB-02`);
+await Bun.sleep(400);
+const field = String(await view.evaluate(`document.querySelector('main input').getAttribute('aria-label')`));
+if (field !== "Ім’я") problems.push(`ONB-02: назва поля «${field}»`);
+for (const id of ["CHL-01", "NAV-06", "SET-01"]) {
+  await settle(id);
+  await Bun.sleep(150);
+  const bad = String(await view.evaluate(`[...document.querySelectorAll('main a,main button')].map(e=>(e.getAttribute('aria-label')||e.innerText).trim()).filter(n=>!n||n==='Дія'||/^[A-Z]{3,4}-\\d\\d /.test(n)).join('|')+(document.activeElement.tagName==='MAIN'?'':'|фокус не на екрані')+(document.title.endsWith(' · VIDA')?'':'|заголовок')`));
+  if (bad) problems.push(`${id} доступність: ${bad}`);
+}
+// PWA: іконки маніфесту існують, а після першого візиту демо відкривається без сервера
+const manifest = (await Bun.file(join(DIST, "manifest.webmanifest")).json()) as { icons: { src: string }[] };
+for (const { src } of manifest.icons)
+  if (!(await Bun.file(join(DIST, src)).exists())) problems.push(`маніфест: немає ${src}`);
+await view.navigate(`${base}?sw#ONB-01`);
+const cached = await view.evaluate(`Promise.race([navigator.serviceWorker.ready.then(()=>new Promise(r=>navigator.serviceWorker.controller?r(true):navigator.serviceWorker.addEventListener('controllerchange',()=>r(true)))),new Promise(r=>setTimeout(r,15000,false))])`);
+if (!cached) problems.push("service worker не керує сторінкою");
 await server.stop(true);
+await view.navigate(`${base}?offline#SET-01`);
+await Bun.sleep(800);
+const offline = String(await view.evaluate(`document.querySelector('main[data-screen]')?.dataset.screen ?? ''`));
+if (!offline.startsWith("SET-01 ")) problems.push(`офлайн: «${offline}»`);
+
+view.close();
 console.log(`екранів ${Object.keys(proto).length}, простих переходів ${links}, поведінок ${behaviours}, проблем ${problems.length}`);
 console.log(problems.slice(0, 40).join("\n"));
 process.exit(problems.length ? 1 : 0);

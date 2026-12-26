@@ -2,6 +2,7 @@
 import { join, sep } from "node:path";
 import { rm } from "node:fs/promises";
 import tailwind from "bun-plugin-tailwind";
+import { iconPng, iconSvg } from "./icon.ts";
 import { ROOT } from "./lib.ts";
 
 const APP = join(ROOT, "test-app");
@@ -23,23 +24,33 @@ export async function buildApp(): Promise<string[]> {
   await Bun.write(
     join(DIST, "manifest.webmanifest"),
     JSON.stringify({
-      name: "VIDA", short_name: "VIDA", lang: "uk", start_url: "./", scope: "./",
+      id: "./", name: "VIDA", short_name: "VIDA", description: "Демо VIDA з вигаданими даними", lang: "uk", dir: "ltr", start_url: "./", scope: "./",
       display: "standalone", background_color: "#f7faf9", theme_color: "#0f6b70",
-      icons: [{ src: "icon.svg", sizes: "any", type: "image/svg+xml" }],
+      icons: [
+        { src: "icon.svg", sizes: "any", type: "image/svg+xml" },
+        { src: "icon-192.png", sizes: "192x192", type: "image/png" },
+        { src: "icon-512.png", sizes: "512x512", type: "image/png" },
+        { src: "icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      ],
     }),
   );
-  await Bun.write(
-    join(DIST, "icon.svg"),
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0f6b70"/><text x="256" y="340" font-family="sans-serif" font-size="240" font-weight="700" text-anchor="middle" fill="#fff">V</text></svg>',
-  );
+  const icons = {
+    "icon.svg": iconSvg(),
+    "icon-192.png": iconPng(192),
+    "icon-512.png": iconPng(512),
+    // без заокруглень: форму маски обирає система
+    "icon-maskable-512.png": iconPng(512, false),
+    "apple-touch-icon.png": iconPng(180, false),
+  };
+  for (const [name, data] of Object.entries(icons)) await Bun.write(join(DIST, name), data);
   const html = (await Bun.file(join(DIST, "index.html")).text()).replace(
     "</head>",
-    '<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"></head>',
+    '<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><link rel="apple-touch-icon" href="./apple-touch-icon.png"></head>',
   );
   await Bun.write(join(DIST, "index.html"), html);
   await Bun.write(join(DIST, "404.html"), html);
   // версія — з вмісту всіх файлів, щоб кожна зміна доходила до встановленого демо
-  const all = [...files, "404.html", "manifest.webmanifest", "icon.svg"].filter((f, i, a) => a.indexOf(f) === i).sort();
+  const all = [...files, "404.html", "manifest.webmanifest", ...Object.keys(icons)].filter((f, i, a) => a.indexOf(f) === i).sort();
   const hash = new Bun.CryptoHasher("sha1");
   for (const f of all) hash.update(f).update(await Bun.file(join(DIST, f)).bytes());
   const version = hash.digest("hex").slice(0, 10);

@@ -14,9 +14,10 @@ interface FieldProps {
   kind: string;
   hint: string;
   style: CSSProperties;
+  label?: string;
 }
 
-export function Field({ id, kind, hint, style }: FieldProps) {
+export function Field({ id, kind, hint, style, label }: FieldProps) {
   const [value, setValue] = useState(() => drafts.get(id) ?? (kind === "area" && !HINT.test(hint) && !hint.endsWith("…") ? hint : ""));
   const set = (v: string) => {
     drafts.set(id, v);
@@ -25,7 +26,7 @@ export function Field({ id, kind, hint, style }: FieldProps) {
   const Tag = kind === "area" ? "textarea" : "input";
   return (
     <Tag
-      aria-label={hint || "Поле вводу"}
+      aria-label={label || hint || "Поле вводу"}
       placeholder={hint}
       value={value}
       style={{ ...style, padding: kind === "area" ? 12 : "0 14px", color: "var(--foreground)", resize: "none" }}
