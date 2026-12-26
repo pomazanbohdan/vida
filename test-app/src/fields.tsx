@@ -20,11 +20,6 @@ function save() {
     // сховище заповнене чи заборонене: демо працює далі без збереження
   }
 }
-export function reset() {
-  drafts.clear();
-  sent.clear();
-  save();
-}
 const HINT = /знак|Щонайменше|Ім.я|Чат|Стікер|vida:|Нова|Оберіть|Додати|6 цифр/;
 
 interface FieldProps {

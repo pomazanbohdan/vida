@@ -179,7 +179,7 @@ export function View({ n, parent, ctx, caption }: { n: Node; parent?: Node; ctx:
     );
   if (link && (link.k === "field" || link.k === "area"))
     {
-    const secret = /^[•●]+$/.test(link.v ?? "");
+    const secret = /^[•●][•● ]*$/.test(link.v ?? "");
     return (
       <Field
         key={key} id={key} kind={link.k} label={caption} hint={secret ? "demo-password" : (link.v ?? "")} style={s}

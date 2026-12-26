@@ -25,7 +25,7 @@ export async function buildApp(): Promise<string[]> {
     join(DIST, "manifest.webmanifest"),
     JSON.stringify({
       id: "./", name: "VIDA", short_name: "VIDA", description: "Демо VIDA з вигаданими даними", lang: "uk", dir: "ltr", start_url: "./", scope: "./",
-      display: "standalone", background_color: "#f7faf9", theme_color: "#0f6b70",
+      display: "standalone", background_color: "#f7faf9", theme_color: "#1f2a44",
       icons: [
         { src: "icon.svg", sizes: "any", type: "image/svg+xml" },
         { src: "icon-192.png", sizes: "192x192", type: "image/png" },

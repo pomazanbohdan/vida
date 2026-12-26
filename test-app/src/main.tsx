@@ -5,7 +5,6 @@ import { load, type Screens } from "./generated/index.ts";
 import palettes from "./generated/palettes.json";
 import { rowMenu, View, type Ctx } from "./render.tsx";
 import type { Action } from "./behaviour.ts";
-import { reset } from "./fields.tsx";
 import { showTasks, withTasks } from "./tasks-ui.ts";
 import type { Link, Node, Screen } from "./types.ts";
 
@@ -27,7 +26,6 @@ function variant(id: string): string {
     flipped.clear();
     removed.clear();
     acted.clear();
-    reset();
   }
   if (id === "ONB-04" && done.postponed && !done.confirmed) return "ONB-05";
   if (id === "NAV-01") return done.postponed && !done.confirmed ? "NAV-12" : id;
