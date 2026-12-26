@@ -273,7 +273,7 @@ function App() {
   // десктопні екрани (WIN, WEB) мають власні колонки й ширину, мобільні тягнуться за вікном
   const wide = screen.r[2] > 430;
   return (
-    <main ref={root} tabIndex={-1} aria-label={screen.name.slice(screen.id.length + 1)} data-screen={screen.name} className={`outline-none! flex h-dvh flex-col pt-[env(safe-area-inset-top)] ${wide ? "items-center justify-center overflow-hidden" : "mx-auto max-w-[430px] bg-(--background)"}`}>
+    <main ref={root} tabIndex={-1} aria-label={screen.name.slice(screen.id.length + 1)} data-screen={screen.name} className={`outline-none! flex h-dvh flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] ${wide ? "items-center justify-center overflow-hidden" : "mx-auto max-w-[430px] bg-(--background)"}`}>
       {wide ? (
         <div key={screen.id} data-frame className={`flex shrink-0 flex-col bg-(--background) ${direction}`} style={{ width: screen.r[2], height: screen.r[3], zoom: fit }}>
           <View n={{ ...screen, sh: "FIXED", sv: "FIXED" }} parent={{ ...screen, d: "column" }} ctx={ctx} />
@@ -306,7 +306,7 @@ function App() {
       <Dialog.Root open={ask?.kind === "menu"} onOpenChange={(o) => !o && setAsk(null)}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 bg-black/60" />
-          <Dialog.Content data-modal aria-describedby={undefined} className="sheet-in fixed inset-x-0 bottom-0 mx-auto flex max-w-[430px] flex-col gap-2 rounded-t-4xl bg-(--card) p-4">
+          <Dialog.Content data-modal aria-describedby={undefined} className="sheet-in fixed inset-x-0 bottom-0 mx-auto flex max-w-[430px] flex-col gap-2 rounded-t-4xl bg-(--card) p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
             <Dialog.Title className={ask?.kind === "menu" && ask.title ? "text-lg font-semibold" : "sr-only"}>
               {(ask?.kind === "menu" && ask.title) || "Дії"}
             </Dialog.Title>
