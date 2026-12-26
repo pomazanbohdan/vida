@@ -1,11 +1,54 @@
 import type { CSSProperties, ReactNode } from "react";
+import controls from "./generated/controls.json";
 import icons from "./generated/icons.json";
+import { SWIPE, type Action } from "./behaviour.ts";
+import { Composer, Field } from "./fields.tsx";
+import { Press } from "./gestures.tsx";
 import type { Link, Node } from "./types.ts";
 
 export interface Ctx {
+  screen: string;
   follow: (link: Link) => void;
   href: (link: Link) => string | undefined;
-  toggled: (key: string) => boolean;
+  go: (to: string) => void;
+  toast: (text: string) => void;
+  menu: (items: [string, () => void][], title?: string) => void;
+  run: (action: Action, key: string) => void;
+  gone: (key: string) => boolean;
+  /** поточний стан перемикача, якщо його змінювали */
+  checked: (node: Node) => boolean;
+  toggle: (node: Node, group: Node[]) => void;
+}
+
+// кнопки редактора: розмітка навколо виділеного в полі того самого екрана
+const MD: [string, string?, string?][] = [
+  ["Жирний", "**", "**"], ["Курсив", "_", "_"], ["Заголовок", "## ", ""], ["Список", "- ", ""],
+  ["Чекліст", "- [ ] ", ""], ["Посилання", "[", "](url)"], ["Вкласти файл"],
+];
+function format(index: string, toast: Ctx["toast"]) {
+  const [name, a, b] = MD[Number(index)] ?? [index];
+  const t = document.querySelector<HTMLTextAreaElement>("main textarea");
+  if (!t || a === undefined) return toast(name);
+  const from = t.selectionStart;
+  const to = t.selectionEnd;
+  const next = t.value.slice(0, from) + a + t.value.slice(from, to) + b + t.value.slice(to);
+  // подія input, щоб поле зберегло зміну
+  Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")!.set!.call(t, next);
+  t.dispatchEvent(new Event("input", { bubbles: true }));
+  t.focus();
+  t.setSelectionRange(from + a.length, to + a.length);
+}
+
+/** Меню рядка: ті самі дії, що й у свайпа, та «Відкрити». */
+export function rowMenu(n: Node, ctx: Ctx) {
+  const swipe = SWIPE[ctx.screen];
+  if (!swipe || !n.l) return undefined;
+  const all = [...swipe.right, ...swipe.left].filter((a, i, list) => list.findIndex((o) => o.label === a.label) === i);
+  return () =>
+    ctx.menu(
+      [...all.map((a): [string, () => void] => [a.label, () => ctx.run(a, `${ctx.screen}:${n.r}`)]), ["Відкрити", () => ctx.follow(n.l!)]],
+      n.label,
+    );
 }
 
 const ALIGN: Record<string, string> = {
@@ -69,19 +112,29 @@ export function Icon({ name, color }: { name: string; color?: string }) {
 const hasText = (n: Node): boolean => Boolean(n.t) || (n.ch?.some(hasText) ?? false);
 
 export function View({ n, parent, ctx }: { n: Node; parent?: Node; ctx: Ctx }) {
+  const on = n.role ? ctx.checked(n) : undefined;
+  if (on !== undefined && on !== n.checked) {
+    // контрол у протилежному стані береться зі зразка
+    const swap = (k: Node): Node => {
+      const m = /^(Shad(?:Switch|Checkbox|Radio))\/(On|Off)$/.exec(k.set ?? "");
+      const sample = m && (controls as unknown as Record<string, Node>)[`${m[1]}/${on ? "On" : "Off"}`];
+      return sample || { ...k, ch: k.ch?.map(swap) };
+    };
+    n = { ...n, checked: on, ch: n.ch?.map(swap) };
+  }
   const s = style(n, parent);
   const link = n.l;
   let body: ReactNode;
-  if (link && ["input", "field", "area"].includes(link.k)) {
-    const Field = link.k === "area" ? "textarea" : "input";
+  const key = `${ctx.screen}:${n.r}`;
+  if (link?.k === "input")
     return (
-      <Field
-        aria-label={link.v || "Поле вводу"}
-        placeholder={link.v}
-        style={{ ...s, padding: "0 14px", color: "var(--foreground)" }}
+      <Composer
+        key={key} id={key} kind="input" hint={link.v ?? ""} style={s}
+        menu={ctx.menu} schedule={() => ctx.go("MSG-05")} mention={() => ctx.toast("Почніть вводити імʼя учасника")}
       />
     );
-  }
+  if (link && (link.k === "field" || link.k === "area"))
+    return <Field key={key} id={key} kind={link.k} hint={link.v ?? ""} style={s} />;
   if (n.t !== undefined)
     body = n.t;
   else if (n.i) body = <Icon name={n.i} color={n.c} />;
@@ -98,24 +151,64 @@ export function View({ n, parent, ctx }: { n: Node; parent?: Node; ctx: Ctx }) {
       width: n.sh === "HUG" ? undefined : s.width,
       height: undefined,
     });
+  if (link?.k === "md")
+    return (
+      <button type="button" aria-label={MD[Number(link.v)]?.[0]} style={s} onMouseDown={(e) => e.preventDefault()} onClick={() => format(link.v!, ctx.toast)}>
+        {body}
+      </button>
+    );
   if (!link || link.to === "")
     return (
       <div style={s} data-layer={n.set}>
         {body}
       </div>
     );
+  const message = link.k === "msg";
+  const note = link.k === "card" && (ctx.screen === "NOTE-01" || ctx.screen === "NOTE-02");
+  const folder = link.k === "seg" && link.to === "CHL-05";
+  const swipe = link.k === "row" || link.k === "card" ? SWIPE[ctx.screen] : undefined;
+  if (message || note || folder || swipe)
+    return (
+      <Press
+        style={s}
+        href={ctx.href(link) ?? "#"}
+        layer={n.set}
+        label={message ? "Повідомлення: дії" : hasText(n) ? undefined : (n.label ?? "Дія")}
+        swipe={swipe}
+        message={message ? { reply: () => ctx.go("ACT-04"), react: () => ctx.toast("Реакцію 👍 додано") } : undefined}
+        open={() => ctx.follow(link)}
+        // своє повідомлення притиснуте праворуч і має інше меню
+        hold={message ? () => ctx.go(n.r[0] > 60 ? "ACT-01" : "ACT-02") : note ? () => ctx.go("NOTE-03") : folder ? () => ctx.go("CHL-14") : rowMenu(n, ctx)}
+        delay={message ? 450 : 500}
+        gone={ctx.gone(key)}
+        run={(a) => ctx.run(a, key)}
+      >
+        {body}
+      </Press>
+    );
+  // мала ціль дістає зону дотику 44×44
+  const small = n.r[2] < 44 || n.r[3] < 44;
   return (
     <a
+      className={small ? "hit" : undefined}
+      onKeyDown={(e) => {
+        if (!n.role || e.key !== " ") return;
+        e.preventDefault();
+        e.currentTarget.click();
+      }}
       href={ctx.href(link) ?? "#"}
       role={n.role}
       aria-checked={n.role ? n.checked : undefined}
       aria-label={n.role || !hasText(n) ? (n.label ?? "Дія") : undefined}
       data-layer={n.set}
-      style={{ ...s, cursor: "pointer" }}
+      style={{ ...s, cursor: "pointer", position: s.position ?? (small ? "relative" : undefined) }}
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();
-        ctx.follow(link);
+        // вибір, що веде на інший екран, показує той екран; решта перемикається на місці
+        if (n.role && (link.to === "toggle" || /^(theme|palette):/.test(link.to)))
+          ctx.toggle(n, parent?.ch ?? []);
+        if (link.to !== "toggle") ctx.follow(link);
       }}
     >
       {body}

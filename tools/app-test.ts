@@ -67,6 +67,36 @@ const confirmAt = Object.entries(nav.routes).flatMap(([id, m]) => Object.entries
 const focused = await probe(confirmAt[0], `const a=[...document.querySelectorAll('main a')].find(a=>(a.getAttribute('aria-label')||a.innerText).includes(${JSON.stringify(confirmAt[1])}));a.click();setTimeout(()=>done(document.activeElement.textContent),250)`);
 if (focused !== "Скасувати") problems.push(`підтвердження на ${confirmAt[0]}: у фокусі «${focused}»`);
 
+// жести, меню, поля й перемикачі (spec/behaviour.yaml)
+const helpers = `const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const pe=(el,type,x,y)=>el.dispatchEvent(new PointerEvent(type,{bubbles:true,pointerId:1,clientX:x,clientY:y,button:0,buttons:type==='pointerup'?0:1}));
+  const swipe=async(el,dx)=>{const r=el.getBoundingClientRect(),y=r.top+r.height/2,x=r.left+r.width/2;pe(el,'pointerdown',x,y);await wait(20);pe(el,'pointermove',x+dx/2,y);await wait(30);pe(el,'pointermove',x+dx,y);await wait(30);pe(el,'pointerup',x+dx,y);await wait(150)};
+  const type=async(el,v)=>{Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el),'value').set.call(el,v);el.dispatchEvent(new Event('input',{bubbles:true}));await wait(80)};
+  const button=t=>all('button').find(b=>b.textContent.trim()===t);
+  const dialog=()=>q('[role=dialog]')?.innerText??'';
+  const status=()=>q('[role=status]')?.innerText??'';`;
+const act = async (screen: string, name: string, script: string, want: RegExp) => {
+  // новий запит: зміна самого лише #ID не є завантаженням, і navigate не завершується
+  await view.navigate(`${base}?b=${behaviours}#${screen}`);
+  console.error("поведінка", screen, name);
+  await Bun.sleep(400);
+  const got = String(await view.evaluate(`(async()=>{${helpers}${script}})().catch(e=>'помилка '+e.message)`));
+  if (!want.test(got)) problems.push(`${screen} ${name}: «${got.slice(0, 120)}»`);
+  behaviours++;
+};
+let behaviours = 0;
+const row = `q('main a[data-press=swipe]')`;
+await act("CHL-01", "повний свайп праворуч", `await swipe(${row},320);return status()`, /Закріплено/);
+await act("CHL-01", "частковий свайп відкриває кнопки", `await swipe(${row},-100);return all('button').map(b=>b.textContent).join()`, /Без звуку.*Архів/);
+await act("CHL-01", "архів прибирає рядок і повертає", `const n=all('main a[data-press=swipe]').length;await swipe(${row},-320);const a=all('main a[data-press=swipe]').length;button('Скасувати').click();await wait(150);return [n-a,n-all('main a[data-press=swipe]').length].join()`, /^1,0$/);
+await act("CHL-01", "права кнопка відкриває меню", `${row}.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true}));await wait(150);return dialog()`, /Закріпити[\s\S]*Відкрити/);
+await act("CHL-01", "меню відкривається вдруге, архів прибирає рядок", `const open=async()=>{const el=${row};pe(el,'pointerdown',9,9);el.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true}));await wait(150)};await open();button('Скасувати').click();await wait(200);const n=all('main a[data-press=swipe]').length;await open();button('Архів').click();await wait(200);return String(n-all('main a[data-press=swipe]').length)`, /^1$/);
+await act("MSG-01", "Enter на повідомленні", `q('a[aria-label="Повідомлення: дії"]').click();await wait(200);return location.hash`, /^#ACT-0[12]$/);
+await act("MSG-01", "свайп повідомлення — відповідь", `await swipe(q('a[aria-label="Повідомлення: дії"]'),-90);await wait(200);return location.hash`, /^#ACT-04$/);
+await act("MSG-01", "утримання повідомлення", `const el=q('a[aria-label="Повідомлення: дії"]');pe(el,'pointerdown',100,300);await wait(600);return location.hash`, /^#ACT-0[12]$/);
+await act("MSG-01", "надсилання", `const i=q('input[aria-label="Повідомлення"]');await type(i,'Перевірка');q('button[aria-label="Способи надсилання"]').click();await wait(150);button('Надіслати без звуку').click();await wait(150);return q('main').innerText+'|'+i.value`, /Перевірка[\s\S]*без звуку[\s\S]*\|$/);
+await act("NOTE-01", "утримання картки нотатки", `const el=q('main a[data-press]');pe(el,'pointerdown',100,300);await wait(700);return location.hash`, /^#NOTE-03$/);
+await act("ACT-09", "прапорець на місці", `const a=q('main a[role=checkbox]'),was=a.getAttribute('aria-checked');a.click();await wait(150);const b=q('main a[role=checkbox]');return [was!==b.getAttribute('aria-checked'),location.hash].join()`, /^true,#ACT-09$/);
 for (const id of shots) {
   await settle(id);
   await Bun.sleep(300);
@@ -74,6 +104,6 @@ for (const id of shots) {
 }
 view.close();
 await server.stop(true);
-console.log(`екранів ${Object.keys(proto).length}, простих переходів ${links}, проблем ${problems.length}`);
+console.log(`екранів ${Object.keys(proto).length}, простих переходів ${links}, поведінок ${behaviours}, проблем ${problems.length}`);
 console.log(problems.slice(0, 40).join("\n"));
 process.exit(problems.length ? 1 : 0);

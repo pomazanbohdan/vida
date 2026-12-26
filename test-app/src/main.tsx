@@ -3,16 +3,26 @@ import { createRoot } from "react-dom/client";
 import { AlertDialog, Dialog } from "radix-ui";
 import { load, type Screens } from "./generated/index.ts";
 import palettes from "./generated/palettes.json";
-import { View, type Ctx } from "./render.tsx";
-import type { Link, Screen } from "./types.ts";
+import { rowMenu, View, type Ctx } from "./render.tsx";
+import type { Action } from "./behaviour.ts";
+import { reset } from "./fields.tsx";
+import type { Link, Node, Screen } from "./types.ts";
 
 const START = "ONB-01";
 const screenOf = () => location.hash.slice(1) || START;
 const idAt = (to: string) => /(?:^|[>|])([A-Z]{3,4}-\d\d)$/.exec(to)?.[1];
 // стани, що виникають із раніше зробленого (як variant() у прототипі)
 const done: Record<string, boolean> = {};
+const flipped = new Map<string, boolean>();
+const removed = new Set<string>();
+let direction: "slide-next" | "slide-back" = "slide-next";
 function variant(id: string): string {
-  if (id === "ONB-01" || id === "ONB-02") for (const k of Object.keys(done)) delete done[k];
+  if (id === "ONB-01" || id === "ONB-02") {
+    for (const k of Object.keys(done)) delete done[k];
+    flipped.clear();
+    removed.clear();
+    reset();
+  }
   if (id === "ONB-04" && done.postponed && !done.confirmed) return "ONB-05";
   if (id === "NAV-01") return done.postponed && !done.confirmed ? "NAV-12" : id;
   if (id !== "RCV-01" && !(id === "RCV-04" && done.confirmed) && !(id === "RCV-02" && (done.package || done.failed))) return id;
@@ -22,7 +32,10 @@ function variant(id: string): string {
 const trail: string[] = [];
 function back() {
   const p = trail.pop() ?? (screenOf() === START ? undefined : START);
-  if (p) location.hash = p;
+  if (p) {
+    direction = "slide-back";
+    location.hash = p;
+  }
 }
 const CREATE: Record<string, string> = {
   Повідомлення: "CON-01", Нотатка: "NOTE-21", Задача: "TASK-10",
@@ -50,7 +63,7 @@ function usePalette() {
     );
     localStorage.setItem("palette", name);
   }, [name, dark]);
-  return { setName, setMode };
+  return { name, mode, setName, setMode };
 }
 
 function useScreen(tick: number) {
@@ -77,7 +90,10 @@ function useScreen(tick: number) {
 
 type Ask =
   | { kind: "confirm"; title: string; action: string; target: string }
-  | { kind: "create"; first: string };
+  | { kind: "menu"; title?: string; items: [string, () => void][]; reactions?: boolean };
+const rect = (n: Node, x: number, y: number) =>
+  x >= n.r[0] && x <= n.r[0] + n.r[2] && y >= n.r[1] && y <= n.r[1] + n.r[3];
+const nodes = (n: Node): Node[] => [n, ...(n.ch?.flatMap(nodes) ?? [])];
 
 function App() {
   const theme = usePalette();
@@ -94,7 +110,7 @@ function App() {
     addEventListener("keydown", on);
     return () => removeEventListener("keydown", on);
   }, []);
-  const [toast, setToast] = useState<{ text: string; undo?: string } | null>(null);
+  const [toast, setToast] = useState<{ text: string; undo?: () => void } | null>(null);
   const [ask, setAsk] = useState<Ask | null>(null);
   // діалог не переживає перехід на інший екран
   useEffect(() => setAsk(null), [screen?.id]);
@@ -120,7 +136,7 @@ function App() {
           while (trail.length > 1 && /^ACT-0[123]$/.test(trail.at(-1)!)) trail.pop();
           back();
         }
-        setToast({ text: text!, undo: kind === "undo" ? from : undefined });
+        setToast({ text: text!, undo: kind === "undo" ? () => go(from) : undefined });
       } else if (kind === "set") {
         done[value] = true;
         if (value === "package") delete done.failed;
@@ -135,7 +151,16 @@ function App() {
         delete done[value];
         if (from === "RCV-05") go("RCV-04");
         else setTick((t) => t + 1);
-      } else if (kind === "sheet") setAsk({ kind: "create", first: value });
+      } else if (kind === "sheet")
+        setAsk({
+          kind: "menu",
+          title: "Створити",
+          // пункт поточного розділу — першим
+          items: [value, ...Object.keys(CREATE).filter((k) => k !== value)].map((k) => [
+            k,
+            () => (CREATE[k] ? go(CREATE[k]) : setToast({ text: "Тут відкриється системний вибір файлу" })),
+          ]),
+        });
       else if (kind === "theme") theme.setMode(value === "system" ? "auto" : value);
       else if (kind === "palette") theme.setName(value);
       else if (idAt(to)) {
@@ -143,6 +168,7 @@ function App() {
         const next = to === "CON-01" && /^(CON-24|CON-21|CON-19)$/.test(from) && trail.includes("ONB-06") ? "ONB-07" : to;
         if (next !== from) {
           trail.push(from);
+          direction = "slide-next";
           location.hash = next;
         }
       }
@@ -151,16 +177,51 @@ function App() {
   );
 
   if (!screen) return <p className="p-6">Завантаження…</p>;
+  const flipKey = (n: Node) => `${screen.id}:${n.l?.t ?? n.r}`;
   const ctx: Ctx = {
-    follow: (l: Link) =>
-      void (["msg", "more", "toggle"].includes(l.to) || go(l.to)),
+    screen: screen.id,
+    follow: (l: Link) => {
+      if (l.to === "more") {
+        // кнопка «…» відкриває меню свого рядка
+        const own = nodes(screen).find((n) => n.l === l)!;
+        const [x, y] = [own.r[0] + own.r[2] / 2, own.r[1] + own.r[3] / 2];
+        const row = nodes(screen).find((n) => n.l?.k === "row" && rect(n, x, y));
+        if (row) rowMenu(row, ctx)?.();
+      } else if (l.to !== "msg" && l.to !== "toggle") go(l.to);
+    },
     href: (l) => (idAt(l.to) === l.to ? `#${l.to}` : undefined),
-    toggled: () => false,
+    go,
+    toast: (text) => setToast({ text }),
+    menu: (items, title) => setAsk({ kind: "menu", items, title }),
+    gone: (key) => removed.has(key),
+    run: (a: Action, key) => {
+      if (a.go) return go(a.go);
+      if (a.remove) removed.add(key);
+      setTick((t) => t + 1);
+      const restore = () => {
+        removed.delete(key);
+        setTick((t) => t + 1);
+      };
+      setToast({ text: a.toast!, undo: a.remove ? restore : undefined });
+    },
+    checked: (n) => {
+      // тема й палітра показують чинний вибір
+      const [kind, value] = n.l?.to.split(":") ?? [];
+      if (kind === "theme") return theme.mode === (value === "system" ? "auto" : value);
+      if (kind === "palette") return theme.name === value;
+      return flipped.get(flipKey(n)) ?? n.checked!;
+    },
+    toggle: (n, group) => {
+      if (n.role === "radio")
+        for (const o of group) if (o.role === "radio") flipped.set(flipKey(o), o === n || o.l === n.l);
+      if (n.role !== "radio") flipped.set(flipKey(n), !ctx.checked(n));
+      setTick((t) => t + 1);
+    },
   };
   const sheet = screen.backdrop !== undefined;
   return (
     <main data-screen={screen.name} className="mx-auto flex h-dvh max-w-[430px] flex-col bg-(--background) pt-[env(safe-area-inset-top)]">
-      <div className="relative min-h-0 flex-1 overflow-hidden" key={screen.id}>
+      <div className={`relative min-h-0 flex-1 overflow-hidden ${sheet ? "" : direction}`} key={screen.id}>
         {sheet && (
           <button type="button" aria-label="Закрити" className="absolute inset-0 bg-black/60" onClick={back} />
         )}
@@ -174,21 +235,23 @@ function App() {
         <div role="status" className="fixed inset-x-4 bottom-24 mx-auto flex max-w-[398px] items-center gap-3 rounded-2xl bg-(--foreground) px-4 py-3 text-sm text-(--background)">
           <span className="flex-1">{toast.text}</span>
           {toast.undo && (
-            <button type="button" className="min-h-11 font-semibold" onClick={() => { go(toast.undo!); setToast(null); }}>
+            <button type="button" className="min-h-11 font-semibold" onClick={() => { toast.undo!(); setToast(null); }}>
               Скасувати
             </button>
           )}
         </div>
       )}
-      <Dialog.Root open={ask?.kind === "create"} onOpenChange={(o) => !o && setAsk(null)}>
+      <Dialog.Root open={ask?.kind === "menu"} onOpenChange={(o) => !o && setAsk(null)}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 bg-black/60" />
           <Dialog.Content aria-describedby={undefined} className="sheet-in fixed inset-x-0 bottom-0 mx-auto flex max-w-[430px] flex-col gap-2 rounded-t-4xl bg-(--card) p-4">
-            <Dialog.Title className="text-lg font-semibold">Створити</Dialog.Title>
-            {ask?.kind === "create" &&
-              [ask.first, ...Object.keys(CREATE).filter((k) => k !== ask.first)].map((k) => (
-                <button type="button" key={k} className="min-h-12 text-left" onClick={() => { setAsk(null); if (CREATE[k]) go(CREATE[k]); }}>
-                  {k}
+            <Dialog.Title className={ask?.kind === "menu" && ask.title ? "text-lg font-semibold" : "sr-only"}>
+              {(ask?.kind === "menu" && ask.title) || "Дії"}
+            </Dialog.Title>
+            {ask?.kind === "menu" &&
+              ask.items.map(([label, run]) => (
+                <button type="button" key={label} className="min-h-12 text-left" onClick={() => { setAsk(null); run(); }}>
+                  {label}
                 </button>
               ))}
             <Dialog.Close className="min-h-12 font-semibold text-(--primary)">Скасувати</Dialog.Close>
@@ -198,9 +261,12 @@ function App() {
       {/* AlertDialog ставить фокус на «Скасувати», не на небезпечну дію */}
       <AlertDialog.Root open={ask?.kind === "confirm"} onOpenChange={(o) => !o && setAsk(null)}>
         <AlertDialog.Portal>
-          <AlertDialog.Overlay className="fixed inset-0 bg-black/60" />
+          <AlertDialog.Overlay className="fixed inset-0 bg-black/60" onClick={() => setAsk(null)} />
           <AlertDialog.Content aria-describedby={undefined} className="fixed top-1/2 left-1/2 flex w-[min(340px,90vw)] -translate-1/2 flex-col gap-2 rounded-3xl bg-(--card) p-4">
-            <AlertDialog.Title className="text-lg font-semibold">{ask?.kind === "confirm" && ask.title}</AlertDialog.Title>
+            <AlertDialog.Title className="text-lg font-semibold">{ask?.kind === "confirm" && (/^[^?]*\?/.exec(ask.title)?.[0] ?? ask.title)}</AlertDialog.Title>
+            {ask?.kind === "confirm" && /\?\s*\S/.test(ask.title) && (
+              <p className="text-sm text-(--mutedForeground)">{ask.title.replace(/^[^?]*\?\s*/, "")}</p>
+            )}
             <AlertDialog.Action className="min-h-12 rounded-full bg-(--destructive) font-semibold text-(--primaryForeground)" onClick={() => ask?.kind === "confirm" && go(ask.target)}>
               {ask?.kind === "confirm" && ask.action}
             </AlertDialog.Action>

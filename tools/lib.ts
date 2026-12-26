@@ -6,8 +6,22 @@ const CLI = Bun.which("openpencil", {
   PATH: join(ROOT, "node_modules/.bin"),
 });
 
-/** Виконує JS усередині .fig; `out` — куди записати змінений макет. */
+/** Те саме читання того самого макета тим самим інструментом не повторюється.
+ *  Ключ: .fig, код і bun.lock (версія openpencil). Вимкнути: VIDA_NOCACHE=1. */
 export async function evaluate<T>(code: string, out?: string): Promise<T> {
+  if (out || process.env.VIDA_NOCACHE || process.env.OPENPENCIL)
+    return run<T>(code, out);
+  const h = new Bun.CryptoHasher("sha256");
+  h.update(await Bun.file(FIG).bytes());
+  h.update(await Bun.file(join(ROOT, "bun.lock")).bytes());
+  const cache = Bun.file(join(ROOT, "build/cache", `${h.update(code).digest("hex")}.json`));
+  if (await cache.exists()) return (await cache.json()) as T;
+  const result = await run<T>(code);
+  await Bun.write(cache, JSON.stringify(result));
+  return result;
+}
+
+async function run<T>(code: string, out?: string): Promise<T> {
   const cli = process.env.OPENPENCIL || CLI || "openpencil";
   const proc = Bun.spawn(
     [cli, "eval", FIG, "--stdin", "--json", ...(out ? ["-o", out] : [])],

@@ -36,6 +36,8 @@ async function main() {
   const byPrefix = new Map<string, Record<string, Screen>>();
   let attached = 0;
   let overlay = 0;
+  // зразки перемикачів в обох станах: демо перемикає їх на місці
+  const controls: Record<string, Node> = {};
   for (const node of source.screens) {
     const p = proto[node.id];
     if (!p) throw new Error(`${node.id} немає в прототипі`);
@@ -50,6 +52,7 @@ async function main() {
     const all: Node[] = [];
     const visit = (n: Node) => {
       all.push(n);
+      if (/^Shad(Switch|Checkbox|Radio)\/(On|Off)$/.test(n.set ?? "")) controls[n.set!] ??= n;
       n.ch?.forEach(visit);
     };
     node.ch?.forEach(visit);
@@ -110,6 +113,7 @@ export type Screens = Record<string, Screen>;
         ),
     ]),
   );
+  await Bun.write(join(OUT, "controls.json"), JSON.stringify(controls));
   await Bun.write(join(OUT, "icons.json"), JSON.stringify(icons));
   await Bun.write(
     join(OUT, "palettes.json"),
