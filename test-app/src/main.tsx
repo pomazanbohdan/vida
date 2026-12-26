@@ -18,7 +18,7 @@ const flipped = new Map<string, boolean>();
 const removed = new Set<string>();
 const acted = new Map<string, number>();
 // різновиди одного екрана: вибір між ними не додає крок «Назад»
-const VARIANTS = [["SPC-09", "SPC-71", "SPC-72", "SPC-73", "SPC-74"], ["CON-14", "CON-29"]];
+const VARIANTS = [["SPC-09", "SPC-71", "SPC-72", "SPC-73", "SPC-74"], ["CON-14", "CON-29"], ["MSG-02", "INF-11"]];
 const sameScreen = (a: string, b: string) => VARIANTS.some((v) => v.includes(a) && v.includes(b));
 let direction: "slide-next" | "slide-back" = "slide-next";
 function variant(id: string): string {
@@ -168,8 +168,11 @@ function App() {
           const i = trail.lastIndexOf(target);
           if (target === START) trail.length = 0;
           else if (i >= 0) trail.length = i;
+          // заблокована й звичайна розмова — один екран у двох станах
+          while (i < 0 && sameScreen(trail.at(-1) ?? "", target)) trail.pop();
           direction = i >= 0 ? "slide-back" : "slide-next";
-          location.hash = target;
+          // аркуш не лишається і в історії браузера
+          location.replace(`#${target}`);
         } else {
           while (trail.length > 1 && /^(ACT-0[123]|NOTE-52)$/.test(trail.at(-1)!)) trail.pop();
           back();

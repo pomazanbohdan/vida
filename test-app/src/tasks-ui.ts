@@ -47,7 +47,7 @@ export function withTasks(
           ),
         );
       if (screen.id === "TASK-29" && l.to.startsWith("done:")) {
-        // незмінене поле означає намальоване в ньому значення
+        // порожнє поле задачу не створює
         const input = document.querySelector<HTMLInputElement>("main input");
         if (input && !tasks.add(localStorage, input.value, list))
           return notify("Введіть назву задачі");
