@@ -19,6 +19,8 @@ decision_refs:
 
 # Вимоги до access control
 
+> Норму розділу «Підтверджені вимоги» перенесено в `spec/features/access.yaml` і `spec/features/files-access.yaml`; змінювати там.
+
 ## Підтверджені вимоги
 
 ### REQ-ACL-001 — Права за контекстом

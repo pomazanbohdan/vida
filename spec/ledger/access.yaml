@@ -1,0 +1,157 @@
+sources:
+  - {"file":"docs/02-requirements/access-control-requirements.md"}
+entries:
+  "5b4641801d": "drop: вказівник на нове місце норми"   # Норму розділу «Підтверджені вимоги» перенесено в `spec/featu
+  "8240a91e61": "rule: REQ-ACL-001"   # ### REQ-ACL-001 — Права за контекстом
+  "6d83cb50fe": "rule: REQ-ACL-001"   # Додавання контакту до shared Space `MUST NOT` автоматично на
+  "d44cbaba13": "rule: REQ-ACL-002"   # ### REQ-ACL-002 — Базова комунікація
+  "b034cf5106": "rule: REQ-ACL-002"   # Учасник `MUST` мати можливість спілкуватися в доступних йому
+  "49ea21070e": "rule: REQ-ACL-003"   # ### REQ-ACL-003 — Матриця дій
+  "d9a03fa057": "rule: REQ-ACL-003"   # Owner або уповноважений адміністратор `MUST` мати змогу визн
+  "5cfa199983": "rule: REQ-ACL-003"   # - `create`;
+  "23cef19c40": "rule: REQ-ACL-003"   # - `read`;
+  "b307a27253": "rule: REQ-ACL-003"   # - `update`;
+  "69588bea75": "rule: REQ-ACL-003"   # - `delete`.
+  "4934e503d1": "rule: REQ-ACL-003"   # Схеми можуть додавати доменні actions: `comment`, `share`, `
+  "2c52f44cdd": "rule: REQ-ACL-004"   # ### REQ-ACL-004 — Різні права для різних capabilities
+  "d9a0a7caa5": "rule: REQ-ACL-004"   # Один учасник може одночасно:
+  "c96f7eacbe": "rule: REQ-ACL-004"   # - писати в доступних чатах;
+  "2ab81dfce1": "rule: REQ-ACL-004"   # - читати notes без права редагування;
+  "6a54c46874": "rule: REQ-ACL-004"   # - створювати notes без права видалення;
+  "adcb075584": "rule: REQ-ACL-004"   # - редагувати tasks лише у визначеному project/container;
+  "4ab3f1c528": "rule: REQ-ACL-004"   # - не мати доступу до інших apps, containers або resources.
+  "530c4efaad": "rule: REQ-ACL-005"   # ### REQ-ACL-005 — Schema-driven authorization
+  "83628a3c00": "rule: REQ-ACL-005"   # Permission model `MUST` працювати не лише з наперед зашитими
+  "19cd73ba96": "rule: REQ-ACL-005"   # App schema `MUST` декларувати власні resource types та actio
+  "c54319f998": "rule: REQ-ACL-006"   # ### REQ-ACL-006 — Membership class і role
+  "8fcd123a3a": "rule: REQ-ACL-006"   # Система `MUST` зберігати membership class окремо від role.
+  "5804bd10a7": "rule: REQ-ACL-006"   # Канонічні membership classes v1: `Member`, `Guest`, `Service
+  "323b8271f8": "rule: REQ-ACL-006"   # `Guest` `MUST` бути scope-bound і може отримати `Contributor
+  "155713719a": "rule: REQ-ACL-006"   # `ServicePrincipal` використовує explicit capabilities, а не 
+  "604c30947a": "rule: REQ-ACL-007"   # ### REQ-ACL-007 — Built-in role presets
+  "17178d5943": "rule: REQ-ACL-007"   # Vida v1 `MUST` надавати незмінні built-in presets: `Owner`, 
+  "c0d31b105a": "rule: REQ-ACL-007"   # Custom role створюється клонуванням preset та `MUST NOT` пер
+  "8ba2a63c12": "rule: REQ-ACL-007"   # Custom role, навіть клон `Owner`, `MUST NOT` отримувати buil
+  "8f43f96a18": "rule: REQ-ACL-008"   # ### REQ-ACL-008 — Видалення власного draft
+  "77ddb6ba04": "rule: REQ-ACL-008"   # `Contributor` `MAY` видалити власний resource, лише доки він
+  "a581390216": "rule: REQ-ACL-008"   # Після цього система `MUST` запропонувати archive, withdraw а
+  "5e95356762": "rule: REQ-ACL-008"   # Кожне видалення `MUST` створювати audit event.
+  "2a2f69777f": "rule: REQ-ACL-008"   # Schema/container policy `MAY` повністю заборонити Contributo
+  "478d852497": "rule: REQ-ACL-009"   # ### REQ-ACL-009 — Кількість Owners
+  "cf239f8832": "rule: REQ-ACL-009"   # Personal Space `MUST` мати рівно одного Owner.
+  "828c5a472d": "rule: REQ-ACL-009"   # Shared Space `MUST` мати одного або більше Owners.
+  "a195d680d8": "rule: REQ-ACL-009"   # Система `MUST NOT` залишати shared Space без Owner і `MUST` 
+  "9f816e50cd": "rule: REQ-ACL-009"   # Кожен чинний Owner shared Space `MUST` мати право одноосібно
+  "48681a0676": "rule: REQ-ACL-009"   # Це `MUST` повністю припиняти їхнє membership, усі Space gran
+  "85f663bb66": "rule: REQ-ACL-009"   # Кожна зміна `MUST` зберігати щонайменше одного Owner.
+  "7d04c85ecb": "rule: REQ-ACL-009"   # Admin `MUST NOT` видаляти або понижувати Owner, навіть із `m
+  "2026cc622f": "rule: REQ-ACL-010"   # ### REQ-ACL-010 — Момент набуття чинності revocation
+  "cfa9e89939": "rule: REQ-ACL-010"   # Revocation `MUST` вважатися effective лише після прийняття a
+  "2c4c5057b2": "rule: REQ-ACL-010"   # UI `MUST` розрізняти `pending` та `effective` revocation.
+  "dc389736c4": "rule: REQ-ACL-010"   # Нормативний порядок визначає `acceptedControlSequence`, а не
+  "87e61237b9": "rule: REQ-ACL-011"   # ### REQ-ACL-011 — Control plane перед data plane
+  "60ddc8ca78": "rule: REQ-ACL-011"   # Під час reconnect peer `MUST` синхронізувати membership, gra
+  "450b56ae50": "rule: REQ-ACL-011"   # Peer без актуального control head `MUST NOT` отримувати нові
+  "4d0407d61a": "rule: REQ-ACL-012"   # ### REQ-ACL-012 — Перевірка operation і quarantine
+  "19efba430e": "rule: REQ-ACL-012"   # Кожна operation `MUST` містити `grantId`, `scopeId`, `policy
+  "591434128e": "rule: REQ-ACL-012"   # Operation, не прийнята до effective revocation, `MUST` бути 
+  "2025c9ede8": "rule: REQ-ACL-013"   # ### REQ-ACL-013 — Scope key epoch rotation
+  "ab5458fef1": "rule: REQ-ACL-013"   # Effective revocation `MUST` змінювати `keyEpoch` affected sc
+  "25df1bf57a": "rule: REQ-ACL-013"   # Нові operations, snapshots і attachments `MUST` використовув
+  "34b6d073c2": "rule: REQ-ACL-013"   # Старий key `MUST NOT` використовуватися для нових записів.
+  "f31cfe5be0": "rule: REQ-ACL-014"   # ### REQ-ACL-014 — Межа гарантії revocation
+  "1b4b403998": "rule: REQ-ACL-014"   # Vida `MUST` пояснювати, що revocation припиняє майбутній дос
+  "8ec527d162": "rule: REQ-ACL-014"   # Після отримання effective membership removal сумісний клієнт
+  "8da82dc2fc": "rule: REQ-ACL-014"   # Офлайн-пристрій до отримання revocation, вже показані систем
+  "59fcf35787": "rule: REQ-ACL-015"   # ### REQ-ACL-015 — Повторне надання доступу
+  "5c25df18ab": "rule: REQ-ACL-015"   # Re-grant після revocation `MUST` створювати новий `grantId`,
+  "c95ae1ef93": "rule: REQ-ACL-015"   # Відкликаний grant `MUST NOT` реактивуватися.
+  "69d4d63ffb": "rule: REQ-ACL-016"   # ### REQ-ACL-016 — Offline-доступ до синхронізованих даних
+  "b6355064b0": "rule: REQ-ACL-016"   # Повністю синхронізовані локальні дані Personal Space `MUST` 
+  "ce4f011401": "rule: REQ-ACL-016"   # У shared Space всі Apps і керовані поверхні `MUST` застосову
+  "7fc5eaa259": "rule: REQ-ACL-016"   # До спливу цього інтервалу втрата зв’язку сама собою `MUST NO
+  "529d6cb8d3": "rule: REQ-ACL-016"   # Після 7 діб без успішного authority-confirmed узгодження сум
+  "a3ad18bdde": "rule: REQ-ACL-016"   # Отримане effective revocation `MUST` блокувати доступ негайн
+  "af7ad935c4": "rule: REQ-ACL-016"   # Узгодження прав `MUST` охоплювати UI, runtime/API, локальні 
+  "2208e1fe98": "rule: REQ-ACL-016"   # Перезапуск, відкат годинника, старий control head або локаль
+  "460b5f68d7": "rule: REQ-ACL-016"   # Семиденний інтервал перевірки прав для *читання* не є строко
+  "7a5e21b38b": "rule: REQ-ACL-017"   # ### REQ-ACL-017 — Authority для змін доступу
+  "628bfb3265": "rule: REQ-ACL-017"   # У Personal Space зміну доступу `MUST` ініціювати Owner; у sh
+  "e4f5fe6d29": "rule: REQ-ACL-017"   # Authority service `MUST` повторно перевірити права в момент 
+  "753fd786a4": "rule: REQ-ACL-017"   # За замовчуванням одна чинна авторизація є достатньою; critic
+  "fb1a55304f": "rule: REQ-ACL-017"   # Повне видалення іншого Owner чинним Owner shared Space є вин
+  "cdedcd0153": "rule: REQ-ACL-017"   # Admin `MUST NOT` ініціювати Owner removal чи demotion.
+  "de4adc21fc": "rule: REQ-ACL-017"   # Лише чинний Owner shared Space `MAY` додати іншого Owner; Ad
+  "9351a09895": "rule: REQ-ACL-017"   # Personal Space `MUST NOT` мати другого одночасного Owner.
+  "c69bb4a545": "rule: REQ-ACL-017"   # Це не скасовує перевірки authority і правила, що shared Spac
+  "319b01c601": "rule: REQ-ACL-018"   # ### REQ-ACL-018 — Безстрокове очікування offline mutation ca
+  "4961bbb3a5": "rule: REQ-ACL-018"   # VIDA `MUST NOT` відхиляти, приховувати або поміщати в quaran
+  "68d5c88175": "rule: REQ-ACL-018"   # При reconnect authority/executor `MUST` перевірити чинні пра
+  "1520afa7b3": "rule: REQ-ACL-018"   # Чинний Owner свого Personal або shared Space може локально п
+  "8a995683b0": "rule: REQ-ACL-018"   # Membership, role, permission, policy та key-management mutat
+  "ba00a41693": "rule: REQ-ACL-018"   # Конкретний rebase/re-sign і conflict contract лишається `OQ-
+  "a871b13a31": "rule: REQ-ACL-019"   # ### REQ-ACL-019 — Нова чернетка після блокування shared-read
+  "135ff262b0": "rule: REQ-ACL-019"   # Після спливу семи діб без підтвердження прав клієнт `MUST` д
+  "296057e813": "rule: REQ-ACL-019"   # Така чернетка `MUST` залишатися локальною й pending; вона `M
+  "af59a807e1": "rule: REQ-ACL-019"   # Раніше durable-committed pending work `MUST NOT` втрачатися 
+  "e39fa29750": "rule: REQ-ACL-019"   # Owner власного Personal Space не потребує зовнішнього підтве
+  "e80a858e77": "rule: REQ-ACL-020"   # ### REQ-ACL-020 — Resource-scoped sharing із Personal Space
+  "b318074be5": "rule: REQ-ACL-020"   # Owner Personal Space `MUST` мати змогу надати контакту досту
+  "85e6e8551e": "rule: REQ-ACL-020"   # Core `MUST` представити такого отримувача scope-bound `Guest
+  "3953e0a2c3": "rule: REQ-ACL-020"   # Клієнт `MUST` показати точний поширений scope і effective pe
+  "bf0a8593f0": "rule: REQ-ACL-020"   # Такий share `MUST NOT` неявно перетворювати Personal Space н
+  "5934abf210": "rule: REQ-ACL-020"   # Для спільного командного Project клієнт `MUST` створити або 
+  "94732e5382": "rule: REQ-ACL-021"   # ### REQ-ACL-021 — Приєднання до Space за запрошенням
+  "221810954e": "rule: REQ-ACL-021"   # Приєднання за запрошенням (QR, картинка/файл або текст) `MUS
+  "a32942757a": "rule: REQ-ACL-021"   # Приєднання `MUST` бути явною дією, членство `MUST NOT` вважа
+  "c04e645c80": "rule: REQ-ACL-021"   # Прострочене, відкликане чи використане запрошення `MUST` fai
+  "7308e85489": "rule: REQ-ACL-022"   # ### REQ-ACL-022 — Видалення shared Space
+  "6af13e4658": "rule: REQ-ACL-022"   # Owner під час видалення shared Space `MUST` обрати один із т
+  "d042a24051": "rule: REQ-ACL-022"   # 1. **Через 30 днів.** Space переходить у режим лише читання:
+  "62dae39323": "rule: REQ-ACL-022"   # 2. **Закрити зараз.** Доступ припиняється для всіх одразу; д
+  "e9471cbc2a": "rule: REQ-ACL-022"   # 3. **Видалити назавжди.** Видалення без відновлення. `MUST` 
+  "b6e264e422": "rule: REQ-ACL-022"   # У режимах 1 і 2 будь-який чинний Owner `MUST` мати змогу від
+  "625962d881": "rule: REQ-ACL-022"   # Усі учасники `MUST` отримати повідомлення з режимом і датою.
+  "86873e0874": "rule: REQ-ACL-022"   # Видалення `MUST` поширюватися на релеї Space, а пристрої при
+  "d904f61090": "rule: REQ-ACL-022"   # Клієнт `MUST` попередити, що копії на офлайн-пристроях і екс
+  "6a6027390d": "rule: REQ-ACL-023"   # ### REQ-ACL-023 — Перегляд і відкликання доступу до ресурсу
+  "b1c85c779c": "rule: REQ-ACL-023"   # Для кожного ресурсу чи контейнера, яким можна поділитися окр
+  "385a232881": "rule: REQ-ACL-023"   # - Доступ через контейнер чи Space `MUST` бути позначений і з
+  "e898966eb1": "rule: REQ-ACL-023"   # - Перед відкликанням клієнт `MUST` попередити, що копії на п
+  "b926fd1849": "rule: REQ-ACL-023"   # - Після синхронізації ресурс `MUST` прибиратися в отримувача
+  "52159e1aac": "rule: REQ-ACL-024.1"   # ### REQ-ACL-024 — Вкладення файла для аудиторії без доступу
+  "5ddb14179f": "rule: REQ-ACL-024.1"   # Рішення власника продукту 2026-12-26 (`OQ-0083`).
+  "df4edfa783": "rule: REQ-ACL-024.1"   # Правило діє в чатах, каналах, нотатках, задачах і подіях.
+  "8ef0bcf209": "rule: REQ-ACL-024.1"   # - Новий файл, доданий із пристрою прямо в розмову чи ресурс,
+  "1d0888d1ff": "rule: REQ-ACL-024.2"   # - Коли наявний File читають не всі з аудиторії, клієнт `MUST
+  "28f4bc60f1": "rule: REQ-ACL-024.3"   # - Доступ, виданий аудиторії, `MUST` поширюватися на тих, хто
+  "f064f276e1": "rule: REQ-ACL-024.4"   # - Якщо аудиторія відкрита для всіх, клієнт `MUST` окремо поп
+  "7259f1f5a1": "rule: REQ-ACL-024.5"   # - Читач без доступу `MUST` бачити «Файл без доступу» без наз
+  "4707d82c79": "rule: REQ-ACL-024.6"   # - Відправник `MUST` бачити, скільком адресатам файл недоступ
+  "a025d7fdc8": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # - workspace roles: Owner, Admin, Member, Guest;
+  "dc8363839c": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # - delegated Team Owner;
+  "57f392b94e": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # - Guest бачить лише явно надані teams, але всередині них пер
+  "137d4bd21b": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # - private teams обмежують видимість issues, projects і docum
+  "ff0e9df5e2": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # - окремий issue можна share поза team без відкриття всього t
+  "3ec3f89751": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # - projects об'єднують issues, documents, milestones, views, 
+  "09b71aad27": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # - workflows, cycles і частина permissions належать team.
+  "3a0f9d3e4b": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # Linear є сильним орієнтиром для швидкої project execution mo
+  "b702acd6f8": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # - permissions мають рівні account, workspace, board, column,
+  "a10bb51bfb": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # - board roles включають Owner, Editor, Contributor, Assigned
+  "dab35f2dc9": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # - action categories окремо охоплюють items, subitems, update
+  "37f8fda69b": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # - private/shareable content визначає visibility до застосува
+  "18e221928c": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # - custom roles наслідують базову роль і можуть додатково обм
+  "eb774c2456": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # monday.com ближчий до цільової granularity Vida, але Vida ма
+  "bf7d4a829b": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # Щоб Owner не налаштовував сотні прапорців вручну:
+  "3da5386c8b": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # 1. role preset задає стартовий набір capabilities;
+  "5460f1dd96": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # 2. policy успадковується вниз від Space;
+  "ae0b43cc9a": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # 3. Owner бачить і може змінити permission matrix;
+  "0facec4513": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # 4. override уточнює права для app, container, schema/resourc
+  "28cfa4422a": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # 5. явний hard deny має перевагу;
+  "b592b70922": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # 6. UI показує effective permissions і джерело кожного правил
+  "819d373e58": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # 7. backend повторно перевіряє кожну command незалежно від UI
+  "927d609643": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # Owner відкриває permission matrix у контексті app або contai
+  "b66abedeae": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # Рядки матриці є schema/resource types, колонки — actions.
+  "d665a8f721": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # Конкретний resource отримує override лише як виняток.
+  "27f317e815": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # Нормативна precedence та enforcement визначені в `ADR-0001`.
+  "63e7da1621": "drop: орієнтири й пояснення моделі, норма — в правилах та ADR"   # Стартові membership classes і role presets визначені в `ADR-
