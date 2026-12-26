@@ -52,10 +52,10 @@ const current=()=>SCREENS[location.hash.slice(1)]?location.hash.slice(1):'ONB-01
 const groups={};
 for(const [id,s] of Object.entries(SCREENS)){let g=groups[s.page];if(!g){g=groups[s.page]=document.createElement('optgroup');g.label=s.page;$('pick').append(g)}g.append(new Option(s.name,id))}
 // жести списків: [кнопки після свайпу праворуч, ліворуч]; перша дія — на повний свайп, 'x' прибирає рядок
-const SWIPE={'CHL-01':[[['Закріпити','Закріплено'],['Прочитано','Позначено прочитаним'],['В папку','CHL-14','go']],[['Архів','В архів','x'],['Без звуку','Звук вимкнено']]],
-  'TASK-16':[[['Готово','Позначено готовим']],[['Відкласти','Відкладено','x']]],'TASK-17':[[['Готово','Позначено готовим']],[['Відкласти','Відкладено','x']]],'TASK-18':[[['Готово','Позначено готовим']],[['Відкласти','Відкладено','x']]],'TASK-19':[[['Готово','Позначено готовим']],[['Відкласти','Відкладено','x']]],'NOTE-02':[[['Архів','Заархівовано','x']],[['Архів','Заархівовано','x']]],'TASK-05':[[['Готово','Позначено готовим']],[['Відкласти','Відкладено','x']]],
+const SWIPE={'CHL-01':[[['Закріпити','Закріплено'],['Прочитано','Позначено прочитаним'],['В папку','CHL-15','go']],[['Архів','В архів','x'],['Без звуку','Звук вимкнено']]],
+  'TASK-22':[[['Готово','Позначено готовим']],[['Відкласти','Відкладено','x']]],'TASK-23':[[['Готово','Позначено готовим']],[['Відкласти','Відкладено','x']]],'TASK-24':[[['Готово','Позначено готовим']],[['Відкласти','Відкладено','x']]],'TASK-25':[[['Готово','Позначено готовим']],[['Відкласти','Відкладено','x']]],'NOTE-02':[[['Архів','Заархівовано','x']],[['Архів','Заархівовано','x']]],'TASK-06':[[['Готово','Позначено готовим']],[['Відкласти','Відкладено','x']]],
   'FILE-01':[[['Поділитися','Відкриється спільний доступ']],[['Видалити','Видалено','x']]]}
-const CREATE={'Повідомлення':'CON-01','Нотатка':'NOTE-24','Задача':'TASK-09','Подія':'CAL-09','Контакт':'CON-11','Проєкт':'SPC-01','Файл':''};
+const CREATE={'Повідомлення':'CON-01','Нотатка':'NOTE-21','Задача':'TASK-10','Подія':'CAL-09','Контакт':'CON-05','Проєкт':'TASK-04','Файл':''};
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 let shown='', dir=1;
 function anim(el,frames,ms=260){if(!calm.matches&&el.animate)el.animate(frames,{duration:ms,easing:'cubic-bezier(.2,.8,.2,1)'})}
@@ -213,7 +213,7 @@ function show(){
         const row=[...$('stage').querySelectorAll('a')].find(o=>o.row&&x>=o.row[0]&&x<=o.row[0]+o.row[2]&&y>=o.row[1]&&y<=o.row[1]+o.row[3]); row?.menu()}}
     else if(l.to.startsWith('sheet:')){a.setAttribute('aria-label','Створити');a.onclick=e=>{e.preventDefault();createSheet(l.to.slice(6))}}
     // вкладка власної папки: утримання чи права кнопка відкриває меню папки
-    else if(l.k==='seg'&&l.to==='CHL-05'){let t,held; const menu=()=>{held=true;go('CHL-13')}
+    else if(l.k==='seg'&&l.to==='CHL-05'){let t,held; const menu=()=>{held=true;go('CHL-14')}
       a.oncontextmenu=e=>{e.preventDefault();clearTimeout(t);if(!held)menu()}
       a.onpointerdown=()=>{held=false;t=setTimeout(menu,500)}; a.onpointerup=a.onpointerleave=()=>clearTimeout(t)
       a.onclick=e=>{e.preventDefault();if(!held)go(l.to)}}
@@ -252,7 +252,7 @@ function act(to){
 function go(to){
   if(/^(toast|done|undo|confirm):/.test(to)) return act(to);
   if(to==='back') return back();
-  if(to==='CON-01'&&/^(CON-18|CON-15|CON-13)$/.test(current())&&trail.includes('ONB-06')) to='ONB-07'; // імпорт під час першого запуску
+  if(to==='CON-01'&&/^(CON-24|CON-21|CON-19)$/.test(current())&&trail.includes('ONB-06')) to='ONB-07'; // імпорт під час першого запуску
   if(to.startsWith('set:')){done[to.slice(4)]=1; if(to==='set:package') delete done.failed;
     if(to==='set:postponed') return go('ONB-04');
     if(to==='set:package') return ['RCV-01','RCV-02'].includes(current())?show():go('RCV-01'); // системне вікно збереження не малюємо

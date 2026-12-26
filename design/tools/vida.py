@@ -3,7 +3,7 @@
   find ТЕКСТ            екрани, де є текст у назві чи на екрані
   show ID…              дерево шарів екрана та його маршрути
   icons [ЧАСТИНА]       назви значків
-  run СКРИПТ.js         змінити .fig (помічники з lib.js); бекап, копія для редактора, переповнення
+  run СКРИПТ.js …       виконати скрипти за порядком у спільному макеті, один бекап і запис
                         --dry  нічого не записувати   --force  копія редактора відрізняється
   route ID ['{json}']   показати або доповнити маршрути екрана (значення null прибирає)
   check                 зібрати прототип (екрани, досяжність) і git diff --check
@@ -68,26 +68,38 @@ def icons(part=""):
     print(" ".join(n for n in names if part in n))
 
 
-def run(script, *flags):
-    code = lib() + "\nconst __result=await (async()=>{\n" + pathlib.Path(script).read_text(encoding="utf-8") + "\n})()\nreturn {result:__result??null,over:finish()}"
+def run(*args):
+    flags = {arg for arg in args if arg.startswith("--")}
+    scripts = [pathlib.Path(arg) for arg in args if arg not in flags]
+    if not scripts or flags - {"--dry", "--force"}:
+        sys.exit("run СКРИПТ.js … [--dry] [--force]")
+    steps = []
+    for path in scripts:
+        label = json.dumps(path.name)
+        steps.append(
+            "try { __results.push(await (async()=>{\n" + path.read_text(encoding="utf-8") +
+            "\n})() ?? null) } catch (err) { throw new Error(" + label + " + ': ' + String(err)) }"
+        )
+    code = "\n".join([lib(), "const __results=[]", *steps,
+                      "return {result:__results.length===1?__results[0]:__results,over:finish()}"])
     mirror = MIRROR if MIRROR.exists() else None
     if mirror and mirror.read_bytes() != FIG.read_bytes() and "--force" not in flags:
         sys.exit(f"{mirror} відрізняється від {FIG}: перевірити, що там немає правок (--force, щоб перезаписати)")
     TMP.mkdir(exist_ok=True)
-    out = TMP / "out.fig"
-    out.unlink(missing_ok=True)
-    res = pencil(code, out)
-    if res["result"] is not None:
-        print(json.dumps(res["result"], ensure_ascii=False))
-    if res["over"]:
-        print("не вміщується:", ", ".join(res["over"]))
-    if "--dry" in flags:
-        return print("dry: не записано")
-    backup = TMP / f"vida-{time.strftime('%Y%m%d-%H%M%S')}.fig"
-    shutil.copy(FIG, backup)
-    shutil.copy(out, FIG)
-    if mirror:
-        shutil.copy(out, mirror)
+    with tempfile.TemporaryDirectory(dir=TMP) as staging:
+        out = pathlib.Path(staging) / "out.fig"
+        res = pencil(code, out)
+        if res["result"] is not None:
+            print(json.dumps(res["result"], ensure_ascii=False))
+        if res["over"]:
+            print("не вміщується:", ", ".join(res["over"]))
+        if "--dry" in flags:
+            return print("dry: не записано")
+        backup = TMP / f"vida-{time.strftime('%Y%m%d-%H%M%S')}-{time.time_ns()}.fig"
+        shutil.copy(FIG, backup)
+        shutil.copy(out, FIG)
+        if mirror:
+            shutil.copy(out, mirror)
     print("записано; бекап", backup)
 
 
@@ -115,8 +127,8 @@ def check():
     proto = DESIGN / "prototypes"
     r = subprocess.run([sys.executable, "-B", "tools/build.py"], cwd=proto, capture_output=True, text=True, encoding="utf-8", errors="replace", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
     print("\n".join(l for l in (r.stdout + r.stderr).splitlines() if "fonts." not in l)[-2500:])
-    subprocess.run(["git", "diff", "--check"], cwd=ROOT)
-    sys.exit(r.returncode)
+    diff = subprocess.run(["git", "diff", "--check"], cwd=ROOT)
+    sys.exit(r.returncode or diff.returncode)
 
 
 def shot(*args):

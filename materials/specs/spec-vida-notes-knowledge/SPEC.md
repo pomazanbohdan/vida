@@ -66,3 +66,7 @@ On Android, iOS and Windows, two authorized Personas edit a shared note, includi
 - Which CRDT engine and Flutter editor adapter pass the same Android/iOS/Windows fixtures (`OQ-0073`)?
 - How is a shareable section represented and authorized, and how are cross-Space links or projections handled without inheriting access (`OQ-0003`)?
 - What exact mixed-version editing and schema migration contract applies when a Notes `AppInstance` is upgraded (`OQ-0040`)?
+
+## Owner additions 2026-12-25
+
+- A shared note can be discussed in its own comment thread, with mentions.

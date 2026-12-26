@@ -69,3 +69,8 @@ With two isolated Personas, a user creates a card carrying a local-only anonymou
 - For each connector, which exact field mapping, partial-permission UX and concurrent provider-edit resolution passes platform conformance?
 - For a live share across Spaces, what owns and authorizes the recipient projection without turning a link into an access grant?
 - How should an imported vCard `UID` be retained, if at all, and which identifier should VIDA export as `UID` without correlating separate Personas or exposing its canonical card ID?
+
+## Owner additions 2026-12-25
+
+- A VIDA contact can be added by QR, link or search over contacts and connected relays; the key fingerprint is shown before adding.
+- A contact without VIDA can be invited with a single-use link; the card shows the pending invitation, which can be resent or cancelled. Open: invitation lifetime and server-free revocation (mockup assumes 7 days).

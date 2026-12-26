@@ -118,3 +118,9 @@ On Android, iOS and Windows, two people can exchange a direct message and use a 
 - Which forum taxonomy, moderation actions, pin/archive rules and retention defaults should Owner/Admin and ordinary participants have?
 - Should a Project-linked 1:1 chat be a separate private conversation linked to the Project, or a resource governed inside the Project Space?
 - Which exact OQ-0065 application receipt fields, epoch/frontier and unread-frontier rules implement the already approved publication ordering?
+
+## Owner additions 2026-12-25
+
+- Mentions (`@`) work in chats, channel comments, forum topics and notes; the mentioned person is notified.
+- A space defines relays; groups, channels and forums inherit them and may add their own. Open: who may change community relays without a central server.
+- Multiple reminders per item, including a custom offset.
