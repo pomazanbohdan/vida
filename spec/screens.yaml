@@ -1,3 +1,3 @@
 # Видані ID екранів. Пише `bun run spec ids`; номер не використовується вдруге.
-issued: {"ACT":10,"APP":22,"APR":7,"BKP":27,"CAL":34,"CALL":23,"CHL":27,"CHN":19,"CON":34,"DATA":32,"DEV":14,"FILE":13,"FRM":21,"INF":42,"MSG":53,"NAV":27,"NOTE":53,"ONB":11,"PRF":13,"RCV":16,"SET":36,"SPC":81,"TASK":93,"WEB":14,"WIN":5}
-retired: ["DEV-03","SET-31"]
+issued: {"ACT":10,"APP":22,"APR":7,"BKP":27,"CAL":34,"CALL":23,"CHL":27,"CHN":19,"CON":34,"DATA":32,"DEV":14,"FILE":13,"FRM":21,"INF":42,"MSG":53,"NAV":27,"NOTE":53,"ONB":11,"PRF":13,"RCV":16,"SET":36,"SPC":83,"TASK":93,"WEB":14,"WIN":5}
+retired: ["CHL-27","DEV-03","SET-31"]
