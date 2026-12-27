@@ -6,12 +6,11 @@ import palettes from "./generated/palettes.json";
 import { rowMenu, View, type Ctx } from "./render.tsx";
 import type { Action } from "./behaviour.ts";
 import { home } from "./moves.ts";
+import { START, back, push, screenOf, settle, trail } from "./history.ts";
 import { effect, locked, prune, redirect, type Done } from "./state.ts";
 import { showTasks, withTasks } from "./tasks-ui.ts";
 import type { Link, Node, Screen } from "./types.ts";
 
-const START = "ONB-01";
-const screenOf = () => location.hash.slice(1) || START;
 const idAt = (to: string) => /(?:^|[>|])([A-Z]{3,4}-\d\d)$/.exec(to)?.[1];
 // стани, що виникають із раніше зробленого (як variant() у прототипі)
 const done: Done = {};
@@ -52,15 +51,6 @@ function inContext(screen: Screen | null, fromStart: boolean): Screen | null {
 }
 /** Екрани спільноти: згорнута кімната лишається видимою на кожному (REQ-COMM-016). */
 const COMMUNITY = /^(SPC-(41|82|83)|MSG-54|CHN-20|FRM-22)$/;
-/** власна історія: «Назад» за прямим посиланням не виводить із демо */
-const trail: string[] = [];
-function back() {
-  const p = trail.pop() ?? (screenOf() === START ? undefined : START);
-  if (p) {
-    direction = "slide-back";
-    location.hash = p;
-  }
-}
 const CREATE: Record<string, string> = {
   Повідомлення: "CON-01", Нотатка: "NOTE-21", Задача: "TASK-10",
   Подія: "CAL-09", Контакт: "CON-05", Проєкт: "TASK-04", Файл: "",
@@ -98,7 +88,13 @@ function useScreen(tick: number) {
   useEffect(() => {
     const on = () => setId(screenOf());
     addEventListener("hashchange", on);
-    return () => removeEventListener("hashchange", on);
+    // системна «Назад»: той самий напрямок руху, що й у кнопки на екрані
+    const pop = () => (direction = "slide-back");
+    addEventListener("popstate", pop);
+    return () => {
+      removeEventListener("hashchange", on);
+      removeEventListener("popstate", pop);
+    };
   }, []);
   useEffect(() => {
     let live = true;
@@ -137,7 +133,7 @@ function useFit(w: number, h: number) {
 function App() {
   const theme = usePalette();
   const [tick, setTick] = useState(0);
-  const loaded = inContext(showTasks(useScreen(tick)), trail.includes(START));
+  const loaded = inContext(showTasks(useScreen(tick)), trail().includes(START));
   const screen = loaded && (prune(done, loaded) as Screen);
   const fit = useFit(screen?.r[2] ?? 1, screen?.r[3] ?? 1);
   useEffect(() => {
@@ -182,10 +178,10 @@ function App() {
       // заблокованій людині нічого не надсилається (REQ-OWN-003)
       if (done.blocked && to === "done:Переслано>MSG-02") return setToast({ text: "Не переслано: співрозмовника заблоковано" });
       // у «Збереженому» немає співрозмовника
-      if (to === "MSG-46" && trail.at(-1) === "CHL-18") return go("confirm:Видалити зі «Збереженого»?|Видалити|done:Видалено>CHL-18");
+      if (to === "MSG-46" && trail().at(-1) === "CHL-18") return go("confirm:Видалити зі «Збереженого»?|Видалити|done:Видалено>CHL-18");
       effect(done, to);
       // запрошення з нового простору не переносить у старий
-      if (idAt(to) === "SPC-03" && trail.includes("SPC-87")) return go("done:Запрошення надіслано>SPC-87");
+      if (idAt(to) === "SPC-03" && trail().includes("SPC-87")) return go("done:Запрошення надіслано>SPC-87");
       if (from === "SPC-44" && to.startsWith("done:")) done.subscribed = true;
       if (from === "SPC-45" && to === "SPC-46") done.inRoom = true;
       if (from === "SPC-45" && to === "SPC-41") delete done.inRoom;
@@ -200,19 +196,26 @@ function App() {
       } else if (kind === "done" || kind === "undo") {
         const [text, listed] = value.split(">");
         if (listed) {
-          const target = home([...trail, from], listed);
-          // виконана дія не лишає в історії ні аркуша, ні екрана підтвердження
-          const i = trail.lastIndexOf(target);
-          if (target === START) trail.length = 0;
-          else if (i >= 0) trail.length = i;
+          const path = trail();
+          const target = home([...path, from], listed);
+          const i = path.lastIndexOf(target);
+          let keep = target === START ? [] : i >= 0 ? path.slice(0, i) : path;
+          // після вступу чи блокування позаду не лишається екранів, яких уже не має бути
+          const stale = to.startsWith("done:Ви приєдналися")
+            ? /^(SPC-(42|43|44|84)|MSG-55)$/
+            : to.startsWith("undo:Заблоковано") ? /^MSG-(02|19|52)$/ : null;
+          const first = stale ? keep.findIndex((id) => stale.test(id)) : -1;
+          if (first >= 0) keep = keep.slice(0, first);
           // заблокована й звичайна розмова — один екран у двох станах
-          while (i < 0 && sameScreen(trail.at(-1) ?? "", target)) trail.pop();
+          while (i < 0 && sameScreen(keep.at(-1) ?? "", target)) keep = keep.slice(0, -1);
           direction = i >= 0 ? "slide-back" : "slide-next";
-          // аркуш не лишається і в історії браузера
-          location.replace(`#${target}`);
+          settle(target, keep);
         } else {
-          while (trail.length > 1 && /^(ACT-0[123]|NOTE-52)$/.test(trail.at(-1)!)) trail.pop();
-          back();
+          const path = trail();
+          let steps = 1;
+          while (path.length > steps && /^(ACT-0[123]|NOTE-52)$/.test(path.at(-steps)!)) steps++;
+          direction = "slide-back";
+          back(steps);
         }
         setToast({ text: text!, undo: kind === "undo" ? () => { delete done.blocked; go(from); } : undefined });
       } else if (kind === "set") {
@@ -243,15 +246,16 @@ function App() {
       else if (kind === "palette") theme.setName(value);
       else if (idAt(to)) {
         // імпорт контактів під час першого запуску
-        const next = to === "CON-01" && /^(CON-24|CON-21|CON-19|CON-17)$/.test(from) && trail.includes("ONB-06") ? "ONB-07" : home([...trail, from], to);
+        const path = trail();
+        const next = to === "CON-01" && /^(CON-24|CON-21|CON-19|CON-17)$/.test(from) && path.includes("ONB-06") ? "ONB-07" : home([...path, from], to);
         // аркуш повернув у розмову, з якої його відкрито
-        if (next !== to && trail.includes(next)) return go(`done:Надіслано>${next}`);
+        if (next !== to && path.includes(next)) return go(`done:Надіслано>${next}`);
         if (next !== from) {
-          // з аркуша ролі попередній різновид замінюється вибраним
-          if (from === "SPC-70" && sameScreen(trail.at(-1) ?? "", next)) trail.pop();
-          else if (!sameScreen(from, next)) trail.push(from);
           direction = "slide-next";
-          location.hash = next;
+          // з аркуша ролі попередній різновид замінюється вибраним
+          if (from === "SPC-70" && sameScreen(path.at(-1) ?? "", next)) settle(next, path.slice(0, -1));
+          else if (sameScreen(from, next)) settle(next);
+          else push(next);
         }
       }
     },
@@ -269,8 +273,6 @@ function App() {
         if (!on("Приймаю правила спільноти")) return setToast({ text: "Щоб приєднатися, прийміть правила спільноти" });
         done.persona = on("Олена Коваль");
         delete done.left;
-        // «Назад» не повертає в перегляд з кнопкою вступу
-        while (/^(SPC-(42|43|44|84)|MSG-55)$/.test(trail.at(-1) ?? "")) trail.pop();
       }
       if (l.to === "more") {
         // кнопка «…» відкриває меню свого рядка
@@ -309,7 +311,7 @@ function App() {
       if (kind === "theme") return theme.mode === (value === "system" ? "auto" : value);
       if (kind === "palette") return theme.name === value;
       // аркуш ролі позначає роль того екрана, з якого його відкрито
-      if (screen.id === "SPC-70" && n.role === "radio") return n.l?.to === trail.at(-1);
+      if (screen.id === "SPC-70" && n.role === "radio") return n.l?.to === trail().at(-1);
       return flipped.get(flipKey(n)) ?? n.checked!;
     },
     toggle: (n, group) => {
@@ -331,7 +333,7 @@ function App() {
       ) : (
       <div className={`relative min-h-0 flex-1 overflow-hidden ${sheet ? "" : direction}`} key={screen.id}>
         {sheet && (
-          <button type="button" aria-label="Закрити" className="absolute inset-0 bg-black/60" onClick={back} />
+          <button type="button" aria-label="Закрити" className="absolute inset-0 bg-black/60" onClick={() => back()} />
         )}
         <div role={sheet ? "dialog" : undefined} aria-label={sheet ? screen.name.slice(screen.id.length + 1) : undefined} className={`relative flex h-full flex-col overflow-y-auto ${sheet ? "sheet-in pointer-events-none justify-end *:pointer-events-auto" : ""}`} style={{ padding: screen.p?.map((v) => `${v}px`).join(" ") }}>
           {screen.ch?.map((n, i) => (

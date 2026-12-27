@@ -31,7 +31,7 @@ export function redirect(done: Done, id: string): string {
   if (done.archived && PROJECT.test(id)) return "TASK-64";
   if (done.archived && id === "NOTE-26") return "NOTE-56";
   if (done.chatGone && !done.blocked && id === "MSG-02") return "CHL-28";
-  if (done.blocked && /^MSG-(02|19|52)$/.test(id)) return "INF-11";
+  if (done.blocked && /^(MSG-(02|19|52)|CALL-(0[234]|23))$/.test(id)) return "INF-11";
   if (done.noWork && id === "NAV-28") return "NAV-03";
   return id;
 }

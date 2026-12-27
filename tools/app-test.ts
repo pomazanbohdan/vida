@@ -127,13 +127,13 @@ await act("CHL-01", "накладена рейка не ламає розкла�
 await act("MSG-01", "кнопка емодзі стоїть біля повідомлення", `const h=q('main').firstElementChild.getBoundingClientRect();return String(all('main a[href="#ACT-03"]').every(e=>e.getBoundingClientRect().top>100))+','+all('main a[href="#ACT-03"]').length`, /^true,[1-9]/);
 // межі просторів натисканнями: крок — "#ID" (посилання) або підпис елемента
 const walk = async (start: string, steps: string[], name: string, want: RegExp) =>
-  act(start, name, `const tap=async s=>{if(s==='^'){dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));return wait(350)}const e=s[0]==='#'?q('main a[href="'+s+'"]'):[...all('[data-modal] button'),...all('main a,main button')].find(e=>(e.getAttribute('aria-label')||e.innerText).trim().startsWith(s))??[...all('[data-modal] button'),...all('main a,main button')].find(e=>e.innerText.includes(s));if(!e)throw new Error('немає '+s+' на '+location.hash);e.click();await wait(350)};for(const s of ${JSON.stringify(steps)})await tap(s);return location.hash+'|'+q('main').innerText+'|'+status()`, want);
+  act(start, name, `const tap=async s=>{if(s==='<'){history.back();return wait(350)}if(s==='^'){dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));return wait(350)}const e=s[0]==='#'?q('main a[href="'+s+'"]'):[...all('[data-modal] button'),...all('main a,main button')].find(e=>(e.getAttribute('aria-label')||e.innerText).trim().startsWith(s))??[...all('[data-modal] button'),...all('main a,main button')].find(e=>e.innerText.includes(s));if(!e)throw new Error('немає '+s+' на '+location.hash);e.click();await wait(350)};for(const s of ${JSON.stringify(steps)})await tap(s);return location.hash+'|'+q('main').innerText+'|'+status()`, want);
 await walk("CHL-28", ["#MSG-02", "#MSG-11", "#MSG-12", "Надіслати опитування"], "опитування з особистої розмови лишається в ній", /^#MSG-02\|/);
 await walk("CHL-28", ["#CHL-18", "#MSG-11", "#MSG-32", "З пристрою"], "файл зі «Збереженого» лишається в ньому", /^#CHL-18\|/);
 await walk("CHL-28", ["#MSG-02", "#MSG-11", "#MSG-15", "Поточне місце"], "місце з особистої розмови лишається в ній", /^#MSG-02\|/);
 await walk("CHL-01", ["#MSG-01", "#MSG-11", "#MSG-12", "Надіслати опитування"], "опитування в команді", /^#MSG-13\|/);
-await walk("SPC-43", ["Приймаю правила спільноти", "Приєднатися"], "вступ без згоди з правилами", /^#SPC-43\|[\s\S]*прийміть правила/);
-await walk("SPC-43", ["Олена Коваль", "Приєднатися"], "вступ із вибраним профілем", /^#SPC-41\|Олена Коваль/);
+await walk("SPC-43", ["Приєднатися"], "вступ без згоди з правилами", /^#SPC-43\|[\s\S]*прийміть правила/);
+await walk("SPC-43", ["Приймаю правила спільноти", "Олена Коваль", "Приєднатися"], "вступ із вибраним профілем", /^#SPC-41\|Олена Коваль/);
 await walk("SPC-41", ["#SPC-48", "Вийти зі спільноти", "Вийти"], "вихід прибирає підписку", /^#CHL-28\|(?![\s\S]*Rust UA)/);
 await walk("NAV-10", ["Перевірити"], "доступ без мережі не відкривається", /^#NAV-10\|/);
 // «^» — «Назад» (Esc)
@@ -148,6 +148,10 @@ await walk("SPC-77", ["#NAV-01", "ОК", "#CHL-01"], "замок за годин
 await walk("CHL-28", ["#CHL-18", "Повідомлення: дії", "Видалити", "Видалити"], "видалення зі «Збереженого» лишається в ньому", /^#CHL-18\|/);
 await walk("CHL-28", ["#CHL-18", "Повідомлення: дії", "Деталі"], "деталі особистого не показують чужих адресатів", /^(?![\s\S]*Марко Лис)/);
 await walk("CHL-28", ["#MSG-02", "#INF-01", "Заблокувати", "^", "#NAV-06", "#TASK-17", "#MSG-01", "Повідомлення: дії", "#ACT-07", "Андрій Бондар"], "заблокованому не пересилається", /Не переслано/);
+// «<» — системна «Назад»
+await walk("CHL-28", ["#MSG-02", "#MSG-11", "^", "<", "#MSG-32", "З пристрою"], "закритий аркуш не лишається позаду", /помилка немає #MSG-32 на #CHL-28/);
+await walk("CHL-28", ["#MSG-02", "#MSG-11", "#MSG-15", "Поточне місце", "<"], "надісланий аркуш не лишається позаду", /^#CHL-28\|/);
+await walk("CHL-28", ["#MSG-02", "#CALL-02", "^", "#INF-01", "Заблокувати", "<"], "після блокування системна «Назад» не повертає дзвінок", /^(?![\s\S]*Дзвонимо)/);
 for (const id of shots) {
   // десктопні знімаються у вікні ноутбука
   const desk = proto[id]!.w > 430;
