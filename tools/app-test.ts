@@ -127,7 +127,7 @@ await act("CHL-01", "накладена рейка не ламає розкла�
 await act("MSG-01", "кнопка емодзі стоїть біля повідомлення", `const h=q('main').firstElementChild.getBoundingClientRect();return String(all('main a[href="#ACT-03"]').every(e=>e.getBoundingClientRect().top>100))+','+all('main a[href="#ACT-03"]').length`, /^true,[1-9]/);
 // межі просторів натисканнями: крок — "#ID" (посилання) або підпис елемента
 const walk = async (start: string, steps: string[], name: string, want: RegExp) =>
-  act(start, name, `const tap=async s=>{if(s==='<'){history.back();return wait(350)}if(s==='^'){dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));return wait(350)}const e=s[0]==='#'?q('main a[href="'+s+'"]'):[...all('[data-modal] button'),...all('main a,main button')].find(e=>(e.getAttribute('aria-label')||e.innerText).trim().startsWith(s))??[...all('[data-modal] button'),...all('main a,main button')].find(e=>e.innerText.includes(s));if(!e)throw new Error('немає '+s+' на '+location.hash);e.click();await wait(350)};for(const s of ${JSON.stringify(steps)})await tap(s);return location.hash+'|'+q('main').innerText+'|'+status()`, want);
+  act(start, name, `const tap=async s=>{if(s[0]==='@'){location.hash=s.slice(1);return wait(500)}if(s==='<'){history.back();return wait(350)}if(s==='^'){dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));return wait(350)}const e=s[0]==='#'?q('main a[href="'+s+'"]'):[...all('[data-modal] button'),...all('main a,main button')].find(e=>(e.getAttribute('aria-label')||e.innerText).trim().startsWith(s))??[...all('[data-modal] button'),...all('main a,main button')].find(e=>e.innerText.includes(s));if(!e)throw new Error('немає '+s+' на '+location.hash);e.click();await wait(350)};for(const s of ${JSON.stringify(steps)})await tap(s);return location.hash+'|'+q('main').innerText+'|'+status()`, want);
 await walk("CHL-28", ["#MSG-02", "#MSG-11", "#MSG-12", "Надіслати опитування"], "опитування з особистої розмови лишається в ній", /^#MSG-02\|/);
 await walk("CHL-28", ["#CHL-18", "#MSG-11", "#MSG-32", "З пристрою"], "файл зі «Збереженого» лишається в ньому", /^#CHL-18\|/);
 await walk("CHL-28", ["#MSG-02", "#MSG-11", "#MSG-15", "Поточне місце"], "місце з особистої розмови лишається в ній", /^#MSG-02\|/);
@@ -156,6 +156,8 @@ const block = ["#MSG-02", "#INF-01", "Заблокувати", "^"];
 await walk("CHL-28", [...block, "#NAV-06", "#TASK-17", "#MSG-01", "Повідомлення: дії", "Зберегти", "Скасувати", "^", "^", "^", "^", "#MSG-02"], "чуже «Скасувати» не знімає блокування", /\|[\s\S]*Заблоковано/);
 for (const [screen, name] of [["CON-28", "картка"], ["CON-29 CON-30", "оновлюваний доступ"]] as const)
   await walk("CHL-28", [...block, "#NAV-06", "#TASK-17", "#MSG-01", "^", "^", "^", "ОК", "#CHL-01", "#NAV-04", "#CON-01", "#CON-09", "#CON-14", ...screen.split(" ").map((id) => "#" + id), "Андрій Бондар"], name + " заблокованому не передається", /Не надіслано/);
+await walk("CHN-05", ["#MSG-11", "#MSG-15", "Поточне місце"], "місце з обговорення лишається в ньому", /^#CHN-05\|/);
+await walk("SET-12", ["Петро Сич", "Скасувати", "@MSG-02"], "«Скасувати» розблокування іншого не блокує Андрія", /\|(?![\s\S]*Заблоковано)/);
 for (const id of shots) {
   // десктопні знімаються у вікні ноутбука
   const desk = proto[id]!.w > 430;

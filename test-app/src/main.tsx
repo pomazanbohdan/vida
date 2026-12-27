@@ -177,6 +177,7 @@ function App() {
       if (from === "SPC-51" && to === "SPC-42" && !done.left) return go("SPC-41");
       // у «Збереженому» немає співрозмовника
       if (to === "MSG-46" && trail().at(-1) === "CHL-18") return go("confirm:Видалити зі «Збереженого»?|Видалити|done:Видалено>CHL-18");
+      const was = done.blocked;
       effect(done, to);
       // запрошення з нового простору не переносить у старий
       if (idAt(to) === "SPC-03" && trail().includes("SPC-87")) return go("done:Запрошення надіслано>SPC-87");
@@ -211,14 +212,13 @@ function App() {
         } else {
           const path = trail();
           let steps = 1;
-          while (path.length > steps && /^(ACT-0[123]|NOTE-52)$/.test(path.at(-steps)!)) steps++;
+          while (path.length > steps && /^(ACT-0[123]|NOTE-52|MSG-(11|14|3[789]|4[01]))$/.test(path.at(-steps)!)) steps++;
           direction = "slide-back";
           back(steps);
         }
         setToast({ text: text!, undo: kind === "undo" ? () => {
-          // скасовується лише сама дія: інші «Скасувати» блокування не чіпають
-          if (to.startsWith("undo:Заблоковано")) delete done.blocked;
-          if (to.startsWith("undo:Розблоковано")) done.blocked = true;
+          // скасовується лише сама дія: стан блокування повертається, яким був перед нею
+          if (/^undo:(За|Роз)блоковано/.test(to)) done.blocked = was!;
           go(from);
         } : undefined });
       } else if (kind === "set") {

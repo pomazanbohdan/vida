@@ -25,7 +25,7 @@ export function effect(done: Done, to: string) {
 /** екрани учасника спільноти */
 const MEMBER = /^(SPC-(4[156789]|5[03-9]|6[0-24-7]|8[2356])|CHN-20|FRM-22|MSG-54|WEB-11)$/;
 /** екрани проєкту, де його змінюють */
-const PROJECT = /^TASK-(0[689]|10|17|4[2-46-9]|45|5[0-4789]|6[0-2]|6[67]|70|74|79|18|21)$/;
+const PROJECT = /^TASK-(0[689]|10|17|4[2-46-9]|45|5[0-4789]|6[0-2]|6[67]|5[56]|70|74|79|18|21)$/;
 
 export function redirect(done: Done, id: string): string {
   if (done.left && MEMBER.test(id) && !(done.subscribed && id === "CHN-20")) return "SPC-42";
@@ -33,7 +33,7 @@ export function redirect(done: Done, id: string): string {
   if (done.archived && id === "NOTE-26") return "NOTE-56";
   // видалена розмова не повертається, заблокована теж
   if (done.chatGone && /^(MSG-(02|19|52)|INF-(01|11))$/.test(id)) return "CHL-28";
-  if (done.blocked && /^(MSG-(02|19|52)|CALL-(0[234]|23))$/.test(id)) return "INF-11";
+  if (done.blocked && /^(MSG-(02|19|20|52)|CALL-(0[234]|23))$/.test(id)) return "INF-11";
   if (done.noWork && id === "NAV-28") return "NAV-03";
   return id;
 }
