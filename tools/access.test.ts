@@ -13,6 +13,7 @@ test("чужий простір і дії з перегляду ловлятьс
       switches: { "*>NAV-03": "" },
       readonly: { гість: { screens: ["G-01"], may: ["toast:*"] } },
       debt: { "A-01>Z-99": "" },
+      shared: [],
     },
     {
       "A-01": screen("B-01", "NAV-03", "done:Ок>B-01"),

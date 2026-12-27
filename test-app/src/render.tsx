@@ -4,6 +4,7 @@ import icons from "./generated/icons.json";
 import { LOCAL, SWIPE, type Action } from "./behaviour.ts";
 import { Composer, Field } from "./fields.tsx";
 import { Press } from "./gestures.tsx";
+import { messageMoves, scheduleTo } from "./moves.ts";
 import type { Link, Node } from "./types.ts";
 
 export interface Ctx {
@@ -123,9 +124,6 @@ export function Icon({ name, color }: { name: string; color?: string }) {
   );
 }
 
-/** особисті розмови 1:1 мають власне меню повідомлення */
-const DIRECT = ["MSG-02", "MSG-19", "INF-11", "MSG-52"];
-
 const hasText = (n: Node): boolean => Boolean(n.t) || (n.ch?.some(hasText) ?? false);
 
 const adder = (n: Node): Node | undefined =>
@@ -180,7 +178,7 @@ export function View({ n, parent, ctx, caption }: { n: Node; parent?: Node; ctx:
     return (
       <Composer
         key={key} id={key} kind="input" hint={link.v ?? ""} style={s}
-        menu={ctx.menu} schedule={() => ctx.go("MSG-05")} mention={() => ctx.toast("Почніть вводити імʼя учасника")}
+        menu={ctx.menu} schedule={() => ctx.go(scheduleTo(ctx.screen))} mention={() => ctx.toast("Почніть вводити імʼя учасника")}
       />
     );
   if (link && (link.k === "field" || link.k === "area"))
@@ -229,7 +227,15 @@ export function View({ n, parent, ctx, caption }: { n: Node; parent?: Node; ctx:
         {body}
       </div>
     );
-  const message = link.k === "msg";
+  const moves = link.k === "msg" ? messageMoves(ctx.screen, n.r[0] > 60) : null;
+  // перегляд без вступу: повідомлення — лише текст
+  if (link.k === "msg" && !moves)
+    return (
+      <div style={s} data-layer={n.set}>
+        {body}
+      </div>
+    );
+  const message = moves !== null;
   const note = link.k === "card" && (ctx.screen === "NOTE-01" || ctx.screen === "NOTE-02");
   const folder = link.k === "seg" && link.to === "CHL-05";
   const swipe = link.k === "row" || link.k === "card" ? SWIPE[ctx.screen] : undefined;
@@ -241,10 +247,10 @@ export function View({ n, parent, ctx, caption }: { n: Node; parent?: Node; ctx:
         layer={n.set}
         label={message ? "Повідомлення: дії" : hasText(n) ? undefined : nameOf(n)}
         swipe={swipe}
-        message={message ? { reply: () => ctx.go("ACT-04"), react: () => ctx.toast("Реакцію 👍 додано") } : undefined}
+        message={message ? { reply: () => ctx.go(moves!.reply), react: () => ctx.toast("Реакцію 👍 додано") } : undefined}
         open={() => ctx.follow(link)}
         // своє повідомлення притиснуте праворуч і має інше меню
-        hold={message ? () => ctx.go(DIRECT.includes(ctx.screen) ? (n.r[0] > 60 ? "MSG-45" : "MSG-48") : n.r[0] > 60 ? "ACT-01" : "ACT-02") : note ? () => ctx.go("NOTE-03") : folder ? () => ctx.go("CHL-14") : rowMenu(n, ctx)}
+        hold={message ? () => ctx.go(moves!.hold) : note ? () => ctx.go("NOTE-03") : folder ? () => ctx.go("CHL-14") : rowMenu(n, ctx)}
         delay={message ? 450 : 500}
         gone={ctx.gone(key)}
         run={(a) => ctx.run(a, key)}
