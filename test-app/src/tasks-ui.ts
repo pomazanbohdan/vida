@@ -18,7 +18,9 @@ export function withTasks(
   screen: Screen,
   notify: (text: string, undo?: () => void) => void,
   refresh: () => void,
+  locked: (id: string) => boolean,
 ): Ctx {
+  const archived = () => notify("Проєкт в архіві: лише читання");
   const change = (text: string, apply: () => void, revert: () => void) => {
     apply();
     refresh();
@@ -37,6 +39,7 @@ export function withTasks(
     ...base,
     follow: (l) => {
       const id = /^task:(.+)$/.exec(l.to)?.[1];
+      if (id && locked(id)) return archived();
       if (id)
         return done(
           id,
@@ -61,6 +64,7 @@ export function withTasks(
       const id = tasks.DATA.screens.includes(screen.id)
         ? tasks.taskAt(screen, key, s)
         : undefined;
+      if (id && /^(Готово|Відкласти)$/.test(a.label) && locked(id)) return archived();
       if (id && a.label === "Готово") return done(id, true);
       if (id && a.label === "Відкласти")
         return change(

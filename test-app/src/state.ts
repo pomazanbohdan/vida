@@ -19,7 +19,9 @@ const EFFECTS: [string, string, boolean][] = [
 export function effect(done: Done, to: string) {
   for (const [action, flag, value] of EFFECTS)
     if (to.startsWith(action)) done[flag] = value;
-  if (done.left) for (const k of ["persona", "inRoom"]) delete done[k];
+  // вихід прибирає й підписки, оформлені раніше (REQ-COMM-010)
+  if (/^done:(Ви вийшли зі спільноти|Спільноту видалено)/.test(to))
+    for (const k of ["persona", "inRoom", "subscribed"]) delete done[k];
 }
 
 /** екрани учасника спільноти */
@@ -45,7 +47,7 @@ export function prune(done: Done, screen: Node & { id: string }): Node {
   const row = (n: Node, text: string) => n.l?.k === "row" && has(n, text);
   const gone = (n: Node) =>
     (done.left && ((!done.subscribed && row(n, "Оголошення Rust UA")) || n.l?.t === "Rail Rust" || n.t === "RU")) ||
-    (done.chatGone && /^CHL-(01|28)$/.test(screen.id) && row(n, "Андрій Бондар")) ||
+    (done.chatGone && /^CHL-(0[12]|17|26|28)$/.test(screen.id) && row(n, "Андрій Бондар")) ||
     (done.noWork && row(n, "Олена К.")) ||
     (done.archived && screen.id === "TASK-01" && row(n, "Літній фестиваль")) ||
     (done.blocked && screen.id === "INF-01" && row(n, "Заблокувати"));
@@ -64,6 +66,22 @@ export function refused(done: Done, screen: string, row: Node, to: string): stri
   if (!/^(ACT-07|CON-28|CON-30)$/.test(screen) || !/^(done|confirm):/.test(to) || !has(row, "Андрій Бондар")) return null;
   if (done.blocked) return "Не надіслано: співрозмовника заблоковано";
   return done.chatGone ? "Нову розмову з Андрієм у демо не показано" : null;
+}
+
+/** Задача архівованого проєкту лише читається й з особистих списків (PRJ-R14). */
+export function frozen(done: Done, screen: Node, control: string): boolean {
+  if (!done.archived) return false;
+  const texts = (n: Node): string => [n.t ?? "", ...(n.ch?.map(texts) ?? [])].join(" ");
+  // найменший вузол із текстом, що містить керування задачею, — її рядок
+  const row = (n: Node): Node | "found" | undefined => {
+    if (n.l?.to === control) return "found";
+    for (const c of n.ch ?? []) {
+      const hit = row(c);
+      if (hit) return hit === "found" && texts(n).trim() ? n : hit;
+    }
+  };
+  const hit = row(screen);
+  return typeof hit === "object" && /Фестиваль|Команда «Маяк»/.test(texts(hit));
 }
 
 /** Замок за годинником (REQ-OWN-007): спільні простори й спільна активність закриті. */

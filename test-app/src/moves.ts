@@ -10,7 +10,12 @@ const HERE = "toast:Відкриється в цій розмові";
 // обговорення каналу, нотатки й файлу — теж власні розмови зі своїм «Вкласти»
 const OWN = [...DIRECT, ...COMMUNITY, "CHN-20", "FRM-22", "CHN-03", "CHN-05", "NOTE-12", "INF-10"];
 /** розмови команди: сюди ведуть кінцеві дії спільних аркушів */
-const TEAM = ["MSG-23", "MSG-24", "MSG-01", "MSG-13", "MSG-26", "MSG-35", "MSG-49", "MSG-50"];
+const TEAM = ["MSG-01", "MSG-13", "MSG-26", "MSG-35", "MSG-49", "MSG-50"];
+/** розмова поза командою, з якої відкрито аркуш; «Вкласти» чи його наслідки */
+export function ownRoom(path: string[]): string | undefined {
+  const room = path.findLast((id) => OWN.includes(id) || TEAM.includes(id));
+  return room && OWN.includes(room) ? room : undefined;
+}
 /** path — пройдені екрани, останній поточний. Аркуш, відкритий з особистої чи
  *  спільнотної розмови, повертає в неї, а не в розмову команди. */
 export function home(path: string[], target: string): string {

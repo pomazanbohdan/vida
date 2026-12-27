@@ -5,9 +5,9 @@ import { load, type Screens } from "./generated/index.ts";
 import palettes from "./generated/palettes.json";
 import { rowMenu, View, type Ctx } from "./render.tsx";
 import type { Action } from "./behaviour.ts";
-import { home } from "./moves.ts";
+import { home, ownRoom } from "./moves.ts";
 import { START, back, push, screenOf, settle, trail } from "./history.ts";
-import { effect, locked, prune, redirect, refused, type Done } from "./state.ts";
+import { effect, frozen, locked, prune, redirect, refused, type Done } from "./state.ts";
 import { showTasks, withTasks } from "./tasks-ui.ts";
 import type { Link, Node, Screen } from "./types.ts";
 
@@ -175,6 +175,11 @@ function App() {
       const from = screenOf();
       // учасник із пошуку потрапляє в спільноту, колишній — у перегляд
       if (from === "SPC-51" && to === "SPC-42" && !done.left) return go("SPC-41");
+      // файл із особистої розмови чи обговорення: права й доступ ті самі, що в команді
+      const own = /^MSG-2[34]$/.test(to) ? ownRoom([...trail(), from]) : undefined;
+      if (own === "CHL-18") return go("done:Файл надіслано>CHL-18");
+      if (own)
+        return setToast({ text: to === "MSG-24" ? "Не надіслано: ви не власник файла, доступ може дати власник" : "Не надіслано: одержувач не має доступу до файла" });
       // у «Збереженому» немає співрозмовника
       if (to === "MSG-46" && trail().at(-1) === "CHL-18") return go("confirm:Видалити зі «Збереженого»?|Видалити|done:Видалено>CHL-18");
       const was = done.blocked;
@@ -325,7 +330,7 @@ function App() {
       if (n.role !== "radio") flipped.set(flipKey(n), !ctx.checked(n));
       setTick((t) => t + 1);
     },
-  }, screen, (text, undo) => setToast({ text, undo }), () => setTick((t) => t + 1));
+  }, screen, (text, undo) => setToast({ text, undo }), () => setTick((t) => t + 1), (id) => frozen(done, screen, `task:${id}`));
   const sheet = screen.backdrop !== undefined;
   // десктопні екрани (WIN, WEB) мають власні колонки й ширину, мобільні тягнуться за вікном
   const wide = screen.r[2] > 430;
