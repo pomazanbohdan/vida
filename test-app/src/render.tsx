@@ -72,7 +72,11 @@ function style(n: Node, parent: Node | undefined): CSSProperties {
   if (n.i) return { ...s, width: n.r[2], height: n.r[3], flexShrink: 0 };
   const [x, y, w, h] = n.r ?? [0, 0, 0, 0];
   const along = parent?.d;
-  if (parent && !along) {
+  if (n.abs && parent) {
+    const [px, py, , ph] = parent.r ?? [0, 0, 0, 0];
+    // на всю висоту батька — тягнеться з вікном, а не з макетом
+    Object.assign(s, { position: "absolute", left: x - px, top: y - py, width: w, ...(h === ph ? { bottom: 0 } : { height: h }) });
+  } else if (parent && !along) {
     const [px, py] = parent.r ?? [0, 0];
     Object.assign(s, { position: "absolute", left: x - px, top: y - py, width: w, height: h });
   } else {

@@ -49,6 +49,8 @@ async function main() {
         c.parent.type === "COMPONENT_SET" ? c.parent.name : c.name;
     out.sh = n.layoutSizingHorizontal;
     out.sv = n.layoutSizingVertical;
+    // накладений вузол (рейка спільнот) не бере участі в розкладці батька
+    if (n.layoutPositioning === "ABSOLUTE") out.abs = true;
     if (n.opacity < 1) out.o = n.opacity;
     if (n.type === "TEXT") {
       out.t = n.characters;

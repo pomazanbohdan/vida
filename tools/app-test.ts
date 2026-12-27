@@ -121,6 +121,7 @@ await act("TASK-23", "швидке додавання", `q('main a[href="#TASK-2
 await act("TASK-23", "створене збережено", `return ${main}`, /Купити воду/);
 await view.evaluate(`localStorage.removeItem('vida:tasks')`);
 await act("NAV-12", "відновлення з простору — без кроків першого запуску", `q('main a[href="#RCV-01"]').click();await wait(400);const steps=/КРОК/.test(q('main').innerText);q('main a[href="#RCV-07"]').click();await wait(400);all('main a,main button').find(e=>(e.getAttribute('aria-label')||e.innerText).trim()==='Не зараз').click();await wait(600);return steps+','+location.hash`, /^false,#NAV-01$/);
+await act("CHL-27", "накладена рейка не ламає розкладку", `const m=q('main'),c=[...m.querySelectorAll('a')].find(a=>a.innerText.includes('Андрій Бондар')).getBoundingClientRect();return [c.left>=48,c.top>90&&c.top<600].join()`, /^true,true$/);
 for (const id of shots) {
   // десктопні знімаються у вікні ноутбука
   const desk = proto[id]!.w > 430;

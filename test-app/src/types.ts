@@ -25,6 +25,7 @@ export interface Node {
   bd?: [string, number];
   rad?: number[];
   d?: "row" | "column";
+  abs?: boolean;
   g?: number;
   p?: number[];
   jc?: string;
