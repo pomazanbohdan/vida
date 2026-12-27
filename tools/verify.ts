@@ -1,4 +1,5 @@
 import { join } from "node:path";
+import { access } from "./access.ts";
 import { ROOT, prototype } from "./lib.ts";
 import { capture, paths } from "./baseline.ts";
 import { navPath, type Nav } from "./build.ts";
@@ -78,6 +79,8 @@ for (const [id, map] of Object.entries(nav.routes))
 const { meta } = await import("../test-app/src/generated/index.ts");
 if (meta.source !== (await sourceHash()))
   fail("демо", "test-app/src/generated застарів: bun run app:generate");
+
+for (const text of await access()) fail("доступ", text);
 
 const all = await features();
 const ruleIds = new Map<string, string>();
