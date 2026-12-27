@@ -45,6 +45,8 @@ function inContext(screen: Screen | null, fromStart: boolean): Screen | null {
   });
   return clean(screen) as Screen;
 }
+/** Екрани спільноти: згорнута кімната лишається видимою на кожному (REQ-COMM-016). */
+const COMMUNITY = /^(SPC-(41|82|83)|MSG-54|CHN-20|FRM-22)$/;
 /** власна історія: «Назад» за прямим посиланням не виводить із демо */
 const trail: string[] = [];
 function back() {
@@ -167,6 +169,8 @@ function App() {
     (to: string) => {
       const [kind, value = ""] = to.split(/:(.*)/s);
       const from = screenOf();
+      if (from === "SPC-45" && to === "SPC-46") done.inRoom = true;
+      if (from === "SPC-45" && to === "SPC-41") delete done.inRoom;
       if (to === "RCV-01" && /^(NAV-01|NAV-12|RCV-10)$/.test(from)) done.inSpace = true;
       // відновлення, відкрите з простору, повертає в простір, а не в перший запуск
       if (to === "ONB-04" && done.inSpace && from.startsWith("RCV-")) return go("done:Готово>NAV-01");
@@ -305,6 +309,11 @@ function App() {
           ))}
         </div>
       </div>
+      )}
+      {done.inRoom && COMMUNITY.test(screen.id) && (
+        <a href="#SPC-45" onClick={(e) => { e.preventDefault(); go("SPC-45"); }} className="fixed inset-x-16 bottom-24 mx-auto flex min-h-11 max-w-[398px] items-center justify-center rounded-full bg-(--primary) text-sm font-semibold text-(--primaryForeground)">
+          Ви в кімнаті «Кухня»
+        </a>
       )}
       {/* живий регіон присутній завжди, інакше читач пропускає перше повідомлення */}
       <div role="status">
