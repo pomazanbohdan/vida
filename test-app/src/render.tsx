@@ -107,6 +107,8 @@ function style(n: Node, parent: Node | undefined): CSSProperties {
       });
     else if (n.ch) s.position ??= "relative";
   }
+  // опора для накладених дітей
+  if (n.ch?.some((c) => c.abs)) s.position ??= "relative";
   return s;
 }
 
