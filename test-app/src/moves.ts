@@ -9,7 +9,7 @@ const HERE = "toast:Відкриється в цій розмові";
 /** розмови поза командою: з їхніх аркушів повертаємось у них самих */
 const OWN = [...DIRECT, ...COMMUNITY, "CHN-20", "FRM-22"];
 /** розмови команди: сюди ведуть кінцеві дії спільних аркушів */
-const TEAM = ["MSG-01", "MSG-13", "MSG-26", "MSG-35", "MSG-49", "MSG-50"];
+const TEAM = ["MSG-23", "MSG-24", "MSG-01", "MSG-13", "MSG-26", "MSG-35", "MSG-49", "MSG-50"];
 /** path — пройдені екрани, останній поточний. Аркуш, відкритий з особистої чи
  *  спільнотної розмови, повертає в неї, а не в розмову команди. */
 export function home(path: string[], target: string): string {
@@ -24,7 +24,7 @@ export interface Moves {
 }
 /** Свайп і утримання повідомлення; null — дій немає. */
 export function messageMoves(screen: string, mine: boolean): Moves | null {
-  if (PREVIEW.includes(screen)) return null;
+  if (PREVIEW.includes(screen) || screen === "INF-11") return null;
   if (COMMUNITY.includes(screen)) return { reply: HERE, hold: HERE };
   if (DIRECT.includes(screen)) return { reply: HERE, hold: mine ? "MSG-45" : "MSG-48" };
   return { reply: "ACT-04", hold: mine ? "ACT-01" : "ACT-02" };

@@ -6,6 +6,7 @@ import palettes from "./generated/palettes.json";
 import { rowMenu, View, type Ctx } from "./render.tsx";
 import type { Action } from "./behaviour.ts";
 import { home } from "./moves.ts";
+import { effect, locked, prune, redirect, type Done } from "./state.ts";
 import { showTasks, withTasks } from "./tasks-ui.ts";
 import type { Link, Node, Screen } from "./types.ts";
 
@@ -13,7 +14,7 @@ const START = "ONB-01";
 const screenOf = () => location.hash.slice(1) || START;
 const idAt = (to: string) => /(?:^|[>|])([A-Z]{3,4}-\d\d)$/.exec(to)?.[1];
 // стани, що виникають із раніше зробленого (як variant() у прототипі)
-const done: Record<string, boolean> = {};
+const done: Done = {};
 const flipped = new Map<string, boolean>();
 const removed = new Set<string>();
 const acted = new Map<string, number>();
@@ -21,8 +22,6 @@ const acted = new Map<string, number>();
 const VARIANTS = [["SPC-09", "SPC-71", "SPC-72", "SPC-73", "SPC-74"], ["CON-14", "CON-29"], ["MSG-02", "INF-11"]];
 const sameScreen = (a: string, b: string) => VARIANTS.some((v) => v.includes(a) && v.includes(b));
 let direction: "slide-next" | "slide-back" = "slide-next";
-/** екрани учасника спільноти: після виходу замість них — перегляд */
-const MEMBER = /^(SPC-41|CHN-20|MSG-54|FRM-22)$/;
 function variant(id: string): string {
   if (id === "ONB-01" || id === "ONB-02") {
     for (const k of Object.keys(done)) delete done[k];
@@ -31,23 +30,13 @@ function variant(id: string): string {
     acted.clear();
   }
   if (id === "ONB-02" || id === "ONB-05") delete done.inSpace;
+  if (id === "SPC-77") done.locked = true;
+  const next = redirect(done, id);
+  if (next !== id) return next;
   if (id === "ONB-04" && done.postponed && !done.confirmed) return "ONB-05";
   if (id === "NAV-01") return done.postponed && !done.confirmed ? "NAV-12" : id;
   if (id !== "RCV-01" && !(id === "RCV-04" && done.confirmed) && !(id === "RCV-02" && (done.package || done.failed))) return id;
   return done.confirmed ? "RCV-05" : done.package ? "RCV-04" : done.failed ? "RCV-06" : id;
-}
-/** Вихід зі спільноти прибирає підписку й значок; вибраний профіль видно в її шапках. */
-function inCommunity(screen: Screen | null): Screen | null {
-  if (!screen || !(done.left || done.persona)) return screen;
-  const sub = (n: Node) => n.l?.k === "row" && nodes(n).some((c) => c.t === "Оголошення Rust UA");
-  const clean = (n: Node): Node => ({
-    ...n,
-    ...(done.persona && !done.left && n.t === "olenka_dev" ? { t: "Олена Коваль" } : {}),
-    ...(n.ch
-      ? { ch: n.ch.filter((c) => !(done.left && ((!done.subscribed && sub(c)) || c.l?.t === "Rail Rust" || c.t === "RU"))).map(clean) }
-      : {}),
-  });
-  return clean(screen) as Screen;
 }
 /** Поза першим запуском відновлення не має лічильника кроків; до створення профілю немає імені в шапці. */
 function inContext(screen: Screen | null, fromStart: boolean): Screen | null {
@@ -115,8 +104,10 @@ function useScreen(tick: number) {
     let live = true;
     const shown = variant(id);
     void (load[shown.split("-")[0]!] ?? load.ONB!)()
-      .then((m) => {
-        if (live) setScreen((m as { default: Screens }).default[shown] ?? null);
+      .then(async (m) => {
+        let next = (m as { default: Screens }).default[shown] ?? null;
+        if (next && locked(done, next)) next = (await load.SPC!()).default["SPC-77"] ?? null;
+        if (live) setScreen(next);
       })
       // після оновлення демо старі частини зникають: перечитати сторінку
       .catch(() => location.reload());
@@ -146,7 +137,8 @@ function useFit(w: number, h: number) {
 function App() {
   const theme = usePalette();
   const [tick, setTick] = useState(0);
-  const screen = inCommunity(inContext(showTasks(useScreen(tick)), trail.includes(START)));
+  const loaded = inContext(showTasks(useScreen(tick)), trail.includes(START));
+  const screen = loaded && (prune(done, loaded) as Screen);
   const fit = useFit(screen?.r[2] ?? 1, screen?.r[3] ?? 1);
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
@@ -187,13 +179,9 @@ function App() {
       const from = screenOf();
       // учасник із пошуку потрапляє в спільноту, колишній — у перегляд
       if (from === "SPC-51" && to === "SPC-42" && !done.left) return go("SPC-41");
-      if (done.left && MEMBER.test(idAt(to) ?? "") && !to.startsWith("done:")) return go("SPC-42");
-      if (to.startsWith("done:Ви вийшли зі спільноти")) {
-        done.left = true;
-        delete done.persona;
-        delete done.subscribed;
-        delete done.inRoom;
-      }
+      effect(done, to);
+      // запрошення з нового простору не переносить у старий
+      if (idAt(to) === "SPC-03" && trail.includes("SPC-87")) return go("done:Запрошення надіслано>SPC-87");
       if (from === "SPC-44" && to.startsWith("done:")) done.subscribed = true;
       if (from === "SPC-45" && to === "SPC-46") done.inRoom = true;
       if (from === "SPC-45" && to === "SPC-41") delete done.inRoom;
@@ -222,7 +210,7 @@ function App() {
           while (trail.length > 1 && /^(ACT-0[123]|NOTE-52)$/.test(trail.at(-1)!)) trail.pop();
           back();
         }
-        setToast({ text: text!, undo: kind === "undo" ? () => go(from) : undefined });
+        setToast({ text: text!, undo: kind === "undo" ? () => { delete done.blocked; go(from); } : undefined });
       } else if (kind === "set") {
         done[value] = true;
         if (value === "package") delete done.failed;
@@ -252,6 +240,8 @@ function App() {
       else if (idAt(to)) {
         // імпорт контактів під час першого запуску
         const next = to === "CON-01" && /^(CON-24|CON-21|CON-19|CON-17)$/.test(from) && trail.includes("ONB-06") ? "ONB-07" : home([...trail, from], to);
+        // аркуш повернув у розмову, з якої його відкрито
+        if (next !== to && trail.includes(next)) return go(`done:Надіслано>${next}`);
         if (next !== from) {
           // з аркуша ролі попередній різновид замінюється вибраним
           if (from === "SPC-70" && sameScreen(trail.at(-1) ?? "", next)) trail.pop();
