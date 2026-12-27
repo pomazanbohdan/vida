@@ -6,6 +6,17 @@ const COMMUNITY = ["MSG-54"];
 /** перегляд без вступу: жодних дій із повідомленнями */
 const PREVIEW = ["MSG-55"];
 const HERE = "toast:Відкриється в цій розмові";
+/** розмови поза командою: з їхніх аркушів повертаємось у них самих */
+const OWN = [...DIRECT, ...COMMUNITY, "CHN-20", "FRM-22"];
+/** розмови команди: сюди ведуть кінцеві дії спільних аркушів */
+const TEAM = ["MSG-01", "MSG-13", "MSG-26", "MSG-35", "MSG-49", "MSG-50"];
+/** path — пройдені екрани, останній поточний. Аркуш, відкритий з особистої чи
+ *  спільнотної розмови, повертає в неї, а не в розмову команди. */
+export function home(path: string[], target: string): string {
+  if (!TEAM.includes(target)) return target;
+  const room = path.findLast((id) => OWN.includes(id) || TEAM.includes(id));
+  return room && OWN.includes(room) ? room : target;
+}
 
 export interface Moves {
   reply: string;

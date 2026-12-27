@@ -1,11 +1,13 @@
 // Перехід у чужий простір і редагування без прав. Правила — spec/access.yaml.
 import { join } from "node:path";
 import { ROOT, prototype, type ProtoScreen } from "./lib.ts";
-import { messageMoves, scheduleTo } from "../test-app/src/moves.ts";
+import { home, messageMoves, scheduleTo } from "../test-app/src/moves.ts";
 
 export interface Access {
   /** простір видно з тексту шапки: назва → регулярний вираз */
   spaces: Record<string, string>;
+  /** екрани, простір яких із шапки не видно: назва → ID */
+  owns: Record<string, string[]>;
   /** дозволені переходи між просторами: "звідки>куди" (glob) → чому */
   switches: Record<string, string>;
   /** спільні для всіх просторів екрани: ланцюжок на них обривається */
@@ -22,7 +24,7 @@ interface Node {
   ch?: Node[];
 }
 /** Скільки екранів без простору проходимо: аркуш чи меню та крок за ним. */
-const DEPTH = 3;
+const DEPTH = 6;
 /** Шапка: тексти вище цієї межі. */
 const HEADER = 140;
 
@@ -82,7 +84,7 @@ export function check(
     for (let path = todo.pop(); path; path = todo.pop()) {
       const at = path.at(-1)!;
       for (const { target } of next(at)) {
-        if (switches(`${at}>${target}`) || seen.has(target)) continue;
+        if (switches(`${at}>${target}`) || home(path, target) !== target || seen.has(target)) continue;
         seen.add(target);
         const b = space[target];
         if (b && b !== a) {
@@ -121,6 +123,7 @@ export async function access(): Promise<string[]> {
   ) as Access;
   const space: Record<string, string> = {};
   const screens = await prototype();
+  const owner = Object.entries(spec.owns).flatMap(([name, ids]) => ids.map((id) => [id, name] as const));
   const dir = join(ROOT, "test-app/src/generated/screens");
   for await (const file of new Bun.Glob("*.json").scan(dir)) {
     const data = (await Bun.file(join(dir, file)).json()) as object;
@@ -131,6 +134,7 @@ export async function access(): Promise<string[]> {
         if (own) own.links.push(...gestures(s).map((to) => ({ to, k: "code", r: [] })));
       }
   }
+  for (const [id, name] of owner) space[id] = name;
   return check(spec, screens, space);
 }
 

@@ -123,6 +123,17 @@ await view.evaluate(`localStorage.removeItem('vida:tasks')`);
 await act("NAV-12", "відновлення з простору — без кроків першого запуску", `q('main a[href="#RCV-01"]').click();await wait(400);const steps=/КРОК/.test(q('main').innerText);q('main a[href="#RCV-07"]').click();await wait(400);all('main a,main button').find(e=>(e.getAttribute('aria-label')||e.innerText).trim()==='Не зараз').click();await wait(600);return steps+','+location.hash`, /^false,#NAV-01$/);
 await act("CHL-01", "накладена рейка не ламає розкладку", `const m=q('main'),c=[...m.querySelectorAll('a')].find(a=>a.innerText.includes('Андрій Бондар')).getBoundingClientRect();return [c.left>=48,c.top>90&&c.top<600].join()`, /^true,true$/);
 await act("MSG-01", "кнопка емодзі стоїть біля повідомлення", `const h=q('main').firstElementChild.getBoundingClientRect();return String(all('main a[href="#ACT-03"]').every(e=>e.getBoundingClientRect().top>100))+','+all('main a[href="#ACT-03"]').length`, /^true,[1-9]/);
+// межі просторів натисканнями: крок — "#ID" (посилання) або підпис елемента
+const walk = async (start: string, steps: string[], name: string, want: RegExp) =>
+  act(start, name, `const tap=async s=>{const e=s[0]==='#'?q('main a[href="'+s+'"]'):[...all('[data-modal] button'),...all('main a,main button')].find(e=>(e.getAttribute('aria-label')||e.innerText).trim().startsWith(s));if(!e)throw new Error('немає '+s+' на '+location.hash);e.click();await wait(350)};for(const s of ${JSON.stringify(steps)})await tap(s);return location.hash+'|'+q('main').innerText+'|'+status()`, want);
+await walk("CHL-28", ["#MSG-02", "#MSG-11", "#MSG-12", "Надіслати опитування"], "опитування з особистої розмови лишається в ній", /^#MSG-02\|/);
+await walk("CHL-28", ["#CHL-18", "#MSG-11", "#MSG-32", "З пристрою"], "файл зі «Збереженого» лишається в ньому", /^#CHL-18\|/);
+await walk("CHL-28", ["#MSG-02", "#MSG-11", "#MSG-15", "Поточне місце"], "місце з особистої розмови лишається в ній", /^#MSG-02\|/);
+await walk("CHL-01", ["#MSG-01", "#MSG-11", "#MSG-12", "Надіслати опитування"], "опитування в команді", /^#MSG-13\|/);
+await walk("SPC-43", ["Приймаю правила спільноти", "Приєднатися"], "вступ без згоди з правилами", /^#SPC-43\|[\s\S]*прийміть правила/);
+await walk("SPC-43", ["Олена Коваль", "Приєднатися"], "вступ із вибраним профілем", /^#SPC-41\|Олена Коваль/);
+await walk("SPC-41", ["#SPC-48", "Вийти зі спільноти", "Вийти"], "вихід прибирає підписку", /^#CHL-28\|(?![\s\S]*Rust UA)/);
+await walk("NAV-10", ["Перевірити"], "доступ без мережі не відкривається", /^#NAV-10\|/);
 for (const id of shots) {
   // десктопні знімаються у вікні ноутбука
   const desk = proto[id]!.w > 430;

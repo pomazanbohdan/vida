@@ -1,3 +1,4 @@
+import { home } from "../test-app/src/moves.ts";
 import { expect, test } from "bun:test";
 import { check, spaceOf } from "./access.ts";
 
@@ -10,6 +11,7 @@ test("чужий простір і дії з перегляду ловлятьс
   const found = check(
     {
       spaces: {},
+      owns: {},
       switches: { "*>NAV-03": "" },
       readonly: { гість: { screens: ["G-01"], may: ["toast:*"] } },
       debt: { "A-01>Z-99": "" },
@@ -35,4 +37,10 @@ test("дві назви в шапці — простір невідомий", ()
   const top = (t: string) => ({ t, r: [0, 10] });
   expect(spaceOf({ r: [], ch: [top("А")] }, spaces)).toBe("а");
   expect(spaceOf({ r: [], ch: [top("А"), top("Б")] }, spaces)).toBe("");
+});
+
+test("аркуш з особистої розмови повертає в неї, а не в командну", () => {
+  expect(home(["CHL-28", "MSG-02", "MSG-11", "MSG-12"], "MSG-13")).toBe("MSG-02");
+  expect(home(["CHL-01", "MSG-01", "MSG-11", "MSG-12"], "MSG-13")).toBe("MSG-13");
+  expect(home(["CHL-18"], "FILE-01")).toBe("FILE-01");
 });

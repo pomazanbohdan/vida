@@ -5,6 +5,7 @@ import { load, type Screens } from "./generated/index.ts";
 import palettes from "./generated/palettes.json";
 import { rowMenu, View, type Ctx } from "./render.tsx";
 import type { Action } from "./behaviour.ts";
+import { home } from "./moves.ts";
 import { showTasks, withTasks } from "./tasks-ui.ts";
 import type { Link, Node, Screen } from "./types.ts";
 
@@ -20,6 +21,8 @@ const acted = new Map<string, number>();
 const VARIANTS = [["SPC-09", "SPC-71", "SPC-72", "SPC-73", "SPC-74"], ["CON-14", "CON-29"], ["MSG-02", "INF-11"]];
 const sameScreen = (a: string, b: string) => VARIANTS.some((v) => v.includes(a) && v.includes(b));
 let direction: "slide-next" | "slide-back" = "slide-next";
+/** екрани учасника спільноти: після виходу замість них — перегляд */
+const MEMBER = /^(SPC-41|CHN-20|MSG-54|FRM-22)$/;
 function variant(id: string): string {
   if (id === "ONB-01" || id === "ONB-02") {
     for (const k of Object.keys(done)) delete done[k];
@@ -32,6 +35,19 @@ function variant(id: string): string {
   if (id === "NAV-01") return done.postponed && !done.confirmed ? "NAV-12" : id;
   if (id !== "RCV-01" && !(id === "RCV-04" && done.confirmed) && !(id === "RCV-02" && (done.package || done.failed))) return id;
   return done.confirmed ? "RCV-05" : done.package ? "RCV-04" : done.failed ? "RCV-06" : id;
+}
+/** Вихід зі спільноти прибирає підписку й значок; вибраний профіль видно в її шапках. */
+function inCommunity(screen: Screen | null): Screen | null {
+  if (!screen || !(done.left || done.persona)) return screen;
+  const sub = (n: Node) => n.l?.k === "row" && nodes(n).some((c) => c.t === "Оголошення Rust UA");
+  const clean = (n: Node): Node => ({
+    ...n,
+    ...(done.persona && !done.left && n.t === "olenka_dev" ? { t: "Олена Коваль" } : {}),
+    ...(n.ch
+      ? { ch: n.ch.filter((c) => !(done.left && ((!done.subscribed && sub(c)) || c.l?.t === "Rail Rust" || c.t === "RU"))).map(clean) }
+      : {}),
+  });
+  return clean(screen) as Screen;
 }
 /** Поза першим запуском відновлення не має лічильника кроків; до створення профілю немає імені в шапці. */
 function inContext(screen: Screen | null, fromStart: boolean): Screen | null {
@@ -130,7 +146,7 @@ function useFit(w: number, h: number) {
 function App() {
   const theme = usePalette();
   const [tick, setTick] = useState(0);
-  const screen = inContext(showTasks(useScreen(tick)), trail.includes(START));
+  const screen = inCommunity(inContext(showTasks(useScreen(tick)), trail.includes(START)));
   const fit = useFit(screen?.r[2] ?? 1, screen?.r[3] ?? 1);
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
@@ -169,6 +185,16 @@ function App() {
     (to: string) => {
       const [kind, value = ""] = to.split(/:(.*)/s);
       const from = screenOf();
+      // учасник із пошуку потрапляє в спільноту, колишній — у перегляд
+      if (from === "SPC-51" && to === "SPC-42" && !done.left) return go("SPC-41");
+      if (done.left && MEMBER.test(idAt(to) ?? "") && !to.startsWith("done:")) return go("SPC-42");
+      if (to.startsWith("done:Ви вийшли зі спільноти")) {
+        done.left = true;
+        delete done.persona;
+        delete done.subscribed;
+        delete done.inRoom;
+      }
+      if (from === "SPC-44" && to.startsWith("done:")) done.subscribed = true;
       if (from === "SPC-45" && to === "SPC-46") done.inRoom = true;
       if (from === "SPC-45" && to === "SPC-41") delete done.inRoom;
       if (to === "RCV-01" && /^(NAV-01|NAV-12|RCV-10)$/.test(from)) done.inSpace = true;
@@ -180,8 +206,9 @@ function App() {
         const [title, action, ...rest] = value.split("|");
         setAsk({ kind: "confirm", title: title!, action: action!, target: rest.join("|") });
       } else if (kind === "done" || kind === "undo") {
-        const [text, target] = value.split(">");
-        if (target) {
+        const [text, listed] = value.split(">");
+        if (listed) {
+          const target = home([...trail, from], listed);
           // виконана дія не лишає в історії ні аркуша, ні екрана підтвердження
           const i = trail.lastIndexOf(target);
           if (target === START) trail.length = 0;
@@ -224,7 +251,7 @@ function App() {
       else if (kind === "palette") theme.setName(value);
       else if (idAt(to)) {
         // імпорт контактів під час першого запуску
-        const next = to === "CON-01" && /^(CON-24|CON-21|CON-19)$/.test(from) && trail.includes("ONB-06") ? "ONB-07" : to;
+        const next = to === "CON-01" && /^(CON-24|CON-21|CON-19|CON-17)$/.test(from) && trail.includes("ONB-06") ? "ONB-07" : home([...trail, from], to);
         if (next !== from) {
           // з аркуша ролі попередній різновид замінюється вибраним
           if (from === "SPC-70" && sameScreen(trail.at(-1) ?? "", next)) trail.pop();
@@ -242,6 +269,15 @@ function App() {
   const ctx: Ctx = withTasks({
     screen: screen.id,
     follow: (l: Link) => {
+      if (screen.id === "SPC-43" && l.to.startsWith("done:Ви приєдналися")) {
+        const marks = nodes(screen).filter((n) => n.checked !== undefined);
+        const on = (text: string) => marks.some((n) => nodes(n).some((c) => c.t === text) && ctx.checked(n));
+        if (!on("Приймаю правила спільноти")) return setToast({ text: "Щоб приєднатися, прийміть правила спільноти" });
+        done.persona = on("Олена Коваль");
+        delete done.left;
+        // «Назад» не повертає в перегляд з кнопкою вступу
+        while (/^(SPC-(42|43|44|84)|MSG-55)$/.test(trail.at(-1) ?? "")) trail.pop();
+      }
       if (l.to === "more") {
         // кнопка «…» відкриває меню свого рядка
         const own = nodes(screen).find((n) => n.l === l)!;
