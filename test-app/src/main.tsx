@@ -179,6 +179,10 @@ function App() {
       const from = screenOf();
       // учасник із пошуку потрапляє в спільноту, колишній — у перегляд
       if (from === "SPC-51" && to === "SPC-42" && !done.left) return go("SPC-41");
+      // заблокованій людині нічого не надсилається (REQ-OWN-003)
+      if (done.blocked && to === "done:Переслано>MSG-02") return setToast({ text: "Не переслано: співрозмовника заблоковано" });
+      // у «Збереженому» немає співрозмовника
+      if (to === "MSG-46" && trail.at(-1) === "CHL-18") return go("confirm:Видалити зі «Збереженого»?|Видалити|done:Видалено>CHL-18");
       effect(done, to);
       // запрошення з нового простору не переносить у старий
       if (idAt(to) === "SPC-03" && trail.includes("SPC-87")) return go("done:Запрошення надіслано>SPC-87");

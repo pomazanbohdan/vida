@@ -24,13 +24,14 @@ export function effect(done: Done, to: string) {
 /** екрани учасника спільноти */
 const MEMBER = /^(SPC-(4[156789]|5[03-9]|6[0-24-7]|8[2356])|CHN-20|FRM-22|MSG-54|WEB-11)$/;
 /** екрани проєкту, де його змінюють */
-const PROJECT = /^TASK-(0[689]|10|17|4[2-46-9]|45|5[0-4789]|6[0-2]|6[67]|70|74|79)$/;
+const PROJECT = /^TASK-(0[689]|10|17|4[2-46-9]|45|5[0-4789]|6[0-2]|6[67]|70|74|79|18|21)$/;
 
 export function redirect(done: Done, id: string): string {
   if (done.left && MEMBER.test(id) && !(done.subscribed && id === "CHN-20")) return "SPC-42";
   if (done.archived && PROJECT.test(id)) return "TASK-64";
+  if (done.archived && id === "NOTE-26") return "NOTE-56";
+  if (done.chatGone && !done.blocked && id === "MSG-02") return "CHL-28";
   if (done.blocked && /^MSG-(02|19|52)$/.test(id)) return "INF-11";
-  if (done.chatGone && id === "MSG-02") return "CHL-28";
   if (done.noWork && id === "NAV-28") return "NAV-03";
   return id;
 }
@@ -43,7 +44,8 @@ export function prune(done: Done, screen: Node & { id: string }): Node {
   const gone = (n: Node) =>
     (done.left && ((!done.subscribed && row(n, "Оголошення Rust UA")) || n.l?.t === "Rail Rust" || n.t === "RU")) ||
     (done.chatGone && /^CHL-(01|28)$/.test(screen.id) && row(n, "Андрій Бондар")) ||
-    (done.noWork && row(n, "Олена К."));
+    (done.noWork && row(n, "Олена К.")) ||
+    (done.blocked && screen.id === "INF-01" && row(n, "Заблокувати"));
   const clean = (n: Node): Node => ({
     ...n,
     ...(done.persona && !done.left && n.t === "olenka_dev" ? { t: "Олена Коваль" } : {}),
@@ -56,5 +58,5 @@ export function prune(done: Done, screen: Node & { id: string }): Node {
 export const locked = (done: Done, screen: Node & { id: string }) => {
   const team = (n: Node): boolean =>
     (n.r[1] < 140 && /Команда «Маяк»$/.test(n.t ?? "")) || !!n.ch?.some(team);
-  return !!done.locked && !/^SPC-(77|79)$/.test(screen.id) && (/^NAV-(0[6-9]|17)$/.test(screen.id) || team(screen));
+  return !!done.locked && !/^SPC-(77|79)$/.test(screen.id) && (/^(NAV-(0[6-9]|17)|TASK-92)$/.test(screen.id) || team(screen));
 };
