@@ -12,6 +12,7 @@ const EFFECTS: [string, string, boolean][] = [
   ["done:Проєкт повернено", "archived", false],
   ["undo:Заблоковано", "blocked", true],
   ["done:Розблоковано", "blocked", false],
+  ["undo:Розблоковано", "blocked", false],
   ["done:Чат видалено", "chatGone", true],
   ["done:Акаунт прибрано", "noWork", true],
 ];
@@ -30,7 +31,8 @@ export function redirect(done: Done, id: string): string {
   if (done.left && MEMBER.test(id) && !(done.subscribed && id === "CHN-20")) return "SPC-42";
   if (done.archived && PROJECT.test(id)) return "TASK-64";
   if (done.archived && id === "NOTE-26") return "NOTE-56";
-  if (done.chatGone && !done.blocked && id === "MSG-02") return "CHL-28";
+  // видалена розмова не повертається, заблокована теж
+  if (done.chatGone && /^(MSG-(02|19|52)|INF-(01|11))$/.test(id)) return "CHL-28";
   if (done.blocked && /^(MSG-(02|19|52)|CALL-(0[234]|23))$/.test(id)) return "INF-11";
   if (done.noWork && id === "NAV-28") return "NAV-03";
   return id;
@@ -45,13 +47,23 @@ export function prune(done: Done, screen: Node & { id: string }): Node {
     (done.left && ((!done.subscribed && row(n, "Оголошення Rust UA")) || n.l?.t === "Rail Rust" || n.t === "RU")) ||
     (done.chatGone && /^CHL-(01|28)$/.test(screen.id) && row(n, "Андрій Бондар")) ||
     (done.noWork && row(n, "Олена К.")) ||
+    (done.archived && screen.id === "TASK-01" && row(n, "Літній фестиваль")) ||
     (done.blocked && screen.id === "INF-01" && row(n, "Заблокувати"));
   const clean = (n: Node): Node => ({
     ...n,
     ...(done.persona && !done.left && n.t === "olenka_dev" ? { t: "Олена Коваль" } : {}),
+    ...(done.blocked && screen.id === "SET-12" && n.t === "Петро Сич" ? { t: "Андрій Бондар" } : {}),
+    ...(done.blocked && screen.id === "SET-12" && n.t === "ПС" ? { t: "АБ" } : {}),
     ...(n.ch ? { ch: n.ch.filter((c) => !gone(c)).map(clean) } : {}),
   });
   return clean(screen);
+}
+
+/** Дії, що надсилають щось саме співрозмовнику: заблокованому й видаленому не надсилаємо (REQ-OWN-003). */
+export function refused(done: Done, screen: string, row: Node, to: string): string | null {
+  if (!/^(ACT-07|CON-28|CON-30)$/.test(screen) || !/^(done|confirm):/.test(to) || !has(row, "Андрій Бондар")) return null;
+  if (done.blocked) return "Не надіслано: співрозмовника заблоковано";
+  return done.chatGone ? "Нову розмову з Андрієм у демо не показано" : null;
 }
 
 /** Замок за годинником (REQ-OWN-007): спільні простори й спільна активність закриті. */

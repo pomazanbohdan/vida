@@ -7,7 +7,7 @@ import { rowMenu, View, type Ctx } from "./render.tsx";
 import type { Action } from "./behaviour.ts";
 import { home } from "./moves.ts";
 import { START, back, push, screenOf, settle, trail } from "./history.ts";
-import { effect, locked, prune, redirect, type Done } from "./state.ts";
+import { effect, locked, prune, redirect, refused, type Done } from "./state.ts";
 import { showTasks, withTasks } from "./tasks-ui.ts";
 import type { Link, Node, Screen } from "./types.ts";
 
@@ -175,8 +175,6 @@ function App() {
       const from = screenOf();
       // учасник із пошуку потрапляє в спільноту, колишній — у перегляд
       if (from === "SPC-51" && to === "SPC-42" && !done.left) return go("SPC-41");
-      // заблокованій людині нічого не надсилається (REQ-OWN-003)
-      if (done.blocked && to === "done:Переслано>MSG-02") return setToast({ text: "Не переслано: співрозмовника заблоковано" });
       // у «Збереженому» немає співрозмовника
       if (to === "MSG-46" && trail().at(-1) === "CHL-18") return go("confirm:Видалити зі «Збереженого»?|Видалити|done:Видалено>CHL-18");
       effect(done, to);
@@ -217,7 +215,12 @@ function App() {
           direction = "slide-back";
           back(steps);
         }
-        setToast({ text: text!, undo: kind === "undo" ? () => { delete done.blocked; go(from); } : undefined });
+        setToast({ text: text!, undo: kind === "undo" ? () => {
+          // скасовується лише сама дія: інші «Скасувати» блокування не чіпають
+          if (to.startsWith("undo:Заблоковано")) delete done.blocked;
+          if (to.startsWith("undo:Розблоковано")) done.blocked = true;
+          go(from);
+        } : undefined });
       } else if (kind === "set") {
         done[value] = true;
         if (value === "package") delete done.failed;
@@ -267,6 +270,8 @@ function App() {
   const ctx: Ctx = withTasks({
     screen: screen.id,
     follow: (l: Link) => {
+      const no = refused(done, screen.id, nodes(screen).find((n) => n.l === l)!, l.to);
+      if (no) return setToast({ text: no });
       if (screen.id === "SPC-43" && l.to.startsWith("done:Ви приєдналися")) {
         const marks = nodes(screen).filter((n) => n.checked !== undefined);
         const on = (text: string) => marks.some((n) => nodes(n).some((c) => c.t === text) && ctx.checked(n));
