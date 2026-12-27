@@ -1,0 +1,67 @@
+sources:
+  - {"file":"materials/specs/spec-vida-notes-knowledge/SPEC.md"}
+  - {"file":"materials/specs/spec-vida-notes-knowledge/notes-conformance-cases.md"}
+entries:
+  "fbc59c6fb1": "drop: службова примітка про статус рішень"   # **Decision-gated contract.** Release-1 Notes behavior is app
+  "7af3f618ac": "rule: NOTE-R01"   # A person needs notes that remain useful alone and become par
+  "6662b438b5": "rule: NOTE-R01"   # A note may be discussed, related to a task and shared narrow
+  "fd48e8f8eb": "drop: заголовок переліку можливостей"   # - **CAP-1**
+  "90f29235ba": "rule: NOTE-R01"   # - **intent:** A user can create and organize personal or sha
+  "aee718f074": "rule: NOTE-R01"   # - **success:** Each item is addressable in its owning contex
+  "e8fc2c72dd": "drop: заголовок переліку можливостей"   # - **CAP-2**
+  "fd056b53a4": "rule: NOTE-R02"   # - **intent:** A user can write rich text and attach or relat
+  "3d45907d45": "rule: NOTE-R02"   # - **success:** Formatting, ordered content and authorized fi
+  "6f9da6278f": "drop: заголовок переліку можливостей"   # - **CAP-3**
+  "f1c9637a54": "rule: NOTE-R03"   # - **intent:** Authorized collaborators can edit the same not
+  "ddaf958137": "rule: NOTE-R03"   # - **success:** Independent edits converge without loss; inco
+  "d029e3785e": "drop: заголовок переліку можливостей"   # - **CAP-4**
+  "c8f1627803": "rule: NOTE-R05"   # - **intent:** A Personal Space owner can share one note or s
+  "e70259465f": "rule: NOTE-R05"   # - **success:** The recipient sees only the granted content a
+  "e05b9ce7ba": "drop: заголовок переліку можливостей"   # - **CAP-5**
+  "c0a3bdb39a": "rule: NOTE-R06"   # - **intent:** A user can connect a note to a task, chat, for
+  "37c1e1f13d": "rule: NOTE-R06"   # - **success:** Explicit relations navigate only to readable 
+  "6b69cc7963": "drop: заголовок переліку можливостей"   # - **CAP-6**
+  "684a6af823": "rule: NOTE-R07"   # - **intent:** A user can inspect a note's history and restor
+  "b7569f5db2": "rule: NOTE-R07"   # - **success:** Restore creates a new durable change; earlier
+  "0480e273b5": "drop: заголовок переліку можливостей"   # - **CAP-7**
+  "0df8e4a185": "rule: NOTE-R08"   # - **intent:** A person captures and organizes short notes qu
+  "0efe88cddd": "rule: NOTE-R08; rule: NOTE-R09"   # - **success:** Notes show as cards in a grid or a list with 
+  "6178202f2e": "oq: 4"   # - **open:** Whether colour, pin and archive are per Persona 
+  "8f78420815": "rule: NOTE-R10"   # - A note lives in at most one folder; folders are not nested
+  "ed7b1c7929": "rule: NOTE-R10"   # - Deleting a folder keeps its notes without a folder.
+  "cf5b86aa2a": "rule: NOTE-R11"   # - A note shows «Згадано в»: notes, tasks and messages that l
+  "19ef519b23": "rule: NOTE-R11"   # - Objects the person may not open are not shown, not even as
+  "04cab3bf6a": "rule: NOTE-R12"   # - Bundled Notes/Knowledge is a schema-driven `AppInstance` i
+  "f7c7024759": "rule: NOTE-R13"   # - Offline read and permitted edit are Release-1 requirements
+  "b63d458f3b": "rule: NOTE-R14"   # - Note Resource, collaborative Document and Space identities
+  "707249baf2": "rule: NOTE-R14"   # - Current ACL governs content, history, search, attachments,
+  "35c53e5c47": "rule: NOTE-R04"   # - Live cursors/selections and fading change highlights are R
+  "feb904c2ba": "drop: поза обсягом Release 1"   # - Full Notion-style database views, formulas and complex tab
+  "07a068c29b": "rule: NOTE-R12"   # - A second, isolated knowledge store inside Project; silent 
+  "82e86a5c42": "oq: 1"   # - Selecting Loro, Automerge, Yrs or a Flutter editor without
+  "7d9153c8e2": "rule: NOTE-R03"   # On Android, iOS and Windows, two authorized Personas edit a 
+  "41eff2b3b1": "rule: NOTE-R03"   # Both can see one authorized result or an explicit user-relev
+  "46e75ca8be": "rule: NOTE-R05"   # A Guest invited to one personal note cannot infer another.
+  "73cc1a1e81": "drop: вступ і посилання на кейси"   # The [conformance cases](notes-conformance-cases.md) and exis
+  "a5002caf2c": "oq: 1"   # - Which CRDT engine and Flutter editor adapter pass the same
+  "ebe336bd6f": "oq: 2"   # - How is a shareable section represented and authorized, and
+  "95da831bfc": "oq: 3"   # - What exact mixed-version editing and schema migration cont
+  "e6e6b69e04": "rule: NOTE-R15"   # - A shared note can be discussed in its own comment thread, 
+  "79811bbc14": "drop: вступ і посилання на кейси"   # These scenarios trace the approved [Release-1 bundle](../../
+  "8045eccc4a": "drop: вступ і посилання на кейси"   # They supplement, not replace, [collaborative document F01–F1
+  "91426d6eaa": "drop: вступ і посилання на кейси"   # No CRDT/editor result is claimed here.
+  "0e4270e878": "case: NOTE-F01"   # | NOTE-F01 | Create a personal note and structured document;
+  "1708c5659e": "case: NOTE-F02"   # | NOTE-F02 | Activate Notes in Personal Space later than Mes
+  "c451582b5f": "case: NOTE-F03"   # | NOTE-F03 | Write rich text, reorder blocks, attach a File 
+  "a81802c6d8": "case: NOTE-F04"   # | NOTE-F04 | Two authorized peers edit different ranges offl
+  "580c714676": "case: NOTE-F05"   # | NOTE-F05 | Two authorized peers make incompatible overlapp
+  "1ed841c6b9": "case: NOTE-F06"   # | NOTE-F06 | Connected peers edit together. Live cursors/sel
+  "96b38c142a": "case: NOTE-F07"   # | NOTE-F07 | Share only one personal note or section with a 
+  "208e10565d": "case: NOTE-F08"   # | NOTE-F08 | Link a note to task, chat, forum topic and file
+  "91a3b2209f": "case: NOTE-F09"   # | NOTE-F09 | Search local synchronized notes across accessib
+  "335b907151": "case: NOTE-F10"   # | NOTE-F10 | Restore an older note revision. The restored co
+  "4719ed400b": "case: NOTE-F11"   # | NOTE-F11 | Apply an update with wrong Space/Resource/Docum
+  "72ea8096b1": "case: NOTE-F12"   # | NOTE-F12 | A client unable to safely write a newer Notes s
+  "e28957055b": "norm: docs/04-specifications/crdt-editor-conformance.md"   # - Run the existing editor fixture matrix F01–F14, including 
+  "40804b2220": "drop: службова примітка про статус рішень"   # - The approved product sources require composable Notes, sco
+  "f167da0dd9": "drop: поза обсягом Release 1"   # - Generic database views, formulas and complex tables are ex
