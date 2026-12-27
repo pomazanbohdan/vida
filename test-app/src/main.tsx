@@ -27,10 +27,23 @@ function variant(id: string): string {
     removed.clear();
     acted.clear();
   }
+  if (id === "ONB-02" || id === "ONB-05") delete done.inSpace;
   if (id === "ONB-04" && done.postponed && !done.confirmed) return "ONB-05";
   if (id === "NAV-01") return done.postponed && !done.confirmed ? "NAV-12" : id;
   if (id !== "RCV-01" && !(id === "RCV-04" && done.confirmed) && !(id === "RCV-02" && (done.package || done.failed))) return id;
   return done.confirmed ? "RCV-05" : done.package ? "RCV-04" : done.failed ? "RCV-06" : id;
+}
+/** Поза першим запуском відновлення не має лічильника кроків; до створення профілю немає імені в шапці. */
+function inContext(screen: Screen | null, fromStart: boolean): Screen | null {
+  if (!screen) return screen;
+  const recovery = done.inSpace && screen.id.startsWith("RCV-");
+  if (!recovery && !(fromStart && /^SET-(03|21)$/.test(screen.id))) return screen;
+  const clean = (n: Node): Node => ({
+    ...n,
+    ...(n.t === "Олена Коваль" ? { t: "Новий профіль" } : {}),
+    ...(n.ch ? { ch: n.ch.filter((c) => !(recovery && /^КРОК /.test(c.t ?? ""))).map(clean) } : {}),
+  });
+  return clean(screen) as Screen;
 }
 /** власна історія: «Назад» за прямим посиланням не виводить із демо */
 const trail: string[] = [];
@@ -115,7 +128,7 @@ function useFit(w: number, h: number) {
 function App() {
   const theme = usePalette();
   const [tick, setTick] = useState(0);
-  const screen = showTasks(useScreen(tick));
+  const screen = inContext(showTasks(useScreen(tick)), trail.includes(START));
   const fit = useFit(screen?.r[2] ?? 1, screen?.r[3] ?? 1);
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
@@ -154,6 +167,9 @@ function App() {
     (to: string) => {
       const [kind, value = ""] = to.split(/:(.*)/s);
       const from = screenOf();
+      if (to === "RCV-01" && /^(NAV-01|NAV-12|RCV-10)$/.test(from)) done.inSpace = true;
+      // відновлення, відкрите з простору, повертає в простір, а не в перший запуск
+      if (to === "ONB-04" && done.inSpace && from.startsWith("RCV-")) return go("done:Готово>NAV-01");
       if (to === "back") back();
       else if (kind === "toast") setToast({ text: value });
       else if (kind === "confirm") {

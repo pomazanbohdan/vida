@@ -120,6 +120,7 @@ await act("TASK-23", "відкладене збережено", `return String($
 await act("TASK-23", "швидке додавання", `q('main a[href="#TASK-29"]').click();await wait(500);const i=q('main input');i.focus();await type(i,'Купити воду');all('main a').find(a=>a.textContent.trim()==='Додати').click();await wait(600);return location.hash+'|'+${main}`, /^#TASK-23\|[\s\S]*Купити воду/);
 await act("TASK-23", "створене збережено", `return ${main}`, /Купити воду/);
 await view.evaluate(`localStorage.removeItem('vida:tasks')`);
+await act("NAV-12", "відновлення з простору — без кроків першого запуску", `q('main a[href="#RCV-01"]').click();await wait(400);const steps=/КРОК/.test(q('main').innerText);q('main a[href="#RCV-07"]').click();await wait(400);all('main a,main button').find(e=>(e.getAttribute('aria-label')||e.innerText).trim()==='Не зараз').click();await wait(600);return steps+','+location.hash`, /^false,#NAV-01$/);
 for (const id of shots) {
   // десктопні знімаються у вікні ноутбука
   const desk = proto[id]!.w > 430;
