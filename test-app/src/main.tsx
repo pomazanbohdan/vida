@@ -7,7 +7,7 @@ import { rowMenu, View, type Ctx } from "./render.tsx";
 import type { Action } from "./behaviour.ts";
 import { home, ownRoom } from "./moves.ts";
 import { START, back, push, screenOf, settle, trail } from "./history.ts";
-import { effect, frozen, locked, prune, redirect, refused, type Done } from "./state.ts";
+import { effect, frozen, locked, prune, redirect, refused, outside, type Done } from "./state.ts";
 import { showTasks, withTasks } from "./tasks-ui.ts";
 import type { Link, Node, Screen } from "./types.ts";
 
@@ -23,7 +23,8 @@ const sameScreen = (a: string, b: string) => VARIANTS.some((v) => v.includes(a) 
 let direction: "slide-next" | "slide-back" = "slide-next";
 function variant(id: string): string {
   if (id === "ONB-01" || id === "ONB-02") {
-    for (const k of Object.keys(done)) delete done[k];
+    // наслідки дій із правами (вихід, блок, архів) «Назад» до першого запуску не скасовує
+    for (const k of ["confirmed", "package", "failed", "postponed"]) delete done[k];
     flipped.clear();
     removed.clear();
     acted.clear();
@@ -102,6 +103,7 @@ function useScreen(tick: number) {
     void (load[shown.split("-")[0]!] ?? load.ONB!)()
       .then(async (m) => {
         let next = (m as { default: Screens }).default[shown] ?? null;
+        if (next && outside(done, next)) next = (await load.CHL!()).default["CHL-01"] ?? null;
         if (next && locked(done, next)) next = (await load.SPC!()).default["SPC-77"] ?? null;
         if (live) setScreen(next);
       })
@@ -169,6 +171,8 @@ function App() {
     shown.current = screen.id;
   }, [screen]);
 
+  /** текст натиснутого елемента: кому саме адресована дія */
+  const pressed = useRef("");
   const go = useCallback(
     (to: string) => {
       const [kind, value = ""] = to.split(/:(.*)/s);
@@ -179,11 +183,13 @@ function App() {
       const own = /^MSG-2[34]$/.test(to) ? ownRoom([...trail(), from]) : undefined;
       if (own === "CHL-18") return go("done:Файл надіслано>CHL-18");
       if (own)
-        return setToast({ text: to === "MSG-24" ? "Не надіслано: ви не власник файла, доступ може дати власник" : "Не надіслано: одержувач не має доступу до файла" });
+        return go(to === "MSG-24"
+          ? `confirm:Ви не власник файла? Співрозмовник не побачить його, доки власник не дасть доступ.|Надіслати без доступу|done:Надіслано без доступу>${own}`
+          : `confirm:Дати доступ співрозмовнику? Без доступу файл не відкриється. Лише читання.|Дати доступ і надіслати|done:Доступ дано, файл надіслано>${own}`);
       // у «Збереженому» немає співрозмовника
       if (to === "MSG-46" && trail().at(-1) === "CHL-18") return go("confirm:Видалити зі «Збереженого»?|Видалити|done:Видалено>CHL-18");
       const was = done.blocked;
-      effect(done, to);
+      effect(done, from, to, !pressed.current || pressed.current.includes("Андрій Бондар"));
       // запрошення з нового простору не переносить у старий
       if (idAt(to) === "SPC-03" && trail().includes("SPC-87")) return go("done:Запрошення надіслано>SPC-87");
       if (from === "SPC-44" && to.startsWith("done:")) done.subscribed = true;
@@ -275,6 +281,14 @@ function App() {
   const ctx: Ctx = withTasks({
     screen: screen.id,
     follow: (l: Link) => {
+      const words = (n: Node): string => [n.t ?? "", ...(n.ch?.map(words) ?? [])].join(" ");
+      const hit = nodes(screen).find((n) => n.l === l);
+      pressed.current = hit ? words(hit) : "";
+      // знятий перед поширенням файл отримувач не бачить
+      if (screen.id === "NOTE-22" && l.to === "NOTE-23") {
+        const file = nodes(screen).find((n) => n.checked !== undefined && words(n).includes("plan-yard.pdf"));
+        done.noYard = !!file && !ctx.checked(file);
+      }
       const no = refused(done, screen.id, nodes(screen).find((n) => n.l === l)!, l.to);
       if (no) return setToast({ text: no });
       if (screen.id === "SPC-43" && l.to.startsWith("done:Ви приєдналися")) {

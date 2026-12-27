@@ -4,21 +4,25 @@ import type { Node } from "./types.ts";
 
 export type Done = Record<string, boolean>;
 
-/** дія з nav.yaml → прапорець і його значення */
-const EFFECTS: [string, string, boolean][] = [
-  ["done:Ви вийшли зі спільноти", "left", true],
-  ["done:Спільноту видалено", "left", true],
-  ["done:Проєкт в архіві", "archived", true],
-  ["done:Проєкт повернено", "archived", false],
-  ["undo:Заблоковано", "blocked", true],
-  ["done:Розблоковано", "blocked", false],
-  ["undo:Розблоковано", "blocked", false],
-  ["done:Чат видалено", "chatGone", true],
-  ["done:Акаунт прибрано", "noWork", true],
+/** екран + дія з nav.yaml → прапорець і його значення. Екран обовʼязковий: та сама
+ *  дія в іншому місці стосується іншої людини чи речі. */
+const EFFECTS: [RegExp, string, string, boolean][] = [
+  [/^SPC-48$/, "done:Ви вийшли зі спільноти", "left", true],
+  [/^SPC-53$/, "done:Спільноту видалено", "left", true],
+  [/^TASK-62$/, "done:Проєкт в архіві", "archived", true],
+  [/^TASK-64$/, "done:Проєкт повернено", "archived", false],
+  [/^INF-01$/, "undo:Заблоковано", "blocked", true],
+  [/^INF-11$/, "done:Розблоковано", "blocked", false],
+  [/^SET-12$/, "undo:Розблоковано", "blocked", false],
+  [/^MSG-47$/, "done:Чат видалено", "chatGone", true],
+  [/^INF-02$/, "done:Ви вийшли з групи", "leftGroup", true],
+  [/^NOTE-35$/, "done:Доступ відкликано", "revoked", true],
+  [/^NAV-13$|^SPC-27$|^SET-/, "done:Акаунт прибрано", "noWork", true],
 ];
-export function effect(done: Done, to: string) {
-  for (const [action, flag, value] of EFFECTS)
-    if (to.startsWith(action)) done[flag] = value;
+/** label — підпис натиснутого рядка: у «Заблоковані» є й інші люди */
+export function effect(done: Done, screen: string, to: string, label = true) {
+  for (const [at, action, flag, value] of EFFECTS)
+    if (at.test(screen) && to.startsWith(action) && (screen !== "SET-12" || label)) done[flag] = value;
   // вихід прибирає й підписки, оформлені раніше (REQ-COMM-010)
   if (/^done:(Ви вийшли зі спільноти|Спільноту видалено)/.test(to))
     for (const k of ["persona", "inRoom", "subscribed"]) delete done[k];
@@ -30,12 +34,15 @@ const MEMBER = /^(SPC-(4[156789]|5[03-9]|6[0-24-7]|8[2356])|CHN-20|FRM-22|MSG-54
 const PROJECT = /^TASK-(0[689]|10|17|4[2-46-9]|45|5[0-4789]|6[0-2]|6[67]|5[56]|70|74|79|18|21)$/;
 
 export function redirect(done: Done, id: string): string {
+  // екран архіву означає архів, хоч би звідки його відкрили (PRJ-R14)
+  if (id === "TASK-64") done.archived = true;
   if (done.left && MEMBER.test(id) && !(done.subscribed && id === "CHN-20")) return "SPC-42";
   if (done.archived && PROJECT.test(id)) return "TASK-64";
-  if (done.archived && id === "NOTE-26") return "NOTE-56";
+  if (done.archived && /^NOTE-(11|16|25|26)$/.test(id)) return "NOTE-56";
   // видалена розмова не повертається, заблокована теж
-  if (done.chatGone && /^(MSG-(02|19|52)|INF-(01|11))$/.test(id)) return "CHL-28";
-  if (done.blocked && /^(MSG-(02|19|20|52)|CALL-(0[234]|23))$/.test(id)) return "INF-11";
+  const call = /^CALL-(0[234]|1[028]|23)$/.test(id);
+  if (done.chatGone && (call || /^(MSG-(02|19|52)|INF-(01|11))$/.test(id))) return "CHL-28";
+  if (done.blocked && (call || /^MSG-(02|19|20|52)$/.test(id))) return "INF-11";
   if (done.noWork && id === "NAV-28") return "NAV-03";
   return id;
 }
@@ -50,7 +57,10 @@ export function prune(done: Done, screen: Node & { id: string }): Node {
     (done.chatGone && /^CHL-(0[12]|17|26|28)$/.test(screen.id) && row(n, "Андрій Бондар")) ||
     (done.noWork && row(n, "Олена К.")) ||
     (done.archived && screen.id === "TASK-01" && row(n, "Літній фестиваль")) ||
-    (done.blocked && screen.id === "INF-01" && row(n, "Заблокувати"));
+    (done.blocked && screen.id === "INF-01" && row(n, "Заблокувати")) ||
+    (done.leftGroup && /^CHL-/.test(screen.id) && (row(n, "Дизайн") || row(n, "Дизайн · чат"))) ||
+    (done.revoked && /^NOTE-3[1-4]$/.test(screen.id) && row(n, "Ірина Гнатюк")) ||
+    (done.noYard && screen.id === "NOTE-23" && row(n, "plan-yard.pdf"));
   const clean = (n: Node): Node => ({
     ...n,
     ...(done.persona && !done.left && n.t === "olenka_dev" ? { t: "Олена Коваль" } : {}),
@@ -59,6 +69,12 @@ export function prune(done: Done, screen: Node & { id: string }): Node {
     ...(n.ch ? { ch: n.ch.filter((c) => !gone(c)).map(clean) } : {}),
   });
   return clean(screen);
+}
+
+/** Після виходу з групи її екрани недоступні. */
+export function outside(done: Done, screen: Node): boolean {
+  const group = (n: Node): boolean => (n.r[1] < 140 && n.t === "Дизайн") || !!n.ch?.some(group);
+  return !!done.leftGroup && group(screen);
 }
 
 /** Дії, що надсилають щось саме співрозмовнику: заблокованому й видаленому не надсилаємо (REQ-OWN-003). */

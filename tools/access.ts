@@ -24,7 +24,7 @@ interface Node {
   ch?: Node[];
 }
 /** Скільки екранів без простору проходимо: аркуш чи меню та крок за ним. */
-const DEPTH = 6;
+const DEPTH = 99;
 /** Шапка: тексти вище цієї межі. */
 const HEADER = 140;
 
@@ -81,7 +81,7 @@ export function check(
     // через екрани без простору в шапці йдемо далі, доки не впізнаємо простір
     const seen = new Set([from]);
     const todo = [[from]];
-    for (let path = todo.pop(); path; path = todo.pop()) {
+    for (let path = todo.shift(); path; path = todo.shift()) {
       const at = path.at(-1)!;
       for (const { target } of next(at)) {
         if (switches(`${at}>${target}`) || home(path, target) !== target || seen.has(target)) continue;
