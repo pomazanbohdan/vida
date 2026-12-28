@@ -17,6 +17,11 @@ test("кожен дефект із таблиці гейта видно", () => 
   expect(bad({ "a.b": { ...ok, source: "000000" } })).toContain("застарілий");
   expect(() => parse(".input {$n :integer}\n.match $n\none {{x}}")).toThrow("немає варіанта *");
 });
+test("простий рядок замість множини провалює", () => {
+  const msg = ".input {$n :integer}\n.match $n\none {{{$n} file}}\n* {{{$n} files}}";
+  const uk = { k: { text: "{$n} файл", source: hash(msg) } };
+  expect(check({ en: { k: { text: msg } }, uk }, "en").join()).toContain("немає множини");
+});
 test("відсутня форма множини провалює", () => {
   const msg = ".input {$n :integer}\n.match $n\none {{{$n} файл}}\n* {{{$n} файлу}}";
   expect(check({ en: { k: { text: msg } }, uk: { k: { text: msg, source: hash(msg) } } }, "en").join()).toContain("few");

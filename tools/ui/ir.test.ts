@@ -21,6 +21,14 @@ test("невідома ціль і невідомий компонент зуп�
   expect(() => action("fly:away", sheets, known)).toThrow("невідома дія");
   expect(() => screenIr(screen([box({ set: "Нове" })]), { fig: {} }, sheets, known)).toThrow("не описаний");
 });
+test("стан перемикача, аргумент дії й місце накладеного вузла не губляться", () => {
+  const react = (a: string) => box({ l: { to: "back", k: "button", a } });
+  const ir = screenIr(screen([box({ role: "switch", checked: true }), react("👍"), react("❤️"), box({ abs: true })]), { fig: {} }, sheets, known);
+  const [toggle, up, heart, abs] = ir.children!;
+  expect([toggle?.role, toggle?.checked]).toEqual(["switch", true]);
+  expect([up?.source?.arg, heart?.source?.arg]).toEqual(["👍", "❤️"]);
+  expect(abs?.rect).toEqual([0, 0, 1, 1]);
+});
 test("однакові сусіди мають різні стабільні ID", () => {
   const ir = screenIr(screen([box({}), box({})]), { fig: {} }, sheets, known);
   expect(ir.children!.map((c) => c.id)).toEqual(["AAA-01/Frame", "AAA-01/Frame[1]"]);

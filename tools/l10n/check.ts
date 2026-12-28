@@ -40,6 +40,7 @@ export function check(catalogs: Record<string, Catalog>, base: string): string[]
       try {
         const own = parse(m.text);
         if (own.args.join() !== parse(from.text).args.join()) problems.push(`${tag}: інші аргументи ${key}`);
+        if (parse(from.text).variants.length && !own.variants.length) problems.push(`${tag}: немає множини у ${key}`);
         if (own.variants.length) {
           // «*» покриває останню категорію мови
           for (const c of new Intl.PluralRules(tag).resolvedOptions().pluralCategories)

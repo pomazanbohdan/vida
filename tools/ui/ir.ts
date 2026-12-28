@@ -2,7 +2,7 @@
 import { join } from "node:path";
 import { ROOT } from "../lib.ts";
 import { catalogs } from "../l10n/check.ts";
-import type { Node, Screen } from "../../test-app/src/types.ts";
+import type { Link, Node, Screen } from "../../test-app/src/types.ts";
 
 export type Action =
   | { type: "navigate" | "sheet"; to: string }
@@ -21,6 +21,13 @@ export interface IrNode {
   text?: { key: string } | { raw: string };
   icon?: string;
   action?: Action;
+  /** звідки натиск і що саме ним передано: вид зони, підпис дії, значення, номер перемикача */
+  source?: { kind: string; arg?: string; value?: string; toggle?: number };
+  /** перемикач, прапорець чи радіо та його початковий стан */
+  role?: string;
+  checked?: boolean;
+  /** [x, y, ширина, висота] там, де розкладка не задає місце сама */
+  rect?: number[];
   label?: string;
   style?: Record<string, unknown>;
   children?: IrNode[];
@@ -68,6 +75,13 @@ export function action(to: string, sheets: Set<string>, known: Set<string>): Act
 
 const STYLE = ["sh", "sv", "d", "g", "p", "jc", "ai", "abs", "o", "bg", "c", "bd", "rad", "round", "fs", "fw", "ta"] as const;
 
+export const origin = (l: Link) => ({
+  kind: l.k,
+  ...(l.a === undefined ? {} : { arg: l.a }),
+  ...(l.v === undefined ? {} : { value: l.v }),
+  ...(l.t === undefined ? {} : { toggle: l.t }),
+});
+
 export function screenIr(
   screen: Screen,
   registry: Registry,
@@ -75,7 +89,7 @@ export function screenIr(
   known: Set<string>,
   key: (text: string) => string | undefined = () => undefined,
 ): IrNode {
-  const visit = (n: Node, id: string): IrNode => {
+  const visit = (n: Node, id: string, parent?: Node): IrNode => {
     const entry = n.set ? registry.fig[n.set] : undefined;
     if (n.set && !entry) throw new Error(`${screen.id}: компонент «${n.set}» не описаний у spec/ui/components.yaml`);
     const style = Object.fromEntries(STYLE.filter((k) => n[k] !== undefined).map((k) => [k, n[k]]));
@@ -86,13 +100,18 @@ export function screenIr(
       ...(entry?.state ? { state: entry.state } : {}),
       ...(n.i ? { icon: n.i } : {}),
       ...(n.label ? { label: n.label } : {}),
+      ...(n.role ? { role: n.role, checked: n.checked ?? false } : {}),
+      ...(n.abs || (parent && !parent.d) ? { rect: n.r } : {}),
       ...(Object.keys(style).length ? { style } : {}),
     };
     if (n.t !== undefined) {
       const found = key(n.t);
       out.text = found ? { key: found } : { raw: n.t };
     }
-    if (n.l) out.action = action(n.l.to, sheets, known);
+    if (n.l) {
+      out.action = action(n.l.to, sheets, known);
+      out.source = origin(n.l);
+    }
     if (n.ch) {
       // однакові назви сусідів розрізняє номер
       const seen = new Map<string, number>();
@@ -100,7 +119,7 @@ export function screenIr(
         const name = c.t === undefined ? c.n : "text";
         const at = seen.get(name) ?? 0;
         seen.set(name, at + 1);
-        return visit(c, `${id}/${name}${at ? `[${at}]` : ""}`);
+        return visit(c, `${id}/${name}${at ? `[${at}]` : ""}`, n);
       });
     }
     return out;
@@ -161,7 +180,10 @@ if (import.meta.main) {
     title: s.name.slice(s.id.length + 1),
     overlay: sheets.has(s.id) ? "sheet" : undefined,
     root: screenIr(s, registry, sheets, known, key),
-    hotspots: s.hot.map((h) => ({ rect: h.r, action: action(h.to, sheets, known) })),
+    hotspots: s.hot.map((h) => ({ rect: h.r, action: action(h.to, sheets, known), source: origin(h) })),
+    // різновиди того самого екрана та висота тла аркуша, дотик по якому його закриває
+    states: s.states.map(([id]) => id),
+    backdrop: s.backdrop,
   }));
   await Bun.write(join(ROOT, "build/ui/ir.json"), JSON.stringify(ir));
   const tokens = await yaml<Scale>("spec/ui/tokens.yaml");
