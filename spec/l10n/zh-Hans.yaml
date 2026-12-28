@@ -303,3 +303,82 @@ set.set41.you_are_responsible_for_the: {text: "你需对分享的内容负责。
 set.set41.the_full_text_and_responsible: {text: "完整条款和负责方将在公开发布前确定。", source: "34b0e5", state: machine}
 set.set01.space_named: {text: "“{$name}”空间", source: "3854f6", state: machine}
 set.set13.new_permissions_for: {text: "“{$app}”的新权限", source: "0fde0c", state: machine}
+chat.chl06.mark_all_as_read: {text: "全部标为已读", source: "1b8316", state: machine}
+chat.chl06.select_chats: {text: "选择聊天", source: "3378fe", state: machine}
+chat.chl07.my_chats_and_channels: {text: "我的聊天和频道", source: "c4339c", state: machine}
+chat.chl07.public_channels_relays: {text: "公开频道 · 中继", source: "f97dea", state: machine}
+chat.chl07.public_channels_your_contacts: {text: "公开频道 · 你的联系人", source: "f4d932", state: machine}
+chat.chl07.more: {text: "更多", source: "2c624e", state: machine}
+chat.chl07.add_by_qr_or_link: {text: "通过二维码或链接添加", source: "37a417", state: machine}
+chat.chl07.a_channel_that_search_doesn: {text: "搜索不到的频道", source: "95b48c", state: machine}
+chat.chl07.2_connected: {text: "已连接 2 个", source: "e86309", state: machine}
+chat.chl08.relays_unavailable_searching_this_device: {text: "中继不可用：仅在本设备上搜索。", source: "cfa151", state: machine}
+chat.chl09.add_directly: {text: "直接添加", source: "202539", state: machine}
+chat.chl09.scan_qr: {text: "扫描二维码", source: "fd35ed", state: machine}
+chat.chl09.open_a_file_with_a: {text: "打开含二维码的文件", source: "9f0006", state: machine}
+chat.chl09.paste_link: {text: "粘贴链接", source: "035922", state: machine}
+chat.chl10.standard: {text: "默认", source: "dbee5d", state: machine}
+chat.chl10.my_folders: {text: "我的文件夹", source: "0bf04a", state: machine}
+chat.chl10.2_chats_shared: {text: "2 个聊天 · 已分享", source: "a2c433", state: machine}
+chat.chl10.2_chats: {text: "2 个聊天", source: "917cc8", state: machine}
+chat.chl10.suggested: {text: "推荐", source: "6e9893", state: machine}
+chat.chl10.unread: {text: "未读", source: "07b032", state: machine}
+chat.chl10.reorder: {text: "调整顺序", source: "33d997", state: machine}
+chat.chl11.folder: {text: "文件夹", source: "30baa2", state: machine}
+chat.chl11.include: {text: "包含", source: "1f05e1", state: machine}
+chat.chl11.add_chats: {text: "添加聊天", source: "6ca318", state: machine}
+chat.chl11.direct_chats: {text: "私聊", source: "39b113", state: machine}
+chat.chl11.exclude: {text: "排除", source: "9cb33c", state: machine}
+chat.chl11.muted: {text: "静音", source: "b9e78c", state: machine}
+chat.chl11.read: {text: "已读", source: "852b43", state: machine}
+chat.chl11.archived: {text: "已归档", source: "eddc81", state: machine}
+chat.chl11.share_folder: {text: "分享文件夹", source: "687c04", state: machine}
+chat.chl12.chat_name: {text: "聊天名称", source: "b681d5", state: machine}
+chat.chl12.others: {text: "其他", source: "dee988", state: machine}
+chat.chl13.folder_order: {text: "文件夹顺序", source: "3bc031", state: machine}
+chat.chl13.drag_to_reorder: {text: "拖动以调整", source: "e7541f", state: machine}
+chat.chl13.always_first: {text: "始终排在首位", source: "2859a9", state: machine}
+chat.chl14.read_all: {text: "全部已读", source: "d14d59", state: machine}
+chat.chl14.edit_folder: {text: "编辑文件夹", source: "ac0ef1", state: machine}
+chat.chl15.add_to_folder: {text: "添加到文件夹", source: "bfad96", state: machine}
+chat.chl16.work_public_groups_and_channels: {text: "工作 · 仅公开群组和频道", source: "287e3d", state: machine}
+chat.chl16.link: {text: "链接", source: "d05170", state: machine}
+chat.chl16.copy_link: {text: "复制链接", source: "2f84ee", state: machine}
+chat.chl16.save_qr_to_a_file: {text: "将二维码保存为文件", source: "7c4014", state: machine}
+chat.chl18.only_for_you_on_all: {text: "仅你可见 · 同步到你的所有设备", source: "81f578", state: machine}
+chat.chl19.new_conversation: {text: "新建会话", source: "7f031b", state: machine}
+chat.chl19.group: {text: "群组", source: "171a06", state: machine}
+chat.chl19.choose_members: {text: "选择成员", source: "c19863", state: machine}
+chat.chl19.forum_topic: {text: "论坛话题", source: "37bef2", state: machine}
+chat.chl19.a_long_discussion_in_a: {text: "群内的长讨论", source: "06db5b", state: machine}
+chat.chl19.public_by_default: {text: "默认公开", source: "a1146e", state: machine}
+chat.chl20.add_people: {text: "添加人员", source: "b9c735", state: machine}
+chat.chl21.new_group: {text: "新建群组", source: "f9850c", state: machine}
+chat.chl21.topics: {text: "话题", source: "07e4f9", state: machine}
+chat.chl21.separate_chats_by_category: {text: "按类别分开的聊天", source: "fd9917", state: machine}
+chat.chl21.forum: {text: "论坛", source: "cf1d2c", state: machine}
+chat.chl21.sections_topics_and_posts: {text: "版块、话题和帖子", source: "a3806b", state: machine}
+chat.chl21.from_the_space: {text: "来自空间", source: "05b58b", state: machine}
+chat.chl21.create_group: {text: "创建群组", source: "5a0b1c", state: machine}
+chat.chl22.new_channel: {text: "新建频道", source: "23972c", state: machine}
+chat.chl22.public: {text: "公开", source: "dc5eb7", state: machine}
+chat.chl22.anyone_with_the_link_can: {text: "有链接的任何人都可阅读和订阅", source: "480105", state: machine}
+chat.chl22.private: {text: "私有", source: "237dfa", state: machine}
+chat.chl22.only_invited_space_members: {text: "仅限受邀的空间成员", source: "105b83", state: machine}
+chat.chl22.linked_chat_and_comments: {text: "关联聊天和评论", source: "f728c5", state: machine}
+chat.chl22.create_channel: {text: "创建频道", source: "715cda", state: machine}
+chat.chl23.add_channel: {text: "添加频道", source: "901e48", state: machine}
+chat.chl23.qr_file_or_link: {text: "二维码、文件或链接", source: "590ff7", state: machine}
+chat.chl24.scan_a_qr_code: {text: "请扫描二维码", source: "8b2858", state: machine}
+chat.chl24.channel_qr: {text: "频道二维码", source: "e1204d", state: machine}
+chat.chl25.channel_not_opened: {text: "未能打开频道", source: "b66960", state: machine}
+chat.chl25.the_qr_or_link_has: {text: "二维码或链接中没有频道，或频道不可用。", source: "555919", state: machine}
+chat.chl28.subscribed_to_a_community_channel: {text: "已订阅社区频道", source: "a6f623", state: machine}
+chat.chl29.personal: {text: "个人", source: "40f073", state: machine}
+chat.chl30.new_folder: {text: "新建文件夹", source: "a71199", state: machine}
+chat.chl12.folder: {text: "文件夹“{$name}”", source: "e6e0a2", state: machine}
+chat.chl12.selected: {text: "已选 · {$n}", source: "54c9c1", state: machine}
+chat.chl20.selected: {text: "已选：{$n}", source: "fe2a9a", state: machine}
+chat.saved_messages: {text: "已保存", source: "c0ae8f", state: machine}
+date.yesterday: {text: "昨天", source: "1aa96b", state: machine}
+chat.chl07.you_subscribe: {text: "已订阅 · “{$q}”", source: "fb6af5", state: machine}

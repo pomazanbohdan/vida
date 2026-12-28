@@ -303,3 +303,82 @@ set.set41.you_are_responsible_for_the: {text: "Eres responsable del contenido qu
 set.set41.the_full_text_and_responsible: {text: "El texto completo y el responsable se definirán antes del lanzamiento público.", source: "34b0e5", state: machine}
 set.set01.space_named: {text: "ESPACIO «{$name}»", source: "3854f6", state: machine}
 set.set13.new_permissions_for: {text: "Nuevos permisos de «{$app}»", source: "0fde0c", state: machine}
+chat.chl06.mark_all_as_read: {text: "Marcar todo como leído", source: "1b8316", state: machine}
+chat.chl06.select_chats: {text: "Seleccionar chats", source: "3378fe", state: machine}
+chat.chl07.my_chats_and_channels: {text: "MIS CHATS Y CANALES", source: "c4339c", state: machine}
+chat.chl07.public_channels_relays: {text: "CANALES PÚBLICOS · RELÉS", source: "f97dea", state: machine}
+chat.chl07.public_channels_your_contacts: {text: "CANALES PÚBLICOS · TUS CONTACTOS", source: "f4d932", state: machine}
+chat.chl07.more: {text: "MÁS", source: "2c624e", state: machine}
+chat.chl07.add_by_qr_or_link: {text: "Añadir por QR o enlace", source: "37a417", state: machine}
+chat.chl07.a_channel_that_search_doesn: {text: "Un canal que no aparece en la búsqueda", source: "95b48c", state: machine}
+chat.chl07.2_connected: {text: "2 conectados", source: "e86309", state: machine}
+chat.chl08.relays_unavailable_searching_this_device: {text: "Relés no disponibles: se busca solo en el dispositivo.", source: "cfa151", state: machine}
+chat.chl09.add_directly: {text: "AÑADIR DIRECTAMENTE", source: "202539", state: machine}
+chat.chl09.scan_qr: {text: "Escanear QR", source: "fd35ed", state: machine}
+chat.chl09.open_a_file_with_a: {text: "Abrir archivo con QR", source: "9f0006", state: machine}
+chat.chl09.paste_link: {text: "Pegar enlace", source: "035922", state: machine}
+chat.chl10.standard: {text: "ESTÁNDAR", source: "dbee5d", state: machine}
+chat.chl10.my_folders: {text: "MIS CARPETAS", source: "0bf04a", state: machine}
+chat.chl10.2_chats_shared: {text: "2 chats · compartida", source: "a2c433", state: machine}
+chat.chl10.2_chats: {text: "2 chats", source: "917cc8", state: machine}
+chat.chl10.suggested: {text: "SUGERIDAS", source: "6e9893", state: machine}
+chat.chl10.unread: {text: "No leídos", source: "07b032", state: machine}
+chat.chl10.reorder: {text: "Cambiar orden", source: "33d997", state: machine}
+chat.chl11.folder: {text: "Carpeta", source: "30baa2", state: machine}
+chat.chl11.include: {text: "INCLUIR", source: "1f05e1", state: machine}
+chat.chl11.add_chats: {text: "Añadir chats", source: "6ca318", state: machine}
+chat.chl11.direct_chats: {text: "Chats directos", source: "39b113", state: machine}
+chat.chl11.exclude: {text: "EXCLUIR", source: "9cb33c", state: machine}
+chat.chl11.muted: {text: "Silenciados", source: "b9e78c", state: machine}
+chat.chl11.read: {text: "Leídos", source: "852b43", state: machine}
+chat.chl11.archived: {text: "Archivados", source: "eddc81", state: machine}
+chat.chl11.share_folder: {text: "Compartir carpeta", source: "687c04", state: machine}
+chat.chl12.chat_name: {text: "Nombre del chat", source: "b681d5", state: machine}
+chat.chl12.others: {text: "OTROS", source: "dee988", state: machine}
+chat.chl13.folder_order: {text: "Orden de carpetas", source: "3bc031", state: machine}
+chat.chl13.drag_to_reorder: {text: "Arrastra para cambiar", source: "e7541f", state: machine}
+chat.chl13.always_first: {text: "Siempre primera", source: "2859a9", state: machine}
+chat.chl14.read_all: {text: "Leer todo", source: "d14d59", state: machine}
+chat.chl14.edit_folder: {text: "Editar carpeta", source: "ac0ef1", state: machine}
+chat.chl15.add_to_folder: {text: "Añadir a carpeta", source: "bfad96", state: machine}
+chat.chl16.work_public_groups_and_channels: {text: "Trabajo · solo grupos y canales públicos", source: "287e3d", state: machine}
+chat.chl16.link: {text: "Enlace", source: "d05170", state: machine}
+chat.chl16.copy_link: {text: "Copiar enlace", source: "2f84ee", state: machine}
+chat.chl16.save_qr_to_a_file: {text: "Guardar QR en un archivo", source: "7c4014", state: machine}
+chat.chl18.only_for_you_on_all: {text: "Solo para ti · en todos tus dispositivos", source: "81f578", state: machine}
+chat.chl19.new_conversation: {text: "Nueva conversación", source: "7f031b", state: machine}
+chat.chl19.group: {text: "Grupo", source: "171a06", state: machine}
+chat.chl19.choose_members: {text: "Elegir miembros", source: "c19863", state: machine}
+chat.chl19.forum_topic: {text: "Tema del foro", source: "37bef2", state: machine}
+chat.chl19.a_long_discussion_in_a: {text: "Una conversación larga en un grupo", source: "06db5b", state: machine}
+chat.chl19.public_by_default: {text: "Público de forma predeterminada", source: "a1146e", state: machine}
+chat.chl20.add_people: {text: "Añadir personas", source: "b9c735", state: machine}
+chat.chl21.new_group: {text: "Grupo nuevo", source: "f9850c", state: machine}
+chat.chl21.topics: {text: "Temas", source: "07e4f9", state: machine}
+chat.chl21.separate_chats_by_category: {text: "Chats separados por categorías", source: "fd9917", state: machine}
+chat.chl21.forum: {text: "Foro", source: "cf1d2c", state: machine}
+chat.chl21.sections_topics_and_posts: {text: "Secciones, temas y publicaciones", source: "a3806b", state: machine}
+chat.chl21.from_the_space: {text: "Del espacio", source: "05b58b", state: machine}
+chat.chl21.create_group: {text: "Crear grupo", source: "5a0b1c", state: machine}
+chat.chl22.new_channel: {text: "Canal nuevo", source: "23972c", state: machine}
+chat.chl22.public: {text: "Público", source: "dc5eb7", state: machine}
+chat.chl22.anyone_with_the_link_can: {text: "Cualquiera con el enlace puede leer y suscribirse", source: "480105", state: machine}
+chat.chl22.private: {text: "Privado", source: "237dfa", state: machine}
+chat.chl22.only_invited_space_members: {text: "Solo miembros invitados del espacio", source: "105b83", state: machine}
+chat.chl22.linked_chat_and_comments: {text: "Chat vinculado y comentarios", source: "f728c5", state: machine}
+chat.chl22.create_channel: {text: "Crear canal", source: "715cda", state: machine}
+chat.chl23.add_channel: {text: "Añadir canal", source: "901e48", state: machine}
+chat.chl23.qr_file_or_link: {text: "QR, archivo o enlace", source: "590ff7", state: machine}
+chat.chl24.scan_a_qr_code: {text: "Escanea un código QR", source: "8b2858", state: machine}
+chat.chl24.channel_qr: {text: "QR del canal", source: "e1204d", state: machine}
+chat.chl25.channel_not_opened: {text: "No se abrió el canal", source: "b66960", state: machine}
+chat.chl25.the_qr_or_link_has: {text: "El QR o el enlace no contiene un canal o no está disponible.", source: "555919", state: machine}
+chat.chl28.subscribed_to_a_community_channel: {text: "Suscripción a un canal de la comunidad", source: "a6f623", state: machine}
+chat.chl29.personal: {text: "Personal", source: "40f073", state: machine}
+chat.chl30.new_folder: {text: "Carpeta nueva", source: "a71199", state: machine}
+chat.chl12.folder: {text: "Carpeta «{$name}»", source: "e6e0a2", state: machine}
+chat.chl12.selected: {text: "SELECCIONADOS · {$n}", source: "54c9c1", state: machine}
+chat.chl20.selected: {text: "Seleccionados: {$n}", source: "fe2a9a", state: machine}
+chat.saved_messages: {text: "Guardados", source: "c0ae8f", state: machine}
+date.yesterday: {text: "ayer", source: "1aa96b", state: machine}
+chat.chl07.you_subscribe: {text: "Suscripción activa · «{$q}»", source: "fb6af5", state: machine}

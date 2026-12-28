@@ -303,3 +303,82 @@ set.set41.you_are_responsible_for_the: {text: "أنت مسؤول عن المحت
 set.set41.the_full_text_and_responsible: {text: "سيُحدَّد النص الكامل والجهة المسؤولة قبل الإصدار العام.", source: "34b0e5", state: machine}
 set.set01.space_named: {text: "مساحة «{$name}»", source: "3854f6", state: machine}
 set.set13.new_permissions_for: {text: "أذونات جديدة لتطبيق «{$app}»", source: "0fde0c", state: machine}
+chat.chl06.mark_all_as_read: {text: "تعليم الكل كمقروء", source: "1b8316", state: machine}
+chat.chl06.select_chats: {text: "تحديد دردشات", source: "3378fe", state: machine}
+chat.chl07.my_chats_and_channels: {text: "دردشاتي وقنواتي", source: "c4339c", state: machine}
+chat.chl07.public_channels_relays: {text: "القنوات العامة · المُرحِّلات", source: "f97dea", state: machine}
+chat.chl07.public_channels_your_contacts: {text: "القنوات العامة · جهات اتصالك", source: "f4d932", state: machine}
+chat.chl07.more: {text: "المزيد", source: "2c624e", state: machine}
+chat.chl07.add_by_qr_or_link: {text: "الإضافة برمز QR أو برابط", source: "37a417", state: machine}
+chat.chl07.a_channel_that_search_doesn: {text: "قناة لا تظهر في البحث", source: "95b48c", state: machine}
+chat.chl07.2_connected: {text: "2 متصلان", source: "e86309", state: machine}
+chat.chl08.relays_unavailable_searching_this_device: {text: "المُرحِّلات غير متاحة: البحث على الجهاز فقط.", source: "cfa151", state: machine}
+chat.chl09.add_directly: {text: "إضافة مباشرة", source: "202539", state: machine}
+chat.chl09.scan_qr: {text: "مسح رمز QR", source: "fd35ed", state: machine}
+chat.chl09.open_a_file_with_a: {text: "فتح ملف يحوي رمز QR", source: "9f0006", state: machine}
+chat.chl09.paste_link: {text: "لصق رابط", source: "035922", state: machine}
+chat.chl10.standard: {text: "قياسية", source: "dbee5d", state: machine}
+chat.chl10.my_folders: {text: "مجلداتي", source: "0bf04a", state: machine}
+chat.chl10.2_chats_shared: {text: "دردشتان · مشترك", source: "a2c433", state: machine}
+chat.chl10.2_chats: {text: "دردشتان", source: "917cc8", state: machine}
+chat.chl10.suggested: {text: "مقترحة", source: "6e9893", state: machine}
+chat.chl10.unread: {text: "غير المقروءة", source: "07b032", state: machine}
+chat.chl10.reorder: {text: "تغيير الترتيب", source: "33d997", state: machine}
+chat.chl11.folder: {text: "مجلد", source: "30baa2", state: machine}
+chat.chl11.include: {text: "تضمين", source: "1f05e1", state: machine}
+chat.chl11.add_chats: {text: "إضافة دردشات", source: "6ca318", state: machine}
+chat.chl11.direct_chats: {text: "الدردشات المباشرة", source: "39b113", state: machine}
+chat.chl11.exclude: {text: "استثناء", source: "9cb33c", state: machine}
+chat.chl11.muted: {text: "المكتومة", source: "b9e78c", state: machine}
+chat.chl11.read: {text: "المقروءة", source: "852b43", state: machine}
+chat.chl11.archived: {text: "المؤرشفة", source: "eddc81", state: machine}
+chat.chl11.share_folder: {text: "مشاركة المجلد", source: "687c04", state: machine}
+chat.chl12.chat_name: {text: "اسم الدردشة", source: "b681d5", state: machine}
+chat.chl12.others: {text: "أخرى", source: "dee988", state: machine}
+chat.chl13.folder_order: {text: "ترتيب المجلدات", source: "3bc031", state: machine}
+chat.chl13.drag_to_reorder: {text: "اسحب لتغيير الترتيب", source: "e7541f", state: machine}
+chat.chl13.always_first: {text: "الأول دائمًا", source: "2859a9", state: machine}
+chat.chl14.read_all: {text: "قراءة الكل", source: "d14d59", state: machine}
+chat.chl14.edit_folder: {text: "تعديل المجلد", source: "ac0ef1", state: machine}
+chat.chl15.add_to_folder: {text: "إضافة إلى مجلد", source: "bfad96", state: machine}
+chat.chl16.work_public_groups_and_channels: {text: "العمل · المجموعات والقنوات العامة فقط", source: "287e3d", state: machine}
+chat.chl16.link: {text: "الرابط", source: "d05170", state: machine}
+chat.chl16.copy_link: {text: "نسخ الرابط", source: "2f84ee", state: machine}
+chat.chl16.save_qr_to_a_file: {text: "حفظ رمز QR في ملف", source: "7c4014", state: machine}
+chat.chl18.only_for_you_on_all: {text: "لك وحدك · على كل أجهزتك", source: "81f578", state: machine}
+chat.chl19.new_conversation: {text: "محادثة جديدة", source: "7f031b", state: machine}
+chat.chl19.group: {text: "مجموعة", source: "171a06", state: machine}
+chat.chl19.choose_members: {text: "اختيار الأعضاء", source: "c19863", state: machine}
+chat.chl19.forum_topic: {text: "موضوع منتدى", source: "37bef2", state: machine}
+chat.chl19.a_long_discussion_in_a: {text: "نقاش طويل في مجموعة", source: "06db5b", state: machine}
+chat.chl19.public_by_default: {text: "عامة افتراضيًا", source: "a1146e", state: machine}
+chat.chl20.add_people: {text: "إضافة أشخاص", source: "b9c735", state: machine}
+chat.chl21.new_group: {text: "مجموعة جديدة", source: "f9850c", state: machine}
+chat.chl21.topics: {text: "المواضيع", source: "07e4f9", state: machine}
+chat.chl21.separate_chats_by_category: {text: "دردشات منفصلة حسب الفئة", source: "fd9917", state: machine}
+chat.chl21.forum: {text: "المنتدى", source: "cf1d2c", state: machine}
+chat.chl21.sections_topics_and_posts: {text: "أقسام ومواضيع ومنشورات", source: "a3806b", state: machine}
+chat.chl21.from_the_space: {text: "من المساحة", source: "05b58b", state: machine}
+chat.chl21.create_group: {text: "إنشاء مجموعة", source: "5a0b1c", state: machine}
+chat.chl22.new_channel: {text: "قناة جديدة", source: "23972c", state: machine}
+chat.chl22.public: {text: "عامة", source: "dc5eb7", state: machine}
+chat.chl22.anyone_with_the_link_can: {text: "يمكن لكل من لديه الرابط القراءة والاشتراك", source: "480105", state: machine}
+chat.chl22.private: {text: "خاصة", source: "237dfa", state: machine}
+chat.chl22.only_invited_space_members: {text: "أعضاء المساحة المدعوون فقط", source: "105b83", state: machine}
+chat.chl22.linked_chat_and_comments: {text: "دردشة مرتبطة وتعليقات", source: "f728c5", state: machine}
+chat.chl22.create_channel: {text: "إنشاء قناة", source: "715cda", state: machine}
+chat.chl23.add_channel: {text: "إضافة قناة", source: "901e48", state: machine}
+chat.chl23.qr_file_or_link: {text: "رمز QR أو ملف أو رابط", source: "590ff7", state: machine}
+chat.chl24.scan_a_qr_code: {text: "امسح رمز QR", source: "8b2858", state: machine}
+chat.chl24.channel_qr: {text: "رمز QR للقناة", source: "e1204d", state: machine}
+chat.chl25.channel_not_opened: {text: "لم تُفتح القناة", source: "b66960", state: machine}
+chat.chl25.the_qr_or_link_has: {text: "لا يحتوي الرمز أو الرابط على قناة، أو أنها غير متاحة.", source: "555919", state: machine}
+chat.chl28.subscribed_to_a_community_channel: {text: "اشتراك في قناة مجتمع", source: "a6f623", state: machine}
+chat.chl29.personal: {text: "شخصي", source: "40f073", state: machine}
+chat.chl30.new_folder: {text: "مجلد جديد", source: "a71199", state: machine}
+chat.chl12.folder: {text: "مجلد «{$name}»", source: "e6e0a2", state: machine}
+chat.chl12.selected: {text: "المحدد · {$n}", source: "54c9c1", state: machine}
+chat.chl20.selected: {text: "المحدد: {$n}", source: "fe2a9a", state: machine}
+chat.saved_messages: {text: "المحفوظات", source: "c0ae8f", state: machine}
+date.yesterday: {text: "أمس", source: "1aa96b", state: machine}
+chat.chl07.you_subscribe: {text: "مشترك · «{$q}»", source: "fb6af5", state: machine}

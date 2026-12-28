@@ -303,3 +303,82 @@ set.set41.you_are_responsible_for_the: {text: "You are responsible for the conte
 set.set41.the_full_text_and_responsible: {text: "The full text and responsible party will be set before public release."}
 set.set01.space_named: {text: "SPACE “{$name}”"}
 set.set13.new_permissions_for: {text: "New permissions for “{$app}”"}
+chat.chl06.mark_all_as_read: {text: "Mark all as read"}
+chat.chl06.select_chats: {text: "Select chats"}
+chat.chl07.my_chats_and_channels: {text: "MY CHATS AND CHANNELS"}
+chat.chl07.public_channels_relays: {text: "PUBLIC CHANNELS · RELAYS"}
+chat.chl07.public_channels_your_contacts: {text: "PUBLIC CHANNELS · YOUR CONTACTS"}
+chat.chl07.more: {text: "MORE"}
+chat.chl07.add_by_qr_or_link: {text: "Add by QR or link"}
+chat.chl07.a_channel_that_search_doesn: {text: "A channel that search doesn't show"}
+chat.chl07.2_connected: {text: "2 connected"}
+chat.chl08.relays_unavailable_searching_this_device: {text: "Relays unavailable: searching this device only."}
+chat.chl09.add_directly: {text: "ADD DIRECTLY"}
+chat.chl09.scan_qr: {text: "Scan QR"}
+chat.chl09.open_a_file_with_a: {text: "Open a file with a QR"}
+chat.chl09.paste_link: {text: "Paste link"}
+chat.chl10.standard: {text: "STANDARD"}
+chat.chl10.my_folders: {text: "MY FOLDERS"}
+chat.chl10.2_chats_shared: {text: "2 chats · shared"}
+chat.chl10.2_chats: {text: "2 chats"}
+chat.chl10.suggested: {text: "SUGGESTED"}
+chat.chl10.unread: {text: "Unread"}
+chat.chl10.reorder: {text: "Reorder"}
+chat.chl11.folder: {text: "Folder"}
+chat.chl11.include: {text: "INCLUDE"}
+chat.chl11.add_chats: {text: "Add chats"}
+chat.chl11.direct_chats: {text: "Direct chats"}
+chat.chl11.exclude: {text: "EXCLUDE"}
+chat.chl11.muted: {text: "Muted"}
+chat.chl11.read: {text: "Read"}
+chat.chl11.archived: {text: "Archived"}
+chat.chl11.share_folder: {text: "Share folder"}
+chat.chl12.chat_name: {text: "Chat name"}
+chat.chl12.others: {text: "OTHERS"}
+chat.chl13.folder_order: {text: "Folder order"}
+chat.chl13.drag_to_reorder: {text: "Drag to reorder"}
+chat.chl13.always_first: {text: "Always first"}
+chat.chl14.read_all: {text: "Read all"}
+chat.chl14.edit_folder: {text: "Edit folder"}
+chat.chl15.add_to_folder: {text: "Add to folder"}
+chat.chl16.work_public_groups_and_channels: {text: "Work · public groups and channels only"}
+chat.chl16.link: {text: "Link"}
+chat.chl16.copy_link: {text: "Copy link"}
+chat.chl16.save_qr_to_a_file: {text: "Save QR to a file"}
+chat.chl18.only_for_you_on_all: {text: "Only for you · on all your devices"}
+chat.chl19.new_conversation: {text: "New conversation"}
+chat.chl19.group: {text: "Group"}
+chat.chl19.choose_members: {text: "Choose members"}
+chat.chl19.forum_topic: {text: "Forum topic"}
+chat.chl19.a_long_discussion_in_a: {text: "A long discussion in a group"}
+chat.chl19.public_by_default: {text: "Public by default"}
+chat.chl20.add_people: {text: "Add people"}
+chat.chl21.new_group: {text: "New group"}
+chat.chl21.topics: {text: "Topics"}
+chat.chl21.separate_chats_by_category: {text: "Separate chats by category"}
+chat.chl21.forum: {text: "Forum"}
+chat.chl21.sections_topics_and_posts: {text: "Sections, topics and posts"}
+chat.chl21.from_the_space: {text: "From the space"}
+chat.chl21.create_group: {text: "Create group"}
+chat.chl22.new_channel: {text: "New channel"}
+chat.chl22.public: {text: "Public"}
+chat.chl22.anyone_with_the_link_can: {text: "Anyone with the link can read and subscribe"}
+chat.chl22.private: {text: "Private"}
+chat.chl22.only_invited_space_members: {text: "Only invited space members"}
+chat.chl22.linked_chat_and_comments: {text: "Linked chat and comments"}
+chat.chl22.create_channel: {text: "Create channel"}
+chat.chl23.add_channel: {text: "Add channel"}
+chat.chl23.qr_file_or_link: {text: "QR, file or link"}
+chat.chl24.scan_a_qr_code: {text: "Scan a QR code"}
+chat.chl24.channel_qr: {text: "Channel QR"}
+chat.chl25.channel_not_opened: {text: "Channel not opened"}
+chat.chl25.the_qr_or_link_has: {text: "The QR or link has no channel, or it's unavailable."}
+chat.chl28.subscribed_to_a_community_channel: {text: "Subscribed to a community channel"}
+chat.chl29.personal: {text: "Personal"}
+chat.chl30.new_folder: {text: "New folder"}
+chat.chl12.folder: {text: "Folder “{$name}”"}
+chat.chl12.selected: {text: "SELECTED · {$n}"}
+chat.chl20.selected: {text: "Selected: {$n}"}
+chat.saved_messages: {text: "Saved"}
+date.yesterday: {text: "yesterday"}
+chat.chl07.you_subscribe: {text: "Subscribed · “{$q}”"}

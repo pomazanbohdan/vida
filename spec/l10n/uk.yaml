@@ -303,3 +303,82 @@ set.set41.you_are_responsible_for_the: {text: "Ви відповідаєте з�
 set.set41.the_full_text_and_responsible: {text: "Повний текст і відповідальну особу визначимо до публічного випуску.", source: "34b0e5", state: reviewed}
 set.set01.space_named: {text: "ПРОСТІР «{$name}»", source: "3854f6", state: reviewed}
 set.set13.new_permissions_for: {text: "Нові дозволи «{$app}»", source: "0fde0c", state: reviewed}
+chat.chl06.mark_all_as_read: {text: "Позначити все прочитаним", source: "1b8316", state: reviewed}
+chat.chl06.select_chats: {text: "Вибрати чати", source: "3378fe", state: reviewed}
+chat.chl07.my_chats_and_channels: {text: "МОЇ ЧАТИ Й КАНАЛИ", source: "c4339c", state: reviewed}
+chat.chl07.public_channels_relays: {text: "ПУБЛІЧНІ КАНАЛИ · РЕЛЕЇ", source: "f97dea", state: reviewed}
+chat.chl07.public_channels_your_contacts: {text: "ПУБЛІЧНІ КАНАЛИ · ВАШІ КОНТАКТИ", source: "f4d932", state: reviewed}
+chat.chl07.more: {text: "ЩЕ", source: "2c624e", state: reviewed}
+chat.chl07.add_by_qr_or_link: {text: "Додати за QR чи посиланням", source: "37a417", state: reviewed}
+chat.chl07.a_channel_that_search_doesn: {text: "Канал, якого немає в пошуку", source: "95b48c", state: reviewed}
+chat.chl07.2_connected: {text: "2 підключені", source: "e86309", state: reviewed}
+chat.chl08.relays_unavailable_searching_this_device: {text: "Релеї недоступні: шукаємо лише на пристрої.", source: "cfa151", state: reviewed}
+chat.chl09.add_directly: {text: "ДОДАТИ НАПРЯМУ", source: "202539", state: reviewed}
+chat.chl09.scan_qr: {text: "Сканувати QR", source: "fd35ed", state: reviewed}
+chat.chl09.open_a_file_with_a: {text: "Відкрити файл із QR", source: "9f0006", state: reviewed}
+chat.chl09.paste_link: {text: "Вставити посилання", source: "035922", state: reviewed}
+chat.chl10.standard: {text: "СТАНДАРТНІ", source: "dbee5d", state: reviewed}
+chat.chl10.my_folders: {text: "МОЇ ПАПКИ", source: "0bf04a", state: reviewed}
+chat.chl10.2_chats_shared: {text: "2 чати · поширена", source: "a2c433", state: reviewed}
+chat.chl10.2_chats: {text: "2 чати", source: "917cc8", state: reviewed}
+chat.chl10.suggested: {text: "РЕКОМЕНДОВАНІ", source: "6e9893", state: reviewed}
+chat.chl10.unread: {text: "Непрочитані", source: "07b032", state: reviewed}
+chat.chl10.reorder: {text: "Змінити порядок", source: "33d997", state: reviewed}
+chat.chl11.folder: {text: "Папка", source: "30baa2", state: reviewed}
+chat.chl11.include: {text: "ВКЛЮЧИТИ", source: "1f05e1", state: reviewed}
+chat.chl11.add_chats: {text: "Додати чати", source: "6ca318", state: reviewed}
+chat.chl11.direct_chats: {text: "Особисті чати", source: "39b113", state: reviewed}
+chat.chl11.exclude: {text: "ВИКЛЮЧИТИ", source: "9cb33c", state: reviewed}
+chat.chl11.muted: {text: "Без звуку", source: "b9e78c", state: reviewed}
+chat.chl11.read: {text: "Прочитані", source: "852b43", state: reviewed}
+chat.chl11.archived: {text: "Архівовані", source: "eddc81", state: reviewed}
+chat.chl11.share_folder: {text: "Поділитися папкою", source: "687c04", state: reviewed}
+chat.chl12.chat_name: {text: "Назва чату", source: "b681d5", state: reviewed}
+chat.chl12.others: {text: "ІНШІ", source: "dee988", state: reviewed}
+chat.chl13.folder_order: {text: "Порядок папок", source: "3bc031", state: reviewed}
+chat.chl13.drag_to_reorder: {text: "Перетягніть, щоб змінити", source: "e7541f", state: reviewed}
+chat.chl13.always_first: {text: "Завжди перша", source: "2859a9", state: reviewed}
+chat.chl14.read_all: {text: "Прочитати все", source: "d14d59", state: reviewed}
+chat.chl14.edit_folder: {text: "Редагувати папку", source: "ac0ef1", state: reviewed}
+chat.chl15.add_to_folder: {text: "Додати в папку", source: "bfad96", state: reviewed}
+chat.chl16.work_public_groups_and_channels: {text: "Робота · лише публічні групи й канали", source: "287e3d", state: reviewed}
+chat.chl16.link: {text: "Посилання", source: "d05170", state: reviewed}
+chat.chl16.copy_link: {text: "Скопіювати посилання", source: "2f84ee", state: reviewed}
+chat.chl16.save_qr_to_a_file: {text: "Зберегти QR у файл", source: "7c4014", state: reviewed}
+chat.chl18.only_for_you_on_all: {text: "Лише для вас · на всіх ваших пристроях", source: "81f578", state: reviewed}
+chat.chl19.new_conversation: {text: "Нова розмова", source: "7f031b", state: reviewed}
+chat.chl19.group: {text: "Група", source: "171a06", state: reviewed}
+chat.chl19.choose_members: {text: "Обрати учасників", source: "c19863", state: reviewed}
+chat.chl19.forum_topic: {text: "Тема форуму", source: "37bef2", state: reviewed}
+chat.chl19.a_long_discussion_in_a: {text: "Довга розмова в групі", source: "06db5b", state: reviewed}
+chat.chl19.public_by_default: {text: "Публічний за замовчуванням", source: "a1146e", state: reviewed}
+chat.chl20.add_people: {text: "Додати людей", source: "b9c735", state: reviewed}
+chat.chl21.new_group: {text: "Нова група", source: "f9850c", state: reviewed}
+chat.chl21.topics: {text: "Теми", source: "07e4f9", state: reviewed}
+chat.chl21.separate_chats_by_category: {text: "Окремі чати за категоріями", source: "fd9917", state: reviewed}
+chat.chl21.forum: {text: "Форум", source: "cf1d2c", state: reviewed}
+chat.chl21.sections_topics_and_posts: {text: "Розділи, теми й дописи", source: "a3806b", state: reviewed}
+chat.chl21.from_the_space: {text: "Від простору", source: "05b58b", state: reviewed}
+chat.chl21.create_group: {text: "Створити групу", source: "5a0b1c", state: reviewed}
+chat.chl22.new_channel: {text: "Новий канал", source: "23972c", state: reviewed}
+chat.chl22.public: {text: "Публічний", source: "dc5eb7", state: reviewed}
+chat.chl22.anyone_with_the_link_can: {text: "Читати й підписатися може кожен із посиланням", source: "480105", state: reviewed}
+chat.chl22.private: {text: "Приватний", source: "237dfa", state: reviewed}
+chat.chl22.only_invited_space_members: {text: "Лише запрошені учасники простору", source: "105b83", state: reviewed}
+chat.chl22.linked_chat_and_comments: {text: "Повʼязаний чат і коментарі", source: "f728c5", state: reviewed}
+chat.chl22.create_channel: {text: "Створити канал", source: "715cda", state: reviewed}
+chat.chl23.add_channel: {text: "Додати канал", source: "901e48", state: reviewed}
+chat.chl23.qr_file_or_link: {text: "QR, файл або посилання", source: "590ff7", state: reviewed}
+chat.chl24.scan_a_qr_code: {text: "Скануйте QR", source: "8b2858", state: reviewed}
+chat.chl24.channel_qr: {text: "QR каналу", source: "e1204d", state: reviewed}
+chat.chl25.channel_not_opened: {text: "Канал не відкрито", source: "b66960", state: reviewed}
+chat.chl25.the_qr_or_link_has: {text: "У QR чи посиланні немає каналу або він недоступний.", source: "555919", state: reviewed}
+chat.chl28.subscribed_to_a_community_channel: {text: "Підписка на канал спільноти", source: "a6f623", state: reviewed}
+chat.chl29.personal: {text: "Особисте", source: "40f073", state: reviewed}
+chat.chl30.new_folder: {text: "Нова папка", source: "a71199", state: reviewed}
+chat.chl12.folder: {text: "Папка «{$name}»", source: "e6e0a2", state: reviewed}
+chat.chl12.selected: {text: "ВИБРАНІ · {$n}", source: "54c9c1", state: reviewed}
+chat.chl20.selected: {text: "Вибрано: {$n}", source: "fe2a9a", state: reviewed}
+chat.saved_messages: {text: "Збережене", source: "c0ae8f", state: reviewed}
+date.yesterday: {text: "вчора", source: "1aa96b", state: reviewed}
+chat.chl07.you_subscribe: {text: "Ви підписані · «{$q}»", source: "fb6af5", state: reviewed}
