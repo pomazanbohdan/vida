@@ -1,0 +1,19 @@
+# Типізовані дії IR. Ліворуч — запис цілі в spec/nav.yaml, праворуч — дія застосунку.
+targets:
+  "<ID екрана>": {type: navigate}
+  "<ID аркуша зі списку sheets>": {type: sheet}
+  back: {type: back}
+  "toast:<текст>": {type: toast}
+  "done:<текст>[>ID]": {type: done}
+  "undo:<текст>[>ID]": {type: undo}
+  "confirm:<текст>|<кнопка>|<ціль>": {type: confirm}
+  "set:<прапорець>": {type: set}
+  "mark:<прапорець>": {type: set, value: true}
+  "unmark:<прапорець>": {type: set, value: false}
+  "theme:<light|dark|system>": {type: theme}
+  "palette:<назва>": {type: palette}
+  "sheet:<пункт>": {type: create-menu}
+  msg: {type: message-gestures}
+  more: {type: row-menu}
+  toggle: {type: toggle}
+  "": {type: none}

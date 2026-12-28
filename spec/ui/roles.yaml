@@ -1,0 +1,9 @@
+# Ролі демо: лише показ і приховування. Це не перевірка прав (spec/features/ — норма).
+# Застосунок має перемикач ролі; права на екрані беруться зі spec/access.yaml.
+roles:
+  owner: {title: Власник, sample: Олена}
+  admin: {title: Адміністратор, sample: Андрій}
+  member: {title: Учасник, sample: Марко}
+  guest: {title: Гість, sample: Ірина}
+  subscriber: {title: Підписник каналу, sample: Софія}
+default: owner

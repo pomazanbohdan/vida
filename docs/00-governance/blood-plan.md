@@ -45,6 +45,8 @@
 
 Ролі в демо лише показують і ховають елементи. Це не перевірка прав.
 
+Зроблено 2026-12-28: `bun run ui:ir` (`tools/ui/ir.ts`) будує IR з усіх екранів і зупиняється на невідомому компоненті, дії чи цілі; контракт IR — його типи. Реєстри — `spec/ui/`. Ще немає: токенів замість чисел, ключів повідомлень, прив'язок до мок-даних.
+
 ## Структура каталогів
 
 Створюється поступово, коли з'являється перший файл.
@@ -52,7 +54,7 @@
 ```
 spec/l10n/          каталоги повідомлень
 spec/ui/fixtures/   мок-дані
-spec/ui/            ir.schema.json, components.yaml, actions.yaml, roles.yaml, platforms.yaml, gaps.yaml
+spec/ui/            components.yaml, actions.yaml, roles.yaml, platforms.yaml, gaps.yaml
 tools/ui/           експорт IR, генератор Blood, звірка (TypeScript, Bun)
 blood/
   ui/tokens/        згенеровані палітри, типографіка, відступи

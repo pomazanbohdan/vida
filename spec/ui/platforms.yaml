@@ -1,0 +1,8 @@
+# Цілі збірки фази (docs/00-governance/blood-plan.md). Ширини — docs/04-specifications/adaptive-layout.md.
+targets:
+  windows: {input: [mouse, keyboard], width: [medium, expanded]}
+  web: {input: [mouse, keyboard, touch], width: [compact, medium, expanded]}
+  android: {input: [touch, keyboard], width: [compact, medium], min_api: 28}
+  ios: {input: [touch], width: [compact, medium], status: відкладено}
+widths: {compact: [0, 599], medium: [600, 839], expanded: [840, null]}
+min_touch: 44

@@ -1,0 +1,80 @@
+# Реєстр компонентів: назва в .fig → компонент blood/ui/kit. Єдине джерело для генератора.
+# Невідома назва в макеті зупиняє `bun tools/ui/ir.ts`. ready: false — компонент ще не оформлений у .fig.
+fig:
+  Header: {kit: header}
+  "Sheet row": {kit: sheet-row, ref: shadcn_ui ShadSheet}
+  "ShadItem/Tile": {kit: list-tile, variant: tile}
+  "ShadItem/Avatar": {kit: list-tile, variant: avatar}
+  "ShadItem/Switch On": {kit: list-tile, variant: switch, state: on}
+  "ShadItem/Switch Off": {kit: list-tile, variant: switch, state: off}
+  "ShadItem/Checkbox On": {kit: list-tile, variant: checkbox, state: on}
+  "ShadItem/Checkbox Off": {kit: list-tile, variant: checkbox, state: off}
+  "ShadItem/Radio On": {kit: list-tile, variant: radio, state: on}
+  "ShadItem/Radio Off": {kit: list-tile, variant: radio, state: off}
+  "ShadSwitch/On": {kit: switch, state: on}
+  "ShadSwitch/Off": {kit: switch, state: off}
+  "ShadCheckbox/On": {kit: checkbox, state: on}
+  "ShadCheckbox/Off": {kit: checkbox, state: off}
+  "ShadRadio/On": {kit: radio, state: on}
+  "ShadRadio/Off": {kit: radio, state: off}
+  ShadButton: {kit: button}
+  "ShadIconButton Call": {kit: icon-button, variant: call}
+  ShadInput: {kit: input}
+  ShadTextarea: {kit: textarea}
+  ShadSelect: {kit: select}
+  "ShadInput Composer": {kit: composer}
+  ShadAlert: {kit: alert}
+  ShadBadge: {kit: badge}
+  ShadSwitcher: {kit: space-switcher}
+  "ShadCard Task": {kit: task-card}
+  "Task row": {kit: task-row}
+  "Note card": {kit: note-card}
+  "Message bubble": {kit: message}
+  "Message status": {kit: message-status}
+  "Voice message": {kit: message, variant: voice}
+  Toolbar: {kit: toolbar}
+  "Editor toolbar": {kit: toolbar, variant: editor}
+  "Text editor": {kit: editor}
+  Tabs: {kit: tabs}
+  "Folder tabs": {kit: tabs, variant: folders}
+  "Choice bar": {kit: segmented}
+  "Color picker": {kit: color-picker}
+  "Date picker": {kit: date-picker}
+  "Event chip": {kit: event-chip}
+  "Create button": {kit: fab}
+  "Bottom nav": {kit: bottom-nav}
+  "Community rail": {kit: space-rail}
+  "Category header": {kit: section-header}
+  "Call identity": {kit: call-identity}
+  "Call participant": {kit: call-participant}
+  "Variant card": {kit: choice-card}
+  Progress: {kit: progress}
+  "Pagination/2": {kit: pagination}
+  "Pagination/3": {kit: pagination}
+  "Block/Hero": {kit: block, variant: hero}
+  "Block/Shot": {kit: block, variant: shot}
+  "Block/QR": {kit: block, variant: qr}
+  "Block/Camera": {kit: block, variant: camera}
+  "Block/Post": {kit: block, variant: post}
+  "Block/Post 2": {kit: block, variant: post}
+  "Block/Post 3": {kit: block, variant: post}
+  "Block/Post 4": {kit: block, variant: post}
+  "Project/Update card": {kit: project-card, variant: update}
+  "Project/Progress card": {kit: project-card, variant: progress}
+  "Project/Block card": {kit: project-card, variant: block}
+  "Project/Milestone row": {kit: project-row, variant: milestone}
+  "Project/Timeline row": {kit: project-row, variant: timeline}
+  Sidebar: {kit: sidebar}
+  "Pane header": {kit: header, variant: pane}
+# намальовано вручну; оформити компонентами
+planned:
+  - {kit: sheet, was: "кадр Sheet"}
+  - {kit: reaction-bar, was: "кнопки 👍 ❤️ 😂 🎉"}
+  - {kit: dock, was: "кадр Dock"}
+  - {kit: action-bar, was: "кадр Actions"}
+  - {kit: filter-chips, was: "кнопки Усе / Автор / Простір / Тип"}
+  - {kit: board-column, was: "кадр Column"}
+  - {kit: card-grid, was: "кадр Grid"}
+  - {kit: call-stage, was: "кадр Stage"}
+  - {kit: attachment-tile, was: "кнопки вкладень"}
+  - {kit: stats, was: "кадр Stats"}

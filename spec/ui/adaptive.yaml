@@ -1,0 +1,3 @@
+# Лише винятки з правила docs/04-specifications/adaptive-layout.md (pane, overlay, max_width за ID екрана).
+# Правило: аркуш (nav.yaml sheets) — overlay; екран, відкритий з екрана з нижньою панеллю, — detail; інші — full.
+screens: {}

@@ -1,0 +1,134 @@
+// Макет і переходи → проміжний опис UI (build/ui/ir.json) з перевіркою. Запуск: bun run ui:ir
+import { join } from "node:path";
+import { ROOT } from "../lib.ts";
+import type { Node, Screen } from "../../test-app/src/types.ts";
+
+export type Action =
+  | { type: "navigate" | "sheet"; to: string }
+  | { type: "back" | "message-gestures" | "row-menu" | "toggle" | "none" }
+  | { type: "toast" | "theme" | "palette" | "create-menu"; value: string }
+  | { type: "done" | "undo"; text: string; to?: string }
+  | { type: "set"; flag: string; value: boolean }
+  | { type: "confirm"; title: string; button: string; then: Action };
+
+export interface IrNode {
+  /** стабільний: шлях назв у межах екрана */
+  id: string;
+  kit: string;
+  variant?: string;
+  state?: string;
+  text?: { key: string } | { raw: string };
+  icon?: string;
+  action?: Action;
+  label?: string;
+  style?: Record<string, unknown>;
+  children?: IrNode[];
+}
+
+export interface Registry {
+  fig: Record<string, { kit: string; variant?: string; state?: string }>;
+}
+
+export function action(to: string, sheets: Set<string>, known: Set<string>): Action {
+  if (/^[A-Z]{3,4}-\d{2,3}$/.test(to)) {
+    if (!known.has(to)) throw new Error(`немає екрана ${to}`);
+    return { type: sheets.has(to) ? "sheet" : "navigate", to };
+  }
+  if (to === "back" || to === "toggle" || to === "more") return { type: to === "more" ? "row-menu" : to };
+  if (to === "msg") return { type: "message-gestures" };
+  if (to === "") return { type: "none" };
+  const [, kind, value] = /^([a-z]+):(.*)$/s.exec(to) ?? [];
+  if (value === undefined) throw new Error(`невідома дія «${to}»`);
+  switch (kind) {
+    case "toast":
+    case "theme":
+    case "palette":
+      return { type: kind, value };
+    case "sheet":
+      return { type: "create-menu", value };
+    case "set":
+    case "mark":
+    case "unmark":
+      return { type: "set", flag: value, value: kind !== "unmark" };
+    case "done":
+    case "undo": {
+      const [text, target] = value.split(">");
+      if (target && !known.has(target)) throw new Error(`немає екрана ${target}`);
+      return { type: kind, text: text ?? "", ...(target ? { to: target } : {}) };
+    }
+    case "confirm": {
+      const [title, button, ...rest] = value.split("|");
+      return { type: "confirm", title: title ?? "", button: button ?? "", then: action(rest.join("|"), sheets, known) };
+    }
+    default:
+      throw new Error(`невідома дія «${to}»`);
+  }
+}
+
+const STYLE = ["sh", "sv", "d", "g", "p", "jc", "ai", "abs", "o", "bg", "c", "bd", "rad", "round", "fs", "fw", "ta"] as const;
+
+export function screenIr(
+  screen: Screen,
+  registry: Registry,
+  sheets: Set<string>,
+  known: Set<string>,
+  key: (text: string) => string | undefined = () => undefined,
+): IrNode {
+  const visit = (n: Node, id: string): IrNode => {
+    const entry = n.set ? registry.fig[n.set] : undefined;
+    if (n.set && !entry) throw new Error(`${screen.id}: компонент «${n.set}» не описаний у spec/ui/components.yaml`);
+    const style = Object.fromEntries(STYLE.filter((k) => n[k] !== undefined).map((k) => [k, n[k]]));
+    const out: IrNode = {
+      id,
+      kit: entry?.kit ?? (n.i ? "icon" : n.t === undefined ? "box" : "text"),
+      ...(entry?.variant ? { variant: entry.variant } : {}),
+      ...(entry?.state ? { state: entry.state } : {}),
+      ...(n.i ? { icon: n.i } : {}),
+      ...(n.label ? { label: n.label } : {}),
+      ...(Object.keys(style).length ? { style } : {}),
+    };
+    if (n.t !== undefined) {
+      const found = key(n.t);
+      out.text = found ? { key: found } : { raw: n.t };
+    }
+    if (n.l) out.action = action(n.l.to, sheets, known);
+    if (n.ch) {
+      // однакові назви сусідів розрізняє номер
+      const seen = new Map<string, number>();
+      out.children = n.ch.map((c) => {
+        const name = c.t === undefined ? c.n : "text";
+        const at = seen.get(name) ?? 0;
+        seen.set(name, at + 1);
+        return visit(c, `${id}/${name}${at ? `[${at}]` : ""}`);
+      });
+    }
+    return out;
+  };
+  return visit(screen, screen.id);
+}
+
+export async function screens(): Promise<Screen[]> {
+  const { load } = await import("../../test-app/src/generated/index.ts");
+  const all: Screen[] = [];
+  for (const l of Object.values(load))
+    all.push(...Object.values(((await l()) as { default: Record<string, Screen> }).default));
+  return all.sort((a, b) => a.id.localeCompare(b.id));
+}
+
+if (import.meta.main) {
+  const yaml = async <T>(f: string) => Bun.YAML.parse(await Bun.file(join(ROOT, f)).text()) as T;
+  const registry = await yaml<Registry>("spec/ui/components.yaml");
+  const nav = await yaml<{ sheets: string[] }>("spec/nav.yaml");
+  const all = await screens();
+  const known = new Set(all.map((s) => s.id));
+  const sheets = new Set(nav.sheets);
+  const ir = all.map((s) => ({
+    screen: s.id,
+    title: s.name.slice(s.id.length + 1),
+    overlay: sheets.has(s.id) ? "sheet" : undefined,
+    root: screenIr(s, registry, sheets, known),
+    hotspots: s.hot.map((h) => ({ rect: h.r, action: action(h.to, sheets, known) })),
+  }));
+  await Bun.write(join(ROOT, "build/ui/ir.json"), JSON.stringify(ir));
+  console.log(`IR: екранів ${ir.length} → build/ui/ir.json`);
+}

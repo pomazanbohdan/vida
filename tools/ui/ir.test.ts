@@ -1,0 +1,27 @@
+import { expect, test } from "bun:test";
+import { action, screenIr } from "./ir.ts";
+import type { Screen } from "../../test-app/src/types.ts";
+
+const known = new Set(["AAA-01", "AAA-02"]);
+const sheets = new Set(["AAA-02"]);
+const box = (extra: object) => ({ n: "Frame", r: [0, 0, 1, 1], ...extra });
+const screen = (ch: object[]) => ({ ...box({ ch }), id: "AAA-01", name: "AAA-01 Тест", states: [], hot: [] }) as unknown as Screen;
+
+test("дії типізовані, аркуш відрізняється від переходу", () => {
+  expect(action("AAA-02", sheets, known)).toEqual({ type: "sheet", to: "AAA-02" });
+  expect(action("confirm:Видалити?|Видалити|done:Видалено>AAA-01", sheets, known)).toEqual({
+    type: "confirm",
+    title: "Видалити?",
+    button: "Видалити",
+    then: { type: "done", text: "Видалено", to: "AAA-01" },
+  });
+});
+test("невідома ціль і невідомий компонент зупиняють збірку", () => {
+  expect(() => action("AAA-09", sheets, known)).toThrow("немає екрана");
+  expect(() => action("fly:away", sheets, known)).toThrow("невідома дія");
+  expect(() => screenIr(screen([box({ set: "Нове" })]), { fig: {} }, sheets, known)).toThrow("не описаний");
+});
+test("однакові сусіди мають різні стабільні ID", () => {
+  const ir = screenIr(screen([box({}), box({})]), { fig: {} }, sheets, known);
+  expect(ir.children!.map((c) => c.id)).toEqual(["AAA-01/Frame", "AAA-01/Frame[1]"]);
+});
