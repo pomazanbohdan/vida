@@ -1806,3 +1806,388 @@ win.actions_saved: {text: ".input {$n :integer}\n.match $n\nzero {{تم حفظ {
 win.quit_vida: {text: "الخروج من VIDA", source: "e9bbda", state: machine}
 web.write_to_general: {text: "الكتابة في «عام»", source: "0e72a6", state: machine}
 file.chat_general: {text: "محادثة «عام»", source: "7f3fb2", state: machine}
+cal.weekday_mon_short: {text: "الاثنين", source: "24b2a0", state: machine}
+cal.weekday_tue_short: {text: "الثلاثاء", source: "529541", state: machine}
+cal.weekday_wed_short: {text: "الأربعاء", source: "23408b", state: machine}
+cal.weekday_thu_short: {text: "الخميس", source: "3593cc", state: machine}
+cal.weekday_fri_short: {text: "الجمعة", source: "bbd6e3", state: machine}
+cal.weekday_sat_short: {text: "السبت", source: "6b782d", state: machine}
+cal.weekday_sun_short: {text: "الأحد", source: "48c98c", state: machine}
+cal.weekday_tuesday: {text: "الثلاثاء", source: "42e43b", state: machine}
+cal.weekday_wednesday: {text: "الأربعاء", source: "5656b9", state: machine}
+cal.weekday_thursday: {text: "الخميس", source: "76031d", state: machine}
+cal.weekday_friday: {text: "الجمعة", source: "d166e8", state: machine}
+cal.weekdays: {text: "أيام الأسبوع", source: "a11e1f", state: machine}
+cal.weekdays_mon_wed_fri: {text: "الاثنين، الأربعاء، الجمعة", source: "d3b16c", state: machine}
+cal.june_2027: {text: "يونيو 2027", source: "28c390", state: machine}
+cal.june_2027_upper: {text: "يونيو 2027", source: "8e2449", state: machine}
+cal.july_2027: {text: "يوليو 2027", source: "82cda9", state: machine}
+cal.prev_month_may: {text: "‹ مايو", source: "e71f2c", state: machine}
+cal.next_month_july: {text: "يوليو ›", source: "3eb2f7", state: machine}
+cal.july_1: {text: "1 يوليو", source: "197c8d", state: machine}
+cal.july_7: {text: "7 يوليو", source: "ca6737", state: machine}
+cal.july_14: {text: "14 يوليو", source: "5a52fb", state: machine}
+cal.august_31: {text: "31 أغسطس", source: "05cf8d", state: machine}
+cal.july_1_2027: {text: "1 يوليو 2027", source: "466f55", state: machine}
+cal.june_3_2027: {text: "3 يونيو 2027", source: "789919", state: machine}
+cal.june_3_17_18: {text: "3 يونيو، 17:00–18:00", source: "d4a10f", state: machine}
+cal.june_3_17_18_comma: {text: "3 يونيو، 17:00–18:00", source: "d4a10f", state: machine}
+cal.june_3_18_19: {text: "3 يونيو، 18:00–19:00", source: "2ac93d", state: machine}
+cal.june_14_10_weekly: {text: "14 يونيو، 10:00 · أسبوعيًا", source: "7bb6e2", state: machine}
+cal.june_21_10: {text: "21 يونيو، 10:00", source: "30c33e", state: machine}
+cal.june_16_9_12: {text: "16 يونيو، 9:00–12:00", source: "1f911b", state: machine}
+cal.time_10_1030_weekly: {text: "10:00–10:30 · أسبوعيًا", source: "fb6176", state: machine}
+cal.prev_week: {text: "‹ الأسبوع السابق", source: "23be14", state: machine}
+cal.next: {text: "التالي ›", source: "51802b", state: machine}
+cal.prev_days: {text: "‹ الأيام السابقة", source: "e0d97b", state: machine}
+cal.next_days: {text: "الأيام التالية ›", source: "7c9795", state: machine}
+cal.prev_day: {text: "‹ اليوم السابق", source: "012932", state: machine}
+cal.earlier: {text: "‹ أسبق", source: "1af207", state: machine}
+cal.later: {text: "لاحقًا ›", source: "9ce9a3", state: machine}
+cal.view_day: {text: "يوم", source: "987b9c", state: machine}
+cal.view_week: {text: "أسبوع", source: "f82be6", state: machine}
+cal.view_month: {text: "شهر", source: "082bc3", state: machine}
+cal.unit_year: {text: "سنة", source: "879e32", state: machine}
+cal.my_calendars: {text: "تقاويمي", source: "e4f8c2", state: machine}
+cal.birthdays: {text: "أعياد الميلاد", source: "9cfef1", state: machine}
+cal.connected_calendars: {text: "التقاويم المتصلة", source: "15a5ee", state: machine}
+cal.calendar_settings: {text: "إعدادات التقويم", source: "c00cf4", state: machine}
+cal.import_export: {text: "الاستيراد والتصدير", source: "fe6115", state: machine}
+cal.event: {text: "حدث", source: "ad8919", state: machine}
+cal.birthday: {text: "عيد الميلاد", source: "a6b9d6", state: machine}
+cal.focus_time: {text: "وقت التركيز", source: "b751e6", state: machine}
+cal.work_location: {text: "مكان العمل", source: "4e5e0f", state: machine}
+cal.new_event: {text: "حدث جديد", source: "2ef379", state: machine}
+cal.space_team: {text: "المساحة: فريق «{$name}»", source: "4c983f", state: machine}
+cal.when: {text: "متى", source: "769bb1", state: machine}
+cal.repeat: {text: "التكرار", source: "659eba", state: machine}
+cal.no_repeat: {text: "بدون تكرار", source: "69f96c", state: machine}
+cal.guests: {text: "الضيوف", source: "3c23a6", state: machine}
+cal.video_call: {text: "مكالمة فيديو", source: "ad60f4", state: machine}
+cal.remind_1_hour_before: {text: "قبل ساعة واحدة", source: "f2a1e2", state: machine}
+cal.color: {text: "اللون", source: "1d0c83", state: machine}
+cal.color_default: {text: "الافتراضي", source: "808d7d", state: machine}
+cal.description_attachments: {text: "الوصف والمرفقات", source: "8b6bcc", state: machine}
+cal.send_invites: {text: "إرسال الدعوات", source: "64f015", state: machine}
+cal.add_guest: {text: "إضافة شخص إلى الضيوف", source: "357de4", state: machine}
+cal.unknown: {text: "غير معروف", source: "bc7819", state: machine}
+cal.upcoming_time: {text: "الوقت المقترح", source: "582ebe", state: machine}
+cal.all_selected_free: {text: "الوقت متاح للجميع", source: "c938d0", state: machine}
+cal.weekly_on_monday: {text: "أسبوعيًا يوم الاثنين", source: "006a5b", state: machine}
+cal.monthly_on_14: {text: "شهريًا في اليوم 14", source: "30d851", state: machine}
+cal.yearly: {text: "سنويًا", source: "7622eb", state: machine}
+cal.every_weekday: {text: "كل يوم عمل", source: "66a1aa", state: machine}
+cal.custom_rule: {text: "قاعدة مخصصة", source: "3bc9e5", state: machine}
+cal.custom_repeat: {text: "تكرار مخصص", source: "c3efec", state: machine}
+cal.event_task_or_habit: {text: "حدث أو مهمة أو عادة", source: "642c35", state: machine}
+cal.every: {text: "كل", source: "3560d9", state: machine}
+cal.ends: {text: "الانتهاء", source: "2ead21", state: machine}
+cal.never: {text: "أبدًا", source: "80c305", state: machine}
+cal.after_10_times: {text: "بعد 10 مرات", source: "26574d", state: machine}
+cal.from_completion_date: {text: "من تاريخ الإنجاز", source: "3fd52d", state: machine}
+cal.for_tasks: {text: "للمهام", source: "b1af94", state: machine}
+cal.remind_10_minutes_before: {text: "قبل 10 دقائق", source: "b1e2cd", state: machine}
+cal.remind_1_day_before: {text: "قبل يوم واحد", source: "0ef8e5", state: machine}
+cal.custom_reminder: {text: "تذكير مخصص", source: "c65325", state: machine}
+cal.before_event_or_due: {text: "قبل الحدث أو الموعد النهائي", source: "a1dc33", state: machine}
+cal.how_early: {text: "قبل كم", source: "a1407c", state: machine}
+cal.unit_minutes: {text: "دقائق", source: "092f99", state: machine}
+cal.unit_hours: {text: "ساعات", source: "9e25a3", state: machine}
+cal.unit_days_gen: {text: "أيام", source: "f6bb0f", state: machine}
+cal.unit_weeks_gen: {text: "أسابيع", source: "7d7526", state: machine}
+cal.at_time: {text: "في أي وقت", source: "7f497e", state: machine}
+cal.event_color: {text: "لون الحدث", source: "674491", state: machine}
+cal.place_home: {text: "المنزل", source: "70f8bb", state: machine}
+cal.other_place: {text: "مكان آخر", source: "e12923", state: machine}
+cal.days: {text: "الأيام", source: "f6bb0f", state: machine}
+cal.weekly_10_1030: {text: "أسبوعيًا، 10:00–10:30", source: "146c38", state: machine}
+cal.timezone_moved_from: {text: "Europe/Kyiv · تغيير الموعد من {$time}", source: "e92634", state: machine}
+cal.join_video_call: {text: "الانضمام إلى مكالمة الفيديو", source: "c49a5f", state: machine}
+cal.time_changed_previous_ignored: {text: "تغيّر الوقت. لا يُحتسب ردّك السابق.", source: "230dfe", state: machine}
+cal.time_changed_guests_answer_again: {text: "تغيّر الوقت. على الضيوف الرد من جديد.", source: "4442df", state: machine}
+cal.you_awaiting_reply: {text: "أنت — بانتظار الرد", source: "1156bc", state: machine}
+cal.rsvp_yes: {text: "سأحضر", source: "d0c5eb", state: machine}
+cal.rsvp_maybe: {text: "ربما", source: "56dd8d", state: machine}
+cal.rsvp_no: {text: "لن أتمكن", source: "e70de6", state: machine}
+cal.suggest_another_time: {text: "اقتراح وقت آخر", source: "37fa99", state: machine}
+cal.recurring_event: {text: "حدث متكرر", source: "80f44e", state: machine}
+cal.this_only: {text: "هذا الحدث فقط", source: "1e8e4f", state: machine}
+cal.this_and_following: {text: "هذا الحدث وما يليه", source: "2140f9", state: machine}
+cal.focus: {text: "التركيز", source: "fe7f55", state: machine}
+cal.no_notifications: {text: "دون إشعارات", source: "b08626", state: machine}
+cal.decline_invitations: {text: "رفض الدعوات", source: "1cb2d0", state: machine}
+cal.decline_new_invitations: {text: "رفض الدعوات الجديدة", source: "97f226", state: machine}
+cal.add_calendar: {text: "إضافة تقويم", source: "8fadb5", state: machine}
+cal.google: {text: "Google", source: "2b681c", state: machine}
+cal.microsoft: {text: "Microsoft", source: "11f324", state: machine}
+cal.phone_calendar: {text: "تقويم الهاتف", source: "3bb910", state: machine}
+cal.direction: {text: "الاتجاه", source: "fd8e45", state: machine}
+cal.sync_read_only: {text: "قراءة فقط", source: "601dcc", state: machine}
+cal.calendars: {text: "التقاويم", source: "944450", state: machine}
+cal.both_ways: {text: "الاتجاهان", source: "1becbb", state: machine}
+cal.import_ics: {text: "استيراد .ics", source: "135ed9", state: machine}
+cal.export_ics: {text: "تصدير .ics", source: "984a02", state: machine}
+cal.week_start: {text: "بداية الأسبوع", source: "cca9b4", state: machine}
+cal.time_zone: {text: "المنطقة الزمنية", source: "eea79a", state: machine}
+cal.timezone_kyiv: {text: "Europe/Kyiv", source: "f17f43", state: machine}
+cal.timezone_warsaw: {text: "Europe/Warsaw", source: "7af48e", state: machine}
+cal.timezone_london: {text: "Europe/London", source: "3619d1", state: machine}
+cal.timezone_new_york: {text: "America/New_York", source: "91a5e4", state: machine}
+cal.event_duration: {text: "مدة الحدث", source: "362734", state: machine}
+cal.duration_30_min: {text: "30 دقيقة", source: "31bbe8", state: machine}
+cal.duration_45_min: {text: "45 دقيقة", source: "342b21", state: machine}
+cal.default_reminder: {text: "التذكير الافتراضي", source: "1991df", state: machine}
+cal.show_declined: {text: "إظهار الدعوات المرفوضة", source: "51d2d2", state: machine}
+cal.week_numbers: {text: "أرقام الأسابيع", source: "cb1660", state: machine}
+cal.birthdays_from_contacts: {text: "أعياد الميلاد من جهات الاتصال", source: "7a89cc", state: machine}
+cal.attachments_heading: {text: "المرفقات", source: "b8aca6", state: machine}
+cal.add_attachment: {text: "إضافة مرفق", source: "8577ca", state: machine}
+cal.save_description: {text: "حفظ الوصف", source: "3f4bbf", state: machine}
+cal.file_not_all_see: {text: "ليس بإمكان الجميع رؤية {$file}.", source: "7f97ed", state: machine}
+cal.give_access_to_guests: {text: "منح الوصول إلى ضيوف الحدث", source: "86dcfa", state: machine}
+cal.read_only: {text: "قراءة فقط", source: "601dcc", state: machine}
+cal.add_without_access: {text: "إضافة دون وصول", source: "b2d9ef", state: machine}
+cal.add_file: {text: "إضافة ملف", source: "4881d0", state: machine}
+cal.no_reminder: {text: "دون تذكير", source: "0206be", state: machine}
+cal.event_time: {text: "وقت الحدث", source: "795e7a", state: machine}
+cal.guest_attending: {text: "{$text} — حضور", source: "3f5f91", state: machine}
+cal.guest_awaiting_reply: {text: "{$text} — بانتظار الرد", source: "d92a65", state: machine}
+cal.edit_event: {text: "تعديل الحدث", source: "a70284", state: machine}
+cal.delete_event: {text: "حذف الحدث", source: "cb30da", state: machine}
+cal.change_event: {text: "تغيير الحدث", source: "431a4d", state: machine}
+cal.show_events: {text: "إظهار الأحداث", source: "50cb85", state: machine}
+cal.push_changes_back: {text: "إرسال التغييرات إلى المصدر", source: "e5b341", state: machine}
+cal.disconnect_calendar: {text: "فصل التقويم", source: "678c27", state: machine}
+cal.all_day: {text: "طوال اليوم", source: "114574", state: machine}
+cal.birthday_named: {text: "عيد الميلاد: {$text}", source: "35693b", state: machine}
+cal.guests_no_access: {text: ".input {$n :integer}\n.match $n\nzero {{لا يوجد ضيوف دون وصول}}\none {{ضيف واحد دون وصول}}\ntwo {{ضيفان دون وصول}}\nfew {{{$n} ضيوف دون وصول}}\nmany {{{$n} ضيفًا دون وصول}}\n* {{{$n} ضيف دون وصول}}", source: "fe9cf7", state: machine}
+cal.office_named: {text: "مكتب «{$name}»", source: "7cbd7c", state: machine}
+cal.invitation_from: {text: "دعوة · {$text}", source: "da5f40", state: machine}
+cal.free_status: {text: "متاح", source: "75f527", state: machine}
+cal.busy_range: {text: "مشغول 17:00–18:00", source: "55f138", state: machine}
+cal.organized_by: {text: "تنظيم: {$text}", source: "5ebe02", state: machine}
+cal.you_organize: {text: "تنظيم هذا الحدث من طرفك", source: "c52d38", state: machine}
+frm.pinned_heading: {text: "المثبّتة", source: "177986", state: machine}
+frm.general_topic: {text: "عام", source: "9239ee", state: machine}
+frm.topic_preview_time: {text: "{$text} · {$time}", source: "ab245f", state: machine}
+frm.topic_preview_yesterday: {text: "{$text} · أمس", source: "e83bec", state: machine}
+frm.topic_preview_you_monday: {text: "أنت: {$text} · الاثنين", source: "14b1a8", state: machine}
+frm.subsections_heading: {text: "الأقسام الفرعية", source: "4e8785", state: machine}
+frm.june_12_1014: {text: "12 يونيو، 10:14", source: "cea809", state: machine}
+frm.june_12_1102: {text: "12 يونيو، 11:02", source: "98d2e5", state: machine}
+frm.june_12_1206: {text: "12 يونيو، 12:06", source: "034fc8", state: machine}
+frm.create_topic: {text: "إنشاء موضوع", source: "93e21d", state: machine}
+frm.manage_forum: {text: "إدارة المنتدى", source: "0fb784", state: machine}
+frm.forum_named: {text: "المنتدى · {$text}", source: "63fb85", state: machine}
+frm.topic_table_header: {text: "الموضوع · الردود · المشاهدات · آخر منشور", source: "9cc934", state: machine}
+frm.post_author_number: {text: "{$text}  ·  #{$n}", source: "1fd3f8", state: machine}
+frm.quote_last_post: {text: "اقتباس آخر منشور", source: "a5ed10", state: machine}
+frm.new_reply: {text: "رد جديد", source: "48e28e", state: machine}
+frm.quote: {text: "اقتباس", source: "309028", state: machine}
+frm.reply_text: {text: "نص الرد", source: "0450ab", state: machine}
+frm.publish_reply: {text: "نشر الرد", source: "bdd45b", state: machine}
+frm.new_topic: {text: "موضوع جديد", source: "b4e4a9", state: machine}
+frm.section: {text: "القسم", source: "f2c6b5", state: machine}
+frm.topic_title: {text: "عنوان الموضوع", source: "760692", state: machine}
+frm.first_post: {text: "أول منشور", source: "53169d", state: machine}
+frm.notify_about: {text: "الإشعار عن", source: "1a0330", state: machine}
+frm.all_replies: {text: "جميع الردود", source: "f33335", state: machine}
+frm.replies_to_me_and_mentions: {text: "الردود عليّ والإشارات فقط", source: "3f2e63", state: machine}
+frm.nothing: {text: "لا شيء", source: "448194", state: machine}
+frm.tags_and_sorting: {text: "الوسوم والترتيب", source: "b5299c", state: machine}
+frm.tags: {text: "الوسوم", source: "848eed", state: machine}
+frm.sort_last_reply: {text: "حسب آخر رد", source: "d343c0", state: machine}
+frm.sort_created: {text: "حسب تاريخ الإنشاء", source: "afe2b6", state: machine}
+frm.follow: {text: "متابعة", source: "66587a", state: machine}
+frm.pin_topic: {text: "تثبيت الموضوع", source: "03d5c0", state: machine}
+frm.close_topic: {text: "إغلاق الموضوع", source: "21ba1e", state: machine}
+frm.move: {text: "نقل", source: "76cdb9", state: machine}
+frm.merge: {text: "دمج", source: "ea8f0d", state: machine}
+frm.archive: {text: "أرشفة", source: "2621c6", state: machine}
+frm.topic_closed_note: {text: "أُغلق الموضوع — لا يمكن الرد.", source: "7bf9c2", state: machine}
+frm.open_topic: {text: "فتح الموضوع", source: "eb7c4d", state: machine}
+frm.move_to: {text: "نقل إلى", source: "349f80", state: machine}
+frm.merge_with: {text: "دمج مع", source: "e16f01", state: machine}
+frm.unmerge_impossible: {text: "لا يمكن فصل المواضيع مرة أخرى.", source: "d86d14", state: machine}
+frm.sections: {text: "الأقسام", source: "7ff5a6", state: machine}
+frm.moderators: {text: "فريق الإشراف", source: "6a847e", state: machine}
+frm.rules_and_access: {text: "القواعد والوصول", source: "29f8a8", state: machine}
+frm.delete_forum: {text: "حذف المنتدى", source: "0580c0", state: machine}
+frm.only_moderators_can_post: {text: "الكتابة لفريق الإشراف فقط", source: "3b70ed", state: machine}
+frm.create_section: {text: "إنشاء قسم", source: "76eb2e", state: machine}
+frm.parent_section: {text: "القسم الأعلى", source: "83db48", state: machine}
+frm.only_moderators_create_topics: {text: "إنشاء المواضيع لفريق الإشراف فقط", source: "0bf4de", state: machine}
+frm.archived: {text: "مؤرشف", source: "eddc81", state: machine}
+frm.delete_section: {text: "حذف القسم", source: "27d032", state: machine}
+frm.new_tag: {text: "وسم جديد", source: "0a6181", state: machine}
+frm.add_tag: {text: "إضافة وسم", source: "e0db29", state: machine}
+frm.who_creates_topics: {text: "من ينشئ المواضيع", source: "a10103", state: machine}
+frm.moderators_only: {text: "فريق الإشراف فقط", source: "230b78", state: machine}
+frm.newcomer_posts_review: {text: "أول منشورات الأعضاء الجدد للمراجعة", source: "041f01", state: machine}
+frm.forum_rules: {text: "قواعد المنتدى", source: "ca936e", state: machine}
+frm.forum_relays: {text: "مُرحِّلات المنتدى", source: "11c776", state: machine}
+frm.tag: {text: "الوسم", source: "982963", state: machine}
+frm.forum_quoted: {text: "منتدى «{$name}»", source: "91a7d5", state: machine}
+frm.color_heading: {text: "اللون", source: "341716", state: machine}
+frm.save_tag: {text: "حفظ الوسم", source: "47a595", state: machine}
+frm.delete_tag: {text: "حذف الوسم", source: "2cde39", state: machine}
+frm.topics_will_remain: {text: "ستبقى المواضيع", source: "0a5018", state: machine}
+frm.help: {text: "المساعدة", source: "c47ae1", state: machine}
+frm.forum_sections: {text: "أقسام المنتدى", source: "9743bb", state: machine}
+frm.participants_topics: {text: ".input {$n :integer}\n.match $n\nzero {{لا يوجد مشاركون · مواضيع}}\none {{مشارك واحد · مواضيع}}\ntwo {{مشاركان · مواضيع}}\nfew {{{$n} مشاركين · مواضيع}}\nmany {{{$n} مشاركًا · مواضيع}}\n* {{{$n} مشارك · مواضيع}}", source: "eb98e5", state: machine}
+frm.topic_preview_unread: {text: ".input {$n :integer}\n.match $n\nzero {{{$text} · لا جديد}}\none {{{$text} · رسالة جديدة}}\ntwo {{{$text} · رسالتان جديدتان}}\nfew {{{$text} · {$n} رسائل جديدة}}\nmany {{{$text} · {$n} رسالة جديدة}}\n* {{{$text} · {$n} رسالة جديدة}}", source: "1af68d", state: machine}
+frm.forum_sections_count: {text: ".input {$n :integer}\n.match $n\nzero {{{$text} · لا أقسام}}\none {{{$text} · قسم واحد}}\ntwo {{{$text} · قسمان}}\nfew {{{$text} · {$n} أقسام}}\nmany {{{$text} · {$n} قسمًا}}\n* {{{$text} · {$n} قسم}}", source: "2cb368", state: machine}
+frm.section_meta_time: {text: ".input {$n :integer}\n.match $n\nzero {{لا أقسام فرعية · 8 مواضيع · الأحدث: {$text}، {$time}}}\none {{قسم فرعي واحد · 8 مواضيع · الأحدث: {$text}، {$time}}}\ntwo {{قسمان فرعيان · 8 مواضيع · الأحدث: {$text}، {$time}}}\nfew {{{$n} أقسام فرعية · 8 مواضيع · الأحدث: {$text}، {$time}}}\nmany {{{$n} قسمًا فرعيًا · 8 مواضيع · الأحدث: {$text}، {$time}}}\n* {{{$n} قسم فرعي · 8 مواضيع · الأحدث: {$text}، {$time}}}", source: "04de70", state: machine}
+frm.topic_meta_posts_yesterday: {text: ".input {$n :integer}\n.match $n\nzero {{لا مواضيع · 31 منشورًا · الأحدث: {$text}، أمس}}\none {{موضوع واحد · 31 منشورًا · الأحدث: {$text}، أمس}}\ntwo {{موضوعان · 31 منشورًا · الأحدث: {$text}، أمس}}\nfew {{{$n} مواضيع · 31 منشورًا · الأحدث: {$text}، أمس}}\nmany {{{$n} موضوعًا · 31 منشورًا · الأحدث: {$text}، أمس}}\n* {{{$n} موضوع · 31 منشورًا · الأحدث: {$text}، أمس}}", source: "a72791", state: machine}
+frm.topic_meta_posts_monday: {text: ".input {$n :integer}\n.match $n\nzero {{لا مواضيع · 9 منشورات · الأحدث: {$text}، الاثنين}}\none {{موضوع واحد · 9 منشورات · الأحدث: {$text}، الاثنين}}\ntwo {{موضوعان · 9 منشورات · الأحدث: {$text}، الاثنين}}\nfew {{{$n} مواضيع · 9 منشورات · الأحدث: {$text}، الاثنين}}\nmany {{{$n} موضوعًا · 9 منشورات · الأحدث: {$text}، الاثنين}}\n* {{{$n} موضوع · 9 منشورات · الأحدث: {$text}، الاثنين}}", source: "a57696", state: machine}
+frm.topic_meta_time: {text: ".input {$n :integer}\n.match $n\nzero {{لا مواضيع · الأحدث: {$text}، {$time}}}\none {{موضوع واحد · الأحدث: {$text}، {$time}}}\ntwo {{موضوعان · الأحدث: {$text}، {$time}}}\nfew {{{$n} مواضيع · الأحدث: {$text}، {$time}}}\nmany {{{$n} موضوعًا · الأحدث: {$text}، {$time}}}\n* {{{$n} موضوع · الأحدث: {$text}، {$time}}}", source: "91c744", state: machine}
+frm.topic_meta_yesterday: {text: ".input {$n :integer}\n.match $n\nzero {{لا مواضيع · الأحدث: {$text}، أمس}}\none {{موضوع واحد · الأحدث: {$text}، أمس}}\ntwo {{موضوعان · الأحدث: {$text}، أمس}}\nfew {{{$n} مواضيع · الأحدث: {$text}، أمس}}\nmany {{{$n} موضوعًا · الأحدث: {$text}، أمس}}\n* {{{$n} موضوع · الأحدث: {$text}، أمس}}", source: "655671", state: machine}
+frm.pinned_topic_meta: {text: ".input {$n :integer}\n.match $n\nzero {{مثبّت · {$text} · لا ردود · 58 مشاهدة}}\none {{مثبّت · {$text} · رد واحد · 58 مشاهدة}}\ntwo {{مثبّت · {$text} · ردان · 58 مشاهدة}}\nfew {{مثبّت · {$text} · {$n} ردود · 58 مشاهدة}}\nmany {{مثبّت · {$text} · {$n} ردًا · 58 مشاهدة}}\n* {{مثبّت · {$text} · {$n} رد · 58 مشاهدة}}", source: "237701", state: machine}
+frm.topic_row_yesterday: {text: ".input {$n :integer}\n.match $n\nzero {{{$text} · لا ردود · 71 · أمس}}\none {{{$text} · رد واحد · 71 · أمس}}\ntwo {{{$text} · ردان · 71 · أمس}}\nfew {{{$text} · {$n} ردود · 71 · أمس}}\nmany {{{$text} · {$n} ردًا · 71 · أمس}}\n* {{{$text} · {$n} رد · 71 · أمس}}", source: "f951da", state: machine}
+frm.closed_topic_meta: {text: ".input {$n :integer}\n.match $n\nzero {{مغلق · {$text} · لا ردود · 90}}\none {{مغلق · {$text} · رد واحد · 90}}\ntwo {{مغلق · {$text} · ردان · 90}}\nfew {{مغلق · {$text} · {$n} ردود · 90}}\nmany {{مغلق · {$text} · {$n} ردًا · 90}}\n* {{مغلق · {$text} · {$n} رد · 90}}", source: "d8aeb8", state: machine}
+frm.section_topics: {text: ".input {$n :integer}\n.match $n\nzero {{{$text} · لا مواضيع}}\none {{{$text} · موضوع واحد}}\ntwo {{{$text} · موضوعان}}\nfew {{{$text} · {$n} مواضيع}}\nmany {{{$text} · {$n} موضوعًا}}\n* {{{$text} · {$n} موضوع}}", source: "f3e6b2", state: machine}
+frm.section_replies: {text: ".input {$n :integer}\n.match $n\nzero {{{$text} · لا ردود}}\none {{{$text} · رد واحد}}\ntwo {{{$text} · ردان}}\nfew {{{$text} · {$n} ردود}}\nmany {{{$text} · {$n} ردًا}}\n* {{{$text} · {$n} رد}}", source: "1b49b7", state: machine}
+frm.author_replies: {text: ".input {$n :integer}\n.match $n\nzero {{{$text} · لا ردود}}\none {{{$text} · رد واحد}}\ntwo {{{$text} · ردان}}\nfew {{{$text} · {$n} ردود}}\nmany {{{$text} · {$n} ردًا}}\n* {{{$text} · {$n} رد}}", source: "1b49b7", state: machine}
+frm.subsections_topics: {text: ".input {$n :integer}\n.match $n\nzero {{لا أقسام فرعية · 8 مواضيع}}\none {{قسم فرعي واحد · 8 مواضيع}}\ntwo {{قسمان فرعيان · 8 مواضيع}}\nfew {{{$n} أقسام فرعية · 8 مواضيع}}\nmany {{{$n} قسمًا فرعيًا · 8 مواضيع}}\n* {{{$n} قسم فرعي · 8 مواضيع}}", source: "b1f6e1", state: machine}
+frm.topic_count: {text: ".input {$n :integer}\n.match $n\nzero {{لا مواضيع}}\none {{موضوع واحد}}\ntwo {{موضوعان}}\nfew {{{$n} مواضيع}}\nmany {{{$n} موضوعًا}}\n* {{{$n} موضوع}}", source: "e268e4", state: machine}
+frm.forum_named_sections: {text: ".input {$n :integer}\n.match $n\nzero {{منتدى {$text} · لا أقسام}}\none {{منتدى {$text} · قسم واحد}}\ntwo {{منتدى {$text} · قسمان}}\nfew {{منتدى {$text} · {$n} أقسام}}\nmany {{منتدى {$text} · {$n} قسمًا}}\n* {{منتدى {$text} · {$n} قسم}}", source: "8221cf", state: machine}
+frm.topic_stats: {text: ".input {$n :integer}\n.match $n\nzero {{لا ردود · 143 مشاهدة · الأخير: {$text}، {$time}}}\none {{رد واحد · 143 مشاهدة · الأخير: {$text}، {$time}}}\ntwo {{ردّان · 143 مشاهدة · الأخير: {$text}، {$time}}}\nfew {{{$n} ردود · 143 مشاهدة · الأخير: {$text}، {$time}}}\nmany {{{$n} ردًا · 143 مشاهدة · الأخير: {$text}، {$time}}}\n* {{{$n} رد · 143 مشاهدة · الأخير: {$text}، {$time}}}", source: "117866", state: machine}
+frm.topic_created_by: {text: "{$text} · إنشاء الموضوع  ·  #1", source: "1a9d87", state: machine}
+frm.moderates: {text: "{$text} · الإشراف  ·  #3", source: "7d435e", state: machine}
+frm.your_forum: {text: "منتدى · منتداك", source: "9cd8ce", state: machine}
+frm.quoted_forum: {text: "منتدى «{$name}»", source: "6a4d4d", state: machine}
+note.tab_mine: {text: "ملاحظاتي", source: "d42af7", state: machine}
+note.tab_shared: {text: "المشتركة", source: "50d0d8", state: machine}
+note.pinned_heading: {text: "المثبّتة", source: "177986", state: machine}
+note.notes_count: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} ملاحظة}}\none {{ملاحظة واحدة}}\ntwo {{ملاحظتان}}\nfew {{{$n} ملاحظات}}\nmany {{{$n} ملاحظةً}}\n* {{{$n} ملاحظة}}", source: "ace5d2", state: machine}
+note.conflict_two_variants: {text: "تعارض · نسختان", source: "5f8442", state: machine}
+note.drawing: {text: "رسم", source: "9de360", state: machine}
+note.voice: {text: "صوت", source: "3091c8", state: machine}
+note.color: {text: "اللون", source: "1d0c83", state: machine}
+note.tags: {text: "الوسوم", source: "848eed", state: machine}
+note.trash: {text: "سلة المهملات", source: "e3bf62", state: machine}
+note.read_only: {text: "للقراءة فقط", source: "9b19a5", state: machine}
+note.folder_actions: {text: "إجراءات المجلد", source: "a2bd91", state: machine}
+note.folder_actions_desc: {text: "الاسم والوصول والحذف", source: "8797ec", state: machine}
+note.view_cards: {text: "بطاقات", source: "0f830b", state: machine}
+note.shared_with_me: {text: "المشتركة معي", source: "f40ca8", state: machine}
+note.with_conflict: {text: "بها تعارض", source: "eef9ff", state: machine}
+note.export: {text: "تصدير", source: "f3e4fa", state: machine}
+note.deleted_in_days: {text: ".input {$n :integer}\n.match $n\nzero {{تُحذف بعد {$n} يوم}}\none {{تُحذف بعد يوم واحد}}\ntwo {{تُحذف بعد يومين}}\nfew {{تُحذف بعد {$n} أيام}}\nmany {{تُحذف بعد {$n} يومًا}}\n* {{تُحذف بعد {$n} يوم}}", source: "71d7d4", state: machine}
+note.deleted_yesterday: {text: "حُذفت أمس", source: "0a5fa1", state: machine}
+note.restore_all: {text: "استعادة الكل", source: "9eca7f", state: machine}
+note.empty_trash: {text: "إفراغ سلة المهملات", source: "04382a", state: machine}
+note.reminder_friday_time: {text: "الجمعة، {$time}", source: "e44f94", state: machine}
+note.team_context: {text: "ملاحظة · فريق «{$name}»", source: "3e3e85", state: machine}
+note.synced_access_count: {text: "تمت المزامنة · الوصول: {$n}", source: "65a247", state: machine}
+note.editing_now_cursor: {text: "{$text} · قيد التعديل الآن |", source: "05b643", state: machine}
+note.linked_task_in_progress: {text: "مهمة مرتبطة · قيد التنفيذ", source: "39731d", state: machine}
+note.mentioned_in: {text: "مذكورة في", source: "dc8ad4", state: machine}
+note.places_count: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} مكان}}\none {{مكان واحد}}\ntwo {{مكانان}}\nfew {{{$n} أماكن}}\nmany {{{$n} مكانًا}}\n* {{{$n} مكان}}", source: "c62441", state: machine}
+note.context_personal: {text: "ملاحظة · شخصية", source: "0a2a4f", state: machine}
+note.new_item: {text: "عنصر جديد", source: "4a91d6", state: machine}
+note.add_item: {text: "إضافة عنصر", source: "5bcf4d", state: machine}
+note.done_count: {text: "المكتملة · {$n}", source: "ea2901", state: machine}
+note.background: {text: "الخلفية", source: "64dd60", state: machine}
+note.actions: {text: "الإجراءات", source: "c3cd63", state: machine}
+note.pen: {text: "قلم", source: "cf6c07", state: machine}
+note.marker: {text: "ماركر", source: "4290a8", state: machine}
+note.eraser: {text: "ممحاة", source: "a57428", state: machine}
+note.recording_time: {text: "تسجيل · {$time}", source: "b5c145", state: machine}
+note.transcript_hint: {text: "سيظهر النص أسفل التسجيل إذا كان التعرّف متاحًا على الجهاز", source: "4f3bc8", state: machine}
+note.stop_and_save: {text: "إيقاف وحفظ", source: "4c004a", state: machine}
+note.color_and_background: {text: "اللون والخلفية", source: "b4276a", state: machine}
+note.archive: {text: "أرشفة", source: "2621c6", state: machine}
+note.collaborators: {text: "المتعاونون", source: "6eb695", state: machine}
+note.history: {text: "السجل", source: "90ccd6", state: machine}
+note.move_to_folder: {text: "نقل إلى مجلد", source: "a7e127", state: machine}
+note.remove_reminder: {text: "إزالة التذكير", source: "ccd793", state: machine}
+note.create_tag: {text: "إنشاء وسم", source: "d1f343", state: machine}
+note.update_required: {text: "يلزم التحديث", source: "f440d8", state: machine}
+note.newer_format: {text: "ملاحظة بتنسيق أحدث", source: "23356e", state: machine}
+note.editing_disabled_newer_format: {text: "التعديل معطّل لتفادي فقدان البيانات. الدردشات والتطبيقات الأخرى تعمل.", source: "ff1f21", state: machine}
+note.read_without_editing: {text: "القراءة دون تعديل", source: "af95ef", state: machine}
+note.new_note: {text: "ملاحظة جديدة", source: "2b7b05", state: machine}
+note.title_field: {text: "العنوان", source: "768e0c", state: machine}
+note.start_writing: {text: "البدء بالكتابة", source: "ffe60e", state: machine}
+note.share_preview_check: {text: "التحقق مما سيُفتح تحديدًا", source: "f060e1", state: machine}
+note.recipient_existing_profile: {text: "{$text} · ملف VIDA موجود", source: "94d9fb", state: machine}
+note.only_folder_named: {text: "المجلد «{$name}» فقط", source: "fa20a8", state: machine}
+note.add_file: {text: "إضافة ملف", source: "4881d0", state: machine}
+note.future_changes: {text: "التغييرات المستقبلية", source: "acb0dc", state: machine}
+note.recipient_will_see_changes: {text: "ستراها الجهة المستلمة", source: "923cda", state: machine}
+note.view_only: {text: "للعرض فقط", source: "5559dd", state: machine}
+note.opened_explicitly_size: {text: "مفتوح صراحةً · {$size} م.ب", source: "2d3993", state: machine}
+note.linked_resource: {text: "مورد مرتبط", source: "b6490d", state: machine}
+note.yesterday_time: {text: "أمس، {$time}", source: "98c862", state: machine}
+note.offline_changes_merged: {text: "تم دمج التغييرات غير المتصلة", source: "6a46ef", state: machine}
+note.yesterday_time_no_conflicts: {text: "أمس، {$time} · بلا تعارضات", source: "5342c8", state: machine}
+note.conflict_resolved: {text: "تم حل التعارض", source: "589783", state: machine}
+note.created: {text: "أُنشئت الملاحظة", source: "0de2c4", state: machine}
+note.author_june2: {text: "{$text} · 2 يونيو", source: "6f3db2", state: machine}
+note.two_variants: {text: "نسختان", source: "671a7a", state: machine}
+note.row_named: {text: "{$text} · صف «{$name}»", source: "a72920", state: machine}
+note.current_variant: {text: "الحالي", source: "4fc0e2", state: machine}
+note.author_today_time: {text: "{$text} · اليوم، {$time}", source: "448e6d", state: machine}
+note.mine_variant: {text: "نسختي", source: "d42af7", state: machine}
+note.apply_mine: {text: "تطبيق نسختي", source: "0d847f", state: machine}
+note.saved_on_device_wait_sync: {text: "تم الحفظ على هذا الجهاز. ستتم المزامنة عند توفر الاتصال.", source: "74308a", state: machine}
+note.copy_on_device_named: {text: "توجد نسخة على الجهاز «{$name}».", source: "16f56d", state: machine}
+note.only_on_device_no_others: {text: "موجودة على هذا الجهاز فقط: لم تُربط أجهزة أخرى بعد.", source: "fce079", state: machine}
+note.other_devices_offline: {text: "أجهزتك الأخرى غير متصلة. ستتم المزامنة عند ظهور أحدها.", source: "3ba9dc", state: machine}
+note.open_my_devices: {text: "فتح أجهزتي", source: "d31bd6", state: machine}
+note.browser_personal: {text: "المتصفح · المساحة الشخصية", source: "cfecd0", state: machine}
+note.not_saved_in_browser: {text: "لم تُحفظ في المتصفح", source: "d2034c", state: machine}
+note.browser_storage_full: {text: "لم تُحفظ الملاحظة: مساحة المتصفح غير كافية. المسودة ما زالت مفتوحة، ويرجى عدم إغلاق علامة التبويب.", source: "040f05", state: machine}
+note.copy_draft: {text: "نسخ المسودة", source: "949942", state: machine}
+note.have_access_heading: {text: "لديهم وصول", source: "c40062", state: machine}
+note.member_edit: {text: "محرر: تعديل", source: "bb7606", state: machine}
+note.via_folder_heading: {text: "عبر المجلد", source: "834e89", state: machine}
+note.user_role_label: {text: "{$text} · مشاهد", source: "42fd9b", state: machine}
+note.only_you_see: {text: "لا يرى الملاحظة إلا أنت.", source: "59ba29", state: machine}
+note.folder_notes_count: {text: ".input {$n :integer}\n.match $n\nzero {{مجلد «{$name}» · {$n} ملاحظة}}\none {{مجلد «{$name}» · ملاحظة واحدة}}\ntwo {{مجلد «{$name}» · ملاحظتان}}\nfew {{مجلد «{$name}» · {$n} ملاحظات}}\nmany {{مجلد «{$name}» · {$n} ملاحظةً}}\n* {{مجلد «{$name}» · {$n} ملاحظة}}", source: "9435e0", state: machine}
+note.folder_access_inherited: {text: "يسري الوصول على جميع ملاحظات المجلد، بما فيها الجديدة.", source: "3fba7a", state: machine}
+note.via_space_heading: {text: "عبر المساحة", source: "69fe94", state: machine}
+note.members_can_read: {text: "الأعضاء · قراءة", source: "55a3a4", state: machine}
+note.role_viewer: {text: "مشاهد", source: "dbad9f", state: machine}
+note.perm_read: {text: "قراءة", source: "852b43", state: machine}
+note.role_commenter: {text: "معلّق", source: "bf4df9", state: machine}
+note.perm_read_comment: {text: "القراءة والتعليق", source: "5edde6", state: machine}
+note.access_terminated_note_removed: {text: "تم إنهاء الوصول. أُزيلت الملاحظة من هذا الجهاز.", source: "b399ba", state: machine}
+note.back_to_my_notes: {text: "العودة إلى ملاحظاتي", source: "2c78ec", state: machine}
+note.no_folder: {text: "بلا مجلد", source: "602b5b", state: machine}
+note.folder_shared_will_see: {text: "«{$name}» مجلد مشترك: ستظهر الملاحظة لـ{$text}.", source: "3896f5", state: machine}
+note.move: {text: "نقل", source: "76cdb9", state: machine}
+note.rename: {text: "إعادة تسمية", source: "d3f4cb", state: machine}
+note.folder_access: {text: "الوصول إلى المجلد", source: "3f57e8", state: machine}
+note.save_name: {text: "حفظ الاسم", source: "8ce686", state: machine}
+note.task_context: {text: "مهمة · {$text}", source: "1c60d9", state: machine}
+note.only_openable_shown: {text: "لا يُعرض إلا ما يمكنك فتحه.", source: "f4c014", state: machine}
+note.new_name: {text: "الاسم الجديد", source: "9e627c", state: machine}
+note.you_today: {text: "أنت · اليوم", source: "c5adff", state: machine}
+note.you_yesterday: {text: "أنت · أمس", source: "ff26ae", state: machine}
+note.readers_no_access: {text: ".input {$n :integer}\n.match $n\nzero {{لا يوجد قراء دون وصول}}\none {{قارئ واحد دون وصول}}\ntwo {{قارئان دون وصول}}\nfew {{{$n} قراء دون وصول}}\nmany {{{$n} قارئًا دون وصول}}\n* {{{$n} قارئ دون وصول}}", source: "362623", state: machine}
+note.not_everyone_can_see_file: {text: "لا يستطيع الجميع رؤية {$file}.", source: "7f97ed", state: machine}
+note.give_readers_access: {text: "منح الوصول إلى قرّاء الملاحظة", source: "2cd353", state: machine}
+note.add_without_access: {text: "إضافة دون وصول", source: "b2d9ef", state: machine}
+note.add_to_note: {text: "إضافة إلى الملاحظة", source: "8b3263", state: machine}
+note.recording: {text: "تسجيل", source: "9b98e1", state: machine}
+note.save_states: {text: "حالات الحفظ", source: "9f6c44", state: machine}
+note.not_synced_yet: {text: "لم تتم المزامنة بعد", source: "f8c916", state: machine}
+note.choose_option: {text: "اختيار أحد الخيارات", source: "45b9ce", state: machine}
+note.personal_context: {text: "{$text} · شخصي", source: "daac81", state: machine}
+note.personal_note_space: {text: "ملاحظة · شخصي", source: "286b70", state: machine}
+note.project_note_read_only: {text: "ملاحظة المشروع · للقراءة فقط", source: "63eae5", state: machine}
+note.only_note_named: {text: "الملاحظة «{$name}» فقط", source: "8db8d6", state: machine}
+note.version_today_time: {text: "النسخة · اليوم، {$time}", source: "2bd67d", state: machine}
+note.archive_read_only: {text: "الأرشيف · للقراءة فقط", source: "df7dec", state: machine}
+note.restore_from_archive: {text: "استعادة من الأرشيف", source: "738f65", state: machine}
+note.delete_forever: {text: "حذف نهائي", source: "8debd8", state: machine}
+note.trash_deleted_yesterday: {text: "سلة المهملات · حُذفت أمس", source: "96d5bd", state: machine}
+note.restore_note: {text: "استعادة الملاحظة", source: "1b984c", state: machine}
+note.shared_by: {text: "مشاركة من {$text} · قراءة فقط", source: "ab01a8", state: machine}
+note.changed_named: {text: "تعديل «{$name}» · {$text}", source: "0a30b4", state: machine}
+note.file_added: {text: "إضافة {$file} · {$text}", source: "de0552", state: machine}
+note.current_accepted: {text: "قبول الحالية · {$text}", source: "60db81", state: machine}
+note.change_by_restore: {text: "تعديل من {$text}. تُنشئ الاستعادة إصدارًا جديدًا ويبقى الحالي في السجل.", source: "b9feb2", state: machine}
+note.note_in_folder: {text: "ملاحظة · مجلد «{$name}»", source: "b0f038", state: machine}

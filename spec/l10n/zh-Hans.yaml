@@ -1806,3 +1806,388 @@ win.actions_saved: {text: ".input {$n :integer}\n.match $n\n* {{已在本设备�
 win.quit_vida: {text: "退出 VIDA", source: "e9bbda", state: machine}
 web.write_to_general: {text: "发消息到“综合”", source: "0e72a6", state: machine}
 file.chat_general: {text: "“综合”聊天", source: "7f3fb2", state: machine}
+cal.weekday_mon_short: {text: "周一", source: "24b2a0", state: machine}
+cal.weekday_tue_short: {text: "周二", source: "529541", state: machine}
+cal.weekday_wed_short: {text: "周三", source: "23408b", state: machine}
+cal.weekday_thu_short: {text: "周四", source: "3593cc", state: machine}
+cal.weekday_fri_short: {text: "周五", source: "bbd6e3", state: machine}
+cal.weekday_sat_short: {text: "周六", source: "6b782d", state: machine}
+cal.weekday_sun_short: {text: "周日", source: "48c98c", state: machine}
+cal.weekday_tuesday: {text: "星期二", source: "42e43b", state: machine}
+cal.weekday_wednesday: {text: "星期三", source: "5656b9", state: machine}
+cal.weekday_thursday: {text: "星期四", source: "76031d", state: machine}
+cal.weekday_friday: {text: "星期五", source: "d166e8", state: machine}
+cal.weekdays: {text: "星期几", source: "a11e1f", state: machine}
+cal.weekdays_mon_wed_fri: {text: "周一、周三、周五", source: "d3b16c", state: machine}
+cal.june_2027: {text: "2027年6月", source: "28c390", state: machine}
+cal.june_2027_upper: {text: "2027年6月", source: "8e2449", state: machine}
+cal.july_2027: {text: "2027年7月", source: "82cda9", state: machine}
+cal.prev_month_may: {text: "‹ 5月", source: "e71f2c", state: machine}
+cal.next_month_july: {text: "7月 ›", source: "3eb2f7", state: machine}
+cal.july_1: {text: "7月1日", source: "197c8d", state: machine}
+cal.july_7: {text: "7月7日", source: "ca6737", state: machine}
+cal.july_14: {text: "7月14日", source: "5a52fb", state: machine}
+cal.august_31: {text: "8月31日", source: "05cf8d", state: machine}
+cal.july_1_2027: {text: "2027年7月1日", source: "466f55", state: machine}
+cal.june_3_2027: {text: "2027年6月3日", source: "789919", state: machine}
+cal.june_3_17_18: {text: "6月3日 17:00–18:00", source: "d4a10f", state: machine}
+cal.june_3_17_18_comma: {text: "6月3日 17:00–18:00", source: "d4a10f", state: machine}
+cal.june_3_18_19: {text: "6月3日 18:00–19:00", source: "2ac93d", state: machine}
+cal.june_14_10_weekly: {text: "6月14日 10:00 · 每周", source: "7bb6e2", state: machine}
+cal.june_21_10: {text: "6月21日 10:00", source: "30c33e", state: machine}
+cal.june_16_9_12: {text: "6月16日 9:00–12:00", source: "1f911b", state: machine}
+cal.time_10_1030_weekly: {text: "10:00–10:30 · 每周", source: "fb6176", state: machine}
+cal.prev_week: {text: "‹ 上一周", source: "23be14", state: machine}
+cal.next: {text: "下一个 ›", source: "51802b", state: machine}
+cal.prev_days: {text: "‹ 前几天", source: "e0d97b", state: machine}
+cal.next_days: {text: "后几天 ›", source: "7c9795", state: machine}
+cal.prev_day: {text: "‹ 前一天", source: "012932", state: machine}
+cal.earlier: {text: "‹ 更早", source: "1af207", state: machine}
+cal.later: {text: "更晚 ›", source: "9ce9a3", state: machine}
+cal.view_day: {text: "天", source: "987b9c", state: machine}
+cal.view_week: {text: "周", source: "f82be6", state: machine}
+cal.view_month: {text: "月", source: "082bc3", state: machine}
+cal.unit_year: {text: "年", source: "879e32", state: machine}
+cal.my_calendars: {text: "我的日历", source: "e4f8c2", state: machine}
+cal.birthdays: {text: "生日", source: "9cfef1", state: machine}
+cal.connected_calendars: {text: "已连接的日历", source: "15a5ee", state: machine}
+cal.calendar_settings: {text: "日历设置", source: "c00cf4", state: machine}
+cal.import_export: {text: "导入和导出", source: "fe6115", state: machine}
+cal.event: {text: "日程", source: "ad8919", state: machine}
+cal.birthday: {text: "生日", source: "a6b9d6", state: machine}
+cal.focus_time: {text: "专注时间", source: "b751e6", state: machine}
+cal.work_location: {text: "工作地点", source: "4e5e0f", state: machine}
+cal.new_event: {text: "新建日程", source: "2ef379", state: machine}
+cal.space_team: {text: "空间：团队“{$name}”", source: "4c983f", state: machine}
+cal.when: {text: "时间", source: "769bb1", state: machine}
+cal.repeat: {text: "重复", source: "659eba", state: machine}
+cal.no_repeat: {text: "不重复", source: "69f96c", state: machine}
+cal.guests: {text: "来宾", source: "3c23a6", state: machine}
+cal.video_call: {text: "视频通话", source: "ad60f4", state: machine}
+cal.remind_1_hour_before: {text: "提前 1 小时", source: "f2a1e2", state: machine}
+cal.color: {text: "颜色", source: "1d0c83", state: machine}
+cal.color_default: {text: "默认", source: "808d7d", state: machine}
+cal.description_attachments: {text: "描述和附件", source: "8b6bcc", state: machine}
+cal.send_invites: {text: "发送邀请", source: "64f015", state: machine}
+cal.add_guest: {text: "添加来宾", source: "357de4", state: machine}
+cal.unknown: {text: "未知", source: "bc7819", state: machine}
+cal.upcoming_time: {text: "建议时间", source: "582ebe", state: machine}
+cal.all_selected_free: {text: "所有已选人员都有空", source: "c938d0", state: machine}
+cal.weekly_on_monday: {text: "每周一", source: "006a5b", state: machine}
+cal.monthly_on_14: {text: "每月 14 日", source: "30d851", state: machine}
+cal.yearly: {text: "每年", source: "7622eb", state: machine}
+cal.every_weekday: {text: "每个工作日", source: "66a1aa", state: machine}
+cal.custom_rule: {text: "自定义规则", source: "3bc9e5", state: machine}
+cal.custom_repeat: {text: "自定义重复", source: "c3efec", state: machine}
+cal.event_task_or_habit: {text: "日程、任务或习惯", source: "642c35", state: machine}
+cal.every: {text: "每", source: "3560d9", state: machine}
+cal.ends: {text: "结束", source: "2ead21", state: machine}
+cal.never: {text: "从不", source: "80c305", state: machine}
+cal.after_10_times: {text: "10 次后", source: "26574d", state: machine}
+cal.from_completion_date: {text: "从完成日期起", source: "3fd52d", state: machine}
+cal.for_tasks: {text: "用于任务", source: "b1af94", state: machine}
+cal.remind_10_minutes_before: {text: "提前 10 分钟", source: "b1e2cd", state: machine}
+cal.remind_1_day_before: {text: "提前 1 天", source: "0ef8e5", state: machine}
+cal.custom_reminder: {text: "自定义提醒", source: "c65325", state: machine}
+cal.before_event_or_due: {text: "日程或截止时间之前", source: "a1dc33", state: machine}
+cal.how_early: {text: "提前多久", source: "a1407c", state: machine}
+cal.unit_minutes: {text: "分钟", source: "092f99", state: machine}
+cal.unit_hours: {text: "小时", source: "9e25a3", state: machine}
+cal.unit_days_gen: {text: "天", source: "f6bb0f", state: machine}
+cal.unit_weeks_gen: {text: "周", source: "7d7526", state: machine}
+cal.at_time: {text: "几点", source: "7f497e", state: machine}
+cal.event_color: {text: "日程颜色", source: "674491", state: machine}
+cal.place_home: {text: "家", source: "70f8bb", state: machine}
+cal.other_place: {text: "其他地点", source: "e12923", state: machine}
+cal.days: {text: "星期", source: "f6bb0f", state: machine}
+cal.weekly_10_1030: {text: "每周，10:00–10:30", source: "146c38", state: machine}
+cal.timezone_moved_from: {text: "Europe/Kyiv · 由 {$time} 改期", source: "e92634", state: machine}
+cal.join_video_call: {text: "加入视频通话", source: "c49a5f", state: machine}
+cal.time_changed_previous_ignored: {text: "时间已更改，之前的回复不再计入。", source: "230dfe", state: machine}
+cal.time_changed_guests_answer_again: {text: "时间已更改，来宾需要重新回复。", source: "4442df", state: machine}
+cal.you_awaiting_reply: {text: "你 — 等待回复", source: "1156bc", state: machine}
+cal.rsvp_yes: {text: "参加", source: "d0c5eb", state: machine}
+cal.rsvp_maybe: {text: "可能", source: "56dd8d", state: machine}
+cal.rsvp_no: {text: "不参加", source: "e70de6", state: machine}
+cal.suggest_another_time: {text: "建议其他时间", source: "37fa99", state: machine}
+cal.recurring_event: {text: "重复日程", source: "80f44e", state: machine}
+cal.this_only: {text: "仅此日程", source: "1e8e4f", state: machine}
+cal.this_and_following: {text: "此日程及后续日程", source: "2140f9", state: machine}
+cal.focus: {text: "专注", source: "fe7f55", state: machine}
+cal.no_notifications: {text: "无通知", source: "b08626", state: machine}
+cal.decline_invitations: {text: "拒绝邀请", source: "1cb2d0", state: machine}
+cal.decline_new_invitations: {text: "拒绝新邀请", source: "97f226", state: machine}
+cal.add_calendar: {text: "添加日历", source: "8fadb5", state: machine}
+cal.google: {text: "Google", source: "2b681c", state: machine}
+cal.microsoft: {text: "Microsoft", source: "11f324", state: machine}
+cal.phone_calendar: {text: "手机日历", source: "3bb910", state: machine}
+cal.direction: {text: "方向", source: "fd8e45", state: machine}
+cal.sync_read_only: {text: "只读", source: "601dcc", state: machine}
+cal.calendars: {text: "日历", source: "944450", state: machine}
+cal.both_ways: {text: "双向", source: "1becbb", state: machine}
+cal.import_ics: {text: "导入 .ics", source: "135ed9", state: machine}
+cal.export_ics: {text: "导出 .ics", source: "984a02", state: machine}
+cal.week_start: {text: "一周开始", source: "cca9b4", state: machine}
+cal.time_zone: {text: "时区", source: "eea79a", state: machine}
+cal.timezone_kyiv: {text: "Europe/Kyiv", source: "f17f43", state: machine}
+cal.timezone_warsaw: {text: "Europe/Warsaw", source: "7af48e", state: machine}
+cal.timezone_london: {text: "Europe/London", source: "3619d1", state: machine}
+cal.timezone_new_york: {text: "America/New_York", source: "91a5e4", state: machine}
+cal.event_duration: {text: "日程时长", source: "362734", state: machine}
+cal.duration_30_min: {text: "30 分钟", source: "31bbe8", state: machine}
+cal.duration_45_min: {text: "45 分钟", source: "342b21", state: machine}
+cal.default_reminder: {text: "默认提醒", source: "1991df", state: machine}
+cal.show_declined: {text: "显示已拒绝", source: "51d2d2", state: machine}
+cal.week_numbers: {text: "周数", source: "cb1660", state: machine}
+cal.birthdays_from_contacts: {text: "来自联系人的生日", source: "7a89cc", state: machine}
+cal.attachments_heading: {text: "附件", source: "b8aca6", state: machine}
+cal.add_attachment: {text: "添加附件", source: "8577ca", state: machine}
+cal.save_description: {text: "保存描述", source: "3f4bbf", state: machine}
+cal.file_not_all_see: {text: "并非所有人都能看到 {$file}。", source: "7f97ed", state: machine}
+cal.give_access_to_guests: {text: "为日程来宾授予访问权限", source: "86dcfa", state: machine}
+cal.read_only: {text: "只读", source: "601dcc", state: machine}
+cal.add_without_access: {text: "添加但不授予访问权限", source: "b2d9ef", state: machine}
+cal.add_file: {text: "添加文件", source: "4881d0", state: machine}
+cal.no_reminder: {text: "不提醒", source: "0206be", state: machine}
+cal.event_time: {text: "日程时间", source: "795e7a", state: machine}
+cal.guest_attending: {text: "{$text} — 将参加", source: "3f5f91", state: machine}
+cal.guest_awaiting_reply: {text: "{$text} — 等待回复", source: "d92a65", state: machine}
+cal.edit_event: {text: "编辑日程", source: "a70284", state: machine}
+cal.delete_event: {text: "删除日程", source: "cb30da", state: machine}
+cal.change_event: {text: "更改日程", source: "431a4d", state: machine}
+cal.show_events: {text: "显示日程", source: "50cb85", state: machine}
+cal.push_changes_back: {text: "回传更改", source: "e5b341", state: machine}
+cal.disconnect_calendar: {text: "断开日历", source: "678c27", state: machine}
+cal.all_day: {text: "全天", source: "114574", state: machine}
+cal.birthday_named: {text: "生日：{$text}", source: "35693b", state: machine}
+cal.guests_no_access: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 位来宾没有访问权限}}", source: "fe9cf7", state: machine}
+cal.office_named: {text: "“{$name}”办公室", source: "7cbd7c", state: machine}
+cal.invitation_from: {text: "邀请 · {$text}", source: "da5f40", state: machine}
+cal.free_status: {text: "空闲", source: "75f527", state: machine}
+cal.busy_range: {text: "忙碌 17:00–18:00", source: "55f138", state: machine}
+cal.organized_by: {text: "组织者：{$text}", source: "5ebe02", state: machine}
+cal.you_organize: {text: "此活动由你组织", source: "c52d38", state: machine}
+frm.pinned_heading: {text: "已置顶", source: "177986", state: machine}
+frm.general_topic: {text: "综合", source: "9239ee", state: machine}
+frm.topic_preview_time: {text: "{$text} · {$time}", source: "ab245f", state: machine}
+frm.topic_preview_yesterday: {text: "{$text} · 昨天", source: "e83bec", state: machine}
+frm.topic_preview_you_monday: {text: "你：{$text} · 周一", source: "14b1a8", state: machine}
+frm.subsections_heading: {text: "子版块", source: "4e8785", state: machine}
+frm.june_12_1014: {text: "6月12日 10:14", source: "cea809", state: machine}
+frm.june_12_1102: {text: "6月12日 11:02", source: "98d2e5", state: machine}
+frm.june_12_1206: {text: "6月12日 12:06", source: "034fc8", state: machine}
+frm.create_topic: {text: "创建话题", source: "93e21d", state: machine}
+frm.manage_forum: {text: "管理论坛", source: "0fb784", state: machine}
+frm.forum_named: {text: "论坛 · {$text}", source: "63fb85", state: machine}
+frm.topic_table_header: {text: "话题 · 回复 · 浏览 · 最新帖子", source: "9cc934", state: machine}
+frm.post_author_number: {text: "{$text}  ·  #{$n}", source: "1fd3f8", state: machine}
+frm.quote_last_post: {text: "引用最新帖子", source: "a5ed10", state: machine}
+frm.new_reply: {text: "新回复", source: "48e28e", state: machine}
+frm.quote: {text: "引用", source: "309028", state: machine}
+frm.reply_text: {text: "回复正文", source: "0450ab", state: machine}
+frm.publish_reply: {text: "发布回复", source: "bdd45b", state: machine}
+frm.new_topic: {text: "新话题", source: "b4e4a9", state: machine}
+frm.section: {text: "版块", source: "f2c6b5", state: machine}
+frm.topic_title: {text: "话题标题", source: "760692", state: machine}
+frm.first_post: {text: "首篇帖子", source: "53169d", state: machine}
+frm.notify_about: {text: "通知内容", source: "1a0330", state: machine}
+frm.all_replies: {text: "所有回复", source: "f33335", state: machine}
+frm.replies_to_me_and_mentions: {text: "仅回复我和提及", source: "3f2e63", state: machine}
+frm.nothing: {text: "无", source: "448194", state: machine}
+frm.tags_and_sorting: {text: "标签和排序", source: "b5299c", state: machine}
+frm.tags: {text: "标签", source: "848eed", state: machine}
+frm.sort_last_reply: {text: "按最新回复", source: "d343c0", state: machine}
+frm.sort_created: {text: "按创建日期", source: "afe2b6", state: machine}
+frm.follow: {text: "关注", source: "66587a", state: machine}
+frm.pin_topic: {text: "置顶话题", source: "03d5c0", state: machine}
+frm.close_topic: {text: "关闭话题", source: "21ba1e", state: machine}
+frm.move: {text: "移动", source: "76cdb9", state: machine}
+frm.merge: {text: "合并", source: "ea8f0d", state: machine}
+frm.archive: {text: "归档", source: "2621c6", state: machine}
+frm.topic_closed_note: {text: "话题已关闭，无法回复。", source: "7bf9c2", state: machine}
+frm.open_topic: {text: "打开话题", source: "eb7c4d", state: machine}
+frm.move_to: {text: "移动到", source: "349f80", state: machine}
+frm.merge_with: {text: "合并到", source: "e16f01", state: machine}
+frm.unmerge_impossible: {text: "话题无法取消合并。", source: "d86d14", state: machine}
+frm.sections: {text: "版块", source: "7ff5a6", state: machine}
+frm.moderators: {text: "版主", source: "6a847e", state: machine}
+frm.rules_and_access: {text: "规则与访问权限", source: "29f8a8", state: machine}
+frm.delete_forum: {text: "删除论坛", source: "0580c0", state: machine}
+frm.only_moderators_can_post: {text: "仅版主可发帖", source: "3b70ed", state: machine}
+frm.create_section: {text: "创建版块", source: "76eb2e", state: machine}
+frm.parent_section: {text: "上级版块", source: "83db48", state: machine}
+frm.only_moderators_create_topics: {text: "仅版主可创建话题", source: "0bf4de", state: machine}
+frm.archived: {text: "已归档", source: "eddc81", state: machine}
+frm.delete_section: {text: "删除版块", source: "27d032", state: machine}
+frm.new_tag: {text: "新标签", source: "0a6181", state: machine}
+frm.add_tag: {text: "添加标签", source: "e0db29", state: machine}
+frm.who_creates_topics: {text: "谁可以创建话题", source: "a10103", state: machine}
+frm.moderators_only: {text: "仅版主", source: "230b78", state: machine}
+frm.newcomer_posts_review: {text: "新人的首篇帖子需审核", source: "041f01", state: machine}
+frm.forum_rules: {text: "论坛规则", source: "ca936e", state: machine}
+frm.forum_relays: {text: "论坛中继", source: "11c776", state: machine}
+frm.tag: {text: "标签", source: "982963", state: machine}
+frm.forum_quoted: {text: "论坛“{$name}”", source: "91a7d5", state: machine}
+frm.color_heading: {text: "颜色", source: "341716", state: machine}
+frm.save_tag: {text: "保存标签", source: "47a595", state: machine}
+frm.delete_tag: {text: "删除标签", source: "2cde39", state: machine}
+frm.topics_will_remain: {text: "话题会保留", source: "0a5018", state: machine}
+frm.help: {text: "帮助", source: "c47ae1", state: machine}
+frm.forum_sections: {text: "论坛版块", source: "9743bb", state: machine}
+frm.participants_topics: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 位参与者 · 话题}}", source: "eb98e5", state: machine}
+frm.topic_preview_unread: {text: ".input {$n :integer}\n.match $n\n* {{{$text} · {$n} 条新消息}}", source: "1af68d", state: machine}
+frm.forum_sections_count: {text: ".input {$n :integer}\n.match $n\n* {{{$text} · {$n} 个版块}}", source: "2cb368", state: machine}
+frm.section_meta_time: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 个子版块 · 8 个话题 · 最新：{$text}，{$time}}}", source: "04de70", state: machine}
+frm.topic_meta_posts_yesterday: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 个话题 · 31 篇帖子 · 最新：{$text}，昨天}}", source: "a72791", state: machine}
+frm.topic_meta_posts_monday: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 个话题 · 9 篇帖子 · 最新：{$text}，周一}}", source: "a57696", state: machine}
+frm.topic_meta_time: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 个话题 · 最新：{$text}，{$time}}}", source: "91c744", state: machine}
+frm.topic_meta_yesterday: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 个话题 · 最新：{$text}，昨天}}", source: "655671", state: machine}
+frm.pinned_topic_meta: {text: ".input {$n :integer}\n.match $n\n* {{已置顶 · {$text} · {$n} 条回复 · 58 次浏览}}", source: "237701", state: machine}
+frm.topic_row_yesterday: {text: ".input {$n :integer}\n.match $n\n* {{{$text} · {$n} 条回复 · 71 · 昨天}}", source: "f951da", state: machine}
+frm.closed_topic_meta: {text: ".input {$n :integer}\n.match $n\n* {{已关闭 · {$text} · {$n} 条回复 · 90}}", source: "d8aeb8", state: machine}
+frm.section_topics: {text: ".input {$n :integer}\n.match $n\n* {{{$text} · {$n} 个话题}}", source: "f3e6b2", state: machine}
+frm.section_replies: {text: ".input {$n :integer}\n.match $n\n* {{{$text} · {$n} 条回复}}", source: "1b49b7", state: machine}
+frm.author_replies: {text: ".input {$n :integer}\n.match $n\n* {{{$text} · {$n} 条回复}}", source: "1b49b7", state: machine}
+frm.subsections_topics: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 个子版块 · 8 个话题}}", source: "b1f6e1", state: machine}
+frm.topic_count: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 个话题}}", source: "e268e4", state: machine}
+frm.forum_named_sections: {text: ".input {$n :integer}\n.match $n\n* {{论坛 {$text} · {$n} 个版块}}", source: "8221cf", state: machine}
+frm.topic_stats: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 条回复 · 143 次浏览 · 最后：{$text}，{$time}}}", source: "117866", state: machine}
+frm.topic_created_by: {text: "{$text} · 创建主题  ·  #1", source: "1a9d87", state: machine}
+frm.moderates: {text: "{$text} · 管理讨论  ·  #3", source: "7d435e", state: machine}
+frm.your_forum: {text: "论坛 · 你的论坛", source: "9cd8ce", state: machine}
+frm.quoted_forum: {text: "“{$name}”论坛", source: "6a4d4d", state: machine}
+note.tab_mine: {text: "我的", source: "d42af7", state: machine}
+note.tab_shared: {text: "共享", source: "50d0d8", state: machine}
+note.pinned_heading: {text: "已置顶", source: "177986", state: machine}
+note.notes_count: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 条笔记}}", source: "ace5d2", state: machine}
+note.conflict_two_variants: {text: "冲突 · 两个版本", source: "5f8442", state: machine}
+note.drawing: {text: "绘图", source: "9de360", state: machine}
+note.voice: {text: "语音", source: "3091c8", state: machine}
+note.color: {text: "颜色", source: "1d0c83", state: machine}
+note.tags: {text: "标签", source: "848eed", state: machine}
+note.trash: {text: "回收站", source: "e3bf62", state: machine}
+note.read_only: {text: "只读", source: "9b19a5", state: machine}
+note.folder_actions: {text: "文件夹操作", source: "a2bd91", state: machine}
+note.folder_actions_desc: {text: "名称、访问权限、删除", source: "8797ec", state: machine}
+note.view_cards: {text: "卡片", source: "0f830b", state: machine}
+note.shared_with_me: {text: "与我共享", source: "f40ca8", state: machine}
+note.with_conflict: {text: "有冲突", source: "eef9ff", state: machine}
+note.export: {text: "导出", source: "f3e4fa", state: machine}
+note.deleted_in_days: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 天后删除}}", source: "71d7d4", state: machine}
+note.deleted_yesterday: {text: "昨天删除", source: "0a5fa1", state: machine}
+note.restore_all: {text: "全部恢复", source: "9eca7f", state: machine}
+note.empty_trash: {text: "清空回收站", source: "04382a", state: machine}
+note.reminder_friday_time: {text: "周五 {$time}", source: "e44f94", state: machine}
+note.team_context: {text: "笔记 · 团队“{$name}”", source: "3e3e85", state: machine}
+note.synced_access_count: {text: "已同步 · 访问权限：{$n}", source: "65a247", state: machine}
+note.editing_now_cursor: {text: "{$text} · 正在编辑 |", source: "05b643", state: machine}
+note.linked_task_in_progress: {text: "关联任务 · 进行中", source: "39731d", state: machine}
+note.mentioned_in: {text: "提及于", source: "dc8ad4", state: machine}
+note.places_count: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 处}}", source: "c62441", state: machine}
+note.context_personal: {text: "笔记 · 个人", source: "0a2a4f", state: machine}
+note.new_item: {text: "新条目", source: "4a91d6", state: machine}
+note.add_item: {text: "添加条目", source: "5bcf4d", state: machine}
+note.done_count: {text: "已完成 · {$n}", source: "ea2901", state: machine}
+note.background: {text: "背景", source: "64dd60", state: machine}
+note.actions: {text: "操作", source: "c3cd63", state: machine}
+note.pen: {text: "钢笔", source: "cf6c07", state: machine}
+note.marker: {text: "马克笔", source: "4290a8", state: machine}
+note.eraser: {text: "橡皮擦", source: "a57428", state: machine}
+note.recording_time: {text: "录音 · {$time}", source: "b5c145", state: machine}
+note.transcript_hint: {text: "如果设备支持识别，文字将显示在录音下方", source: "4f3bc8", state: machine}
+note.stop_and_save: {text: "停止并保存", source: "4c004a", state: machine}
+note.color_and_background: {text: "颜色和背景", source: "b4276a", state: machine}
+note.archive: {text: "归档", source: "2621c6", state: machine}
+note.collaborators: {text: "协作者", source: "6eb695", state: machine}
+note.history: {text: "历史记录", source: "90ccd6", state: machine}
+note.move_to_folder: {text: "移到文件夹", source: "a7e127", state: machine}
+note.remove_reminder: {text: "移除提醒", source: "ccd793", state: machine}
+note.create_tag: {text: "创建标签", source: "d1f343", state: machine}
+note.update_required: {text: "需要更新", source: "f440d8", state: machine}
+note.newer_format: {text: "新版格式的笔记", source: "23356e", state: machine}
+note.editing_disabled_newer_format: {text: "为避免丢失数据，编辑已停用。聊天和其他应用仍可使用。", source: "ff1f21", state: machine}
+note.read_without_editing: {text: "只读不编辑", source: "af95ef", state: machine}
+note.new_note: {text: "新建笔记", source: "2b7b05", state: machine}
+note.title_field: {text: "标题", source: "768e0c", state: machine}
+note.start_writing: {text: "开始输入", source: "ffe60e", state: machine}
+note.share_preview_check: {text: "确认具体会打开什么", source: "f060e1", state: machine}
+note.recipient_existing_profile: {text: "{$text} · 现有 VIDA 个人资料", source: "94d9fb", state: machine}
+note.only_folder_named: {text: "仅文件夹“{$name}”", source: "fa20a8", state: machine}
+note.add_file: {text: "添加文件", source: "4881d0", state: machine}
+note.future_changes: {text: "今后的更改", source: "acb0dc", state: machine}
+note.recipient_will_see_changes: {text: "接收方会看到这些更改", source: "923cda", state: machine}
+note.view_only: {text: "仅查看", source: "5559dd", state: machine}
+note.opened_explicitly_size: {text: "已明确打开 · {$size} MB", source: "2d3993", state: machine}
+note.linked_resource: {text: "关联资源", source: "b6490d", state: machine}
+note.yesterday_time: {text: "昨天 {$time}", source: "98c862", state: machine}
+note.offline_changes_merged: {text: "离线更改已合并", source: "6a46ef", state: machine}
+note.yesterday_time_no_conflicts: {text: "昨天 {$time} · 无冲突", source: "5342c8", state: machine}
+note.conflict_resolved: {text: "冲突已解决", source: "589783", state: machine}
+note.created: {text: "笔记已创建", source: "0de2c4", state: machine}
+note.author_june2: {text: "{$text} · 6月2日", source: "6f3db2", state: machine}
+note.two_variants: {text: "两个版本", source: "671a7a", state: machine}
+note.row_named: {text: "{$text} · “{$name}”行", source: "a72920", state: machine}
+note.current_variant: {text: "当前", source: "4fc0e2", state: machine}
+note.author_today_time: {text: "{$text} · 今天 {$time}", source: "448e6d", state: machine}
+note.mine_variant: {text: "我的", source: "d42af7", state: machine}
+note.apply_mine: {text: "应用我的", source: "0d847f", state: machine}
+note.saved_on_device_wait_sync: {text: "已保存在本设备上。有连接时会同步。", source: "74308a", state: machine}
+note.copy_on_device_named: {text: "副本在设备“{$name}”上。", source: "16f56d", state: machine}
+note.only_on_device_no_others: {text: "仅在本设备上：尚未连接其他设备。", source: "fce079", state: machine}
+note.other_devices_offline: {text: "你的其他设备均不在线。其中一台上线后会同步。", source: "3ba9dc", state: machine}
+note.open_my_devices: {text: "打开我的设备", source: "d31bd6", state: machine}
+note.browser_personal: {text: "浏览器 · 个人空间", source: "cfecd0", state: machine}
+note.not_saved_in_browser: {text: "未保存在浏览器中", source: "d2034c", state: machine}
+note.browser_storage_full: {text: "笔记未保存：浏览器空间不足。草稿仍处于打开状态，请勿关闭标签页。", source: "040f05", state: machine}
+note.copy_draft: {text: "复制草稿", source: "949942", state: machine}
+note.have_access_heading: {text: "有权访问", source: "c40062", state: machine}
+note.member_edit: {text: "编辑者：可编辑", source: "bb7606", state: machine}
+note.via_folder_heading: {text: "通过文件夹", source: "834e89", state: machine}
+note.user_role_label: {text: "{$text} · 查看者", source: "42fd9b", state: machine}
+note.only_you_see: {text: "仅你能看到此笔记。", source: "59ba29", state: machine}
+note.folder_notes_count: {text: ".input {$n :integer}\n.match $n\n* {{文件夹“{$name}” · {$n} 条笔记}}", source: "9435e0", state: machine}
+note.folder_access_inherited: {text: "访问权限适用于文件夹中的所有笔记，包括新笔记。", source: "3fba7a", state: machine}
+note.via_space_heading: {text: "通过空间", source: "69fe94", state: machine}
+note.members_can_read: {text: "成员 · 阅读", source: "55a3a4", state: machine}
+note.role_viewer: {text: "查看者", source: "dbad9f", state: machine}
+note.perm_read: {text: "阅读", source: "852b43", state: machine}
+note.role_commenter: {text: "评论者", source: "bf4df9", state: machine}
+note.perm_read_comment: {text: "阅读并评论", source: "5edde6", state: machine}
+note.access_terminated_note_removed: {text: "访问已终止。此笔记已从本设备移除。", source: "b399ba", state: machine}
+note.back_to_my_notes: {text: "返回我的笔记", source: "2c78ec", state: machine}
+note.no_folder: {text: "无文件夹", source: "602b5b", state: machine}
+note.folder_shared_will_see: {text: "“{$name}”是共享文件夹：{$text} 将看到此笔记。", source: "3896f5", state: machine}
+note.move: {text: "移动", source: "76cdb9", state: machine}
+note.rename: {text: "重命名", source: "d3f4cb", state: machine}
+note.folder_access: {text: "文件夹访问权限", source: "3f57e8", state: machine}
+note.save_name: {text: "保存名称", source: "8ce686", state: machine}
+note.task_context: {text: "任务 · {$text}", source: "1c60d9", state: machine}
+note.only_openable_shown: {text: "仅显示你可以打开的内容。", source: "f4c014", state: machine}
+note.new_name: {text: "新名称", source: "9e627c", state: machine}
+note.you_today: {text: "你 · 今天", source: "c5adff", state: machine}
+note.you_yesterday: {text: "你 · 昨天", source: "ff26ae", state: machine}
+note.readers_no_access: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 位读者没有访问权限}}", source: "362623", state: machine}
+note.not_everyone_can_see_file: {text: "并非所有人都能看到 {$file}。", source: "7f97ed", state: machine}
+note.give_readers_access: {text: "授予笔记读者访问权限", source: "2cd353", state: machine}
+note.add_without_access: {text: "无访问权限添加", source: "b2d9ef", state: machine}
+note.add_to_note: {text: "添加到笔记", source: "8b3263", state: machine}
+note.recording: {text: "录音", source: "9b98e1", state: machine}
+note.save_states: {text: "保存状态", source: "9f6c44", state: machine}
+note.not_synced_yet: {text: "尚未同步", source: "f8c916", state: machine}
+note.choose_option: {text: "选择一个选项", source: "45b9ce", state: machine}
+note.personal_context: {text: "{$text} · 个人", source: "daac81", state: machine}
+note.personal_note_space: {text: "笔记 · 个人", source: "286b70", state: machine}
+note.project_note_read_only: {text: "项目笔记 · 只读", source: "63eae5", state: machine}
+note.only_note_named: {text: "仅笔记“{$name}”", source: "8db8d6", state: machine}
+note.version_today_time: {text: "版本 · 今天 {$time}", source: "2bd67d", state: machine}
+note.archive_read_only: {text: "归档 · 只读", source: "df7dec", state: machine}
+note.restore_from_archive: {text: "从归档恢复", source: "738f65", state: machine}
+note.delete_forever: {text: "永久删除", source: "8debd8", state: machine}
+note.trash_deleted_yesterday: {text: "回收站 · 昨天删除", source: "96d5bd", state: machine}
+note.restore_note: {text: "恢复笔记", source: "1b984c", state: machine}
+note.shared_by: {text: "分享者：{$text} · 仅可查看", source: "ab01a8", state: machine}
+note.changed_named: {text: "“{$name}”已修改 · {$text}", source: "0a30b4", state: machine}
+note.file_added: {text: "已添加 {$file} · {$text}", source: "de0552", state: machine}
+note.current_accepted: {text: "已接受当前版本 · {$text}", source: "60db81", state: machine}
+note.change_by_restore: {text: "修改者：{$text}。恢复会创建新版本，当前版本保留在历史记录中。", source: "b9feb2", state: machine}
+note.note_in_folder: {text: "笔记 · “{$name}”文件夹", source: "b0f038", state: machine}

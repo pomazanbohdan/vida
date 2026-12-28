@@ -1806,3 +1806,388 @@ win.actions_saved: {text: ".input {$n :integer}\n.match $n\none {{{$n} action sa
 win.quit_vida: {text: "Quit VIDA"}
 web.write_to_general: {text: "Write in “General”"}
 file.chat_general: {text: "“General” chat"}
+cal.weekday_mon_short: {text: "Mon"}
+cal.weekday_tue_short: {text: "Tue"}
+cal.weekday_wed_short: {text: "Wed"}
+cal.weekday_thu_short: {text: "Thu"}
+cal.weekday_fri_short: {text: "Fri"}
+cal.weekday_sat_short: {text: "Sat"}
+cal.weekday_sun_short: {text: "Sun"}
+cal.weekday_tuesday: {text: "Tuesday"}
+cal.weekday_wednesday: {text: "Wednesday"}
+cal.weekday_thursday: {text: "Thursday"}
+cal.weekday_friday: {text: "Friday"}
+cal.weekdays: {text: "Days of the week"}
+cal.weekdays_mon_wed_fri: {text: "Mon, Wed, Fri"}
+cal.june_2027: {text: "June 2027"}
+cal.june_2027_upper: {text: "JUNE 2027"}
+cal.july_2027: {text: "July 2027"}
+cal.prev_month_may: {text: "‹ May"}
+cal.next_month_july: {text: "July ›"}
+cal.july_1: {text: "July 1"}
+cal.july_7: {text: "July 7"}
+cal.july_14: {text: "July 14"}
+cal.august_31: {text: "August 31"}
+cal.july_1_2027: {text: "July 1, 2027"}
+cal.june_3_2027: {text: "June 3, 2027"}
+cal.june_3_17_18: {text: "June 3, 17:00–18:00"}
+cal.june_3_17_18_comma: {text: "June 3, 17:00–18:00"}
+cal.june_3_18_19: {text: "June 3, 18:00–19:00"}
+cal.june_14_10_weekly: {text: "June 14, 10:00 · weekly"}
+cal.june_21_10: {text: "June 21, 10:00"}
+cal.june_16_9_12: {text: "June 16, 9:00–12:00"}
+cal.time_10_1030_weekly: {text: "10:00–10:30 · weekly"}
+cal.prev_week: {text: "‹ Previous week"}
+cal.next: {text: "Next ›"}
+cal.prev_days: {text: "‹ Previous days"}
+cal.next_days: {text: "Next days ›"}
+cal.prev_day: {text: "‹ Previous day"}
+cal.earlier: {text: "‹ Earlier"}
+cal.later: {text: "Later ›"}
+cal.view_day: {text: "Day"}
+cal.view_week: {text: "Week"}
+cal.view_month: {text: "Month"}
+cal.unit_year: {text: "Year"}
+cal.my_calendars: {text: "MY CALENDARS"}
+cal.birthdays: {text: "Birthdays"}
+cal.connected_calendars: {text: "Connected calendars"}
+cal.calendar_settings: {text: "Calendar settings"}
+cal.import_export: {text: "Import and export"}
+cal.event: {text: "Event"}
+cal.birthday: {text: "Birthday"}
+cal.focus_time: {text: "Focus time"}
+cal.work_location: {text: "Work location"}
+cal.new_event: {text: "New event"}
+cal.space_team: {text: "Space: Team “{$name}”"}
+cal.when: {text: "When"}
+cal.repeat: {text: "Repeat"}
+cal.no_repeat: {text: "Does not repeat"}
+cal.guests: {text: "Guests"}
+cal.video_call: {text: "Video call"}
+cal.remind_1_hour_before: {text: "1 hour before"}
+cal.color: {text: "Color"}
+cal.color_default: {text: "Default"}
+cal.description_attachments: {text: "Description and attachments"}
+cal.send_invites: {text: "Send invitations"}
+cal.add_guest: {text: "Add guest"}
+cal.unknown: {text: "Unknown"}
+cal.upcoming_time: {text: "SUGGESTED TIME"}
+cal.all_selected_free: {text: "All selected are free"}
+cal.weekly_on_monday: {text: "Weekly on Monday"}
+cal.monthly_on_14: {text: "Monthly on the 14th"}
+cal.yearly: {text: "Yearly"}
+cal.every_weekday: {text: "Every weekday"}
+cal.custom_rule: {text: "Custom rule"}
+cal.custom_repeat: {text: "Custom repeat"}
+cal.event_task_or_habit: {text: "Event, task, or habit"}
+cal.every: {text: "Every"}
+cal.ends: {text: "ENDS"}
+cal.never: {text: "Never"}
+cal.after_10_times: {text: "After 10 times"}
+cal.from_completion_date: {text: "From completion date"}
+cal.for_tasks: {text: "For tasks"}
+cal.remind_10_minutes_before: {text: "10 minutes before"}
+cal.remind_1_day_before: {text: "1 day before"}
+cal.custom_reminder: {text: "Custom reminder"}
+cal.before_event_or_due: {text: "Before event or due date"}
+cal.how_early: {text: "How long before"}
+cal.unit_minutes: {text: "Minutes"}
+cal.unit_hours: {text: "Hours"}
+cal.unit_days_gen: {text: "Days"}
+cal.unit_weeks_gen: {text: "Weeks"}
+cal.at_time: {text: "At what time"}
+cal.event_color: {text: "Event color"}
+cal.place_home: {text: "Home"}
+cal.other_place: {text: "Other place"}
+cal.days: {text: "Days"}
+cal.weekly_10_1030: {text: "Weekly, 10:00–10:30"}
+cal.timezone_moved_from: {text: "Europe/Kyiv · moved from {$time}"}
+cal.join_video_call: {text: "Join video call"}
+cal.time_changed_previous_ignored: {text: "The time has changed. Your previous response doesn't count."}
+cal.time_changed_guests_answer_again: {text: "The time has changed. Guests need to respond again."}
+cal.you_awaiting_reply: {text: "You — awaiting reply"}
+cal.rsvp_yes: {text: "Going"}
+cal.rsvp_maybe: {text: "Maybe"}
+cal.rsvp_no: {text: "Can't go"}
+cal.suggest_another_time: {text: "Suggest another time"}
+cal.recurring_event: {text: "Recurring event"}
+cal.this_only: {text: "This event only"}
+cal.this_and_following: {text: "This and following events"}
+cal.focus: {text: "Focus"}
+cal.no_notifications: {text: "No notifications"}
+cal.decline_invitations: {text: "Decline invitations"}
+cal.decline_new_invitations: {text: "Decline new invitations"}
+cal.add_calendar: {text: "Add calendar"}
+cal.google: {text: "Google"}
+cal.microsoft: {text: "Microsoft"}
+cal.phone_calendar: {text: "Phone calendar"}
+cal.direction: {text: "Direction"}
+cal.sync_read_only: {text: "Read only"}
+cal.calendars: {text: "Calendars"}
+cal.both_ways: {text: "Both ways"}
+cal.import_ics: {text: "Import .ics"}
+cal.export_ics: {text: "Export .ics"}
+cal.week_start: {text: "Start of week"}
+cal.time_zone: {text: "Time zone"}
+cal.timezone_kyiv: {text: "Europe/Kyiv"}
+cal.timezone_warsaw: {text: "Europe/Warsaw"}
+cal.timezone_london: {text: "Europe/London"}
+cal.timezone_new_york: {text: "America/New_York"}
+cal.event_duration: {text: "Event duration"}
+cal.duration_30_min: {text: "30 minutes"}
+cal.duration_45_min: {text: "45 minutes"}
+cal.default_reminder: {text: "Default reminder"}
+cal.show_declined: {text: "Show declined"}
+cal.week_numbers: {text: "Week numbers"}
+cal.birthdays_from_contacts: {text: "Birthdays from contacts"}
+cal.attachments_heading: {text: "ATTACHMENTS"}
+cal.add_attachment: {text: "Add attachment"}
+cal.save_description: {text: "Save description"}
+cal.file_not_all_see: {text: "Not everyone can see {$file}."}
+cal.give_access_to_guests: {text: "Give access to event guests"}
+cal.read_only: {text: "Read only"}
+cal.add_without_access: {text: "Add without access"}
+cal.add_file: {text: "Add file"}
+cal.no_reminder: {text: "No reminder"}
+cal.event_time: {text: "Event time"}
+cal.guest_attending: {text: "{$text} — attending", screens: [CAL]}
+cal.guest_awaiting_reply: {text: "{$text} — awaiting reply", screens: [CAL]}
+cal.edit_event: {text: "Edit event"}
+cal.delete_event: {text: "Delete event"}
+cal.change_event: {text: "Change event"}
+cal.show_events: {text: "Show events"}
+cal.push_changes_back: {text: "Send changes back"}
+cal.disconnect_calendar: {text: "Disconnect calendar"}
+cal.all_day: {text: "All day"}
+cal.birthday_named: {text: "Birthday: {$text}", screens: [CAL]}
+cal.guests_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$n} guest doesn't have access}}\n* {{{$n} guests don't have access}}"}
+cal.office_named: {text: "“{$name}” office"}
+cal.invitation_from: {text: "Invitation · {$text}", screens: [CAL]}
+cal.free_status: {text: "Free"}
+cal.busy_range: {text: "Busy 17:00–18:00"}
+cal.organized_by: {text: "Organized by {$text}", screens: [CAL]}
+cal.you_organize: {text: "You're organizing this event"}
+frm.pinned_heading: {text: "PINNED"}
+frm.general_topic: {text: "General"}
+frm.topic_preview_time: {text: "{$text} · {$time}", screens: [FRM]}
+frm.topic_preview_yesterday: {text: "{$text} · yesterday", screens: [FRM]}
+frm.topic_preview_you_monday: {text: "You: {$text} · Mon", screens: [FRM]}
+frm.subsections_heading: {text: "SUBSECTIONS"}
+frm.june_12_1014: {text: "June 12, 10:14"}
+frm.june_12_1102: {text: "June 12, 11:02"}
+frm.june_12_1206: {text: "June 12, 12:06"}
+frm.create_topic: {text: "Create topic"}
+frm.manage_forum: {text: "Manage forum"}
+frm.forum_named: {text: "Forum · {$text}", screens: [FRM]}
+frm.topic_table_header: {text: "TOPIC · REPLIES · VIEWS · LAST POST"}
+frm.post_author_number: {text: "{$text}  ·  #{$n}", screens: [FRM]}
+frm.quote_last_post: {text: "Quote last post"}
+frm.new_reply: {text: "New reply"}
+frm.quote: {text: "Quote"}
+frm.reply_text: {text: "Reply text"}
+frm.publish_reply: {text: "Publish reply"}
+frm.new_topic: {text: "New topic"}
+frm.section: {text: "Section"}
+frm.topic_title: {text: "Topic title"}
+frm.first_post: {text: "First post"}
+frm.notify_about: {text: "Notify about"}
+frm.all_replies: {text: "All replies"}
+frm.replies_to_me_and_mentions: {text: "Only replies to me and mentions"}
+frm.nothing: {text: "Nothing"}
+frm.tags_and_sorting: {text: "Tags and sorting"}
+frm.tags: {text: "Tags"}
+frm.sort_last_reply: {text: "By last reply"}
+frm.sort_created: {text: "By creation date"}
+frm.follow: {text: "Follow"}
+frm.pin_topic: {text: "Pin topic"}
+frm.close_topic: {text: "Close topic"}
+frm.move: {text: "Move"}
+frm.merge: {text: "Merge"}
+frm.archive: {text: "Archive"}
+frm.topic_closed_note: {text: "The topic is closed — you can't reply."}
+frm.open_topic: {text: "Open topic"}
+frm.move_to: {text: "Move to"}
+frm.merge_with: {text: "Merge with"}
+frm.unmerge_impossible: {text: "Topics can't be unmerged."}
+frm.sections: {text: "Sections"}
+frm.moderators: {text: "Moderators"}
+frm.rules_and_access: {text: "Rules and access"}
+frm.delete_forum: {text: "Delete forum"}
+frm.only_moderators_can_post: {text: "Only moderators can post"}
+frm.create_section: {text: "Create section"}
+frm.parent_section: {text: "Parent section"}
+frm.only_moderators_create_topics: {text: "Only moderators can create topics"}
+frm.archived: {text: "Archived"}
+frm.delete_section: {text: "Delete section"}
+frm.new_tag: {text: "New tag"}
+frm.add_tag: {text: "Add tag"}
+frm.who_creates_topics: {text: "WHO CAN CREATE TOPICS"}
+frm.moderators_only: {text: "Moderators only"}
+frm.newcomer_posts_review: {text: "First posts from newcomers for review"}
+frm.forum_rules: {text: "Forum rules"}
+frm.forum_relays: {text: "Forum relays"}
+frm.tag: {text: "Tag"}
+frm.forum_quoted: {text: "Forum “{$name}”"}
+frm.color_heading: {text: "COLOR"}
+frm.save_tag: {text: "Save tag"}
+frm.delete_tag: {text: "Delete tag"}
+frm.topics_will_remain: {text: "Topics will remain"}
+frm.help: {text: "Help"}
+frm.forum_sections: {text: "Forum sections"}
+frm.participants_topics: {text: ".input {$n :integer}\n.match $n\none {{{$n} participant · topics}}\n* {{{$n} participants · topics}}"}
+frm.topic_preview_unread: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} new}}\n* {{{$text} · {$n} new}}", screens: [FRM]}
+frm.forum_sections_count: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} section}}\n* {{{$text} · {$n} sections}}", screens: [FRM]}
+frm.section_meta_time: {text: ".input {$n :integer}\n.match $n\none {{{$n} sub-section · 8 topics · last: {$text}, {$time}}}\n* {{{$n} sub-sections · 8 topics · last: {$text}, {$time}}}", screens: [FRM]}
+frm.topic_meta_posts_yesterday: {text: ".input {$n :integer}\n.match $n\none {{{$n} topic · 31 posts · last: {$text}, yesterday}}\n* {{{$n} topics · 31 posts · last: {$text}, yesterday}}", screens: [FRM]}
+frm.topic_meta_posts_monday: {text: ".input {$n :integer}\n.match $n\none {{{$n} topic · 9 posts · last: {$text}, Mon}}\n* {{{$n} topics · 9 posts · last: {$text}, Mon}}", screens: [FRM]}
+frm.topic_meta_time: {text: ".input {$n :integer}\n.match $n\none {{{$n} topic · last: {$text}, {$time}}}\n* {{{$n} topics · last: {$text}, {$time}}}", screens: [FRM]}
+frm.topic_meta_yesterday: {text: ".input {$n :integer}\n.match $n\none {{{$n} topic · last: {$text}, yesterday}}\n* {{{$n} topics · last: {$text}, yesterday}}", screens: [FRM]}
+frm.pinned_topic_meta: {text: ".input {$n :integer}\n.match $n\none {{Pinned · {$text} · {$n} reply · 58 views}}\n* {{Pinned · {$text} · {$n} replies · 58 views}}", screens: [FRM]}
+frm.topic_row_yesterday: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} reply · 71 · yesterday}}\n* {{{$text} · {$n} replies · 71 · yesterday}}", screens: [FRM]}
+frm.closed_topic_meta: {text: ".input {$n :integer}\n.match $n\none {{Closed · {$text} · {$n} reply · 90}}\n* {{Closed · {$text} · {$n} replies · 90}}", screens: [FRM]}
+frm.section_topics: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} topic}}\n* {{{$text} · {$n} topics}}", screens: [FRM]}
+frm.section_replies: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} reply}}\n* {{{$text} · {$n} replies}}", screens: [FRM]}
+frm.author_replies: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} reply}}\n* {{{$text} · {$n} replies}}", screens: [FRM]}
+frm.subsections_topics: {text: ".input {$n :integer}\n.match $n\none {{{$n} sub-section · 8 topics}}\n* {{{$n} sub-sections · 8 topics}}"}
+frm.topic_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} topic}}\n* {{{$n} topics}}"}
+frm.forum_named_sections: {text: ".input {$n :integer}\n.match $n\none {{Forum {$text} · {$n} section}}\n* {{Forum {$text} · {$n} sections}}", screens: [FRM]}
+frm.topic_stats: {text: ".input {$n :integer}\n.match $n\none {{{$n} reply · 143 views · last: {$text}, {$time}}}\n* {{{$n} replies · 143 views · last: {$text}, {$time}}}", screens: [FRM]}
+frm.topic_created_by: {text: "{$text} · created the topic  ·  #1", screens: [FRM]}
+frm.moderates: {text: "{$text} · moderates  ·  #3", screens: [FRM]}
+frm.your_forum: {text: "Forum · your forum"}
+frm.quoted_forum: {text: "“{$name}” forum"}
+note.tab_mine: {text: "Mine"}
+note.tab_shared: {text: "Shared"}
+note.pinned_heading: {text: "PINNED"}
+note.notes_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} note}}\n* {{{$n} notes}}"}
+note.conflict_two_variants: {text: "Conflict · two variants"}
+note.drawing: {text: "Drawing"}
+note.voice: {text: "Voice"}
+note.color: {text: "Color"}
+note.tags: {text: "Tags"}
+note.trash: {text: "Trash"}
+note.read_only: {text: "Read-only"}
+note.folder_actions: {text: "Folder actions"}
+note.folder_actions_desc: {text: "Name, access, deletion"}
+note.view_cards: {text: "Cards"}
+note.shared_with_me: {text: "Shared with me"}
+note.with_conflict: {text: "With conflict"}
+note.export: {text: "Export"}
+note.deleted_in_days: {text: ".input {$n :integer}\n.match $n\none {{Deleted in {$n} day}}\n* {{Deleted in {$n} days}}"}
+note.deleted_yesterday: {text: "Deleted yesterday"}
+note.restore_all: {text: "Restore all"}
+note.empty_trash: {text: "Empty trash"}
+note.reminder_friday_time: {text: "Fri, {$time}"}
+note.team_context: {text: "Note · Team “{$name}”"}
+note.synced_access_count: {text: "Synced · access: {$n}"}
+note.editing_now_cursor: {text: "{$text} · editing now |", screens: [NOTE]}
+note.linked_task_in_progress: {text: "Linked task · in progress"}
+note.mentioned_in: {text: "Mentioned in"}
+note.places_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} place}}\n* {{{$n} places}}"}
+note.context_personal: {text: "Note · personal"}
+note.new_item: {text: "New item"}
+note.add_item: {text: "Add item"}
+note.done_count: {text: "DONE · {$n}"}
+note.background: {text: "Background"}
+note.actions: {text: "Actions"}
+note.pen: {text: "Pen"}
+note.marker: {text: "Marker"}
+note.eraser: {text: "Eraser"}
+note.recording_time: {text: "Recording · {$time}"}
+note.transcript_hint: {text: "The text will appear below the recording if recognition is available on the device"}
+note.stop_and_save: {text: "Stop and save"}
+note.color_and_background: {text: "Color and background"}
+note.archive: {text: "Archive"}
+note.collaborators: {text: "Collaborators"}
+note.history: {text: "History"}
+note.move_to_folder: {text: "Move to folder"}
+note.remove_reminder: {text: "Remove reminder"}
+note.create_tag: {text: "Create tag"}
+note.update_required: {text: "Update required"}
+note.newer_format: {text: "Note in a newer format"}
+note.editing_disabled_newer_format: {text: "Editing is turned off to avoid losing data. Chats and other apps still work."}
+note.read_without_editing: {text: "Read without editing"}
+note.new_note: {text: "New note"}
+note.title_field: {text: "Title"}
+note.start_writing: {text: "Start writing"}
+note.share_preview_check: {text: "Check what exactly will open"}
+note.recipient_existing_profile: {text: "{$text} · existing VIDA profile", screens: [NOTE]}
+note.only_folder_named: {text: "Only the folder “{$name}”"}
+note.add_file: {text: "Add file"}
+note.future_changes: {text: "Future changes"}
+note.recipient_will_see_changes: {text: "The recipient will see them"}
+note.view_only: {text: "View only"}
+note.opened_explicitly_size: {text: "Opened explicitly · {$size} MB"}
+note.linked_resource: {text: "Linked resource"}
+note.yesterday_time: {text: "Yesterday, {$time}"}
+note.offline_changes_merged: {text: "Offline changes merged"}
+note.yesterday_time_no_conflicts: {text: "Yesterday, {$time} · no conflicts"}
+note.conflict_resolved: {text: "Conflict resolved"}
+note.created: {text: "Note created"}
+note.author_june2: {text: "{$text} · June 2", screens: [NOTE]}
+note.two_variants: {text: "Two variants"}
+note.row_named: {text: "{$text} · row “{$name}”", screens: [NOTE]}
+note.current_variant: {text: "Current"}
+note.author_today_time: {text: "{$text} · today, {$time}", screens: [NOTE]}
+note.mine_variant: {text: "Mine"}
+note.apply_mine: {text: "Apply mine"}
+note.saved_on_device_wait_sync: {text: "Saved on this device. We'll sync when a connection appears."}
+note.copy_on_device_named: {text: "A copy is on the device “{$name}”."}
+note.only_on_device_no_others: {text: "It's only on this device: no other devices are linked yet."}
+note.other_devices_offline: {text: "Your other devices are offline. We'll sync when one of them comes online."}
+note.open_my_devices: {text: "Open my devices"}
+note.browser_personal: {text: "Browser · personal space"}
+note.not_saved_in_browser: {text: "Not saved in the browser"}
+note.browser_storage_full: {text: "Note not saved: the browser is out of space. The draft is still open; don't close the tab."}
+note.copy_draft: {text: "Copy draft"}
+note.have_access_heading: {text: "HAVE ACCESS"}
+note.member_edit: {text: "Editor: can edit"}
+note.via_folder_heading: {text: "VIA FOLDER"}
+note.user_role_label: {text: "{$text} · Viewer", screens: [NOTE]}
+note.only_you_see: {text: "Only you can see the note."}
+note.folder_notes_count: {text: ".input {$n :integer}\n.match $n\none {{Folder “{$name}” · {$n} note}}\n* {{Folder “{$name}” · {$n} notes}}"}
+note.folder_access_inherited: {text: "Access applies to all notes in the folder, including new ones."}
+note.via_space_heading: {text: "VIA SPACE"}
+note.members_can_read: {text: "Members · read"}
+note.role_viewer: {text: "Viewer"}
+note.perm_read: {text: "Read"}
+note.role_commenter: {text: "Commenter"}
+note.perm_read_comment: {text: "Read and comment"}
+note.access_terminated_note_removed: {text: "Access terminated. The note was removed from this device."}
+note.back_to_my_notes: {text: "Back to my notes"}
+note.no_folder: {text: "No folder"}
+note.folder_shared_will_see: {text: "“{$name}” is a shared folder: {$text} will see the note.", screens: [NOTE]}
+note.move: {text: "Move"}
+note.rename: {text: "Rename"}
+note.folder_access: {text: "Folder access"}
+note.save_name: {text: "Save name"}
+note.task_context: {text: "Task · {$text}", screens: [NOTE]}
+note.only_openable_shown: {text: "Only what you can open is shown."}
+note.new_name: {text: "New name"}
+note.you_today: {text: "You · today"}
+note.you_yesterday: {text: "You · yesterday"}
+note.readers_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$n} reader doesn't have access}}\n* {{{$n} readers don't have access}}"}
+note.not_everyone_can_see_file: {text: "Not everyone can see {$file}."}
+note.give_readers_access: {text: "Give access to the note's readers"}
+note.add_without_access: {text: "Add without access"}
+note.add_to_note: {text: "Add to note"}
+note.recording: {text: "Recording"}
+note.save_states: {text: "Save states"}
+note.not_synced_yet: {text: "Not synced yet"}
+note.choose_option: {text: "Choose an option"}
+note.personal_context: {text: "{$text} · Personal", screens: [NOTE]}
+note.personal_note_space: {text: "Note · Personal"}
+note.project_note_read_only: {text: "Project note · read-only"}
+note.only_note_named: {text: "Only the note “{$name}”"}
+note.version_today_time: {text: "Version · today, {$time}"}
+note.archive_read_only: {text: "Archive · read-only"}
+note.restore_from_archive: {text: "Restore from archive"}
+note.delete_forever: {text: "Delete forever"}
+note.trash_deleted_yesterday: {text: "Trash · deleted yesterday"}
+note.restore_note: {text: "Restore note"}
+note.shared_by: {text: "Shared by {$text} · view only", screens: [NOTE]}
+note.changed_named: {text: "“{$name}” changed · {$text}", screens: [NOTE]}
+note.file_added: {text: "Added {$file} · {$text}", screens: [NOTE]}
+note.current_accepted: {text: "Current version accepted · {$text}", screens: [NOTE]}
+note.change_by_restore: {text: "Change by {$text}. Restoring creates a new version; the current one stays in history.", screens: [NOTE]}
+note.note_in_folder: {text: "Note · “{$name}” folder"}

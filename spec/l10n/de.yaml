@@ -1806,3 +1806,388 @@ win.actions_saved: {text: ".input {$n :integer}\n.match $n\none {{{$n} Aktion au
 win.quit_vida: {text: "VIDA beenden", source: "e9bbda", state: machine}
 web.write_to_general: {text: "In „Allgemein“ schreiben", source: "0e72a6", state: machine}
 file.chat_general: {text: "Chat „Allgemein“", source: "7f3fb2", state: machine}
+cal.weekday_mon_short: {text: "Mo", source: "24b2a0", state: machine}
+cal.weekday_tue_short: {text: "Di", source: "529541", state: machine}
+cal.weekday_wed_short: {text: "Mi", source: "23408b", state: machine}
+cal.weekday_thu_short: {text: "Do", source: "3593cc", state: machine}
+cal.weekday_fri_short: {text: "Fr", source: "bbd6e3", state: machine}
+cal.weekday_sat_short: {text: "Sa", source: "6b782d", state: machine}
+cal.weekday_sun_short: {text: "So", source: "48c98c", state: machine}
+cal.weekday_tuesday: {text: "Dienstag", source: "42e43b", state: machine}
+cal.weekday_wednesday: {text: "Mittwoch", source: "5656b9", state: machine}
+cal.weekday_thursday: {text: "Donnerstag", source: "76031d", state: machine}
+cal.weekday_friday: {text: "Freitag", source: "d166e8", state: machine}
+cal.weekdays: {text: "Wochentage", source: "a11e1f", state: machine}
+cal.weekdays_mon_wed_fri: {text: "Mo, Mi, Fr", source: "d3b16c", state: machine}
+cal.june_2027: {text: "Juni 2027", source: "28c390", state: machine}
+cal.june_2027_upper: {text: "JUNI 2027", source: "8e2449", state: machine}
+cal.july_2027: {text: "Juli 2027", source: "82cda9", state: machine}
+cal.prev_month_may: {text: "‹ Mai", source: "e71f2c", state: machine}
+cal.next_month_july: {text: "Juli ›", source: "3eb2f7", state: machine}
+cal.july_1: {text: "1. Juli", source: "197c8d", state: machine}
+cal.july_7: {text: "7. Juli", source: "ca6737", state: machine}
+cal.july_14: {text: "14. Juli", source: "5a52fb", state: machine}
+cal.august_31: {text: "31. August", source: "05cf8d", state: machine}
+cal.july_1_2027: {text: "1. Juli 2027", source: "466f55", state: machine}
+cal.june_3_2027: {text: "3. Juni 2027", source: "789919", state: machine}
+cal.june_3_17_18: {text: "3. Juni, 17:00–18:00", source: "d4a10f", state: machine}
+cal.june_3_17_18_comma: {text: "3. Juni, 17:00–18:00", source: "d4a10f", state: machine}
+cal.june_3_18_19: {text: "3. Juni, 18:00–19:00", source: "2ac93d", state: machine}
+cal.june_14_10_weekly: {text: "14. Juni, 10:00 · wöchentlich", source: "7bb6e2", state: machine}
+cal.june_21_10: {text: "21. Juni, 10:00", source: "30c33e", state: machine}
+cal.june_16_9_12: {text: "16. Juni, 9:00–12:00", source: "1f911b", state: machine}
+cal.time_10_1030_weekly: {text: "10:00–10:30 · wöchentlich", source: "fb6176", state: machine}
+cal.prev_week: {text: "‹ Vorherige Woche", source: "23be14", state: machine}
+cal.next: {text: "Nächster ›", source: "51802b", state: machine}
+cal.prev_days: {text: "‹ Vorherige Tage", source: "e0d97b", state: machine}
+cal.next_days: {text: "Nächste Tage ›", source: "7c9795", state: machine}
+cal.prev_day: {text: "‹ Vorheriger Tag", source: "012932", state: machine}
+cal.earlier: {text: "‹ Früher", source: "1af207", state: machine}
+cal.later: {text: "Später ›", source: "9ce9a3", state: machine}
+cal.view_day: {text: "Tag", source: "987b9c", state: machine}
+cal.view_week: {text: "Woche", source: "f82be6", state: machine}
+cal.view_month: {text: "Monat", source: "082bc3", state: machine}
+cal.unit_year: {text: "Jahr", source: "879e32", state: machine}
+cal.my_calendars: {text: "MEINE KALENDER", source: "e4f8c2", state: machine}
+cal.birthdays: {text: "Geburtstage", source: "9cfef1", state: machine}
+cal.connected_calendars: {text: "Verbundene Kalender", source: "15a5ee", state: machine}
+cal.calendar_settings: {text: "Kalendereinstellungen", source: "c00cf4", state: machine}
+cal.import_export: {text: "Import und Export", source: "fe6115", state: machine}
+cal.event: {text: "Termin", source: "ad8919", state: machine}
+cal.birthday: {text: "Geburtstag", source: "a6b9d6", state: machine}
+cal.focus_time: {text: "Fokuszeit", source: "b751e6", state: machine}
+cal.work_location: {text: "Arbeitsort", source: "4e5e0f", state: machine}
+cal.new_event: {text: "Neuer Termin", source: "2ef379", state: machine}
+cal.space_team: {text: "Bereich: Team „{$name}“", source: "4c983f", state: machine}
+cal.when: {text: "Wann", source: "769bb1", state: machine}
+cal.repeat: {text: "Wiederholen", source: "659eba", state: machine}
+cal.no_repeat: {text: "Nicht wiederholen", source: "69f96c", state: machine}
+cal.guests: {text: "Gäste", source: "3c23a6", state: machine}
+cal.video_call: {text: "Videoanruf", source: "ad60f4", state: machine}
+cal.remind_1_hour_before: {text: "1 Stunde vorher", source: "f2a1e2", state: machine}
+cal.color: {text: "Farbe", source: "1d0c83", state: machine}
+cal.color_default: {text: "Standard", source: "808d7d", state: machine}
+cal.description_attachments: {text: "Beschreibung und Anhänge", source: "8b6bcc", state: machine}
+cal.send_invites: {text: "Einladungen senden", source: "64f015", state: machine}
+cal.add_guest: {text: "Gast hinzufügen", source: "357de4", state: machine}
+cal.unknown: {text: "Unbekannt", source: "bc7819", state: machine}
+cal.upcoming_time: {text: "VORGESCHLAGENE ZEIT", source: "582ebe", state: machine}
+cal.all_selected_free: {text: "Alle Ausgewählten sind frei", source: "c938d0", state: machine}
+cal.weekly_on_monday: {text: "Wöchentlich am Montag", source: "006a5b", state: machine}
+cal.monthly_on_14: {text: "Monatlich am 14.", source: "30d851", state: machine}
+cal.yearly: {text: "Jährlich", source: "7622eb", state: machine}
+cal.every_weekday: {text: "Werktags", source: "66a1aa", state: machine}
+cal.custom_rule: {text: "Eigene Regel", source: "3bc9e5", state: machine}
+cal.custom_repeat: {text: "Eigene Wiederholung", source: "c3efec", state: machine}
+cal.event_task_or_habit: {text: "Termin, Aufgabe oder Gewohnheit", source: "642c35", state: machine}
+cal.every: {text: "Alle", source: "3560d9", state: machine}
+cal.ends: {text: "ENDE", source: "2ead21", state: machine}
+cal.never: {text: "Nie", source: "80c305", state: machine}
+cal.after_10_times: {text: "Nach 10 Mal", source: "26574d", state: machine}
+cal.from_completion_date: {text: "Ab Abschlussdatum", source: "3fd52d", state: machine}
+cal.for_tasks: {text: "Für Aufgaben", source: "b1af94", state: machine}
+cal.remind_10_minutes_before: {text: "10 Minuten vorher", source: "b1e2cd", state: machine}
+cal.remind_1_day_before: {text: "1 Tag vorher", source: "0ef8e5", state: machine}
+cal.custom_reminder: {text: "Eigene Erinnerung", source: "c65325", state: machine}
+cal.before_event_or_due: {text: "Vor Termin oder Fälligkeit", source: "a1dc33", state: machine}
+cal.how_early: {text: "Wie lange vorher", source: "a1407c", state: machine}
+cal.unit_minutes: {text: "Minuten", source: "092f99", state: machine}
+cal.unit_hours: {text: "Stunden", source: "9e25a3", state: machine}
+cal.unit_days_gen: {text: "Tage", source: "f6bb0f", state: machine}
+cal.unit_weeks_gen: {text: "Wochen", source: "7d7526", state: machine}
+cal.at_time: {text: "Um wie viel Uhr", source: "7f497e", state: machine}
+cal.event_color: {text: "Terminfarbe", source: "674491", state: machine}
+cal.place_home: {text: "Zuhause", source: "70f8bb", state: machine}
+cal.other_place: {text: "Anderer Ort", source: "e12923", state: machine}
+cal.days: {text: "Tage", source: "f6bb0f", state: machine}
+cal.weekly_10_1030: {text: "Wöchentlich, 10:00–10:30", source: "146c38", state: machine}
+cal.timezone_moved_from: {text: "Europe/Kyiv · verschoben von {$time}", source: "e92634", state: machine}
+cal.join_video_call: {text: "Videoanruf beitreten", source: "c49a5f", state: machine}
+cal.time_changed_previous_ignored: {text: "Die Zeit hat sich geändert. Deine frühere Antwort zählt nicht.", source: "230dfe", state: machine}
+cal.time_changed_guests_answer_again: {text: "Die Zeit hat sich geändert. Gäste müssen erneut antworten.", source: "4442df", state: machine}
+cal.you_awaiting_reply: {text: "Du — wartest auf Antwort", source: "1156bc", state: machine}
+cal.rsvp_yes: {text: "Zusagen", source: "d0c5eb", state: machine}
+cal.rsvp_maybe: {text: "Vielleicht", source: "56dd8d", state: machine}
+cal.rsvp_no: {text: "Absagen", source: "e70de6", state: machine}
+cal.suggest_another_time: {text: "Andere Zeit vorschlagen", source: "37fa99", state: machine}
+cal.recurring_event: {text: "Wiederkehrender Termin", source: "80f44e", state: machine}
+cal.this_only: {text: "Nur diesen Termin", source: "1e8e4f", state: machine}
+cal.this_and_following: {text: "Dieser und die folgenden Termine", source: "2140f9", state: machine}
+cal.focus: {text: "Fokus", source: "fe7f55", state: machine}
+cal.no_notifications: {text: "Ohne Benachrichtigungen", source: "b08626", state: machine}
+cal.decline_invitations: {text: "Einladungen ablehnen", source: "1cb2d0", state: machine}
+cal.decline_new_invitations: {text: "Neue Einladungen ablehnen", source: "97f226", state: machine}
+cal.add_calendar: {text: "Kalender hinzufügen", source: "8fadb5", state: machine}
+cal.google: {text: "Google", source: "2b681c", state: machine}
+cal.microsoft: {text: "Microsoft", source: "11f324", state: machine}
+cal.phone_calendar: {text: "Telefonkalender", source: "3bb910", state: machine}
+cal.direction: {text: "Richtung", source: "fd8e45", state: machine}
+cal.sync_read_only: {text: "Nur lesen", source: "601dcc", state: machine}
+cal.calendars: {text: "Kalender", source: "944450", state: machine}
+cal.both_ways: {text: "Beide Richtungen", source: "1becbb", state: machine}
+cal.import_ics: {text: "Importieren (.ics)", source: "135ed9", state: machine}
+cal.export_ics: {text: "Exportieren (.ics)", source: "984a02", state: machine}
+cal.week_start: {text: "Wochenbeginn", source: "cca9b4", state: machine}
+cal.time_zone: {text: "Zeitzone", source: "eea79a", state: machine}
+cal.timezone_kyiv: {text: "Europe/Kyiv", source: "f17f43", state: machine}
+cal.timezone_warsaw: {text: "Europe/Warsaw", source: "7af48e", state: machine}
+cal.timezone_london: {text: "Europe/London", source: "3619d1", state: machine}
+cal.timezone_new_york: {text: "America/New_York", source: "91a5e4", state: machine}
+cal.event_duration: {text: "Termindauer", source: "362734", state: machine}
+cal.duration_30_min: {text: "30 Minuten", source: "31bbe8", state: machine}
+cal.duration_45_min: {text: "45 Minuten", source: "342b21", state: machine}
+cal.default_reminder: {text: "Standarderinnerung", source: "1991df", state: machine}
+cal.show_declined: {text: "Abgelehnte anzeigen", source: "51d2d2", state: machine}
+cal.week_numbers: {text: "Wochennummern", source: "cb1660", state: machine}
+cal.birthdays_from_contacts: {text: "Geburtstage aus Kontakten", source: "7a89cc", state: machine}
+cal.attachments_heading: {text: "ANHÄNGE", source: "b8aca6", state: machine}
+cal.add_attachment: {text: "Anhang hinzufügen", source: "8577ca", state: machine}
+cal.save_description: {text: "Beschreibung speichern", source: "3f4bbf", state: machine}
+cal.file_not_all_see: {text: "Nicht alle können {$file} sehen.", source: "7f97ed", state: machine}
+cal.give_access_to_guests: {text: "Zugriff für Gäste des Termins freigeben", source: "86dcfa", state: machine}
+cal.read_only: {text: "Nur lesen", source: "601dcc", state: machine}
+cal.add_without_access: {text: "Ohne Zugriff hinzufügen", source: "b2d9ef", state: machine}
+cal.add_file: {text: "Datei hinzufügen", source: "4881d0", state: machine}
+cal.no_reminder: {text: "Keine Erinnerung", source: "0206be", state: machine}
+cal.event_time: {text: "Terminzeit", source: "795e7a", state: machine}
+cal.guest_attending: {text: "{$text} — nimmt teil", source: "3f5f91", state: machine}
+cal.guest_awaiting_reply: {text: "{$text} — wartet auf Antwort", source: "d92a65", state: machine}
+cal.edit_event: {text: "Termin bearbeiten", source: "a70284", state: machine}
+cal.delete_event: {text: "Termin löschen", source: "cb30da", state: machine}
+cal.change_event: {text: "Termin ändern", source: "431a4d", state: machine}
+cal.show_events: {text: "Termine anzeigen", source: "50cb85", state: machine}
+cal.push_changes_back: {text: "Änderungen zurücksenden", source: "e5b341", state: machine}
+cal.disconnect_calendar: {text: "Kalender trennen", source: "678c27", state: machine}
+cal.all_day: {text: "Ganztägig", source: "114574", state: machine}
+cal.birthday_named: {text: "Geburtstag: {$text}", source: "35693b", state: machine}
+cal.guests_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$n} Gast hat keinen Zugriff}}\n* {{{$n} Gäste haben keinen Zugriff}}", source: "fe9cf7", state: machine}
+cal.office_named: {text: "Büro „{$name}“", source: "7cbd7c", state: machine}
+cal.invitation_from: {text: "Einladung · {$text}", source: "da5f40", state: machine}
+cal.free_status: {text: "Frei", source: "75f527", state: machine}
+cal.busy_range: {text: "Belegt 17:00–18:00", source: "55f138", state: machine}
+cal.organized_by: {text: "Organisiert von {$text}", source: "5ebe02", state: machine}
+cal.you_organize: {text: "Du organisierst diesen Termin", source: "c52d38", state: machine}
+frm.pinned_heading: {text: "ANGEHEFTET", source: "177986", state: machine}
+frm.general_topic: {text: "Allgemein", source: "9239ee", state: machine}
+frm.topic_preview_time: {text: "{$text} · {$time}", source: "ab245f", state: machine}
+frm.topic_preview_yesterday: {text: "{$text} · gestern", source: "e83bec", state: machine}
+frm.topic_preview_you_monday: {text: "Du: {$text} · Mo", source: "14b1a8", state: machine}
+frm.subsections_heading: {text: "UNTERBEREICHE", source: "4e8785", state: machine}
+frm.june_12_1014: {text: "12. Juni, 10:14", source: "cea809", state: machine}
+frm.june_12_1102: {text: "12. Juni, 11:02", source: "98d2e5", state: machine}
+frm.june_12_1206: {text: "12. Juni, 12:06", source: "034fc8", state: machine}
+frm.create_topic: {text: "Thema erstellen", source: "93e21d", state: machine}
+frm.manage_forum: {text: "Forum verwalten", source: "0fb784", state: machine}
+frm.forum_named: {text: "Forum · {$text}", source: "63fb85", state: machine}
+frm.topic_table_header: {text: "THEMA · ANTWORTEN · AUFRUFE · LETZTER BEITRAG", source: "9cc934", state: machine}
+frm.post_author_number: {text: "{$text}  ·  #{$n}", source: "1fd3f8", state: machine}
+frm.quote_last_post: {text: "Letzten Beitrag zitieren", source: "a5ed10", state: machine}
+frm.new_reply: {text: "Neue Antwort", source: "48e28e", state: machine}
+frm.quote: {text: "Zitat", source: "309028", state: machine}
+frm.reply_text: {text: "Antworttext", source: "0450ab", state: machine}
+frm.publish_reply: {text: "Antwort veröffentlichen", source: "bdd45b", state: machine}
+frm.new_topic: {text: "Neues Thema", source: "b4e4a9", state: machine}
+frm.section: {text: "Bereich", source: "f2c6b5", state: machine}
+frm.topic_title: {text: "Thementitel", source: "760692", state: machine}
+frm.first_post: {text: "Erster Beitrag", source: "53169d", state: machine}
+frm.notify_about: {text: "Benachrichtigen bei", source: "1a0330", state: machine}
+frm.all_replies: {text: "Alle Antworten", source: "f33335", state: machine}
+frm.replies_to_me_and_mentions: {text: "Nur Antworten an mich und Erwähnungen", source: "3f2e63", state: machine}
+frm.nothing: {text: "Nichts", source: "448194", state: machine}
+frm.tags_and_sorting: {text: "Tags und Sortierung", source: "b5299c", state: machine}
+frm.tags: {text: "Tags", source: "848eed", state: machine}
+frm.sort_last_reply: {text: "Nach letzter Antwort", source: "d343c0", state: machine}
+frm.sort_created: {text: "Nach Erstellungsdatum", source: "afe2b6", state: machine}
+frm.follow: {text: "Folgen", source: "66587a", state: machine}
+frm.pin_topic: {text: "Thema anheften", source: "03d5c0", state: machine}
+frm.close_topic: {text: "Thema schließen", source: "21ba1e", state: machine}
+frm.move: {text: "Verschieben", source: "76cdb9", state: machine}
+frm.merge: {text: "Zusammenführen", source: "ea8f0d", state: machine}
+frm.archive: {text: "Archivieren", source: "2621c6", state: machine}
+frm.topic_closed_note: {text: "Das Thema ist geschlossen — Antworten sind nicht möglich.", source: "7bf9c2", state: machine}
+frm.open_topic: {text: "Thema öffnen", source: "eb7c4d", state: machine}
+frm.move_to: {text: "Verschieben nach", source: "349f80", state: machine}
+frm.merge_with: {text: "Zusammenführen mit", source: "e16f01", state: machine}
+frm.unmerge_impossible: {text: "Themen können nicht wieder getrennt werden.", source: "d86d14", state: machine}
+frm.sections: {text: "Bereiche", source: "7ff5a6", state: machine}
+frm.moderators: {text: "Moderation", source: "6a847e", state: machine}
+frm.rules_and_access: {text: "Regeln und Zugriff", source: "29f8a8", state: machine}
+frm.delete_forum: {text: "Forum löschen", source: "0580c0", state: machine}
+frm.only_moderators_can_post: {text: "Nur die Moderation kann schreiben", source: "3b70ed", state: machine}
+frm.create_section: {text: "Bereich erstellen", source: "76eb2e", state: machine}
+frm.parent_section: {text: "Übergeordneter Bereich", source: "83db48", state: machine}
+frm.only_moderators_create_topics: {text: "Nur die Moderation kann Themen erstellen", source: "0bf4de", state: machine}
+frm.archived: {text: "Archiviert", source: "eddc81", state: machine}
+frm.delete_section: {text: "Bereich löschen", source: "27d032", state: machine}
+frm.new_tag: {text: "Neuer Tag", source: "0a6181", state: machine}
+frm.add_tag: {text: "Tag hinzufügen", source: "e0db29", state: machine}
+frm.who_creates_topics: {text: "WER ERSTELLT THEMEN", source: "a10103", state: machine}
+frm.moderators_only: {text: "Nur die Moderation", source: "230b78", state: machine}
+frm.newcomer_posts_review: {text: "Erste Beiträge von Neuen zur Prüfung", source: "041f01", state: machine}
+frm.forum_rules: {text: "Forumsregeln", source: "ca936e", state: machine}
+frm.forum_relays: {text: "Forum-Relays", source: "11c776", state: machine}
+frm.tag: {text: "Tag", source: "982963", state: machine}
+frm.forum_quoted: {text: "Forum „{$name}“", source: "91a7d5", state: machine}
+frm.color_heading: {text: "FARBE", source: "341716", state: machine}
+frm.save_tag: {text: "Tag speichern", source: "47a595", state: machine}
+frm.delete_tag: {text: "Tag löschen", source: "2cde39", state: machine}
+frm.topics_will_remain: {text: "Themen bleiben erhalten", source: "0a5018", state: machine}
+frm.help: {text: "Hilfe", source: "c47ae1", state: machine}
+frm.forum_sections: {text: "Forenbereiche", source: "9743bb", state: machine}
+frm.participants_topics: {text: ".input {$n :integer}\n.match $n\none {{{$n} Mitglied · Themen}}\n* {{{$n} Mitglieder · Themen}}", source: "eb98e5", state: machine}
+frm.topic_preview_unread: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} neu}}\n* {{{$text} · {$n} neu}}", source: "1af68d", state: machine}
+frm.forum_sections_count: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} Bereich}}\n* {{{$text} · {$n} Bereiche}}", source: "2cb368", state: machine}
+frm.section_meta_time: {text: ".input {$n :integer}\n.match $n\none {{{$n} Unterbereich · 8 Themen · zuletzt: {$text}, {$time}}}\n* {{{$n} Unterbereiche · 8 Themen · zuletzt: {$text}, {$time}}}", source: "04de70", state: machine}
+frm.topic_meta_posts_yesterday: {text: ".input {$n :integer}\n.match $n\none {{{$n} Thema · 31 Beiträge · zuletzt: {$text}, gestern}}\n* {{{$n} Themen · 31 Beiträge · zuletzt: {$text}, gestern}}", source: "a72791", state: machine}
+frm.topic_meta_posts_monday: {text: ".input {$n :integer}\n.match $n\none {{{$n} Thema · 9 Beiträge · zuletzt: {$text}, Mo}}\n* {{{$n} Themen · 9 Beiträge · zuletzt: {$text}, Mo}}", source: "a57696", state: machine}
+frm.topic_meta_time: {text: ".input {$n :integer}\n.match $n\none {{{$n} Thema · zuletzt: {$text}, {$time}}}\n* {{{$n} Themen · zuletzt: {$text}, {$time}}}", source: "91c744", state: machine}
+frm.topic_meta_yesterday: {text: ".input {$n :integer}\n.match $n\none {{{$n} Thema · zuletzt: {$text}, gestern}}\n* {{{$n} Themen · zuletzt: {$text}, gestern}}", source: "655671", state: machine}
+frm.pinned_topic_meta: {text: ".input {$n :integer}\n.match $n\none {{Angeheftet · {$text} · {$n} Antwort · 58 Aufrufe}}\n* {{Angeheftet · {$text} · {$n} Antworten · 58 Aufrufe}}", source: "237701", state: machine}
+frm.topic_row_yesterday: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} Antwort · 71 · gestern}}\n* {{{$text} · {$n} Antworten · 71 · gestern}}", source: "f951da", state: machine}
+frm.closed_topic_meta: {text: ".input {$n :integer}\n.match $n\none {{Geschlossen · {$text} · {$n} Antwort · 90}}\n* {{Geschlossen · {$text} · {$n} Antworten · 90}}", source: "d8aeb8", state: machine}
+frm.section_topics: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} Thema}}\n* {{{$text} · {$n} Themen}}", source: "f3e6b2", state: machine}
+frm.section_replies: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} Antwort}}\n* {{{$text} · {$n} Antworten}}", source: "1b49b7", state: machine}
+frm.author_replies: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} Antwort}}\n* {{{$text} · {$n} Antworten}}", source: "1b49b7", state: machine}
+frm.subsections_topics: {text: ".input {$n :integer}\n.match $n\none {{{$n} Unterbereich · 8 Themen}}\n* {{{$n} Unterbereiche · 8 Themen}}", source: "b1f6e1", state: machine}
+frm.topic_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} Thema}}\n* {{{$n} Themen}}", source: "e268e4", state: machine}
+frm.forum_named_sections: {text: ".input {$n :integer}\n.match $n\none {{Forum {$text} · {$n} Bereich}}\n* {{Forum {$text} · {$n} Bereiche}}", source: "8221cf", state: machine}
+frm.topic_stats: {text: ".input {$n :integer}\n.match $n\none {{{$n} Antwort · 143 Aufrufe · zuletzt: {$text}, {$time}}}\n* {{{$n} Antworten · 143 Aufrufe · zuletzt: {$text}, {$time}}}", source: "117866", state: machine}
+frm.topic_created_by: {text: "{$text} · Thema erstellt  ·  #1", source: "1a9d87", state: machine}
+frm.moderates: {text: "{$text} · moderiert  ·  #3", source: "7d435e", state: machine}
+frm.your_forum: {text: "Forum · dein Forum", source: "9cd8ce", state: machine}
+frm.quoted_forum: {text: "Forum „{$name}“", source: "6a4d4d", state: machine}
+note.tab_mine: {text: "Meine", source: "d42af7", state: machine}
+note.tab_shared: {text: "Geteilt", source: "50d0d8", state: machine}
+note.pinned_heading: {text: "ANGEHEFTET", source: "177986", state: machine}
+note.notes_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} Notiz}}\n* {{{$n} Notizen}}", source: "ace5d2", state: machine}
+note.conflict_two_variants: {text: "Konflikt · zwei Varianten", source: "5f8442", state: machine}
+note.drawing: {text: "Zeichnung", source: "9de360", state: machine}
+note.voice: {text: "Sprachmemo", source: "3091c8", state: machine}
+note.color: {text: "Farbe", source: "1d0c83", state: machine}
+note.tags: {text: "Tags", source: "848eed", state: machine}
+note.trash: {text: "Papierkorb", source: "e3bf62", state: machine}
+note.read_only: {text: "Nur Lesen", source: "9b19a5", state: machine}
+note.folder_actions: {text: "Ordneraktionen", source: "a2bd91", state: machine}
+note.folder_actions_desc: {text: "Name, Zugriff, Löschen", source: "8797ec", state: machine}
+note.view_cards: {text: "Karten", source: "0f830b", state: machine}
+note.shared_with_me: {text: "Mit mir geteilt", source: "f40ca8", state: machine}
+note.with_conflict: {text: "Mit Konflikt", source: "eef9ff", state: machine}
+note.export: {text: "Exportieren", source: "f3e4fa", state: machine}
+note.deleted_in_days: {text: ".input {$n :integer}\n.match $n\none {{Wird in {$n} Tag gelöscht}}\n* {{Wird in {$n} Tagen gelöscht}}", source: "71d7d4", state: machine}
+note.deleted_yesterday: {text: "Gestern gelöscht", source: "0a5fa1", state: machine}
+note.restore_all: {text: "Alle wiederherstellen", source: "9eca7f", state: machine}
+note.empty_trash: {text: "Papierkorb leeren", source: "04382a", state: machine}
+note.reminder_friday_time: {text: "Fr, {$time}", source: "e44f94", state: machine}
+note.team_context: {text: "Notiz · Team „{$name}“", source: "3e3e85", state: machine}
+note.synced_access_count: {text: "Synchronisiert · Zugriff: {$n}", source: "65a247", state: machine}
+note.editing_now_cursor: {text: "{$text} · bearbeitet gerade |", source: "05b643", state: machine}
+note.linked_task_in_progress: {text: "Verknüpfte Aufgabe · in Arbeit", source: "39731d", state: machine}
+note.mentioned_in: {text: "Erwähnt in", source: "dc8ad4", state: machine}
+note.places_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} Ort}}\n* {{{$n} Orte}}", source: "c62441", state: machine}
+note.context_personal: {text: "Notiz · persönlich", source: "0a2a4f", state: machine}
+note.new_item: {text: "Neuer Punkt", source: "4a91d6", state: machine}
+note.add_item: {text: "Punkt hinzufügen", source: "5bcf4d", state: machine}
+note.done_count: {text: "ERLEDIGT · {$n}", source: "ea2901", state: machine}
+note.background: {text: "Hintergrund", source: "64dd60", state: machine}
+note.actions: {text: "Aktionen", source: "c3cd63", state: machine}
+note.pen: {text: "Stift", source: "cf6c07", state: machine}
+note.marker: {text: "Marker", source: "4290a8", state: machine}
+note.eraser: {text: "Radiergummi", source: "a57428", state: machine}
+note.recording_time: {text: "Aufnahme · {$time}", source: "b5c145", state: machine}
+note.transcript_hint: {text: "Der Text erscheint unter der Aufnahme, wenn die Erkennung auf dem Gerät verfügbar ist", source: "4f3bc8", state: machine}
+note.stop_and_save: {text: "Stoppen und speichern", source: "4c004a", state: machine}
+note.color_and_background: {text: "Farbe und Hintergrund", source: "b4276a", state: machine}
+note.archive: {text: "Archivieren", source: "2621c6", state: machine}
+note.collaborators: {text: "Mitwirkende", source: "6eb695", state: machine}
+note.history: {text: "Verlauf", source: "90ccd6", state: machine}
+note.move_to_folder: {text: "In Ordner verschieben", source: "a7e127", state: machine}
+note.remove_reminder: {text: "Erinnerung entfernen", source: "ccd793", state: machine}
+note.create_tag: {text: "Tag erstellen", source: "d1f343", state: machine}
+note.update_required: {text: "Aktualisierung erforderlich", source: "f440d8", state: machine}
+note.newer_format: {text: "Notiz in einem neueren Format", source: "23356e", state: machine}
+note.editing_disabled_newer_format: {text: "Bearbeiten ist deaktiviert, damit keine Daten verloren gehen. Chats und andere Apps funktionieren weiter.", source: "ff1f21", state: machine}
+note.read_without_editing: {text: "Ohne Bearbeiten lesen", source: "af95ef", state: machine}
+note.new_note: {text: "Neue Notiz", source: "2b7b05", state: machine}
+note.title_field: {text: "Titel", source: "768e0c", state: machine}
+note.start_writing: {text: "Fang an zu schreiben", source: "ffe60e", state: machine}
+note.share_preview_check: {text: "Prüfe, was genau sich öffnet", source: "f060e1", state: machine}
+note.recipient_existing_profile: {text: "{$text} · vorhandenes VIDA-Profil", source: "94d9fb", state: machine}
+note.only_folder_named: {text: "Nur den Ordner „{$name}“", source: "fa20a8", state: machine}
+note.add_file: {text: "Datei hinzufügen", source: "4881d0", state: machine}
+note.future_changes: {text: "Künftige Änderungen", source: "acb0dc", state: machine}
+note.recipient_will_see_changes: {text: "Sie werden beim Gegenüber angezeigt", source: "923cda", state: machine}
+note.view_only: {text: "Nur anzeigen", source: "5559dd", state: machine}
+note.opened_explicitly_size: {text: "Ausdrücklich geöffnet · {$size} MB", source: "2d3993", state: machine}
+note.linked_resource: {text: "Verknüpfte Ressource", source: "b6490d", state: machine}
+note.yesterday_time: {text: "Gestern, {$time}", source: "98c862", state: machine}
+note.offline_changes_merged: {text: "Offline-Änderungen zusammengeführt", source: "6a46ef", state: machine}
+note.yesterday_time_no_conflicts: {text: "Gestern, {$time} · ohne Konflikte", source: "5342c8", state: machine}
+note.conflict_resolved: {text: "Konflikt gelöst", source: "589783", state: machine}
+note.created: {text: "Notiz erstellt", source: "0de2c4", state: machine}
+note.author_june2: {text: "{$text} · 2. Juni", source: "6f3db2", state: machine}
+note.two_variants: {text: "Zwei Varianten", source: "671a7a", state: machine}
+note.row_named: {text: "{$text} · Zeile „{$name}“", source: "a72920", state: machine}
+note.current_variant: {text: "Aktuell", source: "4fc0e2", state: machine}
+note.author_today_time: {text: "{$text} · heute, {$time}", source: "448e6d", state: machine}
+note.mine_variant: {text: "Meins", source: "d42af7", state: machine}
+note.apply_mine: {text: "Meins übernehmen", source: "0d847f", state: machine}
+note.saved_on_device_wait_sync: {text: "Auf diesem Gerät gespeichert. Wir synchronisieren, sobald eine Verbindung besteht.", source: "74308a", state: machine}
+note.copy_on_device_named: {text: "Eine Kopie befindet sich auf dem Gerät „{$name}“.", source: "16f56d", state: machine}
+note.only_on_device_no_others: {text: "Nur auf diesem Gerät: andere Geräte sind noch nicht verknüpft.", source: "fce079", state: machine}
+note.other_devices_offline: {text: "Deine anderen Geräte sind offline. Wir synchronisieren, sobald eines davon online ist.", source: "3ba9dc", state: machine}
+note.open_my_devices: {text: "Meine Geräte öffnen", source: "d31bd6", state: machine}
+note.browser_personal: {text: "Browser · persönlicher Bereich", source: "cfecd0", state: machine}
+note.not_saved_in_browser: {text: "Nicht im Browser gespeichert", source: "d2034c", state: machine}
+note.browser_storage_full: {text: "Notiz nicht gespeichert: im Browser fehlt Speicherplatz. Der Entwurf ist noch offen, schließe den Tab nicht.", source: "040f05", state: machine}
+note.copy_draft: {text: "Entwurf kopieren", source: "949942", state: machine}
+note.have_access_heading: {text: "ZUGRIFFSBERECHTIGT", source: "c40062", state: machine}
+note.member_edit: {text: "Bearbeiter: darf bearbeiten", source: "bb7606", state: machine}
+note.via_folder_heading: {text: "ÜBER DEN ORDNER", source: "834e89", state: machine}
+note.user_role_label: {text: "{$text} · Betrachter", source: "42fd9b", state: machine}
+note.only_you_see: {text: "Nur du siehst die Notiz.", source: "59ba29", state: machine}
+note.folder_notes_count: {text: ".input {$n :integer}\n.match $n\none {{Ordner „{$name}“ · {$n} Notiz}}\n* {{Ordner „{$name}“ · {$n} Notizen}}", source: "9435e0", state: machine}
+note.folder_access_inherited: {text: "Der Zugriff gilt für alle Notizen im Ordner, auch für neue.", source: "3fba7a", state: machine}
+note.via_space_heading: {text: "ÜBER DEN BEREICH", source: "69fe94", state: machine}
+note.members_can_read: {text: "Mitglieder · lesen", source: "55a3a4", state: machine}
+note.role_viewer: {text: "Betrachter", source: "dbad9f", state: machine}
+note.perm_read: {text: "Lesen", source: "852b43", state: machine}
+note.role_commenter: {text: "Kommentator", source: "bf4df9", state: machine}
+note.perm_read_comment: {text: "Lesen und kommentieren", source: "5edde6", state: machine}
+note.access_terminated_note_removed: {text: "Zugriff beendet. Die Notiz wurde von diesem Gerät entfernt.", source: "b399ba", state: machine}
+note.back_to_my_notes: {text: "Zurück zu meinen Notizen", source: "2c78ec", state: machine}
+note.no_folder: {text: "Ohne Ordner", source: "602b5b", state: machine}
+note.folder_shared_will_see: {text: "„{$name}“ ist ein gemeinsamer Ordner: {$text} sieht die Notiz.", source: "3896f5", state: machine}
+note.move: {text: "Verschieben", source: "76cdb9", state: machine}
+note.rename: {text: "Umbenennen", source: "d3f4cb", state: machine}
+note.folder_access: {text: "Ordnerzugriff", source: "3f57e8", state: machine}
+note.save_name: {text: "Namen speichern", source: "8ce686", state: machine}
+note.task_context: {text: "Aufgabe · {$text}", source: "1c60d9", state: machine}
+note.only_openable_shown: {text: "Es wird nur angezeigt, was du öffnen kannst.", source: "f4c014", state: machine}
+note.new_name: {text: "Neuer Name", source: "9e627c", state: machine}
+note.you_today: {text: "Du · heute", source: "c5adff", state: machine}
+note.you_yesterday: {text: "Du · gestern", source: "ff26ae", state: machine}
+note.readers_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$n} lesende Person hat keinen Zugriff}}\n* {{{$n} lesende Personen haben keinen Zugriff}}", source: "362623", state: machine}
+note.not_everyone_can_see_file: {text: "Nicht alle können {$file} sehen.", source: "7f97ed", state: machine}
+note.give_readers_access: {text: "Den Lesenden der Notiz Zugriff geben", source: "2cd353", state: machine}
+note.add_without_access: {text: "Ohne Zugriff hinzufügen", source: "b2d9ef", state: machine}
+note.add_to_note: {text: "Zur Notiz hinzufügen", source: "8b3263", state: machine}
+note.recording: {text: "Aufnahme", source: "9b98e1", state: machine}
+note.save_states: {text: "Speicherzustände", source: "9f6c44", state: machine}
+note.not_synced_yet: {text: "Noch nicht synchronisiert", source: "f8c916", state: machine}
+note.choose_option: {text: "Option wählen", source: "45b9ce", state: machine}
+note.personal_context: {text: "{$text} · Persönlich", source: "daac81", state: machine}
+note.personal_note_space: {text: "Notiz · Persönlich", source: "286b70", state: machine}
+note.project_note_read_only: {text: "Projektnotiz · schreibgeschützt", source: "63eae5", state: machine}
+note.only_note_named: {text: "Nur die Notiz „{$name}“", source: "8db8d6", state: machine}
+note.version_today_time: {text: "Version · heute, {$time}", source: "2bd67d", state: machine}
+note.archive_read_only: {text: "Archiv · schreibgeschützt", source: "df7dec", state: machine}
+note.restore_from_archive: {text: "Aus dem Archiv wiederherstellen", source: "738f65", state: machine}
+note.delete_forever: {text: "Endgültig löschen", source: "8debd8", state: machine}
+note.trash_deleted_yesterday: {text: "Papierkorb · gestern gelöscht", source: "96d5bd", state: machine}
+note.restore_note: {text: "Notiz wiederherstellen", source: "1b984c", state: machine}
+note.shared_by: {text: "Geteilt von {$text} · nur lesen", source: "ab01a8", state: machine}
+note.changed_named: {text: "„{$name}“ geändert · {$text}", source: "0a30b4", state: machine}
+note.file_added: {text: "{$file} hinzugefügt · {$text}", source: "de0552", state: machine}
+note.current_accepted: {text: "Aktuelle Version übernommen · {$text}", source: "60db81", state: machine}
+note.change_by_restore: {text: "Änderung von {$text}. Beim Wiederherstellen entsteht eine neue Version; die aktuelle bleibt im Verlauf.", source: "b9feb2", state: machine}
+note.note_in_folder: {text: "Notiz · Ordner „{$name}“", source: "b0f038", state: machine}

@@ -1806,3 +1806,388 @@ win.actions_saved: {text: ".input {$n :integer}\n.match $n\none {{{$n} дію з
 win.quit_vida: {text: "Вийти з VIDA", source: "e9bbda", state: reviewed}
 web.write_to_general: {text: "Написати в «Загальний»", source: "0e72a6", state: reviewed}
 file.chat_general: {text: "Чат «Загальний»", source: "7f3fb2", state: reviewed}
+cal.weekday_mon_short: {text: "Пн", source: "24b2a0", state: reviewed}
+cal.weekday_tue_short: {text: "Вт", source: "529541", state: reviewed}
+cal.weekday_wed_short: {text: "Ср", source: "23408b", state: reviewed}
+cal.weekday_thu_short: {text: "Чт", source: "3593cc", state: reviewed}
+cal.weekday_fri_short: {text: "Пт", source: "bbd6e3", state: reviewed}
+cal.weekday_sat_short: {text: "Сб", source: "6b782d", state: reviewed}
+cal.weekday_sun_short: {text: "Нд", source: "48c98c", state: reviewed}
+cal.weekday_tuesday: {text: "Вівторок", source: "42e43b", state: reviewed}
+cal.weekday_wednesday: {text: "Середа", source: "5656b9", state: reviewed}
+cal.weekday_thursday: {text: "Четвер", source: "76031d", state: reviewed}
+cal.weekday_friday: {text: "Пʼятниця", source: "d166e8", state: reviewed}
+cal.weekdays: {text: "Дні тижня", source: "a11e1f", state: reviewed}
+cal.weekdays_mon_wed_fri: {text: "Пн, Ср, Пт", source: "d3b16c", state: reviewed}
+cal.june_2027: {text: "Червень 2027", source: "28c390", state: reviewed}
+cal.june_2027_upper: {text: "ЧЕРВЕНЬ 2027", source: "8e2449", state: reviewed}
+cal.july_2027: {text: "Липень 2027", source: "82cda9", state: reviewed}
+cal.prev_month_may: {text: "‹ Травень", source: "e71f2c", state: reviewed}
+cal.next_month_july: {text: "Липень ›", source: "3eb2f7", state: reviewed}
+cal.july_1: {text: "1 липня", source: "197c8d", state: reviewed}
+cal.july_7: {text: "7 липня", source: "ca6737", state: reviewed}
+cal.july_14: {text: "14 липня", source: "5a52fb", state: reviewed}
+cal.august_31: {text: "31 серпня", source: "05cf8d", state: reviewed}
+cal.july_1_2027: {text: "1 липня 2027", source: "466f55", state: reviewed}
+cal.june_3_2027: {text: "3 червня 2027", source: "789919", state: reviewed}
+cal.june_3_17_18: {text: "3 червня 17:00–18:00", source: "d4a10f", state: reviewed}
+cal.june_3_17_18_comma: {text: "3 червня, 17:00–18:00", source: "d4a10f", state: reviewed}
+cal.june_3_18_19: {text: "3 червня, 18:00–19:00", source: "2ac93d", state: reviewed}
+cal.june_14_10_weekly: {text: "14 червня, 10:00 · щотижня", source: "7bb6e2", state: reviewed}
+cal.june_21_10: {text: "21 червня, 10:00", source: "30c33e", state: reviewed}
+cal.june_16_9_12: {text: "16 червня, 9:00–12:00", source: "1f911b", state: reviewed}
+cal.time_10_1030_weekly: {text: "10:00–10:30 · щотижня", source: "fb6176", state: reviewed}
+cal.prev_week: {text: "‹ Попередній тиждень", source: "23be14", state: reviewed}
+cal.next: {text: "Наступний ›", source: "51802b", state: reviewed}
+cal.prev_days: {text: "‹ Попередні дні", source: "e0d97b", state: reviewed}
+cal.next_days: {text: "Наступні ›", source: "7c9795", state: reviewed}
+cal.prev_day: {text: "‹ Попередній день", source: "012932", state: reviewed}
+cal.earlier: {text: "‹ Раніше", source: "1af207", state: reviewed}
+cal.later: {text: "Пізніше ›", source: "9ce9a3", state: reviewed}
+cal.view_day: {text: "День", source: "987b9c", state: reviewed}
+cal.view_week: {text: "Тиждень", source: "f82be6", state: reviewed}
+cal.view_month: {text: "Місяць", source: "082bc3", state: reviewed}
+cal.unit_year: {text: "Рік", source: "879e32", state: reviewed}
+cal.my_calendars: {text: "МОЇ КАЛЕНДАРІ", source: "e4f8c2", state: reviewed}
+cal.birthdays: {text: "Дні народження", source: "9cfef1", state: reviewed}
+cal.connected_calendars: {text: "Підключені календарі", source: "15a5ee", state: reviewed}
+cal.calendar_settings: {text: "Налаштування календаря", source: "c00cf4", state: reviewed}
+cal.import_export: {text: "Імпорт і експорт", source: "fe6115", state: reviewed}
+cal.event: {text: "Подія", source: "ad8919", state: reviewed}
+cal.birthday: {text: "День народження", source: "a6b9d6", state: reviewed}
+cal.focus_time: {text: "Час для зосередження", source: "b751e6", state: reviewed}
+cal.work_location: {text: "Місце роботи", source: "4e5e0f", state: reviewed}
+cal.new_event: {text: "Нова подія", source: "2ef379", state: reviewed}
+cal.space_team: {text: "Простір: Команда «{$name}»", source: "4c983f", state: reviewed}
+cal.when: {text: "Коли", source: "769bb1", state: reviewed}
+cal.repeat: {text: "Повторення", source: "659eba", state: reviewed}
+cal.no_repeat: {text: "Не повторювати", source: "69f96c", state: reviewed}
+cal.guests: {text: "Гості", source: "3c23a6", state: reviewed}
+cal.video_call: {text: "Відеодзвінок", source: "ad60f4", state: reviewed}
+cal.remind_1_hour_before: {text: "За 1 годину", source: "f2a1e2", state: reviewed}
+cal.color: {text: "Колір", source: "1d0c83", state: reviewed}
+cal.color_default: {text: "Основний", source: "808d7d", state: reviewed}
+cal.description_attachments: {text: "Опис і вкладення", source: "8b6bcc", state: reviewed}
+cal.send_invites: {text: "Надіслати запрошення", source: "64f015", state: reviewed}
+cal.add_guest: {text: "Додати гостя", source: "357de4", state: reviewed}
+cal.unknown: {text: "Невідомо", source: "bc7819", state: reviewed}
+cal.upcoming_time: {text: "ПІДХОДЯЩИЙ ЧАС", source: "582ebe", state: reviewed}
+cal.all_selected_free: {text: "Вільні всі обрані", source: "c938d0", state: reviewed}
+cal.weekly_on_monday: {text: "Щотижня в понеділок", source: "006a5b", state: reviewed}
+cal.monthly_on_14: {text: "Щомісяця 14-го", source: "30d851", state: reviewed}
+cal.yearly: {text: "Щороку", source: "7622eb", state: reviewed}
+cal.every_weekday: {text: "Щобудня", source: "66a1aa", state: reviewed}
+cal.custom_rule: {text: "Власне правило", source: "3bc9e5", state: reviewed}
+cal.custom_repeat: {text: "Власне повторення", source: "c3efec", state: reviewed}
+cal.event_task_or_habit: {text: "Подія, задача чи звичка", source: "642c35", state: reviewed}
+cal.every: {text: "Кожні", source: "3560d9", state: reviewed}
+cal.ends: {text: "ЗАКІНЧЕННЯ", source: "2ead21", state: reviewed}
+cal.never: {text: "Ніколи", source: "80c305", state: reviewed}
+cal.after_10_times: {text: "Після 10 разів", source: "26574d", state: reviewed}
+cal.from_completion_date: {text: "Від дати виконання", source: "3fd52d", state: reviewed}
+cal.for_tasks: {text: "Для задач", source: "b1af94", state: reviewed}
+cal.remind_10_minutes_before: {text: "За 10 хвилин", source: "b1e2cd", state: reviewed}
+cal.remind_1_day_before: {text: "За 1 день", source: "0ef8e5", state: reviewed}
+cal.custom_reminder: {text: "Власне нагадування", source: "c65325", state: reviewed}
+cal.before_event_or_due: {text: "Перед подією чи строком", source: "a1dc33", state: reviewed}
+cal.how_early: {text: "За скільки", source: "a1407c", state: reviewed}
+cal.unit_minutes: {text: "Хвилин", source: "092f99", state: reviewed}
+cal.unit_hours: {text: "Годин", source: "9e25a3", state: reviewed}
+cal.unit_days_gen: {text: "Днів", source: "f6bb0f", state: reviewed}
+cal.unit_weeks_gen: {text: "Тижнів", source: "7d7526", state: reviewed}
+cal.at_time: {text: "О котрій", source: "7f497e", state: reviewed}
+cal.event_color: {text: "Колір події", source: "674491", state: reviewed}
+cal.place_home: {text: "Дім", source: "70f8bb", state: reviewed}
+cal.other_place: {text: "Інше місце", source: "e12923", state: reviewed}
+cal.days: {text: "Дні", source: "f6bb0f", state: reviewed}
+cal.weekly_10_1030: {text: "Щотижня, 10:00–10:30", source: "146c38", state: reviewed}
+cal.timezone_moved_from: {text: "Europe/Kyiv · перенесено з {$time}", source: "e92634", state: reviewed}
+cal.join_video_call: {text: "Приєднатися до відеодзвінка", source: "c49a5f", state: reviewed}
+cal.time_changed_previous_ignored: {text: "Час змінено. Попередня відповідь не враховується.", source: "230dfe", state: reviewed}
+cal.time_changed_guests_answer_again: {text: "Час змінено. Гості відповідають заново.", source: "4442df", state: reviewed}
+cal.you_awaiting_reply: {text: "Ви — очікує відповіді", source: "1156bc", state: reviewed}
+cal.rsvp_yes: {text: "Прийду", source: "d0c5eb", state: reviewed}
+cal.rsvp_maybe: {text: "Можливо", source: "56dd8d", state: reviewed}
+cal.rsvp_no: {text: "Не зможу", source: "e70de6", state: reviewed}
+cal.suggest_another_time: {text: "Запропонувати інший час", source: "37fa99", state: reviewed}
+cal.recurring_event: {text: "Повторювана подія", source: "80f44e", state: reviewed}
+cal.this_only: {text: "Лише цю", source: "1e8e4f", state: reviewed}
+cal.this_and_following: {text: "Цю й наступні", source: "2140f9", state: reviewed}
+cal.focus: {text: "Зосередження", source: "fe7f55", state: reviewed}
+cal.no_notifications: {text: "Без сповіщень", source: "b08626", state: reviewed}
+cal.decline_invitations: {text: "Відхиляти запрошення", source: "1cb2d0", state: reviewed}
+cal.decline_new_invitations: {text: "Відхиляти нові запрошення", source: "97f226", state: reviewed}
+cal.add_calendar: {text: "Додати календар", source: "8fadb5", state: reviewed}
+cal.google: {text: "Google", source: "2b681c", state: reviewed}
+cal.microsoft: {text: "Microsoft", source: "11f324", state: reviewed}
+cal.phone_calendar: {text: "Календар телефона", source: "3bb910", state: reviewed}
+cal.direction: {text: "Напрям", source: "fd8e45", state: reviewed}
+cal.sync_read_only: {text: "Лише читати", source: "601dcc", state: reviewed}
+cal.calendars: {text: "Календарі", source: "944450", state: reviewed}
+cal.both_ways: {text: "Обидва боки", source: "1becbb", state: reviewed}
+cal.import_ics: {text: "Імпортувати .ics", source: "135ed9", state: reviewed}
+cal.export_ics: {text: "Експортувати .ics", source: "984a02", state: reviewed}
+cal.week_start: {text: "Початок тижня", source: "cca9b4", state: reviewed}
+cal.time_zone: {text: "Часовий пояс", source: "eea79a", state: reviewed}
+cal.timezone_kyiv: {text: "Europe/Kyiv", source: "f17f43", state: reviewed}
+cal.timezone_warsaw: {text: "Europe/Warsaw", source: "7af48e", state: reviewed}
+cal.timezone_london: {text: "Europe/London", source: "3619d1", state: reviewed}
+cal.timezone_new_york: {text: "America/New_York", source: "91a5e4", state: reviewed}
+cal.event_duration: {text: "Тривалість події", source: "362734", state: reviewed}
+cal.duration_30_min: {text: "30 хвилин", source: "31bbe8", state: reviewed}
+cal.duration_45_min: {text: "45 хвилин", source: "342b21", state: reviewed}
+cal.default_reminder: {text: "Типове нагадування", source: "1991df", state: reviewed}
+cal.show_declined: {text: "Показувати відхилені", source: "51d2d2", state: reviewed}
+cal.week_numbers: {text: "Номери тижнів", source: "cb1660", state: reviewed}
+cal.birthdays_from_contacts: {text: "Дні народження з контактів", source: "7a89cc", state: reviewed}
+cal.attachments_heading: {text: "ВКЛАДЕННЯ", source: "b8aca6", state: reviewed}
+cal.add_attachment: {text: "Додати вкладення", source: "8577ca", state: reviewed}
+cal.save_description: {text: "Зберегти опис", source: "3f4bbf", state: reviewed}
+cal.file_not_all_see: {text: "{$file} бачите не всі.", source: "7f97ed", state: reviewed}
+cal.give_access_to_guests: {text: "Дати доступ гостям події", source: "86dcfa", state: reviewed}
+cal.read_only: {text: "Лише читання", source: "601dcc", state: reviewed}
+cal.add_without_access: {text: "Додати без доступу", source: "b2d9ef", state: reviewed}
+cal.add_file: {text: "Додати файл", source: "4881d0", state: reviewed}
+cal.no_reminder: {text: "Не нагадувати", source: "0206be", state: reviewed}
+cal.event_time: {text: "Час події", source: "795e7a", state: reviewed}
+cal.guest_attending: {text: "{$text} — прийде", source: "3f5f91", state: reviewed}
+cal.guest_awaiting_reply: {text: "{$text} — очікує відповіді", source: "d92a65", state: reviewed}
+cal.edit_event: {text: "Редагувати подію", source: "a70284", state: reviewed}
+cal.delete_event: {text: "Видалити подію", source: "cb30da", state: reviewed}
+cal.change_event: {text: "Змінити подію", source: "431a4d", state: reviewed}
+cal.show_events: {text: "Показувати події", source: "50cb85", state: reviewed}
+cal.push_changes_back: {text: "Передавати зміни назад", source: "e5b341", state: reviewed}
+cal.disconnect_calendar: {text: "Відʼєднати календар", source: "678c27", state: reviewed}
+cal.all_day: {text: "Увесь день", source: "114574", state: reviewed}
+cal.birthday_named: {text: "День народження: {$text}", source: "35693b", state: reviewed}
+cal.guests_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$n} гість не має доступу}}\nfew {{{$n} гості не мають доступу}}\nmany {{{$n} гостей не мають доступу}}\n* {{{$n} гостя не мають доступу}}", source: "fe9cf7", state: reviewed}
+cal.office_named: {text: "Офіс «{$name}»", source: "7cbd7c", state: reviewed}
+cal.invitation_from: {text: "Запрошення · {$text}", source: "da5f40", state: reviewed}
+cal.free_status: {text: "Вільно", source: "75f527", state: reviewed}
+cal.busy_range: {text: "Зайнято 17:00–18:00", source: "55f138", state: reviewed}
+cal.organized_by: {text: "Організовує {$text}", source: "5ebe02", state: reviewed}
+cal.you_organize: {text: "Ви організовуєте подію", source: "c52d38", state: reviewed}
+frm.pinned_heading: {text: "ЗАКРІПЛЕНІ", source: "177986", state: reviewed}
+frm.general_topic: {text: "Загальна", source: "9239ee", state: reviewed}
+frm.topic_preview_time: {text: "{$text} · {$time}", source: "ab245f", state: reviewed}
+frm.topic_preview_yesterday: {text: "{$text} · вчора", source: "e83bec", state: reviewed}
+frm.topic_preview_you_monday: {text: "Ви: {$text} · пн", source: "14b1a8", state: reviewed}
+frm.subsections_heading: {text: "ПІДРОЗДІЛИ", source: "4e8785", state: reviewed}
+frm.june_12_1014: {text: "12 червня, 10:14", source: "cea809", state: reviewed}
+frm.june_12_1102: {text: "12 червня, 11:02", source: "98d2e5", state: reviewed}
+frm.june_12_1206: {text: "12 червня, 12:06", source: "034fc8", state: reviewed}
+frm.create_topic: {text: "Створити тему", source: "93e21d", state: reviewed}
+frm.manage_forum: {text: "Керувати форумом", source: "0fb784", state: reviewed}
+frm.forum_named: {text: "Форум · {$text}", source: "63fb85", state: reviewed}
+frm.topic_table_header: {text: "ТЕМА · ВІДПОВІДІ · ПЕРЕГЛЯДИ · ОСТАННІЙ ДОПИС", source: "9cc934", state: reviewed}
+frm.post_author_number: {text: "{$text}  ·  #{$n}", source: "1fd3f8", state: reviewed}
+frm.quote_last_post: {text: "Цитувати останній допис", source: "a5ed10", state: reviewed}
+frm.new_reply: {text: "Нова відповідь", source: "48e28e", state: reviewed}
+frm.quote: {text: "Цитата", source: "309028", state: reviewed}
+frm.reply_text: {text: "Текст відповіді", source: "0450ab", state: reviewed}
+frm.publish_reply: {text: "Опублікувати відповідь", source: "bdd45b", state: reviewed}
+frm.new_topic: {text: "Нова тема", source: "b4e4a9", state: reviewed}
+frm.section: {text: "Розділ", source: "f2c6b5", state: reviewed}
+frm.topic_title: {text: "Назва теми", source: "760692", state: reviewed}
+frm.first_post: {text: "Перший допис", source: "53169d", state: reviewed}
+frm.notify_about: {text: "Сповіщати про", source: "1a0330", state: reviewed}
+frm.all_replies: {text: "Усі відповіді", source: "f33335", state: reviewed}
+frm.replies_to_me_and_mentions: {text: "Лише відповіді мені та згадки", source: "3f2e63", state: reviewed}
+frm.nothing: {text: "Нічого", source: "448194", state: reviewed}
+frm.tags_and_sorting: {text: "Теги й сортування", source: "b5299c", state: reviewed}
+frm.tags: {text: "Теги", source: "848eed", state: reviewed}
+frm.sort_last_reply: {text: "За останньою відповіддю", source: "d343c0", state: reviewed}
+frm.sort_created: {text: "За датою створення", source: "afe2b6", state: reviewed}
+frm.follow: {text: "Стежити", source: "66587a", state: reviewed}
+frm.pin_topic: {text: "Закріпити тему", source: "03d5c0", state: reviewed}
+frm.close_topic: {text: "Закрити тему", source: "21ba1e", state: reviewed}
+frm.move: {text: "Перемістити", source: "76cdb9", state: reviewed}
+frm.merge: {text: "Обʼєднати", source: "ea8f0d", state: reviewed}
+frm.archive: {text: "Архівувати", source: "2621c6", state: reviewed}
+frm.topic_closed_note: {text: "Тему закрито — відповідати не можна.", source: "7bf9c2", state: reviewed}
+frm.open_topic: {text: "Відкрити тему", source: "eb7c4d", state: reviewed}
+frm.move_to: {text: "Перемістити до", source: "349f80", state: reviewed}
+frm.merge_with: {text: "Обʼєднати з", source: "e16f01", state: reviewed}
+frm.unmerge_impossible: {text: "Розʼєднати теми назад не можна.", source: "d86d14", state: reviewed}
+frm.sections: {text: "Розділи", source: "7ff5a6", state: reviewed}
+frm.moderators: {text: "Модератори", source: "6a847e", state: reviewed}
+frm.rules_and_access: {text: "Правила й доступ", source: "29f8a8", state: reviewed}
+frm.delete_forum: {text: "Видалити форум", source: "0580c0", state: reviewed}
+frm.only_moderators_can_post: {text: "Пишуть лише модератори", source: "3b70ed", state: reviewed}
+frm.create_section: {text: "Створити розділ", source: "76eb2e", state: reviewed}
+frm.parent_section: {text: "Батьківський розділ", source: "83db48", state: reviewed}
+frm.only_moderators_create_topics: {text: "Теми створюють лише модератори", source: "0bf4de", state: reviewed}
+frm.archived: {text: "Архівний", source: "eddc81", state: reviewed}
+frm.delete_section: {text: "Видалити розділ", source: "27d032", state: reviewed}
+frm.new_tag: {text: "Новий тег", source: "0a6181", state: reviewed}
+frm.add_tag: {text: "Додати тег", source: "e0db29", state: reviewed}
+frm.who_creates_topics: {text: "ХТО СТВОРЮЄ ТЕМИ", source: "a10103", state: reviewed}
+frm.moderators_only: {text: "Лише модератори", source: "230b78", state: reviewed}
+frm.newcomer_posts_review: {text: "Перші дописи новачків на перевірку", source: "041f01", state: reviewed}
+frm.forum_rules: {text: "Правила форуму", source: "ca936e", state: reviewed}
+frm.forum_relays: {text: "Релеї форуму", source: "11c776", state: reviewed}
+frm.tag: {text: "Тег", source: "982963", state: reviewed}
+frm.forum_quoted: {text: "Форум «{$name}»", source: "91a7d5", state: reviewed}
+frm.color_heading: {text: "КОЛІР", source: "341716", state: reviewed}
+frm.save_tag: {text: "Зберегти тег", source: "47a595", state: reviewed}
+frm.delete_tag: {text: "Видалити тег", source: "2cde39", state: reviewed}
+frm.topics_will_remain: {text: "Теми залишаться", source: "0a5018", state: reviewed}
+frm.help: {text: "Допомога", source: "c47ae1", state: reviewed}
+frm.forum_sections: {text: "Розділи форуму", source: "9743bb", state: reviewed}
+frm.participants_topics: {text: ".input {$n :integer}\n.match $n\none {{{$n} учасник · теми}}\nfew {{{$n} учасники · теми}}\nmany {{{$n} учасників · теми}}\n* {{{$n} учасника · теми}}", source: "eb98e5", state: reviewed}
+frm.topic_preview_unread: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} новий}}\nfew {{{$text} · {$n} нові}}\nmany {{{$text} · {$n} нових}}\n* {{{$text} · {$n} нового}}", source: "1af68d", state: reviewed}
+frm.forum_sections_count: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} розділ}}\nfew {{{$text} · {$n} розділи}}\nmany {{{$text} · {$n} розділів}}\n* {{{$text} · {$n} розділу}}", source: "2cb368", state: reviewed}
+frm.section_meta_time: {text: ".input {$n :integer}\n.match $n\none {{{$n} підрозділ · 8 тем · останній: {$text}, {$time}}}\nfew {{{$n} підрозділи · 8 тем · останній: {$text}, {$time}}}\nmany {{{$n} підрозділів · 8 тем · останній: {$text}, {$time}}}\n* {{{$n} підрозділу · 8 тем · останній: {$text}, {$time}}}", source: "04de70", state: reviewed}
+frm.topic_meta_posts_yesterday: {text: ".input {$n :integer}\n.match $n\none {{{$n} тема · 31 допис · останній: {$text}, вчора}}\nfew {{{$n} теми · 31 допис · останній: {$text}, вчора}}\nmany {{{$n} тем · 31 допис · останній: {$text}, вчора}}\n* {{{$n} теми · 31 допис · останній: {$text}, вчора}}", source: "a72791", state: reviewed}
+frm.topic_meta_posts_monday: {text: ".input {$n :integer}\n.match $n\none {{{$n} тема · 9 дописів · останній: {$text}, пн}}\nfew {{{$n} теми · 9 дописів · останній: {$text}, пн}}\nmany {{{$n} тем · 9 дописів · останній: {$text}, пн}}\n* {{{$n} теми · 9 дописів · останній: {$text}, пн}}", source: "a57696", state: reviewed}
+frm.topic_meta_time: {text: ".input {$n :integer}\n.match $n\none {{{$n} тема · останній: {$text}, {$time}}}\nfew {{{$n} теми · останній: {$text}, {$time}}}\nmany {{{$n} тем · останній: {$text}, {$time}}}\n* {{{$n} теми · останній: {$text}, {$time}}}", source: "91c744", state: reviewed}
+frm.topic_meta_yesterday: {text: ".input {$n :integer}\n.match $n\none {{{$n} тема · останній: {$text}, вчора}}\nfew {{{$n} теми · останній: {$text}, вчора}}\nmany {{{$n} тем · останній: {$text}, вчора}}\n* {{{$n} теми · останній: {$text}, вчора}}", source: "655671", state: reviewed}
+frm.pinned_topic_meta: {text: ".input {$n :integer}\n.match $n\none {{Закріплено · {$text} · {$n} відповідь · 58 переглядів}}\nfew {{Закріплено · {$text} · {$n} відповіді · 58 переглядів}}\nmany {{Закріплено · {$text} · {$n} відповідей · 58 переглядів}}\n* {{Закріплено · {$text} · {$n} відповіді · 58 переглядів}}", source: "237701", state: reviewed}
+frm.topic_row_yesterday: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} відповідь · 71 · вчора}}\nfew {{{$text} · {$n} відповіді · 71 · вчора}}\nmany {{{$text} · {$n} відповідей · 71 · вчора}}\n* {{{$text} · {$n} відповіді · 71 · вчора}}", source: "f951da", state: reviewed}
+frm.closed_topic_meta: {text: ".input {$n :integer}\n.match $n\none {{Закрита · {$text} · {$n} відповідь · 90}}\nfew {{Закрита · {$text} · {$n} відповіді · 90}}\nmany {{Закрита · {$text} · {$n} відповідей · 90}}\n* {{Закрита · {$text} · {$n} відповіді · 90}}", source: "d8aeb8", state: reviewed}
+frm.section_topics: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} тема}}\nfew {{{$text} · {$n} теми}}\nmany {{{$text} · {$n} тем}}\n* {{{$text} · {$n} теми}}", source: "f3e6b2", state: reviewed}
+frm.section_replies: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} відповідь}}\nfew {{{$text} · {$n} відповіді}}\nmany {{{$text} · {$n} відповідей}}\n* {{{$text} · {$n} відповіді}}", source: "1b49b7", state: reviewed}
+frm.author_replies: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} відповідь}}\nfew {{{$text} · {$n} відповіді}}\nmany {{{$text} · {$n} відповідей}}\n* {{{$text} · {$n} відповіді}}", source: "1b49b7", state: reviewed}
+frm.subsections_topics: {text: ".input {$n :integer}\n.match $n\none {{{$n} підрозділ · 8 тем}}\nfew {{{$n} підрозділи · 8 тем}}\nmany {{{$n} підрозділів · 8 тем}}\n* {{{$n} підрозділу · 8 тем}}", source: "b1f6e1", state: reviewed}
+frm.topic_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} тема}}\nfew {{{$n} теми}}\nmany {{{$n} тем}}\n* {{{$n} теми}}", source: "e268e4", state: reviewed}
+frm.forum_named_sections: {text: ".input {$n :integer}\n.match $n\none {{Форум {$text} · {$n} розділ}}\nfew {{Форум {$text} · {$n} розділи}}\nmany {{Форум {$text} · {$n} розділів}}\n* {{Форум {$text} · {$n} розділу}}", source: "8221cf", state: reviewed}
+frm.topic_stats: {text: ".input {$n :integer}\n.match $n\none {{{$n} відповідь · 143 перегляди · останній: {$text}, {$time}}}\nfew {{{$n} відповіді · 143 перегляди · останній: {$text}, {$time}}}\nmany {{{$n} відповідей · 143 перегляди · останній: {$text}, {$time}}}\n* {{{$n} відповіді · 143 перегляди · останній: {$text}, {$time}}}", source: "117866", state: reviewed}
+frm.topic_created_by: {text: "{$text} · тему створено  ·  #1", source: "1a9d87", state: reviewed}
+frm.moderates: {text: "{$text} · модерує  ·  #3", source: "7d435e", state: reviewed}
+frm.your_forum: {text: "Форум · це ваш форум", source: "9cd8ce", state: reviewed}
+frm.quoted_forum: {text: "Форум «{$name}»", source: "6a4d4d", state: reviewed}
+note.tab_mine: {text: "Мої", source: "d42af7", state: reviewed}
+note.tab_shared: {text: "Спільні", source: "50d0d8", state: reviewed}
+note.pinned_heading: {text: "ЗАКРІПЛЕНІ", source: "177986", state: reviewed}
+note.notes_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} нотатка}}\nfew {{{$n} нотатки}}\nmany {{{$n} нотаток}}\n* {{{$n} нотатки}}", source: "ace5d2", state: reviewed}
+note.conflict_two_variants: {text: "Конфлікт · два варіанти", source: "5f8442", state: reviewed}
+note.drawing: {text: "Малюнок", source: "9de360", state: reviewed}
+note.voice: {text: "Голос", source: "3091c8", state: reviewed}
+note.color: {text: "Колір", source: "1d0c83", state: reviewed}
+note.tags: {text: "Мітки", source: "848eed", state: reviewed}
+note.trash: {text: "Кошик", source: "e3bf62", state: reviewed}
+note.read_only: {text: "Лише читання", source: "9b19a5", state: reviewed}
+note.folder_actions: {text: "Дії з папкою", source: "a2bd91", state: reviewed}
+note.folder_actions_desc: {text: "Назва, доступ, видалення", source: "8797ec", state: reviewed}
+note.view_cards: {text: "Картки", source: "0f830b", state: reviewed}
+note.shared_with_me: {text: "Спільні зі мною", source: "f40ca8", state: reviewed}
+note.with_conflict: {text: "З конфліктом", source: "eef9ff", state: reviewed}
+note.export: {text: "Експортувати", source: "f3e4fa", state: reviewed}
+note.deleted_in_days: {text: ".input {$n :integer}\n.match $n\none {{Видаляється через {$n} день}}\nfew {{Видаляється через {$n} дні}}\nmany {{Видаляється через {$n} днів}}\n* {{Видаляється через {$n} дня}}", source: "71d7d4", state: reviewed}
+note.deleted_yesterday: {text: "Видалено вчора", source: "0a5fa1", state: reviewed}
+note.restore_all: {text: "Відновити все", source: "9eca7f", state: reviewed}
+note.empty_trash: {text: "Очистити кошик", source: "04382a", state: reviewed}
+note.reminder_friday_time: {text: "Пт, {$time}", source: "e44f94", state: reviewed}
+note.team_context: {text: "Нотатка · Команда «{$name}»", source: "3e3e85", state: reviewed}
+note.synced_access_count: {text: "Синхронізовано · доступ: {$n}", source: "65a247", state: reviewed}
+note.editing_now_cursor: {text: "{$text} · редагує зараз |", source: "05b643", state: reviewed}
+note.linked_task_in_progress: {text: "Звʼязана задача · у роботі", source: "39731d", state: reviewed}
+note.mentioned_in: {text: "Згадано в", source: "dc8ad4", state: reviewed}
+note.places_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} місце}}\nfew {{{$n} місця}}\nmany {{{$n} місць}}\n* {{{$n} місця}}", source: "c62441", state: reviewed}
+note.context_personal: {text: "Нотатка · особиста", source: "0a2a4f", state: reviewed}
+note.new_item: {text: "Новий пункт", source: "4a91d6", state: reviewed}
+note.add_item: {text: "Додати пункт", source: "5bcf4d", state: reviewed}
+note.done_count: {text: "ВИКОНАНІ · {$n}", source: "ea2901", state: reviewed}
+note.background: {text: "Фон", source: "64dd60", state: reviewed}
+note.actions: {text: "Дії", source: "c3cd63", state: reviewed}
+note.pen: {text: "Перо", source: "cf6c07", state: reviewed}
+note.marker: {text: "Маркер", source: "4290a8", state: reviewed}
+note.eraser: {text: "Гумка", source: "a57428", state: reviewed}
+note.recording_time: {text: "Запис · {$time}", source: "b5c145", state: reviewed}
+note.transcript_hint: {text: "Текст зʼявиться під записом, якщо розпізнавання доступне на пристрої", source: "4f3bc8", state: reviewed}
+note.stop_and_save: {text: "Зупинити й зберегти", source: "4c004a", state: reviewed}
+note.color_and_background: {text: "Колір і тло", source: "b4276a", state: reviewed}
+note.archive: {text: "Архівувати", source: "2621c6", state: reviewed}
+note.collaborators: {text: "Співавтори", source: "6eb695", state: reviewed}
+note.history: {text: "Історія", source: "90ccd6", state: reviewed}
+note.move_to_folder: {text: "Перемістити в папку", source: "a7e127", state: reviewed}
+note.remove_reminder: {text: "Прибрати нагадування", source: "ccd793", state: reviewed}
+note.create_tag: {text: "Створити мітку", source: "d1f343", state: reviewed}
+note.update_required: {text: "Потрібне оновлення", source: "f440d8", state: reviewed}
+note.newer_format: {text: "Нотатка новішого формату", source: "23356e", state: reviewed}
+note.editing_disabled_newer_format: {text: "Редагування вимкнено, щоб не загубити дані. Чати й інші застосунки працюють.", source: "ff1f21", state: reviewed}
+note.read_without_editing: {text: "Читати без редагування", source: "af95ef", state: reviewed}
+note.new_note: {text: "Нова нотатка", source: "2b7b05", state: reviewed}
+note.title_field: {text: "Заголовок", source: "768e0c", state: reviewed}
+note.start_writing: {text: "Почніть писати", source: "ffe60e", state: reviewed}
+note.share_preview_check: {text: "Перевірте, що саме відкриється", source: "f060e1", state: reviewed}
+note.recipient_existing_profile: {text: "{$text} · наявний профіль VIDA", source: "94d9fb", state: reviewed}
+note.only_folder_named: {text: "Лише папку «{$name}»", source: "fa20a8", state: reviewed}
+note.add_file: {text: "Додати файл", source: "4881d0", state: reviewed}
+note.future_changes: {text: "Майбутні зміни", source: "acb0dc", state: reviewed}
+note.recipient_will_see_changes: {text: "Отримувач бачитиме їх", source: "923cda", state: reviewed}
+note.view_only: {text: "Тільки перегляд", source: "5559dd", state: reviewed}
+note.opened_explicitly_size: {text: "Відкритий явно · {$size} МБ", source: "2d3993", state: reviewed}
+note.linked_resource: {text: "Звʼязаний ресурс", source: "b6490d", state: reviewed}
+note.yesterday_time: {text: "Вчора, {$time}", source: "98c862", state: reviewed}
+note.offline_changes_merged: {text: "Обʼєднано офлайн-зміни", source: "6a46ef", state: reviewed}
+note.yesterday_time_no_conflicts: {text: "Вчора, {$time} · без конфліктів", source: "5342c8", state: reviewed}
+note.conflict_resolved: {text: "Конфлікт вирішено", source: "589783", state: reviewed}
+note.created: {text: "Нотатку створено", source: "0de2c4", state: reviewed}
+note.author_june2: {text: "{$text} · 2 червня", source: "6f3db2", state: reviewed}
+note.two_variants: {text: "Два варіанти", source: "671a7a", state: reviewed}
+note.row_named: {text: "{$text} · рядок «{$name}»", source: "a72920", state: reviewed}
+note.current_variant: {text: "Поточний", source: "4fc0e2", state: reviewed}
+note.author_today_time: {text: "{$text} · сьогодні, {$time}", source: "448e6d", state: reviewed}
+note.mine_variant: {text: "Мій", source: "d42af7", state: reviewed}
+note.apply_mine: {text: "Застосувати моє", source: "0d847f", state: reviewed}
+note.saved_on_device_wait_sync: {text: "Збережено на цьому пристрої. Синхронізуємо, коли зʼявиться звʼязок.", source: "74308a", state: reviewed}
+note.copy_on_device_named: {text: "Копія є на пристрої «{$name}».", source: "16f56d", state: reviewed}
+note.only_on_device_no_others: {text: "Є лише на цьому пристрої: інші пристрої ще не підʼєднані.", source: "fce079", state: reviewed}
+note.other_devices_offline: {text: "Ваші інші пристрої не в мережі. Синхронізуємо, коли один із них зʼявиться.", source: "3ba9dc", state: reviewed}
+note.open_my_devices: {text: "Відкрити мої пристрої", source: "d31bd6", state: reviewed}
+note.browser_personal: {text: "Браузер · особистий простір", source: "cfecd0", state: reviewed}
+note.not_saved_in_browser: {text: "Не збережено у браузері", source: "d2034c", state: reviewed}
+note.browser_storage_full: {text: "Нотатку не збережено: у браузері бракує місця. Чернетка поки відкрита, не закривайте вкладку.", source: "040f05", state: reviewed}
+note.copy_draft: {text: "Копіювати чернетку", source: "949942", state: reviewed}
+note.have_access_heading: {text: "МАЮТЬ ДОСТУП", source: "c40062", state: reviewed}
+note.member_edit: {text: "Учасник: редагувати", source: "bb7606", state: reviewed}
+note.via_folder_heading: {text: "ЧЕРЕЗ ПАПКУ", source: "834e89", state: reviewed}
+note.user_role_label: {text: "{$text} · Глядач", source: "42fd9b", state: reviewed}
+note.only_you_see: {text: "Нотатку бачите лише ви.", source: "59ba29", state: reviewed}
+note.folder_notes_count: {text: ".input {$n :integer}\n.match $n\none {{Папка «{$name}» · {$n} нотатка}}\nfew {{Папка «{$name}» · {$n} нотатки}}\nmany {{Папка «{$name}» · {$n} нотаток}}\n* {{Папка «{$name}» · {$n} нотатки}}", source: "9435e0", state: reviewed}
+note.folder_access_inherited: {text: "Доступ поширюється на всі нотатки папки, зокрема нові.", source: "3fba7a", state: reviewed}
+note.via_space_heading: {text: "ЧЕРЕЗ ПРОСТІР", source: "69fe94", state: reviewed}
+note.members_can_read: {text: "Учасники · читати", source: "55a3a4", state: reviewed}
+note.role_viewer: {text: "Глядач", source: "dbad9f", state: reviewed}
+note.perm_read: {text: "Читати", source: "852b43", state: reviewed}
+note.role_commenter: {text: "Коментатор", source: "bf4df9", state: reviewed}
+note.perm_read_comment: {text: "Читати й коментувати", source: "5edde6", state: reviewed}
+note.access_terminated_note_removed: {text: "Доступ припинено. Нотатку прибрано з цього пристрою.", source: "b399ba", state: reviewed}
+note.back_to_my_notes: {text: "До моїх нотаток", source: "2c78ec", state: reviewed}
+note.no_folder: {text: "Без папки", source: "602b5b", state: reviewed}
+note.folder_shared_will_see: {text: "«{$name}» — спільна папка: нотатку побачить {$text}.", source: "3896f5", state: reviewed}
+note.move: {text: "Перемістити", source: "76cdb9", state: reviewed}
+note.rename: {text: "Перейменувати", source: "d3f4cb", state: reviewed}
+note.folder_access: {text: "Доступ до папки", source: "3f57e8", state: reviewed}
+note.save_name: {text: "Зберегти назву", source: "8ce686", state: reviewed}
+note.task_context: {text: "Задача · {$text}", source: "1c60d9", state: reviewed}
+note.only_openable_shown: {text: "Показано лише те, що ви можете відкрити.", source: "f4c014", state: reviewed}
+note.new_name: {text: "Нова назва", source: "9e627c", state: reviewed}
+note.you_today: {text: "Ви · сьогодні", source: "c5adff", state: reviewed}
+note.you_yesterday: {text: "Ви · вчора", source: "ff26ae", state: reviewed}
+note.readers_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$n} читач не має доступу}}\nfew {{{$n} читачі не мають доступу}}\nmany {{{$n} читачів не мають доступу}}\n* {{{$n} читача не мають доступу}}", source: "362623", state: reviewed}
+note.not_everyone_can_see_file: {text: "{$file} бачите не всі.", source: "7f97ed", state: reviewed}
+note.give_readers_access: {text: "Дати доступ читачам нотатки", source: "2cd353", state: reviewed}
+note.add_without_access: {text: "Додати без доступу", source: "b2d9ef", state: reviewed}
+note.add_to_note: {text: "Додати в нотатку", source: "8b3263", state: reviewed}
+note.recording: {text: "Запис", source: "9b98e1", state: reviewed}
+note.save_states: {text: "Стани збереження", source: "9f6c44", state: reviewed}
+note.not_synced_yet: {text: "Ще не синхронізовано", source: "f8c916", state: reviewed}
+note.choose_option: {text: "Оберіть варіант", source: "45b9ce", state: reviewed}
+note.personal_context: {text: "{$text} · Особистий", source: "daac81", state: reviewed}
+note.personal_note_space: {text: "Нотатка · Особистий", source: "286b70", state: reviewed}
+note.project_note_read_only: {text: "Нотатка проєкту · лише читання", source: "63eae5", state: reviewed}
+note.only_note_named: {text: "Лише нотатку «{$name}»", source: "8db8d6", state: reviewed}
+note.version_today_time: {text: "Версія · сьогодні, {$time}", source: "2bd67d", state: reviewed}
+note.archive_read_only: {text: "Архів · лише читання", source: "df7dec", state: reviewed}
+note.restore_from_archive: {text: "Повернути з архіву", source: "738f65", state: reviewed}
+note.delete_forever: {text: "Видалити назавжди", source: "8debd8", state: reviewed}
+note.trash_deleted_yesterday: {text: "Кошик · видалено вчора", source: "96d5bd", state: reviewed}
+note.restore_note: {text: "Відновити нотатку", source: "1b984c", state: reviewed}
+note.shared_by: {text: "Поділено: {$text} · лише читання", source: "ab01a8", state: reviewed}
+note.changed_named: {text: "Змінено «{$name}» · {$text}", source: "0a30b4", state: reviewed}
+note.file_added: {text: "Додано {$file} · {$text}", source: "de0552", state: reviewed}
+note.current_accepted: {text: "Прийнято поточне · {$text}", source: "60db81", state: reviewed}
+note.change_by_restore: {text: "Зміна: {$text}. Відновлення створить нову версію, поточна лишиться в історії.", source: "b9feb2", state: reviewed}
+note.note_in_folder: {text: "Нотатка · папка «{$name}»", source: "b0f038", state: reviewed}
