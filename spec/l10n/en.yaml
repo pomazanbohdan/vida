@@ -376,18 +376,18 @@ chat.chl20.selected: {text: "Selected: {$n}"}
 chat.saved_messages: {text: "Saved"}
 date.yesterday: {text: "yesterday"}
 chat.chl07.you_subscribe: {text: "Subscribed · “{$q}”"}
-chat.preview.you: {text: "You: {$text}"}
-chat.preview.you_delivered: {text: "You: {$text} · delivered"}
-chat.preview.draft: {text: "Draft: {$text}"}
-chat.preview.personal_you: {text: "Personal · You: {$text}"}
-chat.preview.personal_you_delivered: {text: "Personal · You: {$text} · delivered"}
-chat.preview.personal_draft: {text: "Personal · Draft: {$text}"}
-chat.preview.public_channel: {text: "Public channel · {$text}"}
-chat.preview.followed_by: {text: "Followed by {$text}"}
-chat.folder.public_only: {text: "{$text} · public groups and channels only"}
-chat.subscribers: {text: ".input {$n :integer}\n.match $n\none {{{$n} subscriber · {$text}}}\n* {{{$n} subscribers · {$text}}}"}
+chat.preview.you: {text: "You: {$text}", screens: [CHL]}
+chat.preview.you_delivered: {text: "You: {$text} · delivered", screens: [CHL]}
+chat.preview.draft: {text: "Draft: {$text}", screens: [CHL]}
+chat.preview.personal_you: {text: "Personal · You: {$text}", screens: [CHL]}
+chat.preview.personal_you_delivered: {text: "Personal · You: {$text} · delivered", screens: [CHL]}
+chat.preview.personal_draft: {text: "Personal · Draft: {$text}", screens: [CHL]}
+chat.preview.public_channel: {text: "Public channel · {$text}", screens: [CHL]}
+chat.preview.followed_by: {text: "Followed by {$text}", screens: [CHL]}
+chat.folder.public_only: {text: "{$text} · public groups and channels only", screens: [CHL]}
+chat.subscribers: {text: ".input {$n :integer}\n.match $n\none {{{$n} subscriber · {$text}}}\n* {{{$n} subscribers · {$text}}}", screens: [CHL]}
 chat.chats_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} chat}}\n* {{{$n} chats}}"}
 chat.chats_count_shared: {text: ".input {$n :integer}\n.match $n\none {{{$n} chat · shared}}\n* {{{$n} chats · shared}}"}
 chat.connected_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} connected}}\n* {{{$n} connected}}"}
 set.contacts_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} contact}}\n* {{{$n} contacts}}"}
-chat.preview.unread: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} new}}\n* {{{$text} · {$n} new}}"}
+chat.preview.unread: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} new}}\n* {{{$text} · {$n} new}}", screens: [CHL]}

@@ -85,26 +85,29 @@ export const origin = (l: Link) => ({
 export type Message = { key: string; args?: Record<string, string> };
 
 /** Напис → ключ: точний рядок, інакше шаблон із {$аргументом} мови макета. */
-export function lookup(messages: [key: string, text: string][]): (text: string) => Message | undefined {
+export function lookup(messages: [key: string, text: string, screens?: string[]][]): (text: string, section?: string) => Message | undefined {
   const exact = new Map(messages.map(([k, t]) => [t, k]));
+  // шаблон із {$text} чіпляє будь-який вміст, тож діє лише в названих розділах
+  const scope = new Map(messages.map(([k, , s]) => [k, s ?? []]));
   // {$n} — число, {$text} — вміст людини; інші аргументи лише в лапках «…», інакше шаблон ловив би будь-що
   const ARG: Record<string, string> = { n: "(\\d+(?: \\d{3})*)", text: "(.+?)" };
   const patterns = messages
     // у множині кожен варіант — окремий шаблон
-    .flatMap(([key, t]) => (t.startsWith(".") ? [...t.matchAll(/^\S+ \{\{(.*)\}\}$/gm)].map((m): [string, string] => [key, m[1] ?? ""]) : [[key, t] as [string, string]]))
+    .flatMap(([key, t]): [string, string][] => (t.startsWith(".") ? [...t.matchAll(/^\S+ \{\{(.*)\}\}$/gm)].map((m) => [key, m[1] ?? ""]) : [[key, t]]))
     .filter(([, t]) => t.includes("{$") && !/(?<!«)\{\$(?!n\}|text\})/.test(t))
     .map(([key, t]) => {
       const names: string[] = [];
       const parts = t.split(/\{\$([\w-]+)\}/);
       const source = parts.map((part, i) => (i % 2 ? (names.push(part), ARG[part] ?? "([^«»]+)") : RegExp.escape(part))).join("");
-      return { key, names, re: new RegExp(`^${source}$`), fixed: parts.filter((_, i) => !(i % 2)).join("").length };
+      return { key, names, only: names.includes("text") ? scope.get(key) : undefined, re: new RegExp(`^${source}$`), fixed: parts.filter((_, i) => !(i % 2)).join("").length };
     })
     // спершу довший незмінний текст: «… · доставлено» точніший за «Ви: {$text}»
     .sort((a, b) => b.fixed - a.fixed);
-  return (text) => {
+  return (text, section = "") => {
     const key = exact.get(text);
     if (key) return { key };
     for (const p of patterns) {
+      if (p.only && !p.only.includes(section)) continue;
       const m = p.re.exec(text);
       if (m) return { key: p.key, args: Object.fromEntries(p.names.map((n, i) => [n, m[i + 1] ?? ""])) };
     }
@@ -132,7 +135,7 @@ export function screenIr(
   registry: Registry,
   sheets: Set<string>,
   known: Set<string>,
-  key: (text: string) => Message | undefined = () => undefined,
+  key: (text: string, section?: string) => Message | undefined = () => undefined,
 ): IrNode {
   const visit = (n: Node, id: string, parent?: Node): IrNode => {
     const entry = n.set ? registry.fig[n.set] : undefined;
@@ -150,7 +153,7 @@ export function screenIr(
       ...(Object.keys(style).length ? { style } : {}),
     };
     if (n.t !== undefined) {
-      const found = key(n.t);
+      const found = key(n.t, screen.id.split("-")[0]);
       out.text = found ?? { raw: n.t };
     }
     if (n.l) {
@@ -216,11 +219,11 @@ if (import.meta.main) {
     console.log(broken.join("\n"));
     process.exit(1);
   }
-  const find = lookup(Object.entries(lang[source] ?? {}).map(([k, m]) => [k, m.text]));
+  const find = lookup(Object.entries(lang[source] ?? {}).map(([k, m]) => [k, m.text, lang[base]?.[k]?.screens]));
   let keyed = 0;
   let raw = 0;
-  const key = (text: string) => {
-    const k = find(text);
+  const key = (text: string, section?: string) => {
+    const k = find(text, section);
     if (k) keyed++;
     else raw++;
     return k;

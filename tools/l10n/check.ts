@@ -2,7 +2,7 @@
 import { join } from "node:path";
 import { ROOT } from "../lib.ts";
 
-export type Catalog = Record<string, { text: string; source?: string; state?: "machine" | "reviewed" }>;
+export type Catalog = Record<string, { text: string; source?: string; state?: "machine" | "reviewed"; screens?: string[] }>;
 
 export const hash = (s: string) => new Bun.CryptoHasher("sha1").update(s).digest("hex").slice(0, 6);
 
