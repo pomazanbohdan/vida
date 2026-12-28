@@ -427,3 +427,4 @@ msg.minutes15: {text: "15 хвилин", source: "899761", state: reviewed}
 msg.hour1: {text: "1 година", source: "f030c3", state: reviewed}
 msg.members: {text: ".input {$n :integer}\n.match $n\none {{{$n} учасник}}\nfew {{{$n} учасники}}\nmany {{{$n} учасників}}\n* {{{$n} учасника}}", source: "3d0fe5", state: reviewed}
 msg.votes: {text: ".input {$n :integer}\n.match $n\none {{{$n} голос · {$text}}}\nfew {{{$n} голоси · {$text}}}\nmany {{{$n} голосів · {$text}}}\n* {{{$n} голосу · {$text}}}", source: "65865d", state: reviewed}
+msg.file_kb: {text: "{$text} · {$n} КБ", source: "cb3350", state: reviewed}

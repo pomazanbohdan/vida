@@ -427,3 +427,4 @@ msg.minutes15: {text: "15 分钟", source: "899761", state: machine}
 msg.hour1: {text: "1 小时", source: "f030c3", state: machine}
 msg.members: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 位成员}}", source: "3d0fe5", state: machine}
 msg.votes: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 票 · {$text}}}", source: "65865d", state: machine}
+msg.file_kb: {text: "{$text} · {$n} KB", source: "cb3350", state: machine}

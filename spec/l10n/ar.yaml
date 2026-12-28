@@ -427,3 +427,4 @@ msg.minutes15: {text: "15 دقيقة", source: "899761", state: machine}
 msg.hour1: {text: "ساعة واحدة", source: "f030c3", state: machine}
 msg.members: {text: ".input {$n :integer}\n.match $n\nzero {{لا أعضاء}}\none {{عضو واحد}}\ntwo {{عضوان}}\nfew {{{$n} أعضاء}}\nmany {{{$n} عضوًا}}\n* {{{$n} عضو}}", source: "3d0fe5", state: machine}
 msg.votes: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} صوت · {$text}}}\none {{صوت واحد · {$text}}}\ntwo {{صوتان · {$text}}}\nfew {{{$n} أصوات · {$text}}}\nmany {{{$n} صوتًا · {$text}}}\n* {{{$n} صوت · {$text}}}", source: "65865d", state: machine}
+msg.file_kb: {text: "{$text} · {$n} ك.ب", source: "cb3350", state: machine}

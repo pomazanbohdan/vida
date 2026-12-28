@@ -76,8 +76,8 @@ onb.onb01.restore_hint: {text: "Necesitas el archivo de recuperación y la contr
 onb.onb01.link: {text: "Vincular a mi dispositivo", source: "65a74b", state: machine}
 onb.onb01.link_hint: {text: "Confirma desde un dispositivo de confianza", source: "3721e0", state: machine}
 onb.onb01.language: {text: "Idioma: Español", source: "8a6503", state: machine}
-files.count: {text: ".input {$count :integer}\n.match $count\none {{{$count} archivo}}\nmany {{{$count} de archivos}}\n* {{{$count} archivos}}", source: "5671eb", state: machine}
-members.count: {text: ".input {$count :integer}\n.match $count\none {{{$count} miembro}}\nmany {{{$count} de miembros}}\n* {{{$count} miembros}}", source: "48d1f3", state: machine}
+files.count: {text: ".input {$count :integer}\n.match $count\none {{{$count} archivo}}\nmany {{{$count} archivos}}\n* {{{$count} archivos}}", source: "5671eb", state: machine}
+members.count: {text: ".input {$count :integer}\n.match $count\none {{{$count} miembro}}\nmany {{{$count} miembros}}\n* {{{$count} miembros}}", source: "48d1f3", state: machine}
 state.loading: {text: "Cargando…", source: "33ce41", state: machine}
 state.empty: {text: "Aún no hay nada aquí", source: "e89225", state: machine}
 state.no_results: {text: "Sin resultados", source: "b993b0", state: machine}
@@ -385,11 +385,11 @@ chat.preview.personal_draft: {text: "Personal · Borrador: {$text}", source: "f0
 chat.preview.public_channel: {text: "Canal público · {$text}", source: "8f0062", state: machine}
 chat.preview.followed_by: {text: "Con suscripción de {$text}", source: "2ebd8c", state: machine}
 chat.folder.public_only: {text: "{$text} · solo grupos y canales públicos", source: "d0b6ee", state: machine}
-chat.subscribers: {text: ".input {$n :integer}\n.match $n\none {{{$n} suscriptor · {$text}}}\nmany {{{$n} de suscriptores · {$text}}}\n* {{{$n} suscriptores · {$text}}}", source: "befaa2", state: machine}
-chat.chats_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} chat}}\nmany {{{$n} de chats}}\n* {{{$n} chats}}", source: "14cc0e", state: machine}
-chat.chats_count_shared: {text: ".input {$n :integer}\n.match $n\none {{{$n} chat · compartida}}\nmany {{{$n} de chats · compartida}}\n* {{{$n} chats · compartida}}", source: "267d4c", state: machine}
-chat.connected_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} conectado}}\nmany {{{$n} de conectados}}\n* {{{$n} conectados}}", source: "5610c3", state: machine}
-set.contacts_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} contacto}}\nmany {{{$n} de contactos}}\n* {{{$n} contactos}}", source: "95a6f4", state: machine}
+chat.subscribers: {text: ".input {$n :integer}\n.match $n\none {{{$n} suscriptor · {$text}}}\nmany {{{$n} suscriptores · {$text}}}\n* {{{$n} suscriptores · {$text}}}", source: "befaa2", state: machine}
+chat.chats_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} chat}}\nmany {{{$n} chats}}\n* {{{$n} chats}}", source: "14cc0e", state: machine}
+chat.chats_count_shared: {text: ".input {$n :integer}\n.match $n\none {{{$n} chat · compartida}}\nmany {{{$n} chats · compartida}}\n* {{{$n} chats · compartida}}", source: "267d4c", state: machine}
+chat.connected_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} conectado}}\nmany {{{$n} conectados}}\n* {{{$n} conectados}}", source: "5610c3", state: machine}
+set.contacts_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} contacto}}\nmany {{{$n} contactos}}\n* {{{$n} contactos}}", source: "95a6f4", state: machine}
 chat.preview.unread: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} nuevo}}\nmany {{{$text} · {$n} nuevos}}\n* {{{$text} · {$n} nuevos}}", source: "1af68d", state: machine}
 msg.pinned: {text: "Fijado: {$text}", source: "3f24e5", state: machine}
 msg.task_in_progress: {text: "{$text} · En curso", source: "8c0183", state: machine}
@@ -425,5 +425,6 @@ msg.current_location: {text: "Ubicación actual", source: "75ea6a", state: machi
 msg.share_live: {text: "Compartir en tiempo real", source: "824abf", state: machine}
 msg.minutes15: {text: "15 minutos", source: "899761", state: machine}
 msg.hour1: {text: "1 hora", source: "f030c3", state: machine}
-msg.members: {text: ".input {$n :integer}\n.match $n\none {{{$n} miembro}}\nmany {{{$n} de miembros}}\n* {{{$n} miembros}}", source: "3d0fe5", state: machine}
-msg.votes: {text: ".input {$n :integer}\n.match $n\none {{{$n} voto · {$text}}}\nmany {{{$n} de votos · {$text}}}\n* {{{$n} votos · {$text}}}", source: "65865d", state: machine}
+msg.members: {text: ".input {$n :integer}\n.match $n\none {{{$n} miembro}}\nmany {{{$n} miembros}}\n* {{{$n} miembros}}", source: "3d0fe5", state: machine}
+msg.votes: {text: ".input {$n :integer}\n.match $n\none {{{$n} voto · {$text}}}\nmany {{{$n} votos · {$text}}}\n* {{{$n} votos · {$text}}}", source: "65865d", state: machine}
+msg.file_kb: {text: "{$text} · {$n} KB", source: "cb3350", state: machine}

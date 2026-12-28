@@ -427,3 +427,4 @@ msg.minutes15: {text: "15 minutes"}
 msg.hour1: {text: "1 hour"}
 msg.members: {text: ".input {$n :integer}\n.match $n\none {{{$n} member}}\n* {{{$n} members}}"}
 msg.votes: {text: ".input {$n :integer}\n.match $n\none {{{$n} vote · {$text}}}\n* {{{$n} votes · {$text}}}", screens: [MSG]}
+msg.file_kb: {text: "{$text} · {$n} KB", screens: [CHL, MSG]}
