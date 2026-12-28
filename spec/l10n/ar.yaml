@@ -457,10 +457,10 @@ msg.all_will_see: {text: "سيرى الجميع الملف", source: "bface2", s
 msg.public_channel_file: {text: "القناة عامة. سيتمكن أي شخص من قراءة {$file}.", source: "088883", state: machine}
 msg.open_to_all: {text: "إتاحة للجميع وإرسال", source: "c81c2e", state: machine}
 msg.no_access: {text: "دون وصول", source: "63bde5", state: machine}
-msg.asks_access: {text: "يطلب الوصول", source: "09a143", state: machine}
+msg.asks_access: {text: "طلب للوصول", source: "09a143", state: machine}
 msg.cannot_see_file: {text: "لا يرى الملف", source: "18286d", state: machine}
 msg.access_request: {text: "طلب وصول", source: "b41f0e", state: machine}
-msg.asks_to_read: {text: "يطلب {$text} قراءة {$file}.", source: "1101e2", state: machine}
+msg.asks_to_read: {text: "طلب من {$text} لقراءة {$file}.", source: "1101e2", state: machine}
 msg.grant_access: {text: "منح الوصول", source: "c84625", state: machine}
 msg.decline_request: {text: "رفض الطلب", source: "860da6", state: machine}
 msg.delivered_of: {text: "سُلِّمت {$text}", source: "2b19e4", state: machine}
@@ -478,4 +478,4 @@ msg.everyone_here_sees: {text: "يراه الجميع هنا", source: "ca32c4",
 msg.size_mb: {text: "{$n} م.ب", source: "ebcafe", state: machine}
 msg.members_no_access: {text: ".input {$n :integer}\n.match $n\nzero {{لا يوجد أعضاء دون وصول}}\none {{عضو واحد دون وصول}}\ntwo {{عضوان دون وصول}}\nfew {{{$n} أعضاء دون وصول}}\nmany {{{$n} عضوًا دون وصول}}\n* {{{$n} عضو دون وصول}}", source: "c0f5cb", state: machine}
 msg.time_no_access: {text: ".input {$n :integer}\n.match $n\nzero {{{$text} · {$n} دون وصول}}\none {{{$text} · شخص واحد دون وصول}}\ntwo {{{$text} · شخصان دون وصول}}\nfew {{{$text} · {$n} أشخاص دون وصول}}\nmany {{{$text} · {$n} شخصًا دون وصول}}\n* {{{$text} · {$n} شخص دون وصول}}", source: "71d75d", state: machine}
-msg.wont_see: {text: ".input {$n :integer}\n.match $n\nzero {{لا يوجد أعضاء لن يروا {$file}.}}\none {{لن يرى عضو واحد {$file}. يمكن لمالك الملف منح الوصول.}}\ntwo {{لن يرى عضوان {$file}. يمكن لمالك الملف منح الوصول.}}\nfew {{لن يرى {$n} أعضاء {$file}. يمكن لمالك الملف منح الوصول.}}\nmany {{لن يرى {$n} عضوًا {$file}. يمكن لمالك الملف منح الوصول.}}\n* {{لن يرى {$n} عضو {$file}. يمكن لمالك الملف منح الوصول.}}", source: "fc5387", state: machine}
+msg.wont_see: {text: ".input {$n :integer}\n.match $n\nzero {{لا يوجد أعضاء لن يروا {$file}. يمكن لمالك الملف منح الوصول.}}\none {{لن يرى عضو واحد {$file}. يمكن لمالك الملف منح الوصول.}}\ntwo {{لن يرى عضوان {$file}. يمكن لمالك الملف منح الوصول.}}\nfew {{لن يرى {$n} أعضاء {$file}. يمكن لمالك الملف منح الوصول.}}\nmany {{لن يرى {$n} عضوًا {$file}. يمكن لمالك الملف منح الوصول.}}\n* {{لن يرى {$n} عضو {$file}. يمكن لمالك الملف منح الوصول.}}", source: "fc5387", state: machine}
