@@ -18,10 +18,12 @@ export function parse(text: string): { args: string[]; variants: string[] } {
   const input = /^\.input \{\$([\w-]+) :(integer|string)\}$/.exec(lines[0] ?? "");
   if (!input || lines[1] !== `.match $${input[1]}`) throw new Error("очікується .input і .match того самого аргументу");
   const variants = lines.slice(2).map((l) => {
-    const m = /^(zero|one|two|few|many|\*) \{\{(?:(?!\}\})[\s\S])*(?:\{\$[\w-]+\})?\}\}$/.exec(l);
-    if (!m) throw new Error(`зламаний варіант «${l}»`);
+    const m = /^(zero|one|two|few|many|\*) \{\{([\s\S]*)\}\}$/.exec(l);
+    // у тілі варіанта дужки бувають лише в {$аргументі}
+    if (!m || /[{}]/.test((m[2] ?? "").replace(/\{\$[\w-]+\}/g, ""))) throw new Error(`зламаний варіант «${l}»`);
     return m[1] ?? "";
   });
+  if (new Set(variants).size !== variants.length) throw new Error("варіант повторюється");
   if (!variants.includes("*")) throw new Error("немає варіанта *");
   return { args: [...args, input[1] ?? ""].filter((a, i, all) => all.indexOf(a) === i).sort(), variants };
 }

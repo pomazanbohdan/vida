@@ -4,6 +4,12 @@ import { catalogs, check, hash, parse } from "./check.ts";
 const en = { "a.b": { text: "Hi {$name}" } };
 const ok = { text: "Привіт, {$name}", source: hash("Hi {$name}") };
 
+test("зайві дужки й повторені варіанти відхиляються", () => {
+  const head = ".input {$n :integer}\n.match $n\n";
+  for (const body of ["one {{a {$n}}\n* {{c}}", "one {{a {oops}}\n* {{c}}", "one {{a}}\none {{b}}\n* {{c}}", "* {{a}}\n* {{b}}"])
+    expect(check({ en: { k: { text: head + body } } }, "en").length).toBeGreaterThan(0);
+});
+
 test("зламаний варіант між справними не поглинається", () => {
   const catalog = { k: { text: ".input {$n :integer}\n.match $n\none {{a}}\nbroken {{b}}\n* {{c}}" } };
   expect(check({ en: catalog }, "en").join()).toContain("зламаний варіант");
