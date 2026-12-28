@@ -611,7 +611,7 @@ inf.report_item_yesterday: {text: "Message · {$text} · yesterday", screens: [I
 inf.delete_message: {text: "Delete message"}
 inf.dismiss_report: {text: "Dismiss report"}
 inf.management: {text: "Management"}
-inf.group_owner_label: {text: "{$text} · you're the owner", screens: [INF]}
+inf.group_owner_label: {text: "{$text} · your group", screens: [INF]}
 inf.name_and_description: {text: "Name and description"}
 inf.group_type: {text: "Group type"}
 inf.private_group: {text: "Private"}
@@ -671,10 +671,10 @@ inf.transfer_ownership: {text: "Transfer ownership"}
 inf.revoke_rights: {text: "Revoke rights"}
 inf.reactions_selected_only: {text: "Selected only"}
 inf.reactions_off: {text: "Off"}
-inf.unknown_id: {text: "Unknown {$text}", screens: [INF]}
+inf.unknown_id: {text: "Unknown contact {$text}", screens: [INF]}
 inf.remove_member: {text: "Remove member"}
 inf.show_actions: {text: "Show actions"}
-inf.period_48h: {text: ".input {$n :integer}\n.match $n\none {{Last {$n} hour}}\n* {{Last {$n} hours}}"}
+inf.period_48h: {text: "Last 48 hours"}
 inf.yesterday_time: {text: "yesterday, {$time}"}
 inf.date_12_june: {text: "June 12"}
 inf.date_11_june: {text: "June 11"}
@@ -727,3 +727,4 @@ inf.log_message_deleted: {text: "Message deleted · {$text}", screens: [INF]}
 inf.log_link_created: {text: "Link “{$name}” created · {$text}", screens: [INF]}
 inf.log_slow_mode_on: {text: "Slow mode turned on · {$text}", screens: [INF]}
 inf.log_message_pinned: {text: "Message pinned · {$text}", screens: [INF]}
+chat.space_chat: {text: "{$text} · chat", screens: [CHL]}

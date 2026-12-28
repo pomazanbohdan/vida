@@ -611,7 +611,7 @@ inf.report_item_yesterday: {text: "Повідомлення · {$text} · вчо
 inf.delete_message: {text: "Видалити повідомлення", source: "3c82c2", state: reviewed}
 inf.dismiss_report: {text: "Відхилити скаргу", source: "004232", state: reviewed}
 inf.management: {text: "Керування", source: "63cecc", state: reviewed}
-inf.group_owner_label: {text: "{$text} · ви власник", source: "ad724a", state: reviewed}
+inf.group_owner_label: {text: "{$text} · ваша група", source: "b1ebe3", state: reviewed}
 inf.name_and_description: {text: "Назва й опис", source: "fa2fb5", state: reviewed}
 inf.group_type: {text: "Тип групи", source: "44b5df", state: reviewed}
 inf.private_group: {text: "Приватна", source: "237dfa", state: reviewed}
@@ -642,7 +642,7 @@ inf.link_active_summary: {text: ".input {$n :integer}\n.match $n\none {{Акти
 inf.link_until_2_of_10: {text: "До 14 червня · 2 з 10", source: "e89afc", state: reviewed}
 inf.section_revoked: {text: "ВІДКЛИКАНІ", source: "cfd92d", state: reviewed}
 inf.link_revoked_2_june: {text: "Відкликане 2 червня", source: "0adf33", state: reviewed}
-inf.section_expired: {text: "ПРОСТРОЧЕНІ", source: "72c0bb", state: reviewed}
+inf.section_expired: {text: "СТРОК МИНУВ", source: "72c0bb", state: reviewed}
 inf.link_expired_1_june: {text: "Прострочене 1 червня", source: "ad3505", state: reviewed}
 inf.create_link: {text: "Створити посилання", source: "17b825", state: reviewed}
 inf.new_link: {text: "Нове посилання", source: "88dfa9", state: reviewed}
@@ -671,10 +671,10 @@ inf.transfer_ownership: {text: "Передати власність", source: "a
 inf.revoke_rights: {text: "Відкликати права", source: "975ac1", state: reviewed}
 inf.reactions_selected_only: {text: "Лише вибрані", source: "1a64d7", state: reviewed}
 inf.reactions_off: {text: "Вимкнені", source: "e3de5a", state: reviewed}
-inf.unknown_id: {text: "Невідомий {$text}", source: "9da578", state: reviewed}
+inf.unknown_id: {text: "Невідомий контакт {$text}", source: "8b05f0", state: reviewed}
 inf.remove_member: {text: "Видалити учасника", source: "1c31d1", state: reviewed}
 inf.show_actions: {text: "Показати дії", source: "d8de24", state: reviewed}
-inf.period_48h: {text: ".input {$n :integer}\n.match $n\none {{За {$n} годину}}\nfew {{За {$n} години}}\nmany {{За {$n} годин}}\n* {{За {$n} години}}", source: "b6807f", state: reviewed}
+inf.period_48h: {text: "За 48 годин", source: "11ccc8", state: reviewed}
 inf.yesterday_time: {text: "вчора, {$time}", source: "cb6434", state: reviewed}
 inf.date_12_june: {text: "12 червня", source: "d68a2a", state: reviewed}
 inf.date_11_june: {text: "11 червня", source: "dee06a", state: reviewed}
@@ -727,3 +727,4 @@ inf.log_message_deleted: {text: "Повідомлення видалено · {$
 inf.log_link_created: {text: "Створено посилання «{$name}» · {$text}", source: "543c0e", state: reviewed}
 inf.log_slow_mode_on: {text: "Повільний режим увімкнено · {$text}", source: "33d714", state: reviewed}
 inf.log_message_pinned: {text: "Повідомлення закріплено · {$text}", source: "36087f", state: reviewed}
+chat.space_chat: {text: "{$text} · чат", source: "85af96", state: reviewed}

@@ -611,7 +611,7 @@ inf.report_item_yesterday: {text: "消息 · {$text} · 昨天", source: "113509
 inf.delete_message: {text: "删除消息", source: "3c82c2", state: machine}
 inf.dismiss_report: {text: "驳回举报", source: "004232", state: machine}
 inf.management: {text: "管理", source: "63cecc", state: machine}
-inf.group_owner_label: {text: "{$text} · 你是所有者", source: "ad724a", state: machine}
+inf.group_owner_label: {text: "{$text} · 你的群组", source: "b1ebe3", state: machine}
 inf.name_and_description: {text: "名称和描述", source: "fa2fb5", state: machine}
 inf.group_type: {text: "群组类型", source: "44b5df", state: machine}
 inf.private_group: {text: "私有", source: "237dfa", state: machine}
@@ -671,10 +671,10 @@ inf.transfer_ownership: {text: "转让所有权", source: "a6819e", state: machi
 inf.revoke_rights: {text: "撤销权限", source: "975ac1", state: machine}
 inf.reactions_selected_only: {text: "仅限所选", source: "1a64d7", state: machine}
 inf.reactions_off: {text: "已关闭", source: "e3de5a", state: machine}
-inf.unknown_id: {text: "未知 {$text}", source: "9da578", state: machine}
+inf.unknown_id: {text: "未知联系人 {$text}", source: "8b05f0", state: machine}
 inf.remove_member: {text: "移除成员", source: "1c31d1", state: machine}
 inf.show_actions: {text: "显示操作", source: "d8de24", state: machine}
-inf.period_48h: {text: ".input {$n :integer}\n.match $n\n* {{最近 {$n} 小时}}", source: "b6807f", state: machine}
+inf.period_48h: {text: "过去 48 小时", source: "11ccc8", state: machine}
 inf.yesterday_time: {text: "昨天 {$time}", source: "cb6434", state: machine}
 inf.date_12_june: {text: "6月12日", source: "d68a2a", state: machine}
 inf.date_11_june: {text: "6月11日", source: "dee06a", state: machine}
@@ -727,3 +727,4 @@ inf.log_message_deleted: {text: "消息已删除 · {$text}", source: "777da3", 
 inf.log_link_created: {text: "已创建链接“{$name}” · {$text}", source: "543c0e", state: machine}
 inf.log_slow_mode_on: {text: "已开启慢速模式 · {$text}", source: "33d714", state: machine}
 inf.log_message_pinned: {text: "消息已置顶 · {$text}", source: "36087f", state: machine}
+chat.space_chat: {text: "{$text} · 聊天", source: "85af96", state: machine}

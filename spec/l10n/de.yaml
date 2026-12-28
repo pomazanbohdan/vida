@@ -611,7 +611,7 @@ inf.report_item_yesterday: {text: "Nachricht · {$text} · gestern", source: "11
 inf.delete_message: {text: "Nachricht löschen", source: "3c82c2", state: machine}
 inf.dismiss_report: {text: "Meldung ablehnen", source: "004232", state: machine}
 inf.management: {text: "Verwaltung", source: "63cecc", state: machine}
-inf.group_owner_label: {text: "{$text} · du bist Inhaber", source: "ad724a", state: machine}
+inf.group_owner_label: {text: "{$text} · deine Gruppe", source: "b1ebe3", state: machine}
 inf.name_and_description: {text: "Name und Beschreibung", source: "fa2fb5", state: machine}
 inf.group_type: {text: "Gruppentyp", source: "44b5df", state: machine}
 inf.private_group: {text: "Privat", source: "237dfa", state: machine}
@@ -671,10 +671,10 @@ inf.transfer_ownership: {text: "Eigentum übertragen", source: "a6819e", state: 
 inf.revoke_rights: {text: "Rechte entziehen", source: "975ac1", state: machine}
 inf.reactions_selected_only: {text: "Nur ausgewählte", source: "1a64d7", state: machine}
 inf.reactions_off: {text: "Aus", source: "e3de5a", state: machine}
-inf.unknown_id: {text: "Unbekannt {$text}", source: "9da578", state: machine}
+inf.unknown_id: {text: "Unbekannter Kontakt {$text}", source: "8b05f0", state: machine}
 inf.remove_member: {text: "Mitglied entfernen", source: "1c31d1", state: machine}
 inf.show_actions: {text: "Aktionen anzeigen", source: "d8de24", state: machine}
-inf.period_48h: {text: ".input {$n :integer}\n.match $n\none {{Letzte {$n} Stunde}}\n* {{Letzte {$n} Stunden}}", source: "b6807f", state: machine}
+inf.period_48h: {text: "Letzte 48 Stunden", source: "11ccc8", state: machine}
 inf.yesterday_time: {text: "gestern, {$time}", source: "cb6434", state: machine}
 inf.date_12_june: {text: "12. Juni", source: "d68a2a", state: machine}
 inf.date_11_june: {text: "11. Juni", source: "dee06a", state: machine}
@@ -688,7 +688,7 @@ inf.status_pending: {text: "Ausstehend", source: "96f608", state: machine}
 inf.relay_being_removed: {text: "Relay wird entfernt", source: "9cb7c9", state: machine}
 inf.relay_removed_works_days: {text: ".input {$n :integer}\n.match $n\none {{Entfernt · läuft noch {$n} Tag}}\n* {{Entfernt · läuft noch {$n} Tage}}", source: "c282d9", state: machine}
 inf.remove_relay_question: {text: "Relay entfernen?", source: "0cb0b8", state: machine}
-inf.remove_relay_note: {text: ".input {$n :integer}\n.match $n\none {{Er empfängt und sendet Daten noch {$n} Tag, damit Offline-Mitglieder die neue Liste erhalten.}}\n* {{Er empfängt und sendet Daten noch {$n} Tage, damit Offline-Mitglieder die neue Liste erhalten.}}", source: "c61a02", state: machine}
+inf.remove_relay_note: {text: ".input {$n :integer}\n.match $n\none {{Es empfängt und sendet Daten noch {$n} Tag, damit Offline-Mitglieder die neue Liste erhalten.}}\n* {{Es empfängt und sendet Daten noch {$n} Tage, damit Offline-Mitglieder die neue Liste erhalten.}}", source: "c61a02", state: machine}
 inf.remove_relay: {text: "Relay entfernen", source: "5a216c", state: machine}
 inf.on_community_relays: {text: "Auf Community-Relays", source: "caba55", state: machine}
 inf.retention_period: {text: "Aufbewahrungsdauer", source: "9393bf", state: machine}
@@ -727,3 +727,4 @@ inf.log_message_deleted: {text: "Nachricht gelöscht · {$text}", source: "777da
 inf.log_link_created: {text: "Link „{$name}“ erstellt · {$text}", source: "543c0e", state: machine}
 inf.log_slow_mode_on: {text: "Langsamer Modus aktiviert · {$text}", source: "33d714", state: machine}
 inf.log_message_pinned: {text: "Nachricht angeheftet · {$text}", source: "36087f", state: machine}
+chat.space_chat: {text: "{$text} · Chat", source: "85af96", state: machine}

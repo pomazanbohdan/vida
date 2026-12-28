@@ -611,7 +611,7 @@ inf.report_item_yesterday: {text: "Mensaje · {$text} · ayer", source: "113509"
 inf.delete_message: {text: "Eliminar mensaje", source: "3c82c2", state: machine}
 inf.dismiss_report: {text: "Descartar denuncia", source: "004232", state: machine}
 inf.management: {text: "Gestión", source: "63cecc", state: machine}
-inf.group_owner_label: {text: "{$text} · eres propietario", source: "ad724a", state: machine}
+inf.group_owner_label: {text: "{$text} · tu grupo", source: "b1ebe3", state: machine}
 inf.name_and_description: {text: "Nombre y descripción", source: "fa2fb5", state: machine}
 inf.group_type: {text: "Tipo de grupo", source: "44b5df", state: machine}
 inf.private_group: {text: "Privada", source: "237dfa", state: machine}
@@ -671,10 +671,10 @@ inf.transfer_ownership: {text: "Transferir propiedad", source: "a6819e", state: 
 inf.revoke_rights: {text: "Revocar permisos", source: "975ac1", state: machine}
 inf.reactions_selected_only: {text: "Solo seleccionadas", source: "1a64d7", state: machine}
 inf.reactions_off: {text: "Desactivadas", source: "e3de5a", state: machine}
-inf.unknown_id: {text: "Desconocido {$text}", source: "9da578", state: machine}
+inf.unknown_id: {text: "Contacto desconocido {$text}", source: "8b05f0", state: machine}
 inf.remove_member: {text: "Eliminar miembro", source: "1c31d1", state: machine}
 inf.show_actions: {text: "Mostrar acciones", source: "d8de24", state: machine}
-inf.period_48h: {text: ".input {$n :integer}\n.match $n\none {{Última {$n} hora}}\nmany {{Últimas {$n} horas}}\n* {{Últimas {$n} horas}}", source: "b6807f", state: machine}
+inf.period_48h: {text: "Últimas 48 horas", source: "11ccc8", state: machine}
 inf.yesterday_time: {text: "ayer, {$time}", source: "cb6434", state: machine}
 inf.date_12_june: {text: "12 de junio", source: "d68a2a", state: machine}
 inf.date_11_june: {text: "11 de junio", source: "dee06a", state: machine}
@@ -727,3 +727,4 @@ inf.log_message_deleted: {text: "Mensaje eliminado · {$text}", source: "777da3"
 inf.log_link_created: {text: "Enlace «{$name}» creado · {$text}", source: "543c0e", state: machine}
 inf.log_slow_mode_on: {text: "Modo lento activado · {$text}", source: "33d714", state: machine}
 inf.log_message_pinned: {text: "Mensaje fijado · {$text}", source: "36087f", state: machine}
+chat.space_chat: {text: "{$text} · chat", source: "85af96", state: machine}

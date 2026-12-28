@@ -568,7 +568,7 @@ inf.leave_group: {text: "مغادرة المجموعة", source: "925789", state
 inf.mute_1_hour: {text: "كتم لمدة ساعة واحدة", source: "0b1bf2", state: machine}
 inf.mute_8_hours: {text: "كتم لمدة 8 ساعات", source: "e7d88c", state: machine}
 inf.mute_forever: {text: "كتم دائم", source: "f6e58b", state: machine}
-inf.days: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} يوم}}\none {{{$n} يوم}}\ntwo {{{$n} يوم}}\nfew {{{$n} أيام}}\nmany {{{$n} يومًا}}\n* {{{$n} يوم}}", source: "91353d", state: machine}
+inf.days: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} يوم}}\none {{يوم واحد}}\ntwo {{يومان}}\nfew {{{$n} أيام}}\nmany {{{$n} يومًا}}\n* {{{$n} يوم}}", source: "91353d", state: machine}
 inf.disappearing_copies_note: {text: "لن تختفي النسخ المحفوظة لدى الآخرين.", source: "26017a", state: machine}
 inf.author_date: {text: "{$text} · 12 يونيو", source: "56fb46", state: machine}
 inf.kind_task: {text: "مهمة", source: "7bb0dd", state: machine}
@@ -581,8 +581,8 @@ inf.perm_add_members: {text: "إضافة أعضاء", source: "b51503", state: m
 inf.perm_pin: {text: "تثبيت", source: "9c9184", state: machine}
 inf.perm_create_topics: {text: "إنشاء المواضيع", source: "5df6aa", state: machine}
 inf.slow_mode: {text: "الوضع البطيء", source: "e96f67", state: machine}
-inf.slow_mode_30s: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} رسالة كل 30 ثانية}}\none {{{$n} رسالة كل 30 ثانية}}\ntwo {{{$n} رسالة كل 30 ثانية}}\nfew {{{$n} رسائل كل 30 ثانية}}\nmany {{{$n} رسالة كل 30 ثانية}}\n* {{{$n} رسالة كل 30 ثانية}}", source: "d6aed1", state: machine}
-inf.slow_mode_5m: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} رسالة كل 5 دقائق}}\none {{{$n} رسالة كل 5 دقائق}}\ntwo {{{$n} رسالة كل 5 دقائق}}\nfew {{{$n} رسائل كل 5 دقائق}}\nmany {{{$n} رسالة كل 5 دقائق}}\n* {{{$n} رسالة كل 5 دقائق}}", source: "2f0497", state: machine}
+inf.slow_mode_30s: {text: ".input {$n :integer}\n.match $n\nzero {{لا رسائل كل 30 ثانية}}\none {{رسالة واحدة كل 30 ثانية}}\ntwo {{رسالتان كل 30 ثانية}}\nfew {{{$n} رسائل كل 30 ثانية}}\nmany {{{$n} رسالة كل 30 ثانية}}\n* {{{$n} رسالة كل 30 ثانية}}", source: "d6aed1", state: machine}
+inf.slow_mode_5m: {text: ".input {$n :integer}\n.match $n\nzero {{لا رسائل كل 5 دقائق}}\none {{رسالة واحدة كل 5 دقائق}}\ntwo {{رسالتان كل 5 دقائق}}\nfew {{{$n} رسائل كل 5 دقائق}}\nmany {{{$n} رسالة كل 5 دقائق}}\n* {{{$n} رسالة كل 5 دقائق}}", source: "2f0497", state: machine}
 inf.tag_in_group: {text: "الوسم في هذه المجموعة", source: "c66446", state: machine}
 inf.action_message: {text: "مراسلة", source: "68f414", state: machine}
 inf.role_and_tag: {text: "الدور والوسم", source: "9b3e8e", state: machine}
@@ -611,7 +611,7 @@ inf.report_item_yesterday: {text: "رسالة · {$text} · أمس", source: "11
 inf.delete_message: {text: "حذف الرسالة", source: "3c82c2", state: machine}
 inf.dismiss_report: {text: "رفض الإبلاغ", source: "004232", state: machine}
 inf.management: {text: "الإدارة", source: "63cecc", state: machine}
-inf.group_owner_label: {text: "{$text} · أنت المالك", source: "ad724a", state: machine}
+inf.group_owner_label: {text: "{$text} · مجموعتك", source: "b1ebe3", state: machine}
 inf.name_and_description: {text: "الاسم والوصف", source: "fa2fb5", state: machine}
 inf.group_type: {text: "نوع المجموعة", source: "44b5df", state: machine}
 inf.private_group: {text: "خاصة", source: "237dfa", state: machine}
@@ -636,9 +636,9 @@ inf.group_relays: {text: "مُرحِّلات المجموعة", source: "99703a"
 inf.relays_from_space: {text: "من المساحة", source: "90d5a6", state: machine}
 inf.relay_changes_in_space: {text: "يتغير في المساحة", source: "f5b982", state: machine}
 inf.relays_additional: {text: "إضافية", source: "ca7786", state: machine}
-inf.days_per_member_gb: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} يوم · 1 غ.ب لكل عضو}}\none {{{$n} يوم · 1 غ.ب لكل عضو}}\ntwo {{{$n} يوم · 1 غ.ب لكل عضو}}\nfew {{{$n} أيام · 1 غ.ب لكل عضو}}\nmany {{{$n} يومًا · 1 غ.ب لكل عضو}}\n* {{{$n} يوم · 1 غ.ب لكل عضو}}", source: "69814d", state: machine}
+inf.days_per_member_gb: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} يوم · 1 غ.ب لكل عضو}}\none {{يوم واحد · 1 غ.ب لكل عضو}}\ntwo {{يومان · 1 غ.ب لكل عضو}}\nfew {{{$n} أيام · 1 غ.ب لكل عضو}}\nmany {{{$n} يومًا · 1 غ.ب لكل عضو}}\n* {{{$n} يوم · 1 غ.ب لكل عضو}}", source: "69814d", state: machine}
 inf.section_main: {text: "الرئيسي", source: "12b2b7", state: machine}
-inf.link_active_summary: {text: ".input {$n :integer}\n.match $n\nzero {{نشط · المتبقي {$n} يوم · عدد المنضمين: 4}}\none {{نشط · المتبقي {$n} يوم · عدد المنضمين: 4}}\ntwo {{نشط · المتبقي {$n} يوم · عدد المنضمين: 4}}\nfew {{نشط · المتبقي {$n} أيام · عدد المنضمين: 4}}\nmany {{نشط · المتبقي {$n} يومًا · عدد المنضمين: 4}}\n* {{نشط · المتبقي {$n} يوم · عدد المنضمين: 4}}", source: "4cb9bd", state: machine}
+inf.link_active_summary: {text: ".input {$n :integer}\n.match $n\nzero {{نشط · المتبقي {$n} يوم · عدد المنضمين: 4}}\none {{نشط · المتبقي يوم واحد · عدد المنضمين: 4}}\ntwo {{نشط · المتبقي يومان · عدد المنضمين: 4}}\nfew {{نشط · المتبقي {$n} أيام · عدد المنضمين: 4}}\nmany {{نشط · المتبقي {$n} يومًا · عدد المنضمين: 4}}\n* {{نشط · المتبقي {$n} يوم · عدد المنضمين: 4}}", source: "4cb9bd", state: machine}
 inf.link_until_2_of_10: {text: "حتى 14 يونيو · 2 من 10", source: "e89afc", state: machine}
 inf.section_revoked: {text: "الملغاة", source: "cfd92d", state: machine}
 inf.link_revoked_2_june: {text: "أُلغي في 2 يونيو", source: "0adf33", state: machine}
@@ -671,10 +671,10 @@ inf.transfer_ownership: {text: "نقل الملكية", source: "a6819e", state:
 inf.revoke_rights: {text: "سحب الصلاحيات", source: "975ac1", state: machine}
 inf.reactions_selected_only: {text: "المحددة فقط", source: "1a64d7", state: machine}
 inf.reactions_off: {text: "معطّلة", source: "e3de5a", state: machine}
-inf.unknown_id: {text: "مجهول {$text}", source: "9da578", state: machine}
+inf.unknown_id: {text: "جهة اتصال مجهولة {$text}", source: "8b05f0", state: machine}
 inf.remove_member: {text: "إزالة عضو", source: "1c31d1", state: machine}
 inf.show_actions: {text: "عرض الإجراءات", source: "d8de24", state: machine}
-inf.period_48h: {text: ".input {$n :integer}\n.match $n\nzero {{آخر {$n} ساعة}}\none {{آخر {$n} ساعة}}\ntwo {{آخر {$n} ساعة}}\nfew {{آخر {$n} ساعات}}\nmany {{آخر {$n} ساعة}}\n* {{آخر {$n} ساعة}}", source: "b6807f", state: machine}
+inf.period_48h: {text: "آخر 48 ساعة", source: "11ccc8", state: machine}
 inf.yesterday_time: {text: "أمس، {$time}", source: "cb6434", state: machine}
 inf.date_12_june: {text: "12 يونيو", source: "d68a2a", state: machine}
 inf.date_11_june: {text: "11 يونيو", source: "dee06a", state: machine}
@@ -686,9 +686,9 @@ inf.relays_group: {text: "المُرحِّلات · {$text}", source: "43d0b7", 
 inf.relay_change_pending_note: {text: "التغيير بانتظار التأكيد. المُرحِّلات القديمة ما زالت تعمل.", source: "5a342d", state: machine}
 inf.status_pending: {text: "قيد الانتظار", source: "96f608", state: machine}
 inf.relay_being_removed: {text: "يجري إزالة المُرحِّل", source: "9cb7c9", state: machine}
-inf.relay_removed_works_days: {text: ".input {$n :integer}\n.match $n\nzero {{تمت الإزالة · نشط لمدة {$n} يوم إضافي}}\none {{تمت الإزالة · نشط لمدة {$n} يوم إضافي}}\ntwo {{تمت الإزالة · نشط لمدة {$n} يوم إضافي}}\nfew {{تمت الإزالة · نشط لمدة {$n} أيام إضافية}}\nmany {{تمت الإزالة · نشط لمدة {$n} يومًا إضافيًا}}\n* {{تمت الإزالة · نشط لمدة {$n} يوم إضافي}}", source: "c282d9", state: machine}
+inf.relay_removed_works_days: {text: ".input {$n :integer}\n.match $n\nzero {{تمت الإزالة · نشط لمدة {$n} يوم إضافي}}\none {{تمت الإزالة · نشط ليوم إضافي واحد}}\ntwo {{تمت الإزالة · نشط ليومين إضافيين}}\nfew {{تمت الإزالة · نشط لمدة {$n} أيام إضافية}}\nmany {{تمت الإزالة · نشط لمدة {$n} يومًا إضافيًا}}\n* {{تمت الإزالة · نشط لمدة {$n} يوم إضافي}}", source: "c282d9", state: machine}
 inf.remove_relay_question: {text: "إزالة المُرحِّل؟", source: "0cb0b8", state: machine}
-inf.remove_relay_note: {text: ".input {$n :integer}\n.match $n\nzero {{لمدة {$n} يوم إضافي ستستمر عملية استقبال البيانات وإرسالها لوصول القائمة الجديدة إلى الأعضاء غير المتصلين.}}\none {{لمدة {$n} يوم إضافي ستستمر عملية استقبال البيانات وإرسالها لوصول القائمة الجديدة إلى الأعضاء غير المتصلين.}}\ntwo {{لمدة {$n} يوم إضافي ستستمر عملية استقبال البيانات وإرسالها لوصول القائمة الجديدة إلى الأعضاء غير المتصلين.}}\nfew {{لمدة {$n} أيام إضافية ستستمر عملية استقبال البيانات وإرسالها لوصول القائمة الجديدة إلى الأعضاء غير المتصلين.}}\nmany {{لمدة {$n} يومًا إضافيًا ستستمر عملية استقبال البيانات وإرسالها لوصول القائمة الجديدة إلى الأعضاء غير المتصلين.}}\n* {{لمدة {$n} يوم إضافي ستستمر عملية استقبال البيانات وإرسالها لوصول القائمة الجديدة إلى الأعضاء غير المتصلين.}}", source: "c61a02", state: machine}
+inf.remove_relay_note: {text: ".input {$n :integer}\n.match $n\nzero {{سيستمر لمدة {$n} يوم في استقبال البيانات وإرسالها لتصل القائمة الجديدة إلى الأعضاء غير المتصلين.}}\none {{سيستمر لمدة يومًا واحدًا إضافيًا في استقبال البيانات وإرسالها لتصل القائمة الجديدة إلى الأعضاء غير المتصلين.}}\ntwo {{سيستمر لمدة يومين إضافيين في استقبال البيانات وإرسالها لتصل القائمة الجديدة إلى الأعضاء غير المتصلين.}}\nfew {{سيستمر لمدة {$n} أيام إضافية في استقبال البيانات وإرسالها لتصل القائمة الجديدة إلى الأعضاء غير المتصلين.}}\nmany {{سيستمر لمدة {$n} يومًا إضافيًا في استقبال البيانات وإرسالها لتصل القائمة الجديدة إلى الأعضاء غير المتصلين.}}\n* {{سيستمر لمدة {$n} يوم إضافي في استقبال البيانات وإرسالها لتصل القائمة الجديدة إلى الأعضاء غير المتصلين.}}", source: "c61a02", state: machine}
 inf.remove_relay: {text: "إزالة المُرحِّل", source: "5a216c", state: machine}
 inf.on_community_relays: {text: "على مُرحِّلات المجتمع", source: "caba55", state: machine}
 inf.retention_period: {text: "مدة الحفظ", source: "9393bf", state: machine}
@@ -727,3 +727,4 @@ inf.log_message_deleted: {text: "حذف رسالة · {$text}", source: "777da3"
 inf.log_link_created: {text: "إنشاء الرابط «{$name}» · {$text}", source: "543c0e", state: machine}
 inf.log_slow_mode_on: {text: "تفعيل الوضع البطيء · {$text}", source: "33d714", state: machine}
 inf.log_message_pinned: {text: "تثبيت رسالة · {$text}", source: "36087f", state: machine}
+chat.space_chat: {text: "{$text} · محادثة", source: "85af96", state: machine}
