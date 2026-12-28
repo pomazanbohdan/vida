@@ -728,3 +728,173 @@ inf.log_link_created: {text: "已创建链接“{$name}” · {$text}", source: 
 inf.log_slow_mode_on: {text: "已开启慢速模式 · {$text}", source: "33d714", state: machine}
 inf.log_message_pinned: {text: "消息已置顶 · {$text}", source: "36087f", state: machine}
 chat.space_chat: {text: "{$text} · 聊天", source: "85af96", state: machine}
+con.people: {text: "人员", source: "b37554", state: machine}
+con.teams: {text: "团队", source: "cbfd44", state: machine}
+con.selected: {text: "已选", source: "9a976f", state: machine}
+con.space_card: {text: "{$text} · 空间卡片", source: "1e228d", state: machine}
+con.search_other_space: {text: "在其他空间搜索", source: "2e57cc", state: machine}
+con.explicit_space_choice: {text: "明确选择空间", source: "2c33e2", state: machine}
+con.items_count: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 个项目}}", source: "c8baf8", state: machine}
+con.content: {text: "内容", source: "238a13", state: machine}
+con.filter_and_sort: {text: "筛选和排序", source: "a22254", state: machine}
+con.show: {text: "显示", source: "d97d1e", state: machine}
+con.from_vida: {text: "来自 VIDA", source: "f83773", state: machine}
+con.from_phone: {text: "来自手机", source: "c54dd4", state: machine}
+con.sort: {text: "排序", source: "adc4e9", state: machine}
+con.by_first_name: {text: "按名字", source: "6e63df", state: machine}
+con.by_last_name: {text: "按姓氏", source: "8fb83b", state: machine}
+con.actions: {text: "操作", source: "bbb86b", state: machine}
+con.import_vcf: {text: "导入 .vcf", source: "d996f4", state: machine}
+con.export_vcf: {text: "导出 .vcf", source: "970e7c", state: machine}
+con.address_book: {text: "通讯录", source: "af7acb", state: machine}
+con.show_button: {text: "显示", source: "d97d1e", state: machine}
+con.add_contact: {text: "添加联系人", source: "6da0b4", state: machine}
+con.person_on_vida_or_card: {text: "VIDA 上的人或卡片", source: "2b3920", state: machine}
+con.invite_link: {text: "邀请链接", source: "601e9d", state: machine}
+con.find_people: {text: "查找人员", source: "b07785", state: machine}
+con.relays_and_my_contacts: {text: "中继和我的联系人", source: "9327d1", state: machine}
+con.new_card: {text: "新卡片", source: "cf9c15", state: machine}
+con.without_vida: {text: "没有 VIDA", source: "2280ae", state: machine}
+con.my_qr_code: {text: "我的二维码", source: "be4210", state: machine}
+con.people_search: {text: "搜索人员", source: "4128b6", state: machine}
+con.via_my_contacts: {text: "通过我的联系人", source: "14fa1e", state: machine}
+con.relays_heading: {text: "中继", source: "0748a4", state: machine}
+con.verify_key_with_person: {text: "与对方核对密钥", source: "ddd579", state: machine}
+con.add_to_contacts: {text: "添加到联系人", source: "845527", state: machine}
+con.show_to_be_added: {text: "出示此码以便他人添加你", source: "d10887", state: machine}
+con.reset_link: {text: "重置链接", source: "e495be", state: machine}
+con.card: {text: "卡片", source: "4d4ce7", state: machine}
+con.team_visible_to_members: {text: "团队“{$name}” · 成员可见", source: "8f88a9", state: machine}
+con.call: {text: "拨打", source: "291a0a", state: machine}
+con.create_event: {text: "创建日程", source: "b8d8b9", state: machine}
+con.work: {text: "工作", source: "00040b", state: machine}
+con.linked_event: {text: "关联日程", source: "12c742", state: machine}
+con.origin: {text: "来源", source: "44ab85", state: machine}
+con.created_manually: {text: "手动创建", source: "c6a672", state: machine}
+con.copy_to_another_space: {text: "复制到其他空间", source: "732708", state: machine}
+con.independent_copy: {text: "独立副本", source: "5b1169", state: machine}
+con.mobile: {text: "手机", source: "b1d702", state: machine}
+con.no_vida: {text: "无 VIDA", source: "6fd734", state: machine}
+con.chat_and_event_invites_unavailable: {text: "聊天和日程邀请不可用", source: "c9f636", state: machine}
+con.invite_to_vida: {text: "邀请加入 VIDA", source: "74913a", state: machine}
+con.send_sms: {text: "发送短信", source: "5c8dee", state: machine}
+con.share_link: {text: "分享链接", source: "3c1362", state: machine}
+con.copy_link: {text: "复制链接", source: "2f84ee", state: machine}
+con.show_qr: {text: "显示二维码", source: "cfbac6", state: machine}
+con.one_time_link_7_days: {text: "一次性链接，7 天内有效。", source: "7b4c8a", state: machine}
+con.invited: {text: "已邀请", source: "53469d", state: machine}
+con.sms_today_valid_7_days: {text: "今日短信 · 7 天内有效", source: "2f898d", state: machine}
+con.cancel_invite: {text: "取消邀请", source: "0790b7", state: machine}
+con.new_contact: {text: "新联系人", source: "f4101c", state: machine}
+con.stored_in_vida: {text: "保存在 VIDA 中", source: "53f41c", state: machine}
+con.vida_identity: {text: "VIDA 身份", source: "b76615", state: machine}
+con.private_not_exported: {text: "私有 · 不导出", source: "d89c4a", state: machine}
+con.what_they_will_see: {text: "将看到的内容", source: "81db58", state: machine}
+con.enabled: {text: "已开启", source: "df174a", state: machine}
+con.private_identity: {text: "私有身份", source: "7b42ce", state: machine}
+con.not_shared: {text: "不共享", source: "0872bf", state: machine}
+con.snapshot: {text: "快照", source: "b08ae3", state: machine}
+con.snapshot_default: {text: "不更新 · 默认", source: "230532", state: machine}
+con.updatable_access: {text: "可更新访问", source: "830e72", state: machine}
+con.can_be_revoked: {text: "可撤销", source: "f0183c", state: machine}
+con.what_to_remove: {text: "具体移除什么", source: "e2c4c1", state: machine}
+con.three_different_things: {text: "三个不同的对象", source: "4a2052", state: machine}
+con.disconnect_source: {text: "断开来源", source: "d458c2", state: machine}
+con.card_and_record_remain: {text: "卡片和记录保留", source: "f62469", state: machine}
+con.vida_card: {text: "VIDA 卡片", source: "31d3c2", state: machine}
+con.record_in_book_remains: {text: "通讯录中的记录保留", source: "769db8", state: machine}
+con.record_in_source: {text: "来源中的记录", source: "036417", state: machine}
+con.vida_card_remains: {text: "VIDA 卡片保留", source: "64b471", state: machine}
+con.exchange_direction: {text: "交换方向", source: "64cbbd", state: machine}
+con.source_connection: {text: "来源连接", source: "c629be", state: machine}
+con.read_only_into_vida: {text: "仅读取到 VIDA", source: "8c63c6", state: machine}
+con.export_from_vida: {text: "从 VIDA 导出", source: "46d3db", state: machine}
+con.show_changes_in_advance: {text: "提前显示更改", source: "7d6a16", state: machine}
+con.both_ways: {text: "双向", source: "1becbb", state: machine}
+con.contacts_import: {text: "导入联系人", source: "66af15", state: machine}
+con.only_into_personal_space: {text: "仅导入到个人空间", source: "a51479", state: machine}
+con.update_from_phone: {text: "从手机更新", source: "d4608b", state: machine}
+con.contacts_from_phone_count: {text: ".input {$n :integer}\n.match $n\n* {{手机中有 {$n} 位联系人}}", source: "bb808b", state: machine}
+con.new_and_changed_auto_added: {text: "新增和更改的联系人将自动添加", source: "147262", state: machine}
+con.import_all_n: {text: "导入全部 {$n} 位", source: "1a8e23", state: machine}
+con.name_or_number: {text: "姓名或号码", source: "a474a7", state: machine}
+con.select_all_n: {text: "全选（{$n} 位）", source: "cdddde", state: machine}
+con.fields_name_phone_email: {text: "姓名、电话、电子邮箱", source: "2217f6", state: machine}
+con.fields_name_phone: {text: "姓名、电话", source: "3b9aa3", state: machine}
+con.fields_phone_email: {text: "电话、电子邮箱", source: "ce7427", state: machine}
+con.import_n: {text: "导入 {$n} 位", source: "6712f5", state: machine}
+con.contacts_update: {text: "联系人更新", source: "441845", state: machine}
+con.from_phone_to_vida: {text: "从手机到 VIDA", source: "edd3ed", state: machine}
+con.only_selected_people: {text: "仅限所选人员", source: "a9196a", state: machine}
+con.two_of_selected_now: {text: "目前已选两位", source: "dd7d84", state: machine}
+con.all_including_new: {text: "全部，包括新增", source: "63e9e0", state: machine}
+con.new_phone_contacts_auto: {text: "手机中的新联系人将自动添加", source: "b7cadb", state: machine}
+con.phone_not_changed: {text: "手机不会被修改。", source: "9d7317", state: machine}
+con.turn_on_updates: {text: "开启更新", source: "e66552", state: machine}
+con.import_once: {text: "导入一次", source: "bee958", state: machine}
+con.enabled_from_phone_to_vida: {text: "已开启 · 从手机到 VIDA", source: "6c7acc", state: machine}
+con.cards_selected_people_count: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 张卡片 · 所选人员}}", source: "a56740", state: machine}
+con.what_to_update: {text: "更新什么", source: "57f77c", state: machine}
+con.update_now: {text: "立即更新", source: "c4cbac", state: machine}
+con.turn_off_updates: {text: "关闭更新", source: "b6078b", state: machine}
+con.paused: {text: "已暂停", source: "c7dfb6", state: machine}
+con.phone_contacts_access_revoked_or_limited: {text: "手机联系人访问权限已被撤销或受限。现有卡片仍保留在 VIDA 中。", source: "c2ff8f", state: machine}
+con.number_changed_here_and_phone: {text: "此处的号码和手机上的号码都已更改", source: "bad78b", state: machine}
+con.in_vida: {text: "VIDA 中", source: "98abcd", state: machine}
+con.on_phone: {text: "手机中", source: "97bca8", state: machine}
+con.keep_in_vida: {text: "保留在 VIDA", source: "8cd1b9", state: machine}
+con.take_from_phone: {text: "采用手机中的号码", source: "870fac", state: machine}
+con.review_changes: {text: "检查更改", source: "d174dd", state: machine}
+con.will_be_created: {text: "将创建", source: "1c4064", state: machine}
+con.will_be_changed: {text: "将更改", source: "447c71", state: machine}
+con.name_dot_phone: {text: "{$text} · 电话", source: "8fd8ed", state: machine}
+con.confirm: {text: "确认", source: "04a212", state: machine}
+con.not_everything_transferred: {text: "并非全部已传输", source: "3f37b9", state: machine}
+con.recorded: {text: "已写入", source: "c0ae8f", state: machine}
+con.changed_in_source_check: {text: "来源中已更改，请检查", source: "59a010", state: machine}
+con.your_vida_changes_saved: {text: "你在 VIDA 中的更改已保存。", source: "d5fc7e", state: machine}
+con.invitation_expired: {text: "邀请已过期", source: "dbd76a", state: machine}
+con.expired: {text: "已过期", source: "a689a9", state: machine}
+con.seven_day_period_ended: {text: "7 天期限已过", source: "e3898b", state: machine}
+con.send_new_invite: {text: "发送新的邀请", source: "91e5b7", state: machine}
+con.organization: {text: "组织", source: "519255", state: machine}
+con.reception: {text: "前台", source: "d928bf", state: machine}
+con.website: {text: "网站", source: "2e8a57", state: machine}
+con.contact_person: {text: "联系人", source: "b6ca92", state: machine}
+con.email: {text: "电子邮箱", source: "84add5", state: machine}
+con.save_card: {text: "保存卡片", source: "053e07", state: machine}
+con.who_to_share_with: {text: "分享给谁", source: "1c6026", state: machine}
+con.team_chat: {text: "团队聊天", source: "9f4fb6", state: machine}
+con.who_to_give_access: {text: "向谁开放访问", source: "602c0e", state: machine}
+con.card_access: {text: "卡片访问权限", source: "5fd760", state: machine}
+con.sees_phone_changes_since_today: {text: "可查看手机更改 · 从今天起", source: "f049d7", state: machine}
+con.sees_phone_changes_since_dec_12: {text: "可查看手机更改 · 自 12 月 12 日起", source: "c43b7e", state: machine}
+con.revoke_access_by_tap_note: {text: "轻点接收者以撤销访问。对方已收到的内容会保留。", source: "8a4867", state: machine}
+con.recipient_no_longer_receives_changes: {text: "该接收者不再接收卡片更改。其他访问权限未变。", source: "65b224", state: machine}
+con.vcf_import: {text: "导入 .vcf", source: "d996f4", state: machine}
+con.fields_name_phone_email_plain: {text: "姓名、电话、电子邮箱", source: "2217f6", state: machine}
+con.not_transferred_photo_n_fields: {text: ".input {$n :integer}\n.match $n\n* {{不会传输：照片、{$n} 个自定义字段。现有卡片不会合并。}}", source: "f1ae60", state: machine}
+con.import_n_contacts: {text: ".input {$n :integer}\n.match $n\n* {{导入 {$n} 位联系人}}", source: "51d831", state: machine}
+con.file_corrupt_not_vcard: {text: "文件已损坏，或不是 vCard 3.0/4.0。未添加任何内容。", source: "6b80ed", state: machine}
+con.choose_another_file: {text: "选择其他文件", source: "623523", state: machine}
+con.name_personal_space: {text: "{$text} · 个人", source: "daac81", state: machine}
+con.personal_contact: {text: "个人联系人", source: "639979", state: machine}
+con.mail: {text: "邮箱", source: "92379c", state: machine}
+con.contact_notes: {text: "联系人备注", source: "83436f", state: machine}
+con.stay_here: {text: "保留在此处", source: "cc643c", state: machine}
+con.new_unlinked_card: {text: "将创建一张新卡片，与原卡片不关联。", source: "cd4ff2", state: machine}
+con.only_you: {text: "仅你可见", source: "64fe84", state: machine}
+con.create_copy: {text: "创建副本", source: "2a1829", state: machine}
+con.record_deleted_in_source: {text: "来源中的记录已删除", source: "50ea20", state: machine}
+con.delete_in_vida_too: {text: "也在 VIDA 中删除", source: "f0cc0c", state: machine}
+con.personal_contact_only_you_see: {text: "个人联系人 · 仅你可见", source: "90b5c9", state: machine}
+con.personal_with_name: {text: "个人，{$text}", source: "a50b8a", state: machine}
+con.order: {text: "顺序", source: "1d7577", state: machine}
+con.folders_contacts: {text: "文件夹：联系人", source: "f9608b", state: machine}
+con.drag_or_tap_row_up: {text: "拖动一行或轻点将其上移。", source: "e67e32", state: machine}
+con.save_order: {text: "保存顺序", source: "b0c2a2", state: machine}
+con.invitation_qr: {text: "邀请二维码", source: "cc6978", state: machine}
+con.valid_7_days_once: {text: "7 天内有效，仅限一次", source: "682ab5", state: machine}
+con.via_contact: {text: "通过联系人“{$name}” · {$text}", source: "aa0e05", state: machine}
+con.send_invite_to: {text: "发送邀请 · {$text}", source: "2edf9f", state: machine}
+con.record_deleted: {text: "通讯录中的记录“{$name}”已删除。名片仍保留在 VIDA 中。", source: "fedd6e", state: machine}

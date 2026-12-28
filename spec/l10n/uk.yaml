@@ -728,3 +728,173 @@ inf.log_link_created: {text: "Створено посилання «{$name}» ·
 inf.log_slow_mode_on: {text: "Повільний режим увімкнено · {$text}", source: "33d714", state: reviewed}
 inf.log_message_pinned: {text: "Повідомлення закріплено · {$text}", source: "36087f", state: reviewed}
 chat.space_chat: {text: "{$text} · чат", source: "85af96", state: reviewed}
+con.people: {text: "Люди", source: "b37554", state: reviewed}
+con.teams: {text: "Команди", source: "cbfd44", state: reviewed}
+con.selected: {text: "Вибрані", source: "9a976f", state: reviewed}
+con.space_card: {text: "{$text} · картка простору", source: "1e228d", state: reviewed}
+con.search_other_space: {text: "Шукати в іншому просторі", source: "2e57cc", state: reviewed}
+con.explicit_space_choice: {text: "Явний вибір простору", source: "2c33e2", state: reviewed}
+con.items_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} елемент}}\nfew {{{$n} елементи}}\nmany {{{$n} елементів}}\n* {{{$n} елемента}}", source: "c8baf8", state: reviewed}
+con.content: {text: "ВМІСТ", source: "238a13", state: reviewed}
+con.filter_and_sort: {text: "Фільтр і сортування", source: "a22254", state: reviewed}
+con.show: {text: "Показувати", source: "d97d1e", state: reviewed}
+con.from_vida: {text: "З VIDA", source: "f83773", state: reviewed}
+con.from_phone: {text: "Із телефона", source: "c54dd4", state: reviewed}
+con.sort: {text: "Сортувати", source: "adc4e9", state: reviewed}
+con.by_first_name: {text: "За іменем", source: "6e63df", state: reviewed}
+con.by_last_name: {text: "За прізвищем", source: "8fb83b", state: reviewed}
+con.actions: {text: "ДІЇ", source: "bbb86b", state: reviewed}
+con.import_vcf: {text: "Імпортувати .vcf", source: "d996f4", state: reviewed}
+con.export_vcf: {text: "Експортувати .vcf", source: "970e7c", state: reviewed}
+con.address_book: {text: "Адресна книга", source: "af7acb", state: reviewed}
+con.show_button: {text: "Показати", source: "d97d1e", state: reviewed}
+con.add_contact: {text: "Додати контакт", source: "6da0b4", state: reviewed}
+con.person_on_vida_or_card: {text: "Людина з VIDA або картка", source: "2b3920", state: reviewed}
+con.invite_link: {text: "Посилання-запрошення", source: "601e9d", state: reviewed}
+con.find_people: {text: "Знайти людей", source: "b07785", state: reviewed}
+con.relays_and_my_contacts: {text: "Релеї та мої контакти", source: "9327d1", state: reviewed}
+con.new_card: {text: "Нова картка", source: "cf9c15", state: reviewed}
+con.without_vida: {text: "Без VIDA", source: "2280ae", state: reviewed}
+con.my_qr_code: {text: "Мій QR-код", source: "be4210", state: reviewed}
+con.people_search: {text: "Пошук людей", source: "4128b6", state: reviewed}
+con.via_my_contacts: {text: "ЧЕРЕЗ МОЇ КОНТАКТИ", source: "14fa1e", state: reviewed}
+con.relays_heading: {text: "РЕЛЕЇ", source: "0748a4", state: reviewed}
+con.verify_key_with_person: {text: "Звірте ключ із людиною", source: "ddd579", state: reviewed}
+con.add_to_contacts: {text: "Додати в контакти", source: "845527", state: reviewed}
+con.show_to_be_added: {text: "Покажіть, щоб вас додали", source: "d10887", state: reviewed}
+con.reset_link: {text: "Скинути посилання", source: "e495be", state: reviewed}
+con.card: {text: "Картка", source: "4d4ce7", state: reviewed}
+con.team_visible_to_members: {text: "Команда «{$name}» · бачать учасники", source: "8f88a9", state: reviewed}
+con.call: {text: "Подзвонити", source: "291a0a", state: reviewed}
+con.create_event: {text: "Створити подію", source: "b8d8b9", state: reviewed}
+con.work: {text: "Робочий", source: "00040b", state: reviewed}
+con.linked_event: {text: "Повʼязана подія", source: "12c742", state: reviewed}
+con.origin: {text: "Походження", source: "44ab85", state: reviewed}
+con.created_manually: {text: "Створено вручну", source: "c6a672", state: reviewed}
+con.copy_to_another_space: {text: "Копіювати в інший простір", source: "732708", state: reviewed}
+con.independent_copy: {text: "Незалежна копія", source: "5b1169", state: reviewed}
+con.mobile: {text: "Мобільний", source: "b1d702", state: reviewed}
+con.no_vida: {text: "Немає VIDA", source: "6fd734", state: reviewed}
+con.chat_and_event_invites_unavailable: {text: "Чат і запрошення в події недоступні", source: "c9f636", state: reviewed}
+con.invite_to_vida: {text: "Запросити у VIDA", source: "74913a", state: reviewed}
+con.send_sms: {text: "Надіслати SMS", source: "5c8dee", state: reviewed}
+con.share_link: {text: "Поділитися посиланням", source: "3c1362", state: reviewed}
+con.copy_link: {text: "Копіювати посилання", source: "2f84ee", state: reviewed}
+con.show_qr: {text: "Показати QR", source: "cfbac6", state: reviewed}
+con.one_time_link_7_days: {text: "Одноразове посилання, діє 7 днів.", source: "7b4c8a", state: reviewed}
+con.invited: {text: "Запрошено", source: "53469d", state: reviewed}
+con.sms_today_valid_7_days: {text: "SMS сьогодні · діє 7 днів", source: "2f898d", state: reviewed}
+con.cancel_invite: {text: "Скасувати запрошення", source: "0790b7", state: reviewed}
+con.new_contact: {text: "Новий контакт", source: "f4101c", state: reviewed}
+con.stored_in_vida: {text: "Зберігається у VIDA", source: "53f41c", state: reviewed}
+con.vida_identity: {text: "VIDA-ідентичність", source: "b76615", state: reviewed}
+con.private_not_exported: {text: "Приватна · не експортується", source: "d89c4a", state: reviewed}
+con.what_they_will_see: {text: "Що побачать", source: "81db58", state: reviewed}
+con.enabled: {text: "Увімкнено", source: "df174a", state: reviewed}
+con.private_identity: {text: "Приватна ідентичність", source: "7b42ce", state: reviewed}
+con.not_shared: {text: "Не передається", source: "0872bf", state: reviewed}
+con.snapshot: {text: "Знімок", source: "b08ae3", state: reviewed}
+con.snapshot_default: {text: "Не оновлюється · типово", source: "230532", state: reviewed}
+con.updatable_access: {text: "Оновлюваний доступ", source: "830e72", state: reviewed}
+con.can_be_revoked: {text: "Можна відкликати", source: "f0183c", state: reviewed}
+con.what_to_remove: {text: "Що саме прибрати", source: "e2c4c1", state: reviewed}
+con.three_different_things: {text: "Три різні обʼєкти", source: "4a2052", state: reviewed}
+con.disconnect_source: {text: "Відʼєднати джерело", source: "d458c2", state: reviewed}
+con.card_and_record_remain: {text: "Картка й запис лишаються", source: "f62469", state: reviewed}
+con.vida_card: {text: "Картка VIDA", source: "31d3c2", state: reviewed}
+con.record_in_book_remains: {text: "Запис у книзі лишається", source: "769db8", state: reviewed}
+con.record_in_source: {text: "Запис у джерелі", source: "036417", state: reviewed}
+con.vida_card_remains: {text: "Картка VIDA лишається", source: "64b471", state: reviewed}
+con.exchange_direction: {text: "Напрям обміну", source: "64cbbd", state: reviewed}
+con.source_connection: {text: "Підключення джерела", source: "c629be", state: reviewed}
+con.read_only_into_vida: {text: "Лише читати у VIDA", source: "8c63c6", state: reviewed}
+con.export_from_vida: {text: "Експортувати з VIDA", source: "46d3db", state: reviewed}
+con.show_changes_in_advance: {text: "Покажемо зміни заздалегідь", source: "7d6a16", state: reviewed}
+con.both_ways: {text: "В обидва боки", source: "1becbb", state: reviewed}
+con.contacts_import: {text: "Імпорт контактів", source: "66af15", state: reviewed}
+con.only_into_personal_space: {text: "Лише в особистий простір", source: "a51479", state: reviewed}
+con.update_from_phone: {text: "Оновлювати з телефона", source: "d4608b", state: reviewed}
+con.contacts_from_phone_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} контакт із телефона}}\nfew {{{$n} контакти із телефона}}\nmany {{{$n} контактів із телефона}}\n* {{{$n} контакту із телефона}}", source: "bb808b", state: reviewed}
+con.new_and_changed_auto_added: {text: "Нові й змінені додаватимуться самі", source: "147262", state: reviewed}
+con.import_all_n: {text: "Імпортувати всі {$n}", source: "1a8e23", state: reviewed}
+con.name_or_number: {text: "Імʼя або номер", source: "a474a7", state: reviewed}
+con.select_all_n: {text: "Вибрати всі {$n}", source: "cdddde", state: reviewed}
+con.fields_name_phone_email: {text: "Імʼя, телефон, e-mail", source: "2217f6", state: reviewed}
+con.fields_name_phone: {text: "Імʼя, телефон", source: "3b9aa3", state: reviewed}
+con.fields_phone_email: {text: "Телефон, e-mail", source: "ce7427", state: reviewed}
+con.import_n: {text: "Імпортувати {$n}", source: "6712f5", state: reviewed}
+con.contacts_update: {text: "Оновлення контактів", source: "441845", state: reviewed}
+con.from_phone_to_vida: {text: "З телефона у VIDA", source: "edd3ed", state: reviewed}
+con.only_selected_people: {text: "Лише вибрані люди", source: "a9196a", state: reviewed}
+con.two_of_selected_now: {text: "Двоє з вибраних зараз", source: "dd7d84", state: reviewed}
+con.all_including_new: {text: "Усі, зокрема нові", source: "63e9e0", state: reviewed}
+con.new_phone_contacts_auto: {text: "Нові контакти телефона додаватимуться самі", source: "b7cadb", state: reviewed}
+con.phone_not_changed: {text: "Телефон не змінюється.", source: "9d7317", state: reviewed}
+con.turn_on_updates: {text: "Увімкнути оновлення", source: "e66552", state: reviewed}
+con.import_once: {text: "Імпортувати один раз", source: "bee958", state: reviewed}
+con.enabled_from_phone_to_vida: {text: "Увімкнено · з телефона у VIDA", source: "6c7acc", state: reviewed}
+con.cards_selected_people_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} картка · вибрані люди}}\nfew {{{$n} картки · вибрані люди}}\nmany {{{$n} карток · вибрані люди}}\n* {{{$n} картки · вибрані люди}}", source: "a56740", state: reviewed}
+con.what_to_update: {text: "Що оновлювати", source: "57f77c", state: reviewed}
+con.update_now: {text: "Оновити зараз", source: "c4cbac", state: reviewed}
+con.turn_off_updates: {text: "Вимкнути оновлення", source: "b6078b", state: reviewed}
+con.paused: {text: "Призупинено", source: "c7dfb6", state: reviewed}
+con.phone_contacts_access_revoked_or_limited: {text: "Доступ до контактів телефона відкликано або обмежено. Наявні картки лишилися у VIDA.", source: "c2ff8f", state: reviewed}
+con.number_changed_here_and_phone: {text: "Номер змінено і тут, і в телефоні", source: "bad78b", state: reviewed}
+con.in_vida: {text: "У VIDA", source: "98abcd", state: reviewed}
+con.on_phone: {text: "У телефоні", source: "97bca8", state: reviewed}
+con.keep_in_vida: {text: "Лишити у VIDA", source: "8cd1b9", state: reviewed}
+con.take_from_phone: {text: "Взяти з телефона", source: "870fac", state: reviewed}
+con.review_changes: {text: "Перевірте зміни", source: "d174dd", state: reviewed}
+con.will_be_created: {text: "Буде створено", source: "1c4064", state: reviewed}
+con.will_be_changed: {text: "Буде змінено", source: "447c71", state: reviewed}
+con.name_dot_phone: {text: "{$text} · телефон", source: "8fd8ed", state: reviewed}
+con.confirm: {text: "Підтвердити", source: "04a212", state: reviewed}
+con.not_everything_transferred: {text: "Передано не все", source: "3f37b9", state: reviewed}
+con.recorded: {text: "Записано", source: "c0ae8f", state: reviewed}
+con.changed_in_source_check: {text: "Змінено в джерелі, перевірте", source: "59a010", state: reviewed}
+con.your_vida_changes_saved: {text: "Ваші зміни у VIDA збережені.", source: "d5fc7e", state: reviewed}
+con.invitation_expired: {text: "Запрошення прострочене", source: "dbd76a", state: reviewed}
+con.expired: {text: "Прострочено", source: "a689a9", state: reviewed}
+con.seven_day_period_ended: {text: "Строк 7 днів минув", source: "e3898b", state: reviewed}
+con.send_new_invite: {text: "Надіслати нове", source: "91e5b7", state: reviewed}
+con.organization: {text: "Організація", source: "519255", state: reviewed}
+con.reception: {text: "Приймальня", source: "d928bf", state: reviewed}
+con.website: {text: "Сайт", source: "2e8a57", state: reviewed}
+con.contact_person: {text: "Контактна особа", source: "b6ca92", state: reviewed}
+con.email: {text: "E-mail", source: "84add5", state: reviewed}
+con.save_card: {text: "Зберегти картку", source: "053e07", state: reviewed}
+con.who_to_share_with: {text: "Кому передати", source: "1c6026", state: reviewed}
+con.team_chat: {text: "Чат команди", source: "9f4fb6", state: reviewed}
+con.who_to_give_access: {text: "Кому відкрити доступ", source: "602c0e", state: reviewed}
+con.card_access: {text: "Доступ до картки", source: "5fd760", state: reviewed}
+con.sees_phone_changes_since_today: {text: "Бачить зміни телефону · з сьогодні", source: "f049d7", state: reviewed}
+con.sees_phone_changes_since_dec_12: {text: "Бачить зміни телефону · з 12 грудня", source: "c43b7e", state: reviewed}
+con.revoke_access_by_tap_note: {text: "Дотик по отримувачу — відкликати доступ. Уже отримане в нього лишиться.", source: "8a4867", state: reviewed}
+con.recipient_no_longer_receives_changes: {text: "Цей отримувач більше не отримує змін картки. Інші доступи не змінилися.", source: "65b224", state: reviewed}
+con.vcf_import: {text: "Імпорт .vcf", source: "d996f4", state: reviewed}
+con.fields_name_phone_email_plain: {text: "Імʼя, телефон, email", source: "2217f6", state: reviewed}
+con.not_transferred_photo_n_fields: {text: ".input {$n :integer}\n.match $n\none {{Не перенесуться: фото, {$n} власне поле. Наявні картки не зливаються.}}\nfew {{Не перенесуться: фото, {$n} власні поля. Наявні картки не зливаються.}}\nmany {{Не перенесуться: фото, {$n} власних полів. Наявні картки не зливаються.}}\n* {{Не перенесуться: фото, {$n} власного поля. Наявні картки не зливаються.}}", source: "f1ae60", state: reviewed}
+con.import_n_contacts: {text: ".input {$n :integer}\n.match $n\none {{Імпортувати {$n} контакт}}\nfew {{Імпортувати {$n} контакти}}\nmany {{Імпортувати {$n} контактів}}\n* {{Імпортувати {$n} контакту}}", source: "51d831", state: reviewed}
+con.file_corrupt_not_vcard: {text: "Файл пошкоджений або це не vCard 3.0 чи 4.0. Нічого не додано.", source: "6b80ed", state: reviewed}
+con.choose_another_file: {text: "Вибрати інший файл", source: "623523", state: reviewed}
+con.name_personal_space: {text: "{$text} · Особистий", source: "daac81", state: reviewed}
+con.personal_contact: {text: "Особистий контакт", source: "639979", state: reviewed}
+con.mail: {text: "Пошта", source: "92379c", state: reviewed}
+con.contact_notes: {text: "Нотатки про контакт", source: "83436f", state: reviewed}
+con.stay_here: {text: "Лишаються тут", source: "cc643c", state: reviewed}
+con.new_unlinked_card: {text: "Буде створено нову картку, не повʼязану з оригіналом.", source: "cd4ff2", state: reviewed}
+con.only_you: {text: "Лише ви", source: "64fe84", state: reviewed}
+con.create_copy: {text: "Створити копію", source: "2a1829", state: reviewed}
+con.record_deleted_in_source: {text: "Запис видалено в джерелі", source: "50ea20", state: reviewed}
+con.delete_in_vida_too: {text: "Видалити й у VIDA", source: "f0cc0c", state: reviewed}
+con.personal_contact_only_you_see: {text: "Особистий контакт · бачите лише ви", source: "90b5c9", state: reviewed}
+con.personal_with_name: {text: "Особистий, {$text}", source: "a50b8a", state: reviewed}
+con.order: {text: "Порядок", source: "1d7577", state: reviewed}
+con.folders_contacts: {text: "Папки: Контакти", source: "f9608b", state: reviewed}
+con.drag_or_tap_row_up: {text: "Перетягніть рядок або натисніть його, щоб підняти вище.", source: "e67e32", state: reviewed}
+con.save_order: {text: "Зберегти порядок", source: "b0c2a2", state: reviewed}
+con.invitation_qr: {text: "QR запрошення", source: "cc6978", state: reviewed}
+con.valid_7_days_once: {text: "Діє 7 днів, один раз", source: "682ab5", state: reviewed}
+con.via_contact: {text: "через контакт «{$name}» · {$text}", source: "aa0e05", state: reviewed}
+con.send_invite_to: {text: "Надіслати запрошення · {$text}", source: "2edf9f", state: reviewed}
+con.record_deleted: {text: "Запис «{$name}» видалено в адресній книзі. Картка у VIDA лишилася.", source: "fedd6e", state: reviewed}

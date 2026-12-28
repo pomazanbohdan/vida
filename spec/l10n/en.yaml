@@ -728,3 +728,173 @@ inf.log_link_created: {text: "Link “{$name}” created · {$text}", screens: [
 inf.log_slow_mode_on: {text: "Slow mode turned on · {$text}", screens: [INF]}
 inf.log_message_pinned: {text: "Message pinned · {$text}", screens: [INF]}
 chat.space_chat: {text: "{$text} · chat", screens: [CHL]}
+con.people: {text: "People"}
+con.teams: {text: "Teams"}
+con.selected: {text: "Selected"}
+con.space_card: {text: "{$text} · space card", screens: [CON]}
+con.search_other_space: {text: "Search in another space"}
+con.explicit_space_choice: {text: "Explicit space choice"}
+con.items_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} item}}\n* {{{$n} items}}"}
+con.content: {text: "CONTENT"}
+con.filter_and_sort: {text: "Filter and sort"}
+con.show: {text: "Show"}
+con.from_vida: {text: "From VIDA"}
+con.from_phone: {text: "From phone"}
+con.sort: {text: "Sort"}
+con.by_first_name: {text: "By first name"}
+con.by_last_name: {text: "By last name"}
+con.actions: {text: "ACTIONS"}
+con.import_vcf: {text: "Import .vcf"}
+con.export_vcf: {text: "Export .vcf"}
+con.address_book: {text: "Address book"}
+con.show_button: {text: "Show"}
+con.add_contact: {text: "Add contact"}
+con.person_on_vida_or_card: {text: "A person on VIDA or a card"}
+con.invite_link: {text: "Invite link"}
+con.find_people: {text: "Find people"}
+con.relays_and_my_contacts: {text: "Relays and my contacts"}
+con.new_card: {text: "New card"}
+con.without_vida: {text: "Without VIDA"}
+con.my_qr_code: {text: "My QR code"}
+con.people_search: {text: "People search"}
+con.via_my_contacts: {text: "VIA MY CONTACTS"}
+con.relays_heading: {text: "RELAYS"}
+con.verify_key_with_person: {text: "Compare the key with the person"}
+con.add_to_contacts: {text: "Add to contacts"}
+con.show_to_be_added: {text: "Show this so others can add you"}
+con.reset_link: {text: "Reset link"}
+con.card: {text: "Card"}
+con.team_visible_to_members: {text: "Team “{$name}” · visible to members"}
+con.call: {text: "Call"}
+con.create_event: {text: "Create event"}
+con.work: {text: "Work"}
+con.linked_event: {text: "Linked event"}
+con.origin: {text: "Origin"}
+con.created_manually: {text: "Created manually"}
+con.copy_to_another_space: {text: "Copy to another space"}
+con.independent_copy: {text: "Independent copy"}
+con.mobile: {text: "Mobile"}
+con.no_vida: {text: "No VIDA"}
+con.chat_and_event_invites_unavailable: {text: "Chat and event invitations are unavailable"}
+con.invite_to_vida: {text: "Invite to VIDA"}
+con.send_sms: {text: "Send SMS"}
+con.share_link: {text: "Share link"}
+con.copy_link: {text: "Copy link"}
+con.show_qr: {text: "Show QR"}
+con.one_time_link_7_days: {text: "One-time link, valid for 7 days."}
+con.invited: {text: "Invited"}
+con.sms_today_valid_7_days: {text: "SMS today · valid for 7 days"}
+con.cancel_invite: {text: "Cancel invitation"}
+con.new_contact: {text: "New contact"}
+con.stored_in_vida: {text: "Stored in VIDA"}
+con.vida_identity: {text: "VIDA identity"}
+con.private_not_exported: {text: "Private · not exported"}
+con.what_they_will_see: {text: "What they'll see"}
+con.enabled: {text: "Enabled"}
+con.private_identity: {text: "Private identity"}
+con.not_shared: {text: "Not shared"}
+con.snapshot: {text: "Snapshot"}
+con.snapshot_default: {text: "Doesn't update · default"}
+con.updatable_access: {text: "Updatable access"}
+con.can_be_revoked: {text: "Can be revoked"}
+con.what_to_remove: {text: "What exactly to remove"}
+con.three_different_things: {text: "Three different things"}
+con.disconnect_source: {text: "Disconnect source"}
+con.card_and_record_remain: {text: "The card and record remain"}
+con.vida_card: {text: "VIDA card"}
+con.record_in_book_remains: {text: "The record in the address book remains"}
+con.record_in_source: {text: "Record in the source"}
+con.vida_card_remains: {text: "The VIDA card remains"}
+con.exchange_direction: {text: "Exchange direction"}
+con.source_connection: {text: "Source connection"}
+con.read_only_into_vida: {text: "Read into VIDA only"}
+con.export_from_vida: {text: "Export from VIDA"}
+con.show_changes_in_advance: {text: "We'll show changes in advance"}
+con.both_ways: {text: "Both ways"}
+con.contacts_import: {text: "Import contacts"}
+con.only_into_personal_space: {text: "Only into personal space"}
+con.update_from_phone: {text: "Update from phone"}
+con.contacts_from_phone_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} contact from phone}}\n* {{{$n} contacts from phone}}"}
+con.new_and_changed_auto_added: {text: "New and changed ones are added automatically"}
+con.import_all_n: {text: "Import all {$n}"}
+con.name_or_number: {text: "Name or number"}
+con.select_all_n: {text: "Select all {$n}"}
+con.fields_name_phone_email: {text: "Name, phone, email"}
+con.fields_name_phone: {text: "Name, phone"}
+con.fields_phone_email: {text: "Phone, email"}
+con.import_n: {text: "Import {$n}"}
+con.contacts_update: {text: "Contact updates"}
+con.from_phone_to_vida: {text: "From phone to VIDA"}
+con.only_selected_people: {text: "Only selected people"}
+con.two_of_selected_now: {text: "Two of the selected right now"}
+con.all_including_new: {text: "All, including new ones"}
+con.new_phone_contacts_auto: {text: "New phone contacts will be added automatically"}
+con.phone_not_changed: {text: "The phone is not changed."}
+con.turn_on_updates: {text: "Turn on updates"}
+con.import_once: {text: "Import once"}
+con.enabled_from_phone_to_vida: {text: "Enabled · from phone to VIDA"}
+con.cards_selected_people_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} card · selected people}}\n* {{{$n} cards · selected people}}"}
+con.what_to_update: {text: "What to update"}
+con.update_now: {text: "Update now"}
+con.turn_off_updates: {text: "Turn off updates"}
+con.paused: {text: "Paused"}
+con.phone_contacts_access_revoked_or_limited: {text: "Access to phone contacts has been revoked or limited. Existing cards remain in VIDA."}
+con.number_changed_here_and_phone: {text: "The number changed here and on the phone"}
+con.in_vida: {text: "In VIDA"}
+con.on_phone: {text: "On phone"}
+con.keep_in_vida: {text: "Keep in VIDA"}
+con.take_from_phone: {text: "Take from phone"}
+con.review_changes: {text: "Review changes"}
+con.will_be_created: {text: "Will be created"}
+con.will_be_changed: {text: "Will be changed"}
+con.name_dot_phone: {text: "{$text} · phone", screens: [CON]}
+con.confirm: {text: "Confirm"}
+con.not_everything_transferred: {text: "Not everything was transferred"}
+con.recorded: {text: "Saved"}
+con.changed_in_source_check: {text: "Changed in the source, check it"}
+con.your_vida_changes_saved: {text: "Your changes in VIDA are saved."}
+con.invitation_expired: {text: "Invitation expired"}
+con.expired: {text: "Expired"}
+con.seven_day_period_ended: {text: "The 7-day period has ended"}
+con.send_new_invite: {text: "Send a new invitation"}
+con.organization: {text: "Organization"}
+con.reception: {text: "Reception"}
+con.website: {text: "Website"}
+con.contact_person: {text: "Contact person"}
+con.email: {text: "Email"}
+con.save_card: {text: "Save card"}
+con.who_to_share_with: {text: "Who to share with"}
+con.team_chat: {text: "Team chat"}
+con.who_to_give_access: {text: "Who to give access to"}
+con.card_access: {text: "Card access"}
+con.sees_phone_changes_since_today: {text: "Sees phone changes · since today"}
+con.sees_phone_changes_since_dec_12: {text: "Sees phone changes · since December 12"}
+con.revoke_access_by_tap_note: {text: "Tap a recipient to revoke access. What they already received will remain."}
+con.recipient_no_longer_receives_changes: {text: "This recipient no longer receives card changes. Other access grants are unchanged."}
+con.vcf_import: {text: "Import .vcf"}
+con.fields_name_phone_email_plain: {text: "Name, phone, email"}
+con.not_transferred_photo_n_fields: {text: ".input {$n :integer}\n.match $n\none {{Won't be transferred: photo, {$n} custom field. Existing cards aren't merged.}}\n* {{Won't be transferred: photo, {$n} custom fields. Existing cards aren't merged.}}"}
+con.import_n_contacts: {text: ".input {$n :integer}\n.match $n\none {{Import {$n} contact}}\n* {{Import {$n} contacts}}"}
+con.file_corrupt_not_vcard: {text: "The file is corrupted or it isn't vCard 3.0 or 4.0. Nothing was added."}
+con.choose_another_file: {text: "Choose another file"}
+con.name_personal_space: {text: "{$text} · Personal", screens: [CON]}
+con.personal_contact: {text: "Personal contact"}
+con.mail: {text: "Mail"}
+con.contact_notes: {text: "Notes about the contact"}
+con.stay_here: {text: "Stay here"}
+con.new_unlinked_card: {text: "A new card will be created, not linked to the original."}
+con.only_you: {text: "Only you"}
+con.create_copy: {text: "Create copy"}
+con.record_deleted_in_source: {text: "Record deleted in the source"}
+con.delete_in_vida_too: {text: "Delete in VIDA too"}
+con.personal_contact_only_you_see: {text: "Personal contact · only you can see it"}
+con.personal_with_name: {text: "Personal, {$text}", screens: [CON]}
+con.order: {text: "Order"}
+con.folders_contacts: {text: "Folders: Contacts"}
+con.drag_or_tap_row_up: {text: "Drag a row or tap it to move it up."}
+con.save_order: {text: "Save order"}
+con.invitation_qr: {text: "Invitation QR"}
+con.valid_7_days_once: {text: "Valid for 7 days, one time"}
+con.via_contact: {text: "via contact “{$name}” · {$text}", screens: [CON]}
+con.send_invite_to: {text: "Send invitation · {$text}", screens: [CON]}
+con.record_deleted: {text: "The entry “{$name}” was deleted from the address book. The card stays in VIDA."}

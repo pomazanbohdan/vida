@@ -728,3 +728,173 @@ inf.log_link_created: {text: "Enlace «{$name}» creado · {$text}", source: "54
 inf.log_slow_mode_on: {text: "Modo lento activado · {$text}", source: "33d714", state: machine}
 inf.log_message_pinned: {text: "Mensaje fijado · {$text}", source: "36087f", state: machine}
 chat.space_chat: {text: "{$text} · chat", source: "85af96", state: machine}
+con.people: {text: "Personas", source: "b37554", state: machine}
+con.teams: {text: "Equipos", source: "cbfd44", state: machine}
+con.selected: {text: "Seleccionados", source: "9a976f", state: machine}
+con.space_card: {text: "{$text} · tarjeta del espacio", source: "1e228d", state: machine}
+con.search_other_space: {text: "Buscar en otro espacio", source: "2e57cc", state: machine}
+con.explicit_space_choice: {text: "Elección explícita de espacio", source: "2c33e2", state: machine}
+con.items_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} elemento}}\nmany {{{$n} elementos}}\n* {{{$n} elementos}}", source: "c8baf8", state: machine}
+con.content: {text: "CONTENIDO", source: "238a13", state: machine}
+con.filter_and_sort: {text: "Filtro y orden", source: "a22254", state: machine}
+con.show: {text: "Mostrar", source: "d97d1e", state: machine}
+con.from_vida: {text: "De VIDA", source: "f83773", state: machine}
+con.from_phone: {text: "Del teléfono", source: "c54dd4", state: machine}
+con.sort: {text: "Ordenar", source: "adc4e9", state: machine}
+con.by_first_name: {text: "Por nombre", source: "6e63df", state: machine}
+con.by_last_name: {text: "Por apellido", source: "8fb83b", state: machine}
+con.actions: {text: "ACCIONES", source: "bbb86b", state: machine}
+con.import_vcf: {text: "Importar .vcf", source: "d996f4", state: machine}
+con.export_vcf: {text: "Exportar .vcf", source: "970e7c", state: machine}
+con.address_book: {text: "Libreta de direcciones", source: "af7acb", state: machine}
+con.show_button: {text: "Mostrar", source: "d97d1e", state: machine}
+con.add_contact: {text: "Añadir contacto", source: "6da0b4", state: machine}
+con.person_on_vida_or_card: {text: "Una persona en VIDA o una tarjeta", source: "2b3920", state: machine}
+con.invite_link: {text: "Enlace de invitación", source: "601e9d", state: machine}
+con.find_people: {text: "Buscar personas", source: "b07785", state: machine}
+con.relays_and_my_contacts: {text: "Relés y mis contactos", source: "9327d1", state: machine}
+con.new_card: {text: "Nueva tarjeta", source: "cf9c15", state: machine}
+con.without_vida: {text: "Sin VIDA", source: "2280ae", state: machine}
+con.my_qr_code: {text: "Mi código QR", source: "be4210", state: machine}
+con.people_search: {text: "Búsqueda de personas", source: "4128b6", state: machine}
+con.via_my_contacts: {text: "POR MIS CONTACTOS", source: "14fa1e", state: machine}
+con.relays_heading: {text: "RELÉS", source: "0748a4", state: machine}
+con.verify_key_with_person: {text: "Comparar la clave con la persona", source: "ddd579", state: machine}
+con.add_to_contacts: {text: "Añadir a contactos", source: "845527", state: machine}
+con.show_to_be_added: {text: "Mostrar esto para que te añadan", source: "d10887", state: machine}
+con.reset_link: {text: "Restablecer enlace", source: "e495be", state: machine}
+con.card: {text: "Tarjeta", source: "4d4ce7", state: machine}
+con.team_visible_to_members: {text: "Equipo «{$name}» · visible para los miembros", source: "8f88a9", state: machine}
+con.call: {text: "Llamar", source: "291a0a", state: machine}
+con.create_event: {text: "Crear evento", source: "b8d8b9", state: machine}
+con.work: {text: "Trabajo", source: "00040b", state: machine}
+con.linked_event: {text: "Evento vinculado", source: "12c742", state: machine}
+con.origin: {text: "Origen", source: "44ab85", state: machine}
+con.created_manually: {text: "Creación manual", source: "c6a672", state: machine}
+con.copy_to_another_space: {text: "Copiar a otro espacio", source: "732708", state: machine}
+con.independent_copy: {text: "Copia independiente", source: "5b1169", state: machine}
+con.mobile: {text: "Móvil", source: "b1d702", state: machine}
+con.no_vida: {text: "Sin VIDA", source: "6fd734", state: machine}
+con.chat_and_event_invites_unavailable: {text: "El chat y las invitaciones a eventos no están disponibles", source: "c9f636", state: machine}
+con.invite_to_vida: {text: "Invitar a VIDA", source: "74913a", state: machine}
+con.send_sms: {text: "Enviar SMS", source: "5c8dee", state: machine}
+con.share_link: {text: "Compartir enlace", source: "3c1362", state: machine}
+con.copy_link: {text: "Copiar enlace", source: "2f84ee", state: machine}
+con.show_qr: {text: "Mostrar QR", source: "cfbac6", state: machine}
+con.one_time_link_7_days: {text: "Enlace de un solo uso, válido por 7 días.", source: "7b4c8a", state: machine}
+con.invited: {text: "Invitación enviada", source: "53469d", state: machine}
+con.sms_today_valid_7_days: {text: "SMS hoy · válido por 7 días", source: "2f898d", state: machine}
+con.cancel_invite: {text: "Cancelar invitación", source: "0790b7", state: machine}
+con.new_contact: {text: "Nuevo contacto", source: "f4101c", state: machine}
+con.stored_in_vida: {text: "Se guarda en VIDA", source: "53f41c", state: machine}
+con.vida_identity: {text: "Identidad VIDA", source: "b76615", state: machine}
+con.private_not_exported: {text: "Privada · no se exporta", source: "d89c4a", state: machine}
+con.what_they_will_see: {text: "Qué verán", source: "81db58", state: machine}
+con.enabled: {text: "Activado", source: "df174a", state: machine}
+con.private_identity: {text: "Identidad privada", source: "7b42ce", state: machine}
+con.not_shared: {text: "No se comparte", source: "0872bf", state: machine}
+con.snapshot: {text: "Instantánea", source: "b08ae3", state: machine}
+con.snapshot_default: {text: "No se actualiza · por defecto", source: "230532", state: machine}
+con.updatable_access: {text: "Acceso actualizable", source: "830e72", state: machine}
+con.can_be_revoked: {text: "Se puede revocar", source: "f0183c", state: machine}
+con.what_to_remove: {text: "Qué quitar exactamente", source: "e2c4c1", state: machine}
+con.three_different_things: {text: "Tres objetos distintos", source: "4a2052", state: machine}
+con.disconnect_source: {text: "Desconectar la fuente", source: "d458c2", state: machine}
+con.card_and_record_remain: {text: "La tarjeta y el registro permanecen", source: "f62469", state: machine}
+con.vida_card: {text: "Tarjeta VIDA", source: "31d3c2", state: machine}
+con.record_in_book_remains: {text: "El registro en la libreta permanece", source: "769db8", state: machine}
+con.record_in_source: {text: "Registro en la fuente", source: "036417", state: machine}
+con.vida_card_remains: {text: "La tarjeta VIDA permanece", source: "64b471", state: machine}
+con.exchange_direction: {text: "Dirección del intercambio", source: "64cbbd", state: machine}
+con.source_connection: {text: "Conexión de la fuente", source: "c629be", state: machine}
+con.read_only_into_vida: {text: "Solo lectura en VIDA", source: "8c63c6", state: machine}
+con.export_from_vida: {text: "Exportar desde VIDA", source: "46d3db", state: machine}
+con.show_changes_in_advance: {text: "Mostraremos los cambios de antemano", source: "7d6a16", state: machine}
+con.both_ways: {text: "En ambos sentidos", source: "1becbb", state: machine}
+con.contacts_import: {text: "Importar contactos", source: "66af15", state: machine}
+con.only_into_personal_space: {text: "Solo al espacio personal", source: "a51479", state: machine}
+con.update_from_phone: {text: "Actualizar desde el teléfono", source: "d4608b", state: machine}
+con.contacts_from_phone_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} contacto del teléfono}}\nmany {{{$n} contactos del teléfono}}\n* {{{$n} contactos del teléfono}}", source: "bb808b", state: machine}
+con.new_and_changed_auto_added: {text: "Los nuevos y los modificados se añadirán automáticamente", source: "147262", state: machine}
+con.import_all_n: {text: "Importar todos los {$n}", source: "1a8e23", state: machine}
+con.name_or_number: {text: "Nombre o número", source: "a474a7", state: machine}
+con.select_all_n: {text: "Seleccionar todos los {$n}", source: "cdddde", state: machine}
+con.fields_name_phone_email: {text: "Nombre, teléfono, correo electrónico", source: "2217f6", state: machine}
+con.fields_name_phone: {text: "Nombre, teléfono", source: "3b9aa3", state: machine}
+con.fields_phone_email: {text: "Teléfono, correo electrónico", source: "ce7427", state: machine}
+con.import_n: {text: "Importar {$n}", source: "6712f5", state: machine}
+con.contacts_update: {text: "Actualización de contactos", source: "441845", state: machine}
+con.from_phone_to_vida: {text: "Del teléfono a VIDA", source: "edd3ed", state: machine}
+con.only_selected_people: {text: "Solo personas seleccionadas", source: "a9196a", state: machine}
+con.two_of_selected_now: {text: "Dos de los seleccionados ahora", source: "dd7d84", state: machine}
+con.all_including_new: {text: "Todos, incluidos los nuevos", source: "63e9e0", state: machine}
+con.new_phone_contacts_auto: {text: "Los nuevos contactos del teléfono se añadirán automáticamente", source: "b7cadb", state: machine}
+con.phone_not_changed: {text: "El teléfono no se modifica.", source: "9d7317", state: machine}
+con.turn_on_updates: {text: "Activar las actualizaciones", source: "e66552", state: machine}
+con.import_once: {text: "Importar una vez", source: "bee958", state: machine}
+con.enabled_from_phone_to_vida: {text: "Activado · del teléfono a VIDA", source: "6c7acc", state: machine}
+con.cards_selected_people_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} tarjeta · personas seleccionadas}}\nmany {{{$n} tarjetas · personas seleccionadas}}\n* {{{$n} tarjetas · personas seleccionadas}}", source: "a56740", state: machine}
+con.what_to_update: {text: "Qué actualizar", source: "57f77c", state: machine}
+con.update_now: {text: "Actualizar ahora", source: "c4cbac", state: machine}
+con.turn_off_updates: {text: "Desactivar las actualizaciones", source: "b6078b", state: machine}
+con.paused: {text: "En pausa", source: "c7dfb6", state: machine}
+con.phone_contacts_access_revoked_or_limited: {text: "El acceso a los contactos del teléfono se revocó o limitó. Las tarjetas existentes permanecen en VIDA.", source: "c2ff8f", state: machine}
+con.number_changed_here_and_phone: {text: "El número cambió aquí y en el teléfono", source: "bad78b", state: machine}
+con.in_vida: {text: "En VIDA", source: "98abcd", state: machine}
+con.on_phone: {text: "En el teléfono", source: "97bca8", state: machine}
+con.keep_in_vida: {text: "Mantener en VIDA", source: "8cd1b9", state: machine}
+con.take_from_phone: {text: "Tomar del teléfono", source: "870fac", state: machine}
+con.review_changes: {text: "Revisar cambios", source: "d174dd", state: machine}
+con.will_be_created: {text: "Se creará", source: "1c4064", state: machine}
+con.will_be_changed: {text: "Se modificará", source: "447c71", state: machine}
+con.name_dot_phone: {text: "{$text} · teléfono", source: "8fd8ed", state: machine}
+con.confirm: {text: "Confirmar", source: "04a212", state: machine}
+con.not_everything_transferred: {text: "No se transfirió todo", source: "3f37b9", state: machine}
+con.recorded: {text: "Guardado", source: "c0ae8f", state: machine}
+con.changed_in_source_check: {text: "Cambió en la fuente, revisar", source: "59a010", state: machine}
+con.your_vida_changes_saved: {text: "Tus cambios en VIDA se guardaron.", source: "d5fc7e", state: machine}
+con.invitation_expired: {text: "La invitación venció", source: "dbd76a", state: machine}
+con.expired: {text: "Vencida", source: "a689a9", state: machine}
+con.seven_day_period_ended: {text: "El plazo de 7 días venció", source: "e3898b", state: machine}
+con.send_new_invite: {text: "Enviar una nueva invitación", source: "91e5b7", state: machine}
+con.organization: {text: "Organización", source: "519255", state: machine}
+con.reception: {text: "Recepción", source: "d928bf", state: machine}
+con.website: {text: "Sitio web", source: "2e8a57", state: machine}
+con.contact_person: {text: "Persona de contacto", source: "b6ca92", state: machine}
+con.email: {text: "Correo electrónico", source: "84add5", state: machine}
+con.save_card: {text: "Guardar tarjeta", source: "053e07", state: machine}
+con.who_to_share_with: {text: "A quién compartir", source: "1c6026", state: machine}
+con.team_chat: {text: "Chat del equipo", source: "9f4fb6", state: machine}
+con.who_to_give_access: {text: "A quién dar acceso", source: "602c0e", state: machine}
+con.card_access: {text: "Acceso a la tarjeta", source: "5fd760", state: machine}
+con.sees_phone_changes_since_today: {text: "Ve los cambios del teléfono · desde hoy", source: "f049d7", state: machine}
+con.sees_phone_changes_since_dec_12: {text: "Ve los cambios del teléfono · desde el 12 de diciembre", source: "c43b7e", state: machine}
+con.revoke_access_by_tap_note: {text: "Toca a la persona destinataria para revocar el acceso. Lo que ya recibió permanecerá.", source: "8a4867", state: machine}
+con.recipient_no_longer_receives_changes: {text: "Esta persona ya no recibe cambios de la tarjeta. Los demás accesos no cambiaron.", source: "65b224", state: machine}
+con.vcf_import: {text: "Importar .vcf", source: "d996f4", state: machine}
+con.fields_name_phone_email_plain: {text: "Nombre, teléfono, correo electrónico", source: "2217f6", state: machine}
+con.not_transferred_photo_n_fields: {text: ".input {$n :integer}\n.match $n\none {{No se transferirán: foto, {$n} campo propio. Las tarjetas existentes no se fusionan.}}\nmany {{No se transferirán: foto, {$n} campos propios. Las tarjetas existentes no se fusionan.}}\n* {{No se transferirán: foto, {$n} campos propios. Las tarjetas existentes no se fusionan.}}", source: "f1ae60", state: machine}
+con.import_n_contacts: {text: ".input {$n :integer}\n.match $n\none {{Importar {$n} contacto}}\nmany {{Importar {$n} contactos}}\n* {{Importar {$n} contactos}}", source: "51d831", state: machine}
+con.file_corrupt_not_vcard: {text: "El archivo está dañado o no es vCard 3.0 ni 4.0. No se añadió nada.", source: "6b80ed", state: machine}
+con.choose_another_file: {text: "Elegir otro archivo", source: "623523", state: machine}
+con.name_personal_space: {text: "{$text} · Personal", source: "daac81", state: machine}
+con.personal_contact: {text: "Contacto personal", source: "639979", state: machine}
+con.mail: {text: "Correo", source: "92379c", state: machine}
+con.contact_notes: {text: "Notas sobre el contacto", source: "83436f", state: machine}
+con.stay_here: {text: "Se quedan aquí", source: "cc643c", state: machine}
+con.new_unlinked_card: {text: "Se creará una tarjeta nueva, no vinculada con la original.", source: "cd4ff2", state: machine}
+con.only_you: {text: "Solo tú", source: "64fe84", state: machine}
+con.create_copy: {text: "Crear copia", source: "2a1829", state: machine}
+con.record_deleted_in_source: {text: "Registro eliminado en la fuente", source: "50ea20", state: machine}
+con.delete_in_vida_too: {text: "Eliminar también en VIDA", source: "f0cc0c", state: machine}
+con.personal_contact_only_you_see: {text: "Contacto personal · solo tú lo ves", source: "90b5c9", state: machine}
+con.personal_with_name: {text: "Personal, {$text}", source: "a50b8a", state: machine}
+con.order: {text: "Orden", source: "1d7577", state: machine}
+con.folders_contacts: {text: "Carpetas: Contactos", source: "f9608b", state: machine}
+con.drag_or_tap_row_up: {text: "Arrastrar una fila o tocarla para subirla.", source: "e67e32", state: machine}
+con.save_order: {text: "Guardar orden", source: "b0c2a2", state: machine}
+con.invitation_qr: {text: "QR de invitación", source: "cc6978", state: machine}
+con.valid_7_days_once: {text: "Vigente por 7 días, una sola vez", source: "682ab5", state: machine}
+con.via_contact: {text: "a través del contacto «{$name}» · {$text}", source: "aa0e05", state: machine}
+con.send_invite_to: {text: "Enviar invitación · {$text}", source: "2edf9f", state: machine}
+con.record_deleted: {text: "La entrada «{$name}» se eliminó de la libreta de direcciones. La tarjeta permanece en VIDA.", source: "fedd6e", state: machine}
