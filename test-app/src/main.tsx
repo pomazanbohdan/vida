@@ -18,7 +18,7 @@ const flipped = new Map<string, boolean>();
 const removed = new Set<string>();
 const acted = new Map<string, number>();
 // різновиди одного екрана: вибір між ними не додає крок «Назад»
-const VARIANTS = [["SPC-09", "SPC-71", "SPC-72", "SPC-73", "SPC-74"], ["CON-14", "CON-29"], ["MSG-02", "INF-11", "MSG-56"]];
+const VARIANTS = [["SPC-09", "SPC-71", "SPC-72", "SPC-73", "SPC-74"], ["CON-14", "CON-29"], ["SPC-09", "SPC-91"], ["MSG-02", "INF-11", "MSG-56"]];
 const sameScreen = (a: string, b: string) => VARIANTS.some((v) => v.includes(a) && v.includes(b));
 let direction: "slide-next" | "slide-back" = "slide-next";
 function variant(id: string): string {
@@ -326,6 +326,11 @@ function App() {
           return space
             ? go("SPC-22")
             : go("confirm:Видалити спільноту Rust UA назавжди? Відновити її й дані буде неможливо.|Видалити назавжди|done:Спільноту видалено>CHL-28");
+      }
+      // гість — окремий клас членства зі своїм попереднім переглядом (REQ-ACL-006)
+      if (screen.id === "SPC-92") {
+        const pick = nodes(screen).find((n) => n.role === "radio" && ctx.checked(n));
+        return go(`done:Членство вибрано>${pick && words(pick).includes("Гість") ? "SPC-91" : "SPC-09"}`);
       }
       // вибраний спосіб вступу видно в керуванні спільнотою
       if (screen.id === "SPC-54" && l.to.startsWith("done:")) {
