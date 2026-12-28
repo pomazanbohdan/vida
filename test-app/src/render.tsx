@@ -76,7 +76,7 @@ function style(n: Node, parent: Node | undefined): CSSProperties {
   if (n.abs && parent) {
     const [px, py, , ph] = parent.r ?? [0, 0, 0, 0];
     // на всю висоту батька — тягнеться з вікном, а не з макетом
-    Object.assign(s, { position: "absolute", left: x - px, top: y - py, width: w, ...(h === ph ? { bottom: 0 } : { height: h }) });
+    Object.assign(s, { position: "absolute", left: x - px, top: y - py, width: w, ...(h === ph ? { bottom: 0 } : n.n === "Community rail" ? { bottom: ph - (y - py) - h } : { height: h }) });
   } else if (parent && !along) {
     const [px, py] = parent.r ?? [0, 0];
     Object.assign(s, { position: "absolute", left: x - px, top: y - py, width: w, height: h });

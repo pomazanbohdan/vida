@@ -129,7 +129,7 @@ await act("TASK-23", "швидке додавання", `q('main a[href="#TASK-2
 await act("TASK-23", "створене збережено", `return ${main}`, /Купити воду/);
 await view.evaluate(`localStorage.removeItem('vida:tasks')`);
 await act("NAV-12", "відновлення з простору — без кроків першого запуску", `q('main a[href="#RCV-01"]').click();await wait(400);const steps=/КРОК/.test(q('main').innerText);q('main a[href="#RCV-07"]').click();await wait(400);all('main a,main button').find(e=>(e.getAttribute('aria-label')||e.innerText).trim()==='Не зараз').click();await wait(600);return steps+','+location.hash`, /^false,#NAV-01$/);
-await act("CHL-01", "накладена рейка не ламає розкладку", `const m=q('main'),c=[...m.querySelectorAll('a')].find(a=>a.innerText.includes('Андрій Бондар')).getBoundingClientRect();return [c.left>=48,c.top>90&&c.top<600].join()`, /^true,true$/);
+await act("CHL-01", "накладена рейка не ламає розкладку", `const m=q('main'),c=[...m.querySelectorAll('a')].find(a=>a.innerText.includes('Андрій Бондар')).getBoundingClientRect();const d=m.querySelector('[data-layer="Dock"]')??[...m.querySelectorAll('a[href="#NOTE-01"]')].at(-1).parentElement,r=m.querySelector('[data-layer="Community rail"]').getBoundingClientRect(),b=d.getBoundingClientRect();return [c.left>=48,c.top>90&&c.top<600,b.left-m.getBoundingClientRect().left<48,r.bottom<=b.top+1].join()`, /^true,true,true,true$/);
 await act("MSG-01", "кнопка емодзі стоїть біля повідомлення", `const h=q('main').firstElementChild.getBoundingClientRect();return String(all('main a[href="#ACT-03"]').every(e=>e.getBoundingClientRect().top>100))+','+all('main a[href="#ACT-03"]').length`, /^true,[1-9]/);
 // межі просторів натисканнями: крок — "#ID" (посилання) або підпис елемента
 // Сценарії незалежні: виконуються паралельно, кожен потік — на власному порту,
@@ -204,6 +204,15 @@ walk("FILE-05", ["Прибрати посилання", "Прибрати"], "п
 walk("TASK-35", ["Відкласти"], "відкласти задачу можна без свайпу", /відкладено/);
 walk("TASK-56", ["#TASK-97"], "цикл залежностей відхиляється", /Залежність не додано|вже чекає/);
 walk("CAL-18", ["#CAL-36"], "зміна серії відкриває редактор", /^#CAL-36\|[\s\S]*Змінити подію/);
+walk("CAL-35", ["#CAL-36"], "подію редагують із перегляду", /^#CAL-36\|[\s\S]*Змінити подію/);
+walk("CON-42", ["#CON-43"], "картку Софії редагують її дані", /^#CON-43\|(?![\s\S]*iryna@)/);
+walk("CON-42", ["#CON-44", "#CON-46"], "поширюється картка Софії", /^#CON-46\|/);
+walk("INF-02", ["#INF-46", "#INF-47"], "роль і тег вибраного учасника", /^#INF-47\|(?![\s\S]*Марко)/);
+walk("DATA-34", ["#DATA-35"], "стан саме цього релея", /^#DATA-35\|[\s\S]*relay\.example\.net/);
+walk("CHL-28", ["#CHL-18", "Повідомлення: дії", "Вибрати"], "вибір у «Збереженому» лишає в ньому", /^#CHL-18\|/);
+walk("MSG-19", ["Ось адреса залу", "Відповісти"], "відповідь цитує вибране повідомлення", /^#MSG-60\|[\s\S]*«Ось адреса залу/);
+walk("FILE-21", ["Документи"], "рядок піднімається вище", /^#FILE-21\|[\s\S]*Документи[\s\S]*Усі/);
+walk("FILE-02", ["#FILE-21", "Медіа", "Зберегти порядок"], "збережений порядок видно в списку", /^#FILE-02\|[\s\S]*Медіа[\s\S]*Документи/);
 walk("CON-09", ["#CON-36"], "копія контакту показує поля", /^#CON-36\|[\s\S]*iryna@example/);
 walk("SPC-09", ["Членство", "Гість", "Готово"], "гостя запрошують окремо й з обсягом", /^#SPC-91\|[\s\S]*Гість/);
 walk("SPC-17", ["Додати співвласником", "Додати"], "співвласника додають з попередженням", /співвласником/);

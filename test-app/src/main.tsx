@@ -33,10 +33,48 @@ const chosen = (screen: string, n: Node, value?: string): Node => {
     ...(n.ch ? { ch: n.ch.map((c) => chosen(screen, c, pick)) } : {}),
   };
 };
+/** екрани порядку: натиск піднімає рядок; у списках порядок змінюється після збереження */
+const ORDER = /^(FILE-21|CON-40|TASK-101|FRM-24|NOTE-44)$/;
+let draft: { screen: string; names: string[] } | undefined;
+const saved = new Map<string, string[]>();
+const label = (n: Node): string | undefined =>
+  n.n?.startsWith("Row ") ? n.n.slice(4) : n.t ?? n.ch?.map(label).find((t) => t !== undefined);
+const rowNames = (n: Node): string[] =>
+  n.n?.startsWith("Row ") ? [n.n.slice(4)] : n.ch?.flatMap(rowNames) ?? [];
+/** Вузли зі списку стають у його порядку на ті самі місця. */
+const sorted = (ch: Node[], names: string[]): Node[] => {
+  const hit = ch.filter((c) => names.includes(label(c)!)).sort((a, b) => names.indexOf(label(a)!) - names.indexOf(label(b)!));
+  if (hit.length < 2) return ch;
+  let i = 0;
+  return ch.map((c) => (names.includes(label(c)!) ? hit[i++] : c));
+};
+const ordered = (id: string, n: Node): Node => {
+  const prefix = id.split("-")[0];
+  const names = ORDER.test(id) ? (draft?.screen === id ? draft.names : saved.get(prefix)) : saved.get(prefix);
+  const up = ORDER.test(id) && n.n?.startsWith("Row ") ? { l: { k: "row", to: "up" } } : {};
+  if (!n.ch) return { ...n, ...up };
+  const ch = n.ch.map((c) => ordered(id, c));
+  return { ...n, ...up, ch: names ? sorted(ch, names) : ch };
+};
+/** повідомлення, з якого відкрито меню: його й цитують відповідь та редагування */
+let quoted: { text: string; own: boolean } | undefined;
+const quote = (e: { target: EventTarget }) => {
+  const el = (e.target as Element).closest?.<HTMLElement>('[aria-label="Повідомлення: дії"]');
+  if (!el) return;
+  const lines = el.innerText.split("\n").filter((l) => !/^\d\d:\d\d$/.test(l));
+  const text = lines.toSorted((a, b) => b.length - a.length)[0];
+  if (text) quoted = { text, own: !lines.includes("Андрій") };
+};
+const cited = (id: string, n: Node): Node => ({
+  ...n,
+  ...(quoted && id === "MSG-60" && n.t?.startsWith("Відповідь Андрію:") ? { t: `Відповідь ${quoted.own ? "собі" : "Андрію"}: «${quoted.text}»` } : {}),
+  ...(quoted?.own && id === "MSG-61" && n.t?.startsWith("Редагування:") ? { t: `Редагування: «${quoted.text}»` } : {}),
+  ...(n.ch ? { ch: n.ch.map((c) => cited(id, c)) } : {}),
+});
 const removed = new Set<string>();
 const acted = new Map<string, number>();
 // різновиди одного екрана: вибір між ними не додає крок «Назад»
-const VARIANTS = [["SPC-09", "SPC-71", "SPC-72", "SPC-73", "SPC-74"], ["CON-14", "CON-29"], ["SPC-09", "SPC-91"], ["MSG-02", "INF-11", "MSG-56"]];
+const VARIANTS = [["SPC-09", "SPC-71", "SPC-72", "SPC-73", "SPC-74"], ["CON-14", "CON-29"], ["CON-44", "CON-45"], ["SPC-09", "SPC-91"], ["MSG-02", "INF-11", "MSG-56"]];
 const sameScreen = (a: string, b: string) => VARIANTS.some((v) => v.includes(a) && v.includes(b));
 let direction: "slide-next" | "slide-back" = "slide-next";
 /** Екрани одного префікса; невідомий префікс — стартові. */
@@ -164,7 +202,7 @@ function App() {
   const theme = usePalette();
   const [tick, setTick] = useState(0);
   const loaded = inContext(showTasks(useScreen(tick)), trail().includes(START));
-  const screen = loaded && (chosen(loaded.id, prune(done, loaded)) as Screen);
+  const screen = loaded && (cited(loaded.id, ordered(loaded.id, chosen(loaded.id, prune(done, loaded))) ) as Screen);
   const fit = useFit(screen?.r[2] ?? 1, screen?.r[3] ?? 1);
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
@@ -199,6 +237,9 @@ function App() {
     shown.current = screen.id;
   }, [screen]);
 
+  // незбережений порядок лишається лише на своєму екрані
+  if (draft && screen && draft.screen !== screen.id) draft = undefined;
+
   /** текст натиснутого елемента: кому саме адресована дія */
   const pressed = useRef("");
   const go = useCallback(
@@ -225,6 +266,11 @@ function App() {
             ["Надіслати без доступу", () => go(`done:Надіслано без доступу>${own}`)],
           ],
         });
+      // у «Збереженому» відповідь, редагування й вибір лишають у ньому
+      if (/^MSG-6[012]$/.test(to) && ownRoom([...trail(), from]) === "CHL-18") {
+        back();
+        return setToast({ text: "Відкриється в цій розмові" });
+      }
       // у «Збереженому» немає співрозмовника
       if (to === "MSG-46" && trail().at(-1) === "CHL-18") return go("confirm:Видалити зі «Збереженого»?|Видалити|done:Видалено>CHL-18");
       // своє місце наживо в особистій розмові видно в ній, доки не зупинено (REQ-CHAT-017)
@@ -343,6 +389,17 @@ function App() {
         const total = value("Обсяг загалом");
         if (total) picked.set("DATA-17|total", total === "Без ліміту" ? "ГБ · без ліміту" : `з ${total}`);
       }
+      if (l.to === "up") {
+        const names = draft?.screen === screen.id ? draft.names : rowNames(screen);
+        const i = names.indexOf(titleOf(hit!)!);
+        const next = names.toSpliced(i, 1);
+        // перший іде в кінець
+        next.splice(i === 0 ? next.length : i - 1, 0, names[i]);
+        draft = { screen: screen.id, names: next };
+        return setTick((t) => t + 1);
+      }
+      if (ORDER.test(screen.id) && l.to.startsWith("done:") && draft?.screen === screen.id) saved.set(screen.id.split("-")[0], draft.names);
+      if (ORDER.test(screen.id)) draft = undefined;
       const no = refused(done, screen.id, nodes(screen).find((n) => n.l === l)!, l.to);
       if (no) return setToast({ text: no });
       if (screen.id === "SPC-43" && l.to.startsWith("done:Ви приєдналися")) {
@@ -432,7 +489,7 @@ function App() {
   // десктопні екрани (WIN, WEB) мають власні колонки й ширину, мобільні тягнуться за вікном
   const wide = screen.r[2] > 430;
   return (
-    <main ref={root} tabIndex={-1} aria-label={screen.name.slice(screen.id.length + 1)} data-screen={screen.name} className={`outline-none! flex h-dvh flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] ${wide ? "items-center justify-center overflow-hidden" : "mx-auto max-w-[430px] bg-(--background)"}`}>
+    <main onPointerDownCapture={quote} onKeyDownCapture={quote} onClickCapture={quote} onContextMenuCapture={quote} ref={root} tabIndex={-1} aria-label={screen.name.slice(screen.id.length + 1)} data-screen={screen.name} className={`outline-none! flex h-dvh flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] ${wide ? "items-center justify-center overflow-hidden" : "mx-auto max-w-[430px] bg-(--background)"}`}>
       {wide ? (
         <div key={screen.id} data-frame className={`flex shrink-0 flex-col bg-(--background) ${direction}`} style={{ width: screen.r[2], height: screen.r[3], zoom: fit }}>
           <View n={{ ...screen, sh: "FIXED", sv: "FIXED" }} parent={{ ...screen, d: "column" }} ctx={ctx} />

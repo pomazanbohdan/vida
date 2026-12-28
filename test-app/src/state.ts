@@ -117,7 +117,7 @@ export function outside(done: Done, screen: Node): boolean {
 
 /** Дії, що надсилають щось саме співрозмовнику: заблокованому й видаленому не надсилаємо (REQ-OWN-003). */
 export function refused(done: Done, screen: string, row: Node, to: string): string | null {
-  if (!/^(ACT-07|CON-28|CON-30)$/.test(screen) || !/^(done|confirm):/.test(to) || !has(row, "Андрій Бондар")) return null;
+  if (!/^(ACT-07|CON-28|CON-30|CON-46|CON-47)$/.test(screen) || !/^(done|confirm):/.test(to) || !has(row, "Андрій Бондар")) return null;
   if (done.blocked) return "Не надіслано: співрозмовника заблоковано";
   return done.chatGone ? "Нову розмову з Андрієм у демо не показано" : null;
 }
