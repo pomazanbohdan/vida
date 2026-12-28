@@ -67,7 +67,7 @@ const quote = (e: { target: EventTarget }) => {
 };
 const cited = (id: string, n: Node): Node => ({
   ...n,
-  ...(quoted && id === "MSG-60" && n.t?.startsWith("Відповідь Андрію:") ? { t: `Відповідь ${quoted.own ? "собі" : "Андрію"}: «${quoted.text}»` } : {}),
+  ...(quoted && id === "MSG-60" && n.t?.startsWith("Відповідь «Андрій»:") ? { t: `Відповідь ${quoted.own ? "собі" : "«Андрій»"}: «${quoted.text}»` } : {}),
   ...(quoted?.own && id === "MSG-61" && n.t?.startsWith("Редагування:") ? { t: `Редагування: «${quoted.text}»` } : {}),
   ...(n.ch ? { ch: n.ch.map((c) => cited(id, c)) } : {}),
 });

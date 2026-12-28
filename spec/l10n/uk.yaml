@@ -517,3 +517,40 @@ msg.delete_chat_me: {text: "Видалити чат лише в мене", sourc
 msg.saved_files_remain: {text: "Файли, вже збережені в нотатки чи папки, лишаться.", source: "d04979", state: reviewed}
 msg.report: {text: "Поскаржитися", source: "ee45c3", state: reviewed}
 msg.stickers_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} стікер}}\nfew {{{$n} стікери}}\nmany {{{$n} стікерів}}\n* {{{$n} стікера}}", source: "c15787", state: reviewed}
+msg.stop_or_view: {text: "Зупинити чи переглянути", source: "2372ad", state: reviewed}
+msg.live_until: {text: "{$text} · наживо до {$time}", source: "480564", state: reviewed}
+msg.live_till: {text: "Наживо до {$time}", source: "94360c", state: reviewed}
+msg.updated_now: {text: "Оновлено щойно", source: "61c8f7", state: reviewed}
+msg.live_ended: {text: "Поширення завершено о {$time}", source: "550b86", state: reviewed}
+msg.last_point: {text: "{$text} · остання відома точка", source: "ebf97c", state: reviewed}
+msg.location_of: {text: "Місце: {$text}", source: "93b4bb", state: reviewed}
+msg.last_point_title: {text: "Остання відома точка", source: "106c37", state: reviewed}
+msg.updated_min_offline: {text: "Оновлено {$n} хв тому · немає звʼязку", source: "5ced02", state: reviewed}
+msg.synced: {text: "синхронізовано", source: "53e7f5", state: reviewed}
+msg.sending: {text: "надсилається", source: "16ad05", state: reviewed}
+msg.status_help: {text: "Що означають значки", source: "7e44d0", state: reviewed}
+msg.status.written: {text: "Записано, ще нікуди не пішло", source: "a91ff7", state: reviewed}
+msg.status.sending: {text: "Надсилається", source: "ceafde", state: reviewed}
+msg.status.transferring: {text: "Передавання триває", source: "bb2090", state: reviewed}
+msg.status.copy: {text: "Є незалежна копія", source: "876585", state: reviewed}
+msg.status.waiting: {text: "Чекає отримувача", source: "1d7f47", state: reviewed}
+msg.status.on_relay: {text: "Лежить на релеї", source: "ff4fe0", state: reviewed}
+msg.status.delivered: {text: "Доставлено", source: "eea956", state: reviewed}
+msg.status.stored: {text: "Пристрій отримувача зберіг", source: "4885b9", state: reviewed}
+msg.status.read: {text: "Прочитано", source: "852b43", state: reviewed}
+msg.status.read_hint: {text: "Кольоровий значок; якщо звіти ввімкнені", source: "a21be0", state: reviewed}
+msg.status.failed: {text: "Не надіслано", source: "587c50", state: reviewed}
+msg.status.retry: {text: "Дотик — спробувати ще раз", source: "8b0284", state: reviewed}
+msg.general: {text: "Загальний", source: "9239ee", state: reviewed}
+msg.join_community: {text: "Приєднатися до спільноти", source: "ebfa5d", state: reviewed}
+msg.stops_seeing: {text: "{$text} перестане бачити, де ви", source: "7c935e", state: reviewed}
+msg.transcribe: {text: "Розшифрувати", source: "5a6353", state: reviewed}
+msg.transcript: {text: "Розшифровка", source: "5bcd60", state: reviewed}
+msg.voice_short: {text: "Голосове · {$time}", source: "01b9ad", state: reviewed}
+msg.transcribed_here: {text: "Розшифровано на цьому пристрої. Аудіо нікуди не надсилалося.", source: "09a301", state: reviewed}
+msg.reply_to: {text: "Відповідь «{$name}»: «{$text}»", source: "ad3d9d", state: reviewed}
+msg.editing: {text: "Редагування: «{$text}»", source: "07d1db", state: reviewed}
+msg.topic_of: {text: "{$text} · тема", source: "5b08e4", state: reviewed}
+date.mon_short: {text: "пн", source: "24b2a0", state: reviewed}
+msg.comments: {text: "Коментарі", source: "fce06e", state: reviewed}
+msg.space_members: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} учасник}}\nfew {{{$text} · {$n} учасники}}\nmany {{{$text} · {$n} учасників}}\n* {{{$text} · {$n} учасника}}", source: "75b670", state: reviewed}

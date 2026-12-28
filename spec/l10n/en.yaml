@@ -517,3 +517,40 @@ msg.delete_chat_me: {text: "Delete chat only for me"}
 msg.saved_files_remain: {text: "Files already saved to notes or folders will remain."}
 msg.report: {text: "Report"}
 msg.stickers_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} sticker}}\n* {{{$n} stickers}}"}
+msg.stop_or_view: {text: "Stop or view"}
+msg.live_until: {text: "{$text} · live until {$time}", screens: [MSG]}
+msg.live_till: {text: "Live until {$time}"}
+msg.updated_now: {text: "Updated just now"}
+msg.live_ended: {text: "Sharing ended at {$time}"}
+msg.last_point: {text: "{$text} · last known location", screens: [MSG]}
+msg.location_of: {text: "Location: {$text}", screens: [MSG]}
+msg.last_point_title: {text: "Last known location"}
+msg.updated_min_offline: {text: "Updated {$n} min ago · no connection"}
+msg.synced: {text: "synced"}
+msg.sending: {text: "sending"}
+msg.status_help: {text: "What the icons mean"}
+msg.status.written: {text: "Saved, not sent anywhere yet"}
+msg.status.sending: {text: "Sending"}
+msg.status.transferring: {text: "Transfer in progress"}
+msg.status.copy: {text: "An independent copy exists"}
+msg.status.waiting: {text: "Waiting for the recipient"}
+msg.status.on_relay: {text: "Held on the relay"}
+msg.status.delivered: {text: "Delivered"}
+msg.status.stored: {text: "Saved on the recipient's device"}
+msg.status.read: {text: "Read"}
+msg.status.read_hint: {text: "Colored icon; if read receipts are on"}
+msg.status.failed: {text: "Not sent"}
+msg.status.retry: {text: "Tap to try again"}
+msg.general: {text: "General"}
+msg.join_community: {text: "Join community"}
+msg.stops_seeing: {text: "{$text} will stop seeing where you are", screens: [MSG]}
+msg.transcribe: {text: "Transcribe"}
+msg.transcript: {text: "Transcript"}
+msg.voice_short: {text: "Voice message · {$time}"}
+msg.transcribed_here: {text: "Transcribed on this device. The audio wasn't sent anywhere."}
+msg.reply_to: {text: "Reply to “{$name}”: “{$text}”", screens: [MSG]}
+msg.editing: {text: "Editing: “{$text}”", screens: [MSG]}
+msg.topic_of: {text: "{$text} · topic", screens: [MSG]}
+date.mon_short: {text: "Mon"}
+msg.comments: {text: "Comments"}
+msg.space_members: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} member}}\n* {{{$text} · {$n} members}}", screens: [MSG]}

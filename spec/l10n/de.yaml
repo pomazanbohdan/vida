@@ -517,3 +517,40 @@ msg.delete_chat_me: {text: "Chat nur für mich löschen", source: "03f2d1", stat
 msg.saved_files_remain: {text: "Bereits in Notizen oder Ordnern gespeicherte Dateien bleiben.", source: "d04979", state: machine}
 msg.report: {text: "Melden", source: "ee45c3", state: machine}
 msg.stickers_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} Sticker}}\n* {{{$n} Sticker}}", source: "c15787", state: machine}
+msg.stop_or_view: {text: "Beenden oder ansehen", source: "2372ad", state: machine}
+msg.live_until: {text: "{$text} · live bis {$time}", source: "480564", state: machine}
+msg.live_till: {text: "Live bis {$time}", source: "94360c", state: machine}
+msg.updated_now: {text: "Gerade aktualisiert", source: "61c8f7", state: machine}
+msg.live_ended: {text: "Teilen um {$time} beendet", source: "550b86", state: machine}
+msg.last_point: {text: "{$text} · letzter bekannter Standort", source: "ebf97c", state: machine}
+msg.location_of: {text: "Standort: {$text}", source: "93b4bb", state: machine}
+msg.last_point_title: {text: "Letzter bekannter Standort", source: "106c37", state: machine}
+msg.updated_min_offline: {text: "Vor {$n} Min. aktualisiert · keine Verbindung", source: "5ced02", state: machine}
+msg.synced: {text: "synchronisiert", source: "53e7f5", state: machine}
+msg.sending: {text: "wird gesendet", source: "16ad05", state: machine}
+msg.status_help: {text: "Was die Symbole bedeuten", source: "7e44d0", state: machine}
+msg.status.written: {text: "Gespeichert, noch nirgendwohin gesendet", source: "a91ff7", state: machine}
+msg.status.sending: {text: "Wird gesendet", source: "ceafde", state: machine}
+msg.status.transferring: {text: "Übertragung läuft", source: "bb2090", state: machine}
+msg.status.copy: {text: "Unabhängige Kopie vorhanden", source: "876585", state: machine}
+msg.status.waiting: {text: "Wartet auf den Empfang", source: "1d7f47", state: machine}
+msg.status.on_relay: {text: "Liegt auf dem Relay", source: "ff4fe0", state: machine}
+msg.status.delivered: {text: "Zugestellt", source: "eea956", state: machine}
+msg.status.stored: {text: "Auf dem Empfängergerät gespeichert", source: "4885b9", state: machine}
+msg.status.read: {text: "Gelesen", source: "852b43", state: machine}
+msg.status.read_hint: {text: "Farbiges Symbol; wenn Lesebestätigungen aktiv sind", source: "a21be0", state: machine}
+msg.status.failed: {text: "Nicht gesendet", source: "587c50", state: machine}
+msg.status.retry: {text: "Tippen, um es erneut zu versuchen", source: "8b0284", state: machine}
+msg.general: {text: "Allgemein", source: "9239ee", state: machine}
+msg.join_community: {text: "Community beitreten", source: "ebfa5d", state: machine}
+msg.stops_seeing: {text: "{$text} sieht dann nicht mehr, wo du bist", source: "7c935e", state: machine}
+msg.transcribe: {text: "Transkribieren", source: "5a6353", state: machine}
+msg.transcript: {text: "Transkript", source: "5bcd60", state: machine}
+msg.voice_short: {text: "Sprachnachricht · {$time}", source: "01b9ad", state: machine}
+msg.transcribed_here: {text: "Auf diesem Gerät transkribiert. Das Audio wurde nirgendwohin gesendet.", source: "09a301", state: machine}
+msg.reply_to: {text: "Antwort an „{$name}“: „{$text}“", source: "ad3d9d", state: machine}
+msg.editing: {text: "Bearbeiten: „{$text}“", source: "07d1db", state: machine}
+msg.topic_of: {text: "{$text} · Thema", source: "5b08e4", state: machine}
+date.mon_short: {text: "Mo", source: "24b2a0", state: machine}
+msg.comments: {text: "Kommentare", source: "fce06e", state: machine}
+msg.space_members: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} Mitglied}}\n* {{{$text} · {$n} Mitglieder}}", source: "75b670", state: machine}
