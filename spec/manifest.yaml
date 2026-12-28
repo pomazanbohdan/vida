@@ -4,6 +4,7 @@
 rules:
   - {path: "docs/03-architecture/decisions/**", fate: norm}
   - {path: "docs/04-specifications/**", fate: norm}
+  - {path: "docs/06-engineering/**", fate: norm}
   - {path: "docs/00-governance/**", fate: norm}
   - {path: "docs/01-product/feature-candidates.md", fate: archive, note: "невибрані можливості"}
   - {path: "docs/01-product/**", fate: norm}

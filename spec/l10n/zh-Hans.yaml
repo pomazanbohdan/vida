@@ -79,3 +79,9 @@ onb.onb01.link_hint: {text: "在受信任的设备上确认", source: "3721e0", 
 onb.onb01.language: {text: "语言：简体中文", source: "8a6503", state: machine}
 files.count: {text: ".input {$count :integer}\n.match $count\n* {{{$count} 个文件}}", source: "5671eb", state: machine}
 members.count: {text: ".input {$count :integer}\n.match $count\n* {{{$count} 名成员}}", source: "48d1f3", state: machine}
+state.loading: {text: "正在加载…", source: "33ce41", state: machine}
+state.empty: {text: "这里还没有内容", source: "e89225", state: machine}
+state.no_results: {text: "未找到结果", source: "b993b0", state: machine}
+state.error: {text: "加载失败", source: "8b7b6b", state: machine}
+state.offline_note: {text: "更改会保存在本设备上，稍后发送。", source: "6668a3", state: machine}
+state.no_access: {text: "无权访问", source: "63bde5", state: machine}

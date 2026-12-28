@@ -1,0 +1,25 @@
+# Вигадані дані демо. Це не переклади: імена, повідомлення й назви файлів не локалізуються.
+people:
+  olena: {name: Олена Коваль, initials: ОК, role: owner}
+  andrii: {name: Андрій Бондар, initials: АБ, role: admin}
+  marko: {name: Марко Лис, initials: МЛ, role: member}
+  sofiia: {name: Софія Мельник, initials: СМ, role: subscriber}
+  iryna: {name: Ірина Гнатюк, initials: ІГ, role: guest}
+spaces:
+  personal: {name: Особистий, members: [olena]}
+  family: {name: Родина, members: [olena]}
+  team: {name: Команда «Маяк», members: [olena, andrii, marko, sofiia]}
+  community: {name: Rust UA, members: [olena]}
+chats:
+  saved: {title: Збережене, kind: saved, pinned: true, last: Подзвонити друкарні}
+  design: {title: Дизайн, kind: group, space: team, time: "12:06", unread: 3}
+  design-chat: {title: Дизайн · чат, kind: group, space: team, time: "12:04", unread: 1}
+  andrii: {title: Андрій Бондар, kind: direct, with: andrii, time: "11:40"}
+  news: {title: Оголошення «Маяк», kind: channel, space: team, time: "09:00"}
+  sofiia: {title: Софія Мельник, kind: direct, with: sofiia, time: вчора}
+relays:
+  own: {host: relay.vida.example, state: works}
+  foreign: {host: relay.example.net, state: works}
+files:
+  - {name: print.xlsx, size: 48 КБ}
+  - {name: plan-yard.pdf, size: 1,2 МБ}

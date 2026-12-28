@@ -1,0 +1,16 @@
+# Стани екранів зі списками й даними. Компонент `state-view` у kit малює їх однаково;
+# окремих макетів на кожен екран не робимо.
+kinds:
+  loading: {icon: refresh-cw, title: state.loading}
+  empty: {icon: package, title: state.empty, action: дія створення цього списку}
+  no-results: {icon: search, title: state.no_results, action: button.clear_filters}
+  error: {icon: triangle-alert, title: state.error, action: button.retry}
+  offline: {icon: wifi-off, title: status.offline, note: state.offline_note}
+  no-access: {icon: lock, title: state.no_access}
+# правило: які стани має екран, визначає його вміст
+rules:
+  list: [loading, empty, error, offline]
+  search: [loading, no-results, error, offline]
+  detail: [loading, error, offline, no-access]
+  form: [error, offline]
+exceptions: {}

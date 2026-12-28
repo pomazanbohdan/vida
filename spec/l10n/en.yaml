@@ -79,3 +79,9 @@ onb.onb01.link_hint: {text: "Confirm on a trusted device"}
 onb.onb01.language: {text: "Language: English"}
 files.count: {text: ".input {$count :integer}\n.match $count\none {{{$count} file}}\n* {{{$count} files}}"}
 members.count: {text: ".input {$count :integer}\n.match $count\none {{{$count} member}}\n* {{{$count} members}}"}
+state.loading: {text: "Loading…"}
+state.empty: {text: "Nothing here yet"}
+state.no_results: {text: "No results"}
+state.error: {text: "Couldn't load"}
+state.offline_note: {text: "Changes are saved on this device and sent later."}
+state.no_access: {text: "No access"}

@@ -79,3 +79,9 @@ onb.onb01.link_hint: {text: "Confirma desde un dispositivo de confianza", source
 onb.onb01.language: {text: "Idioma: Español", source: "8a6503", state: machine}
 files.count: {text: ".input {$count :integer}\n.match $count\none {{{$count} archivo}}\nmany {{{$count} de archivos}}\n* {{{$count} archivos}}", source: "5671eb", state: machine}
 members.count: {text: ".input {$count :integer}\n.match $count\none {{{$count} miembro}}\nmany {{{$count} de miembros}}\n* {{{$count} miembros}}", source: "48d1f3", state: machine}
+state.loading: {text: "Cargando…", source: "33ce41", state: machine}
+state.empty: {text: "Aún no hay nada aquí", source: "e89225", state: machine}
+state.no_results: {text: "Sin resultados", source: "b993b0", state: machine}
+state.error: {text: "No se pudo cargar", source: "8b7b6b", state: machine}
+state.offline_note: {text: "Los cambios se guardan en el dispositivo y se envían más tarde.", source: "6668a3", state: machine}
+state.no_access: {text: "Sin acceso", source: "63bde5", state: machine}

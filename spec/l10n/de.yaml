@@ -79,3 +79,9 @@ onb.onb01.link_hint: {text: "Auf einem vertrauten Gerät bestätigen", source: "
 onb.onb01.language: {text: "Sprache: Deutsch", source: "8a6503", state: machine}
 files.count: {text: ".input {$count :integer}\n.match $count\none {{{$count} Datei}}\n* {{{$count} Dateien}}", source: "5671eb", state: machine}
 members.count: {text: ".input {$count :integer}\n.match $count\none {{{$count} Mitglied}}\n* {{{$count} Mitglieder}}", source: "48d1f3", state: machine}
+state.loading: {text: "Wird geladen…", source: "33ce41", state: machine}
+state.empty: {text: "Hier ist noch nichts", source: "e89225", state: machine}
+state.no_results: {text: "Keine Ergebnisse", source: "b993b0", state: machine}
+state.error: {text: "Laden fehlgeschlagen", source: "8b7b6b", state: machine}
+state.offline_note: {text: "Änderungen werden auf dem Gerät gespeichert und später gesendet.", source: "6668a3", state: machine}
+state.no_access: {text: "Kein Zugriff", source: "63bde5", state: machine}

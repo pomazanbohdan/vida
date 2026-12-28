@@ -108,6 +108,28 @@ export function screenIr(
   return visit(screen, screen.id);
 }
 
+export interface Scale {
+  size: number[];
+  space: number[];
+  radius: number[];
+}
+
+/** Значення макета, яких немає в шкалі: «властивість значення × скільки». */
+export function offscale(roots: IrNode[], scale: Scale): string[] {
+  const found = new Map<string, number>();
+  const miss = (name: string, value: unknown, allowed: number[]) => {
+    if (typeof value === "number" && !allowed.includes(value)) found.set(`${name} ${value}`, (found.get(`${name} ${value}`) ?? 0) + 1);
+  };
+  const visit = (n: IrNode) => {
+    miss("fs", n.style?.fs, scale.size);
+    miss("g", n.style?.g, scale.space);
+    miss("rad", (n.style?.rad as number[] | undefined)?.[0], scale.radius);
+    n.children?.forEach(visit);
+  };
+  roots.forEach(visit);
+  return [...found].map(([k, c]) => `${k} × ${c}`);
+}
+
 export async function screens(): Promise<Screen[]> {
   const { load } = await import("../../test-app/src/generated/index.ts");
   const all: Screen[] = [];
@@ -142,5 +164,8 @@ if (import.meta.main) {
     hotspots: s.hot.map((h) => ({ rect: h.r, action: action(h.to, sheets, known) })),
   }));
   await Bun.write(join(ROOT, "build/ui/ir.json"), JSON.stringify(ir));
+  const tokens = await yaml<Scale>("spec/ui/tokens.yaml");
+  const off = offscale(ir.map((s) => s.root), tokens);
+  if (off.length) console.log(`поза шкалою токенів: ${off.join(", ")}`);
   console.log(`IR: екранів ${ir.length} → build/ui/ir.json; текстів із ключем ${keyed}, без ключа ${raw}`);
 }

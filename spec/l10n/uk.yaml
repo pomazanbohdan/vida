@@ -79,3 +79,9 @@ onb.onb01.link_hint: {text: "Підтвердження з довіреного 
 onb.onb01.language: {text: "Мова: Українська", source: "8a6503", state: reviewed}
 files.count: {text: ".input {$count :integer}\n.match $count\none {{{$count} файл}}\nfew {{{$count} файли}}\nmany {{{$count} файлів}}\n* {{{$count} файлу}}", source: "5671eb", state: reviewed}
 members.count: {text: ".input {$count :integer}\n.match $count\none {{{$count} учасник}}\nfew {{{$count} учасники}}\nmany {{{$count} учасників}}\n* {{{$count} учасника}}", source: "48d1f3", state: reviewed}
+state.loading: {text: "Завантаження…", source: "33ce41", state: reviewed}
+state.empty: {text: "Тут поки порожньо", source: "e89225", state: reviewed}
+state.no_results: {text: "Нічого не знайдено", source: "b993b0", state: reviewed}
+state.error: {text: "Не вдалося завантажити", source: "8b7b6b", state: reviewed}
+state.offline_note: {text: "Зміни зберігаються на пристрої й надішлються пізніше.", source: "6668a3", state: reviewed}
+state.no_access: {text: "Немає доступу", source: "63bde5", state: reviewed}
