@@ -220,8 +220,6 @@
  "tools/figma/png.ts | @typescript-eslint/no-unused-vars | async function main() {": 1,
  "tools/gate.ts | @typescript-eslint/no-unnecessary-type-assertion | \"commit-msg\": () => commitMsg(arg!),": 1,
  "tools/gate.ts | @typescript-eslint/no-unnecessary-type-assertion | await run!();": 1,
- "tools/gate.ts | @typescript-eslint/no-unnecessary-type-assertion | await symlink(join(ROOT, \"build/cache\"), links[1]!, \"junction\");": 1,
- "tools/gate.ts | @typescript-eslint/no-unnecessary-type-assertion | await symlink(join(ROOT, \"node_modules\"), links[0]!, \"junction\");": 1,
  "tools/gate.ts | @typescript-eslint/no-unnecessary-type-assertion | const grown = Object.keys(counts).filter((k) => counts[k]! > (base[k] ?? 0));": 1,
  "tools/generate.ts | @typescript-eslint/no-unnecessary-type-assertion | const H = Math.max(h!, 44);": 1,
  "tools/generate.ts | @typescript-eslint/no-unnecessary-type-assertion | const prefix = node.id.split(\"-\")[0]!;": 1,

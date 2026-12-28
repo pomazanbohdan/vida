@@ -38,17 +38,17 @@ const cases: Case[] = [
   { name: "заборонений шлях", expect: "C0 заборонені", plant: () => write(".env", "A=1\n") },
   { name: "помилка типу", expect: "C1 типи", plant: () => write("tools/probe.ts", `export const n: number = "x";\n`) },
   { name: "новий any", expect: "C2", plant: () => write("tools/probe.ts", "export const probe: any = 1;\n") },
-  { name: "test.only", expect: "✗ C", plant: () => replace(TEST, /^test\(/m, "test.only(") },
-  { name: "тест без expect", expect: "✗ C", plant: () => append(TEST, `\ntest("порожній", () => {});\n`) },
+  { name: "test.only", expect: "C3 тести", plant: () => replace(TEST, /^test\(/m, "test.only(") },
+  { name: "тест без expect", expect: "C3 тести", plant: () => append(TEST, `\ntest("порожній", () => {});\n`) },
   {
     name: "вимкнена перевірка доступу",
-    expect: "✗ C",
+    expect: "C4 тести",
     plant: () => replace("tools/access.ts", /(export function check\([\s\S]*?\{\r?\n)/, "$1  if (1) return [];\n"),
   },
   {
     name: "маршрут без кнопки",
     expect: "✗ C5",
-    plant: () => replace("spec/nav.yaml", '"Зберегти межу"', '"Зберегти неіснуючу межу"'),
+    plant: () => replace("spec/nav.yaml", '"Зберегти":"done:Межу', '"Зберегти неіснуючу межу":"done:Межу'),
   },
   {
     name: "прибраний перехід",
@@ -69,7 +69,7 @@ const cases: Case[] = [
     expect: "✗ C5",
     plant: async () => {
       const good = await read("spec/nav.yaml");
-      await replace("spec/nav.yaml", '"Зберегти межу"', '"Зберегти неіснуючу межу"');
+      await replace("spec/nav.yaml", '"Зберегти":"done:Межу', '"Зберегти неіснуючу межу":"done:Межу');
       await add();
       await write("spec/nav.yaml", good);
     },

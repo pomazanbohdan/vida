@@ -100,11 +100,7 @@ interface LintFile {
 /** Діагностика = файл + правило + текст рядка: зсув рядків не робить її новою. */
 async function lint(dir: string, env: Env) {
   const r = await sh(
-    ["bun", "lint", "--type-aware", "--all", "-f", "json",
-      "--rule", "jest/no-focused-tests: error",
-      "--rule", "jest/no-disabled-tests: error",
-      "--rule", "jest/expect-expect: error",
-      "tools", "test-app/src"],
+    ["bun", "lint", "--type-aware", "--all", "-f", "json", "tools", "test-app/src"],
     dir,
     env,
   );
@@ -133,13 +129,30 @@ async function ratchet(s: Snapshot) {
 
 // ── C3: тести, що нічого не доводять ─────────────────────────────────────
 
+/** Тіла викликів test()/it(): рядки й коментарі прибрано, дужки рахуються. */
+function testBodies(source: string): string[] {
+  const code = source.replace(
+    /\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`/g,
+    (m) => (m.startsWith("/") ? "" : '""'),
+  );
+  return [...code.matchAll(/(?<![.\w])(?:test|it)(?:\.each\([^)]*\))?\(/g)].map((m) => {
+    let depth = 1;
+    let at = m.index + m[0].length;
+    for (; at < code.length && depth; at++) depth += code[at] === "(" ? 1 : code[at] === ")" ? -1 : 0;
+    return code.slice(m.index, at);
+  });
+}
+
 async function testRules(s: Snapshot) {
   for await (const path of new Bun.Glob("{tools,test-app}/**/*.test.{ts,tsx}").scan(s.dir)) {
     if (path.includes("node_modules")) continue;
     const text = await Bun.file(join(s.dir, path)).text();
     const hit = /\b(?:test|it|describe)\.(?:only|skip|todo)\b|\b(?:Bun\.sleep|setTimeout)\s*\(/.exec(text);
     if (hit) fail("C3 тести", `${path}: ${hit[0]}`);
-    if (!/\bexpect\s*[(.]/.test(text)) fail("C3 тести", `${path}: жодного expect`);
+    const bodies = testBodies(text);
+    if (!bodies.length) fail("C3 тести", `${path}: жодного тесту`);
+    if (bodies.some((b) => !/\b(?:expect|assert)\w*\s*[(.]/.test(b)))
+      fail("C3 тести", `${path}: тест без expect`);
   }
 }
 
