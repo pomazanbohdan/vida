@@ -1693,7 +1693,7 @@ nav.draft_saved_after_check: {text: "Старий вміст закритий. �
 nav.new_thought: {text: "Нова думка…", source: "fc74ea", state: reviewed}
 nav.save_draft: {text: "Зберегти чернетку", source: "4f2563", state: reviewed}
 nav.lose_device_lose_data: {text: "Втратите пристрій — втратите дані", source: "f20203", state: reviewed}
-nav.user_connected_you: {text: "{$text} підключив вас", source: "3d7325", state: reviewed}
+nav.user_connected_you: {text: "Вас підключено · {$text}", source: "473c8a", state: reviewed}
 nav.days_gb_for_you: {text: ".input {$n :integer}\n.match $n\none {{{$n} день · 1 ГБ для вас}}\nfew {{{$n} дні · 1 ГБ для вас}}\nmany {{{$n} днів · 1 ГБ для вас}}\n* {{{$n} дня · 1 ГБ для вас}}", source: "8703a6", state: reviewed}
 nav.what_it_gives: {text: "Що це дає", source: "5ad1c0", state: reviewed}
 nav.relay_benefit: {text: "Доставка й синхронізація, коли ви не одночасно в мережі", source: "0ca45a", state: reviewed}
@@ -1804,3 +1804,5 @@ win.open_vida: {text: "Відкрити VIDA", source: "bc13fe", state: reviewed
 win.tray_shortcut: {text: "Ctrl+Shift+V", source: "a939f7", state: reviewed}
 win.actions_saved: {text: ".input {$n :integer}\n.match $n\none {{{$n} дію збережено на пристрої}}\nfew {{{$n} дії збережено на пристрої}}\nmany {{{$n} дій збережено на пристрої}}\n* {{{$n} дії збережено на пристрої}}", source: "2959ab", state: reviewed}
 win.quit_vida: {text: "Вийти з VIDA", source: "e9bbda", state: reviewed}
+web.write_to_general: {text: "Написати в «Загальний»", source: "0e72a6", state: reviewed}
+file.chat_general: {text: "Чат «Загальний»", source: "7f3fb2", state: reviewed}

@@ -1479,7 +1479,7 @@ rcv.recovery_heading: {text: "RECUPERACIÓN", source: "b668d9", state: machine}
 rcv.restore_profile: {text: "Restaurar perfil", source: "28b160", state: machine}
 rcv.file_selected: {text: "Archivo seleccionado", source: "efca39", state: machine}
 rcv.file_did_not_open: {text: "El archivo no se abrió. No se abrieron datos. Verifica la contraseña o elige otro archivo.", source: "388849", state: machine}
-rcv.restored: {text: "Se restauró", source: "b54d62", state: machine}
+rcv.restored: {text: "Recuperación completada", source: "b54d62", state: machine}
 rcv.profile_on_this_device: {text: "Perfil en este dispositivo", source: "829983", state: machine}
 rcv.profile_management: {text: "Gestión del perfil", source: "add2a1", state: machine}
 rcv.restored_new_device_key: {text: "Restaurado, nueva clave de dispositivo", source: "bfb20f", state: machine}
@@ -1693,7 +1693,7 @@ nav.draft_saved_after_check: {text: "El contenido anterior está cerrado. El bor
 nav.new_thought: {text: "Nueva idea…", source: "fc74ea", state: machine}
 nav.save_draft: {text: "Guardar borrador", source: "4f2563", state: machine}
 nav.lose_device_lose_data: {text: "Si pierdes el dispositivo, pierdes los datos", source: "f20203", state: machine}
-nav.user_connected_you: {text: "{$text} te conectó", source: "3d7325", state: machine}
+nav.user_connected_you: {text: "Te conectaron · {$text}", source: "473c8a", state: machine}
 nav.days_gb_for_you: {text: ".input {$n :integer}\n.match $n\none {{{$n} día · 1 GB para ti}}\nmany {{{$n} días · 1 GB para ti}}\n* {{{$n} días · 1 GB para ti}}", source: "8703a6", state: machine}
 nav.what_it_gives: {text: "Qué te aporta", source: "5ad1c0", state: machine}
 nav.relay_benefit: {text: "Entrega y sincronización cuando no coinciden en línea", source: "0ca45a", state: machine}
@@ -1804,3 +1804,5 @@ win.open_vida: {text: "Abrir VIDA", source: "bc13fe", state: machine}
 win.tray_shortcut: {text: "Ctrl+Shift+V", source: "a939f7", state: machine}
 win.actions_saved: {text: ".input {$n :integer}\n.match $n\none {{{$n} acción guardada en este dispositivo}}\nmany {{{$n} acciones guardadas en este dispositivo}}\n* {{{$n} acciones guardadas en este dispositivo}}", source: "2959ab", state: machine}
 win.quit_vida: {text: "Salir de VIDA", source: "e9bbda", state: machine}
+web.write_to_general: {text: "Escribir en «General»", source: "0e72a6", state: machine}
+file.chat_general: {text: "Chat «General»", source: "7f3fb2", state: machine}

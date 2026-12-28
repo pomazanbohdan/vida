@@ -1693,10 +1693,10 @@ nav.draft_saved_after_check: {text: "旧内容已关闭。草稿会保存在这�
 nav.new_thought: {text: "新想法…", source: "fc74ea", state: machine}
 nav.save_draft: {text: "保存草稿", source: "4f2563", state: machine}
 nav.lose_device_lose_data: {text: "丢失设备，就会丢失数据", source: "f20203", state: machine}
-nav.user_connected_you: {text: "{$text} 将你连接", source: "3d7325", state: machine}
+nav.user_connected_you: {text: "你已被连接 · {$text}", source: "473c8a", state: machine}
 nav.days_gb_for_you: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 天 · 1 GB 供你使用}}", source: "8703a6", state: machine}
 nav.what_it_gives: {text: "这带来什么", source: "5ad1c0", state: machine}
-nav.relay_benefit: {text: "当你和对方不在线时完成递送与同步", source: "0ca45a", state: machine}
+nav.relay_benefit: {text: "当双方不同时在线时完成递送与同步", source: "0ca45a", state: machine}
 nav.old_data_deleted: {text: "超出限额的旧数据会从中继上删除。", source: "7c9c12", state: machine}
 nav.setup_relay: {text: "设置中继", source: "3037e6", state: machine}
 nav.tap_app_to_move: {text: "点按应用以移动它。", source: "2a1994", state: machine}
@@ -1734,7 +1734,7 @@ web.check_address_trust: {text: "请检查地址：代码来源即信任边界",
 web.data_in_browser: {text: "数据保存在此浏览器中", source: "58cd97", state: machine}
 web.browser_data_not_backup: {text: "清理或逐出可能会删除这些数据。这不是备份。", source: "0c64bc", state: machine}
 web.open_invite_trusted: {text: "在受信任的设备上打开邀请", source: "0ffe08", state: machine}
-web.invite_options: {text: "用相机扫描二维码、图片、文件或文本", source: "490d4a", state: machine}
+web.invite_options: {text: "用相机扫描二维码，或使用图片、文件、文本", source: "490d4a", state: machine}
 web.open_invite: {text: "打开邀请", source: "3c43c2", state: machine}
 web.activity: {text: "活动", source: "81c0d9", state: machine}
 web.device_online: {text: "设备在线", source: "5b9f7c", state: machine}
@@ -1747,7 +1747,7 @@ web.restore_from_file: {text: "从文件恢复", source: "027982", state: machin
 web.browser_may_erase: {text: "浏览器可能会清除数据", source: "cc0f7f", state: machine}
 web.no_persistent_storage: {text: "未获得持久存储", source: "361dd0", state: machine}
 web.saving_works_but: {text: "保存功能可用，但浏览器可能会删除数据。请创建备份。", source: "f7f043", state: machine}
-web.make_copy: {text: "创建备份", source: "fdf343", state: machine}
+web.make_copy: {text: "创建副本", source: "fdf343", state: machine}
 web.reload_page: {text: "刷新页面", source: "a38c5d", state: machine}
 web.mixed_versions: {text: "应用各部分版本不一致", source: "1fe973", state: machine}
 web.no_writes_versions_mismatch: {text: "版本不一致时不会写入任何内容。已保存的数据保持不变。", source: "186d9c", state: machine}
@@ -1804,3 +1804,5 @@ win.open_vida: {text: "打开 VIDA", source: "bc13fe", state: machine}
 win.tray_shortcut: {text: "Ctrl+Shift+V", source: "a939f7", state: machine}
 win.actions_saved: {text: ".input {$n :integer}\n.match $n\n* {{已在本设备上保存 {$n} 项操作}}", source: "2959ab", state: machine}
 win.quit_vida: {text: "退出 VIDA", source: "e9bbda", state: machine}
+web.write_to_general: {text: "发消息到“综合”", source: "0e72a6", state: machine}
+file.chat_general: {text: "“综合”聊天", source: "7f3fb2", state: machine}

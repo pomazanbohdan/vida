@@ -1693,7 +1693,7 @@ nav.draft_saved_after_check: {text: "المحتوى القديم مغلق. تُ�
 nav.new_thought: {text: "فكرة جديدة…", source: "fc74ea", state: machine}
 nav.save_draft: {text: "حفظ المسودة", source: "4f2563", state: machine}
 nav.lose_device_lose_data: {text: "فقدان الجهاز يعني فقدان البيانات", source: "f20203", state: machine}
-nav.user_connected_you: {text: "تم ربطك بواسطة {$text}", source: "3d7325", state: machine}
+nav.user_connected_you: {text: "تم ربطك · {$text}", source: "473c8a", state: machine}
 nav.days_gb_for_you: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} يوم · 1 غ.ب لك}}\none {{يوم واحد · 1 غ.ب لك}}\ntwo {{يومان · 1 غ.ب لك}}\nfew {{{$n} أيام · 1 غ.ب لك}}\nmany {{{$n} يومًا · 1 غ.ب لك}}\n* {{{$n} يوم · 1 غ.ب لك}}", source: "8703a6", state: machine}
 nav.what_it_gives: {text: "ما الذي يوفره هذا", source: "5ad1c0", state: machine}
 nav.relay_benefit: {text: "التوصيل والمزامنة عند عدم الاتصال في الوقت نفسه", source: "0ca45a", state: machine}
@@ -1804,3 +1804,5 @@ win.open_vida: {text: "فتح VIDA", source: "bc13fe", state: machine}
 win.tray_shortcut: {text: "Ctrl+Shift+V", source: "a939f7", state: machine}
 win.actions_saved: {text: ".input {$n :integer}\n.match $n\nzero {{تم حفظ {$n} إجراء على هذا الجهاز}}\none {{تم حفظ إجراء واحد على هذا الجهاز}}\ntwo {{تم حفظ إجراءين على هذا الجهاز}}\nfew {{تم حفظ {$n} إجراءات على هذا الجهاز}}\nmany {{تم حفظ {$n} إجراءً على هذا الجهاز}}\n* {{تم حفظ {$n} إجراء على هذا الجهاز}}", source: "2959ab", state: machine}
 win.quit_vida: {text: "الخروج من VIDA", source: "e9bbda", state: machine}
+web.write_to_general: {text: "الكتابة في «عام»", source: "0e72a6", state: machine}
+file.chat_general: {text: "محادثة «عام»", source: "7f3fb2", state: machine}

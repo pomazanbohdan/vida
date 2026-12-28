@@ -1693,10 +1693,10 @@ nav.draft_saved_after_check: {text: "Alter Inhalt ist gesperrt. Der Entwurf wird
 nav.new_thought: {text: "Neuer Gedanke…", source: "fc74ea", state: machine}
 nav.save_draft: {text: "Entwurf speichern", source: "4f2563", state: machine}
 nav.lose_device_lose_data: {text: "Gerät verloren — Daten verloren", source: "f20203", state: machine}
-nav.user_connected_you: {text: "{$text} hat dich verbunden", source: "3d7325", state: machine}
+nav.user_connected_you: {text: "Du wurdest verbunden · {$text}", source: "473c8a", state: machine}
 nav.days_gb_for_you: {text: ".input {$n :integer}\n.match $n\none {{{$n} Tag · 1 GB für dich}}\n* {{{$n} Tage · 1 GB für dich}}", source: "8703a6", state: machine}
 nav.what_it_gives: {text: "Was das bringt", source: "5ad1c0", state: machine}
-nav.relay_benefit: {text: "Zustellung und Synchronisierung, wenn du nicht gleichzeitig online bist", source: "0ca45a", state: machine}
+nav.relay_benefit: {text: "Zustellung und Synchronisierung, wenn ihr nicht gleichzeitig online seid", source: "0ca45a", state: machine}
 nav.old_data_deleted: {text: "Alte Daten über dem Limit werden vom Relay gelöscht.", source: "7c9c12", state: machine}
 nav.setup_relay: {text: "Relay einrichten", source: "3037e6", state: machine}
 nav.tap_app_to_move: {text: "Tippe auf eine App, um sie zu verschieben.", source: "2a1994", state: machine}
@@ -1804,3 +1804,5 @@ win.open_vida: {text: "VIDA öffnen", source: "bc13fe", state: machine}
 win.tray_shortcut: {text: "Ctrl+Shift+V", source: "a939f7", state: machine}
 win.actions_saved: {text: ".input {$n :integer}\n.match $n\none {{{$n} Aktion auf diesem Gerät gespeichert}}\n* {{{$n} Aktionen auf diesem Gerät gespeichert}}", source: "2959ab", state: machine}
 win.quit_vida: {text: "VIDA beenden", source: "e9bbda", state: machine}
+web.write_to_general: {text: "In „Allgemein“ schreiben", source: "0e72a6", state: machine}
+file.chat_general: {text: "Chat „Allgemein“", source: "7f3fb2", state: machine}

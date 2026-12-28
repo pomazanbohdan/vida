@@ -1693,7 +1693,7 @@ nav.draft_saved_after_check: {text: "Old content is closed. The draft is saved h
 nav.new_thought: {text: "New thought…"}
 nav.save_draft: {text: "Save draft"}
 nav.lose_device_lose_data: {text: "Lose the device — lose the data"}
-nav.user_connected_you: {text: "{$text} connected you", screens: [NAV]}
+nav.user_connected_you: {text: "You were connected · {$text}", screens: [NAV]}
 nav.days_gb_for_you: {text: ".input {$n :integer}\n.match $n\none {{{$n} day · 1 GB for you}}\n* {{{$n} days · 1 GB for you}}"}
 nav.what_it_gives: {text: "What this gives you"}
 nav.relay_benefit: {text: "Delivery and sync when you aren't online at the same time"}
@@ -1804,3 +1804,5 @@ win.open_vida: {text: "Open VIDA"}
 win.tray_shortcut: {text: "Ctrl+Shift+V"}
 win.actions_saved: {text: ".input {$n :integer}\n.match $n\none {{{$n} action saved on this device}}\n* {{{$n} actions saved on this device}}"}
 win.quit_vida: {text: "Quit VIDA"}
+web.write_to_general: {text: "Write in “General”"}
+file.chat_general: {text: "“General” chat"}
