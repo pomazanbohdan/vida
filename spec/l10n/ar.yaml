@@ -35,7 +35,6 @@ tab.all: {text: "الكل", source: "6a7208", state: machine}
 tab.direct: {text: "المباشرة", source: "bc8152", state: machine}
 tab.groups: {text: "المجموعات", source: "ae9629", state: machine}
 tab.channels: {text: "القنوات", source: "18e03e", state: machine}
-tab.work: {text: "العمل", source: "00040b", state: machine}
 status.online: {text: "متصل", source: "c3e839", state: machine}
 status.offline: {text: "غير متصل", source: "e01fa7", state: machine}
 status.synced: {text: "تمت المزامنة", source: "b2ef6a", state: machine}
@@ -277,7 +276,6 @@ set.set37.start: {text: "البداية", source: "952f37", state: machine}
 set.set37.end: {text: "النهاية", source: "a2bb9d", state: machine}
 set.set37.exceptions: {text: "الاستثناءات", source: "80b0eb", state: machine}
 set.set37.selected_contacts: {text: "جهات اتصال مختارة", source: "77ab31", state: machine}
-set.set37.2_contacts: {text: "جهتا اتصال", source: "e5da82", state: machine}
 set.set37.repeat_call: {text: "مكالمة متكررة", source: "109806", state: machine}
 set.set37.second_call_within_5_minutes: {text: "اتصال ثانٍ خلال 5 دقائق", source: "c31a8c", state: machine}
 set.set37.tasks_events_notes: {text: "المهام والأحداث والملاحظات", source: "8b6c9e", state: machine}
@@ -311,7 +309,6 @@ chat.chl07.public_channels_your_contacts: {text: "القنوات العامة ·
 chat.chl07.more: {text: "المزيد", source: "2c624e", state: machine}
 chat.chl07.add_by_qr_or_link: {text: "الإضافة برمز QR أو برابط", source: "37a417", state: machine}
 chat.chl07.a_channel_that_search_doesn: {text: "قناة لا تظهر في البحث", source: "95b48c", state: machine}
-chat.chl07.2_connected: {text: "2 متصلان", source: "e86309", state: machine}
 chat.chl08.relays_unavailable_searching_this_device: {text: "المُرحِّلات غير متاحة: البحث على الجهاز فقط.", source: "cfa151", state: machine}
 chat.chl09.add_directly: {text: "إضافة مباشرة", source: "202539", state: machine}
 chat.chl09.scan_qr: {text: "مسح رمز QR", source: "fd35ed", state: machine}
@@ -319,8 +316,6 @@ chat.chl09.open_a_file_with_a: {text: "فتح ملف يحوي رمز QR", source
 chat.chl09.paste_link: {text: "لصق رابط", source: "035922", state: machine}
 chat.chl10.standard: {text: "قياسية", source: "dbee5d", state: machine}
 chat.chl10.my_folders: {text: "مجلداتي", source: "0bf04a", state: machine}
-chat.chl10.2_chats_shared: {text: "دردشتان · مشترك", source: "a2c433", state: machine}
-chat.chl10.2_chats: {text: "دردشتان", source: "917cc8", state: machine}
 chat.chl10.suggested: {text: "مقترحة", source: "6e9893", state: machine}
 chat.chl10.unread: {text: "غير المقروءة", source: "07b032", state: machine}
 chat.chl10.reorder: {text: "تغيير الترتيب", source: "33d997", state: machine}
@@ -341,7 +336,6 @@ chat.chl13.always_first: {text: "الأول دائمًا", source: "2859a9", sta
 chat.chl14.read_all: {text: "قراءة الكل", source: "d14d59", state: machine}
 chat.chl14.edit_folder: {text: "تعديل المجلد", source: "ac0ef1", state: machine}
 chat.chl15.add_to_folder: {text: "إضافة إلى مجلد", source: "bfad96", state: machine}
-chat.chl16.work_public_groups_and_channels: {text: "العمل · المجموعات والقنوات العامة فقط", source: "287e3d", state: machine}
 chat.chl16.link: {text: "الرابط", source: "d05170", state: machine}
 chat.chl16.copy_link: {text: "نسخ الرابط", source: "2f84ee", state: machine}
 chat.chl16.save_qr_to_a_file: {text: "حفظ رمز QR في ملف", source: "7c4014", state: machine}
@@ -382,3 +376,18 @@ chat.chl20.selected: {text: "المحدد: {$n}", source: "fe2a9a", state: machi
 chat.saved_messages: {text: "المحفوظات", source: "c0ae8f", state: machine}
 date.yesterday: {text: "أمس", source: "1aa96b", state: machine}
 chat.chl07.you_subscribe: {text: "مشترك · «{$q}»", source: "fb6af5", state: machine}
+chat.preview.you: {text: "أنت: {$text}", source: "6ebabc", state: machine}
+chat.preview.you_delivered: {text: "أنت: {$text} · تم التسليم", source: "289126", state: machine}
+chat.preview.draft: {text: "مسودة: {$text}", source: "8d8b2e", state: machine}
+chat.preview.personal_you: {text: "شخصي · أنت: {$text}", source: "f0993c", state: machine}
+chat.preview.personal_you_delivered: {text: "شخصي · أنت: {$text} · تم التسليم", source: "902ef1", state: machine}
+chat.preview.personal_draft: {text: "شخصي · مسودة: {$text}", source: "f0b424", state: machine}
+chat.preview.public_channel: {text: "قناة عامة · {$text}", source: "8f0062", state: machine}
+chat.preview.followed_by: {text: "المشتركون: {$text}", source: "2ebd8c", state: machine}
+chat.folder.public_only: {text: "{$text} · المجموعات والقنوات العامة فقط", source: "d0b6ee", state: machine}
+chat.subscribers: {text: ".input {$n :integer}\n.match $n\nzero {{لا مشتركين · {$text}}}\none {{مشترك واحد · {$text}}}\ntwo {{مشتركان · {$text}}}\nfew {{{$n} مشتركين · {$text}}}\nmany {{{$n} مشتركًا · {$text}}}\n* {{{$n} مشترك · {$text}}}", source: "befaa2", state: machine}
+chat.chats_count: {text: ".input {$n :integer}\n.match $n\nzero {{لا دردشات}}\none {{دردشة واحدة}}\ntwo {{دردشتان}}\nfew {{{$n} دردشات}}\nmany {{{$n} دردشة}}\n* {{{$n} دردشة}}", source: "14cc0e", state: machine}
+chat.chats_count_shared: {text: ".input {$n :integer}\n.match $n\nzero {{لا دردشات · مشترك}}\none {{دردشة واحدة · مشترك}}\ntwo {{دردشتان · مشترك}}\nfew {{{$n} دردشات · مشترك}}\nmany {{{$n} دردشة · مشترك}}\n* {{{$n} دردشة · مشترك}}", source: "267d4c", state: machine}
+chat.connected_count: {text: ".input {$n :integer}\n.match $n\nzero {{لا اتصالات}}\none {{متصل واحد}}\ntwo {{متصلان}}\nfew {{{$n} متصلين}}\nmany {{{$n} متصلًا}}\n* {{{$n} متصل}}", source: "5610c3", state: machine}
+set.contacts_count: {text: ".input {$n :integer}\n.match $n\nzero {{لا جهات اتصال}}\none {{جهة اتصال واحدة}}\ntwo {{جهتا اتصال}}\nfew {{{$n} جهات اتصال}}\nmany {{{$n} جهة اتصال}}\n* {{{$n} جهة اتصال}}", source: "95a6f4", state: machine}
+chat.preview.unread: {text: ".input {$n :integer}\n.match $n\nzero {{{$text} · لا جديد}}\none {{{$text} · رسالة جديدة}}\ntwo {{{$text} · رسالتان جديدتان}}\nfew {{{$text} · {$n} رسائل جديدة}}\nmany {{{$text} · {$n} رسالة جديدة}}\n* {{{$text} · {$n} رسالة جديدة}}", source: "1af68d", state: machine}

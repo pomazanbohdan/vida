@@ -35,7 +35,6 @@ tab.all: {text: "Alle", source: "6a7208", state: machine}
 tab.direct: {text: "Direkt", source: "bc8152", state: machine}
 tab.groups: {text: "Gruppen", source: "ae9629", state: machine}
 tab.channels: {text: "Kanäle", source: "18e03e", state: machine}
-tab.work: {text: "Arbeit", source: "00040b", state: machine}
 status.online: {text: "Online", source: "c3e839", state: machine}
 status.offline: {text: "Offline", source: "e01fa7", state: machine}
 status.synced: {text: "Synchronisiert", source: "b2ef6a", state: machine}
@@ -277,7 +276,6 @@ set.set37.start: {text: "Beginn", source: "952f37", state: machine}
 set.set37.end: {text: "Ende", source: "a2bb9d", state: machine}
 set.set37.exceptions: {text: "AUSNAHMEN", source: "80b0eb", state: machine}
 set.set37.selected_contacts: {text: "Ausgewählte Kontakte", source: "77ab31", state: machine}
-set.set37.2_contacts: {text: "2 Kontakte", source: "e5da82", state: machine}
 set.set37.repeat_call: {text: "Wiederholter Anruf", source: "109806", state: machine}
 set.set37.second_call_within_5_minutes: {text: "Zweiter Anruf innerhalb von 5 Minuten", source: "c31a8c", state: machine}
 set.set37.tasks_events_notes: {text: "Aufgaben, Termine, Notizen", source: "8b6c9e", state: machine}
@@ -311,7 +309,6 @@ chat.chl07.public_channels_your_contacts: {text: "ÖFFENTLICHE KANÄLE · DEINE 
 chat.chl07.more: {text: "MEHR", source: "2c624e", state: machine}
 chat.chl07.add_by_qr_or_link: {text: "Per QR oder Link hinzufügen", source: "37a417", state: machine}
 chat.chl07.a_channel_that_search_doesn: {text: "Ein Kanal, der nicht in der Suche erscheint", source: "95b48c", state: machine}
-chat.chl07.2_connected: {text: "2 verbunden", source: "e86309", state: machine}
 chat.chl08.relays_unavailable_searching_this_device: {text: "Relays nicht erreichbar: Suche nur auf dem Gerät.", source: "cfa151", state: machine}
 chat.chl09.add_directly: {text: "DIREKT HINZUFÜGEN", source: "202539", state: machine}
 chat.chl09.scan_qr: {text: "QR scannen", source: "fd35ed", state: machine}
@@ -319,8 +316,6 @@ chat.chl09.open_a_file_with_a: {text: "Datei mit QR öffnen", source: "9f0006", 
 chat.chl09.paste_link: {text: "Link einfügen", source: "035922", state: machine}
 chat.chl10.standard: {text: "STANDARD", source: "dbee5d", state: machine}
 chat.chl10.my_folders: {text: "MEINE ORDNER", source: "0bf04a", state: machine}
-chat.chl10.2_chats_shared: {text: "2 Chats · geteilt", source: "a2c433", state: machine}
-chat.chl10.2_chats: {text: "2 Chats", source: "917cc8", state: machine}
 chat.chl10.suggested: {text: "EMPFOHLEN", source: "6e9893", state: machine}
 chat.chl10.unread: {text: "Ungelesen", source: "07b032", state: machine}
 chat.chl10.reorder: {text: "Reihenfolge ändern", source: "33d997", state: machine}
@@ -341,7 +336,6 @@ chat.chl13.always_first: {text: "Immer zuerst", source: "2859a9", state: machine
 chat.chl14.read_all: {text: "Alles lesen", source: "d14d59", state: machine}
 chat.chl14.edit_folder: {text: "Ordner bearbeiten", source: "ac0ef1", state: machine}
 chat.chl15.add_to_folder: {text: "Zum Ordner hinzufügen", source: "bfad96", state: machine}
-chat.chl16.work_public_groups_and_channels: {text: "Arbeit · nur öffentliche Gruppen und Kanäle", source: "287e3d", state: machine}
 chat.chl16.link: {text: "Link", source: "d05170", state: machine}
 chat.chl16.copy_link: {text: "Link kopieren", source: "2f84ee", state: machine}
 chat.chl16.save_qr_to_a_file: {text: "QR als Datei speichern", source: "7c4014", state: machine}
@@ -382,3 +376,18 @@ chat.chl20.selected: {text: "Ausgewählt: {$n}", source: "fe2a9a", state: machin
 chat.saved_messages: {text: "Gespeichert", source: "c0ae8f", state: machine}
 date.yesterday: {text: "gestern", source: "1aa96b", state: machine}
 chat.chl07.you_subscribe: {text: "Abonniert · „{$q}“", source: "fb6af5", state: machine}
+chat.preview.you: {text: "Du: {$text}", source: "6ebabc", state: machine}
+chat.preview.you_delivered: {text: "Du: {$text} · zugestellt", source: "289126", state: machine}
+chat.preview.draft: {text: "Entwurf: {$text}", source: "8d8b2e", state: machine}
+chat.preview.personal_you: {text: "Persönlich · Du: {$text}", source: "f0993c", state: machine}
+chat.preview.personal_you_delivered: {text: "Persönlich · Du: {$text} · zugestellt", source: "902ef1", state: machine}
+chat.preview.personal_draft: {text: "Persönlich · Entwurf: {$text}", source: "f0b424", state: machine}
+chat.preview.public_channel: {text: "Öffentlicher Kanal · {$text}", source: "8f0062", state: machine}
+chat.preview.followed_by: {text: "Abonniert von {$text}", source: "2ebd8c", state: machine}
+chat.folder.public_only: {text: "{$text} · nur öffentliche Gruppen und Kanäle", source: "d0b6ee", state: machine}
+chat.subscribers: {text: ".input {$n :integer}\n.match $n\none {{{$n} Abonnent · {$text}}}\n* {{{$n} Abonnenten · {$text}}}", source: "befaa2", state: machine}
+chat.chats_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} Chat}}\n* {{{$n} Chats}}", source: "14cc0e", state: machine}
+chat.chats_count_shared: {text: ".input {$n :integer}\n.match $n\none {{{$n} Chat · geteilt}}\n* {{{$n} Chats · geteilt}}", source: "267d4c", state: machine}
+chat.connected_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} verbunden}}\n* {{{$n} verbunden}}", source: "5610c3", state: machine}
+set.contacts_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} Kontakt}}\n* {{{$n} Kontakte}}", source: "95a6f4", state: machine}
+chat.preview.unread: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} neu}}\n* {{{$text} · {$n} neu}}", source: "1af68d", state: machine}

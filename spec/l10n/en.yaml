@@ -35,7 +35,6 @@ tab.all: {text: "All"}
 tab.direct: {text: "Direct"}
 tab.groups: {text: "Groups"}
 tab.channels: {text: "Channels"}
-tab.work: {text: "Work"}
 status.online: {text: "Online"}
 status.offline: {text: "Offline"}
 status.synced: {text: "Synced"}
@@ -277,7 +276,6 @@ set.set37.start: {text: "Start"}
 set.set37.end: {text: "End"}
 set.set37.exceptions: {text: "EXCEPTIONS"}
 set.set37.selected_contacts: {text: "Selected contacts"}
-set.set37.2_contacts: {text: "2 contacts"}
 set.set37.repeat_call: {text: "Repeat call"}
 set.set37.second_call_within_5_minutes: {text: "Second call within 5 minutes"}
 set.set37.tasks_events_notes: {text: "Tasks, events, notes"}
@@ -311,7 +309,6 @@ chat.chl07.public_channels_your_contacts: {text: "PUBLIC CHANNELS · YOUR CONTAC
 chat.chl07.more: {text: "MORE"}
 chat.chl07.add_by_qr_or_link: {text: "Add by QR or link"}
 chat.chl07.a_channel_that_search_doesn: {text: "A channel that search doesn't show"}
-chat.chl07.2_connected: {text: "2 connected"}
 chat.chl08.relays_unavailable_searching_this_device: {text: "Relays unavailable: searching this device only."}
 chat.chl09.add_directly: {text: "ADD DIRECTLY"}
 chat.chl09.scan_qr: {text: "Scan QR"}
@@ -319,8 +316,6 @@ chat.chl09.open_a_file_with_a: {text: "Open a file with a QR"}
 chat.chl09.paste_link: {text: "Paste link"}
 chat.chl10.standard: {text: "STANDARD"}
 chat.chl10.my_folders: {text: "MY FOLDERS"}
-chat.chl10.2_chats_shared: {text: "2 chats · shared"}
-chat.chl10.2_chats: {text: "2 chats"}
 chat.chl10.suggested: {text: "SUGGESTED"}
 chat.chl10.unread: {text: "Unread"}
 chat.chl10.reorder: {text: "Reorder"}
@@ -341,7 +336,6 @@ chat.chl13.always_first: {text: "Always first"}
 chat.chl14.read_all: {text: "Read all"}
 chat.chl14.edit_folder: {text: "Edit folder"}
 chat.chl15.add_to_folder: {text: "Add to folder"}
-chat.chl16.work_public_groups_and_channels: {text: "Work · public groups and channels only"}
 chat.chl16.link: {text: "Link"}
 chat.chl16.copy_link: {text: "Copy link"}
 chat.chl16.save_qr_to_a_file: {text: "Save QR to a file"}
@@ -382,3 +376,18 @@ chat.chl20.selected: {text: "Selected: {$n}"}
 chat.saved_messages: {text: "Saved"}
 date.yesterday: {text: "yesterday"}
 chat.chl07.you_subscribe: {text: "Subscribed · “{$q}”"}
+chat.preview.you: {text: "You: {$text}"}
+chat.preview.you_delivered: {text: "You: {$text} · delivered"}
+chat.preview.draft: {text: "Draft: {$text}"}
+chat.preview.personal_you: {text: "Personal · You: {$text}"}
+chat.preview.personal_you_delivered: {text: "Personal · You: {$text} · delivered"}
+chat.preview.personal_draft: {text: "Personal · Draft: {$text}"}
+chat.preview.public_channel: {text: "Public channel · {$text}"}
+chat.preview.followed_by: {text: "Followed by {$text}"}
+chat.folder.public_only: {text: "{$text} · public groups and channels only"}
+chat.subscribers: {text: ".input {$n :integer}\n.match $n\none {{{$n} subscriber · {$text}}}\n* {{{$n} subscribers · {$text}}}"}
+chat.chats_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} chat}}\n* {{{$n} chats}}"}
+chat.chats_count_shared: {text: ".input {$n :integer}\n.match $n\none {{{$n} chat · shared}}\n* {{{$n} chats · shared}}"}
+chat.connected_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} connected}}\n* {{{$n} connected}}"}
+set.contacts_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} contact}}\n* {{{$n} contacts}}"}
+chat.preview.unread: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} new}}\n* {{{$text} · {$n} new}}"}

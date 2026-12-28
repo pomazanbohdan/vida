@@ -35,7 +35,6 @@ tab.all: {text: "全部", source: "6a7208", state: machine}
 tab.direct: {text: "私聊", source: "bc8152", state: machine}
 tab.groups: {text: "群组", source: "ae9629", state: machine}
 tab.channels: {text: "频道", source: "18e03e", state: machine}
-tab.work: {text: "工作", source: "00040b", state: machine}
 status.online: {text: "在线", source: "c3e839", state: machine}
 status.offline: {text: "离线", source: "e01fa7", state: machine}
 status.synced: {text: "已同步", source: "b2ef6a", state: machine}
@@ -277,7 +276,6 @@ set.set37.start: {text: "开始", source: "952f37", state: machine}
 set.set37.end: {text: "结束", source: "a2bb9d", state: machine}
 set.set37.exceptions: {text: "例外", source: "80b0eb", state: machine}
 set.set37.selected_contacts: {text: "指定联系人", source: "77ab31", state: machine}
-set.set37.2_contacts: {text: "2 位联系人", source: "e5da82", state: machine}
 set.set37.repeat_call: {text: "重复来电", source: "109806", state: machine}
 set.set37.second_call_within_5_minutes: {text: "5 分钟内第二次来电", source: "c31a8c", state: machine}
 set.set37.tasks_events_notes: {text: "任务、日程、笔记", source: "8b6c9e", state: machine}
@@ -311,7 +309,6 @@ chat.chl07.public_channels_your_contacts: {text: "公开频道 · 你的联系�
 chat.chl07.more: {text: "更多", source: "2c624e", state: machine}
 chat.chl07.add_by_qr_or_link: {text: "通过二维码或链接添加", source: "37a417", state: machine}
 chat.chl07.a_channel_that_search_doesn: {text: "搜索不到的频道", source: "95b48c", state: machine}
-chat.chl07.2_connected: {text: "已连接 2 个", source: "e86309", state: machine}
 chat.chl08.relays_unavailable_searching_this_device: {text: "中继不可用：仅在本设备上搜索。", source: "cfa151", state: machine}
 chat.chl09.add_directly: {text: "直接添加", source: "202539", state: machine}
 chat.chl09.scan_qr: {text: "扫描二维码", source: "fd35ed", state: machine}
@@ -319,8 +316,6 @@ chat.chl09.open_a_file_with_a: {text: "打开含二维码的文件", source: "9f
 chat.chl09.paste_link: {text: "粘贴链接", source: "035922", state: machine}
 chat.chl10.standard: {text: "默认", source: "dbee5d", state: machine}
 chat.chl10.my_folders: {text: "我的文件夹", source: "0bf04a", state: machine}
-chat.chl10.2_chats_shared: {text: "2 个聊天 · 已分享", source: "a2c433", state: machine}
-chat.chl10.2_chats: {text: "2 个聊天", source: "917cc8", state: machine}
 chat.chl10.suggested: {text: "推荐", source: "6e9893", state: machine}
 chat.chl10.unread: {text: "未读", source: "07b032", state: machine}
 chat.chl10.reorder: {text: "调整顺序", source: "33d997", state: machine}
@@ -341,7 +336,6 @@ chat.chl13.always_first: {text: "始终排在首位", source: "2859a9", state: m
 chat.chl14.read_all: {text: "全部已读", source: "d14d59", state: machine}
 chat.chl14.edit_folder: {text: "编辑文件夹", source: "ac0ef1", state: machine}
 chat.chl15.add_to_folder: {text: "添加到文件夹", source: "bfad96", state: machine}
-chat.chl16.work_public_groups_and_channels: {text: "工作 · 仅公开群组和频道", source: "287e3d", state: machine}
 chat.chl16.link: {text: "链接", source: "d05170", state: machine}
 chat.chl16.copy_link: {text: "复制链接", source: "2f84ee", state: machine}
 chat.chl16.save_qr_to_a_file: {text: "将二维码保存为文件", source: "7c4014", state: machine}
@@ -382,3 +376,18 @@ chat.chl20.selected: {text: "已选：{$n}", source: "fe2a9a", state: machine}
 chat.saved_messages: {text: "已保存", source: "c0ae8f", state: machine}
 date.yesterday: {text: "昨天", source: "1aa96b", state: machine}
 chat.chl07.you_subscribe: {text: "已订阅 · “{$q}”", source: "fb6af5", state: machine}
+chat.preview.you: {text: "你：{$text}", source: "6ebabc", state: machine}
+chat.preview.you_delivered: {text: "你：{$text} · 已送达", source: "289126", state: machine}
+chat.preview.draft: {text: "草稿：{$text}", source: "8d8b2e", state: machine}
+chat.preview.personal_you: {text: "个人 · 你：{$text}", source: "f0993c", state: machine}
+chat.preview.personal_you_delivered: {text: "个人 · 你：{$text} · 已送达", source: "902ef1", state: machine}
+chat.preview.personal_draft: {text: "个人 · 草稿：{$text}", source: "f0b424", state: machine}
+chat.preview.public_channel: {text: "公开频道 · {$text}", source: "8f0062", state: machine}
+chat.preview.followed_by: {text: "已订阅：{$text}", source: "2ebd8c", state: machine}
+chat.folder.public_only: {text: "{$text} · 仅公开群组和频道", source: "d0b6ee", state: machine}
+chat.subscribers: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 位订阅者 · {$text}}}", source: "befaa2", state: machine}
+chat.chats_count: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 个聊天}}", source: "14cc0e", state: machine}
+chat.chats_count_shared: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 个聊天 · 已分享}}", source: "267d4c", state: machine}
+chat.connected_count: {text: ".input {$n :integer}\n.match $n\n* {{已连接 {$n} 个}}", source: "5610c3", state: machine}
+set.contacts_count: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 位联系人}}", source: "95a6f4", state: machine}
+chat.preview.unread: {text: ".input {$n :integer}\n.match $n\n* {{{$text} · {$n} 条新消息}}", source: "1af68d", state: machine}

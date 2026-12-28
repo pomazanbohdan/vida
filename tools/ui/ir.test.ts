@@ -36,6 +36,10 @@ test("лічильник дістає ключ з аргументом, проп
   const named = lookup([["s", "ПРОСТІР «{$name}»"], ["g", "Привіт, {$name}"]]);
   expect(named("ПРОСТІР «МАЯК»")).toEqual({ key: "s", args: { name: "МАЯК" } });
   expect(named("Привіт, світе")).toBeUndefined();
+  const free = lookup([["y", "Ви: {$text}"], ["d", "Ви: {$text} · доставлено"], ["p", ".input {$n :integer}\n.match $n\none {{{$n} чат}}\n* {{{$n} чатів}}"]]);
+  expect(free("Ви: дякую · доставлено")).toEqual({ key: "d", args: { text: "дякую" } });
+  expect(free("Ви: дякую")).toEqual({ key: "y", args: { text: "дякую" } });
+  expect(free("5 чатів")).toEqual({ key: "p", args: { n: "5" } });
   const ir = screenIr(screen([box({ t: "Нове" }), box({ t: "Дані" }), box({ t: "•" })]), { fig: {} }, sheets, known, find);
   expect(missing([{ screen: "AAA-01", root: ir }], ["AAA"], new Set(["Дані"]))).toEqual(["AAA-01: «Нове»"]);
   expect(missing([{ screen: "AAA-01", root: ir }], [], new Set())).toEqual([]);

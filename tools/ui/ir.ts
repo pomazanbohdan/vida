@@ -87,17 +87,20 @@ export type Message = { key: string; args?: Record<string, string> };
 /** Напис → ключ: точний рядок, інакше шаблон із {$аргументом} мови макета. */
 export function lookup(messages: [key: string, text: string][]): (text: string) => Message | undefined {
   const exact = new Map(messages.map(([k, t]) => [t, k]));
+  // {$n} — число, {$text} — вміст людини; інші аргументи лише в лапках «…», інакше шаблон ловив би будь-що
+  const ARG: Record<string, string> = { n: "(\\d+(?: \\d{3})*)", text: "(.+?)" };
   const patterns = messages
-    // назва в лапках: без них шаблон ловив би будь-який напис
-    .filter(([, t]) => !t.startsWith(".") && t.includes("{$") && !/(?<!«)\{\$(?!n\})/.test(t))
+    // у множині кожен варіант — окремий шаблон
+    .flatMap(([key, t]) => (t.startsWith(".") ? [...t.matchAll(/^\S+ \{\{(.*)\}\}$/gm)].map((m): [string, string] => [key, m[1] ?? ""]) : [[key, t] as [string, string]]))
+    .filter(([, t]) => t.includes("{$") && !/(?<!«)\{\$(?!n\}|text\})/.test(t))
     .map(([key, t]) => {
       const names: string[] = [];
-      const source = t
-        .split(/\{\$([\w-]+)\}/)
-        .map((part, i) => (i % 2 ? (names.push(part), part === "n" ? "(\\d+)" : "([^«»]+)") : RegExp.escape(part)))
-        .join("");
-      return { key, names, re: new RegExp(`^${source}$`) };
-    });
+      const parts = t.split(/\{\$([\w-]+)\}/);
+      const source = parts.map((part, i) => (i % 2 ? (names.push(part), ARG[part] ?? "([^«»]+)") : RegExp.escape(part))).join("");
+      return { key, names, re: new RegExp(`^${source}$`), fixed: parts.filter((_, i) => !(i % 2)).join("").length };
+    })
+    // спершу довший незмінний текст: «… · доставлено» точніший за «Ви: {$text}»
+    .sort((a, b) => b.fixed - a.fixed);
   return (text) => {
     const key = exact.get(text);
     if (key) return { key };
