@@ -898,3 +898,108 @@ con.valid_7_days_once: {text: "7 天内有效，仅限一次", source: "682ab5",
 con.via_contact: {text: "通过联系人“{$name}” · {$text}", source: "aa0e05", state: machine}
 con.send_invite_to: {text: "发送邀请 · {$text}", source: "2edf9f", state: machine}
 con.record_deleted: {text: "通讯录中的记录“{$name}”已删除。名片仍保留在 VIDA 中。", source: "fedd6e", state: machine}
+act.emoji_frequent: {text: "常用", source: "0a199c", state: machine}
+act.emoji_smileys: {text: "表情", source: "e18b12", state: machine}
+act.emoji_symbols: {text: "符号", source: "22ad66", state: machine}
+act.pinned_message: {text: "已置顶：{$text}", source: "3f24e5", state: machine}
+act.task_in_progress: {text: "{$text} · 进行中", source: "8c0183", state: machine}
+act.editing: {text: "正在编辑：{$text}", source: "e60b4d", state: machine}
+act.search_chat_or_person: {text: "聊天或联系人", source: "2a7293", state: machine}
+act.pin_for: {text: "置顶时长", source: "8c731d", state: machine}
+act.pin_24_hours: {text: "24 小时", source: "cb4780", state: machine}
+act.remind_today_at: {text: "今天 {$time}", source: "634953", state: machine}
+act.remind_tomorrow_at: {text: "明天 {$time}", source: "871310", state: machine}
+act.remind_next_week: {text: "下周", source: "5a2076", state: machine}
+act.remind_custom: {text: "添加自定义时间", source: "118d05", state: machine}
+act.delete_copies_note: {text: "已导出或尚未同步的副本无法删除。", source: "b41d9e", state: machine}
+act.delete_for_me: {text: "仅为我删除", source: "7eeed6", state: machine}
+apr.confirmation: {text: "确认", source: "3424ed", state: machine}
+apr.separate_per_process: {text: "每个流程单独设置", source: "5be28e", state: machine}
+apr.two_of_three: {text: "三选二", source: "c39832", state: machine}
+apr.automatic_rights_checked: {text: "自动，检查权限", source: "68d08c", state: machine}
+apr.awaiting_approval: {text: "等待批准", source: "d0a0d8", state: machine}
+apr.request_revision: {text: "{$text} · 第 {$n} 版", source: "d59a63", state: machine}
+apr.one_more_vote_needed: {text: "还需要一票", source: "7680d2", state: machine}
+apr.saved_and_sent: {text: "已保存并发送", source: "e1109a", state: machine}
+apr.not_approval_yet: {text: "这还不是批准", source: "863ef9", state: machine}
+apr.votes_heading: {text: "投票", source: "b66c4b", state: machine}
+apr.votes_progress: {text: "{$n} / 2 票（所需）", source: "1f5acb", state: machine}
+apr.your_decision: {text: "你的决定", source: "a2bb6a", state: machine}
+apr.exact_revision: {text: "正是此版本", source: "38be67", state: machine}
+apr.approve: {text: "批准", source: "7b2c7f", state: machine}
+apr.rejected: {text: "已拒绝", source: "27eeb7", state: machine}
+apr.reason: {text: "原因", source: "f219cc", state: machine}
+apr.create_new_revision: {text: "创建新版本", source: "f103e9", state: machine}
+apr.new_votes_needed: {text: "需要重新投票", source: "e88fbd", state: machine}
+apr.revision_replaced: {text: "第 {$n} 版取代了第 1 版", source: "85d8d4", state: machine}
+apr.previous_votes_history: {text: "之前的投票保留在历史记录中，但不适用于新版本。", source: "3b9f9d", state: machine}
+apr.view_revision: {text: "查看第 {$n} 版", source: "4b9ce2", state: machine}
+apr.not_booked_yet: {text: "尚未预订", source: "4bb1cd", state: machine}
+apr.booking_hall_date: {text: "{$text} · 6月14日", source: "32adde", state: machine}
+apr.request_saved_on_device: {text: "请求已保存在设备上。只有在负责方回复后才会预订。", source: "0f68eb", state: machine}
+apr.decision_states: {text: "决定状态", source: "dab1b7", state: machine}
+apr.another_person_decides: {text: "由他人决定", source: "af1f69", state: machine}
+apr.approved: {text: "已批准", source: "41b81e", state: machine}
+apr.decision_made: {text: "决定已通过", source: "6715bf", state: machine}
+apr.reason_shown_if_any: {text: "如有原因则显示", source: "339aa1", state: machine}
+apr.cancelled: {text: "已取消", source: "f840ac", state: machine}
+apr.all_votes_collected: {text: "所需票数已全部集齐", source: "9980f0", state: machine}
+apr.approval_in_effect: {text: "批准已生效", source: "196f29", state: machine}
+apr.one_responsible_party: {text: "一个负责方", source: "b20aaf", state: machine}
+apr.awaiting_responsible_party: {text: "等待负责方", source: "8e6a5f", state: machine}
+apr.may_take_while_offline: {text: "负责方离线期间可能需要等待", source: "344597", state: machine}
+apr.request_withdrawn: {text: "申请已撤回", source: "e06ae0", state: machine}
+chn.public_channel_subscribers: {text: ".input {$n :integer}\n.match $n\n* {{公开频道 · {$n} 位订阅者}}", source: "ae36c3", state: machine}
+chn.today_at: {text: "今天 {$time}", source: "9f960f", state: machine}
+chn.comments_count: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 条评论}}", source: "6475c9", state: machine}
+chn.share_channel: {text: "分享频道", source: "3451c6", state: machine}
+chn.public_channel_subscribers_key: {text: ".input {$n :integer}\n.match $n\n* {{公开频道 · {$n} 位订阅者 · {$text}}}", source: "6373bb", state: machine}
+chn.subscribers_see_profile_name: {text: "订阅者会看到你的身份名称。", source: "734092", state: machine}
+chn.subscribe_as: {text: "订阅身份", source: "7c2421", state: machine}
+chn.subscribe: {text: "订阅", source: "d6981f", state: machine}
+chn.discussion_linked_chat: {text: "讨论 · 关联聊天", source: "f558f9", state: machine}
+chn.task_in_progress: {text: "{$text} · 进行中", source: "8c0183", state: machine}
+chn.channel_forum: {text: "频道论坛", source: "a9a234", state: machine}
+chn.sections_heading: {text: "版块", source: "295da7", state: machine}
+chn.section_meta_time: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 个话题 · 64 篇帖子 · 最新：{$text}，{$time}}}", source: "a0fea7", state: machine}
+chn.section_meta_yesterday: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 个话题 · 31 篇帖子 · 最新：{$text}，昨天}}", source: "a72791", state: machine}
+chn.section_meta_monday: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 个话题 · 9 篇帖子 · 最新：{$text}，周一}}", source: "a57696", state: machine}
+chn.subscribers_count: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 位订阅者}}", source: "f87cfe", state: machine}
+chn.block_channel: {text: "屏蔽频道", source: "90a1ba", state: machine}
+chn.unsubscribe: {text: "取消订阅", source: "834cc0", state: machine}
+chn.received_link_qr_no_revoke: {text: "通过链接或二维码收到的内容无法撤回。", source: "20451a", state: machine}
+chn.create_post: {text: "创建帖子", source: "a7cb26", state: machine}
+chn.new_post: {text: "新建帖子", source: "aee74b", state: machine}
+chn.post_text: {text: "帖子正文", source: "582c91", state: machine}
+chn.publish: {text: "发布", source: "565640", state: machine}
+chn.scheduled: {text: "定时发布", source: "1cd1bd", state: machine}
+chn.tomorrow_at: {text: "明天 {$time}", source: "871310", state: machine}
+chn.june14_at: {text: "6月14日 {$time}", source: "7d3adf", state: machine}
+chn.statistics: {text: "统计", source: "2086b2", state: machine}
+chn.for_7_days: {text: "近 7 天", source: "83c77a", state: machine}
+chn.reactions_count: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 个表情回应}}", source: "db5e71", state: machine}
+chn.type_and_relays: {text: "类型和中继", source: "d3817b", state: machine}
+chn.subscribers_heading: {text: "订阅者", source: "6f13df", state: machine}
+chn.sign_posts: {text: "帖子署名", source: "274ad7", state: machine}
+chn.delete_channel: {text: "删除频道", source: "adb384", state: machine}
+chn.channel_admin: {text: "频道管理员", source: "5c1982", state: machine}
+chn.perm_publish_posts: {text: "发布帖子", source: "222c28", state: machine}
+chn.perm_edit_others_posts: {text: "编辑他人的帖子", source: "00587d", state: machine}
+chn.perm_delete_posts: {text: "删除帖子", source: "e9bd6a", state: machine}
+chn.perm_edit_channel_profile: {text: "修改频道资料", source: "92ac3d", state: machine}
+chn.perm_invite_subscribers: {text: "邀请订阅者", source: "6ccbc4", state: machine}
+chn.post_comments: {text: "帖子评论", source: "474f45", state: machine}
+chn.no_discussion: {text: "无讨论", source: "95a3e0", state: machine}
+chn.since_june_2: {text: "自 6 月 2 日起", source: "11a60f", state: machine}
+chn.since_june_5: {text: "自 6 月 5 日起", source: "860997", state: machine}
+chn.add_subscriber: {text: "添加订阅者", source: "47e9da", state: machine}
+chn.channel_relays: {text: "频道中继", source: "0ec8cd", state: machine}
+chn.subscribers_receive_relay_list: {text: "订阅者会连同链接一起收到名单。", source: "9dc105", state: machine}
+chn.address_created_from_key: {text: "{$text} · 由密钥创建", source: "65db45", state: machine}
+chn.community_public_channel: {text: "{$text} · 公开频道", source: "77a641", state: machine}
+chn.when_to_publish: {text: "何时发布", source: "517c37", state: machine}
+chn.published_when_admin_online: {text: "管理员设备联网后才会发布。", source: "3e9ff7", state: machine}
+chn.search_result_today: {text: "{$text} · 今天 {$time}", source: "448e6d", state: machine}
+chn.search_result_yesterday: {text: "{$text} · 昨天 {$time}", source: "632368", state: machine}
+chn.your_public_channel: {text: "公开频道 · 你的频道", source: "b12830", state: machine}
+chn.named_your_channel: {text: "“{$name}”公告 · 你的频道", source: "296008", state: machine}

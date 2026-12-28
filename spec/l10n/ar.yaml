@@ -898,3 +898,108 @@ con.valid_7_days_once: {text: "صالح لمدة 7 أيام، لمرة واحد�
 con.via_contact: {text: "عبر جهة الاتصال «{$name}» · {$text}", source: "aa0e05", state: machine}
 con.send_invite_to: {text: "إرسال دعوة · {$text}", source: "2edf9f", state: machine}
 con.record_deleted: {text: "تم حذف السجل «{$name}» من دفتر العناوين. تبقى البطاقة في VIDA.", source: "fedd6e", state: machine}
+act.emoji_frequent: {text: "الأكثر استخدامًا", source: "0a199c", state: machine}
+act.emoji_smileys: {text: "الوجوه التعبيرية", source: "e18b12", state: machine}
+act.emoji_symbols: {text: "الرموز", source: "22ad66", state: machine}
+act.pinned_message: {text: "مثبّت: {$text}", source: "3f24e5", state: machine}
+act.task_in_progress: {text: "{$text} · قيد التنفيذ", source: "8c0183", state: machine}
+act.editing: {text: "تعديل: {$text}", source: "e60b4d", state: machine}
+act.search_chat_or_person: {text: "دردشة أو شخص", source: "2a7293", state: machine}
+act.pin_for: {text: "تثبيت لمدة", source: "8c731d", state: machine}
+act.pin_24_hours: {text: "24 ساعة", source: "cb4780", state: machine}
+act.remind_today_at: {text: "اليوم، {$time}", source: "634953", state: machine}
+act.remind_tomorrow_at: {text: "غدًا، {$time}", source: "871310", state: machine}
+act.remind_next_week: {text: "الأسبوع القادم", source: "5a2076", state: machine}
+act.remind_custom: {text: "إضافة وقت مخصص", source: "118d05", state: machine}
+act.delete_copies_note: {text: "لا يمكن محو النسخ التي سبق تصديرها أو التي لم تتم مزامنتها بعد.", source: "b41d9e", state: machine}
+act.delete_for_me: {text: "حذف لديّ", source: "7eeed6", state: machine}
+apr.confirmation: {text: "التأكيد", source: "3424ed", state: machine}
+apr.separate_per_process: {text: "بشكل منفصل لكل عملية", source: "5be28e", state: machine}
+apr.two_of_three: {text: "اثنان من ثلاثة", source: "c39832", state: machine}
+apr.automatic_rights_checked: {text: "تلقائيًا مع التحقق من الصلاحيات", source: "68d08c", state: machine}
+apr.awaiting_approval: {text: "بانتظار الموافقة", source: "d0a0d8", state: machine}
+apr.request_revision: {text: "{$text} · النسخة {$n}", source: "d59a63", state: machine}
+apr.one_more_vote_needed: {text: "يلزم صوت واحد إضافي", source: "7680d2", state: machine}
+apr.saved_and_sent: {text: "تم الحفظ والإرسال", source: "e1109a", state: machine}
+apr.not_approval_yet: {text: "هذه ليست موافقة بعد", source: "863ef9", state: machine}
+apr.votes_heading: {text: "الأصوات", source: "b66c4b", state: machine}
+apr.votes_progress: {text: "{$n} من أصل صوتين مطلوبين", source: "1f5acb", state: machine}
+apr.your_decision: {text: "قرارك", source: "a2bb6a", state: machine}
+apr.exact_revision: {text: "هذه النسخة بالتحديد", source: "38be67", state: machine}
+apr.approve: {text: "موافقة", source: "7b2c7f", state: machine}
+apr.rejected: {text: "مرفوض", source: "27eeb7", state: machine}
+apr.reason: {text: "السبب", source: "f219cc", state: machine}
+apr.create_new_revision: {text: "إنشاء نسخة جديدة", source: "f103e9", state: machine}
+apr.new_votes_needed: {text: "أصوات جديدة مطلوبة", source: "e88fbd", state: machine}
+apr.revision_replaced: {text: "النسخة {$n} حلت محل النسخة 1", source: "85d8d4", state: machine}
+apr.previous_votes_history: {text: "تُحفظ الأصوات السابقة في السجل، لكنها لا تسري على النسخة الجديدة.", source: "3b9f9d", state: machine}
+apr.view_revision: {text: "عرض النسخة {$n}", source: "4b9ce2", state: machine}
+apr.not_booked_yet: {text: "لم يُحجز بعد", source: "4bb1cd", state: machine}
+apr.booking_hall_date: {text: "{$text} · 14 يونيو", source: "32adde", state: machine}
+apr.request_saved_on_device: {text: "حُفظ الطلب على الجهاز. لن يتم الحجز إلا بعد رد الجهة المسؤولة.", source: "0f68eb", state: machine}
+apr.decision_states: {text: "حالات القرار", source: "dab1b7", state: machine}
+apr.another_person_decides: {text: "يقرر شخص آخر", source: "af1f69", state: machine}
+apr.approved: {text: "مقبول", source: "41b81e", state: machine}
+apr.decision_made: {text: "تم اتخاذ القرار", source: "6715bf", state: machine}
+apr.reason_shown_if_any: {text: "يظهر السبب إن وُجد", source: "339aa1", state: machine}
+apr.cancelled: {text: "ملغى", source: "f840ac", state: machine}
+apr.all_votes_collected: {text: "تم جمع جميع الأصوات المطلوبة", source: "9980f0", state: machine}
+apr.approval_in_effect: {text: "الموافقة سارية", source: "196f29", state: machine}
+apr.one_responsible_party: {text: "جهة مسؤولة واحدة", source: "b20aaf", state: machine}
+apr.awaiting_responsible_party: {text: "بانتظار الجهة المسؤولة", source: "8e6a5f", state: machine}
+apr.may_take_while_offline: {text: "قد يستغرق الأمر طالما أن الجهة المسؤولة غير متصلة", source: "344597", state: machine}
+apr.request_withdrawn: {text: "تم سحب الطلب", source: "e06ae0", state: machine}
+chn.public_channel_subscribers: {text: ".input {$n :integer}\n.match $n\nzero {{قناة عامة · {$n} مشترك}}\none {{قناة عامة · مشترك واحد}}\ntwo {{قناة عامة · مشتركان}}\nfew {{قناة عامة · {$n} مشتركين}}\nmany {{قناة عامة · {$n} مشتركًا}}\n* {{قناة عامة · {$n} مشترك}}", source: "ae36c3", state: machine}
+chn.today_at: {text: "اليوم، {$time}", source: "9f960f", state: machine}
+chn.comments_count: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} تعليق}}\none {{تعليق واحد}}\ntwo {{تعليقان}}\nfew {{{$n} تعليقات}}\nmany {{{$n} تعليقًا}}\n* {{{$n} تعليق}}", source: "6475c9", state: machine}
+chn.share_channel: {text: "مشاركة القناة", source: "3451c6", state: machine}
+chn.public_channel_subscribers_key: {text: ".input {$n :integer}\n.match $n\nzero {{قناة عامة · {$n} مشترك · {$text}}}\none {{قناة عامة · مشترك واحد · {$text}}}\ntwo {{قناة عامة · مشتركان · {$text}}}\nfew {{قناة عامة · {$n} مشتركين · {$text}}}\nmany {{قناة عامة · {$n} مشتركًا · {$text}}}\n* {{قناة عامة · {$n} مشترك · {$text}}}", source: "6373bb", state: machine}
+chn.subscribers_see_profile_name: {text: "سيرى المشتركون اسم ملفك الشخصي.", source: "734092", state: machine}
+chn.subscribe_as: {text: "الاشتراك باسم", source: "7c2421", state: machine}
+chn.subscribe: {text: "اشتراك", source: "d6981f", state: machine}
+chn.discussion_linked_chat: {text: "النقاش · دردشة مرتبطة", source: "f558f9", state: machine}
+chn.task_in_progress: {text: "{$text} · قيد التنفيذ", source: "8c0183", state: machine}
+chn.channel_forum: {text: "منتدى القناة", source: "a9a234", state: machine}
+chn.sections_heading: {text: "الأقسام", source: "295da7", state: machine}
+chn.section_meta_time: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} موضوع · 64 منشورًا · الأحدث: {$text}، {$time}}}\none {{موضوع واحد · 64 منشورًا · الأحدث: {$text}، {$time}}}\ntwo {{موضوعان · 64 منشورًا · الأحدث: {$text}، {$time}}}\nfew {{{$n} مواضيع · 64 منشورًا · الأحدث: {$text}، {$time}}}\nmany {{{$n} موضوعًا · 64 منشورًا · الأحدث: {$text}، {$time}}}\n* {{{$n} موضوع · 64 منشورًا · الأحدث: {$text}، {$time}}}", source: "a0fea7", state: machine}
+chn.section_meta_yesterday: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} موضوع · 31 منشورًا · الأحدث: {$text}، أمس}}\none {{موضوع واحد · 31 منشورًا · الأحدث: {$text}، أمس}}\ntwo {{موضوعان · 31 منشورًا · الأحدث: {$text}، أمس}}\nfew {{{$n} مواضيع · 31 منشورًا · الأحدث: {$text}، أمس}}\nmany {{{$n} موضوعًا · 31 منشورًا · الأحدث: {$text}، أمس}}\n* {{{$n} موضوع · 31 منشورًا · الأحدث: {$text}، أمس}}", source: "a72791", state: machine}
+chn.section_meta_monday: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} موضوع · 9 منشورات · الأحدث: {$text}، الاثنين}}\none {{موضوع واحد · 9 منشورات · الأحدث: {$text}، الاثنين}}\ntwo {{موضوعان · 9 منشورات · الأحدث: {$text}، الاثنين}}\nfew {{{$n} مواضيع · 9 منشورات · الأحدث: {$text}، الاثنين}}\nmany {{{$n} موضوعًا · 9 منشورات · الأحدث: {$text}، الاثنين}}\n* {{{$n} موضوع · 9 منشورات · الأحدث: {$text}، الاثنين}}", source: "a57696", state: machine}
+chn.subscribers_count: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} مشترك}}\none {{مشترك واحد}}\ntwo {{مشتركان}}\nfew {{{$n} مشتركين}}\nmany {{{$n} مشتركًا}}\n* {{{$n} مشترك}}", source: "f87cfe", state: machine}
+chn.block_channel: {text: "حظر القناة", source: "90a1ba", state: machine}
+chn.unsubscribe: {text: "إلغاء الاشتراك", source: "834cc0", state: machine}
+chn.received_link_qr_no_revoke: {text: "لا يمكن سحب ما تم استلامه عبر رابط أو رمز QR.", source: "20451a", state: machine}
+chn.create_post: {text: "إنشاء منشور", source: "a7cb26", state: machine}
+chn.new_post: {text: "منشور جديد", source: "aee74b", state: machine}
+chn.post_text: {text: "نص المنشور", source: "582c91", state: machine}
+chn.publish: {text: "نشر", source: "565640", state: machine}
+chn.scheduled: {text: "المجدولة", source: "1cd1bd", state: machine}
+chn.tomorrow_at: {text: "غدًا، {$time}", source: "871310", state: machine}
+chn.june14_at: {text: "14 يونيو، {$time}", source: "7d3adf", state: machine}
+chn.statistics: {text: "الإحصاءات", source: "2086b2", state: machine}
+chn.for_7_days: {text: "خلال 7 أيام", source: "83c77a", state: machine}
+chn.reactions_count: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} تفاعل}}\none {{تفاعل واحد}}\ntwo {{تفاعلان}}\nfew {{{$n} تفاعلات}}\nmany {{{$n} تفاعلًا}}\n* {{{$n} تفاعل}}", source: "db5e71", state: machine}
+chn.type_and_relays: {text: "النوع والمُرحِّلات", source: "d3817b", state: machine}
+chn.subscribers_heading: {text: "المشتركون", source: "6f13df", state: machine}
+chn.sign_posts: {text: "توقيع المنشورات", source: "274ad7", state: machine}
+chn.delete_channel: {text: "حذف القناة", source: "adb384", state: machine}
+chn.channel_admin: {text: "مشرف القناة", source: "5c1982", state: machine}
+chn.perm_publish_posts: {text: "نشر المنشورات", source: "222c28", state: machine}
+chn.perm_edit_others_posts: {text: "تعديل منشورات الآخرين", source: "00587d", state: machine}
+chn.perm_delete_posts: {text: "حذف المنشورات", source: "e9bd6a", state: machine}
+chn.perm_edit_channel_profile: {text: "تعديل ملف القناة", source: "92ac3d", state: machine}
+chn.perm_invite_subscribers: {text: "دعوة المشتركين", source: "6ccbc4", state: machine}
+chn.post_comments: {text: "التعليقات على المنشورات", source: "474f45", state: machine}
+chn.no_discussion: {text: "بلا نقاش", source: "95a3e0", state: machine}
+chn.since_june_2: {text: "منذ 2 يونيو", source: "11a60f", state: machine}
+chn.since_june_5: {text: "منذ 5 يونيو", source: "860997", state: machine}
+chn.add_subscriber: {text: "إضافة مشترك", source: "47e9da", state: machine}
+chn.channel_relays: {text: "مُرحِّلات القناة", source: "0ec8cd", state: machine}
+chn.subscribers_receive_relay_list: {text: "يتلقى المشتركون القائمة مع الرابط.", source: "9dc105", state: machine}
+chn.address_created_from_key: {text: "{$text} · أُنشئت من مفتاح", source: "65db45", state: machine}
+chn.community_public_channel: {text: "{$text} · قناة عامة", source: "77a641", state: machine}
+chn.when_to_publish: {text: "متى يتم النشر", source: "517c37", state: machine}
+chn.published_when_admin_online: {text: "يُنشر المنشور عندما يتصل جهاز الإدارة بالشبكة.", source: "3e9ff7", state: machine}
+chn.search_result_today: {text: "{$text} · اليوم، {$time}", source: "448e6d", state: machine}
+chn.search_result_yesterday: {text: "{$text} · أمس، {$time}", source: "632368", state: machine}
+chn.your_public_channel: {text: "قناة عامة · قناتك", source: "b12830", state: machine}
+chn.named_your_channel: {text: "إعلانات «{$name}» · قناتك", source: "296008", state: machine}

@@ -898,3 +898,108 @@ con.valid_7_days_once: {text: "Valid for 7 days, one time"}
 con.via_contact: {text: "via contact “{$name}” · {$text}", screens: [CON]}
 con.send_invite_to: {text: "Send invitation · {$text}", screens: [CON]}
 con.record_deleted: {text: "The entry “{$name}” was deleted from the address book. The card stays in VIDA."}
+act.emoji_frequent: {text: "Frequent"}
+act.emoji_smileys: {text: "Smileys"}
+act.emoji_symbols: {text: "Symbols"}
+act.pinned_message: {text: "Pinned: {$text}", screens: [ACT]}
+act.task_in_progress: {text: "{$text} · In progress", screens: [ACT]}
+act.editing: {text: "Editing: {$text}", screens: [ACT]}
+act.search_chat_or_person: {text: "Chat or person"}
+act.pin_for: {text: "Pin for"}
+act.pin_24_hours: {text: "24 hours"}
+act.remind_today_at: {text: "Today, {$time}"}
+act.remind_tomorrow_at: {text: "Tomorrow, {$time}"}
+act.remind_next_week: {text: "Next week"}
+act.remind_custom: {text: "Add custom time"}
+act.delete_copies_note: {text: "Copies that were already exported or not yet synced cannot be erased."}
+act.delete_for_me: {text: "Delete for me"}
+apr.confirmation: {text: "Confirmation"}
+apr.separate_per_process: {text: "Separately for each process"}
+apr.two_of_three: {text: "Two of three"}
+apr.automatic_rights_checked: {text: "Automatically, rights are checked"}
+apr.awaiting_approval: {text: "Awaiting approval"}
+apr.request_revision: {text: "{$text} · revision {$n}", screens: [APR]}
+apr.one_more_vote_needed: {text: "One more vote needed"}
+apr.saved_and_sent: {text: "Saved and sent"}
+apr.not_approval_yet: {text: "This is not an approval yet"}
+apr.votes_heading: {text: "Votes"}
+apr.votes_progress: {text: "{$n} of 2 required"}
+apr.your_decision: {text: "Your decision"}
+apr.exact_revision: {text: "This exact revision"}
+apr.approve: {text: "Approve"}
+apr.rejected: {text: "Rejected"}
+apr.reason: {text: "Reason"}
+apr.create_new_revision: {text: "Create new revision"}
+apr.new_votes_needed: {text: "New votes needed"}
+apr.revision_replaced: {text: "Revision {$n} replaced 1"}
+apr.previous_votes_history: {text: "Previous votes are kept in history, but they don't apply to the new revision."}
+apr.view_revision: {text: "View revision {$n}"}
+apr.not_booked_yet: {text: "Not booked yet"}
+apr.booking_hall_date: {text: "{$text} · June 14", screens: [APR]}
+apr.request_saved_on_device: {text: "The request is saved on the device. A booking will be made only after the responsible party replies."}
+apr.decision_states: {text: "Decision states"}
+apr.another_person_decides: {text: "Another person decides"}
+apr.approved: {text: "Approved"}
+apr.decision_made: {text: "Decision made"}
+apr.reason_shown_if_any: {text: "Reason shown if any"}
+apr.cancelled: {text: "Canceled"}
+apr.all_votes_collected: {text: "All required votes collected"}
+apr.approval_in_effect: {text: "Approval is in effect"}
+apr.one_responsible_party: {text: "One responsible party"}
+apr.awaiting_responsible_party: {text: "Waiting for the responsible party"}
+apr.may_take_while_offline: {text: "May take a while if the responsible party is offline"}
+apr.request_withdrawn: {text: "Request withdrawn"}
+chn.public_channel_subscribers: {text: ".input {$n :integer}\n.match $n\none {{Public channel · {$n} subscriber}}\n* {{Public channel · {$n} subscribers}}"}
+chn.today_at: {text: "today, {$time}"}
+chn.comments_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} comment}}\n* {{{$n} comments}}"}
+chn.share_channel: {text: "Share channel"}
+chn.public_channel_subscribers_key: {text: ".input {$n :integer}\n.match $n\none {{Public channel · {$n} subscriber · {$text}}}\n* {{Public channel · {$n} subscribers · {$text}}}", screens: [CHN]}
+chn.subscribers_see_profile_name: {text: "Subscribers will see your profile name."}
+chn.subscribe_as: {text: "Subscribe as"}
+chn.subscribe: {text: "Subscribe"}
+chn.discussion_linked_chat: {text: "Discussion · linked chat"}
+chn.task_in_progress: {text: "{$text} · In progress", screens: [CHN]}
+chn.channel_forum: {text: "Channel forum"}
+chn.sections_heading: {text: "SECTIONS"}
+chn.section_meta_time: {text: ".input {$n :integer}\n.match $n\none {{{$n} topic · 64 posts · last: {$text}, {$time}}}\n* {{{$n} topics · 64 posts · last: {$text}, {$time}}}", screens: [CHN]}
+chn.section_meta_yesterday: {text: ".input {$n :integer}\n.match $n\none {{{$n} topic · 31 posts · last: {$text}, yesterday}}\n* {{{$n} topics · 31 posts · last: {$text}, yesterday}}", screens: [CHN]}
+chn.section_meta_monday: {text: ".input {$n :integer}\n.match $n\none {{{$n} topic · 9 posts · last: {$text}, Mon}}\n* {{{$n} topics · 9 posts · last: {$text}, Mon}}", screens: [CHN]}
+chn.subscribers_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} subscriber}}\n* {{{$n} subscribers}}"}
+chn.block_channel: {text: "Block channel"}
+chn.unsubscribe: {text: "Unsubscribe"}
+chn.received_link_qr_no_revoke: {text: "What was received via a link or QR cannot be revoked."}
+chn.create_post: {text: "Create post"}
+chn.new_post: {text: "New post"}
+chn.post_text: {text: "Post text"}
+chn.publish: {text: "Publish"}
+chn.scheduled: {text: "Scheduled"}
+chn.tomorrow_at: {text: "Tomorrow, {$time}"}
+chn.june14_at: {text: "June 14, {$time}"}
+chn.statistics: {text: "Statistics"}
+chn.for_7_days: {text: "Over 7 days"}
+chn.reactions_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} reaction}}\n* {{{$n} reactions}}"}
+chn.type_and_relays: {text: "Type and relays"}
+chn.subscribers_heading: {text: "Subscribers"}
+chn.sign_posts: {text: "Sign posts"}
+chn.delete_channel: {text: "Delete channel"}
+chn.channel_admin: {text: "Channel admin"}
+chn.perm_publish_posts: {text: "Publish posts"}
+chn.perm_edit_others_posts: {text: "Edit others' posts"}
+chn.perm_delete_posts: {text: "Delete posts"}
+chn.perm_edit_channel_profile: {text: "Edit channel profile"}
+chn.perm_invite_subscribers: {text: "Invite subscribers"}
+chn.post_comments: {text: "Comments on posts"}
+chn.no_discussion: {text: "No discussion"}
+chn.since_june_2: {text: "Since June 2"}
+chn.since_june_5: {text: "Since June 5"}
+chn.add_subscriber: {text: "Add subscriber"}
+chn.channel_relays: {text: "Channel relays"}
+chn.subscribers_receive_relay_list: {text: "Subscribers receive the list along with the link."}
+chn.address_created_from_key: {text: "{$text} · created from a key", screens: [CHN]}
+chn.community_public_channel: {text: "{$text} · Public channel", screens: [CHN]}
+chn.when_to_publish: {text: "When to publish"}
+chn.published_when_admin_online: {text: "It will be published when the admin's device is online."}
+chn.search_result_today: {text: "{$text} · today, {$time}", screens: [CHN]}
+chn.search_result_yesterday: {text: "{$text} · yesterday, {$time}", screens: [CHN]}
+chn.your_public_channel: {text: "Public channel · your channel"}
+chn.named_your_channel: {text: "“{$name}” announcements · your channel"}

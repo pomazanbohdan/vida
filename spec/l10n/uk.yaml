@@ -898,3 +898,108 @@ con.valid_7_days_once: {text: "Діє 7 днів, один раз", source: "682
 con.via_contact: {text: "через контакт «{$name}» · {$text}", source: "aa0e05", state: reviewed}
 con.send_invite_to: {text: "Надіслати запрошення · {$text}", source: "2edf9f", state: reviewed}
 con.record_deleted: {text: "Запис «{$name}» видалено в адресній книзі. Картка у VIDA лишилася.", source: "fedd6e", state: reviewed}
+act.emoji_frequent: {text: "Часті", source: "0a199c", state: reviewed}
+act.emoji_smileys: {text: "Смайли", source: "e18b12", state: reviewed}
+act.emoji_symbols: {text: "Символи", source: "22ad66", state: reviewed}
+act.pinned_message: {text: "Закріплено: {$text}", source: "3f24e5", state: reviewed}
+act.task_in_progress: {text: "{$text} · У роботі", source: "8c0183", state: reviewed}
+act.editing: {text: "Редагування: {$text}", source: "e60b4d", state: reviewed}
+act.search_chat_or_person: {text: "Чат або людина", source: "2a7293", state: reviewed}
+act.pin_for: {text: "Закріпити на", source: "8c731d", state: reviewed}
+act.pin_24_hours: {text: "24 години", source: "cb4780", state: reviewed}
+act.remind_today_at: {text: "Сьогодні, {$time}", source: "634953", state: reviewed}
+act.remind_tomorrow_at: {text: "Завтра, {$time}", source: "871310", state: reviewed}
+act.remind_next_week: {text: "Наступного тижня", source: "5a2076", state: reviewed}
+act.remind_custom: {text: "Додати власне", source: "118d05", state: reviewed}
+act.delete_copies_note: {text: "Копії, які вже експортували або не синхронізували, стерти не можна.", source: "b41d9e", state: reviewed}
+act.delete_for_me: {text: "Видалити в себе", source: "7eeed6", state: reviewed}
+apr.confirmation: {text: "Підтвердження", source: "3424ed", state: reviewed}
+apr.separate_per_process: {text: "Окремо для кожного процесу", source: "5be28e", state: reviewed}
+apr.two_of_three: {text: "Два з трьох", source: "c39832", state: reviewed}
+apr.automatic_rights_checked: {text: "Автоматично, права перевіряються", source: "68d08c", state: reviewed}
+apr.awaiting_approval: {text: "Очікує схвалення", source: "d0a0d8", state: reviewed}
+apr.request_revision: {text: "{$text} · редакція {$n}", source: "d59a63", state: reviewed}
+apr.one_more_vote_needed: {text: "Потрібен ще один голос", source: "7680d2", state: reviewed}
+apr.saved_and_sent: {text: "Збережено й передано", source: "e1109a", state: reviewed}
+apr.not_approval_yet: {text: "Це ще не погодження", source: "863ef9", state: reviewed}
+apr.votes_heading: {text: "Голоси", source: "b66c4b", state: reviewed}
+apr.votes_progress: {text: "{$n} із 2 потрібних", source: "1f5acb", state: reviewed}
+apr.your_decision: {text: "Ваше рішення", source: "a2bb6a", state: reviewed}
+apr.exact_revision: {text: "Саме ця редакція", source: "38be67", state: reviewed}
+apr.approve: {text: "Схвалити", source: "7b2c7f", state: reviewed}
+apr.rejected: {text: "Відхилено", source: "27eeb7", state: reviewed}
+apr.reason: {text: "Причина", source: "f219cc", state: reviewed}
+apr.create_new_revision: {text: "Створити нову редакцію", source: "f103e9", state: reviewed}
+apr.new_votes_needed: {text: "Потрібні нові голоси", source: "e88fbd", state: reviewed}
+apr.revision_replaced: {text: "Редакція {$n} замінила 1", source: "85d8d4", state: reviewed}
+apr.previous_votes_history: {text: "Попередні голоси збережено в історії, але вони не діють для нової редакції.", source: "3b9f9d", state: reviewed}
+apr.view_revision: {text: "Переглянути редакцію {$n}", source: "4b9ce2", state: reviewed}
+apr.not_booked_yet: {text: "Ще не заброньовано", source: "4bb1cd", state: reviewed}
+apr.booking_hall_date: {text: "{$text} · 14 червня", source: "32adde", state: reviewed}
+apr.request_saved_on_device: {text: "Запит збережено на пристрої. Бронювання буде лише після відповіді відповідальної сторони.", source: "0f68eb", state: reviewed}
+apr.decision_states: {text: "Стани рішення", source: "dab1b7", state: reviewed}
+apr.another_person_decides: {text: "Вирішує інша людина", source: "af1f69", state: reviewed}
+apr.approved: {text: "Схвалено", source: "41b81e", state: reviewed}
+apr.decision_made: {text: "Рішення ухвалено", source: "6715bf", state: reviewed}
+apr.reason_shown_if_any: {text: "Видно причину, якщо є", source: "339aa1", state: reviewed}
+apr.cancelled: {text: "Скасовано", source: "f840ac", state: reviewed}
+apr.all_votes_collected: {text: "Усі потрібні голоси зібрано", source: "9980f0", state: reviewed}
+apr.approval_in_effect: {text: "Погодження діє", source: "196f29", state: reviewed}
+apr.one_responsible_party: {text: "Одна відповідальна сторона", source: "b20aaf", state: reviewed}
+apr.awaiting_responsible_party: {text: "Очікує відповідальну сторону", source: "8e6a5f", state: reviewed}
+apr.may_take_while_offline: {text: "Може тривати, доки відповідальна сторона офлайн", source: "344597", state: reviewed}
+apr.request_withdrawn: {text: "Запит відкликано", source: "e06ae0", state: reviewed}
+chn.public_channel_subscribers: {text: ".input {$n :integer}\n.match $n\none {{Публічний канал · {$n} підписник}}\nfew {{Публічний канал · {$n} підписники}}\nmany {{Публічний канал · {$n} підписників}}\n* {{Публічний канал · {$n} підписника}}", source: "ae36c3", state: reviewed}
+chn.today_at: {text: "сьогодні, {$time}", source: "9f960f", state: reviewed}
+chn.comments_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} коментар}}\nfew {{{$n} коментарі}}\nmany {{{$n} коментарів}}\n* {{{$n} коментаря}}", source: "6475c9", state: reviewed}
+chn.share_channel: {text: "Поділитися каналом", source: "3451c6", state: reviewed}
+chn.public_channel_subscribers_key: {text: ".input {$n :integer}\n.match $n\none {{Публічний канал · {$n} підписник · {$text}}}\nfew {{Публічний канал · {$n} підписники · {$text}}}\nmany {{Публічний канал · {$n} підписників · {$text}}}\n* {{Публічний канал · {$n} підписника · {$text}}}", source: "6373bb", state: reviewed}
+chn.subscribers_see_profile_name: {text: "Підписники побачать імʼя вашого профілю.", source: "734092", state: reviewed}
+chn.subscribe_as: {text: "Підписатися як", source: "7c2421", state: reviewed}
+chn.subscribe: {text: "Підписатися", source: "d6981f", state: reviewed}
+chn.discussion_linked_chat: {text: "Обговорення · повʼязаний чат", source: "f558f9", state: reviewed}
+chn.task_in_progress: {text: "{$text} · У роботі", source: "8c0183", state: reviewed}
+chn.channel_forum: {text: "Форум каналу", source: "a9a234", state: reviewed}
+chn.sections_heading: {text: "РОЗДІЛИ", source: "295da7", state: reviewed}
+chn.section_meta_time: {text: ".input {$n :integer}\n.match $n\none {{{$n} тема · 64 дописи · останній: {$text}, {$time}}}\nfew {{{$n} теми · 64 дописи · останній: {$text}, {$time}}}\nmany {{{$n} тем · 64 дописи · останній: {$text}, {$time}}}\n* {{{$n} теми · 64 дописи · останній: {$text}, {$time}}}", source: "a0fea7", state: reviewed}
+chn.section_meta_yesterday: {text: ".input {$n :integer}\n.match $n\none {{{$n} тема · 31 допис · останній: {$text}, вчора}}\nfew {{{$n} теми · 31 допис · останній: {$text}, вчора}}\nmany {{{$n} тем · 31 допис · останній: {$text}, вчора}}\n* {{{$n} теми · 31 допис · останній: {$text}, вчора}}", source: "a72791", state: reviewed}
+chn.section_meta_monday: {text: ".input {$n :integer}\n.match $n\none {{{$n} тема · 9 дописів · останній: {$text}, пн}}\nfew {{{$n} теми · 9 дописів · останній: {$text}, пн}}\nmany {{{$n} тем · 9 дописів · останній: {$text}, пн}}\n* {{{$n} теми · 9 дописів · останній: {$text}, пн}}", source: "a57696", state: reviewed}
+chn.subscribers_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} підписник}}\nfew {{{$n} підписники}}\nmany {{{$n} підписників}}\n* {{{$n} підписника}}", source: "f87cfe", state: reviewed}
+chn.block_channel: {text: "Заблокувати канал", source: "90a1ba", state: reviewed}
+chn.unsubscribe: {text: "Відписатися", source: "834cc0", state: reviewed}
+chn.received_link_qr_no_revoke: {text: "Отримане за посиланням чи QR не відкликати.", source: "20451a", state: reviewed}
+chn.create_post: {text: "Створити допис", source: "a7cb26", state: reviewed}
+chn.new_post: {text: "Новий допис", source: "aee74b", state: reviewed}
+chn.post_text: {text: "Текст допису", source: "582c91", state: reviewed}
+chn.publish: {text: "Опублікувати", source: "565640", state: reviewed}
+chn.scheduled: {text: "Заплановані", source: "1cd1bd", state: reviewed}
+chn.tomorrow_at: {text: "Завтра, {$time}", source: "871310", state: reviewed}
+chn.june14_at: {text: "14 червня, {$time}", source: "7d3adf", state: reviewed}
+chn.statistics: {text: "Статистика", source: "2086b2", state: reviewed}
+chn.for_7_days: {text: "За 7 днів", source: "83c77a", state: reviewed}
+chn.reactions_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} реакція}}\nfew {{{$n} реакції}}\nmany {{{$n} реакцій}}\n* {{{$n} реакції}}", source: "db5e71", state: reviewed}
+chn.type_and_relays: {text: "Тип і релеї", source: "d3817b", state: reviewed}
+chn.subscribers_heading: {text: "Підписники", source: "6f13df", state: reviewed}
+chn.sign_posts: {text: "Підписувати дописи", source: "274ad7", state: reviewed}
+chn.delete_channel: {text: "Видалити канал", source: "adb384", state: reviewed}
+chn.channel_admin: {text: "Адміністратор каналу", source: "5c1982", state: reviewed}
+chn.perm_publish_posts: {text: "Публікувати дописи", source: "222c28", state: reviewed}
+chn.perm_edit_others_posts: {text: "Редагувати чужі дописи", source: "00587d", state: reviewed}
+chn.perm_delete_posts: {text: "Видаляти дописи", source: "e9bd6a", state: reviewed}
+chn.perm_edit_channel_profile: {text: "Змінювати профіль каналу", source: "92ac3d", state: reviewed}
+chn.perm_invite_subscribers: {text: "Запрошувати підписників", source: "6ccbc4", state: reviewed}
+chn.post_comments: {text: "Коментарі до дописів", source: "474f45", state: reviewed}
+chn.no_discussion: {text: "Без обговорення", source: "95a3e0", state: reviewed}
+chn.since_june_2: {text: "З 2 червня", source: "11a60f", state: reviewed}
+chn.since_june_5: {text: "З 5 червня", source: "860997", state: reviewed}
+chn.add_subscriber: {text: "Додати підписника", source: "47e9da", state: reviewed}
+chn.channel_relays: {text: "Релеї каналу", source: "0ec8cd", state: reviewed}
+chn.subscribers_receive_relay_list: {text: "Підписники отримують список разом із посиланням.", source: "9dc105", state: reviewed}
+chn.address_created_from_key: {text: "{$text} · створена з ключа", source: "65db45", state: reviewed}
+chn.community_public_channel: {text: "{$text} · Публічний канал", source: "77a641", state: reviewed}
+chn.when_to_publish: {text: "Коли опублікувати", source: "517c37", state: reviewed}
+chn.published_when_admin_online: {text: "Опублікується, коли пристрій адміністратора буде в мережі.", source: "3e9ff7", state: reviewed}
+chn.search_result_today: {text: "{$text} · сьогодні, {$time}", source: "448e6d", state: reviewed}
+chn.search_result_yesterday: {text: "{$text} · вчора, {$time}", source: "632368", state: reviewed}
+chn.your_public_channel: {text: "Публічний канал · це ваш канал", source: "b12830", state: reviewed}
+chn.named_your_channel: {text: "Оголошення «{$name}» · ваш канал", source: "296008", state: reviewed}
