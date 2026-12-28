@@ -1207,7 +1207,7 @@ data.app_launched: {text: "App launched"}
 data.log_time_version: {text: "{$time} · version 1.0"}
 data.new_entries: {text: "New entries"}
 data.identical_entries: {text: "Identical"}
-data.count_will_be_skipped: {text: "{$n} · will be skipped"}
+data.count_will_be_skipped: {text: ".input {$n :integer}\n.match $n\none {{{$n} · will be skipped}}\n* {{{$n} · will be skipped}}"}
 data.changed_entries: {text: "Changed"}
 data.heading_changed_entries: {text: "CHANGED ENTRIES"}
 data.keep_both: {text: "Keep both"}
@@ -1298,3 +1298,6 @@ file.share_file: {text: "Share file"}
 file.folders_files: {text: "Folders: Files"}
 file.my_version: {text: "My version"}
 file.file_you_time: {text: "{$file} · You · {$time}"}
+file.folder_media: {text: "“Media” folder"}
+file.folder_documents: {text: "“Documents” folder"}
+file.folder_archives: {text: "“Archives” folder"}

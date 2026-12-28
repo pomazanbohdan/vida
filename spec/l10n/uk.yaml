@@ -1207,7 +1207,7 @@ data.app_launched: {text: "Застосунок запущено", source: "6045
 data.log_time_version: {text: "{$time} · версія 1.0", source: "a464db", state: reviewed}
 data.new_entries: {text: "Нових записів", source: "7c684d", state: reviewed}
 data.identical_entries: {text: "Однакових", source: "2e4a19", state: reviewed}
-data.count_will_be_skipped: {text: "{$n} · буде пропущено", source: "84ae5e", state: reviewed}
+data.count_will_be_skipped: {text: ".input {$n :integer}\n.match $n\none {{{$n} · буде пропущено}}\nfew {{{$n} · буде пропущено}}\nmany {{{$n} · буде пропущено}}\n* {{{$n} · буде пропущено}}", source: "97f320", state: reviewed}
 data.changed_entries: {text: "Змінених", source: "cb5424", state: reviewed}
 data.heading_changed_entries: {text: "ЗМІНЕНІ ЗАПИСИ", source: "ab3133", state: reviewed}
 data.keep_both: {text: "Лишити обидва", source: "60c801", state: reviewed}
@@ -1298,3 +1298,6 @@ file.share_file: {text: "Поділитися файлом", source: "e1822d", s
 file.folders_files: {text: "Папки: Файли", source: "41d11c", state: reviewed}
 file.my_version: {text: "Моя версія", source: "5096e5", state: reviewed}
 file.file_you_time: {text: "{$file} · Ви · {$time}", source: "2f9b62", state: reviewed}
+file.folder_media: {text: "Папка «Медіа»", source: "830331", state: reviewed}
+file.folder_documents: {text: "Папка «Документи»", source: "bbb5fc", state: reviewed}
+file.folder_archives: {text: "Папка «Архіви»", source: "e99702", state: reviewed}

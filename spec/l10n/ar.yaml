@@ -1025,11 +1025,11 @@ dev.add_device_question: {text: "إضافة جهاز؟", source: "d8ba16", state
 dev.invite_opened_just_now_personal: {text: "فُتحت الدعوة للتو · شخصي، «{$name}»", source: "326af7", state: machine}
 dev.code_from_new_device: {text: "الرمز من الجهاز الجديد", source: "08dfe7", state: machine}
 dev.n_digits: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} رقم}}\none {{رقم واحد}}\ntwo {{رقمان}}\nfew {{{$n} أرقام}}\nmany {{{$n} رقمًا}}\n* {{{$n} رقم}}", source: "0d3a51", state: machine}
-dev.device_in_your_hands: {text: "هل الجهاز بين يديك؟ إذا أرسل لك شخص آخر الدعوة أو الرمز، فيُرفض.", source: "b600bf", state: machine}
+dev.device_in_your_hands: {text: "هل الجهاز بين يديك؟ إذا أرسل لك شخص آخر الدعوة أو الرمز، يجب الرفض.", source: "b600bf", state: machine}
 dev.add_device: {text: "إضافة جهاز", source: "2d2367", state: machine}
 dev.code_not_valid: {text: "الرمز غير مطابق", source: "c7439f", state: machine}
 dev.invite_forwarded_personal: {text: "أُعيد توجيه الدعوة · شخصي، «{$name}»", source: "73ae1a", state: machine}
-dev.if_asked_to_share_decline: {text: "إذا طُلب منك إرسال دعوة أو إدخال رمز شخص آخر، فيُرفض. بهذه الطريقة يُسرق الوصول.", source: "560dad", state: machine}
+dev.if_asked_to_share_decline: {text: "إذا طُلب منك إرسال دعوة أو إدخال رمز شخص آخر، يجب الرفض. بهذه الطريقة يُسرق الوصول.", source: "560dad", state: machine}
 dev.waiting_connection: {text: "بانتظار الاتصال", source: "44fabe", state: machine}
 dev.devices_not_seeing_each_other: {text: "الأجهزة لا ترى بعضها بعد", source: "36c1be", state: machine}
 dev.invite_valid_five_minutes: {text: "الدعوة صالحة لمدة 5 دقائق.", source: "ae4c8b", state: machine}
@@ -1127,7 +1127,7 @@ data.offline_still_direct: {text: "غير متصل · لا يزال مباشرً
 data.protection_not_applied_unsynced: {text: "لا تمتد الحماية إلى جهاز لم يتلقَّ الإعداد بعد.", source: "e74a0e", state: machine}
 data.enabled_or_disabled: {text: "مُشغَّل أم متوقف", source: "af52b0", state: machine}
 data.devices_chose_differently: {text: "اختارت الأجهزة خيارات مختلفة", source: "90c119", state: machine}
-data.until_you_choose_stricter: {text: "إلى أن تختار، يسري الخيار الأكثر صرامة: Tor.", source: "0eeb5b", state: machine}
+data.until_you_choose_stricter: {text: "إلى حين الاختيار، يسري الخيار الأكثر صرامة: Tor.", source: "0eeb5b", state: machine}
 data.keep_tor: {text: "الإبقاء على Tor", source: "43202c", state: machine}
 data.turn_off_tor: {text: "إيقاف Tor", source: "219bca", state: machine}
 data.only_via_tor: {text: "عبر Tor فقط", source: "6932c3", state: machine}
@@ -1207,7 +1207,7 @@ data.app_launched: {text: "تم تشغيل التطبيق", source: "604516", st
 data.log_time_version: {text: "{$time} · الإصدار 1.0", source: "a464db", state: machine}
 data.new_entries: {text: "سجلات جديدة", source: "7c684d", state: machine}
 data.identical_entries: {text: "متطابقة", source: "2e4a19", state: machine}
-data.count_will_be_skipped: {text: "{$n} · سيتم تخطيها", source: "84ae5e", state: machine}
+data.count_will_be_skipped: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} · ستُتخطى}}\none {{{$n} · سيُتخطى}}\ntwo {{{$n} · سيُتخطيان}}\nfew {{{$n} · ستُتخطى}}\nmany {{{$n} · ستُتخطى}}\n* {{{$n} · ستُتخطى}}", source: "97f320", state: machine}
 data.changed_entries: {text: "معدَّلة", source: "cb5424", state: machine}
 data.heading_changed_entries: {text: "السجلات المعدَّلة", source: "ab3133", state: machine}
 data.keep_both: {text: "الإبقاء على كليهما", source: "60c801", state: machine}
@@ -1249,7 +1249,7 @@ file.file_conflict: {text: "ملف · تعارض", source: "7f56d9", state: mach
 file.changes_differ_view_both: {text: "التغييرات مختلفة. يمكن مراجعة النسختين.", source: "2d542a", state: machine}
 file.current: {text: "الحالية", source: "4fc0e2", state: machine}
 file.author_today_time: {text: "{$text} · اليوم، {$time}", source: "448e6d", state: machine}
-file.accept_current: {text: "قبول الحالي", source: "70e55e", state: machine}
+file.accept_current: {text: "قبول الحالية", source: "70e55e", state: machine}
 file.review: {text: "عرض", source: "69bd4e", state: machine}
 file.mine: {text: "نسختي", source: "d42af7", state: machine}
 file.you_today_time_offline: {text: "أنت · اليوم، {$time}، غير متصل", source: "efc1be", state: machine}
@@ -1298,3 +1298,6 @@ file.share_file: {text: "مشاركة الملف", source: "e1822d", state: mach
 file.folders_files: {text: "المجلدات: الملفات", source: "41d11c", state: machine}
 file.my_version: {text: "نسختي", source: "5096e5", state: machine}
 file.file_you_time: {text: "{$file} · أنت · {$time}", source: "2f9b62", state: machine}
+file.folder_media: {text: "مجلد «الوسائط»", source: "830331", state: machine}
+file.folder_documents: {text: "مجلد «المستندات»", source: "bbb5fc", state: machine}
+file.folder_archives: {text: "مجلد «الأرشيفات»", source: "e99702", state: machine}

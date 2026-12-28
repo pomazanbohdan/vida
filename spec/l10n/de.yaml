@@ -1107,7 +1107,7 @@ data.use_relays: {text: "Relays verwenden", source: "2d6b43", state: machine}
 data.calls_always_via_relay: {text: "Anrufe immer über Relay", source: "28675d", state: machine}
 data.other_party_cant_see_your_ip: {text: "Die andere Person sieht deine IP nicht", source: "36e4be", state: machine}
 data.heading_my_space: {text: "MEIN BEREICH", source: "112574", state: machine}
-data.relay_mine_shared_selected: {text: "Mein · mit Ausgewählten geteilt", source: "72cbf0", state: machine}
+data.relay_mine_shared_selected: {text: "Meins · mit Ausgewählten geteilt", source: "72cbf0", state: machine}
 data.relay_foreign_chats_notes: {text: "Von anderen · Chats und Notizen", source: "0ff84f", state: machine}
 data.disabled: {text: "Deaktiviert", source: "f4f447", state: machine}
 data.tor_routing: {text: "Tor-Routing", source: "6f41e3", state: machine}
@@ -1118,7 +1118,7 @@ data.turn_on_tor: {text: "Tor einschalten", source: "40c20e", state: machine}
 data.tor_enabled: {text: "Tor eingeschaltet", source: "c08b9d", state: machine}
 data.tor_unavailable_data_waits: {text: "Tor ist nicht verfügbar. Daten warten und gehen weder direkt noch über Relay.", source: "aed11e", state: machine}
 data.messages_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} Nachricht}}\n* {{{$n} Nachrichten}}", source: "0ba44b", state: machine}
-data.on_device_waiting_for_tor: {text: "Auf dem Gerät · wartet auf Tor", source: "73f83c", state: machine}
+data.on_device_waiting_for_tor: {text: "Auf dem Gerät · warten auf Tor", source: "73f83c", state: machine}
 data.try_to_connect: {text: "Verbindung versuchen", source: "e8c51c", state: machine}
 data.not_applied_everywhere: {text: "Nicht überall angewendet", source: "50e0c2", state: machine}
 data.profile_named: {text: "Profil „{$name}“", source: "c412e8", state: machine}
@@ -1207,7 +1207,7 @@ data.app_launched: {text: "App gestartet", source: "604516", state: machine}
 data.log_time_version: {text: "{$time} · Version 1.0", source: "a464db", state: machine}
 data.new_entries: {text: "Neue Einträge", source: "7c684d", state: machine}
 data.identical_entries: {text: "Identische", source: "2e4a19", state: machine}
-data.count_will_be_skipped: {text: "{$n} · werden übersprungen", source: "84ae5e", state: machine}
+data.count_will_be_skipped: {text: ".input {$n :integer}\n.match $n\none {{{$n} · wird übersprungen}}\n* {{{$n} · werden übersprungen}}", source: "97f320", state: machine}
 data.changed_entries: {text: "Geänderte", source: "cb5424", state: machine}
 data.heading_changed_entries: {text: "GEÄNDERTE EINTRÄGE", source: "ab3133", state: machine}
 data.keep_both: {text: "Beide behalten", source: "60c801", state: machine}
@@ -1229,7 +1229,7 @@ file.not_downloaded_no_space: {text: "Nicht heruntergeladen · kein Speicherplat
 file.grid: {text: "Raster", source: "701c48", state: machine}
 file.images: {text: "Bilder", source: "09e871", state: machine}
 file.by_modified_date: {text: "Nach Änderungsdatum", source: "bf9596", state: machine}
-file.by_name: {text: "Nach Name", source: "22bd89", state: machine}
+file.by_name: {text: "Nach Namen", source: "22bd89", state: machine}
 file.by_size: {text: "Nach Größe", source: "51e24b", state: machine}
 file.download_file: {text: "Datei herunterladen", source: "774025", state: machine}
 file.file_team_named: {text: "Datei · Team „{$name}“", source: "1d1f05", state: machine}
@@ -1298,3 +1298,6 @@ file.share_file: {text: "Datei teilen", source: "e1822d", state: machine}
 file.folders_files: {text: "Ordner: Dateien", source: "41d11c", state: machine}
 file.my_version: {text: "Meine Version", source: "5096e5", state: machine}
 file.file_you_time: {text: "{$file} · Du · {$time}", source: "2f9b62", state: machine}
+file.folder_media: {text: "Ordner „Medien“", source: "830331", state: machine}
+file.folder_documents: {text: "Ordner „Dokumente“", source: "bbb5fc", state: machine}
+file.folder_archives: {text: "Ordner „Archive“", source: "e99702", state: machine}
