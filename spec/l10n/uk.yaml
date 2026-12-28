@@ -1,0 +1,81 @@
+button.save: {text: "Зберегти", source: "efc007", state: reviewed}
+button.cancel: {text: "Скасувати", source: "77dfd2", state: reviewed}
+button.got_it: {text: "Зрозуміло", source: "5b8027", state: reviewed}
+button.done: {text: "Готово", source: "e9b450", state: reviewed}
+button.next: {text: "Далі", source: "bc9819", state: reviewed}
+button.retry: {text: "Спробувати ще раз", source: "042c86", state: reviewed}
+button.not_now: {text: "Не зараз", source: "e45714", state: reviewed}
+button.close: {text: "Закрити", source: "bbfa77", state: reviewed}
+button.decline: {text: "Відхилити", source: "b59cf9", state: reviewed}
+button.check: {text: "Перевірити", source: "4b5e84", state: reviewed}
+button.delete: {text: "Видалити", source: "f6fdbe", state: reviewed}
+button.add: {text: "Додати", source: "61cc55", state: reviewed}
+button.continue: {text: "Продовжити", source: "2e0262", state: reviewed}
+button.create_folder: {text: "Створити папку", source: "e59f63", state: reviewed}
+button.add_relay: {text: "Додати релей", source: "ca7533", state: reviewed}
+button.clear_filters: {text: "Прибрати фільтри", source: "412226", state: reviewed}
+action.reply: {text: "Відповісти", source: "6c2bb7", state: reviewed}
+action.forward: {text: "Переслати", source: "ba4e72", state: reviewed}
+action.pin: {text: "Закріпити", source: "9c9184", state: reviewed}
+action.remind: {text: "Нагадати", source: "25df3f", state: reviewed}
+action.create_note: {text: "Створити нотатку", source: "4fd52d", state: reviewed}
+action.create: {text: "Створити", source: "6e157c", state: reviewed}
+action.share: {text: "Поділитися", source: "09ca55", state: reviewed}
+action.delete_folder: {text: "Видалити папку", source: "5ee466", state: reviewed}
+nav.chats: {text: "Чати", source: "6c9e84", state: reviewed}
+nav.notes: {text: "Нотатки", source: "704400", state: reviewed}
+nav.projects: {text: "Проєкти", source: "53e890", state: reviewed}
+nav.tasks: {text: "Задачі", source: "090ec5", state: reviewed}
+nav.files: {text: "Файли", source: "6ce6c5", state: reviewed}
+nav.calendar: {text: "Календар", source: "adab50", state: reviewed}
+nav.contacts: {text: "Контакти", source: "b0dd61", state: reviewed}
+nav.more: {text: "Ще", source: "4bab2d", state: reviewed}
+nav.archive: {text: "Архів", source: "2621c6", state: reviewed}
+tab.all: {text: "Усі", source: "6a7208", state: reviewed}
+tab.direct: {text: "Особисті", source: "bc8152", state: reviewed}
+tab.groups: {text: "Групи", source: "ae9629", state: reviewed}
+tab.channels: {text: "Канали", source: "18e03e", state: reviewed}
+tab.work: {text: "Робота", source: "00040b", state: reviewed}
+status.online: {text: "Онлайн", source: "c3e839", state: reviewed}
+status.offline: {text: "Офлайн", source: "e01fa7", state: reviewed}
+status.synced: {text: "Синхронізовано", source: "b2ef6a", state: reviewed}
+status.on_device: {text: "На пристрої", source: "72a3fb", state: reviewed}
+status.waiting: {text: "чекає отримувача", source: "072102", state: reviewed}
+status.works: {text: "Працює", source: "3b4dfc", state: reviewed}
+field.message: {text: "Повідомлення", source: "68f414", state: reviewed}
+field.title: {text: "Назва", source: "768e0c", state: reviewed}
+field.search: {text: "Пошук", source: "bce064", state: reviewed}
+field.name: {text: "Імʼя", source: "709a23", state: reviewed}
+field.phone: {text: "Телефон", source: "77064d", state: reviewed}
+field.date: {text: "Дата", source: "eb9a4b", state: reviewed}
+field.role: {text: "Роль", source: "c3f104", state: reviewed}
+role.owner: {text: "Власник", source: "89ff31", state: reviewed}
+role.admin: {text: "Адміністратор", source: "4e7afe", state: reviewed}
+role.member: {text: "Учасник", source: "6853c9", state: reviewed}
+list.notifications: {text: "Сповіщення", source: "753a22", state: reviewed}
+list.reminder: {text: "Нагадування", source: "b87a19", state: reviewed}
+list.discussion: {text: "Обговорення", source: "8fb937", state: reviewed}
+list.storage: {text: "Зберігання", source: "9e092d", state: reviewed}
+list.relays: {text: "Релеї", source: "a239ca", state: reviewed}
+list.folders: {text: "Папки", source: "19adc4", state: reviewed}
+list.access: {text: "Хто має доступ", source: "b82540", state: reviewed}
+list.direct_chat: {text: "Особистий чат", source: "b9242e", state: reviewed}
+list.note: {text: "Нотатка", source: "2c924e", state: reviewed}
+list.poll: {text: "Опитування", source: "dafe1d", state: reviewed}
+list.personal: {text: "Особистий", source: "40f073", state: reviewed}
+filter.all: {text: "Усе", source: "4a66d1", state: reviewed}
+filter.author: {text: "Автор", source: "5fda23", state: reviewed}
+filter.type: {text: "Тип", source: "3deb74", state: reviewed}
+segment.list: {text: "Список", source: "a1fffa", state: reviewed}
+date.today: {text: "Сьогодні", source: "24345a", state: reviewed}
+onb.onb01.tagline: {text: "Ваші простори на ваших пристроях", source: "484219", state: reviewed}
+onb.onb01.intro: {text: "Чати, нотатки й проєкти працюють без центрального сервера.", source: "f1e38f", state: reviewed}
+onb.onb01.create: {text: "Створити новий профіль", source: "2037ab", state: reviewed}
+onb.onb01.create_hint: {text: "Незалежний від інших облікових записів", source: "43cd37", state: reviewed}
+onb.onb01.restore: {text: "Відновити наявний профіль", source: "ea02e8", state: reviewed}
+onb.onb01.restore_hint: {text: "Потрібні файл відновлення та пароль", source: "dc03de", state: reviewed}
+onb.onb01.link: {text: "Підʼєднати до мого пристрою", source: "65a74b", state: reviewed}
+onb.onb01.link_hint: {text: "Підтвердження з довіреного пристрою", source: "3721e0", state: reviewed}
+onb.onb01.language: {text: "Мова: Українська", source: "8a6503", state: reviewed}
+files.count: {text: ".input {$count :integer}\n.match $count\none {{{$count} файл}}\nfew {{{$count} файли}}\nmany {{{$count} файлів}}\n* {{{$count} файлу}}", source: "5671eb", state: reviewed}
+members.count: {text: ".input {$count :integer}\n.match $count\none {{{$count} учасник}}\nfew {{{$count} учасники}}\nmany {{{$count} учасників}}\n* {{{$count} учасника}}", source: "48d1f3", state: reviewed}

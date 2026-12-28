@@ -1,0 +1,81 @@
+button.save: {text: "Guardar", source: "efc007", state: machine}
+button.cancel: {text: "Cancelar", source: "77dfd2", state: machine}
+button.got_it: {text: "Entendido", source: "5b8027", state: machine}
+button.done: {text: "Listo", source: "e9b450", state: machine}
+button.next: {text: "Siguiente", source: "bc9819", state: machine}
+button.retry: {text: "Reintentar", source: "042c86", state: machine}
+button.not_now: {text: "Ahora no", source: "e45714", state: machine}
+button.close: {text: "Cerrar", source: "bbfa77", state: machine}
+button.decline: {text: "Rechazar", source: "b59cf9", state: machine}
+button.check: {text: "Comprobar", source: "4b5e84", state: machine}
+button.delete: {text: "Eliminar", source: "f6fdbe", state: machine}
+button.add: {text: "Añadir", source: "61cc55", state: machine}
+button.continue: {text: "Continuar", source: "2e0262", state: machine}
+button.create_folder: {text: "Crear carpeta", source: "e59f63", state: machine}
+button.add_relay: {text: "Añadir relé", source: "ca7533", state: machine}
+button.clear_filters: {text: "Quitar filtros", source: "412226", state: machine}
+action.reply: {text: "Responder", source: "6c2bb7", state: machine}
+action.forward: {text: "Reenviar", source: "ba4e72", state: machine}
+action.pin: {text: "Fijar", source: "9c9184", state: machine}
+action.remind: {text: "Recordarme", source: "25df3f", state: machine}
+action.create_note: {text: "Crear nota", source: "4fd52d", state: machine}
+action.create: {text: "Crear", source: "6e157c", state: machine}
+action.share: {text: "Compartir", source: "09ca55", state: machine}
+action.delete_folder: {text: "Eliminar carpeta", source: "5ee466", state: machine}
+nav.chats: {text: "Chats", source: "6c9e84", state: machine}
+nav.notes: {text: "Notas", source: "704400", state: machine}
+nav.projects: {text: "Proyectos", source: "53e890", state: machine}
+nav.tasks: {text: "Tareas", source: "090ec5", state: machine}
+nav.files: {text: "Archivos", source: "6ce6c5", state: machine}
+nav.calendar: {text: "Calendario", source: "adab50", state: machine}
+nav.contacts: {text: "Contactos", source: "b0dd61", state: machine}
+nav.more: {text: "Más", source: "4bab2d", state: machine}
+nav.archive: {text: "Archivo", source: "2621c6", state: machine}
+tab.all: {text: "Todos", source: "6a7208", state: machine}
+tab.direct: {text: "Directos", source: "bc8152", state: machine}
+tab.groups: {text: "Grupos", source: "ae9629", state: machine}
+tab.channels: {text: "Canales", source: "18e03e", state: machine}
+tab.work: {text: "Trabajo", source: "00040b", state: machine}
+status.online: {text: "En línea", source: "c3e839", state: machine}
+status.offline: {text: "Sin conexión", source: "e01fa7", state: machine}
+status.synced: {text: "Sincronizado", source: "b2ef6a", state: machine}
+status.on_device: {text: "En el dispositivo", source: "72a3fb", state: machine}
+status.waiting: {text: "esperando al destinatario", source: "072102", state: machine}
+status.works: {text: "Funciona", source: "3b4dfc", state: machine}
+field.message: {text: "Mensaje", source: "68f414", state: machine}
+field.title: {text: "Título", source: "768e0c", state: machine}
+field.search: {text: "Buscar", source: "bce064", state: machine}
+field.name: {text: "Nombre", source: "709a23", state: machine}
+field.phone: {text: "Teléfono", source: "77064d", state: machine}
+field.date: {text: "Fecha", source: "eb9a4b", state: machine}
+field.role: {text: "Rol", source: "c3f104", state: machine}
+role.owner: {text: "Propietario", source: "89ff31", state: machine}
+role.admin: {text: "Administrador", source: "4e7afe", state: machine}
+role.member: {text: "Miembro", source: "6853c9", state: machine}
+list.notifications: {text: "Notificaciones", source: "753a22", state: machine}
+list.reminder: {text: "Recordatorio", source: "b87a19", state: machine}
+list.discussion: {text: "Debate", source: "8fb937", state: machine}
+list.storage: {text: "Almacenamiento", source: "9e092d", state: machine}
+list.relays: {text: "Relés", source: "a239ca", state: machine}
+list.folders: {text: "Carpetas", source: "19adc4", state: machine}
+list.access: {text: "Quién tiene acceso", source: "b82540", state: machine}
+list.direct_chat: {text: "Chat directo", source: "b9242e", state: machine}
+list.note: {text: "Nota", source: "2c924e", state: machine}
+list.poll: {text: "Encuesta", source: "dafe1d", state: machine}
+list.personal: {text: "Personal", source: "40f073", state: machine}
+filter.all: {text: "Todo", source: "4a66d1", state: machine}
+filter.author: {text: "Autor", source: "5fda23", state: machine}
+filter.type: {text: "Tipo", source: "3deb74", state: machine}
+segment.list: {text: "Lista", source: "a1fffa", state: machine}
+date.today: {text: "Hoy", source: "24345a", state: machine}
+onb.onb01.tagline: {text: "Tus espacios en tus dispositivos", source: "484219", state: machine}
+onb.onb01.intro: {text: "Los chats, notas y proyectos funcionan sin un servidor central.", source: "f1e38f", state: machine}
+onb.onb01.create: {text: "Crear un perfil nuevo", source: "2037ab", state: machine}
+onb.onb01.create_hint: {text: "Independiente de otras cuentas", source: "43cd37", state: machine}
+onb.onb01.restore: {text: "Restaurar un perfil existente", source: "ea02e8", state: machine}
+onb.onb01.restore_hint: {text: "Necesitas el archivo de recuperación y la contraseña", source: "dc03de", state: machine}
+onb.onb01.link: {text: "Vincular a mi dispositivo", source: "65a74b", state: machine}
+onb.onb01.link_hint: {text: "Confirma desde un dispositivo de confianza", source: "3721e0", state: machine}
+onb.onb01.language: {text: "Idioma: Español", source: "8a6503", state: machine}
+files.count: {text: ".input {$count :integer}\n.match $count\none {{{$count} archivo}}\nmany {{{$count} de archivos}}\n* {{{$count} archivos}}", source: "5671eb", state: machine}
+members.count: {text: ".input {$count :integer}\n.match $count\none {{{$count} miembro}}\nmany {{{$count} de miembros}}\n* {{{$count} miembros}}", source: "48d1f3", state: machine}

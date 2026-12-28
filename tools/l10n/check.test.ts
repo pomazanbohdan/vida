@@ -1,0 +1,23 @@
+import { expect, test } from "bun:test";
+import { catalogs, check, hash, parse } from "./check.ts";
+
+const en = { "a.b": { text: "Hi {$name}" } };
+const ok = { text: "Привіт, {$name}", source: hash("Hi {$name}") };
+
+test("каталоги репозиторію цілі", async () => {
+  const { base, all } = await catalogs();
+  expect(check(all, base)).toEqual([]);
+});
+test("кожен дефект із таблиці гейта видно", () => {
+  const bad = (uk: object) => check({ en, uk: uk as typeof en }, "en").join();
+  expect(bad({ "a.b": ok })).toBe("");
+  expect(bad({})).toContain("немає a.b");
+  expect(bad({ "a.b": ok, "c.d": ok })).toContain("зайвий c.d");
+  expect(bad({ "a.b": { ...ok, text: "Привіт" } })).toContain("інші аргументи");
+  expect(bad({ "a.b": { ...ok, source: "000000" } })).toContain("застарілий");
+  expect(() => parse(".input {$n :integer}\n.match $n\none {{x}}")).toThrow("немає варіанта *");
+});
+test("відсутня форма множини провалює", () => {
+  const msg = ".input {$n :integer}\n.match $n\none {{{$n} файл}}\n* {{{$n} файлу}}";
+  expect(check({ en: { k: { text: msg } }, uk: { k: { text: msg, source: hash(msg) } } }, "en").join()).toContain("few");
+});

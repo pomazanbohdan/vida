@@ -1,0 +1,81 @@
+button.save: {text: "Save"}
+button.cancel: {text: "Cancel"}
+button.got_it: {text: "Got it"}
+button.done: {text: "Done"}
+button.next: {text: "Next"}
+button.retry: {text: "Try again"}
+button.not_now: {text: "Not now"}
+button.close: {text: "Close"}
+button.decline: {text: "Decline"}
+button.check: {text: "Check"}
+button.delete: {text: "Delete"}
+button.add: {text: "Add"}
+button.continue: {text: "Continue"}
+button.create_folder: {text: "Create folder"}
+button.add_relay: {text: "Add relay"}
+button.clear_filters: {text: "Clear filters"}
+action.reply: {text: "Reply"}
+action.forward: {text: "Forward"}
+action.pin: {text: "Pin"}
+action.remind: {text: "Remind me"}
+action.create_note: {text: "Create note"}
+action.create: {text: "Create"}
+action.share: {text: "Share"}
+action.delete_folder: {text: "Delete folder"}
+nav.chats: {text: "Chats"}
+nav.notes: {text: "Notes"}
+nav.projects: {text: "Projects"}
+nav.tasks: {text: "Tasks"}
+nav.files: {text: "Files"}
+nav.calendar: {text: "Calendar"}
+nav.contacts: {text: "Contacts"}
+nav.more: {text: "More"}
+nav.archive: {text: "Archive"}
+tab.all: {text: "All"}
+tab.direct: {text: "Direct"}
+tab.groups: {text: "Groups"}
+tab.channels: {text: "Channels"}
+tab.work: {text: "Work"}
+status.online: {text: "Online"}
+status.offline: {text: "Offline"}
+status.synced: {text: "Synced"}
+status.on_device: {text: "On device"}
+status.waiting: {text: "waiting for recipient"}
+status.works: {text: "Working"}
+field.message: {text: "Message"}
+field.title: {text: "Title"}
+field.search: {text: "Search"}
+field.name: {text: "Name"}
+field.phone: {text: "Phone"}
+field.date: {text: "Date"}
+field.role: {text: "Role"}
+role.owner: {text: "Owner"}
+role.admin: {text: "Admin"}
+role.member: {text: "Member"}
+list.notifications: {text: "Notifications"}
+list.reminder: {text: "Reminder"}
+list.discussion: {text: "Discussion"}
+list.storage: {text: "Storage"}
+list.relays: {text: "Relays"}
+list.folders: {text: "Folders"}
+list.access: {text: "Who has access"}
+list.direct_chat: {text: "Direct chat"}
+list.note: {text: "Note"}
+list.poll: {text: "Poll"}
+list.personal: {text: "Personal"}
+filter.all: {text: "Everything"}
+filter.author: {text: "Author"}
+filter.type: {text: "Type"}
+segment.list: {text: "List"}
+date.today: {text: "Today"}
+onb.onb01.tagline: {text: "Your spaces on your devices"}
+onb.onb01.intro: {text: "Chats, notes and projects work without a central server."}
+onb.onb01.create: {text: "Create a new profile"}
+onb.onb01.create_hint: {text: "Independent of other accounts"}
+onb.onb01.restore: {text: "Restore an existing profile"}
+onb.onb01.restore_hint: {text: "Requires a recovery file and password"}
+onb.onb01.link: {text: "Link to my device"}
+onb.onb01.link_hint: {text: "Confirm on a trusted device"}
+onb.onb01.language: {text: "Language: English"}
+files.count: {text: ".input {$count :integer}\n.match $count\none {{{$count} file}}\n* {{{$count} files}}"}
+members.count: {text: ".input {$count :integer}\n.match $count\none {{{$count} member}}\n* {{{$count} members}}"}

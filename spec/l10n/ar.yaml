@@ -1,0 +1,81 @@
+button.save: {text: "حفظ", source: "efc007", state: machine}
+button.cancel: {text: "إلغاء", source: "77dfd2", state: machine}
+button.got_it: {text: "حسنًا", source: "5b8027", state: machine}
+button.done: {text: "تم", source: "e9b450", state: machine}
+button.next: {text: "التالي", source: "bc9819", state: machine}
+button.retry: {text: "إعادة المحاولة", source: "042c86", state: machine}
+button.not_now: {text: "ليس الآن", source: "e45714", state: machine}
+button.close: {text: "إغلاق", source: "bbfa77", state: machine}
+button.decline: {text: "رفض", source: "b59cf9", state: machine}
+button.check: {text: "تحقق", source: "4b5e84", state: machine}
+button.delete: {text: "حذف", source: "f6fdbe", state: machine}
+button.add: {text: "إضافة", source: "61cc55", state: machine}
+button.continue: {text: "متابعة", source: "2e0262", state: machine}
+button.create_folder: {text: "إنشاء مجلد", source: "e59f63", state: machine}
+button.add_relay: {text: "إضافة مُرحِّل", source: "ca7533", state: machine}
+button.clear_filters: {text: "مسح عوامل التصفية", source: "412226", state: machine}
+action.reply: {text: "رد", source: "6c2bb7", state: machine}
+action.forward: {text: "إعادة توجيه", source: "ba4e72", state: machine}
+action.pin: {text: "تثبيت", source: "9c9184", state: machine}
+action.remind: {text: "ذكّرني", source: "25df3f", state: machine}
+action.create_note: {text: "إنشاء ملاحظة", source: "4fd52d", state: machine}
+action.create: {text: "إنشاء", source: "6e157c", state: machine}
+action.share: {text: "مشاركة", source: "09ca55", state: machine}
+action.delete_folder: {text: "حذف المجلد", source: "5ee466", state: machine}
+nav.chats: {text: "الدردشات", source: "6c9e84", state: machine}
+nav.notes: {text: "الملاحظات", source: "704400", state: machine}
+nav.projects: {text: "المشاريع", source: "53e890", state: machine}
+nav.tasks: {text: "المهام", source: "090ec5", state: machine}
+nav.files: {text: "الملفات", source: "6ce6c5", state: machine}
+nav.calendar: {text: "التقويم", source: "adab50", state: machine}
+nav.contacts: {text: "جهات الاتصال", source: "b0dd61", state: machine}
+nav.more: {text: "المزيد", source: "4bab2d", state: machine}
+nav.archive: {text: "الأرشيف", source: "2621c6", state: machine}
+tab.all: {text: "الكل", source: "6a7208", state: machine}
+tab.direct: {text: "المباشرة", source: "bc8152", state: machine}
+tab.groups: {text: "المجموعات", source: "ae9629", state: machine}
+tab.channels: {text: "القنوات", source: "18e03e", state: machine}
+tab.work: {text: "العمل", source: "00040b", state: machine}
+status.online: {text: "متصل", source: "c3e839", state: machine}
+status.offline: {text: "غير متصل", source: "e01fa7", state: machine}
+status.synced: {text: "تمت المزامنة", source: "b2ef6a", state: machine}
+status.on_device: {text: "على الجهاز", source: "72a3fb", state: machine}
+status.waiting: {text: "بانتظار المستلم", source: "072102", state: machine}
+status.works: {text: "يعمل", source: "3b4dfc", state: machine}
+field.message: {text: "رسالة", source: "68f414", state: machine}
+field.title: {text: "العنوان", source: "768e0c", state: machine}
+field.search: {text: "بحث", source: "bce064", state: machine}
+field.name: {text: "الاسم", source: "709a23", state: machine}
+field.phone: {text: "الهاتف", source: "77064d", state: machine}
+field.date: {text: "التاريخ", source: "eb9a4b", state: machine}
+field.role: {text: "الدور", source: "c3f104", state: machine}
+role.owner: {text: "المالك", source: "89ff31", state: machine}
+role.admin: {text: "المشرف", source: "4e7afe", state: machine}
+role.member: {text: "عضو", source: "6853c9", state: machine}
+list.notifications: {text: "الإشعارات", source: "753a22", state: machine}
+list.reminder: {text: "تذكير", source: "b87a19", state: machine}
+list.discussion: {text: "النقاش", source: "8fb937", state: machine}
+list.storage: {text: "التخزين", source: "9e092d", state: machine}
+list.relays: {text: "المُرحِّلات", source: "a239ca", state: machine}
+list.folders: {text: "المجلدات", source: "19adc4", state: machine}
+list.access: {text: "من لديه حق الوصول", source: "b82540", state: machine}
+list.direct_chat: {text: "دردشة مباشرة", source: "b9242e", state: machine}
+list.note: {text: "ملاحظة", source: "2c924e", state: machine}
+list.poll: {text: "استطلاع", source: "dafe1d", state: machine}
+list.personal: {text: "شخصي", source: "40f073", state: machine}
+filter.all: {text: "كل شيء", source: "4a66d1", state: machine}
+filter.author: {text: "المؤلف", source: "5fda23", state: machine}
+filter.type: {text: "النوع", source: "3deb74", state: machine}
+segment.list: {text: "قائمة", source: "a1fffa", state: machine}
+date.today: {text: "اليوم", source: "24345a", state: machine}
+onb.onb01.tagline: {text: "مساحاتك على أجهزتك", source: "484219", state: machine}
+onb.onb01.intro: {text: "تعمل الدردشات والملاحظات والمشاريع دون خادم مركزي.", source: "f1e38f", state: machine}
+onb.onb01.create: {text: "إنشاء ملف شخصي جديد", source: "2037ab", state: machine}
+onb.onb01.create_hint: {text: "مستقل عن الحسابات الأخرى", source: "43cd37", state: machine}
+onb.onb01.restore: {text: "استعادة ملف شخصي موجود", source: "ea02e8", state: machine}
+onb.onb01.restore_hint: {text: "يتطلب ملف الاسترداد وكلمة المرور", source: "dc03de", state: machine}
+onb.onb01.link: {text: "الربط بجهازي", source: "65a74b", state: machine}
+onb.onb01.link_hint: {text: "التأكيد من جهاز موثوق", source: "3721e0", state: machine}
+onb.onb01.language: {text: "اللغة: العربية", source: "8a6503", state: machine}
+files.count: {text: ".input {$count :integer}\n.match $count\nzero {{لا ملفات}}\none {{ملف واحد}}\ntwo {{ملفان}}\nfew {{{$count} ملفات}}\nmany {{{$count} ملفًا}}\n* {{{$count} ملف}}", source: "5671eb", state: machine}
+members.count: {text: ".input {$count :integer}\n.match $count\nzero {{لا أعضاء}}\none {{عضو واحد}}\ntwo {{عضوان}}\nfew {{{$count} أعضاء}}\nmany {{{$count} عضوًا}}\n* {{{$count} عضو}}", source: "48d1f3", state: machine}

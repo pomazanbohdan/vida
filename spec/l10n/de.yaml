@@ -1,0 +1,81 @@
+button.save: {text: "Speichern", source: "efc007", state: machine}
+button.cancel: {text: "Abbrechen", source: "77dfd2", state: machine}
+button.got_it: {text: "Verstanden", source: "5b8027", state: machine}
+button.done: {text: "Fertig", source: "e9b450", state: machine}
+button.next: {text: "Weiter", source: "bc9819", state: machine}
+button.retry: {text: "Erneut versuchen", source: "042c86", state: machine}
+button.not_now: {text: "Nicht jetzt", source: "e45714", state: machine}
+button.close: {text: "Schließen", source: "bbfa77", state: machine}
+button.decline: {text: "Ablehnen", source: "b59cf9", state: machine}
+button.check: {text: "Prüfen", source: "4b5e84", state: machine}
+button.delete: {text: "Löschen", source: "f6fdbe", state: machine}
+button.add: {text: "Hinzufügen", source: "61cc55", state: machine}
+button.continue: {text: "Fortfahren", source: "2e0262", state: machine}
+button.create_folder: {text: "Ordner erstellen", source: "e59f63", state: machine}
+button.add_relay: {text: "Relay hinzufügen", source: "ca7533", state: machine}
+button.clear_filters: {text: "Filter entfernen", source: "412226", state: machine}
+action.reply: {text: "Antworten", source: "6c2bb7", state: machine}
+action.forward: {text: "Weiterleiten", source: "ba4e72", state: machine}
+action.pin: {text: "Anheften", source: "9c9184", state: machine}
+action.remind: {text: "Erinnern", source: "25df3f", state: machine}
+action.create_note: {text: "Notiz erstellen", source: "4fd52d", state: machine}
+action.create: {text: "Erstellen", source: "6e157c", state: machine}
+action.share: {text: "Teilen", source: "09ca55", state: machine}
+action.delete_folder: {text: "Ordner löschen", source: "5ee466", state: machine}
+nav.chats: {text: "Chats", source: "6c9e84", state: machine}
+nav.notes: {text: "Notizen", source: "704400", state: machine}
+nav.projects: {text: "Projekte", source: "53e890", state: machine}
+nav.tasks: {text: "Aufgaben", source: "090ec5", state: machine}
+nav.files: {text: "Dateien", source: "6ce6c5", state: machine}
+nav.calendar: {text: "Kalender", source: "adab50", state: machine}
+nav.contacts: {text: "Kontakte", source: "b0dd61", state: machine}
+nav.more: {text: "Mehr", source: "4bab2d", state: machine}
+nav.archive: {text: "Archiv", source: "2621c6", state: machine}
+tab.all: {text: "Alle", source: "6a7208", state: machine}
+tab.direct: {text: "Direkt", source: "bc8152", state: machine}
+tab.groups: {text: "Gruppen", source: "ae9629", state: machine}
+tab.channels: {text: "Kanäle", source: "18e03e", state: machine}
+tab.work: {text: "Arbeit", source: "00040b", state: machine}
+status.online: {text: "Online", source: "c3e839", state: machine}
+status.offline: {text: "Offline", source: "e01fa7", state: machine}
+status.synced: {text: "Synchronisiert", source: "b2ef6a", state: machine}
+status.on_device: {text: "Auf dem Gerät", source: "72a3fb", state: machine}
+status.waiting: {text: "wartet auf Empfänger", source: "072102", state: machine}
+status.works: {text: "Funktioniert", source: "3b4dfc", state: machine}
+field.message: {text: "Nachricht", source: "68f414", state: machine}
+field.title: {text: "Titel", source: "768e0c", state: machine}
+field.search: {text: "Suchen", source: "bce064", state: machine}
+field.name: {text: "Name", source: "709a23", state: machine}
+field.phone: {text: "Telefon", source: "77064d", state: machine}
+field.date: {text: "Datum", source: "eb9a4b", state: machine}
+field.role: {text: "Rolle", source: "c3f104", state: machine}
+role.owner: {text: "Inhaber", source: "89ff31", state: machine}
+role.admin: {text: "Admin", source: "4e7afe", state: machine}
+role.member: {text: "Mitglied", source: "6853c9", state: machine}
+list.notifications: {text: "Benachrichtigungen", source: "753a22", state: machine}
+list.reminder: {text: "Erinnerung", source: "b87a19", state: machine}
+list.discussion: {text: "Diskussion", source: "8fb937", state: machine}
+list.storage: {text: "Speicher", source: "9e092d", state: machine}
+list.relays: {text: "Relays", source: "a239ca", state: machine}
+list.folders: {text: "Ordner", source: "19adc4", state: machine}
+list.access: {text: "Wer hat Zugriff", source: "b82540", state: machine}
+list.direct_chat: {text: "Direktchat", source: "b9242e", state: machine}
+list.note: {text: "Notiz", source: "2c924e", state: machine}
+list.poll: {text: "Umfrage", source: "dafe1d", state: machine}
+list.personal: {text: "Persönlich", source: "40f073", state: machine}
+filter.all: {text: "Alles", source: "4a66d1", state: machine}
+filter.author: {text: "Autor", source: "5fda23", state: machine}
+filter.type: {text: "Typ", source: "3deb74", state: machine}
+segment.list: {text: "Liste", source: "a1fffa", state: machine}
+date.today: {text: "Heute", source: "24345a", state: machine}
+onb.onb01.tagline: {text: "Deine Bereiche auf deinen Geräten", source: "484219", state: machine}
+onb.onb01.intro: {text: "Chats, Notizen und Projekte funktionieren ohne zentralen Server.", source: "f1e38f", state: machine}
+onb.onb01.create: {text: "Neues Profil erstellen", source: "2037ab", state: machine}
+onb.onb01.create_hint: {text: "Unabhängig von anderen Konten", source: "43cd37", state: machine}
+onb.onb01.restore: {text: "Vorhandenes Profil wiederherstellen", source: "ea02e8", state: machine}
+onb.onb01.restore_hint: {text: "Wiederherstellungsdatei und Passwort erforderlich", source: "dc03de", state: machine}
+onb.onb01.link: {text: "Mit meinem Gerät koppeln", source: "65a74b", state: machine}
+onb.onb01.link_hint: {text: "Auf einem vertrauten Gerät bestätigen", source: "3721e0", state: machine}
+onb.onb01.language: {text: "Sprache: Deutsch", source: "8a6503", state: machine}
+files.count: {text: ".input {$count :integer}\n.match $count\none {{{$count} Datei}}\n* {{{$count} Dateien}}", source: "5671eb", state: machine}
+members.count: {text: ".input {$count :integer}\n.match $count\none {{{$count} Mitglied}}\n* {{{$count} Mitglieder}}", source: "48d1f3", state: machine}

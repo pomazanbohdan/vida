@@ -1,6 +1,7 @@
 // Макет і переходи → проміжний опис UI (build/ui/ir.json) з перевіркою. Запуск: bun run ui:ir
 import { join } from "node:path";
 import { ROOT } from "../lib.ts";
+import { catalogs } from "../l10n/check.ts";
 import type { Node, Screen } from "../../test-app/src/types.ts";
 
 export type Action =
@@ -122,13 +123,24 @@ if (import.meta.main) {
   const all = await screens();
   const known = new Set(all.map((s) => s.id));
   const sheets = new Set(nav.sheets);
+  // текст інтерфейсу отримує ключ за точним рядком мови макета
+  const { source, all: lang } = await catalogs();
+  const keys = new Map(Object.entries(lang[source] ?? {}).map(([k, m]) => [m.text, k]));
+  let keyed = 0;
+  let raw = 0;
+  const key = (text: string) => {
+    const k = keys.get(text);
+    if (k) keyed++;
+    else raw++;
+    return k;
+  };
   const ir = all.map((s) => ({
     screen: s.id,
     title: s.name.slice(s.id.length + 1),
     overlay: sheets.has(s.id) ? "sheet" : undefined,
-    root: screenIr(s, registry, sheets, known),
+    root: screenIr(s, registry, sheets, known, key),
     hotspots: s.hot.map((h) => ({ rect: h.r, action: action(h.to, sheets, known) })),
   }));
   await Bun.write(join(ROOT, "build/ui/ir.json"), JSON.stringify(ir));
-  console.log(`IR: екранів ${ir.length} → build/ui/ir.json`);
+  console.log(`IR: екранів ${ir.length} → build/ui/ir.json; текстів із ключем ${keyed}, без ключа ${raw}`);
 }

@@ -12,7 +12,8 @@
     "app:dev": "bun tools/app.ts serve",
     "app:build": "bun tools/app.ts build",
     "app:test": "bun tools/app-test.ts",
-    "ui:ir": "bun tools/ui/ir.ts"
+    "ui:ir": "bun tools/ui/ir.ts",
+    "l10n": "bun tools/l10n/check.ts"
   },
   "devDependencies": {
     "@open-pencil/cli": "0.19.0",

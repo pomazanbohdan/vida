@@ -1,0 +1,6 @@
+# REQ-L10N-001: 21 профіль. stage — мови етапу розробки (REQ-L10N-015): для них каталог обовʼязковий.
+base: en
+source: uk
+stage: [uk, en, de, es-419, zh-Hans, ar]
+rtl: [ar]
+release: [uk, en, es-419, es-ES, pt-BR, pt-PT, hi-IN, id-ID, ar, de-DE, fr-FR, ja-JP, ko-KR, tr-TR, zh-Hans, zh-Hant, pl-PL, it-IT, ro-RO, cs-CZ, nl-NL]
