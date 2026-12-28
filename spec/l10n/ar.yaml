@@ -428,3 +428,54 @@ msg.hour1: {text: "ساعة واحدة", source: "f030c3", state: machine}
 msg.members: {text: ".input {$n :integer}\n.match $n\nzero {{لا أعضاء}}\none {{عضو واحد}}\ntwo {{عضوان}}\nfew {{{$n} أعضاء}}\nmany {{{$n} عضوًا}}\n* {{{$n} عضو}}", source: "3d0fe5", state: machine}
 msg.votes: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} صوت · {$text}}}\none {{صوت واحد · {$text}}}\ntwo {{صوتان · {$text}}}\nfew {{{$n} أصوات · {$text}}}\nmany {{{$n} صوتًا · {$text}}}\n* {{{$n} صوت · {$text}}}", source: "65865d", state: machine}
 msg.file_kb: {text: "{$text} · {$n} ك.ب", source: "cb3350", state: machine}
+msg.details: {text: "تفاصيل الرسالة", source: "57cf91", state: machine}
+msg.written_offline: {text: "كُتبت دون اتصال", source: "c8eed7", state: machine}
+msg.today_at: {text: "اليوم، {$text}", source: "5c08ff", state: machine}
+msg.sent: {text: "أُرسلت", source: "35f49d", state: machine}
+msg.read_at: {text: "قُرئت · {$text}", source: "3b421f", state: machine}
+msg.delivered_at: {text: "سُلِّمت · {$text}", source: "1ba134", state: machine}
+msg.delete_for_all: {text: "حذف لدى الجميع", source: "e055a8", state: machine}
+msg.with_file: {text: "رسالة مع ملف", source: "146df4", state: machine}
+msg.no_space: {text: "لا توجد مساحة على الجهاز. لم تُنشر الرسالة.", source: "3ada02", state: machine}
+msg.undelivered_retry: {text: "لم تُسلَّم · أعد الإرسال", source: "fa09e8", state: machine}
+msg.undelivered: {text: "لم تُسلَّم", source: "7e7e06", state: machine}
+msg.relay_dropped: {text: "حذف المُرحِّل الرسالة قبل استلامها: نفدت السعة.", source: "1b905b", state: machine}
+msg.send_again: {text: "إعادة الإرسال", source: "9fafcf", state: machine}
+msg.no_photo_access: {text: "دون إذن الوصول لا يستطيع VIDA رؤية صورك.", source: "b67565", state: machine}
+msg.choose_file: {text: "اختيار ملف", source: "eb7eb7", state: machine}
+msg.voice_title: {text: "رسالة صوتية", source: "999deb", state: machine}
+msg.no_mic: {text: "لا يمكن تسجيل رسالة صوتية دون الميكروفون.", source: "df70b6", state: machine}
+msg.write_text: {text: "اكتب بدلًا من ذلك", source: "78a8fc", state: machine}
+msg.not_all_see: {text: "لا يستطيع كل من في «{$name}» رؤية {$file}.", source: "e7e5eb", state: machine}
+msg.grant_chat: {text: "منح المحادثة حق الوصول", source: "7b521c", state: machine}
+msg.read_only_new_too: {text: "قراءة فقط، وللأعضاء الجدد أيضًا", source: "2f9667", state: machine}
+msg.send_without_access: {text: "إرسال دون منح الوصول", source: "a94a48", state: machine}
+msg.they_can_ask: {text: "يمكنهم طلبه", source: "77d59f", state: machine}
+msg.send_file: {text: "إرسال الملف", source: "9db70c", state: machine}
+msg.cannot_share: {text: "لا يمكنك المشاركة", source: "1a6de9", state: machine}
+msg.all_will_see: {text: "سيرى الجميع الملف", source: "bface2", state: machine}
+msg.public_channel_file: {text: "القناة عامة. سيتمكن أي شخص من قراءة {$file}.", source: "088883", state: machine}
+msg.open_to_all: {text: "إتاحة للجميع وإرسال", source: "c81c2e", state: machine}
+msg.no_access: {text: "دون وصول", source: "63bde5", state: machine}
+msg.asks_access: {text: "يطلب الوصول", source: "09a143", state: machine}
+msg.cannot_see_file: {text: "لا يرى الملف", source: "18286d", state: machine}
+msg.access_request: {text: "طلب وصول", source: "b41f0e", state: machine}
+msg.asks_to_read: {text: "يطلب {$text} قراءة {$file}.", source: "1101e2", state: machine}
+msg.grant_access: {text: "منح الوصول", source: "c84625", state: machine}
+msg.decline_request: {text: "رفض الطلب", source: "860da6", state: machine}
+msg.delivered_of: {text: "سُلِّمت {$text}", source: "2b19e4", state: machine}
+msg.file_no_access: {text: "ملف دون وصول", source: "73e3d6", state: machine}
+msg.who_can_share_sees: {text: "سيرى الطلبَ من يمكنه مشاركة هذا الملف.", source: "3464b1", state: machine}
+msg.request_access: {text: "طلب الوصول", source: "859ca6", state: machine}
+msg.request_sent: {text: "ملف دون وصول · أُرسل الطلب", source: "344cb3", state: machine}
+msg.attach_file: {text: "إرفاق ملف", source: "0c431f", state: machine}
+msg.from_device: {text: "من الجهاز", source: "f831ef", state: machine}
+msg.new_file: {text: "ملف جديد", source: "3cb7ea", state: machine}
+msg.recent_in_vida: {text: "الأحدث في VIDA", source: "2127a7", state: machine}
+msg.not_everyone_sees: {text: "لا يراه الجميع", source: "33c689", state: machine}
+msg.not_your_owner: {text: "لست المالك", source: "27ddc5", state: machine}
+msg.everyone_here_sees: {text: "يراه الجميع هنا", source: "ca32c4", state: machine}
+msg.size_mb: {text: "{$n} م.ب", source: "ebcafe", state: machine}
+msg.members_no_access: {text: ".input {$n :integer}\n.match $n\nzero {{لا يوجد أعضاء دون وصول}}\none {{عضو واحد دون وصول}}\ntwo {{عضوان دون وصول}}\nfew {{{$n} أعضاء دون وصول}}\nmany {{{$n} عضوًا دون وصول}}\n* {{{$n} عضو دون وصول}}", source: "c0f5cb", state: machine}
+msg.time_no_access: {text: ".input {$n :integer}\n.match $n\nzero {{{$text} · {$n} دون وصول}}\none {{{$text} · شخص واحد دون وصول}}\ntwo {{{$text} · شخصان دون وصول}}\nfew {{{$text} · {$n} أشخاص دون وصول}}\nmany {{{$text} · {$n} شخصًا دون وصول}}\n* {{{$text} · {$n} شخص دون وصول}}", source: "71d75d", state: machine}
+msg.wont_see: {text: ".input {$n :integer}\n.match $n\nzero {{لا يوجد أعضاء لن يروا {$file}.}}\none {{لن يرى عضو واحد {$file}. يمكن لمالك الملف منح الوصول.}}\ntwo {{لن يرى عضوان {$file}. يمكن لمالك الملف منح الوصول.}}\nfew {{لن يرى {$n} أعضاء {$file}. يمكن لمالك الملف منح الوصول.}}\nmany {{لن يرى {$n} عضوًا {$file}. يمكن لمالك الملف منح الوصول.}}\n* {{لن يرى {$n} عضو {$file}. يمكن لمالك الملف منح الوصول.}}", source: "fc5387", state: machine}

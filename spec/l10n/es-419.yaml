@@ -428,3 +428,54 @@ msg.hour1: {text: "1 hora", source: "f030c3", state: machine}
 msg.members: {text: ".input {$n :integer}\n.match $n\none {{{$n} miembro}}\nmany {{{$n} miembros}}\n* {{{$n} miembros}}", source: "3d0fe5", state: machine}
 msg.votes: {text: ".input {$n :integer}\n.match $n\none {{{$n} voto · {$text}}}\nmany {{{$n} votos · {$text}}}\n* {{{$n} votos · {$text}}}", source: "65865d", state: machine}
 msg.file_kb: {text: "{$text} · {$n} KB", source: "cb3350", state: machine}
+msg.details: {text: "Detalles del mensaje", source: "57cf91", state: machine}
+msg.written_offline: {text: "Escrito sin conexión", source: "c8eed7", state: machine}
+msg.today_at: {text: "hoy, {$text}", source: "5c08ff", state: machine}
+msg.sent: {text: "Enviado", source: "35f49d", state: machine}
+msg.read_at: {text: "Leído · {$text}", source: "3b421f", state: machine}
+msg.delivered_at: {text: "Entregado · {$text}", source: "1ba134", state: machine}
+msg.delete_for_all: {text: "Eliminar para todos", source: "e055a8", state: machine}
+msg.with_file: {text: "Mensaje con archivo", source: "146df4", state: machine}
+msg.no_space: {text: "No hay espacio en el dispositivo. El mensaje no se publicó.", source: "3ada02", state: machine}
+msg.undelivered_retry: {text: "no entregado · enviar de nuevo", source: "fa09e8", state: machine}
+msg.undelivered: {text: "No entregado", source: "7e7e06", state: machine}
+msg.relay_dropped: {text: "El relé eliminó el mensaje antes de que se recibiera: se agotó el espacio.", source: "1b905b", state: machine}
+msg.send_again: {text: "Enviar de nuevo", source: "9fafcf", state: machine}
+msg.no_photo_access: {text: "Sin acceso, VIDA no puede ver tus fotos.", source: "b67565", state: machine}
+msg.choose_file: {text: "Elegir archivo", source: "eb7eb7", state: machine}
+msg.voice_title: {text: "Mensaje de voz", source: "999deb", state: machine}
+msg.no_mic: {text: "Sin micrófono no se puede grabar un mensaje de voz.", source: "df70b6", state: machine}
+msg.write_text: {text: "Escribir texto", source: "78a8fc", state: machine}
+msg.not_all_see: {text: "No todos en «{$name}» pueden ver {$file}.", source: "e7e5eb", state: machine}
+msg.grant_chat: {text: "Dar acceso al chat", source: "7b521c", state: machine}
+msg.read_only_new_too: {text: "Solo lectura, también para nuevos miembros", source: "2f9667", state: machine}
+msg.send_without_access: {text: "Enviar sin acceso", source: "a94a48", state: machine}
+msg.they_can_ask: {text: "Podrán pedirlo", source: "77d59f", state: machine}
+msg.send_file: {text: "Enviar archivo", source: "9db70c", state: machine}
+msg.cannot_share: {text: "No puedes compartirlo", source: "1a6de9", state: machine}
+msg.all_will_see: {text: "Todos verán el archivo", source: "bface2", state: machine}
+msg.public_channel_file: {text: "El canal es público. Cualquiera podrá leer {$file}.", source: "088883", state: machine}
+msg.open_to_all: {text: "Abrir a todos y enviar", source: "c81c2e", state: machine}
+msg.no_access: {text: "Sin acceso", source: "63bde5", state: machine}
+msg.asks_access: {text: "Pide acceso", source: "09a143", state: machine}
+msg.cannot_see_file: {text: "No ve el archivo", source: "18286d", state: machine}
+msg.access_request: {text: "Solicitud de acceso", source: "b41f0e", state: machine}
+msg.asks_to_read: {text: "{$text} pide leer {$file}.", source: "1101e2", state: machine}
+msg.grant_access: {text: "Dar acceso", source: "c84625", state: machine}
+msg.decline_request: {text: "Rechazar solicitud", source: "860da6", state: machine}
+msg.delivered_of: {text: "entregado {$text}", source: "2b19e4", state: machine}
+msg.file_no_access: {text: "Archivo sin acceso", source: "73e3d6", state: machine}
+msg.who_can_share_sees: {text: "Verá la solicitud quien pueda compartir este archivo.", source: "3464b1", state: machine}
+msg.request_access: {text: "Pedir acceso", source: "859ca6", state: machine}
+msg.request_sent: {text: "Archivo sin acceso · solicitud enviada", source: "344cb3", state: machine}
+msg.attach_file: {text: "Adjuntar archivo", source: "0c431f", state: machine}
+msg.from_device: {text: "Desde el dispositivo", source: "f831ef", state: machine}
+msg.new_file: {text: "Archivo nuevo", source: "3cb7ea", state: machine}
+msg.recent_in_vida: {text: "RECIENTES EN VIDA", source: "2127a7", state: machine}
+msg.not_everyone_sees: {text: "No todos lo ven", source: "33c689", state: machine}
+msg.not_your_owner: {text: "No eres propietario", source: "27ddc5", state: machine}
+msg.everyone_here_sees: {text: "Todos aquí lo ven", source: "ca32c4", state: machine}
+msg.size_mb: {text: "{$n} MB", source: "ebcafe", state: machine}
+msg.members_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$n} miembro no tiene acceso}}\nmany {{{$n} miembros no tienen acceso}}\n* {{{$n} miembros no tienen acceso}}", source: "c0f5cb", state: machine}
+msg.time_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} sin acceso}}\nmany {{{$text} · {$n} sin acceso}}\n* {{{$text} · {$n} sin acceso}}", source: "71d75d", state: machine}
+msg.wont_see: {text: ".input {$n :integer}\n.match $n\none {{{$n} miembro no verá {$file}. El propietario del archivo puede dar acceso.}}\nmany {{{$n} miembros no verán {$file}. El propietario del archivo puede dar acceso.}}\n* {{{$n} miembros no verán {$file}. El propietario del archivo puede dar acceso.}}", source: "fc5387", state: machine}

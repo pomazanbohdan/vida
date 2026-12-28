@@ -428,3 +428,54 @@ msg.hour1: {text: "1 година", source: "f030c3", state: reviewed}
 msg.members: {text: ".input {$n :integer}\n.match $n\none {{{$n} учасник}}\nfew {{{$n} учасники}}\nmany {{{$n} учасників}}\n* {{{$n} учасника}}", source: "3d0fe5", state: reviewed}
 msg.votes: {text: ".input {$n :integer}\n.match $n\none {{{$n} голос · {$text}}}\nfew {{{$n} голоси · {$text}}}\nmany {{{$n} голосів · {$text}}}\n* {{{$n} голосу · {$text}}}", source: "65865d", state: reviewed}
 msg.file_kb: {text: "{$text} · {$n} КБ", source: "cb3350", state: reviewed}
+msg.details: {text: "Деталі повідомлення", source: "57cf91", state: reviewed}
+msg.written_offline: {text: "Написано офлайн", source: "c8eed7", state: reviewed}
+msg.today_at: {text: "сьогодні, {$text}", source: "5c08ff", state: reviewed}
+msg.sent: {text: "Надіслано", source: "35f49d", state: reviewed}
+msg.read_at: {text: "Прочитано · {$text}", source: "3b421f", state: reviewed}
+msg.delivered_at: {text: "Доставлено · {$text}", source: "1ba134", state: reviewed}
+msg.delete_for_all: {text: "Видалити для всіх", source: "e055a8", state: reviewed}
+msg.with_file: {text: "Повідомлення з файлом", source: "146df4", state: reviewed}
+msg.no_space: {text: "Немає місця на пристрої. Повідомлення не опубліковане.", source: "3ada02", state: reviewed}
+msg.undelivered_retry: {text: "не доставлено · надіслати ще раз", source: "fa09e8", state: reviewed}
+msg.undelivered: {text: "Не доставлено", source: "7e7e06", state: reviewed}
+msg.relay_dropped: {text: "Релей видалив повідомлення до отримання: обсяг вичерпано.", source: "1b905b", state: reviewed}
+msg.send_again: {text: "Надіслати ще раз", source: "9fafcf", state: reviewed}
+msg.no_photo_access: {text: "Без доступу VIDA не бачить ваші фото.", source: "b67565", state: reviewed}
+msg.choose_file: {text: "Вибрати файл", source: "eb7eb7", state: reviewed}
+msg.voice_title: {text: "Голосове", source: "999deb", state: reviewed}
+msg.no_mic: {text: "Без мікрофона голосове не записати.", source: "df70b6", state: reviewed}
+msg.write_text: {text: "Написати текстом", source: "78a8fc", state: reviewed}
+msg.not_all_see: {text: "{$file} бачите не всі в чаті «{$name}».", source: "e7e5eb", state: reviewed}
+msg.grant_chat: {text: "Дати доступ чату", source: "7b521c", state: reviewed}
+msg.read_only_new_too: {text: "Лише читання, також новим учасникам", source: "2f9667", state: reviewed}
+msg.send_without_access: {text: "Надіслати без доступу", source: "a94a48", state: reviewed}
+msg.they_can_ask: {text: "Вони зможуть попросити", source: "77d59f", state: reviewed}
+msg.send_file: {text: "Надіслати файл", source: "9db70c", state: reviewed}
+msg.cannot_share: {text: "Ви не можете ділитися", source: "1a6de9", state: reviewed}
+msg.all_will_see: {text: "Файл побачать усі", source: "bface2", state: reviewed}
+msg.public_channel_file: {text: "Канал публічний. {$file} зможе читати кожен.", source: "088883", state: reviewed}
+msg.open_to_all: {text: "Відкрити всім і надіслати", source: "c81c2e", state: reviewed}
+msg.no_access: {text: "Без доступу", source: "63bde5", state: reviewed}
+msg.asks_access: {text: "Просить доступ", source: "09a143", state: reviewed}
+msg.cannot_see_file: {text: "Не бачить файл", source: "18286d", state: reviewed}
+msg.access_request: {text: "Запит доступу", source: "b41f0e", state: reviewed}
+msg.asks_to_read: {text: "{$text} просить читати {$file}.", source: "1101e2", state: reviewed}
+msg.grant_access: {text: "Дати доступ", source: "c84625", state: reviewed}
+msg.decline_request: {text: "Відхилити запит", source: "860da6", state: reviewed}
+msg.delivered_of: {text: "доставлено {$text}", source: "2b19e4", state: reviewed}
+msg.file_no_access: {text: "Файл без доступу", source: "73e3d6", state: reviewed}
+msg.who_can_share_sees: {text: "Запит побачить той, хто може ділитися цим файлом.", source: "3464b1", state: reviewed}
+msg.request_access: {text: "Попросити доступ", source: "859ca6", state: reviewed}
+msg.request_sent: {text: "Файл без доступу · запит надіслано", source: "344cb3", state: reviewed}
+msg.attach_file: {text: "Вкласти файл", source: "0c431f", state: reviewed}
+msg.from_device: {text: "З пристрою", source: "f831ef", state: reviewed}
+msg.new_file: {text: "Новий файл", source: "3cb7ea", state: reviewed}
+msg.recent_in_vida: {text: "НЕДАВНІ У VIDA", source: "2127a7", state: reviewed}
+msg.not_everyone_sees: {text: "Бачать не всі", source: "33c689", state: reviewed}
+msg.not_your_owner: {text: "Власник — не ви", source: "27ddc5", state: reviewed}
+msg.everyone_here_sees: {text: "Бачать усі тут", source: "ca32c4", state: reviewed}
+msg.size_mb: {text: "{$n} МБ", source: "ebcafe", state: reviewed}
+msg.members_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$n} учасник не має доступу}}\nfew {{{$n} учасники не мають доступу}}\nmany {{{$n} учасників не мають доступу}}\n* {{{$n} учасника не мають доступу}}", source: "c0f5cb", state: reviewed}
+msg.time_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} не має доступу}}\nfew {{{$text} · {$n} не мають доступу}}\nmany {{{$text} · {$n} не мають доступу}}\n* {{{$text} · {$n} не мають доступу}}", source: "71d75d", state: reviewed}
+msg.wont_see: {text: ".input {$n :integer}\n.match $n\none {{{$n} учасник не побачить {$file}. Доступ може дати власник файла.}}\nfew {{{$n} учасники не побачать {$file}. Доступ може дати власник файла.}}\nmany {{{$n} учасників не побачать {$file}. Доступ може дати власник файла.}}\n* {{{$n} учасника не побачать {$file}. Доступ може дати власник файла.}}", source: "fc5387", state: reviewed}

@@ -428,3 +428,54 @@ msg.hour1: {text: "1 hour"}
 msg.members: {text: ".input {$n :integer}\n.match $n\none {{{$n} member}}\n* {{{$n} members}}"}
 msg.votes: {text: ".input {$n :integer}\n.match $n\none {{{$n} vote · {$text}}}\n* {{{$n} votes · {$text}}}", screens: [MSG]}
 msg.file_kb: {text: "{$text} · {$n} KB", screens: [CHL, MSG]}
+msg.details: {text: "Message details"}
+msg.written_offline: {text: "Written offline"}
+msg.today_at: {text: "today, {$text}", screens: [MSG]}
+msg.sent: {text: "Sent"}
+msg.read_at: {text: "Read · {$text}", screens: [MSG]}
+msg.delivered_at: {text: "Delivered · {$text}", screens: [MSG]}
+msg.delete_for_all: {text: "Delete for everyone"}
+msg.with_file: {text: "Message with a file"}
+msg.no_space: {text: "No space on the device. The message wasn't published."}
+msg.undelivered_retry: {text: "not delivered · send again"}
+msg.undelivered: {text: "Not delivered"}
+msg.relay_dropped: {text: "The relay deleted the message before it was received: storage is full."}
+msg.send_again: {text: "Send again"}
+msg.no_photo_access: {text: "Without access, VIDA can't see your photos."}
+msg.choose_file: {text: "Choose file"}
+msg.voice_title: {text: "Voice message"}
+msg.no_mic: {text: "A voice message can't be recorded without the microphone."}
+msg.write_text: {text: "Type instead"}
+msg.not_all_see: {text: "Not everyone in “{$name}” can see {$file}."}
+msg.grant_chat: {text: "Give the chat access"}
+msg.read_only_new_too: {text: "View only, including new members"}
+msg.send_without_access: {text: "Send without access"}
+msg.they_can_ask: {text: "They can ask for it"}
+msg.send_file: {text: "Send file"}
+msg.cannot_share: {text: "You can't share this"}
+msg.all_will_see: {text: "Everyone will see the file"}
+msg.public_channel_file: {text: "The channel is public. Anyone will be able to read {$file}."}
+msg.open_to_all: {text: "Open to everyone and send"}
+msg.no_access: {text: "No access"}
+msg.asks_access: {text: "Asks for access"}
+msg.cannot_see_file: {text: "Can't see the file"}
+msg.access_request: {text: "Access request"}
+msg.asks_to_read: {text: "{$text} asks to read {$file}.", screens: [MSG]}
+msg.grant_access: {text: "Give access"}
+msg.decline_request: {text: "Decline request"}
+msg.delivered_of: {text: "delivered {$text}", screens: [MSG]}
+msg.file_no_access: {text: "File without access"}
+msg.who_can_share_sees: {text: "Someone who can share this file will see the request."}
+msg.request_access: {text: "Request access"}
+msg.request_sent: {text: "File without access · request sent"}
+msg.attach_file: {text: "Attach file"}
+msg.from_device: {text: "From device"}
+msg.new_file: {text: "New file"}
+msg.recent_in_vida: {text: "RECENT IN VIDA"}
+msg.not_everyone_sees: {text: "Not everyone can see it"}
+msg.not_your_owner: {text: "You're not the owner"}
+msg.everyone_here_sees: {text: "Everyone here can see it"}
+msg.size_mb: {text: "{$n} MB"}
+msg.members_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$n} member doesn't have access}}\n* {{{$n} members don't have access}}"}
+msg.time_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} without access}}\n* {{{$text} · {$n} without access}}", screens: [MSG]}
+msg.wont_see: {text: ".input {$n :integer}\n.match $n\none {{{$n} member won't see {$file}. The file owner can give access.}}\n* {{{$n} members won't see {$file}. The file owner can give access.}}"}
