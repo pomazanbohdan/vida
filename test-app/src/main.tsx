@@ -26,6 +26,10 @@ const chosen = (screen: string, n: Node, value?: string): Node => {
   return {
     ...n,
     ...(pick !== undefined && n.n === "Subtitle" ? { t: pick } : {}),
+    // збережений загальний обсяг видно й у заголовках релея
+    ...(/^DATA-(17|22)$/.test(screen) && picked.has("DATA-17|total") && /з 10 ГБ$/.test(n.t ?? "")
+      ? { t: n.t!.replace(/10 ГБ$/, picked.get("DATA-17|total")!) }
+      : {}),
     ...(n.ch ? { ch: n.ch.map((c) => chosen(screen, c, pick)) } : {}),
   };
 };
@@ -327,6 +331,17 @@ function App() {
       if (screen.id === "NOTE-22" && l.to === "NOTE-23") {
         const file = nodes(screen).find((n) => n.checked !== undefined && words(n).includes("plan-yard.pdf"));
         done.noYard = !!file && !ctx.checked(file);
+      }
+      // зведення на «Мій релей» оновлюється лише після збереження лімітів
+      if (screen.id === "DATA-22" && l.to.startsWith("done:")) {
+        const value = (title: string) => {
+          const row = nodes(screen).find((n) => n.l?.k === "row" && titleOf(n) === title);
+          return row && nodes(row).find((n) => n.n === "Subtitle")?.t;
+        };
+        const per = value("Обсяг на людину");
+        picked.set("DATA-17|Зберігання", `${value("Строк зберігання")} · ${per === "Без ліміту" ? "без ліміту" : `${per} на людину`}`);
+        const total = value("Обсяг загалом");
+        if (total && total !== "Без ліміту") picked.set("DATA-17|total", total);
       }
       const no = refused(done, screen.id, nodes(screen).find((n) => n.l === l)!, l.to);
       if (no) return setToast({ text: no });
