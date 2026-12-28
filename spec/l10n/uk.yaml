@@ -131,3 +131,175 @@ onb.onb11.title: {text: "Оновіть VIDA", source: "295fda", state: reviewed
 onb.onb11.newer: {text: "Файл новішої версії", source: "3a8602", state: reviewed}
 onb.onb11.body: {text: "Цей клієнт не читає такий файл. Його не змінено, нічого не відновлено частково.", source: "c80c90", state: reviewed}
 button.update: {text: "Оновити", source: "fb91e2", state: reviewed}
+set.set01.settings: {text: "Налаштування", source: "c7f73b", state: reviewed}
+set.set01.search_settings: {text: "Пошук у налаштуваннях", source: "9a6f37", state: reviewed}
+set.set01.personal: {text: "ПЕРСОНАЛЬНІ", source: "3c40f6", state: reviewed}
+set.set01.theme: {text: "Тема", source: "a797e3", state: reviewed}
+set.set01.system_default: {text: "Як у системі", source: "9d8d38", state: reviewed}
+set.set01.privacy_folders_blocked: {text: "Приватність, папки, заблоковані", source: "385eb4", state: reviewed}
+set.set01.language: {text: "Мова", source: "89b86a", state: reviewed}
+set.set01.off_this_device: {text: "Вимкнено · цей пристрій", source: "66448c", state: reviewed}
+set.set01.network: {text: "Мережа", source: "53ebc5", state: reviewed}
+set.set01.2_relays_tor_off: {text: "2 релеї · Tor вимкнено", source: "8f2513", state: reviewed}
+set.set01.space_maiak: {text: "ПРОСТІР «МАЯК»", source: "1e4b54", state: reviewed}
+set.set01.apps: {text: "Застосунки", source: "d9a368", state: reviewed}
+set.set01.members_and_roles: {text: "Учасники й ролі", source: "9332ef", state: reviewed}
+set.set01.data: {text: "ДАНІ", source: "580393", state: reviewed}
+set.set01.auto_download: {text: "Автозавантаження", source: "09cc23", state: reviewed}
+set.set01.wi_fi_mobile_roaming: {text: "Wi-Fi, мобільна, роумінг", source: "8c0854", state: reviewed}
+set.set01.security_and_devices: {text: "Безпека й пристрої", source: "89f5c6", state: reviewed}
+set.set01.export_and_deletion: {text: "Експорт і видалення", source: "e8cd27", state: reviewed}
+set.set01.diagnostics: {text: "Діагностика", source: "3af227", state: reviewed}
+set.set01.help: {text: "ДОПОМОГА", source: "ee7929", state: reviewed}
+set.set01.help_center: {text: "Довідка", source: "46fc1a", state: reviewed}
+set.set01.contact_the_team: {text: "Звʼязок із командою", source: "78dadf", state: reviewed}
+set.set01.privacy: {text: "Приватність", source: "cf0148", state: reviewed}
+set.set01.terms_of_use: {text: "Умови використання", source: "8a069e", state: reviewed}
+set.set02.default: {text: "За замовчуванням", source: "808d7d", state: reviewed}
+set.set02.light: {text: "Світла", source: "a36ef8", state: reviewed}
+set.set02.dark: {text: "Темна", source: "ae1ef0", state: reviewed}
+set.set02.palette: {text: "Палітра", source: "bd6f10", state: reviewed}
+set.set02.teal: {text: "Бірюза", source: "df0ad3", state: reviewed}
+set.set02.standard_palette: {text: "Типова", source: "083091", state: reviewed}
+set.set02.indigo: {text: "Індиго", source: "3b4e29", state: reviewed}
+set.set02.light_and_dark: {text: "Світла й темна", source: "e3e7d8", state: reviewed}
+set.set02.matcha: {text: "Матча", source: "317a96", state: reviewed}
+set.set02.terracotta: {text: "Теракота", source: "8be6e6", state: reviewed}
+set.set03.interface_language: {text: "Мова інтерфейсу", source: "9407e9", state: reviewed}
+set.set03.language_name: {text: "Назва мови", source: "2c2835", state: reviewed}
+set.set03.same_as_phone: {text: "Як у телефоні", source: "42bf0b", state: reviewed}
+set.set03.right_to_left: {text: "Справа наліво", source: "da502a", state: reviewed}
+set.set03.15_more_options_scroll_or: {text: "Ще 15 варіантів — прокрутіть або шукайте.", source: "4f9a42", state: reviewed}
+set.set03.formats: {text: "Формати", source: "2804d9", state: reviewed}
+set.set04.this_device: {text: "Цей пристрій", source: "fa5a6d", state: reviewed}
+set.set04.system_banners: {text: "Системні банери", source: "84d1e9", state: reviewed}
+set.set04.allowed: {text: "Дозволено", source: "77c7b4", state: reviewed}
+set.set04.read_state: {text: "Прочитане", source: "4d2bef", state: reviewed}
+set.set04.shared_across_all_devices: {text: "Спільне для всіх пристроїв", source: "7ea441", state: reviewed}
+set.set04.wake_up: {text: "Пробудження", source: "5c3d54", state: reviewed}
+set.set04.public_profile_only: {text: "Лише для публічного профілю", source: "71670e", state: reviewed}
+set.set04.do_not_disturb: {text: "Не турбувати", source: "622f0e", state: reviewed}
+set.set04.off_quiet_hours: {text: "Вимкнено · тихі години", source: "c24f8a", state: reviewed}
+set.set05.android_this_device_only: {text: "Android · лише цей пристрій", source: "4a1277", state: reviewed}
+set.set05.push_wake_up: {text: "Push-пробудження", source: "53b559", state: reviewed}
+set.set05.off: {text: "Вимкнено", source: "e3de5a", state: reviewed}
+set.set06.availability: {text: "Доступність", source: "681b5b", state: reviewed}
+set.set06.follows_system_rules: {text: "За правилами системи", source: "3bad22", state: reviewed}
+set.set06.persistent_notification_more_battery_use: {text: "Постійне сповіщення, більше витрат батареї", source: "59aa1c", state: reviewed}
+set.set07.allow_notifications: {text: "Дозволити сповіщення?", source: "47e0aa", state: reviewed}
+set.set07.an_android_system_dialog_not: {text: "Системне вікно Android, не VIDA", source: "4302d2", state: reviewed}
+set.set09.the_mode_stays_off_without: {text: "Без дозволу на сповіщення режим не увімкнено.", source: "d5855a", state: reviewed}
+set.set10.chat_folders: {text: "Папки чатів", source: "7ab618", state: reviewed}
+set.set10.blocked: {text: "Заблоковані", source: "99613c", state: reviewed}
+set.set11.read_receipts: {text: "Звіти про прочитання", source: "3259b1", state: reviewed}
+set.set11.show_when_i_m_online: {text: "Показувати, коли я в мережі", source: "1b9e39", state: reviewed}
+set.set11.show_typing: {text: "Показувати набір тексту", source: "0ad3a7", state: reviewed}
+set.set11.link_previews: {text: "Попередній перегляд посилань", source: "a56ebf", state: reviewed}
+set.set11.data_and_rights: {text: "Дані та права", source: "bad0c0", state: reviewed}
+set.set11.what_is_stored_copy_deletion: {text: "Що зберігається, копія, видалення", source: "098f35", state: reviewed}
+set.set12.person: {text: "Людина", source: "8c41ae", state: reviewed}
+set.set12.channel: {text: "Канал", source: "879f0b", state: reviewed}
+set.set13.new_permissions_for_inventory: {text: "Нові дозволи «Інвентар»", source: "c8cf46", state: reviewed}
+set.set13.read_only_until_you_agree: {text: "До згоди — лише читання", source: "18aaa1", state: reviewed}
+set.set13.version_2_0: {text: "Версія 2.0", source: "3c9533", state: reviewed}
+set.set13.adds_barcodes_and_a_new: {text: "Додає штрихкоди й новий формат списків", source: "d35bfc", state: reviewed}
+set.set13.new_permissions: {text: "Нові дозволи", source: "05dbd6", state: reviewed}
+set.set13.camera: {text: "Камера", source: "4da9c9", state: reviewed}
+set.set13.compatibility: {text: "Сумісність", source: "5d60c7", state: reviewed}
+set.set13.works_on_this_device: {text: "Підходить для цього пристрою", source: "c01b25", state: reviewed}
+set.set13.review_and_allow: {text: "Переглянути й дозволити", source: "bfb637", state: reviewed}
+set.set14.security: {text: "Безпека", source: "f25ce1", state: reviewed}
+set.set14.app_lock: {text: "Замок застосунку", source: "a34fa2", state: reviewed}
+set.set14.biometrics_or_device_pin: {text: "Біометрія чи PIN пристрою", source: "0de14d", state: reviewed}
+set.set14.unlock_with_fingerprint_or_face: {text: "Розблокування пальцем чи обличчям", source: "b3a8e6", state: reviewed}
+set.set14.otherwise_the_device_pin: {text: "Інакше PIN пристрою", source: "774aa9", state: reviewed}
+set.set14.lock_after_minimizing: {text: "БЛОКУВАТИ ПІСЛЯ ЗГОРТАННЯ", source: "2d383a", state: reviewed}
+set.set14.immediately: {text: "Одразу", source: "21b60a", state: reviewed}
+set.set14.after_1_minute: {text: "Через 1 хвилину", source: "47b449", state: reviewed}
+set.set14.after_30_minutes: {text: "Через 30 хвилин", source: "095b73", state: reviewed}
+set.set14.while_locked_notifications_hide_text: {text: "Поки заблоковано, сповіщення без тексту й імен.", source: "b7db1f", state: reviewed}
+set.set14.recovery_and_devices: {text: "Відновлення й пристрої", source: "acae20", state: reviewed}
+set.set15.vida_is_locked: {text: "VIDA заблоковано", source: "713d57", state: reviewed}
+set.set15.unlock_with_fingerprint: {text: "Розблокувати пальцем", source: "ce8845", state: reviewed}
+set.set15.enter_device_pin: {text: "Ввести PIN пристрою", source: "4340a4", state: reviewed}
+set.set16.lock_unavailable: {text: "Замок недоступний", source: "e0aad9", state: reviewed}
+set.set16.turn_on_screen_lock_on: {text: "Увімкніть блокування екрана в пристрої", source: "1845c4", state: reviewed}
+set.set16.open_device_settings: {text: "Відкрити налаштування пристрою", source: "dcce56", state: reviewed}
+set.set17.no_fingerprint_set_up: {text: "Відбиток не налаштований", source: "4db50a", state: reviewed}
+set.set17.add_one_in_your_device: {text: "Додайте його в налаштуваннях пристрою", source: "c7e21a", state: reviewed}
+set.set18.wake_up_via_relay: {text: "Пробудження через релей", source: "8fea92", state: reviewed}
+set.set18.what_the_relay_sees: {text: "Що бачить релей", source: "f1e6dd", state: reviewed}
+set.set18.device_token_and_time_no: {text: "Токен пристрою й час. Без вмісту", source: "497f5f", state: reviewed}
+set.set18.for_public_profiles_only: {text: "Лише для публічного профілю.", source: "a2c612", state: reviewed}
+set.set19.an_anonymous_profile_is_not: {text: "Анонімний профіль не реєструється у зовнішніх push-службах.", source: "db7820", state: reviewed}
+set.set20.calls_and_messages_arrive_silently: {text: "Дзвінки й повідомлення прийдуть без сигналу, доки VIDA закрита.", source: "879857", state: reviewed}
+set.set20.open_phone_settings: {text: "Відкрити налаштування телефона", source: "3e3acb", state: reviewed}
+set.set21.doesn_t_change_language_or: {text: "Не змінює мову й дані", source: "e2ef83", state: reviewed}
+set.set21.date_time_and_units: {text: "Дата, час і одиниці", source: "fb8a96", state: reviewed}
+set.set21.time: {text: "Час", source: "6c82e6", state: reviewed}
+set.set21.24_hour_18_05: {text: "24 години · 18:05", source: "fc2fef", state: reviewed}
+set.set21.first_day_of_week: {text: "Перший день тижня", source: "8bdd95", state: reviewed}
+set.set21.monday: {text: "Понеділок", source: "932eeb", state: reviewed}
+set.set21.units: {text: "Одиниці", source: "127482", state: reviewed}
+set.set21.metric: {text: "Метричні", source: "b2bb76", state: reviewed}
+set.set25.this_device_only: {text: "Лише цей пристрій", source: "8d317a", state: reviewed}
+set.set25.download_automatically: {text: "ЗАВАНТАЖУВАТИ САМОСТІЙНО", source: "ac82f2", state: reviewed}
+set.set25.wi_fi: {text: "Wi-Fi", source: "780ff7", state: reviewed}
+set.set25.up_to_100_mb: {text: "До 100 МБ", source: "de7b06", state: reviewed}
+set.set25.mobile_data: {text: "Мобільна мережа", source: "018130", state: reviewed}
+set.set25.up_to_5_mb: {text: "До 5 МБ", source: "fc383e", state: reviewed}
+set.set25.roaming: {text: "Роумінг", source: "d2ae3f", state: reviewed}
+set.set25.don_t_download: {text: "Не завантажувати", source: "ff43d2", state: reviewed}
+set.set25.text_thumbnails_and_voice_messages: {text: "Текст, мініатюри й голосові завантажуються завжди.", source: "8e124b", state: reviewed}
+set.set26.data_saver_is_on_attachments: {text: "Увімкнено ощадний режим телефона: вкладення самі не завантажуються.", source: "0d33af", state: reviewed}
+set.set27.less_than_1_gb_free: {text: "Вільно менше 1 ГБ: автозавантаження зупинено.", source: "a76f36", state: reviewed}
+set.set27.free_up_space: {text: "Звільнити місце", source: "14d6c5", state: reviewed}
+set.set28.up_to_20_mb: {text: "До 20 МБ", source: "f5e5dd", state: reviewed}
+set.set32.date_format: {text: "Формат дати", source: "94ee88", state: reviewed}
+set.set33.time_format: {text: "Формат часу", source: "8f3bd1", state: reviewed}
+set.set33.12_hour_6_05_pm: {text: "12 годин · 6:05 PM", source: "6e0826", state: reviewed}
+set.set34.saturday: {text: "Субота", source: "17063c", state: reviewed}
+set.set34.sunday: {text: "Неділя", source: "bc5dd0", state: reviewed}
+set.set35.imperial: {text: "Імперські", source: "5d3908", state: reviewed}
+set.set36.what_is_stored_and_your: {text: "Що зберігається і ваші права", source: "9fd4bf", state: reviewed}
+set.set36.data_on_your_devices: {text: "Дані на ваших пристроях", source: "f9fbdc", state: reviewed}
+set.set36.messages_notes_files_keys: {text: "Повідомлення, нотатки, файли, ключі", source: "519a7e", state: reviewed}
+set.set36.what_others_see: {text: "Що бачать інші", source: "af855f", state: reviewed}
+set.set36.only_what_you_share: {text: "Лише те, чим ви поділилися", source: "f3ea5a", state: reviewed}
+set.set36.relay: {text: "Релей", source: "9f537f", state: reviewed}
+set.set36.passes_encrypted_data_can_t: {text: "Передає зашифроване, вмісту не читає", source: "8604cd", state: reviewed}
+set.set36.get_a_copy_or_delete: {text: "Отримати копію або видалити", source: "639872", state: reviewed}
+set.set36.data_export_and_deletion: {text: "Експорт і видалення даних", source: "cf841c", state: reviewed}
+set.set36.the_controller_and_contact_address: {text: "Відповідальну особу й адресу для запитів визначимо до публічного запуску.", source: "708aac", state: reviewed}
+set.set37.turn_on_now: {text: "Увімкнути зараз", source: "57ab12", state: reviewed}
+set.set37.no_sound_or_banners: {text: "Без звуку й банерів", source: "589b34", state: reviewed}
+set.set37.quiet_hours: {text: "Тихі години", source: "706b24", state: reviewed}
+set.set37.daily_on_schedule: {text: "Щодня за розкладом", source: "1ed2ec", state: reviewed}
+set.set37.start: {text: "Початок", source: "952f37", state: reviewed}
+set.set37.end: {text: "Кінець", source: "a2bb9d", state: reviewed}
+set.set37.exceptions: {text: "ВИНЯТКИ", source: "80b0eb", state: reviewed}
+set.set37.selected_contacts: {text: "Вибрані контакти", source: "77ab31", state: reviewed}
+set.set37.2_contacts: {text: "2 контакти", source: "e5da82", state: reviewed}
+set.set37.repeat_call: {text: "Повторний дзвінок", source: "109806", state: reviewed}
+set.set37.second_call_within_5_minutes: {text: "Другий виклик за 5 хвилин", source: "c31a8c", state: reviewed}
+set.set37.tasks_events_notes: {text: "Задачі, події, нотатки", source: "8b6c9e", state: reviewed}
+set.set38.in_settings: {text: "У налаштуваннях", source: "d449ef", state: reviewed}
+set.set38.what_to_find: {text: "Що знайти", source: "cd9149", state: reviewed}
+set.set38.notifications: {text: "сповіщення", source: "1b60d2", state: reviewed}
+set.set38.settings_notifications: {text: "Налаштування · Сповіщення", source: "a649bc", state: reviewed}
+set.set39.works_without_a_network: {text: "Працює без мережі", source: "7ba2b3", state: reviewed}
+set.set39.how_to_keep_access: {text: "Як зберегти доступ", source: "4166ac", state: reviewed}
+set.set39.recovery_file_and_password: {text: "Файл відновлення й пароль", source: "44b298", state: reviewed}
+set.set39.how_to_add_a_device: {text: "Як додати пристрій", source: "50a416", state: reviewed}
+set.set39.qr_code_file_or_text: {text: "QR, файл або текст", source: "572a19", state: reviewed}
+set.set39.what_works_offline: {text: "Що працює офлайн", source: "879e9f", state: reviewed}
+set.set39.chats_notes_tasks: {text: "Чати, нотатки, задачі", source: "8ae3e5", state: reviewed}
+set.set40.write_to_us: {text: "Написати нам", source: "32d5db", state: reviewed}
+set.set40.no_profile_data: {text: "Без даних профілю", source: "5b8fee", state: reviewed}
+set.set40.describe_what_happened: {text: "Опишіть, що сталося", source: "8cc16f", state: reviewed}
+set.set40.only_this_text_is_sent: {text: "Надсилається лише цей текст. Звіт діагностики додається окремо на екрані «Діагностика».", source: "4816f5", state: reviewed}
+set.set40.send: {text: "Надіслати", source: "9bc257", state: reviewed}
+set.set41.terms: {text: "Умови", source: "a55a27", state: reviewed}
+set.set41.draft_not_yet_published: {text: "Чернетка до публікації", source: "3eb37f", state: reviewed}
+set.set41.you_are_responsible_for_the: {text: "Ви відповідаєте за вміст, яким ділитеся. Копії, вже отримані іншими, відкликати неможливо.", source: "97abfe", state: reviewed}
+set.set41.the_full_text_and_responsible: {text: "Повний текст і відповідальну особу визначимо до публічного випуску.", source: "34b0e5", state: reviewed}

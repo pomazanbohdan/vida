@@ -131,3 +131,175 @@ onb.onb11.title: {text: "请更新 VIDA", source: "295fda", state: machine}
 onb.onb11.newer: {text: "来自更新版本的文件", source: "3a8602", state: machine}
 onb.onb11.body: {text: "此客户端无法读取该文件。文件未被修改，也未进行任何部分恢复。", source: "c80c90", state: machine}
 button.update: {text: "更新", source: "fb91e2", state: machine}
+set.set01.settings: {text: "设置", source: "c7f73b", state: machine}
+set.set01.search_settings: {text: "搜索设置", source: "9a6f37", state: machine}
+set.set01.personal: {text: "个人", source: "3c40f6", state: machine}
+set.set01.theme: {text: "主题", source: "a797e3", state: machine}
+set.set01.system_default: {text: "跟随系统", source: "9d8d38", state: machine}
+set.set01.privacy_folders_blocked: {text: "隐私、文件夹、已屏蔽", source: "385eb4", state: machine}
+set.set01.language: {text: "语言", source: "89b86a", state: machine}
+set.set01.off_this_device: {text: "已关闭 · 本设备", source: "66448c", state: machine}
+set.set01.network: {text: "网络", source: "53ebc5", state: machine}
+set.set01.2_relays_tor_off: {text: "2 个中继 · Tor 已关闭", source: "8f2513", state: machine}
+set.set01.space_maiak: {text: "“MAIAK”空间", source: "1e4b54", state: machine}
+set.set01.apps: {text: "应用", source: "d9a368", state: machine}
+set.set01.members_and_roles: {text: "成员与角色", source: "9332ef", state: machine}
+set.set01.data: {text: "数据", source: "580393", state: machine}
+set.set01.auto_download: {text: "自动下载", source: "09cc23", state: machine}
+set.set01.wi_fi_mobile_roaming: {text: "Wi-Fi、移动网络、漫游", source: "8c0854", state: machine}
+set.set01.security_and_devices: {text: "安全与设备", source: "89f5c6", state: machine}
+set.set01.export_and_deletion: {text: "导出与删除", source: "e8cd27", state: machine}
+set.set01.diagnostics: {text: "诊断", source: "3af227", state: machine}
+set.set01.help: {text: "帮助", source: "ee7929", state: machine}
+set.set01.help_center: {text: "帮助中心", source: "46fc1a", state: machine}
+set.set01.contact_the_team: {text: "联系团队", source: "78dadf", state: machine}
+set.set01.privacy: {text: "隐私", source: "cf0148", state: machine}
+set.set01.terms_of_use: {text: "使用条款", source: "8a069e", state: machine}
+set.set02.default: {text: "默认", source: "808d7d", state: machine}
+set.set02.light: {text: "浅色", source: "a36ef8", state: machine}
+set.set02.dark: {text: "深色", source: "ae1ef0", state: machine}
+set.set02.palette: {text: "配色", source: "bd6f10", state: machine}
+set.set02.teal: {text: "青绿", source: "df0ad3", state: machine}
+set.set02.standard_palette: {text: "默认配色", source: "083091", state: machine}
+set.set02.indigo: {text: "靛蓝", source: "3b4e29", state: machine}
+set.set02.light_and_dark: {text: "浅色与深色", source: "e3e7d8", state: machine}
+set.set02.matcha: {text: "抹茶", source: "317a96", state: machine}
+set.set02.terracotta: {text: "陶土", source: "8be6e6", state: machine}
+set.set03.interface_language: {text: "界面语言", source: "9407e9", state: machine}
+set.set03.language_name: {text: "语言名称", source: "2c2835", state: machine}
+set.set03.same_as_phone: {text: "跟随手机", source: "42bf0b", state: machine}
+set.set03.right_to_left: {text: "从右到左", source: "da502a", state: machine}
+set.set03.15_more_options_scroll_or: {text: "还有 15 个选项——滑动或搜索。", source: "4f9a42", state: machine}
+set.set03.formats: {text: "格式", source: "2804d9", state: machine}
+set.set04.this_device: {text: "本设备", source: "fa5a6d", state: machine}
+set.set04.system_banners: {text: "系统横幅", source: "84d1e9", state: machine}
+set.set04.allowed: {text: "已允许", source: "77c7b4", state: machine}
+set.set04.read_state: {text: "已读状态", source: "4d2bef", state: machine}
+set.set04.shared_across_all_devices: {text: "所有设备同步", source: "7ea441", state: machine}
+set.set04.wake_up: {text: "唤醒", source: "5c3d54", state: machine}
+set.set04.public_profile_only: {text: "仅限公开身份", source: "71670e", state: machine}
+set.set04.do_not_disturb: {text: "勿扰", source: "622f0e", state: machine}
+set.set04.off_quiet_hours: {text: "已关闭 · 安静时段", source: "c24f8a", state: machine}
+set.set05.android_this_device_only: {text: "Android · 仅本设备", source: "4a1277", state: machine}
+set.set05.push_wake_up: {text: "推送唤醒", source: "53b559", state: machine}
+set.set05.off: {text: "已关闭", source: "e3de5a", state: machine}
+set.set06.availability: {text: "在线状态", source: "681b5b", state: machine}
+set.set06.follows_system_rules: {text: "按系统规则", source: "3bad22", state: machine}
+set.set06.persistent_notification_more_battery_use: {text: "常驻通知，更耗电", source: "59aa1c", state: machine}
+set.set07.allow_notifications: {text: "允许通知？", source: "47e0aa", state: machine}
+set.set07.an_android_system_dialog_not: {text: "这是 Android 系统窗口，而非 VIDA", source: "4302d2", state: machine}
+set.set09.the_mode_stays_off_without: {text: "没有通知权限，该模式未启用。", source: "d5855a", state: machine}
+set.set10.chat_folders: {text: "聊天文件夹", source: "7ab618", state: machine}
+set.set10.blocked: {text: "已屏蔽", source: "99613c", state: machine}
+set.set11.read_receipts: {text: "已读回执", source: "3259b1", state: machine}
+set.set11.show_when_i_m_online: {text: "显示我的在线状态", source: "1b9e39", state: machine}
+set.set11.show_typing: {text: "显示正在输入", source: "0ad3a7", state: machine}
+set.set11.link_previews: {text: "链接预览", source: "a56ebf", state: machine}
+set.set11.data_and_rights: {text: "数据与权利", source: "bad0c0", state: machine}
+set.set11.what_is_stored_copy_deletion: {text: "存储内容、副本、删除", source: "098f35", state: machine}
+set.set12.person: {text: "个人", source: "8c41ae", state: machine}
+set.set12.channel: {text: "频道", source: "879f0b", state: machine}
+set.set13.new_permissions_for_inventory: {text: "“库存”的新权限", source: "c8cf46", state: machine}
+set.set13.read_only_until_you_agree: {text: "同意前仅可读取", source: "18aaa1", state: machine}
+set.set13.version_2_0: {text: "版本 2.0", source: "3c9533", state: machine}
+set.set13.adds_barcodes_and_a_new: {text: "新增条形码和新的清单格式", source: "d35bfc", state: machine}
+set.set13.new_permissions: {text: "新权限", source: "05dbd6", state: machine}
+set.set13.camera: {text: "相机", source: "4da9c9", state: machine}
+set.set13.compatibility: {text: "兼容性", source: "5d60c7", state: machine}
+set.set13.works_on_this_device: {text: "适用于本设备", source: "c01b25", state: machine}
+set.set13.review_and_allow: {text: "查看并允许", source: "bfb637", state: machine}
+set.set14.security: {text: "安全", source: "f25ce1", state: machine}
+set.set14.app_lock: {text: "应用锁", source: "a34fa2", state: machine}
+set.set14.biometrics_or_device_pin: {text: "生物识别或设备 PIN", source: "0de14d", state: machine}
+set.set14.unlock_with_fingerprint_or_face: {text: "指纹或面容解锁", source: "b3a8e6", state: machine}
+set.set14.otherwise_the_device_pin: {text: "否则使用设备 PIN", source: "774aa9", state: machine}
+set.set14.lock_after_minimizing: {text: "切到后台后锁定", source: "2d383a", state: machine}
+set.set14.immediately: {text: "立即", source: "21b60a", state: machine}
+set.set14.after_1_minute: {text: "1 分钟后", source: "47b449", state: machine}
+set.set14.after_30_minutes: {text: "30 分钟后", source: "095b73", state: machine}
+set.set14.while_locked_notifications_hide_text: {text: "锁定期间，通知不显示内容和姓名。", source: "b7db1f", state: machine}
+set.set14.recovery_and_devices: {text: "恢复与设备", source: "acae20", state: machine}
+set.set15.vida_is_locked: {text: "VIDA 已锁定", source: "713d57", state: machine}
+set.set15.unlock_with_fingerprint: {text: "指纹解锁", source: "ce8845", state: machine}
+set.set15.enter_device_pin: {text: "输入设备 PIN", source: "4340a4", state: machine}
+set.set16.lock_unavailable: {text: "无法使用应用锁", source: "e0aad9", state: machine}
+set.set16.turn_on_screen_lock_on: {text: "请在设备上开启锁屏", source: "1845c4", state: machine}
+set.set16.open_device_settings: {text: "打开设备设置", source: "dcce56", state: machine}
+set.set17.no_fingerprint_set_up: {text: "未设置指纹", source: "4db50a", state: machine}
+set.set17.add_one_in_your_device: {text: "请在设备设置中添加", source: "c7e21a", state: machine}
+set.set18.wake_up_via_relay: {text: "通过中继唤醒", source: "8fea92", state: machine}
+set.set18.what_the_relay_sees: {text: "中继可见内容", source: "f1e6dd", state: machine}
+set.set18.device_token_and_time_no: {text: "设备令牌和时间，不含内容", source: "497f5f", state: machine}
+set.set18.for_public_profiles_only: {text: "仅限公开身份。", source: "a2c612", state: machine}
+set.set19.an_anonymous_profile_is_not: {text: "匿名身份不会注册任何外部推送服务。", source: "db7820", state: machine}
+set.set20.calls_and_messages_arrive_silently: {text: "VIDA 关闭时，来电和消息不会响铃提醒。", source: "879857", state: machine}
+set.set20.open_phone_settings: {text: "打开手机设置", source: "3e3acb", state: machine}
+set.set21.doesn_t_change_language_or: {text: "不更改语言和数据", source: "e2ef83", state: machine}
+set.set21.date_time_and_units: {text: "日期、时间和单位", source: "fb8a96", state: machine}
+set.set21.time: {text: "时间", source: "6c82e6", state: machine}
+set.set21.24_hour_18_05: {text: "24 小时制 · 18:05", source: "fc2fef", state: machine}
+set.set21.first_day_of_week: {text: "每周第一天", source: "8bdd95", state: machine}
+set.set21.monday: {text: "星期一", source: "932eeb", state: machine}
+set.set21.units: {text: "单位", source: "127482", state: machine}
+set.set21.metric: {text: "公制", source: "b2bb76", state: machine}
+set.set25.this_device_only: {text: "仅本设备", source: "8d317a", state: machine}
+set.set25.download_automatically: {text: "自动下载内容", source: "ac82f2", state: machine}
+set.set25.wi_fi: {text: "Wi-Fi", source: "780ff7", state: machine}
+set.set25.up_to_100_mb: {text: "100 MB 以内", source: "de7b06", state: machine}
+set.set25.mobile_data: {text: "移动数据", source: "018130", state: machine}
+set.set25.up_to_5_mb: {text: "5 MB 以内", source: "fc383e", state: machine}
+set.set25.roaming: {text: "漫游", source: "d2ae3f", state: machine}
+set.set25.don_t_download: {text: "不下载", source: "ff43d2", state: machine}
+set.set25.text_thumbnails_and_voice_messages: {text: "文字、缩略图和语音消息始终下载。", source: "8e124b", state: machine}
+set.set26.data_saver_is_on_attachments: {text: "手机已开启省电省流模式：附件不会自动下载。", source: "0d33af", state: machine}
+set.set27.less_than_1_gb_free: {text: "可用空间不足 1 GB：已暂停自动下载。", source: "a76f36", state: machine}
+set.set27.free_up_space: {text: "释放空间", source: "14d6c5", state: machine}
+set.set28.up_to_20_mb: {text: "20 MB 以内", source: "f5e5dd", state: machine}
+set.set32.date_format: {text: "日期格式", source: "94ee88", state: machine}
+set.set33.time_format: {text: "时间格式", source: "8f3bd1", state: machine}
+set.set33.12_hour_6_05_pm: {text: "12 小时制 · 下午 6:05", source: "6e0826", state: machine}
+set.set34.saturday: {text: "星期六", source: "17063c", state: machine}
+set.set34.sunday: {text: "星期日", source: "bc5dd0", state: machine}
+set.set35.imperial: {text: "英制", source: "5d3908", state: machine}
+set.set36.what_is_stored_and_your: {text: "存储内容与你的权利", source: "9fd4bf", state: machine}
+set.set36.data_on_your_devices: {text: "你设备上的数据", source: "f9fbdc", state: machine}
+set.set36.messages_notes_files_keys: {text: "消息、笔记、文件、密钥", source: "519a7e", state: machine}
+set.set36.what_others_see: {text: "他人可见内容", source: "af855f", state: machine}
+set.set36.only_what_you_share: {text: "仅限你分享的内容", source: "f3ea5a", state: machine}
+set.set36.relay: {text: "中继", source: "9f537f", state: machine}
+set.set36.passes_encrypted_data_can_t: {text: "仅转发加密数据，无法读取内容", source: "8604cd", state: machine}
+set.set36.get_a_copy_or_delete: {text: "获取副本或删除", source: "639872", state: machine}
+set.set36.data_export_and_deletion: {text: "导出与删除数据", source: "cf841c", state: machine}
+set.set36.the_controller_and_contact_address: {text: "负责方及请求联系地址将在公开发布前确定。", source: "708aac", state: machine}
+set.set37.turn_on_now: {text: "立即开启", source: "57ab12", state: machine}
+set.set37.no_sound_or_banners: {text: "无声音和横幅", source: "589b34", state: machine}
+set.set37.quiet_hours: {text: "安静时段", source: "706b24", state: machine}
+set.set37.daily_on_schedule: {text: "每天按时执行", source: "1ed2ec", state: machine}
+set.set37.start: {text: "开始", source: "952f37", state: machine}
+set.set37.end: {text: "结束", source: "a2bb9d", state: machine}
+set.set37.exceptions: {text: "例外", source: "80b0eb", state: machine}
+set.set37.selected_contacts: {text: "指定联系人", source: "77ab31", state: machine}
+set.set37.2_contacts: {text: "2 位联系人", source: "e5da82", state: machine}
+set.set37.repeat_call: {text: "重复来电", source: "109806", state: machine}
+set.set37.second_call_within_5_minutes: {text: "5 分钟内第二次来电", source: "c31a8c", state: machine}
+set.set37.tasks_events_notes: {text: "任务、日程、笔记", source: "8b6c9e", state: machine}
+set.set38.in_settings: {text: "在设置中", source: "d449ef", state: machine}
+set.set38.what_to_find: {text: "要查找什么", source: "cd9149", state: machine}
+set.set38.notifications: {text: "通知", source: "1b60d2", state: machine}
+set.set38.settings_notifications: {text: "设置 · 通知", source: "a649bc", state: machine}
+set.set39.works_without_a_network: {text: "无需网络即可使用", source: "7ba2b3", state: machine}
+set.set39.how_to_keep_access: {text: "如何保留访问权限", source: "4166ac", state: machine}
+set.set39.recovery_file_and_password: {text: "恢复文件和密码", source: "44b298", state: machine}
+set.set39.how_to_add_a_device: {text: "如何添加设备", source: "50a416", state: machine}
+set.set39.qr_code_file_or_text: {text: "二维码、文件或文本", source: "572a19", state: machine}
+set.set39.what_works_offline: {text: "离线可用功能", source: "879e9f", state: machine}
+set.set39.chats_notes_tasks: {text: "聊天、笔记、任务", source: "8ae3e5", state: machine}
+set.set40.write_to_us: {text: "给我们留言", source: "32d5db", state: machine}
+set.set40.no_profile_data: {text: "不含身份数据", source: "5b8fee", state: machine}
+set.set40.describe_what_happened: {text: "请描述发生了什么", source: "8cc16f", state: machine}
+set.set40.only_this_text_is_sent: {text: "仅发送此文本。诊断报告需在“诊断”页面单独附加。", source: "4816f5", state: machine}
+set.set40.send: {text: "发送", source: "9bc257", state: machine}
+set.set41.terms: {text: "条款", source: "a55a27", state: machine}
+set.set41.draft_not_yet_published: {text: "发布前草案", source: "3eb37f", state: machine}
+set.set41.you_are_responsible_for_the: {text: "你需对分享的内容负责。他人已收到的副本无法撤回。", source: "97abfe", state: machine}
+set.set41.the_full_text_and_responsible: {text: "完整条款和负责方将在公开发布前确定。", source: "34b0e5", state: machine}

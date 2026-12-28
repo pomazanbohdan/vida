@@ -131,3 +131,175 @@ onb.onb11.title: {text: "Update VIDA"}
 onb.onb11.newer: {text: "File from a newer version"}
 onb.onb11.body: {text: "This app can't read the file. It wasn't changed and nothing was partially restored."}
 button.update: {text: "Update"}
+set.set01.settings: {text: "Settings"}
+set.set01.search_settings: {text: "Search settings"}
+set.set01.personal: {text: "PERSONAL"}
+set.set01.theme: {text: "Theme"}
+set.set01.system_default: {text: "System default"}
+set.set01.privacy_folders_blocked: {text: "Privacy, folders, blocked"}
+set.set01.language: {text: "Language"}
+set.set01.off_this_device: {text: "Off · this device"}
+set.set01.network: {text: "Network"}
+set.set01.2_relays_tor_off: {text: "2 relays · Tor off"}
+set.set01.space_maiak: {text: "SPACE “MAIAK”"}
+set.set01.apps: {text: "Apps"}
+set.set01.members_and_roles: {text: "Members and roles"}
+set.set01.data: {text: "DATA"}
+set.set01.auto_download: {text: "Auto-download"}
+set.set01.wi_fi_mobile_roaming: {text: "Wi-Fi, mobile, roaming"}
+set.set01.security_and_devices: {text: "Security and devices"}
+set.set01.export_and_deletion: {text: "Export and deletion"}
+set.set01.diagnostics: {text: "Diagnostics"}
+set.set01.help: {text: "HELP"}
+set.set01.help_center: {text: "Help center"}
+set.set01.contact_the_team: {text: "Contact the team"}
+set.set01.privacy: {text: "Privacy"}
+set.set01.terms_of_use: {text: "Terms of use"}
+set.set02.default: {text: "Default"}
+set.set02.light: {text: "Light"}
+set.set02.dark: {text: "Dark"}
+set.set02.palette: {text: "Palette"}
+set.set02.teal: {text: "Teal"}
+set.set02.standard_palette: {text: "Standard palette"}
+set.set02.indigo: {text: "Indigo"}
+set.set02.light_and_dark: {text: "Light and dark"}
+set.set02.matcha: {text: "Matcha"}
+set.set02.terracotta: {text: "Terracotta"}
+set.set03.interface_language: {text: "Interface language"}
+set.set03.language_name: {text: "Language name"}
+set.set03.same_as_phone: {text: "Same as phone"}
+set.set03.right_to_left: {text: "Right to left"}
+set.set03.15_more_options_scroll_or: {text: "15 more options — scroll or search."}
+set.set03.formats: {text: "Formats"}
+set.set04.this_device: {text: "This device"}
+set.set04.system_banners: {text: "System banners"}
+set.set04.allowed: {text: "Allowed"}
+set.set04.read_state: {text: "Read state"}
+set.set04.shared_across_all_devices: {text: "Shared across all devices"}
+set.set04.wake_up: {text: "Wake-up"}
+set.set04.public_profile_only: {text: "Public profile only"}
+set.set04.do_not_disturb: {text: "Do not disturb"}
+set.set04.off_quiet_hours: {text: "Off · quiet hours"}
+set.set05.android_this_device_only: {text: "Android · this device only"}
+set.set05.push_wake_up: {text: "Push wake-up"}
+set.set05.off: {text: "Off"}
+set.set06.availability: {text: "Availability"}
+set.set06.follows_system_rules: {text: "Follows system rules"}
+set.set06.persistent_notification_more_battery_use: {text: "Persistent notification, more battery use"}
+set.set07.allow_notifications: {text: "Allow notifications?"}
+set.set07.an_android_system_dialog_not: {text: "An Android system dialog, not VIDA"}
+set.set09.the_mode_stays_off_without: {text: "The mode stays off without notification permission."}
+set.set10.chat_folders: {text: "Chat folders"}
+set.set10.blocked: {text: "Blocked"}
+set.set11.read_receipts: {text: "Read receipts"}
+set.set11.show_when_i_m_online: {text: "Show when I'm online"}
+set.set11.show_typing: {text: "Show typing"}
+set.set11.link_previews: {text: "Link previews"}
+set.set11.data_and_rights: {text: "Data and rights"}
+set.set11.what_is_stored_copy_deletion: {text: "What is stored, copy, deletion"}
+set.set12.person: {text: "Person"}
+set.set12.channel: {text: "Channel"}
+set.set13.new_permissions_for_inventory: {text: "New permissions for “Inventory”"}
+set.set13.read_only_until_you_agree: {text: "Read-only until you agree"}
+set.set13.version_2_0: {text: "Version 2.0"}
+set.set13.adds_barcodes_and_a_new: {text: "Adds barcodes and a new list format"}
+set.set13.new_permissions: {text: "New permissions"}
+set.set13.camera: {text: "Camera"}
+set.set13.compatibility: {text: "Compatibility"}
+set.set13.works_on_this_device: {text: "Works on this device"}
+set.set13.review_and_allow: {text: "Review and allow"}
+set.set14.security: {text: "Security"}
+set.set14.app_lock: {text: "App lock"}
+set.set14.biometrics_or_device_pin: {text: "Biometrics or device PIN"}
+set.set14.unlock_with_fingerprint_or_face: {text: "Unlock with fingerprint or face"}
+set.set14.otherwise_the_device_pin: {text: "Otherwise the device PIN"}
+set.set14.lock_after_minimizing: {text: "LOCK AFTER MINIMIZING"}
+set.set14.immediately: {text: "Immediately"}
+set.set14.after_1_minute: {text: "After 1 minute"}
+set.set14.after_30_minutes: {text: "After 30 minutes"}
+set.set14.while_locked_notifications_hide_text: {text: "While locked, notifications hide text and names."}
+set.set14.recovery_and_devices: {text: "Recovery and devices"}
+set.set15.vida_is_locked: {text: "VIDA is locked"}
+set.set15.unlock_with_fingerprint: {text: "Unlock with fingerprint"}
+set.set15.enter_device_pin: {text: "Enter device PIN"}
+set.set16.lock_unavailable: {text: "Lock unavailable"}
+set.set16.turn_on_screen_lock_on: {text: "Turn on screen lock on your device"}
+set.set16.open_device_settings: {text: "Open device settings"}
+set.set17.no_fingerprint_set_up: {text: "No fingerprint set up"}
+set.set17.add_one_in_your_device: {text: "Add one in your device settings"}
+set.set18.wake_up_via_relay: {text: "Wake-up via relay"}
+set.set18.what_the_relay_sees: {text: "What the relay sees"}
+set.set18.device_token_and_time_no: {text: "Device token and time. No content"}
+set.set18.for_public_profiles_only: {text: "For public profiles only."}
+set.set19.an_anonymous_profile_is_not: {text: "An anonymous profile is not registered with external push services."}
+set.set20.calls_and_messages_arrive_silently: {text: "Calls and messages arrive silently while VIDA is closed."}
+set.set20.open_phone_settings: {text: "Open phone settings"}
+set.set21.doesn_t_change_language_or: {text: "Doesn't change language or data"}
+set.set21.date_time_and_units: {text: "Date, time and units"}
+set.set21.time: {text: "Time"}
+set.set21.24_hour_18_05: {text: "24-hour · 18:05"}
+set.set21.first_day_of_week: {text: "First day of week"}
+set.set21.monday: {text: "Monday"}
+set.set21.units: {text: "Units"}
+set.set21.metric: {text: "Metric"}
+set.set25.this_device_only: {text: "This device only"}
+set.set25.download_automatically: {text: "DOWNLOAD AUTOMATICALLY"}
+set.set25.wi_fi: {text: "Wi-Fi"}
+set.set25.up_to_100_mb: {text: "Up to 100 MB"}
+set.set25.mobile_data: {text: "Mobile data"}
+set.set25.up_to_5_mb: {text: "Up to 5 MB"}
+set.set25.roaming: {text: "Roaming"}
+set.set25.don_t_download: {text: "Don't download"}
+set.set25.text_thumbnails_and_voice_messages: {text: "Text, thumbnails and voice messages always download."}
+set.set26.data_saver_is_on_attachments: {text: "Data saver is on: attachments don't download automatically."}
+set.set27.less_than_1_gb_free: {text: "Less than 1 GB free: auto-download paused."}
+set.set27.free_up_space: {text: "Free up space"}
+set.set28.up_to_20_mb: {text: "Up to 20 MB"}
+set.set32.date_format: {text: "Date format"}
+set.set33.time_format: {text: "Time format"}
+set.set33.12_hour_6_05_pm: {text: "12-hour · 6:05 PM"}
+set.set34.saturday: {text: "Saturday"}
+set.set34.sunday: {text: "Sunday"}
+set.set35.imperial: {text: "Imperial"}
+set.set36.what_is_stored_and_your: {text: "What is stored and your rights"}
+set.set36.data_on_your_devices: {text: "Data on your devices"}
+set.set36.messages_notes_files_keys: {text: "Messages, notes, files, keys"}
+set.set36.what_others_see: {text: "What others see"}
+set.set36.only_what_you_share: {text: "Only what you share"}
+set.set36.relay: {text: "Relay"}
+set.set36.passes_encrypted_data_can_t: {text: "Passes encrypted data, can't read it"}
+set.set36.get_a_copy_or_delete: {text: "Get a copy or delete"}
+set.set36.data_export_and_deletion: {text: "Data export and deletion"}
+set.set36.the_controller_and_contact_address: {text: "The controller and contact address for requests will be named before public launch."}
+set.set37.turn_on_now: {text: "Turn on now"}
+set.set37.no_sound_or_banners: {text: "No sound or banners"}
+set.set37.quiet_hours: {text: "Quiet hours"}
+set.set37.daily_on_schedule: {text: "Daily on schedule"}
+set.set37.start: {text: "Start"}
+set.set37.end: {text: "End"}
+set.set37.exceptions: {text: "EXCEPTIONS"}
+set.set37.selected_contacts: {text: "Selected contacts"}
+set.set37.2_contacts: {text: "2 contacts"}
+set.set37.repeat_call: {text: "Repeat call"}
+set.set37.second_call_within_5_minutes: {text: "Second call within 5 minutes"}
+set.set37.tasks_events_notes: {text: "Tasks, events, notes"}
+set.set38.in_settings: {text: "In settings"}
+set.set38.what_to_find: {text: "What to find"}
+set.set38.notifications: {text: "notifications"}
+set.set38.settings_notifications: {text: "Settings · Notifications"}
+set.set39.works_without_a_network: {text: "Works without a network"}
+set.set39.how_to_keep_access: {text: "How to keep access"}
+set.set39.recovery_file_and_password: {text: "Recovery file and password"}
+set.set39.how_to_add_a_device: {text: "How to add a device"}
+set.set39.qr_code_file_or_text: {text: "QR code, file or text"}
+set.set39.what_works_offline: {text: "What works offline"}
+set.set39.chats_notes_tasks: {text: "Chats, notes, tasks"}
+set.set40.write_to_us: {text: "Write to us"}
+set.set40.no_profile_data: {text: "No profile data"}
+set.set40.describe_what_happened: {text: "Describe what happened"}
+set.set40.only_this_text_is_sent: {text: "Only this text is sent. A diagnostic report is attached separately on the Diagnostics screen."}
+set.set40.send: {text: "Send"}
+set.set41.terms: {text: "Terms"}
+set.set41.draft_not_yet_published: {text: "Draft, not yet published"}
+set.set41.you_are_responsible_for_the: {text: "You are responsible for the content you share. Copies others already received cannot be recalled."}
+set.set41.the_full_text_and_responsible: {text: "The full text and responsible party will be set before public release."}

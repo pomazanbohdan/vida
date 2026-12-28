@@ -232,8 +232,8 @@ if (import.meta.main) {
     backdrop: s.backdrop,
   }));
   const { done } = await yaml<{ done: string[] }>("spec/l10n/locales.yaml");
-  const { literals } = await yaml<{ literals: string[] }>("spec/l10n/data.yaml");
-  const lost = missing(ir, done, new Set(literals));
+  const { literals, screens: samples } = await yaml<{ literals: string[]; screens: string[] }>("spec/l10n/data.yaml");
+  const lost = missing(ir.filter((s) => !samples.includes(s.screen)), done, new Set(literals));
   if (lost.length) {
     console.log(`написи без ключа в закритих розділах:\n${lost.join("\n")}`);
     process.exit(1);

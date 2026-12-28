@@ -131,3 +131,175 @@ onb.onb11.title: {text: "VIDA aktualisieren", source: "295fda", state: machine}
 onb.onb11.newer: {text: "Datei einer neueren Version", source: "3a8602", state: machine}
 onb.onb11.body: {text: "Diese App kann die Datei nicht lesen. Sie wurde nicht verändert, nichts wurde teilweise wiederhergestellt.", source: "c80c90", state: machine}
 button.update: {text: "Aktualisieren", source: "fb91e2", state: machine}
+set.set01.settings: {text: "Einstellungen", source: "c7f73b", state: machine}
+set.set01.search_settings: {text: "Einstellungen durchsuchen", source: "9a6f37", state: machine}
+set.set01.personal: {text: "PERSÖNLICH", source: "3c40f6", state: machine}
+set.set01.theme: {text: "Erscheinungsbild", source: "a797e3", state: machine}
+set.set01.system_default: {text: "Wie im System", source: "9d8d38", state: machine}
+set.set01.privacy_folders_blocked: {text: "Datenschutz, Ordner, Blockierte", source: "385eb4", state: machine}
+set.set01.language: {text: "Sprache", source: "89b86a", state: machine}
+set.set01.off_this_device: {text: "Aus · dieses Gerät", source: "66448c", state: machine}
+set.set01.network: {text: "Netzwerk", source: "53ebc5", state: machine}
+set.set01.2_relays_tor_off: {text: "2 Relays · Tor aus", source: "8f2513", state: machine}
+set.set01.space_maiak: {text: "BEREICH „MAJAK“", source: "1e4b54", state: machine}
+set.set01.apps: {text: "Anwendungen", source: "d9a368", state: machine}
+set.set01.members_and_roles: {text: "Mitglieder und Rollen", source: "9332ef", state: machine}
+set.set01.data: {text: "DATEN", source: "580393", state: machine}
+set.set01.auto_download: {text: "Automatischer Download", source: "09cc23", state: machine}
+set.set01.wi_fi_mobile_roaming: {text: "WLAN, mobil, Roaming", source: "8c0854", state: machine}
+set.set01.security_and_devices: {text: "Sicherheit und Geräte", source: "89f5c6", state: machine}
+set.set01.export_and_deletion: {text: "Export und Löschen", source: "e8cd27", state: machine}
+set.set01.diagnostics: {text: "Diagnose", source: "3af227", state: machine}
+set.set01.help: {text: "HILFE", source: "ee7929", state: machine}
+set.set01.help_center: {text: "Hilfe", source: "46fc1a", state: machine}
+set.set01.contact_the_team: {text: "Team kontaktieren", source: "78dadf", state: machine}
+set.set01.privacy: {text: "Datenschutz", source: "cf0148", state: machine}
+set.set01.terms_of_use: {text: "Nutzungsbedingungen", source: "8a069e", state: machine}
+set.set02.default: {text: "Standard", source: "808d7d", state: machine}
+set.set02.light: {text: "Hell", source: "a36ef8", state: machine}
+set.set02.dark: {text: "Dunkel", source: "ae1ef0", state: machine}
+set.set02.palette: {text: "Farbpalette", source: "bd6f10", state: machine}
+set.set02.teal: {text: "Türkis", source: "df0ad3", state: machine}
+set.set02.standard_palette: {text: "Standardpalette", source: "083091", state: machine}
+set.set02.indigo: {text: "Indigo", source: "3b4e29", state: machine}
+set.set02.light_and_dark: {text: "Hell und dunkel", source: "e3e7d8", state: machine}
+set.set02.matcha: {text: "Matcha", source: "317a96", state: machine}
+set.set02.terracotta: {text: "Terrakotta", source: "8be6e6", state: machine}
+set.set03.interface_language: {text: "Oberflächensprache", source: "9407e9", state: machine}
+set.set03.language_name: {text: "Sprachname", source: "2c2835", state: machine}
+set.set03.same_as_phone: {text: "Wie auf dem Telefon", source: "42bf0b", state: machine}
+set.set03.right_to_left: {text: "Von rechts nach links", source: "da502a", state: machine}
+set.set03.15_more_options_scroll_or: {text: "15 weitere Optionen – scrollen oder suchen.", source: "4f9a42", state: machine}
+set.set03.formats: {text: "Formate", source: "2804d9", state: machine}
+set.set04.this_device: {text: "Dieses Gerät", source: "fa5a6d", state: machine}
+set.set04.system_banners: {text: "Systembanner", source: "84d1e9", state: machine}
+set.set04.allowed: {text: "Erlaubt", source: "77c7b4", state: machine}
+set.set04.read_state: {text: "Gelesen-Status", source: "4d2bef", state: machine}
+set.set04.shared_across_all_devices: {text: "Für alle Geräte gemeinsam", source: "7ea441", state: machine}
+set.set04.wake_up: {text: "Aufwecken", source: "5c3d54", state: machine}
+set.set04.public_profile_only: {text: "Nur für öffentliches Profil", source: "71670e", state: machine}
+set.set04.do_not_disturb: {text: "Nicht stören", source: "622f0e", state: machine}
+set.set04.off_quiet_hours: {text: "Aus · Ruhezeiten", source: "c24f8a", state: machine}
+set.set05.android_this_device_only: {text: "Android · nur dieses Gerät", source: "4a1277", state: machine}
+set.set05.push_wake_up: {text: "Push-Aufwecken", source: "53b559", state: machine}
+set.set05.off: {text: "Aus", source: "e3de5a", state: machine}
+set.set06.availability: {text: "Erreichbarkeit", source: "681b5b", state: machine}
+set.set06.follows_system_rules: {text: "Nach Systemregeln", source: "3bad22", state: machine}
+set.set06.persistent_notification_more_battery_use: {text: "Dauerhafte Benachrichtigung, höherer Akkuverbrauch", source: "59aa1c", state: machine}
+set.set07.allow_notifications: {text: "Benachrichtigungen erlauben?", source: "47e0aa", state: machine}
+set.set07.an_android_system_dialog_not: {text: "Android-Systemdialog, nicht VIDA", source: "4302d2", state: machine}
+set.set09.the_mode_stays_off_without: {text: "Ohne Benachrichtigungserlaubnis bleibt der Modus aus.", source: "d5855a", state: machine}
+set.set10.chat_folders: {text: "Chat-Ordner", source: "7ab618", state: machine}
+set.set10.blocked: {text: "Blockierte", source: "99613c", state: machine}
+set.set11.read_receipts: {text: "Lesebestätigungen", source: "3259b1", state: machine}
+set.set11.show_when_i_m_online: {text: "Anzeigen, wenn ich online bin", source: "1b9e39", state: machine}
+set.set11.show_typing: {text: "Tippen anzeigen", source: "0ad3a7", state: machine}
+set.set11.link_previews: {text: "Linkvorschau", source: "a56ebf", state: machine}
+set.set11.data_and_rights: {text: "Daten und Rechte", source: "bad0c0", state: machine}
+set.set11.what_is_stored_copy_deletion: {text: "Was gespeichert wird, Kopie, Löschen", source: "098f35", state: machine}
+set.set12.person: {text: "Person", source: "8c41ae", state: machine}
+set.set12.channel: {text: "Kanal", source: "879f0b", state: machine}
+set.set13.new_permissions_for_inventory: {text: "Neue Berechtigungen für „Inventar“", source: "c8cf46", state: machine}
+set.set13.read_only_until_you_agree: {text: "Bis zur Zustimmung nur Lesen", source: "18aaa1", state: machine}
+set.set13.version_2_0: {text: "Version 2.0", source: "3c9533", state: machine}
+set.set13.adds_barcodes_and_a_new: {text: "Neu: Strichcodes und ein neues Listenformat", source: "d35bfc", state: machine}
+set.set13.new_permissions: {text: "Neue Berechtigungen", source: "05dbd6", state: machine}
+set.set13.camera: {text: "Kamera", source: "4da9c9", state: machine}
+set.set13.compatibility: {text: "Kompatibilität", source: "5d60c7", state: machine}
+set.set13.works_on_this_device: {text: "Passt zu diesem Gerät", source: "c01b25", state: machine}
+set.set13.review_and_allow: {text: "Prüfen und erlauben", source: "bfb637", state: machine}
+set.set14.security: {text: "Sicherheit", source: "f25ce1", state: machine}
+set.set14.app_lock: {text: "App-Sperre", source: "a34fa2", state: machine}
+set.set14.biometrics_or_device_pin: {text: "Biometrie oder Geräte-PIN", source: "0de14d", state: machine}
+set.set14.unlock_with_fingerprint_or_face: {text: "Entsperren mit Finger oder Gesicht", source: "b3a8e6", state: machine}
+set.set14.otherwise_the_device_pin: {text: "Sonst Geräte-PIN", source: "774aa9", state: machine}
+set.set14.lock_after_minimizing: {text: "SPERREN NACH MINIMIEREN", source: "2d383a", state: machine}
+set.set14.immediately: {text: "Sofort", source: "21b60a", state: machine}
+set.set14.after_1_minute: {text: "Nach 1 Minute", source: "47b449", state: machine}
+set.set14.after_30_minutes: {text: "Nach 30 Minuten", source: "095b73", state: machine}
+set.set14.while_locked_notifications_hide_text: {text: "Solange gesperrt, zeigen Benachrichtigungen weder Text noch Namen.", source: "b7db1f", state: machine}
+set.set14.recovery_and_devices: {text: "Wiederherstellung und Geräte", source: "acae20", state: machine}
+set.set15.vida_is_locked: {text: "VIDA ist gesperrt", source: "713d57", state: machine}
+set.set15.unlock_with_fingerprint: {text: "Mit Finger entsperren", source: "ce8845", state: machine}
+set.set15.enter_device_pin: {text: "Geräte-PIN eingeben", source: "4340a4", state: machine}
+set.set16.lock_unavailable: {text: "Sperre nicht verfügbar", source: "e0aad9", state: machine}
+set.set16.turn_on_screen_lock_on: {text: "Aktiviere die Bildschirmsperre auf dem Gerät", source: "1845c4", state: machine}
+set.set16.open_device_settings: {text: "Geräteeinstellungen öffnen", source: "dcce56", state: machine}
+set.set17.no_fingerprint_set_up: {text: "Kein Fingerabdruck eingerichtet", source: "4db50a", state: machine}
+set.set17.add_one_in_your_device: {text: "Richte ihn in den Geräteeinstellungen ein", source: "c7e21a", state: machine}
+set.set18.wake_up_via_relay: {text: "Aufwecken über Relay", source: "8fea92", state: machine}
+set.set18.what_the_relay_sees: {text: "Was das Relay sieht", source: "f1e6dd", state: machine}
+set.set18.device_token_and_time_no: {text: "Gerätetoken und Zeit. Keine Inhalte", source: "497f5f", state: machine}
+set.set18.for_public_profiles_only: {text: "Nur für öffentliche Profile.", source: "a2c612", state: machine}
+set.set19.an_anonymous_profile_is_not: {text: "Ein anonymes Profil wird bei keinem externen Push-Dienst registriert.", source: "db7820", state: machine}
+set.set20.calls_and_messages_arrive_silently: {text: "Anrufe und Nachrichten kommen ohne Signal an, solange VIDA geschlossen ist.", source: "879857", state: machine}
+set.set20.open_phone_settings: {text: "Telefoneinstellungen öffnen", source: "3e3acb", state: machine}
+set.set21.doesn_t_change_language_or: {text: "Ändert weder Sprache noch Daten", source: "e2ef83", state: machine}
+set.set21.date_time_and_units: {text: "Datum, Uhrzeit und Einheiten", source: "fb8a96", state: machine}
+set.set21.time: {text: "Uhrzeit", source: "6c82e6", state: machine}
+set.set21.24_hour_18_05: {text: "24 Stunden · 18:05", source: "fc2fef", state: machine}
+set.set21.first_day_of_week: {text: "Erster Wochentag", source: "8bdd95", state: machine}
+set.set21.monday: {text: "Montag", source: "932eeb", state: machine}
+set.set21.units: {text: "Einheiten", source: "127482", state: machine}
+set.set21.metric: {text: "Metrisch", source: "b2bb76", state: machine}
+set.set25.this_device_only: {text: "Nur dieses Gerät", source: "8d317a", state: machine}
+set.set25.download_automatically: {text: "AUTOMATISCH LADEN", source: "ac82f2", state: machine}
+set.set25.wi_fi: {text: "WLAN", source: "780ff7", state: machine}
+set.set25.up_to_100_mb: {text: "Bis 100 MB", source: "de7b06", state: machine}
+set.set25.mobile_data: {text: "Mobile Daten", source: "018130", state: machine}
+set.set25.up_to_5_mb: {text: "Bis 5 MB", source: "fc383e", state: machine}
+set.set25.roaming: {text: "Roaming", source: "d2ae3f", state: machine}
+set.set25.don_t_download: {text: "Nicht laden", source: "ff43d2", state: machine}
+set.set25.text_thumbnails_and_voice_messages: {text: "Text, Vorschaubilder und Sprachnachrichten werden immer geladen.", source: "8e124b", state: machine}
+set.set26.data_saver_is_on_attachments: {text: "Datensparmodus aktiv: Anhänge werden nicht automatisch geladen.", source: "0d33af", state: machine}
+set.set27.less_than_1_gb_free: {text: "Weniger als 1 GB frei: Automatischer Download angehalten.", source: "a76f36", state: machine}
+set.set27.free_up_space: {text: "Speicher freigeben", source: "14d6c5", state: machine}
+set.set28.up_to_20_mb: {text: "Bis 20 MB", source: "f5e5dd", state: machine}
+set.set32.date_format: {text: "Datumsformat", source: "94ee88", state: machine}
+set.set33.time_format: {text: "Zeitformat", source: "8f3bd1", state: machine}
+set.set33.12_hour_6_05_pm: {text: "12 Stunden · 6:05 PM", source: "6e0826", state: machine}
+set.set34.saturday: {text: "Samstag", source: "17063c", state: machine}
+set.set34.sunday: {text: "Sonntag", source: "bc5dd0", state: machine}
+set.set35.imperial: {text: "Imperial", source: "5d3908", state: machine}
+set.set36.what_is_stored_and_your: {text: "Was gespeichert wird und deine Rechte", source: "9fd4bf", state: machine}
+set.set36.data_on_your_devices: {text: "Daten auf deinen Geräten", source: "f9fbdc", state: machine}
+set.set36.messages_notes_files_keys: {text: "Nachrichten, Notizen, Dateien, Schlüssel", source: "519a7e", state: machine}
+set.set36.what_others_see: {text: "Was andere sehen", source: "af855f", state: machine}
+set.set36.only_what_you_share: {text: "Nur was du teilst", source: "f3ea5a", state: machine}
+set.set36.relay: {text: "Relay", source: "9f537f", state: machine}
+set.set36.passes_encrypted_data_can_t: {text: "Leitet Verschlüsseltes weiter, liest keine Inhalte", source: "8604cd", state: machine}
+set.set36.get_a_copy_or_delete: {text: "Kopie erhalten oder löschen", source: "639872", state: machine}
+set.set36.data_export_and_deletion: {text: "Datenexport und -löschung", source: "cf841c", state: machine}
+set.set36.the_controller_and_contact_address: {text: "Verantwortliche Stelle und Anfrageadresse werden vor dem öffentlichen Start benannt.", source: "708aac", state: machine}
+set.set37.turn_on_now: {text: "Jetzt einschalten", source: "57ab12", state: machine}
+set.set37.no_sound_or_banners: {text: "Ohne Ton und Banner", source: "589b34", state: machine}
+set.set37.quiet_hours: {text: "Ruhezeiten", source: "706b24", state: machine}
+set.set37.daily_on_schedule: {text: "Täglich nach Zeitplan", source: "1ed2ec", state: machine}
+set.set37.start: {text: "Beginn", source: "952f37", state: machine}
+set.set37.end: {text: "Ende", source: "a2bb9d", state: machine}
+set.set37.exceptions: {text: "AUSNAHMEN", source: "80b0eb", state: machine}
+set.set37.selected_contacts: {text: "Ausgewählte Kontakte", source: "77ab31", state: machine}
+set.set37.2_contacts: {text: "2 Kontakte", source: "e5da82", state: machine}
+set.set37.repeat_call: {text: "Wiederholter Anruf", source: "109806", state: machine}
+set.set37.second_call_within_5_minutes: {text: "Zweiter Anruf innerhalb von 5 Minuten", source: "c31a8c", state: machine}
+set.set37.tasks_events_notes: {text: "Aufgaben, Termine, Notizen", source: "8b6c9e", state: machine}
+set.set38.in_settings: {text: "In den Einstellungen", source: "d449ef", state: machine}
+set.set38.what_to_find: {text: "Was suchen?", source: "cd9149", state: machine}
+set.set38.notifications: {text: "Benachrichtigungen", source: "1b60d2", state: machine}
+set.set38.settings_notifications: {text: "Einstellungen · Benachrichtigungen", source: "a649bc", state: machine}
+set.set39.works_without_a_network: {text: "Funktioniert ohne Netz", source: "7ba2b3", state: machine}
+set.set39.how_to_keep_access: {text: "So behältst du den Zugang", source: "4166ac", state: machine}
+set.set39.recovery_file_and_password: {text: "Wiederherstellungsdatei und Passwort", source: "44b298", state: machine}
+set.set39.how_to_add_a_device: {text: "So fügst du ein Gerät hinzu", source: "50a416", state: machine}
+set.set39.qr_code_file_or_text: {text: "QR-Code, Datei oder Text", source: "572a19", state: machine}
+set.set39.what_works_offline: {text: "Was offline funktioniert", source: "879e9f", state: machine}
+set.set39.chats_notes_tasks: {text: "Chats, Notizen, Aufgaben", source: "8ae3e5", state: machine}
+set.set40.write_to_us: {text: "Schreib uns", source: "32d5db", state: machine}
+set.set40.no_profile_data: {text: "Ohne Profildaten", source: "5b8fee", state: machine}
+set.set40.describe_what_happened: {text: "Beschreibe, was passiert ist", source: "8cc16f", state: machine}
+set.set40.only_this_text_is_sent: {text: "Nur dieser Text wird gesendet. Ein Diagnosebericht wird separat auf dem Bildschirm „Diagnose“ angehängt.", source: "4816f5", state: machine}
+set.set40.send: {text: "Senden", source: "9bc257", state: machine}
+set.set41.terms: {text: "Bedingungen", source: "a55a27", state: machine}
+set.set41.draft_not_yet_published: {text: "Entwurf vor Veröffentlichung", source: "3eb37f", state: machine}
+set.set41.you_are_responsible_for_the: {text: "Du bist für geteilte Inhalte verantwortlich. Bereits empfangene Kopien lassen sich nicht zurückrufen.", source: "97abfe", state: machine}
+set.set41.the_full_text_and_responsible: {text: "Vollständiger Text und verantwortliche Stelle werden vor der Veröffentlichung festgelegt.", source: "34b0e5", state: machine}
