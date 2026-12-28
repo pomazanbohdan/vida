@@ -511,7 +511,7 @@ msg.delete_message_q: {text: "删除消息？", source: "d536cf", state: machine
 msg.delete_both: {text: "为双方删除", source: "c01e77", state: machine}
 msg.delete_me: {text: "仅为我删除", source: "60761e", state: machine}
 msg.delete_both_note: {text: "对方处会直接消失、不留标记；若对方离线，则在收到后消失。副本会保留。", source: "dbd0e6", state: machine}
-msg.delete_chat_q: {text: "删除与 {$text} 的聊天？", source: "041996", state: machine}
+msg.delete_chat_q: {text: "删除聊天“{$name}”？", source: "734ff5", state: machine}
 msg.delete_chat_both: {text: "为双方删除聊天", source: "f107bd", state: machine}
 msg.delete_chat_me: {text: "仅为我删除聊天", source: "03f2d1", state: machine}
 msg.saved_files_remain: {text: "已保存到笔记或文件夹的文件会保留。", source: "d04979", state: machine}

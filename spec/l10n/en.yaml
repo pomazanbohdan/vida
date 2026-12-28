@@ -511,7 +511,7 @@ msg.delete_message_q: {text: "Delete message?"}
 msg.delete_both: {text: "Delete for both"}
 msg.delete_me: {text: "Delete only for me"}
 msg.delete_both_note: {text: "It will disappear for the other person without a trace; if they're offline, once they receive this. Copies remain."}
-msg.delete_chat_q: {text: "Delete the chat with {$text}?", screens: [MSG]}
+msg.delete_chat_q: {text: "Delete the chat “{$name}”?"}
 msg.delete_chat_both: {text: "Delete chat for both"}
 msg.delete_chat_me: {text: "Delete chat only for me"}
 msg.saved_files_remain: {text: "Files already saved to notes or folders will remain."}

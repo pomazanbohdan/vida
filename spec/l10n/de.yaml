@@ -511,7 +511,7 @@ msg.delete_message_q: {text: "Nachricht löschen?", source: "d536cf", state: mac
 msg.delete_both: {text: "Für beide löschen", source: "c01e77", state: machine}
 msg.delete_me: {text: "Nur für mich löschen", source: "60761e", state: machine}
 msg.delete_both_note: {text: "Bei der anderen Person verschwindet sie ohne Hinweis, offline sobald sie das empfängt. Kopien bleiben.", source: "dbd0e6", state: machine}
-msg.delete_chat_q: {text: "Chat mit {$text} löschen?", source: "041996", state: machine}
+msg.delete_chat_q: {text: "Chat „{$name}“ löschen?", source: "734ff5", state: machine}
 msg.delete_chat_both: {text: "Chat für beide löschen", source: "f107bd", state: machine}
 msg.delete_chat_me: {text: "Chat nur für mich löschen", source: "03f2d1", state: machine}
 msg.saved_files_remain: {text: "Bereits in Notizen oder Ordnern gespeicherte Dateien bleiben.", source: "d04979", state: machine}

@@ -511,7 +511,7 @@ msg.delete_message_q: {text: "Видалити повідомлення?", sourc
 msg.delete_both: {text: "Видалити в обох", source: "c01e77", state: reviewed}
 msg.delete_me: {text: "Видалити лише в мене", source: "60761e", state: reviewed}
 msg.delete_both_note: {text: "У співрозмовника зникне без позначки, офлайн — коли отримає. Копії лишаться.", source: "dbd0e6", state: reviewed}
-msg.delete_chat_q: {text: "Видалити чат з {$text}?", source: "041996", state: reviewed}
+msg.delete_chat_q: {text: "Видалити чат «{$name}»?", source: "734ff5", state: reviewed}
 msg.delete_chat_both: {text: "Видалити чат в обох", source: "f107bd", state: reviewed}
 msg.delete_chat_me: {text: "Видалити чат лише в мене", source: "03f2d1", state: reviewed}
 msg.saved_files_remain: {text: "Файли, вже збережені в нотатки чи папки, лишаться.", source: "d04979", state: reviewed}
