@@ -4,5 +4,5 @@ source: uk
 stage: [uk, en, de, es-419, zh-Hans, ar]
 rtl: [ar]
 # розділи або окремі екрани, де кожен напис уже має ключ або є даними; `bun run ui:ir` це перевіряє
-done: [ONB, SET, CHL, MSG-01, MSG-02, MSG-03, MSG-04, MSG-05, MSG-06, MSG-07, MSG-08, MSG-09, MSG-10, MSG-11, MSG-12, MSG-13, MSG-14, MSG-15, MSG-16, MSG-17, MSG-18, MSG-19, MSG-20, MSG-21, MSG-22, MSG-23, MSG-24, MSG-25, MSG-26, MSG-27, MSG-28, MSG-29, MSG-30, MSG-31, MSG-32]
+done: [ONB, SET, CHL, MSG-01, MSG-02, MSG-03, MSG-04, MSG-05, MSG-06, MSG-07, MSG-08, MSG-09, MSG-10, MSG-11, MSG-12, MSG-13, MSG-14, MSG-15, MSG-16, MSG-17, MSG-18, MSG-19, MSG-20, MSG-21, MSG-22, MSG-23, MSG-24, MSG-25, MSG-26, MSG-27, MSG-28, MSG-29, MSG-30, MSG-31, MSG-32, MSG-33, MSG-34, MSG-35, MSG-36, MSG-37, MSG-38, MSG-39, MSG-40, MSG-41, MSG-42, MSG-43, MSG-44, MSG-45, MSG-46, MSG-47, MSG-48]
 release: [uk, en, es-419, es-ES, pt-BR, pt-PT, hi-IN, id-ID, ar, de-DE, fr-FR, ja-JP, ko-KR, tr-TR, zh-Hans, zh-Hant, pl-PL, it-IT, ro-RO, cs-CZ, nl-NL]

@@ -479,3 +479,41 @@ msg.size_mb: {text: "{$n} МБ", source: "ebcafe", state: reviewed}
 msg.members_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$n} учасник не має доступу}}\nfew {{{$n} учасники не мають доступу}}\nmany {{{$n} учасників не мають доступу}}\n* {{{$n} учасника не мають доступу}}", source: "c0f5cb", state: reviewed}
 msg.time_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} не має доступу}}\nfew {{{$text} · {$n} не мають доступу}}\nmany {{{$text} · {$n} не мають доступу}}\n* {{{$text} · {$n} не мають доступу}}", source: "71d75d", state: reviewed}
 msg.wont_see: {text: ".input {$n :integer}\n.match $n\none {{{$n} учасник не побачить {$file}. Доступ може дати власник файла.}}\nfew {{{$n} учасники не побачать {$file}. Доступ може дати власник файла.}}\nmany {{{$n} учасників не побачать {$file}. Доступ може дати власник файла.}}\n* {{{$n} учасника не побачать {$file}. Доступ може дати власник файла.}}", source: "fc5387", state: reviewed}
+msg.file_not_loaded: {text: "{$file} · {$n} МБ · не завантажено", source: "face29", state: reviewed}
+msg.file_loading: {text: "{$file} · завантажується · {$size} з {$n} МБ", source: "bee05e", state: reviewed}
+msg.file_mb: {text: "{$file} · {$size} МБ", source: "6551a5", state: reviewed}
+msg.gif_mb: {text: "GIF · {$size} МБ", source: "67020a", state: reviewed}
+msg.waiting_wifi: {text: "чекає Wi-Fi", source: "9e1977", state: reviewed}
+msg.send_mb_now: {text: "Надіслати {$n} МБ зараз?", source: "4805c2", state: reviewed}
+msg.on_mobile: {text: "Ви в мобільній мережі.", source: "6af0b0", state: reviewed}
+msg.when_wifi: {text: "Коли буде Wi-Fi", source: "892730", state: reviewed}
+msg.sticker_packs: {text: "Набори стікерів", source: "941951", state: reviewed}
+msg.saved_gifs: {text: "ЗБЕРЕЖЕНІ", source: "24f3f7", state: reviewed}
+msg.from_this_device: {text: "Із пристрою", source: "f831ef", state: reviewed}
+msg.choose_gif: {text: "Вибрати файл GIF", source: "efcfdc", state: reviewed}
+msg.no_external_search: {text: "Зовнішнього пошуку немає: запити нікуди не надсилаються.", source: "dc47bd", state: reviewed}
+msg.sticker_pack: {text: "Стікери «{$name}»", source: "ac0d30", state: reviewed}
+msg.live_location: {text: "Місце наживо", source: "00b71d", state: reviewed}
+msg.you_share_location: {text: "Ви ділитеся місцем", source: "bd42a3", state: reviewed}
+msg.stops_after: {text: "Зупиниться саме після вибраного строку", source: "268524", state: reviewed}
+msg.stop_sharing: {text: "Зупинити поширення", source: "0e45ae", state: reviewed}
+msg.members_stop_seeing: {text: "Учасники перестануть бачити, де ви", source: "b314ec", state: reviewed}
+msg.this_chat: {text: "Цей чат", source: "429ef8", state: reviewed}
+msg.no_location_permission: {text: "VIDA не має дозволу на геолокацію. Місце не надсилається.", source: "dc1081", state: reviewed}
+msg.open_settings: {text: "Відкрити налаштування", source: "fd7108", state: reviewed}
+msg.slow_mode_wait: {text: "Повільний режим · наступне повідомлення через {$n} с", source: "0349e1", state: reviewed}
+msg.copy: {text: "Копіювати", source: "af74f7", state: reviewed}
+msg.edit: {text: "Редагувати", source: "530164", state: reviewed}
+msg.create_task: {text: "Створити задачу", source: "f1f145", state: reviewed}
+msg.select: {text: "Вибрати", source: "859822", state: reviewed}
+msg.info: {text: "Деталі", source: "dc3dec", state: reviewed}
+msg.delete_message_q: {text: "Видалити повідомлення?", source: "d536cf", state: reviewed}
+msg.delete_both: {text: "Видалити в обох", source: "c01e77", state: reviewed}
+msg.delete_me: {text: "Видалити лише в мене", source: "60761e", state: reviewed}
+msg.delete_both_note: {text: "У співрозмовника зникне без позначки, офлайн — коли отримає. Копії лишаться.", source: "dbd0e6", state: reviewed}
+msg.delete_chat_q: {text: "Видалити чат з {$text}?", source: "041996", state: reviewed}
+msg.delete_chat_both: {text: "Видалити чат в обох", source: "f107bd", state: reviewed}
+msg.delete_chat_me: {text: "Видалити чат лише в мене", source: "03f2d1", state: reviewed}
+msg.saved_files_remain: {text: "Файли, вже збережені в нотатки чи папки, лишаться.", source: "d04979", state: reviewed}
+msg.report: {text: "Поскаржитися", source: "ee45c3", state: reviewed}
+msg.stickers_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} стікер}}\nfew {{{$n} стікери}}\nmany {{{$n} стікерів}}\n* {{{$n} стікера}}", source: "c15787", state: reviewed}

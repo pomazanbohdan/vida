@@ -479,3 +479,41 @@ msg.size_mb: {text: "{$n} MB", source: "ebcafe", state: machine}
 msg.members_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$n} Mitglied hat keinen Zugriff}}\n* {{{$n} Mitglieder haben keinen Zugriff}}", source: "c0f5cb", state: machine}
 msg.time_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} ohne Zugriff}}\n* {{{$text} · {$n} ohne Zugriff}}", source: "71d75d", state: machine}
 msg.wont_see: {text: ".input {$n :integer}\n.match $n\none {{{$n} Mitglied sieht {$file} nicht. Zugriff kann der Eigentümer der Datei geben.}}\n* {{{$n} Mitglieder sehen {$file} nicht. Zugriff kann der Eigentümer der Datei geben.}}", source: "fc5387", state: machine}
+msg.file_not_loaded: {text: "{$file} · {$n} MB · nicht heruntergeladen", source: "face29", state: machine}
+msg.file_loading: {text: "{$file} · wird heruntergeladen · {$size} von {$n} MB", source: "bee05e", state: machine}
+msg.file_mb: {text: "{$file} · {$size} MB", source: "6551a5", state: machine}
+msg.gif_mb: {text: "GIF · {$size} MB", source: "67020a", state: machine}
+msg.waiting_wifi: {text: "wartet auf WLAN", source: "9e1977", state: machine}
+msg.send_mb_now: {text: "{$n} MB jetzt senden?", source: "4805c2", state: machine}
+msg.on_mobile: {text: "Du nutzt mobile Daten.", source: "6af0b0", state: machine}
+msg.when_wifi: {text: "Sobald WLAN da ist", source: "892730", state: machine}
+msg.sticker_packs: {text: "Sticker-Pakete", source: "941951", state: machine}
+msg.saved_gifs: {text: "GESPEICHERT", source: "24f3f7", state: machine}
+msg.from_this_device: {text: "Vom Gerät", source: "f831ef", state: machine}
+msg.choose_gif: {text: "GIF-Datei wählen", source: "efcfdc", state: machine}
+msg.no_external_search: {text: "Keine externe Suche: Anfragen werden nirgendwohin gesendet.", source: "dc47bd", state: machine}
+msg.sticker_pack: {text: "Sticker „{$name}“", source: "ac0d30", state: machine}
+msg.live_location: {text: "Live-Standort", source: "00b71d", state: machine}
+msg.you_share_location: {text: "Du teilst deinen Standort", source: "bd42a3", state: machine}
+msg.stops_after: {text: "Endet automatisch nach der gewählten Zeit", source: "268524", state: machine}
+msg.stop_sharing: {text: "Teilen beenden", source: "0e45ae", state: machine}
+msg.members_stop_seeing: {text: "Mitglieder sehen dann nicht mehr, wo du bist", source: "b314ec", state: machine}
+msg.this_chat: {text: "Dieser Chat", source: "429ef8", state: machine}
+msg.no_location_permission: {text: "VIDA hat keine Standortberechtigung. Der Standort wird nicht gesendet.", source: "dc1081", state: machine}
+msg.open_settings: {text: "Einstellungen öffnen", source: "fd7108", state: machine}
+msg.slow_mode_wait: {text: "Langsamer Modus · nächste Nachricht in {$n} s", source: "0349e1", state: machine}
+msg.copy: {text: "Kopieren", source: "af74f7", state: machine}
+msg.edit: {text: "Bearbeiten", source: "530164", state: machine}
+msg.create_task: {text: "Aufgabe erstellen", source: "f1f145", state: machine}
+msg.select: {text: "Auswählen", source: "859822", state: machine}
+msg.info: {text: "Details", source: "dc3dec", state: machine}
+msg.delete_message_q: {text: "Nachricht löschen?", source: "d536cf", state: machine}
+msg.delete_both: {text: "Für beide löschen", source: "c01e77", state: machine}
+msg.delete_me: {text: "Nur für mich löschen", source: "60761e", state: machine}
+msg.delete_both_note: {text: "Bei der anderen Person verschwindet sie ohne Hinweis, offline sobald sie das empfängt. Kopien bleiben.", source: "dbd0e6", state: machine}
+msg.delete_chat_q: {text: "Chat mit {$text} löschen?", source: "041996", state: machine}
+msg.delete_chat_both: {text: "Chat für beide löschen", source: "f107bd", state: machine}
+msg.delete_chat_me: {text: "Chat nur für mich löschen", source: "03f2d1", state: machine}
+msg.saved_files_remain: {text: "Bereits in Notizen oder Ordnern gespeicherte Dateien bleiben.", source: "d04979", state: machine}
+msg.report: {text: "Melden", source: "ee45c3", state: machine}
+msg.stickers_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} Sticker}}\n* {{{$n} Sticker}}", source: "c15787", state: machine}

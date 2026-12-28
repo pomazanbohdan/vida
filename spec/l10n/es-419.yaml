@@ -479,3 +479,41 @@ msg.size_mb: {text: "{$n} MB", source: "ebcafe", state: machine}
 msg.members_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$n} miembro no tiene acceso}}\nmany {{{$n} miembros no tienen acceso}}\n* {{{$n} miembros no tienen acceso}}", source: "c0f5cb", state: machine}
 msg.time_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} sin acceso}}\nmany {{{$text} · {$n} sin acceso}}\n* {{{$text} · {$n} sin acceso}}", source: "71d75d", state: machine}
 msg.wont_see: {text: ".input {$n :integer}\n.match $n\none {{{$n} miembro no verá {$file}. El propietario del archivo puede dar acceso.}}\nmany {{{$n} miembros no verán {$file}. El propietario del archivo puede dar acceso.}}\n* {{{$n} miembros no verán {$file}. El propietario del archivo puede dar acceso.}}", source: "fc5387", state: machine}
+msg.file_not_loaded: {text: "{$file} · {$n} MB · sin descargar", source: "face29", state: machine}
+msg.file_loading: {text: "{$file} · descargando · {$size} de {$n} MB", source: "bee05e", state: machine}
+msg.file_mb: {text: "{$file} · {$size} MB", source: "6551a5", state: machine}
+msg.gif_mb: {text: "GIF · {$size} MB", source: "67020a", state: machine}
+msg.waiting_wifi: {text: "esperando Wi-Fi", source: "9e1977", state: machine}
+msg.send_mb_now: {text: "¿Enviar {$n} MB ahora?", source: "4805c2", state: machine}
+msg.on_mobile: {text: "Estás usando datos móviles.", source: "6af0b0", state: machine}
+msg.when_wifi: {text: "Cuando haya Wi-Fi", source: "892730", state: machine}
+msg.sticker_packs: {text: "Paquetes de stickers", source: "941951", state: machine}
+msg.saved_gifs: {text: "GUARDADOS", source: "24f3f7", state: machine}
+msg.from_this_device: {text: "Desde el dispositivo", source: "f831ef", state: machine}
+msg.choose_gif: {text: "Elegir un archivo GIF", source: "efcfdc", state: machine}
+msg.no_external_search: {text: "No hay búsqueda externa: las consultas no se envían a ningún lado.", source: "dc47bd", state: machine}
+msg.sticker_pack: {text: "Stickers «{$name}»", source: "ac0d30", state: machine}
+msg.live_location: {text: "Ubicación en tiempo real", source: "00b71d", state: machine}
+msg.you_share_location: {text: "Estás compartiendo tu ubicación", source: "bd42a3", state: machine}
+msg.stops_after: {text: "Se detendrá solo al terminar el plazo elegido", source: "268524", state: machine}
+msg.stop_sharing: {text: "Dejar de compartir", source: "0e45ae", state: machine}
+msg.members_stop_seeing: {text: "Los miembros dejarán de ver dónde estás", source: "b314ec", state: machine}
+msg.this_chat: {text: "Este chat", source: "429ef8", state: machine}
+msg.no_location_permission: {text: "VIDA no tiene permiso de ubicación. La ubicación no se envía.", source: "dc1081", state: machine}
+msg.open_settings: {text: "Abrir ajustes", source: "fd7108", state: machine}
+msg.slow_mode_wait: {text: "Modo lento · siguiente mensaje en {$n} s", source: "0349e1", state: machine}
+msg.copy: {text: "Copiar", source: "af74f7", state: machine}
+msg.edit: {text: "Editar", source: "530164", state: machine}
+msg.create_task: {text: "Crear tarea", source: "f1f145", state: machine}
+msg.select: {text: "Seleccionar", source: "859822", state: machine}
+msg.info: {text: "Detalles", source: "dc3dec", state: machine}
+msg.delete_message_q: {text: "¿Eliminar mensaje?", source: "d536cf", state: machine}
+msg.delete_both: {text: "Eliminar para ambos", source: "c01e77", state: machine}
+msg.delete_me: {text: "Eliminar solo para mí", source: "60761e", state: machine}
+msg.delete_both_note: {text: "A la otra persona le desaparecerá sin aviso; si está sin conexión, cuando lo reciba. Las copias permanecen.", source: "dbd0e6", state: machine}
+msg.delete_chat_q: {text: "¿Eliminar el chat con {$text}?", source: "041996", state: machine}
+msg.delete_chat_both: {text: "Eliminar chat para ambos", source: "f107bd", state: machine}
+msg.delete_chat_me: {text: "Eliminar chat solo para mí", source: "03f2d1", state: machine}
+msg.saved_files_remain: {text: "Los archivos ya guardados en notas o carpetas se conservan.", source: "d04979", state: machine}
+msg.report: {text: "Denunciar", source: "ee45c3", state: machine}
+msg.stickers_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} sticker}}\nmany {{{$n} stickers}}\n* {{{$n} stickers}}", source: "c15787", state: machine}

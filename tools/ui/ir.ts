@@ -89,12 +89,12 @@ export function lookup(messages: [key: string, text: string, screens?: string[]]
   const exact = new Map(messages.map(([k, t]) => [t, k]));
   // шаблон із {$text} чіпляє будь-який вміст, тож діє лише в названих розділах
   const scope = new Map(messages.map(([k, , s]) => [k, s ?? []]));
-  // {$n} — число, {$file} — назва файлу з розширенням, {$text} — вміст людини; інші аргументи лише в лапках «…», інакше шаблон ловив би будь-що
-  const ARG: Record<string, string> = { n: "(\\d+(?: \\d{3})*)", text: "(.+?)", file: "([^\\s«»]+\\.[a-z0-9]{2,4})" };
+  // {$n} — число, {$size} — число з комою, {$file} — назва файлу з розширенням, {$text} — вміст людини; інші аргументи лише в лапках «…», інакше шаблон ловив би будь-що
+  const ARG: Record<string, string> = { n: "(\\d+(?: \\d{3})*)", text: "(.+?)", size: "(\\d+(?:,\\d+)?)", file: "([^\\s«»]+\\.[a-z0-9]{2,4})" };
   const patterns = messages
     // у множині кожен варіант — окремий шаблон
     .flatMap(([key, t]): [string, string][] => (t.startsWith(".") ? [...t.matchAll(/^\S+ \{\{(.*)\}\}$/gm)].map((m) => [key, m[1] ?? ""]) : [[key, t]]))
-    .filter(([, t]) => t.includes("{$") && !/(?<!«)\{\$(?!n\}|text\}|file\})/.test(t))
+    .filter(([, t]) => t.includes("{$") && !/(?<!«)\{\$(?!n\}|text\}|file\}|size\})/.test(t))
     .map(([key, t]) => {
       const names: string[] = [];
       const parts = t.split(/\{\$([\w-]+)\}/);

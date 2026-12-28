@@ -479,3 +479,41 @@ msg.size_mb: {text: "{$n} م.ب", source: "ebcafe", state: machine}
 msg.members_no_access: {text: ".input {$n :integer}\n.match $n\nzero {{لا يوجد أعضاء دون وصول}}\none {{عضو واحد دون وصول}}\ntwo {{عضوان دون وصول}}\nfew {{{$n} أعضاء دون وصول}}\nmany {{{$n} عضوًا دون وصول}}\n* {{{$n} عضو دون وصول}}", source: "c0f5cb", state: machine}
 msg.time_no_access: {text: ".input {$n :integer}\n.match $n\nzero {{{$text} · {$n} دون وصول}}\none {{{$text} · شخص واحد دون وصول}}\ntwo {{{$text} · شخصان دون وصول}}\nfew {{{$text} · {$n} أشخاص دون وصول}}\nmany {{{$text} · {$n} شخصًا دون وصول}}\n* {{{$text} · {$n} شخص دون وصول}}", source: "71d75d", state: machine}
 msg.wont_see: {text: ".input {$n :integer}\n.match $n\nzero {{لا يوجد أعضاء لن يروا {$file}. يمكن لمالك الملف منح الوصول.}}\none {{لن يرى عضو واحد {$file}. يمكن لمالك الملف منح الوصول.}}\ntwo {{لن يرى عضوان {$file}. يمكن لمالك الملف منح الوصول.}}\nfew {{لن يرى {$n} أعضاء {$file}. يمكن لمالك الملف منح الوصول.}}\nmany {{لن يرى {$n} عضوًا {$file}. يمكن لمالك الملف منح الوصول.}}\n* {{لن يرى {$n} عضو {$file}. يمكن لمالك الملف منح الوصول.}}", source: "fc5387", state: machine}
+msg.file_not_loaded: {text: "{$file} · {$n} م.ب · غير منزَّل", source: "face29", state: machine}
+msg.file_loading: {text: "{$file} · جارٍ التنزيل · {$size} من {$n} م.ب", source: "bee05e", state: machine}
+msg.file_mb: {text: "{$file} · {$size} م.ب", source: "6551a5", state: machine}
+msg.gif_mb: {text: "GIF · {$size} م.ب", source: "67020a", state: machine}
+msg.waiting_wifi: {text: "بانتظار Wi-Fi", source: "9e1977", state: machine}
+msg.send_mb_now: {text: "إرسال {$n} م.ب الآن؟", source: "4805c2", state: machine}
+msg.on_mobile: {text: "أنت تستخدم بيانات الهاتف.", source: "6af0b0", state: machine}
+msg.when_wifi: {text: "عند توفر Wi-Fi", source: "892730", state: machine}
+msg.sticker_packs: {text: "حزم الملصقات", source: "941951", state: machine}
+msg.saved_gifs: {text: "المحفوظة", source: "24f3f7", state: machine}
+msg.from_this_device: {text: "من الجهاز", source: "f831ef", state: machine}
+msg.choose_gif: {text: "اختيار ملف GIF", source: "efcfdc", state: machine}
+msg.no_external_search: {text: "لا يوجد بحث خارجي: لا تُرسل الاستعلامات إلى أي مكان.", source: "dc47bd", state: machine}
+msg.sticker_pack: {text: "ملصقات «{$name}»", source: "ac0d30", state: machine}
+msg.live_location: {text: "الموقع المباشر", source: "00b71d", state: machine}
+msg.you_share_location: {text: "أنت تشارك موقعك", source: "bd42a3", state: machine}
+msg.stops_after: {text: "ستتوقف تلقائيًا بعد المدة المختارة", source: "268524", state: machine}
+msg.stop_sharing: {text: "إيقاف المشاركة", source: "0e45ae", state: machine}
+msg.members_stop_seeing: {text: "لن يتمكن الأعضاء من رؤية مكانك", source: "b314ec", state: machine}
+msg.this_chat: {text: "هذه المحادثة", source: "429ef8", state: machine}
+msg.no_location_permission: {text: "ليس لدى VIDA إذن الموقع. لن يُرسل الموقع.", source: "dc1081", state: machine}
+msg.open_settings: {text: "فتح الإعدادات", source: "fd7108", state: machine}
+msg.slow_mode_wait: {text: "الوضع البطيء · الرسالة التالية بعد {$n} ث", source: "0349e1", state: machine}
+msg.copy: {text: "نسخ", source: "af74f7", state: machine}
+msg.edit: {text: "تعديل", source: "530164", state: machine}
+msg.create_task: {text: "إنشاء مهمة", source: "f1f145", state: machine}
+msg.select: {text: "تحديد", source: "859822", state: machine}
+msg.info: {text: "التفاصيل", source: "dc3dec", state: machine}
+msg.delete_message_q: {text: "حذف الرسالة؟", source: "d536cf", state: machine}
+msg.delete_both: {text: "حذف لدى الطرفين", source: "c01e77", state: machine}
+msg.delete_me: {text: "حذف لديّ فقط", source: "60761e", state: machine}
+msg.delete_both_note: {text: "ستختفي لدى الطرف الآخر دون إشعار، وإن كان غير متصل فعند استلامه ذلك. تبقى النسخ.", source: "dbd0e6", state: machine}
+msg.delete_chat_q: {text: "حذف المحادثة مع {$text}؟", source: "041996", state: machine}
+msg.delete_chat_both: {text: "حذف المحادثة لدى الطرفين", source: "f107bd", state: machine}
+msg.delete_chat_me: {text: "حذف المحادثة لديّ فقط", source: "03f2d1", state: machine}
+msg.saved_files_remain: {text: "تبقى الملفات المحفوظة مسبقًا في الملاحظات أو المجلدات.", source: "d04979", state: machine}
+msg.report: {text: "إبلاغ", source: "ee45c3", state: machine}
+msg.stickers_count: {text: ".input {$n :integer}\n.match $n\nzero {{لا ملصقات}}\none {{ملصق واحد}}\ntwo {{ملصقان}}\nfew {{{$n} ملصقات}}\nmany {{{$n} ملصقًا}}\n* {{{$n} ملصق}}", source: "c15787", state: machine}

@@ -479,3 +479,41 @@ msg.size_mb: {text: "{$n} MB"}
 msg.members_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$n} member doesn't have access}}\n* {{{$n} members don't have access}}"}
 msg.time_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} without access}}\n* {{{$text} · {$n} without access}}", screens: [MSG]}
 msg.wont_see: {text: ".input {$n :integer}\n.match $n\none {{{$n} member won't see {$file}. The file owner can give access.}}\n* {{{$n} members won't see {$file}. The file owner can give access.}}"}
+msg.file_not_loaded: {text: "{$file} · {$n} MB · not downloaded"}
+msg.file_loading: {text: "{$file} · downloading · {$size} of {$n} MB"}
+msg.file_mb: {text: "{$file} · {$size} MB"}
+msg.gif_mb: {text: "GIF · {$size} MB"}
+msg.waiting_wifi: {text: "waiting for Wi-Fi"}
+msg.send_mb_now: {text: "Send {$n} MB now?"}
+msg.on_mobile: {text: "You're on mobile data."}
+msg.when_wifi: {text: "When on Wi-Fi"}
+msg.sticker_packs: {text: "Sticker packs"}
+msg.saved_gifs: {text: "SAVED"}
+msg.from_this_device: {text: "From device"}
+msg.choose_gif: {text: "Choose a GIF file"}
+msg.no_external_search: {text: "There's no external search: queries aren't sent anywhere."}
+msg.sticker_pack: {text: "“{$name}” stickers"}
+msg.live_location: {text: "Live location"}
+msg.you_share_location: {text: "You're sharing your location"}
+msg.stops_after: {text: "Stops automatically after the chosen time"}
+msg.stop_sharing: {text: "Stop sharing"}
+msg.members_stop_seeing: {text: "Members will stop seeing where you are"}
+msg.this_chat: {text: "This chat"}
+msg.no_location_permission: {text: "VIDA doesn't have location permission. The location isn't sent."}
+msg.open_settings: {text: "Open settings"}
+msg.slow_mode_wait: {text: "Slow mode · next message in {$n} s"}
+msg.copy: {text: "Copy"}
+msg.edit: {text: "Edit"}
+msg.create_task: {text: "Create task"}
+msg.select: {text: "Select"}
+msg.info: {text: "Details"}
+msg.delete_message_q: {text: "Delete message?"}
+msg.delete_both: {text: "Delete for both"}
+msg.delete_me: {text: "Delete only for me"}
+msg.delete_both_note: {text: "It will disappear for the other person without a trace; if they're offline, once they receive this. Copies remain."}
+msg.delete_chat_q: {text: "Delete the chat with {$text}?", screens: [MSG]}
+msg.delete_chat_both: {text: "Delete chat for both"}
+msg.delete_chat_me: {text: "Delete chat only for me"}
+msg.saved_files_remain: {text: "Files already saved to notes or folders will remain."}
+msg.report: {text: "Report"}
+msg.stickers_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} sticker}}\n* {{{$n} stickers}}"}
