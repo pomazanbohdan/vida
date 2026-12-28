@@ -6,7 +6,7 @@ candidates:
     - {name: loro, role: first_run}
     - {name: automerge, role: mandatory_control}
     - {name: yrs, role: ecosystem_control}
-  flutter_editors:
+  reference_editors:
     - appflowy_editor
     - super_editor
     - fleather
@@ -14,7 +14,7 @@ candidates:
 prototype_contract:
   pair_matrix: full_cartesian
   exclusion_rule: every_skipped_pair_requires_recorded_incompatibility_evidence
-  version_pins_required: [crdt_core, rust_adapter, flutter_editor, flutter_adapter, flutter_sdk, rust_toolchain, iroh]
+  version_pins_required: [crdt_core, core_adapter, editor, ui_adapter, blood_toolchain, iroh]
   canonical_seed: 1447642177
   canonical_document:
     space_id: space-fixture-001
@@ -60,7 +60,7 @@ scoring_anchors:
     anchors_history: [F03-stable-anchors, F05-history-restore]
     persistence_compaction: [F09-kill-restart-cutpoints, F10-compaction-stale-replica]
     mixed_version_schema: [F06-schema-mixed-clients, F11-mixed-wire-version]
-    rust_flutter_patch_path: [F12-rust-flutter-patch-burst]
+    core_ui_patch_path: [F12-core-ui-patch-burst]
     editor_ime_accessibility: [F13-ime-accessibility]
     iroh_integration: [F08-iroh-delivery-faults]
     security_acl_boundary: [F04-transient-presence, F07-revocation-control-epoch, F14-cross-space-binding]
@@ -75,7 +75,7 @@ weights:
   anchors_history: 12
   persistence_compaction: 12
   mixed_version_schema: 10
-  rust_flutter_patch_path: 10
+  core_ui_patch_path: 10
   editor_ime_accessibility: 10
   iroh_integration: 5
   security_acl_boundary: 5
@@ -123,7 +123,7 @@ fixtures:
   - id: F11-mixed-wire-version
     clients: [old_supported, current]
     expect: [interoperate_or_explicit_rejection, no_partial_apply]
-  - id: F12-rust-flutter-patch-burst
+  - id: F12-core-ui-patch-burst
     local_edits: 1000
     remote_patch_burst: true
     platforms: [android, ios, windows, web]

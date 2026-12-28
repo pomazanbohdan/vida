@@ -2,7 +2,7 @@ spec: SPEC-PLATFORM-RESOURCE-CONFORMANCE-001
 version: 1
 status: approved-native-method_web-g0-pending
 scope:
-  clients: [android_flutter_rust, ios_flutter_rust, windows_x64_flutter_rust, web_flutter_rust_wasm]
+  clients: [android_blood, ios_blood, windows_x64_blood, web_blood_wasm]
   bundled: [messenger, notes_knowledge, project, files, contacts, calls]
   excluded: [hosted_service]
 profiles:
@@ -47,8 +47,8 @@ fixtures:
   - {id: P07-call-1to1, journeys: [audio_60m, video_30m], measure: [join, reconnect, webrtc_stats, cpu, memory, battery, network, thermal]}
   - {id: P08-call-group, participants: 8, duration_minutes: 30, measure: [join, reconnect, webrtc_stats, cpu, memory, battery, network, thermal]}
   - {id: P09-reliability, journeys: [process_kill_local_commit, process_kill_sync, crash_restart, anr_or_hang_detection], measure: [data_integrity, recovery_time, crash_anr]}
-  - {id: P10-web-storage, clients: [web_flutter_rust_wasm], journeys: [offline_cold_reopen, quota_failure, browser_profile_eviction, both_paths_lost_restore], measure: [local_state_integrity, pending_outbox_integrity, recovery_time, user_visible_status]}
-  - {id: P11-web-path, clients: [web_flutter_rust_wasm, android_flutter_rust], journeys: [iroh_1_2_custom_transport_build, direct_without_relay_forwarding, direct_timeout_relay_fallback, relay_to_direct_migration, both_paths_lost, web_to_web_direct], measure: [selected_path, ice_candidate_pair_class, lookup_signaling_bytes, relay_application_payload_bytes, direct_attempt_budget, application_receipt, convergence_time, duplicate_domain_apply, user_visible_status]}
+  - {id: P10-web-storage, clients: [web_blood_wasm], journeys: [offline_cold_reopen, quota_failure, browser_profile_eviction, both_paths_lost_restore], measure: [local_state_integrity, pending_outbox_integrity, recovery_time, user_visible_status]}
+  - {id: P11-web-path, clients: [web_blood_wasm, android_blood], journeys: [iroh_1_2_custom_transport_build, direct_without_relay_forwarding, direct_timeout_relay_fallback, relay_to_direct_migration, both_paths_lost, web_to_web_direct], measure: [selected_path, ice_candidate_pair_class, lookup_signaling_bytes, relay_application_payload_bytes, direct_attempt_budget, application_receipt, convergence_time, duplicate_domain_apply, user_visible_status]}
 gates:
   G0_method_freeze: [profiles_fixed, fixtures_valid, result_schema_fixed]
   G1_baseline: [all_required_profiles_executed, raw_artifacts_reproducible]

@@ -9,7 +9,7 @@ prototype_contract:
   group_test_target: 8
   release_contract: approved_target_pending_conformance
   platforms: [android_physical, ios_physical, windows_x64, web_supported_browser_matrix]
-  version_pins_required: [flutter_sdk, rust_toolchain, iroh, media_sdk, media_server, e2ee_provider]
+  version_pins_required: [blood_toolchain, iroh, media_sdk, media_server, e2ee_provider]
   result_record_required: [candidate, pinned_versions, fixture_id, devices, network_profile, key_epoch_trace, assertions, raw_measurements, sbom, license_record, artifact_digest, pass, failure_log]
 selection:
   hard_gates: [e2ee, platforms, reachability, lifecycle_consent, identity_replay, multi_device, recovery_quality, privacy_ops, forbidden_scope, supply_chain]
@@ -21,7 +21,7 @@ weights:
   reachability_quality: 15
   group_scaling: 12
   os_lifecycle: 10
-  rust_iroh_boundary: 9
+  core_iroh_boundary: 9
   decentralization_privacy: 8
   operations: 5
   resources: 3
