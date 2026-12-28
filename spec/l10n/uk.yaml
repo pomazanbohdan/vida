@@ -139,7 +139,7 @@ set.set01.privacy_folders_blocked: {text: "Приватність, папки, �
 set.set01.language: {text: "Мова", source: "89b86a", state: reviewed}
 set.set01.off_this_device: {text: "Вимкнено · цей пристрій", source: "66448c", state: reviewed}
 set.set01.network: {text: "Мережа", source: "53ebc5", state: reviewed}
-set.set01.2_relays_tor_off: {text: "2 релеї · Tor вимкнено", source: "8f2513", state: reviewed}
+set.set01.2_relays_tor_off: {text: "Релеїв: {$relays} · Tor вимкнено", source: "d23199", state: reviewed}
 set.set01.apps: {text: "Застосунки", source: "d9a368", state: reviewed}
 set.set01.members_and_roles: {text: "Учасники й ролі", source: "9332ef", state: reviewed}
 set.set01.data: {text: "ДАНІ", source: "580393", state: reviewed}
@@ -167,7 +167,7 @@ set.set03.interface_language: {text: "Мова інтерфейсу", source: "9
 set.set03.language_name: {text: "Назва мови", source: "2c2835", state: reviewed}
 set.set03.same_as_phone: {text: "Як у телефоні", source: "42bf0b", state: reviewed}
 set.set03.right_to_left: {text: "Справа наліво", source: "da502a", state: reviewed}
-set.set03.15_more_options_scroll_or: {text: "Ще 15 варіантів — прокрутіть або шукайте.", source: "4f9a42", state: reviewed}
+set.set03.15_more_options_scroll_or: {text: "Ще варіантів: {$more} — прокрутіть або шукайте.", source: "8c44c4", state: reviewed}
 set.set03.formats: {text: "Формати", source: "2804d9", state: reviewed}
 set.set04.this_device: {text: "Цей пристрій", source: "fa5a6d", state: reviewed}
 set.set04.system_banners: {text: "Системні банери", source: "84d1e9", state: reviewed}
@@ -821,7 +821,7 @@ con.import_n: {text: "Імпортувати {$n}", source: "6712f5", state: rev
 con.contacts_update: {text: "Оновлення контактів", source: "441845", state: reviewed}
 con.from_phone_to_vida: {text: "З телефона у VIDA", source: "edd3ed", state: reviewed}
 con.only_selected_people: {text: "Лише вибрані люди", source: "a9196a", state: reviewed}
-con.two_of_selected_now: {text: "Двоє з вибраних зараз", source: "dd7d84", state: reviewed}
+con.two_of_selected_now: {text: "Вибраних зараз: {$count}", source: "90ff7e", state: reviewed}
 con.all_including_new: {text: "Усі, зокрема нові", source: "63e9e0", state: reviewed}
 con.new_phone_contacts_auto: {text: "Нові контакти телефона додаватимуться самі", source: "b7cadb", state: reviewed}
 con.phone_not_changed: {text: "Телефон не змінюється.", source: "9d7317", state: reviewed}
@@ -2713,8 +2713,8 @@ task.forum_replies: {text: ".input {$n :integer}\n.match $n\none {{Форум ·
 task.member_with_tasks: {text: ".input {$n :integer}\n.match $n\none {{Учасник · {$n} задача}}\nfew {{Учасник · {$n} задачі}}\nmany {{Учасник · {$n} задач}}\n* {{Учасник · {$n} задачі}}", source: "193f24", state: reviewed}
 task.guest_only_this_project: {text: "Гість · лише цей проєкт", source: "570451", state: reviewed}
 task.invite_to_project: {text: "Запросити в проєкт", source: "d1cc98", state: reviewed}
-task.progress_1_of_1_done: {text: "{$done} з {$total} задач · завершено", source: "2a0369", state: reviewed}
-task.progress_1_of_3_tasks: {text: "{$done} з {$total} задач", source: "b68695", state: reviewed}
+task.progress_1_of_1_done: {text: "Задачі: {$done} з {$total} · завершено", source: "45954a", state: reviewed}
+task.progress_1_of_3_tasks: {text: "Задачі: {$done} з {$total}", source: "7b73cc", state: reviewed}
 task.create_milestone: {text: "Створити віху", source: "5abacc", state: reviewed}
 task.new_milestone: {text: "Нова віха", source: "a3d169", state: reviewed}
 task.project_status: {text: "Стан проєкту", source: "a5fbbe", state: reviewed}

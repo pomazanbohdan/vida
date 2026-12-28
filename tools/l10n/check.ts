@@ -37,7 +37,7 @@ export interface Fixed {
   names: string[];
 }
 
-/** Вшиті дати, кількості й імена в мові макета та базовій: їх передають аргументами. */
+/** Вшиті дати, кількості й імена в каталогах: їх передають аргументами. */
 export function baked(catalogs: Catalog[], { numbers, names }: Fixed): string[] {
   const out = new Set<string>();
   for (const catalog of catalogs)
@@ -91,9 +91,9 @@ export async function catalogs(): Promise<{ base: string; source: string; all: R
 }
 
 if (import.meta.main) {
-  const { base, source, all } = await catalogs();
+  const { base, all } = await catalogs();
   const fixed = Bun.YAML.parse(await Bun.file(join(ROOT, "spec/l10n/fixed.yaml")).text()) as Fixed;
-  const problems = [...check(all, base), ...baked([all[source] ?? {}, all[base] ?? {}], fixed)];
+  const problems = [...check(all, base), ...baked(Object.values(all), fixed)];
   console.log(problems.join("\n") || `OK: мов ${Object.keys(all).length}, ключів ${Object.keys(all[base] ?? {}).length}`);
   process.exit(problems.length ? 1 : 0);
 }

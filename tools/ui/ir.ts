@@ -88,7 +88,7 @@ const MONTHS = ["січ", "лют", "бер", "квіт", "трав", "черв"
 const DAY_MONTH = "(?:січня|лютого|березня|квітня|травня|червня|липня|серпня|вересня|жовтня|листопада|грудня|СІЧНЯ|ЛЮТОГО|БЕРЕЗНЯ|КВІТНЯ|ТРАВНЯ|ЧЕРВНЯ|ЛИПНЯ|СЕРПНЯ|ВЕРЕСНЯ|ЖОВТНЯ|ЛИСТОПАДА|ГРУДНЯ|черв\\.)";
 const MONTH_YEAR = "(?:Січень|Лютий|Березень|Квітень|Травень|Червень|Липень|Серпень|Вересень|Жовтень|Листопад|Грудень|ЧЕРВЕНЬ)(?: \\d{4})?";
 const NUMBER = "(\\d+(?: \\d{3})*)";
-const COUNTS = ["n", "total", "used", "posts", "topics", "views", "joined", "mine", "conflicts", "notes", "guests", "done", "parts", "pending", "expired", "prev", "num", "count", "h", "m", "yh", "ym", "day", "gb", "mb"];
+const COUNTS = ["n", "total", "used", "posts", "topics", "views", "joined", "mine", "conflicts", "notes", "guests", "done", "parts", "pending", "expired", "prev", "num", "count", "h", "m", "yh", "ym", "day", "gb", "mb", "relays", "more"];
 const ARG: Record<string, string> = {
   ...Object.fromEntries(COUNTS.map((name) => [name, NUMBER])),
   text: "(.+?)",
@@ -242,7 +242,7 @@ if (import.meta.main) {
   const sheets = new Set(nav.sheets);
   // текст інтерфейсу отримує ключ за точним рядком мови макета
   const { base, source, all: lang } = await catalogs();
-  const broken = [...check(lang, base), ...baked([lang[source] ?? {}, lang[base] ?? {}], await yaml<Fixed>("spec/l10n/fixed.yaml"))];
+  const broken = [...check(lang, base), ...baked(Object.values(lang), await yaml<Fixed>("spec/l10n/fixed.yaml"))];
   if (broken.length) {
     console.log(broken.join("\n"));
     process.exit(1);

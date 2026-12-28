@@ -139,7 +139,7 @@ set.set01.privacy_folders_blocked: {text: "Privacidad, carpetas, bloqueados", so
 set.set01.language: {text: "Idioma", source: "89b86a", state: machine}
 set.set01.off_this_device: {text: "Desactivado · este dispositivo", source: "66448c", state: machine}
 set.set01.network: {text: "Red", source: "53ebc5", state: machine}
-set.set01.2_relays_tor_off: {text: "2 relés · Tor desactivado", source: "8f2513", state: machine}
+set.set01.2_relays_tor_off: {text: "Relés: {$relays} · Tor desactivado", source: "d23199", state: machine}
 set.set01.apps: {text: "Aplicaciones", source: "d9a368", state: machine}
 set.set01.members_and_roles: {text: "Miembros y roles", source: "9332ef", state: machine}
 set.set01.data: {text: "DATOS", source: "580393", state: machine}
@@ -167,7 +167,7 @@ set.set03.interface_language: {text: "Idioma de la interfaz", source: "9407e9", 
 set.set03.language_name: {text: "Nombre del idioma", source: "2c2835", state: machine}
 set.set03.same_as_phone: {text: "Como en el teléfono", source: "42bf0b", state: machine}
 set.set03.right_to_left: {text: "De derecha a izquierda", source: "da502a", state: machine}
-set.set03.15_more_options_scroll_or: {text: "15 opciones más: desplázate o busca.", source: "4f9a42", state: machine}
+set.set03.15_more_options_scroll_or: {text: "Más opciones: {$more}. Desplázate o busca.", source: "8c44c4", state: machine}
 set.set03.formats: {text: "Formatos", source: "2804d9", state: machine}
 set.set04.this_device: {text: "Este dispositivo", source: "fa5a6d", state: machine}
 set.set04.system_banners: {text: "Avisos del sistema", source: "84d1e9", state: machine}
@@ -821,7 +821,7 @@ con.import_n: {text: "Importar {$n}", source: "6712f5", state: machine}
 con.contacts_update: {text: "Actualización de contactos", source: "441845", state: machine}
 con.from_phone_to_vida: {text: "Del teléfono a VIDA", source: "edd3ed", state: machine}
 con.only_selected_people: {text: "Solo personas seleccionadas", source: "a9196a", state: machine}
-con.two_of_selected_now: {text: "Dos de los seleccionados ahora", source: "dd7d84", state: machine}
+con.two_of_selected_now: {text: "Seleccionados ahora: {$count}", source: "90ff7e", state: machine}
 con.all_including_new: {text: "Todos, incluidos los nuevos", source: "63e9e0", state: machine}
 con.new_phone_contacts_auto: {text: "Los nuevos contactos del teléfono se añadirán automáticamente", source: "b7cadb", state: machine}
 con.phone_not_changed: {text: "El teléfono no se modifica.", source: "9d7317", state: machine}
@@ -2713,8 +2713,8 @@ task.forum_replies: {text: ".input {$n :integer}\n.match $n\none {{Foro · {$n} 
 task.member_with_tasks: {text: ".input {$n :integer}\n.match $n\none {{Miembro · {$n} tarea}}\nmany {{Miembro · {$n} tareas}}\n* {{Miembro · {$n} tareas}}", source: "193f24", state: machine}
 task.guest_only_this_project: {text: "Persona invitada · solo este proyecto", source: "570451", state: machine}
 task.invite_to_project: {text: "Invitar al proyecto", source: "d1cc98", state: machine}
-task.progress_1_of_1_done: {text: "{$done} de {$total} tareas · completadas", source: "2a0369", state: machine}
-task.progress_1_of_3_tasks: {text: "{$done} de {$total} tareas", source: "b68695", state: machine}
+task.progress_1_of_1_done: {text: "Tareas: {$done} de {$total} · completadas", source: "45954a", state: machine}
+task.progress_1_of_3_tasks: {text: "Tareas: {$done} de {$total}", source: "7b73cc", state: machine}
 task.create_milestone: {text: "Crear hito", source: "5abacc", state: machine}
 task.new_milestone: {text: "Nuevo hito", source: "a3d169", state: machine}
 task.project_status: {text: "Estado del proyecto", source: "a5fbbe", state: machine}

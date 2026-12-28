@@ -3,8 +3,6 @@ names: ["Андрі","Олен","Софі","Марко","Марка","Ірин",
 numbers:
   onb.step: ["5"]
   onb.step_android: ["5"]
-  set.set01.2_relays_tor_off: ["2"]
-  set.set03.15_more_options_scroll_or: ["15"]
   set.set14.after_1_minute: ["1"]
   set.set14.after_30_minutes: ["30"]
   set.set21.24_hour_18_05: ["24","18","05"]

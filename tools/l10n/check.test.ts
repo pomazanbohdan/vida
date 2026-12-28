@@ -46,7 +46,7 @@ test("вшиті дати, числа й назви макета відхиля�
 });
 
 test("каталоги репозиторію без вшитих даних макета", async () => {
-  const { base, source, all } = await catalogs();
+  const { all } = await catalogs();
   const fixed = Bun.YAML.parse(await Bun.file(new URL("../../spec/l10n/fixed.yaml", import.meta.url)).text()) as Parameters<typeof baked>[1];
-  expect(baked([all[source] ?? {}, all[base] ?? {}], fixed)).toEqual([]);
+  expect(baked(Object.values(all), fixed)).toEqual([]);
 });
