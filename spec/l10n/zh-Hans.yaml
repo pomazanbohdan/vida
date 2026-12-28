@@ -994,7 +994,7 @@ chn.since_june_2: {text: "自 6 月 2 日起", source: "11a60f", state: machine}
 chn.since_june_5: {text: "自 6 月 5 日起", source: "860997", state: machine}
 chn.add_subscriber: {text: "添加订阅者", source: "47e9da", state: machine}
 chn.channel_relays: {text: "频道中继", source: "0ec8cd", state: machine}
-chn.subscribers_receive_relay_list: {text: "订阅者会连同链接一起收到名单。", source: "9dc105", state: machine}
+chn.subscribers_receive_relay_list: {text: "订阅者会连同链接一起收到中继列表。", source: "9dc105", state: machine}
 chn.address_created_from_key: {text: "{$text} · 由密钥创建", source: "65db45", state: machine}
 chn.community_public_channel: {text: "{$text} · 公开频道", source: "77a641", state: machine}
 chn.when_to_publish: {text: "何时发布", source: "517c37", state: machine}

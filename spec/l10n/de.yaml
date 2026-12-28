@@ -976,7 +976,7 @@ chn.scheduled: {text: "Geplant", source: "1cd1bd", state: machine}
 chn.tomorrow_at: {text: "Morgen, {$time}", source: "871310", state: machine}
 chn.june14_at: {text: "14. Juni, {$time}", source: "7d3adf", state: machine}
 chn.statistics: {text: "Statistik", source: "2086b2", state: machine}
-chn.for_7_days: {text: "In 7 Tagen", source: "83c77a", state: machine}
+chn.for_7_days: {text: "Letzte 7 Tage", source: "83c77a", state: machine}
 chn.reactions_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} Reaktion}}\n* {{{$n} Reaktionen}}", source: "db5e71", state: machine}
 chn.type_and_relays: {text: "Typ und Relays", source: "d3817b", state: machine}
 chn.subscribers_heading: {text: "Abonnenten", source: "6f13df", state: machine}
@@ -992,7 +992,7 @@ chn.post_comments: {text: "Kommentare zu Beiträgen", source: "474f45", state: m
 chn.no_discussion: {text: "Keine Diskussion", source: "95a3e0", state: machine}
 chn.since_june_2: {text: "Seit 2. Juni", source: "11a60f", state: machine}
 chn.since_june_5: {text: "Seit 5. Juni", source: "860997", state: machine}
-chn.add_subscriber: {text: "Abonnent hinzufügen", source: "47e9da", state: machine}
+chn.add_subscriber: {text: "Abonnenten hinzufügen", source: "47e9da", state: machine}
 chn.channel_relays: {text: "Kanal-Relays", source: "0ec8cd", state: machine}
 chn.subscribers_receive_relay_list: {text: "Abonnenten erhalten die Liste zusammen mit dem Link.", source: "9dc105", state: machine}
 chn.address_created_from_key: {text: "{$text} · mit Schlüssel erstellt", source: "65db45", state: machine}

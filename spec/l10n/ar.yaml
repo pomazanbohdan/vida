@@ -995,7 +995,7 @@ chn.since_june_5: {text: "منذ 5 يونيو", source: "860997", state: machine
 chn.add_subscriber: {text: "إضافة مشترك", source: "47e9da", state: machine}
 chn.channel_relays: {text: "مُرحِّلات القناة", source: "0ec8cd", state: machine}
 chn.subscribers_receive_relay_list: {text: "يتلقى المشتركون القائمة مع الرابط.", source: "9dc105", state: machine}
-chn.address_created_from_key: {text: "{$text} · أُنشئت من مفتاح", source: "65db45", state: machine}
+chn.address_created_from_key: {text: "{$text} · أُنشئ من مفتاح", source: "65db45", state: machine}
 chn.community_public_channel: {text: "{$text} · قناة عامة", source: "77a641", state: machine}
 chn.when_to_publish: {text: "متى يتم النشر", source: "517c37", state: machine}
 chn.published_when_admin_online: {text: "يُنشر المنشور عندما يتصل جهاز الإدارة بالشبكة.", source: "3e9ff7", state: machine}
