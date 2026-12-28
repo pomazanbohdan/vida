@@ -1,7 +1,7 @@
 // Згенеровано `bun run app:generate`. Руками не правити.
 import type { Screen } from "../types.ts";
 
-export const meta = {"source":"1912763ca2942b94","screens":762};
+export const meta = {"source":"8494600456d59336","screens":765};
 export const load: Record<string, () => Promise<unknown>> = {
   ACT: () => import("./screens/s-ACT.json"),
   APP: () => import("./screens/s-APP.json"),
