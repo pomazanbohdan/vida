@@ -45,7 +45,7 @@ const PROTO = join(DESIGN, "prototypes");
 export const navPath = join(ROOT, "spec/nav.yaml");
 
 const tail = (c: string) =>
-  /(?:[>|])([A-Z]{3,4}-\d\d)$/.exec(c)?.[1] ?? c;
+  /(?:[>|])([A-Z]{3,4}-\d{2,3})$/.exec(c)?.[1] ?? c;
 const ACTIONS = ["toast:", "done:", "undo:", "confirm:"];
 const TARGETS = ["theme:", "palette:", "set:", "mark:", "unmark:", "sheet:", ...ACTIONS];
 const starts = (s: string, prefixes: string[]) =>
@@ -220,7 +220,7 @@ export async function build(audit = false): Promise<void> {
     else if (line.startsWith("## "))
       spec = line.includes("Підключення пристрою") ? "persona-recovery" : undefined;
     else if (spec && line.startsWith("|"))
-      for (const [id] of line.matchAll(/[A-Z]{3,4}-\d\d(?!\d)/g)) {
+      for (const [id] of line.matchAll(/[A-Z]{3,4}-\d{2,3}(?!\d)/g)) {
         const specs = coverage.get(id) ?? [];
         if (ids.has(id) && !specs.includes(spec))
           coverage.set(id, [...specs, spec]);

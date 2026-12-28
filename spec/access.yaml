@@ -7,7 +7,7 @@ spaces:
   спільнота: "^olenka_dev$|^taras_rs$|^Rust UA"
   родина: "^Олена · Родина$"
 owns:
-  особистий: [MSG-02, MSG-19, MSG-52, INF-11, INF-01, MSG-47, CHL-18]
+  особистий: [MSG-02, MSG-19, MSG-52, INF-11, INF-01, MSG-47, CHL-18, MSG-60, MSG-61, MSG-62, INF-43, INF-44]
   команда: [MSG-01, MSG-13, INF-02, INF-05, INF-06, NOTE-01, FRM-01]
 switches:
   "NOTE-36>NOTE-54": "доступ припинено: «До моїх нотаток» веде в особисті"

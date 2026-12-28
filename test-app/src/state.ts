@@ -65,8 +65,8 @@ export function redirect(done: Done, id: string): string {
   if (done.archived && /^NOTE-(11|16|25|26)$/.test(id)) return "NOTE-56";
   // видалена розмова не повертається, заблокована теж
   const call = /^CALL-(0[234]|1[028]|23)$/.test(id);
-  if (done.chatGone && (call || /^(MSG-(02|19|52|56|57)|INF-(01|11))$/.test(id))) return "CHL-28";
-  if (done.blocked && (call || /^MSG-(02|19|20|52|56|57)$/.test(id))) return "INF-11";
+  if (done.chatGone && (call || /^(MSG-(02|19|52|56|57|60|61|62)|INF-(01|11|43|44))$/.test(id))) return "CHL-28";
+  if (done.blocked && (call || /^MSG-(02|19|20|52|56|57|60|61|62)$/.test(id))) return "INF-11";
   if (done.noWork && id === "NAV-28") return "NAV-03";
   return id;
 }

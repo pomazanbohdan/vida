@@ -67,7 +67,7 @@ export function check(
     [...(screens[id]?.links.map((l) => l.to) ?? []), ...(screens[id]?.states ?? [])]
       .filter((t) => t !== "back" && t !== "toggle" && t !== "msg")
       // done:Текст>ID, undo:…, confirm:…|Текст>ID ведуть на ID
-      .map((to) => ({ to, target: /[>|]([A-Z]{3,4}-\d\d)$/.exec(to)?.[1] ?? to }));
+      .map((to) => ({ to, target: /[>|]([A-Z]{3,4}-\d{2,3})$/.exec(to)?.[1] ?? to }));
   const entered = new Set<string>();
   for (const from of Object.keys(screens)) {
     for (const { to, target } of next(from))

@@ -11,7 +11,7 @@ import { effect, frozen, locked, prune, redirect, refused, outside, type Done } 
 import { showTasks, withTasks } from "./tasks-ui.ts";
 import type { Link, Node, Screen } from "./types.ts";
 
-const idAt = (to: string) => /(?:^|[>|])([A-Z]{3,4}-\d\d)$/.exec(to)?.[1];
+const idAt = (to: string) => /(?:^|[>|])([A-Z]{3,4}-\d{2,3})$/.exec(to)?.[1];
 // стани, що виникають із раніше зробленого (як variant() у прототипі)
 const done: Done = {};
 const flipped = new Map<string, boolean>();

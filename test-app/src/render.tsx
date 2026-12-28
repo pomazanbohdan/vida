@@ -46,7 +46,7 @@ function format(index: string, toast: Ctx["toast"]) {
 
 /** Назва переходу без ID екрана: читач і меню не мають озвучувати «MSG-02». */
 const nameOf = (n: Node) =>
-  n.l?.to === "more" ? "Інші дії" : n.l?.to.startsWith("sheet:") ? "Створити" : (n.label?.replace(/^[A-Z]{3,4}-\d\d /, "") ?? "Дія");
+  n.l?.to === "more" ? "Інші дії" : n.l?.to.startsWith("sheet:") ? "Створити" : (n.label?.replace(/^[A-Z]{3,4}-\d{2,3} /, "") ?? "Дія");
 
 /** Меню рядка: ті самі дії, що й у свайпа, та «Відкрити». */
 export function rowMenu(n: Node, ctx: Ctx) {
