@@ -24,7 +24,8 @@ jobs:
           bun-version: "1.5.0"
       # CI не читає .fig: test-app/src/generated закомічено
       - run: bun install --frozen-lockfile
-      - run: bun run app:build
+      # гейт збирає демо сам; без зеленого гейта публікації немає
+      - run: bun tools/gate.ts ci
       - uses: actions/upload-pages-artifact@v3
         with:
           path: test-app/dist
