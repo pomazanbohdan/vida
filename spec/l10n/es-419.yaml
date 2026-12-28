@@ -1301,3 +1301,264 @@ file.file_you_time: {text: "{$file} · Tú · {$time}", source: "2f9b62", state:
 file.folder_media: {text: "Carpeta «Multimedia»", source: "830331", state: machine}
 file.folder_documents: {text: "Carpeta «Documentos»", source: "bbb5fc", state: machine}
 file.folder_archives: {text: "Carpeta «Archivos comprimidos»", source: "e99702", state: machine}
+bkp.recovery: {text: "Recuperación", source: "ea924f", state: machine}
+bkp.recovery_file_and_data_copies: {text: "Archivo de recuperación y copias de datos", source: "8aed7b", state: machine}
+bkp.recovery_file: {text: "Archivo de recuperación", source: "de67c7", state: machine}
+bkp.saving_confirmed_by_you: {text: "Guardado confirmado por ti", source: "ca20b6", state: machine}
+bkp.data_copy: {text: "Copia de datos", source: "f01467", state: machine}
+bkp.verified_until: {text: "Verificada hasta el 14 de junio, {$time}", source: "e7d7fa", state: machine}
+bkp.test_recovery: {text: "Recuperación de prueba", source: "778617", state: machine}
+bkp.not_run: {text: "No se inició", source: "9e019c", state: machine}
+bkp.no_independent_copy: {text: "No se encontró ninguna copia independiente fuera de este dispositivo.", source: "9606b0", state: machine}
+bkp.create_new_file: {text: "Crear archivo nuevo", source: "f3fc3d", state: machine}
+bkp.revoke_file: {text: "Revocar archivo", source: "b9002a", state: machine}
+bkp.backup: {text: "Copia de seguridad", source: "dd9699", state: machine}
+bkp.automatic_backups: {text: "Copias de seguridad automáticas", source: "8a772f", state: machine}
+bkp.enabled_google_drive: {text: "Activadas · Google Drive", source: "5f189b", state: machine}
+bkp.backup_location: {text: "Ubicación de la copia de seguridad", source: "e7715b", state: machine}
+bkp.disk_named: {text: "Disco «{$name}»", source: "c31dfa", state: machine}
+bkp.previous_snapshot: {text: "Instantánea anterior", source: "a53894", state: machine}
+bkp.removed_by_old_copy_rule: {text: "Se elimina según la regla de copias antiguas", source: "29b3d1", state: machine}
+bkp.create_backup_now: {text: "Crear copia de seguridad ahora", source: "a59b48", state: machine}
+bkp.remove_old_snapshot: {text: "Quitar instantánea antigua", source: "d733d0", state: machine}
+bkp.backup_failed: {text: "La copia de seguridad falló", source: "7e1a41", state: machine}
+bkp.previous_good_saved: {text: "Se guardó la copia de seguridad funcional anterior", source: "f298ae", state: machine}
+bkp.new_file_unreadable: {text: "No se pudo leer ni abrir el archivo nuevo. El trabajo continúa; tus cambios están en el dispositivo.", source: "48d009", state: machine}
+bkp.backup_behind: {text: "La copia de seguridad está atrasada", source: "6393bc", state: machine}
+bkp.last_coverage: {text: "Última cobertura: 14 de junio, {$time}", source: "b358b8", state: machine}
+bkp.changes_only_on_this_device: {text: "Los cambios posteriores a esta hora solo están en este dispositivo y no se recuperarán si se pierde.", source: "2dfcce", state: machine}
+bkp.voluntary_check: {text: "Comprobación voluntaria", source: "2cb93b", state: machine}
+bkp.run_check: {text: "Iniciar comprobación", source: "470146", state: machine}
+bkp.recovery_at_risk: {text: "Recuperación en riesgo", source: "859ed2", state: machine}
+bkp.new_file_check_failed: {text: "La comprobación del archivo nuevo no pasó", source: "95b219", state: machine}
+bkp.may_not_restore_with_this_file: {text: "Es posible que no se pueda restaurar con este archivo. El archivo antiguo revocado no se reactiva.", source: "e4d2e9", state: machine}
+bkp.create_fixed_file: {text: "Crear archivo corregido", source: "e98aac", state: machine}
+bkp.new_file_and_password: {text: "Archivo nuevo y contraseña", source: "1f5e73", state: machine}
+bkp.old_valid_until_confirmation: {text: "El archivo antiguo es válido hasta la confirmación", source: "f2432c", state: machine}
+bkp.new_password: {text: "Contraseña nueva", source: "d850ee", state: machine}
+bkp.characters_high_strength: {text: ".input {$n :integer}\n.match $n\none {{{$n} carácter · seguridad alta}}\nmany {{{$n} caracteres · seguridad alta}}\n* {{{$n} caracteres · seguridad alta}}", source: "b3159d", state: machine}
+bkp.repeat_password: {text: "Repite la contraseña", source: "366c24", state: machine}
+bkp.show_password: {text: "Mostrar contraseña", source: "044b85", state: machine}
+bkp.old_file_valid_until_new_confirmed: {text: "El archivo antiguo vale hasta que se confirme el nuevo.", source: "1e21f9", state: machine}
+bkp.save_new_file: {text: "Guardar archivo nuevo", source: "9e227c", state: machine}
+bkp.new_file_saved: {text: "Archivo nuevo guardado", source: "f27592", state: machine}
+bkp.saved_and_password_verified: {text: "Guardado y verificado con contraseña", source: "d0087f", state: machine}
+bkp.add_password_to_manager: {text: "Agregar contraseña al gestor de contraseñas", source: "2e8ffe", state: machine}
+bkp.without_file_and_password_no_access: {text: "Sin el archivo y la contraseña no se podrá recuperar el acceso si se pierden todos los dispositivos.", source: "cdf3cf", state: machine}
+bkp.saved_file_remember_password: {text: "Guardé el archivo y recuerdo la contraseña", source: "032305", state: machine}
+bkp.file_kept_outside_device: {text: "El archivo está fuera de este dispositivo", source: "869c35", state: machine}
+bkp.replace_old_file: {text: "Reemplazar archivo antiguo", source: "0cb1d9", state: machine}
+bkp.file_may_have_leaked: {text: "El archivo podría haberse filtrado", source: "f4ef04", state: machine}
+bkp.urgent_replacement: {text: "Sustitución urgente", source: "49cc49", state: machine}
+bkp.old_file_valid_until_new_saved_confirmed: {text: "El archivo antiguo sigue valiendo hasta que guardes y confirmes el nuevo. Esto no borra los datos ya copiados.", source: "270147", state: machine}
+bkp.create_file_again_title: {text: "Crea el archivo de nuevo", source: "0cb43e", state: machine}
+bkp.devices_or_keys_changed_during_replacement: {text: "Los dispositivos o las claves cambiaron durante el reemplazo", source: "298dc1", state: machine}
+bkp.prepared_file_outdated: {text: "El archivo preparado quedó desactualizado. No se aplicó el cambio; el antiguo sigue vigente.", source: "b3059a", state: machine}
+bkp.create_file_again_action: {text: "Crear archivo de nuevo", source: "c609f4", state: machine}
+bkp.two_decisions: {text: "Dos decisiones", source: "1c11b4", state: machine}
+bkp.device_allow_or_revoke: {text: "{$text}: permitir o revocar", source: "fc86d3", state: machine}
+bkp.until_choice_no_new_data: {text: "Hasta que elijas, este dispositivo no recibe datos ni claves nuevos.", source: "82f539", state: machine}
+bkp.signed_from_device: {text: "Firmado desde {$text}, {$time}", source: "1865c2", state: machine}
+bkp.signed_from_tablet: {text: "Firmado desde una tableta, {$time}", source: "cfcfb6", state: machine}
+bkp.choose_revocation: {text: "Elegir revocar", source: "537b5e", state: machine}
+bkp.choose_allow: {text: "Elegir permitir", source: "20e134", state: machine}
+bkp.file_revoked: {text: "Archivo revocado", source: "78583b", state: machine}
+bkp.local_changes_not_published: {text: "Cambios locales no publicados", source: "523891", state: machine}
+bkp.access_revoked_earlier_text_stayed: {text: "Este acceso se revocó antes. Tu texto sin sincronizar quedó en el dispositivo.", source: "befad7", state: machine}
+bkp.copy_my_text: {text: "Copiar mi texto", source: "f5a566", state: machine}
+bkp.link_device_again: {text: "Vincular dispositivo de nuevo", source: "791ab1", state: machine}
+bkp.where_to_back_up: {text: "Dónde hacer la copia", source: "c5729b", state: machine}
+bkp.folder_or_disk: {text: "Carpeta o disco", source: "1679a8", state: machine}
+bkp.choose_via_system_dialog: {text: "Elegir mediante el cuadro de sistema", source: "16bacf", state: machine}
+bkp.google_drive: {text: "Google Drive", source: "07c296", state: machine}
+bkp.only_files_created_by_vida: {text: "Solo archivos creados por VIDA", source: "506f7c", state: machine}
+bkp.webdav: {text: "WebDAV", source: "521b4c", state: machine}
+bkp.including_nextcloud: {text: "Incluido Nextcloud", source: "047a6a", state: machine}
+bkp.onedrive: {text: "OneDrive", source: "80753c", state: machine}
+bkp.dropbox: {text: "Dropbox", source: "ac88ab", state: machine}
+bkp.s3_compatible_storage: {text: "Almacenamiento compatible con S3", source: "3a892b", state: machine}
+bkp.copies_encrypted_provider_sees: {text: "Las copias se cifran en el dispositivo. El proveedor ve la cuenta, el tamaño y la hora.", source: "7bf86c", state: machine}
+bkp.access_only_vida_files: {text: "Acceso solo a archivos de VIDA", source: "7d2944", state: machine}
+bkp.other_files_not_accessible: {text: "Tus otros archivos no son accesibles", source: "c609c5", state: machine}
+bkp.copies_encrypted: {text: "Las copias están cifradas", source: "c70f4d", state: machine}
+bkp.google_cannot_see_content: {text: "Google no puede ver el contenido", source: "02fd37", state: machine}
+bkp.sign_in_to_google: {text: "Iniciar sesión en Google", source: "fb78ba", state: machine}
+bkp.username: {text: "Nombre de usuario", source: "84c290", state: machine}
+bkp.app_password: {text: "Contraseña de la aplicación", source: "9ed79f", state: machine}
+bkp.connect_storage: {text: "Conectar almacenamiento", source: "877cdb", state: machine}
+bkp.schedule: {text: "Programación", source: "0a8ada", state: machine}
+bkp.daily: {text: "Diario", source: "728298", state: machine}
+bkp.old_backups: {text: "Copias antiguas", source: "faed85", state: machine}
+bkp.retention_7_4_3: {text: "7 diarias · 4 semanales · 3 mensuales", source: "a634c9", state: machine}
+bkp.backup_device: {text: "Dispositivo de copia de seguridad", source: "7d5953", state: machine}
+bkp.wifi_only: {text: "Solo por Wi-Fi", source: "119cbc", state: machine}
+bkp.while_charging: {text: "Mientras carga", source: "91d05c", state: machine}
+bkp.large_files: {text: "Archivos grandes", source: "73dd2f", state: machine}
+bkp.video_and_archives: {text: "Vídeos y archivos comprimidos", source: "e3609f", state: machine}
+bkp.turn_on_backups: {text: "Activar copias de seguridad", source: "ab865e", state: machine}
+bkp.backup_schedule: {text: "Programación de copias de seguridad", source: "762c95", state: machine}
+bkp.default: {text: "Predeterminado", source: "808d7d", state: machine}
+bkp.weekly: {text: "Semanal", source: "158f3d", state: machine}
+bkp.manual_only: {text: "Solo manual", source: "aaf64b", state: machine}
+bkp.retention_3_2: {text: "3 diarias · 2 semanales", source: "8b1c7a", state: machine}
+bkp.less_space: {text: "Menos espacio", source: "f0c97c", state: machine}
+bkp.keep_all: {text: "Conservar todas", source: "cbfb83", state: machine}
+bkp.space_may_run_out: {text: "El espacio puede agotarse", source: "8bed65", state: machine}
+bkp.old_copy_removed_after_newer_verified: {text: "La copia antigua se elimina solo después de verificar la más reciente.", source: "c364eb", state: machine}
+bkp.verified_backup: {text: "Copia de seguridad verificada", source: "40de94", state: machine}
+bkp.storage_used: {text: "Almacenamiento usado", source: "6de066", state: machine}
+bkp.storage_usage_summary: {text: ".input {$n :integer}\n.match $n\none {{{$size} GB · {$n} copia}}\nmany {{{$size} GB · {$n} copias}}\n* {{{$size} GB · {$n} copias}}", source: "eba894", state: machine}
+bkp.next: {text: "Próxima", source: "bc9819", state: machine}
+bkp.tomorrow_wifi_charging: {text: "Mañana, por Wi-Fi y mientras carga", source: "3554f0", state: machine}
+bkp.configure_backups: {text: "Configurar copias de seguridad", source: "566291", state: machine}
+bkp.turn_off_automatic_backups: {text: "Desactivar copias de seguridad automáticas", source: "45103f", state: machine}
+bkp.storage_full_last_backup: {text: "No hay espacio en el almacenamiento. Última copia: 12 de junio.", source: "a7a77b", state: machine}
+bkp.keep_fewer_backups: {text: "Conservar menos copias", source: "b96174", state: machine}
+bkp.change_location: {text: "Cambiar ubicación", source: "04410a", state: machine}
+bkp.sign_in_again_title: {text: "Inicia sesión de nuevo", source: "7842ff", state: machine}
+bkp.google_drive_sign_in_again: {text: "Google Drive pide iniciar sesión de nuevo. No se están creando copias.", source: "5e4080", state: machine}
+bkp.sign_in_again: {text: "Iniciar sesión de nuevo", source: "7842ff", state: machine}
+bkp.restore_from_storage: {text: "Restaurar desde el almacenamiento", source: "e84cbe", state: machine}
+bkp.recovery_file_and_password_needed: {text: "Se necesitan el archivo de recuperación y su contraseña.", source: "98309d", state: machine}
+bkp.choose_backup: {text: "Elige una copia", source: "aefa8f", state: machine}
+bkp.device_with_size: {text: "{$text} · {$size} GB", source: "75fd70", state: machine}
+bkp.yesterday_at_time: {text: "Ayer a las {$time}", source: "dd11b1", state: machine}
+bkp.june_7: {text: "7 de junio", source: "40885a", state: machine}
+bkp.copies_encrypted_on_device: {text: "Las copias se cifran en el dispositivo", source: "876518", state: machine}
+bkp.region: {text: "Región", source: "0f2171", state: machine}
+bkp.bucket: {text: "Bucket", source: "40dafe", state: machine}
+bkp.access_key: {text: "Clave de acceso", source: "391d64", state: machine}
+bkp.secret_key: {text: "Clave secreta", source: "341f53", state: machine}
+bkp.connect: {text: "Conectar", source: "b65463", state: machine}
+bkp.connect_failed: {text: "No se pudo conectar: verifica la dirección, la clave de acceso y el nombre del bucket. Las copias no se activaron.", source: "39ba94", state: machine}
+bkp.fix_data: {text: "Corregir datos", source: "62085e", state: machine}
+bkp.backup_not_opened: {text: "Copia no abierta", source: "55dc00", state: machine}
+bkp.june_7_with_device: {text: "7 de junio · {$text}", source: "c00be7", state: machine}
+bkp.backup_corrupted: {text: "La copia está dañada. No se restauraron datos de ella, lo que está en el dispositivo no cambió.", source: "2301c9", state: machine}
+bkp.choose_another_backup: {text: "Elegir otra copia", source: "c2e3d9", state: machine}
+bkp.backup_password: {text: "Contraseña de la copia", source: "d96a60", state: machine}
+bkp.today_time_with_device: {text: "Hoy, {$time} · {$text}", source: "eb9801", state: machine}
+bkp.recovery_file_password: {text: "Contraseña del archivo de recuperación", source: "5cca52", state: machine}
+bkp.enter_password: {text: "Introducir contraseña", source: "570591", state: machine}
+bkp.restore: {text: "Restaurar", source: "3cbe6d", state: machine}
+rcv.protect_recovery: {text: "Protege la recuperación", source: "6edde2", state: machine}
+rcv.one_file_password_keep_outside: {text: "Un archivo con contraseña. Guárdalo fuera del dispositivo.", source: "d8c71f", state: machine}
+rcv.recovery_password: {text: "Contraseña de recuperación", source: "8024d3", state: machine}
+rcv.min_15_characters: {text: "Al menos 15 caracteres", source: "9384f4", state: machine}
+rcv.length_out_of_15: {text: "{$n} de 15 caracteres", source: "318e26", state: machine}
+rcv.repeat_password: {text: "Repite la contraseña", source: "366c24", state: machine}
+rcv.show_password: {text: "Mostrar contraseña", source: "044b85", state: machine}
+rcv.forgotten_password_cannot_be_recovered: {text: "Una contraseña olvidada no se puede recuperar.", source: "2fed8d", state: machine}
+rcv.save_recovery_file: {text: "Guardar archivo de recuperación", source: "2b47c6", state: machine}
+rcv.password_strength_high: {text: ".input {$n :integer}\n.match $n\none {{{$n} carácter · seguridad alta}}\nmany {{{$n} caracteres · seguridad alta}}\n* {{{$n} caracteres · seguridad alta}}", source: "b3159d", state: machine}
+rcv.hide_password: {text: "Ocultar contraseña", source: "e40123", state: machine}
+rcv.ensure_screen_not_seen: {text: "Asegúrate de que nadie más vea la pantalla.", source: "e4e12d", state: machine}
+rcv.password_length_weak: {text: "{$n} de 15 caracteres · débil", source: "f5bcd0", state: machine}
+rcv.password_requirements: {text: "Se necesitan al menos 15 caracteres, y la contraseña no puede estar en una lista de contraseñas conocidas ni contener solo el nombre de un servicio.", source: "258654", state: machine}
+rcv.file_saved: {text: "Archivo guardado", source: "8c8d1d", state: machine}
+rcv.confirmation_remaining: {text: "Solo falta confirmar", source: "dafa1d", state: machine}
+rcv.saved_and_password_verified: {text: "Guardado y verificado con contraseña", source: "d0087f", state: machine}
+rcv.add_password_to_manager: {text: "Agregar contraseña al gestor de contraseñas", source: "2e8ffe", state: machine}
+rcv.without_file_and_password_no_access: {text: "Sin el archivo y la contraseña no se podrá recuperar el acceso si se pierden todos los dispositivos.", source: "cdf3cf", state: machine}
+rcv.saved_file_remember_password: {text: "Guardé el archivo y recuerdo la contraseña", source: "032305", state: machine}
+rcv.file_kept_outside_device: {text: "El archivo está fuera de este dispositivo", source: "869c35", state: machine}
+rcv.file_not_saved: {text: "El archivo no se guardó: se canceló o falló el guardado. Inténtalo de nuevo.", source: "384a07", state: machine}
+rcv.postpone_question: {text: "¿Posponer?", source: "19b89b", state: machine}
+rcv.password_and_recovery_file: {text: "Contraseña y archivo de recuperación", source: "c30588", state: machine}
+rcv.without_file_profile_data_unrecoverable: {text: "Sin el archivo, no se podrán recuperar el perfil y los datos si se pierde el dispositivo.", source: "ad0526", state: machine}
+rcv.save_now: {text: "Guardar ahora", source: "3989b7", state: machine}
+rcv.file_exported: {text: "Archivo exportado", source: "65648c", state: machine}
+rcv.cannot_read_back_from_location: {text: "No se puede volver a leer desde esta ubicación", source: "58f73e", state: machine}
+rcv.export_created_not_verified: {text: "Exportación creada, sin verificar", source: "012aa1", state: machine}
+rcv.choose_another_location: {text: "Elegir otra ubicación", source: "94bf02", state: machine}
+rcv.keep_as_is: {text: "Dejar así", source: "35aa9f", state: machine}
+rcv.read_back_and_opened_from_location: {text: "Se volvió a leer y abrir desde la ubicación de guardado", source: "514266", state: machine}
+rcv.verified_copy: {text: "Copia verificada", source: "fbb70b", state: machine}
+rcv.recovery_not_configured: {text: "La recuperación no está configurada", source: "024492", state: machine}
+rcv.recovery_heading: {text: "RECUPERACIÓN", source: "b668d9", state: machine}
+rcv.restore_profile: {text: "Restaurar perfil", source: "28b160", state: machine}
+rcv.file_selected: {text: "Archivo seleccionado", source: "efca39", state: machine}
+rcv.file_did_not_open: {text: "El archivo no se abrió. No se abrieron datos. Verifica la contraseña o elige otro archivo.", source: "388849", state: machine}
+rcv.restored: {text: "Restaurado", source: "b54d62", state: machine}
+rcv.profile_on_this_device: {text: "Perfil en este dispositivo", source: "829983", state: machine}
+rcv.profile_management: {text: "Gestión del perfil", source: "add2a1", state: machine}
+rcv.restored_new_device_key: {text: "Restaurado, nueva clave de dispositivo", source: "bfb20f", state: machine}
+rcv.data_keys: {text: "Claves de datos", source: "da5b5b", state: machine}
+rcv.notes_and_files: {text: "Notas y archivos", source: "d8241d", state: machine}
+rcv.as_of_14_june: {text: "Al 14 de junio, {$time}", source: "41fcf7", state: machine}
+rcv.later_changes_may_stay_other_device: {text: "Los cambios posteriores pueden haberse quedado en otro dispositivo. Si está disponible, se sincronizarán.", source: "a786bf", state: machine}
+rcv.profile_restored: {text: "Perfil restaurado", source: "6003e3", state: machine}
+rcv.no_data_to_restore: {text: "No hay datos para restaurar", source: "c32c25", state: machine}
+rcv.not_restored_no_copy: {text: "No se restauró: no hay copia", source: "90a739", state: machine}
+rcv.choose_data_copy: {text: "Elegir copia de datos", source: "0d6eec", state: machine}
+rcv.restore_data_from_storage: {text: "Restaurar datos desde el almacenamiento", source: "9e8aec", state: machine}
+rcv.open_empty_space: {text: "Abrir espacio vacío", source: "21aafe", state: machine}
+rcv.temporary_access: {text: "Acceso temporal", source: "074fc4", state: machine}
+rcv.current_state_not_confirmed: {text: "El estado actual aún no está confirmado", source: "b703d3", state: machine}
+rcv.no_other_devices_local_only_wait_reconciliation: {text: "No se ven otros dispositivos. Se puede trabajar localmente, pero los espacios compartidos y las claves esperan conciliación.", source: "582f5d", state: machine}
+rcv.work_locally: {text: "Trabajar localmente", source: "4e8603", state: machine}
+rcv.choose_recovery_file: {text: "Elegir archivo de recuperación", source: "19d72d", state: machine}
+rcv.vida_file_you_saved: {text: "El archivo .vida que guardaste", source: "1366d6", state: machine}
+rcv.restore: {text: "Restaurar", source: "3cbe6d", state: machine}
+rcv.partially_restored: {text: "Restaurado parcialmente", source: "085f0f", state: machine}
+rcv.notes_all_n_files_damaged: {text: ".input {$n :integer}\n.match $n\none {{Notas — todas · {$n} archivo dañado}}\nmany {{Notas — todas · {$n} archivos dañados}}\n* {{Notas — todas · {$n} archivos dañados}}", source: "1a72bd", state: machine}
+rcv.damaged_files_not_restored: {text: "Los archivos dañados no se restauraron. Prueba con otra copia o un dispositivo que los tenga.", source: "a94a86", state: machine}
+rcv.choose_another_copy: {text: "Elegir otra copia", source: "c719b8", state: machine}
+prf.profile_name_personal: {text: "{$text} · Personal", source: "daac81", state: machine}
+prf.profile: {text: "Perfil", source: "ff4fc0", state: machine}
+prf.devices_n_online: {text: ".input {$n :integer}\n.match $n\none {{DISPOSITIVOS · {$n} EN LÍNEA}}\nmany {{DISPOSITIVOS · {$n} EN LÍNEA}}\n* {{DISPOSITIVOS · {$n} EN LÍNEA}}", source: "ea9ec1", state: machine}
+prf.this_device_online: {text: "Este dispositivo · en línea", source: "b5d1c3", state: machine}
+prf.revoke_all_other_devices: {text: "Revocar todos los demás dispositivos", source: "44a3ce", state: machine}
+prf.recovery_and_keys: {text: "Recuperación y claves", source: "6e5228", state: machine}
+prf.my_profile: {text: "Mi perfil", source: "2f3df0", state: machine}
+prf.name_and_photo: {text: "Nombre y foto", source: "4d17ec", state: machine}
+prf.about_me: {text: "Sobre mí", source: "e3ba4e", state: machine}
+prf.pronouns: {text: "Pronombres", source: "8a2aba", state: machine}
+prf.name_pronunciation: {text: "Pronunciación del nombre", source: "fb4b01", state: machine}
+prf.not_recorded: {text: "No grabado", source: "305cc3", state: machine}
+prf.date_of_birth: {text: "Fecha de nacimiento", source: "951842", state: machine}
+prf.not_specified: {text: "No especificado", source: "60f1e9", state: machine}
+prf.status: {text: "Estado", source: "bae7d5", state: machine}
+prf.none: {text: "Ninguno", source: "6eef66", state: machine}
+prf.how_others_see_me: {text: "Cómo me ven los demás", source: "a0058c", state: machine}
+prf.who_sees_photo: {text: "Quién ve la foto", source: "8ab214", state: machine}
+prf.anyone_with_link: {text: "Todos los que tienen el enlace", source: "8a78b4", state: machine}
+prf.my_contacts: {text: "Mis contactos", source: "e0ce9f", state: machine}
+prf.nobody: {text: "Nadie", source: "148ba2", state: machine}
+prf.who_can_see: {text: "Quién puede ver", source: "147ea6", state: machine}
+prf.remove: {text: "Quitar", source: "e96390", state: machine}
+prf.at_end_of_day: {text: "Al final del día", source: "57f5ee", state: machine}
+prf.dont_remove: {text: "No quitar", source: "3d4f5d", state: machine}
+prf.remove_status: {text: "Quitar estado", source: "1ef245", state: machine}
+prf.view_as: {text: "Ver como", source: "1e65f8", state: machine}
+prf.person_with_link: {text: "Persona con enlace", source: "b415ce", state: machine}
+prf.profile_in_space: {text: "Perfil en el espacio", source: "e5acf5", state: machine}
+prf.name_in_this_space: {text: "Nombre en este espacio", source: "df8b87", state: machine}
+prf.work_details: {text: "Datos de trabajo", source: "0fce0f", state: machine}
+prf.job_title: {text: "Puesto", source: "0e1d5b", state: machine}
+prf.department: {text: "Departamento", source: "db4010", state: machine}
+prf.working_hours: {text: "Horario de trabajo", source: "85fd41", state: machine}
+prf.where_i_work: {text: "Dónde trabajo", source: "ad53d5", state: machine}
+prf.remote: {text: "Remoto", source: "c93f65", state: machine}
+prf.away: {text: "Ausente", source: "4fae89", state: machine}
+prf.profile_fields: {text: "Campos del perfil", source: "0b59c6", state: machine}
+prf.edited_by_admin: {text: "Editado por el administrador", source: "516e1b", state: machine}
+prf.manager: {text: "Responsable", source: "babe30", state: machine}
+prf.work_phone: {text: "Teléfono del trabajo", source: "16bc6c", state: machine}
+prf.edited_by_member: {text: "Editado por el miembro", source: "b70654", state: machine}
+prf.work_email: {text: "Correo electrónico del trabajo", source: "432057", state: machine}
+prf.add_field: {text: "Agregar campo", source: "039c63", state: machine}
+prf.field_name: {text: "Nombre del campo", source: "f08ab3", state: machine}
+prf.only_admin_edits: {text: "Solo el administrador puede editar", source: "97c226", state: machine}
+prf.show_on_card: {text: "Mostrar en la tarjeta", source: "4b5278", state: machine}
+prf.delete_field: {text: "Eliminar campo", source: "5ac477", state: machine}
+prf.where_works: {text: "Dónde trabaja", source: "8fcae9", state: machine}
+prf.in_office: {text: "En la oficina", source: "a1ab1d", state: machine}
+prf.manage_member: {text: "Gestionar miembro", source: "a30be2", state: machine}
+prf.new_profile: {text: "Perfil nuevo", source: "ca36da", state: machine}
+prf.separate_from_existing: {text: "Separado de los existentes", source: "62beca", state: machine}
+prf.independent_own_spaces_contacts_keys: {text: "Independiente: sus propios espacios, contactos y claves", source: "1946b2", state: machine}
+prf.link_from_my_device: {text: "Vincular desde mi dispositivo", source: "543ad7", state: machine}
+prf.only_for_you_other_person_device_account: {text: "Solo para ti. Otra persona necesita su propia cuenta de dispositivo.", source: "816270", state: machine}
+prf.flexible: {text: "Flexible", source: "8bb749", state: machine}
+prf.may_12: {text: "12 de mayo", source: "882ddb", state: machine}

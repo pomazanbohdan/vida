@@ -1301,3 +1301,264 @@ file.file_you_time: {text: "{$file} · Ви · {$time}", source: "2f9b62", state
 file.folder_media: {text: "Папка «Медіа»", source: "830331", state: reviewed}
 file.folder_documents: {text: "Папка «Документи»", source: "bbb5fc", state: reviewed}
 file.folder_archives: {text: "Папка «Архіви»", source: "e99702", state: reviewed}
+bkp.recovery: {text: "Відновлення", source: "ea924f", state: reviewed}
+bkp.recovery_file_and_data_copies: {text: "Файл відновлення й копії даних", source: "8aed7b", state: reviewed}
+bkp.recovery_file: {text: "Файл відновлення", source: "de67c7", state: reviewed}
+bkp.saving_confirmed_by_you: {text: "Збереження підтверджено вами", source: "ca20b6", state: reviewed}
+bkp.data_copy: {text: "Копія даних", source: "f01467", state: reviewed}
+bkp.verified_until: {text: "Перевірена до 14 червня, {$time}", source: "e7d7fa", state: reviewed}
+bkp.test_recovery: {text: "Пробне відновлення", source: "778617", state: reviewed}
+bkp.not_run: {text: "Не запускали", source: "9e019c", state: reviewed}
+bkp.no_independent_copy: {text: "Незалежної копії поза цим пристроєм не виявлено.", source: "9606b0", state: reviewed}
+bkp.create_new_file: {text: "Створити новий файл", source: "f3fc3d", state: reviewed}
+bkp.revoke_file: {text: "Відкликати файл", source: "b9002a", state: reviewed}
+bkp.backup: {text: "Резервна копія", source: "dd9699", state: reviewed}
+bkp.automatic_backups: {text: "Автоматичні копії", source: "8a772f", state: reviewed}
+bkp.enabled_google_drive: {text: "Увімкнені · Google Drive", source: "5f189b", state: reviewed}
+bkp.backup_location: {text: "Місце копії", source: "e7715b", state: reviewed}
+bkp.disk_named: {text: "Диск «{$name}»", source: "c31dfa", state: reviewed}
+bkp.previous_snapshot: {text: "Попередній знімок", source: "a53894", state: reviewed}
+bkp.removed_by_old_copy_rule: {text: "Прибирається за правилом старих копій", source: "29b3d1", state: reviewed}
+bkp.create_backup_now: {text: "Створити копію зараз", source: "a59b48", state: reviewed}
+bkp.remove_old_snapshot: {text: "Прибрати старий знімок", source: "d733d0", state: reviewed}
+bkp.backup_failed: {text: "Копія не пройшла", source: "7e1a41", state: reviewed}
+bkp.previous_good_saved: {text: "Попередню справну збережено", source: "f298ae", state: reviewed}
+bkp.new_file_unreadable: {text: "Новий файл не вдалося прочитати або відкрити. Робота триває, ваші зміни на пристрої.", source: "48d009", state: reviewed}
+bkp.backup_behind: {text: "Копія відстає", source: "6393bc", state: reviewed}
+bkp.last_coverage: {text: "Останнє покриття: 14 червня, {$time}", source: "b358b8", state: reviewed}
+bkp.changes_only_on_this_device: {text: "Зміни після цього часу є лише на цьому пристрої й не відновляться, якщо його втратити.", source: "2dfcce", state: reviewed}
+bkp.voluntary_check: {text: "Добровільна перевірка", source: "2cb93b", state: reviewed}
+bkp.run_check: {text: "Запустити перевірку", source: "470146", state: reviewed}
+bkp.recovery_at_risk: {text: "Відновлення під загрозою", source: "859ed2", state: reviewed}
+bkp.new_file_check_failed: {text: "Перевірка нового файла не пройшла", source: "95b219", state: reviewed}
+bkp.may_not_restore_with_this_file: {text: "Цим файлом відновитися може не вдатися. Відкликаний старий не вмикається знову.", source: "e4d2e9", state: reviewed}
+bkp.create_fixed_file: {text: "Створити виправлений файл", source: "e98aac", state: reviewed}
+bkp.new_file_and_password: {text: "Новий файл і пароль", source: "1f5e73", state: reviewed}
+bkp.old_valid_until_confirmation: {text: "Старий чинний до підтвердження", source: "f2432c", state: reviewed}
+bkp.new_password: {text: "Новий пароль", source: "d850ee", state: reviewed}
+bkp.characters_high_strength: {text: ".input {$n :integer}\n.match $n\none {{{$n} знак · надійність висока}}\nfew {{{$n} знаки · надійність висока}}\nmany {{{$n} знаків · надійність висока}}\n* {{{$n} знака · надійність висока}}", source: "b3159d", state: reviewed}
+bkp.repeat_password: {text: "Повторіть пароль", source: "366c24", state: reviewed}
+bkp.show_password: {text: "Показати пароль", source: "044b85", state: reviewed}
+bkp.old_file_valid_until_new_confirmed: {text: "Старий файл чинний до підтвердження нового.", source: "1e21f9", state: reviewed}
+bkp.save_new_file: {text: "Зберегти новий файл", source: "9e227c", state: reviewed}
+bkp.new_file_saved: {text: "Новий файл збережено", source: "f27592", state: reviewed}
+bkp.saved_and_password_verified: {text: "Збережено й перевірено паролем", source: "d0087f", state: reviewed}
+bkp.add_password_to_manager: {text: "Додати пароль у менеджер", source: "2e8ffe", state: reviewed}
+bkp.without_file_and_password_no_access: {text: "Без файла й пароля після втрати всіх пристроїв відновити доступ не вдасться.", source: "cdf3cf", state: reviewed}
+bkp.saved_file_remember_password: {text: "Я зберіг(ла) файл і памʼятаю пароль", source: "032305", state: reviewed}
+bkp.file_kept_outside_device: {text: "Файл лежить поза цим пристроєм", source: "869c35", state: reviewed}
+bkp.replace_old_file: {text: "Замінити старий файл", source: "0cb1d9", state: reviewed}
+bkp.file_may_have_leaked: {text: "Файл міг витекти", source: "f4ef04", state: reviewed}
+bkp.urgent_replacement: {text: "Термінова заміна", source: "49cc49", state: reviewed}
+bkp.old_file_valid_until_new_saved_confirmed: {text: "Старий файл діє, доки ви не збережете й не підтвердите новий. Уже скопійованих даних це не стирає.", source: "270147", state: reviewed}
+bkp.create_file_again_title: {text: "Створіть файл заново", source: "0cb43e", state: reviewed}
+bkp.devices_or_keys_changed_during_replacement: {text: "Під час заміни змінились пристрої чи ключі", source: "298dc1", state: reviewed}
+bkp.prepared_file_outdated: {text: "Підготовлений файл застарів. Зміну не застосовано, старий чинний.", source: "b3059a", state: reviewed}
+bkp.create_file_again_action: {text: "Створити файл заново", source: "c609f4", state: reviewed}
+bkp.two_decisions: {text: "Два рішення", source: "1c11b4", state: reviewed}
+bkp.device_allow_or_revoke: {text: "{$text}: дозволити чи відкликати", source: "fc86d3", state: reviewed}
+bkp.until_choice_no_new_data: {text: "Доки ви не оберете, цей пристрій не отримує нових даних і ключів.", source: "82f539", state: reviewed}
+bkp.signed_from_device: {text: "Підписано з {$text}, {$time}", source: "1865c2", state: reviewed}
+bkp.signed_from_tablet: {text: "Підписано з планшета, {$time}", source: "cfcfb6", state: reviewed}
+bkp.choose_revocation: {text: "Обрати відкликання", source: "537b5e", state: reviewed}
+bkp.choose_allow: {text: "Обрати дозвіл", source: "20e134", state: reviewed}
+bkp.file_revoked: {text: "Файл відкликано", source: "78583b", state: reviewed}
+bkp.local_changes_not_published: {text: "Локальні зміни не опубліковано", source: "523891", state: reviewed}
+bkp.access_revoked_earlier_text_stayed: {text: "Цей доступ відкликали раніше. Ваш несинхронізований текст лишився на пристрої.", source: "befad7", state: reviewed}
+bkp.copy_my_text: {text: "Скопіювати мій текст", source: "f5a566", state: reviewed}
+bkp.link_device_again: {text: "Підключити пристрій заново", source: "791ab1", state: reviewed}
+bkp.where_to_back_up: {text: "Куди копіювати", source: "c5729b", state: reviewed}
+bkp.folder_or_disk: {text: "Папка або диск", source: "1679a8", state: reviewed}
+bkp.choose_via_system_dialog: {text: "Вибір через системне вікно", source: "16bacf", state: reviewed}
+bkp.google_drive: {text: "Google Drive", source: "07c296", state: reviewed}
+bkp.only_files_created_by_vida: {text: "Лише файли, створені VIDA", source: "506f7c", state: reviewed}
+bkp.webdav: {text: "WebDAV", source: "521b4c", state: reviewed}
+bkp.including_nextcloud: {text: "Зокрема Nextcloud", source: "047a6a", state: reviewed}
+bkp.onedrive: {text: "OneDrive", source: "80753c", state: reviewed}
+bkp.dropbox: {text: "Dropbox", source: "ac88ab", state: reviewed}
+bkp.s3_compatible_storage: {text: "S3-сумісне сховище", source: "3a892b", state: reviewed}
+bkp.copies_encrypted_provider_sees: {text: "Копії шифруються на пристрої. Провайдер бачить обліковий запис, обсяг і час.", source: "7bf86c", state: reviewed}
+bkp.access_only_vida_files: {text: "Доступ лише до файлів VIDA", source: "7d2944", state: reviewed}
+bkp.other_files_not_accessible: {text: "Інші ваші файли недоступні", source: "c609c5", state: reviewed}
+bkp.copies_encrypted: {text: "Копії зашифровані", source: "c70f4d", state: reviewed}
+bkp.google_cannot_see_content: {text: "Вміст Google не бачить", source: "02fd37", state: reviewed}
+bkp.sign_in_to_google: {text: "Увійти в Google", source: "fb78ba", state: reviewed}
+bkp.username: {text: "Імʼя користувача", source: "84c290", state: reviewed}
+bkp.app_password: {text: "Пароль застосунку", source: "9ed79f", state: reviewed}
+bkp.connect_storage: {text: "Підключити сховище", source: "877cdb", state: reviewed}
+bkp.schedule: {text: "Розклад", source: "0a8ada", state: reviewed}
+bkp.daily: {text: "Щодня", source: "728298", state: reviewed}
+bkp.old_backups: {text: "Старі копії", source: "faed85", state: reviewed}
+bkp.retention_7_4_3: {text: "7 денних · 4 тижневі · 3 місячні", source: "a634c9", state: reviewed}
+bkp.backup_device: {text: "Пристрій для копій", source: "7d5953", state: reviewed}
+bkp.wifi_only: {text: "Лише по Wi-Fi", source: "119cbc", state: reviewed}
+bkp.while_charging: {text: "Під час заряджання", source: "91d05c", state: reviewed}
+bkp.large_files: {text: "Великі файли", source: "73dd2f", state: reviewed}
+bkp.video_and_archives: {text: "Відео та архіви", source: "e3609f", state: reviewed}
+bkp.turn_on_backups: {text: "Увімкнути копії", source: "ab865e", state: reviewed}
+bkp.backup_schedule: {text: "Розклад копій", source: "762c95", state: reviewed}
+bkp.default: {text: "Типово", source: "808d7d", state: reviewed}
+bkp.weekly: {text: "Щотижня", source: "158f3d", state: reviewed}
+bkp.manual_only: {text: "Лише вручну", source: "aaf64b", state: reviewed}
+bkp.retention_3_2: {text: "3 денні · 2 тижневі", source: "8b1c7a", state: reviewed}
+bkp.less_space: {text: "Менше місця", source: "f0c97c", state: reviewed}
+bkp.keep_all: {text: "Зберігати всі", source: "cbfb83", state: reviewed}
+bkp.space_may_run_out: {text: "Місце може закінчитися", source: "8bed65", state: reviewed}
+bkp.old_copy_removed_after_newer_verified: {text: "Стару копію прибираємо лише після перевірки новішої.", source: "c364eb", state: reviewed}
+bkp.verified_backup: {text: "Перевірена копія", source: "40de94", state: reviewed}
+bkp.storage_used: {text: "Обсяг у сховищі", source: "6de066", state: reviewed}
+bkp.storage_usage_summary: {text: ".input {$n :integer}\n.match $n\none {{{$size} ГБ · {$n} копія}}\nfew {{{$size} ГБ · {$n} копії}}\nmany {{{$size} ГБ · {$n} копій}}\n* {{{$size} ГБ · {$n} копії}}", source: "eba894", state: reviewed}
+bkp.next: {text: "Наступна", source: "bc9819", state: reviewed}
+bkp.tomorrow_wifi_charging: {text: "Завтра, по Wi-Fi й під час заряджання", source: "3554f0", state: reviewed}
+bkp.configure_backups: {text: "Налаштувати копії", source: "566291", state: reviewed}
+bkp.turn_off_automatic_backups: {text: "Вимкнути автоматичні копії", source: "45103f", state: reviewed}
+bkp.storage_full_last_backup: {text: "У сховищі немає місця. Остання копія: 12 червня.", source: "a7a77b", state: reviewed}
+bkp.keep_fewer_backups: {text: "Зберігати менше копій", source: "b96174", state: reviewed}
+bkp.change_location: {text: "Змінити місце", source: "04410a", state: reviewed}
+bkp.sign_in_again_title: {text: "Увійдіть знову", source: "7842ff", state: reviewed}
+bkp.google_drive_sign_in_again: {text: "Google Drive просить увійти знову. Копії не створюються.", source: "5e4080", state: reviewed}
+bkp.sign_in_again: {text: "Увійти знову", source: "7842ff", state: reviewed}
+bkp.restore_from_storage: {text: "Відновити зі сховища", source: "e84cbe", state: reviewed}
+bkp.recovery_file_and_password_needed: {text: "Потрібні файл відновлення та його пароль.", source: "98309d", state: reviewed}
+bkp.choose_backup: {text: "Виберіть копію", source: "aefa8f", state: reviewed}
+bkp.device_with_size: {text: "{$text} · {$size} ГБ", source: "75fd70", state: reviewed}
+bkp.yesterday_at_time: {text: "Учора о {$time}", source: "dd11b1", state: reviewed}
+bkp.june_7: {text: "7 червня", source: "40885a", state: reviewed}
+bkp.copies_encrypted_on_device: {text: "Копії шифруються на пристрої", source: "876518", state: reviewed}
+bkp.region: {text: "Регіон", source: "0f2171", state: reviewed}
+bkp.bucket: {text: "Бакет", source: "40dafe", state: reviewed}
+bkp.access_key: {text: "Ключ доступу", source: "391d64", state: reviewed}
+bkp.secret_key: {text: "Секретний ключ", source: "341f53", state: reviewed}
+bkp.connect: {text: "Підключити", source: "b65463", state: reviewed}
+bkp.connect_failed: {text: "Не вдалося підключитися: перевірте адресу, ключ доступу й назву бакета. Копії не вмикалися.", source: "39ba94", state: reviewed}
+bkp.fix_data: {text: "Виправити дані", source: "62085e", state: reviewed}
+bkp.backup_not_opened: {text: "Копію не відкрито", source: "55dc00", state: reviewed}
+bkp.june_7_with_device: {text: "7 червня · {$text}", source: "c00be7", state: reviewed}
+bkp.backup_corrupted: {text: "Копія пошкоджена. Жодні дані з неї не відновлено, наявне на пристрої не змінено.", source: "2301c9", state: reviewed}
+bkp.choose_another_backup: {text: "Обрати іншу копію", source: "c2e3d9", state: reviewed}
+bkp.backup_password: {text: "Пароль копії", source: "d96a60", state: reviewed}
+bkp.today_time_with_device: {text: "Сьогодні, {$time} · {$text}", source: "eb9801", state: reviewed}
+bkp.recovery_file_password: {text: "Пароль файлу відновлення", source: "5cca52", state: reviewed}
+bkp.enter_password: {text: "Введіть пароль", source: "570591", state: reviewed}
+bkp.restore: {text: "Відновити", source: "3cbe6d", state: reviewed}
+rcv.protect_recovery: {text: "Захистіть відновлення", source: "6edde2", state: reviewed}
+rcv.one_file_password_keep_outside: {text: "Один файл під паролем. Зберігайте його поза пристроєм.", source: "d8c71f", state: reviewed}
+rcv.recovery_password: {text: "Пароль відновлення", source: "8024d3", state: reviewed}
+rcv.min_15_characters: {text: "Щонайменше 15 знаків", source: "9384f4", state: reviewed}
+rcv.length_out_of_15: {text: "{$n} з 15 знаків", source: "318e26", state: reviewed}
+rcv.repeat_password: {text: "Повторіть пароль", source: "366c24", state: reviewed}
+rcv.show_password: {text: "Показати пароль", source: "044b85", state: reviewed}
+rcv.forgotten_password_cannot_be_recovered: {text: "Забутий пароль повернути не можна.", source: "2fed8d", state: reviewed}
+rcv.save_recovery_file: {text: "Зберегти файл відновлення", source: "2b47c6", state: reviewed}
+rcv.password_strength_high: {text: ".input {$n :integer}\n.match $n\none {{{$n} знак · надійність висока}}\nfew {{{$n} знаки · надійність висока}}\nmany {{{$n} знаків · надійність висока}}\n* {{{$n} знака · надійність висока}}", source: "b3159d", state: reviewed}
+rcv.hide_password: {text: "Сховати пароль", source: "e40123", state: reviewed}
+rcv.ensure_screen_not_seen: {text: "Переконайтеся, що екран не бачать сторонні.", source: "e4e12d", state: reviewed}
+rcv.password_length_weak: {text: "{$n} з 15 знаків · слабкий", source: "f5bcd0", state: reviewed}
+rcv.password_requirements: {text: "Потрібно щонайменше 15 знаків, і пароль не має бути зі списку відомих чи містити лише назву сервісу.", source: "258654", state: reviewed}
+rcv.file_saved: {text: "Файл збережено", source: "8c8d1d", state: reviewed}
+rcv.confirmation_remaining: {text: "Лишилося підтвердити", source: "dafa1d", state: reviewed}
+rcv.saved_and_password_verified: {text: "Збережено й перевірено паролем", source: "d0087f", state: reviewed}
+rcv.add_password_to_manager: {text: "Додати пароль у менеджер", source: "2e8ffe", state: reviewed}
+rcv.without_file_and_password_no_access: {text: "Без файла й пароля після втрати всіх пристроїв відновити доступ не вдасться.", source: "cdf3cf", state: reviewed}
+rcv.saved_file_remember_password: {text: "Я зберіг(ла) файл і памʼятаю пароль", source: "032305", state: reviewed}
+rcv.file_kept_outside_device: {text: "Файл лежить поза цим пристроєм", source: "869c35", state: reviewed}
+rcv.file_not_saved: {text: "Файл не збережено: збереження скасовано або не вдалося. Спробуйте ще раз.", source: "384a07", state: reviewed}
+rcv.postpone_question: {text: "Відкласти?", source: "19b89b", state: reviewed}
+rcv.password_and_recovery_file: {text: "Пароль і файл відновлення", source: "c30588", state: reviewed}
+rcv.without_file_profile_data_unrecoverable: {text: "Без файла після втрати пристрою профіль і дані не повернути.", source: "ad0526", state: reviewed}
+rcv.save_now: {text: "Зберегти зараз", source: "3989b7", state: reviewed}
+rcv.file_exported: {text: "Файл експортовано", source: "65648c", state: reviewed}
+rcv.cannot_read_back_from_location: {text: "Перечитати з цього місця не можна", source: "58f73e", state: reviewed}
+rcv.export_created_not_verified: {text: "Експорт створено, не перевірено", source: "012aa1", state: reviewed}
+rcv.choose_another_location: {text: "Обрати інше місце", source: "94bf02", state: reviewed}
+rcv.keep_as_is: {text: "Залишити так", source: "35aa9f", state: reviewed}
+rcv.read_back_and_opened_from_location: {text: "Перечитано та відкрито з місця збереження", source: "514266", state: reviewed}
+rcv.verified_copy: {text: "Перевірена копія", source: "fbb70b", state: reviewed}
+rcv.recovery_not_configured: {text: "Відновлення не налаштоване", source: "024492", state: reviewed}
+rcv.recovery_heading: {text: "ВІДНОВЛЕННЯ", source: "b668d9", state: reviewed}
+rcv.restore_profile: {text: "Відновити профіль", source: "28b160", state: reviewed}
+rcv.file_selected: {text: "Обрано файл", source: "efca39", state: reviewed}
+rcv.file_did_not_open: {text: "Файл не відкрився. Жодні дані не відкрито. Перевірте пароль або виберіть інший файл.", source: "388849", state: reviewed}
+rcv.restored: {text: "Відновлено", source: "b54d62", state: reviewed}
+rcv.profile_on_this_device: {text: "Профіль на цьому пристрої", source: "829983", state: reviewed}
+rcv.profile_management: {text: "Керування профілем", source: "add2a1", state: reviewed}
+rcv.restored_new_device_key: {text: "Відновлено, новий ключ пристрою", source: "bfb20f", state: reviewed}
+rcv.data_keys: {text: "Ключі даних", source: "da5b5b", state: reviewed}
+rcv.notes_and_files: {text: "Нотатки й файли", source: "d8241d", state: reviewed}
+rcv.as_of_14_june: {text: "Станом на 14 червня, {$time}", source: "41fcf7", state: reviewed}
+rcv.later_changes_may_stay_other_device: {text: "Пізніші зміни могли лишитися на іншому пристрої. Якщо він доступний, вони синхронізуються.", source: "a786bf", state: reviewed}
+rcv.profile_restored: {text: "Профіль відновлено", source: "6003e3", state: reviewed}
+rcv.no_data_to_restore: {text: "Даних для повернення немає", source: "c32c25", state: reviewed}
+rcv.not_restored_no_copy: {text: "Не відновлено: копії немає", source: "90a739", state: reviewed}
+rcv.choose_data_copy: {text: "Обрати копію даних", source: "0d6eec", state: reviewed}
+rcv.restore_data_from_storage: {text: "Відновити дані зі сховища", source: "9e8aec", state: reviewed}
+rcv.open_empty_space: {text: "Відкрити порожній простір", source: "21aafe", state: reviewed}
+rcv.temporary_access: {text: "Тимчасовий доступ", source: "074fc4", state: reviewed}
+rcv.current_state_not_confirmed: {text: "Актуальний стан ще не підтверджено", source: "b703d3", state: reviewed}
+rcv.no_other_devices_local_only_wait_reconciliation: {text: "Інших пристроїв не видно. Працювати локально можна, але спільні простори й ключі чекають звірки.", source: "582f5d", state: reviewed}
+rcv.work_locally: {text: "Працювати локально", source: "4e8603", state: reviewed}
+rcv.choose_recovery_file: {text: "Обрати файл відновлення", source: "19d72d", state: reviewed}
+rcv.vida_file_you_saved: {text: "Файл .vida, який ви зберегли", source: "1366d6", state: reviewed}
+rcv.restore: {text: "Відновити", source: "3cbe6d", state: reviewed}
+rcv.partially_restored: {text: "Відновлено частково", source: "085f0f", state: reviewed}
+rcv.notes_all_n_files_damaged: {text: ".input {$n :integer}\n.match $n\none {{Нотатки — усі · {$n} файл пошкоджено}}\nfew {{Нотатки — усі · {$n} файли пошкоджено}}\nmany {{Нотатки — усі · {$n} файлів пошкоджено}}\n* {{Нотатки — усі · {$n} файла пошкоджено}}", source: "1a72bd", state: reviewed}
+rcv.damaged_files_not_restored: {text: "Пошкоджені файли не відновлено. Спробуйте іншу копію або пристрій, де вони є.", source: "a94a86", state: reviewed}
+rcv.choose_another_copy: {text: "Обрати іншу копію", source: "c719b8", state: reviewed}
+prf.profile_name_personal: {text: "{$text} · Особистий", source: "daac81", state: reviewed}
+prf.profile: {text: "Профіль", source: "ff4fc0", state: reviewed}
+prf.devices_n_online: {text: ".input {$n :integer}\n.match $n\none {{ПРИСТРОЇ · {$n} ОНЛАЙН}}\nfew {{ПРИСТРОЇ · {$n} ОНЛАЙН}}\nmany {{ПРИСТРОЇ · {$n} ОНЛАЙН}}\n* {{ПРИСТРОЇ · {$n} ОНЛАЙН}}", source: "ea9ec1", state: reviewed}
+prf.this_device_online: {text: "Цей пристрій · онлайн", source: "b5d1c3", state: reviewed}
+prf.revoke_all_other_devices: {text: "Відкликати всі інші пристрої", source: "44a3ce", state: reviewed}
+prf.recovery_and_keys: {text: "Відновлення й ключі", source: "6e5228", state: reviewed}
+prf.my_profile: {text: "Мій профіль", source: "2f3df0", state: reviewed}
+prf.name_and_photo: {text: "Імʼя і фото", source: "4d17ec", state: reviewed}
+prf.about_me: {text: "Про себе", source: "e3ba4e", state: reviewed}
+prf.pronouns: {text: "Займенники", source: "8a2aba", state: reviewed}
+prf.name_pronunciation: {text: "Вимова імені", source: "fb4b01", state: reviewed}
+prf.not_recorded: {text: "Не записано", source: "305cc3", state: reviewed}
+prf.date_of_birth: {text: "Дата народження", source: "951842", state: reviewed}
+prf.not_specified: {text: "Не вказано", source: "60f1e9", state: reviewed}
+prf.status: {text: "Статус", source: "bae7d5", state: reviewed}
+prf.none: {text: "Немає", source: "6eef66", state: reviewed}
+prf.how_others_see_me: {text: "Як мене бачать", source: "a0058c", state: reviewed}
+prf.who_sees_photo: {text: "Хто бачить фото", source: "8ab214", state: reviewed}
+prf.anyone_with_link: {text: "Усі, хто має посилання", source: "8a78b4", state: reviewed}
+prf.my_contacts: {text: "Мої контакти", source: "e0ce9f", state: reviewed}
+prf.nobody: {text: "Ніхто", source: "148ba2", state: reviewed}
+prf.who_can_see: {text: "Хто бачить", source: "147ea6", state: reviewed}
+prf.remove: {text: "Прибрати", source: "e96390", state: reviewed}
+prf.at_end_of_day: {text: "Наприкінці дня", source: "57f5ee", state: reviewed}
+prf.dont_remove: {text: "Не прибирати", source: "3d4f5d", state: reviewed}
+prf.remove_status: {text: "Прибрати статус", source: "1ef245", state: reviewed}
+prf.view_as: {text: "Переглянути як", source: "1e65f8", state: reviewed}
+prf.person_with_link: {text: "Людина з посиланням", source: "b415ce", state: reviewed}
+prf.profile_in_space: {text: "Профіль у просторі", source: "e5acf5", state: reviewed}
+prf.name_in_this_space: {text: "Імʼя в цьому просторі", source: "df8b87", state: reviewed}
+prf.work_details: {text: "Робочі дані", source: "0fce0f", state: reviewed}
+prf.job_title: {text: "Посада", source: "0e1d5b", state: reviewed}
+prf.department: {text: "Відділ", source: "db4010", state: reviewed}
+prf.working_hours: {text: "Робочі години", source: "85fd41", state: reviewed}
+prf.where_i_work: {text: "Де працюю", source: "ad53d5", state: reviewed}
+prf.remote: {text: "Віддалено", source: "c93f65", state: reviewed}
+prf.away: {text: "Не на місці", source: "4fae89", state: reviewed}
+prf.profile_fields: {text: "Поля профілю", source: "0b59c6", state: reviewed}
+prf.edited_by_admin: {text: "Редагує адміністратор", source: "516e1b", state: reviewed}
+prf.manager: {text: "Керівник", source: "babe30", state: reviewed}
+prf.work_phone: {text: "Робочий телефон", source: "16bc6c", state: reviewed}
+prf.edited_by_member: {text: "Редагує учасник", source: "b70654", state: reviewed}
+prf.work_email: {text: "Робочий e-mail", source: "432057", state: reviewed}
+prf.add_field: {text: "Додати поле", source: "039c63", state: reviewed}
+prf.field_name: {text: "Назва поля", source: "f08ab3", state: reviewed}
+prf.only_admin_edits: {text: "Редагує лише адміністратор", source: "97c226", state: reviewed}
+prf.show_on_card: {text: "Показувати в картці", source: "4b5278", state: reviewed}
+prf.delete_field: {text: "Видалити поле", source: "5ac477", state: reviewed}
+prf.where_works: {text: "Де працює", source: "8fcae9", state: reviewed}
+prf.in_office: {text: "В офісі", source: "a1ab1d", state: reviewed}
+prf.manage_member: {text: "Керувати учасником", source: "a30be2", state: reviewed}
+prf.new_profile: {text: "Новий профіль", source: "ca36da", state: reviewed}
+prf.separate_from_existing: {text: "Окремо від наявних", source: "62beca", state: reviewed}
+prf.independent_own_spaces_contacts_keys: {text: "Незалежний: свої простори, контакти й ключі", source: "1946b2", state: reviewed}
+prf.link_from_my_device: {text: "Підʼєднати з мого пристрою", source: "543ad7", state: reviewed}
+prf.only_for_you_other_person_device_account: {text: "Лише для вас. Іншій людині потрібен свій обліковий запис пристрою.", source: "816270", state: reviewed}
+prf.flexible: {text: "Гнучкі", source: "8bb749", state: reviewed}
+prf.may_12: {text: "12 травня", source: "882ddb", state: reviewed}

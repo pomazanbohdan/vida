@@ -1301,3 +1301,264 @@ file.file_you_time: {text: "{$file} · 你 · {$time}", source: "2f9b62", state:
 file.folder_media: {text: "“媒体”文件夹", source: "830331", state: machine}
 file.folder_documents: {text: "“文档”文件夹", source: "bbb5fc", state: machine}
 file.folder_archives: {text: "“压缩包”文件夹", source: "e99702", state: machine}
+bkp.recovery: {text: "恢复", source: "ea924f", state: machine}
+bkp.recovery_file_and_data_copies: {text: "恢复文件和数据副本", source: "8aed7b", state: machine}
+bkp.recovery_file: {text: "恢复文件", source: "de67c7", state: machine}
+bkp.saving_confirmed_by_you: {text: "已由你确认保存", source: "ca20b6", state: machine}
+bkp.data_copy: {text: "数据副本", source: "f01467", state: machine}
+bkp.verified_until: {text: "已验证至 6 月 14 日 {$time}", source: "e7d7fa", state: machine}
+bkp.test_recovery: {text: "测试恢复", source: "778617", state: machine}
+bkp.not_run: {text: "未运行", source: "9e019c", state: machine}
+bkp.no_independent_copy: {text: "未在此设备之外发现独立副本。", source: "9606b0", state: machine}
+bkp.create_new_file: {text: "创建新文件", source: "f3fc3d", state: machine}
+bkp.revoke_file: {text: "撤销文件", source: "b9002a", state: machine}
+bkp.backup: {text: "备份", source: "dd9699", state: machine}
+bkp.automatic_backups: {text: "自动备份", source: "8a772f", state: machine}
+bkp.enabled_google_drive: {text: "已开启 · Google Drive", source: "5f189b", state: machine}
+bkp.backup_location: {text: "备份位置", source: "e7715b", state: machine}
+bkp.disk_named: {text: "磁盘“{$name}”", source: "c31dfa", state: machine}
+bkp.previous_snapshot: {text: "上一个快照", source: "a53894", state: machine}
+bkp.removed_by_old_copy_rule: {text: "按旧备份规则移除", source: "29b3d1", state: machine}
+bkp.create_backup_now: {text: "立即创建备份", source: "a59b48", state: machine}
+bkp.remove_old_snapshot: {text: "移除旧快照", source: "d733d0", state: machine}
+bkp.backup_failed: {text: "备份未通过", source: "7e1a41", state: machine}
+bkp.previous_good_saved: {text: "上一份可用备份已保存", source: "f298ae", state: machine}
+bkp.new_file_unreadable: {text: "无法读取或打开新文件。工作继续进行，你的更改保存在设备上。", source: "48d009", state: machine}
+bkp.backup_behind: {text: "备份落后", source: "6393bc", state: machine}
+bkp.last_coverage: {text: "最后覆盖：6 月 14 日 {$time}", source: "b358b8", state: machine}
+bkp.changes_only_on_this_device: {text: "此时间之后的更改仅在此设备上，如果设备丢失将无法恢复。", source: "2dfcce", state: machine}
+bkp.voluntary_check: {text: "自愿检查", source: "2cb93b", state: machine}
+bkp.run_check: {text: "开始检查", source: "470146", state: machine}
+bkp.recovery_at_risk: {text: "恢复处于风险中", source: "859ed2", state: machine}
+bkp.new_file_check_failed: {text: "新文件检查未通过", source: "95b219", state: machine}
+bkp.may_not_restore_with_this_file: {text: "使用此文件可能无法恢复。已撤销的旧文件不会重新启用。", source: "e4d2e9", state: machine}
+bkp.create_fixed_file: {text: "创建修正后的文件", source: "e98aac", state: machine}
+bkp.new_file_and_password: {text: "新文件和密码", source: "1f5e73", state: machine}
+bkp.old_valid_until_confirmation: {text: "旧文件在确认前有效", source: "f2432c", state: machine}
+bkp.new_password: {text: "新密码", source: "d850ee", state: machine}
+bkp.characters_high_strength: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 个字符 · 强度高}}", source: "b3159d", state: machine}
+bkp.repeat_password: {text: "重复密码", source: "366c24", state: machine}
+bkp.show_password: {text: "显示密码", source: "044b85", state: machine}
+bkp.old_file_valid_until_new_confirmed: {text: "旧文件在确认新文件前有效。", source: "1e21f9", state: machine}
+bkp.save_new_file: {text: "保存新文件", source: "9e227c", state: machine}
+bkp.new_file_saved: {text: "新文件已保存", source: "f27592", state: machine}
+bkp.saved_and_password_verified: {text: "已保存并用密码验证", source: "d0087f", state: machine}
+bkp.add_password_to_manager: {text: "将密码添加到密码管理器", source: "2e8ffe", state: machine}
+bkp.without_file_and_password_no_access: {text: "没有文件和密码，丢失所有设备后将无法恢复访问权限。", source: "cdf3cf", state: machine}
+bkp.saved_file_remember_password: {text: "我已保存文件并记住密码", source: "032305", state: machine}
+bkp.file_kept_outside_device: {text: "文件保存在此设备之外", source: "869c35", state: machine}
+bkp.replace_old_file: {text: "替换旧文件", source: "0cb1d9", state: machine}
+bkp.file_may_have_leaked: {text: "文件可能已泄露", source: "f4ef04", state: machine}
+bkp.urgent_replacement: {text: "紧急替换", source: "49cc49", state: machine}
+bkp.old_file_valid_until_new_saved_confirmed: {text: "旧文件在你保存并确认新文件之前仍然有效。这不会抹去已经复制的数据。", source: "270147", state: machine}
+bkp.create_file_again_title: {text: "重新创建文件", source: "0cb43e", state: machine}
+bkp.devices_or_keys_changed_during_replacement: {text: "替换期间设备或密钥发生了变化", source: "298dc1", state: machine}
+bkp.prepared_file_outdated: {text: "准备好的文件已过期。更改未应用，旧文件仍然有效。", source: "b3059a", state: machine}
+bkp.create_file_again_action: {text: "重新创建文件", source: "c609f4", state: machine}
+bkp.two_decisions: {text: "两个决定", source: "1c11b4", state: machine}
+bkp.device_allow_or_revoke: {text: "{$text}：允许或撤销", source: "fc86d3", state: machine}
+bkp.until_choice_no_new_data: {text: "在选择之前，此设备不会收到新数据或密钥。", source: "82f539", state: machine}
+bkp.signed_from_device: {text: "由 {$text} 签名，{$time}", source: "1865c2", state: machine}
+bkp.signed_from_tablet: {text: "由平板电脑签名，{$time}", source: "cfcfb6", state: machine}
+bkp.choose_revocation: {text: "选择撤销", source: "537b5e", state: machine}
+bkp.choose_allow: {text: "选择允许", source: "20e134", state: machine}
+bkp.file_revoked: {text: "文件已撤销", source: "78583b", state: machine}
+bkp.local_changes_not_published: {text: "本地更改未发布", source: "523891", state: machine}
+bkp.access_revoked_earlier_text_stayed: {text: "此访问权限此前已被撤销。你未同步的文本仍保留在设备上。", source: "befad7", state: machine}
+bkp.copy_my_text: {text: "复制我的文本", source: "f5a566", state: machine}
+bkp.link_device_again: {text: "重新关联设备", source: "791ab1", state: machine}
+bkp.where_to_back_up: {text: "备份到何处", source: "c5729b", state: machine}
+bkp.folder_or_disk: {text: "文件夹或磁盘", source: "1679a8", state: machine}
+bkp.choose_via_system_dialog: {text: "通过系统窗口选择", source: "16bacf", state: machine}
+bkp.google_drive: {text: "Google Drive", source: "07c296", state: machine}
+bkp.only_files_created_by_vida: {text: "仅限 VIDA 创建的文件", source: "506f7c", state: machine}
+bkp.webdav: {text: "WebDAV", source: "521b4c", state: machine}
+bkp.including_nextcloud: {text: "包括 Nextcloud", source: "047a6a", state: machine}
+bkp.onedrive: {text: "OneDrive", source: "80753c", state: machine}
+bkp.dropbox: {text: "Dropbox", source: "ac88ab", state: machine}
+bkp.s3_compatible_storage: {text: "S3 兼容存储", source: "3a892b", state: machine}
+bkp.copies_encrypted_provider_sees: {text: "备份在设备上加密。服务提供商可以看到账户、数据量和时间。", source: "7bf86c", state: machine}
+bkp.access_only_vida_files: {text: "仅可访问 VIDA 文件", source: "7d2944", state: machine}
+bkp.other_files_not_accessible: {text: "无法访问你的其他文件", source: "c609c5", state: machine}
+bkp.copies_encrypted: {text: "备份已加密", source: "c70f4d", state: machine}
+bkp.google_cannot_see_content: {text: "Google 无法看到内容", source: "02fd37", state: machine}
+bkp.sign_in_to_google: {text: "登录 Google", source: "fb78ba", state: machine}
+bkp.username: {text: "用户名", source: "84c290", state: machine}
+bkp.app_password: {text: "应用密码", source: "9ed79f", state: machine}
+bkp.connect_storage: {text: "连接存储", source: "877cdb", state: machine}
+bkp.schedule: {text: "计划", source: "0a8ada", state: machine}
+bkp.daily: {text: "每天", source: "728298", state: machine}
+bkp.old_backups: {text: "旧备份", source: "faed85", state: machine}
+bkp.retention_7_4_3: {text: "每日 7 份 · 每周 4 份 · 每月 3 份", source: "a634c9", state: machine}
+bkp.backup_device: {text: "备份设备", source: "7d5953", state: machine}
+bkp.wifi_only: {text: "仅限 Wi-Fi", source: "119cbc", state: machine}
+bkp.while_charging: {text: "充电时", source: "91d05c", state: machine}
+bkp.large_files: {text: "大文件", source: "73dd2f", state: machine}
+bkp.video_and_archives: {text: "视频和压缩包", source: "e3609f", state: machine}
+bkp.turn_on_backups: {text: "开启备份", source: "ab865e", state: machine}
+bkp.backup_schedule: {text: "备份计划", source: "762c95", state: machine}
+bkp.default: {text: "默认", source: "808d7d", state: machine}
+bkp.weekly: {text: "每周", source: "158f3d", state: machine}
+bkp.manual_only: {text: "仅手动", source: "aaf64b", state: machine}
+bkp.retention_3_2: {text: "每日 3 份 · 每周 2 份", source: "8b1c7a", state: machine}
+bkp.less_space: {text: "更少空间", source: "f0c97c", state: machine}
+bkp.keep_all: {text: "保留全部", source: "cbfb83", state: machine}
+bkp.space_may_run_out: {text: "空间可能会用尽", source: "8bed65", state: machine}
+bkp.old_copy_removed_after_newer_verified: {text: "只有在新备份验证之后才会移除旧备份。", source: "c364eb", state: machine}
+bkp.verified_backup: {text: "已验证备份", source: "40de94", state: machine}
+bkp.storage_used: {text: "存储占用", source: "6de066", state: machine}
+bkp.storage_usage_summary: {text: ".input {$n :integer}\n.match $n\n* {{{$size} GB · {$n} 份备份}}", source: "eba894", state: machine}
+bkp.next: {text: "下一次", source: "bc9819", state: machine}
+bkp.tomorrow_wifi_charging: {text: "明天，在 Wi-Fi 下并充电时", source: "3554f0", state: machine}
+bkp.configure_backups: {text: "设置备份", source: "566291", state: machine}
+bkp.turn_off_automatic_backups: {text: "关闭自动备份", source: "45103f", state: machine}
+bkp.storage_full_last_backup: {text: "存储空间不足。上一次备份：6 月 12 日。", source: "a7a77b", state: machine}
+bkp.keep_fewer_backups: {text: "保留更少备份", source: "b96174", state: machine}
+bkp.change_location: {text: "更改位置", source: "04410a", state: machine}
+bkp.sign_in_again_title: {text: "请重新登录", source: "7842ff", state: machine}
+bkp.google_drive_sign_in_again: {text: "Google Drive 要求重新登录。备份未创建。", source: "5e4080", state: machine}
+bkp.sign_in_again: {text: "重新登录", source: "7842ff", state: machine}
+bkp.restore_from_storage: {text: "从存储恢复", source: "e84cbe", state: machine}
+bkp.recovery_file_and_password_needed: {text: "需要恢复文件及其密码。", source: "98309d", state: machine}
+bkp.choose_backup: {text: "选择备份", source: "aefa8f", state: machine}
+bkp.device_with_size: {text: "{$text} · {$size} GB", source: "75fd70", state: machine}
+bkp.yesterday_at_time: {text: "昨天 {$time}", source: "dd11b1", state: machine}
+bkp.june_7: {text: "6 月 7 日", source: "40885a", state: machine}
+bkp.copies_encrypted_on_device: {text: "备份在设备上加密", source: "876518", state: machine}
+bkp.region: {text: "区域", source: "0f2171", state: machine}
+bkp.bucket: {text: "存储桶", source: "40dafe", state: machine}
+bkp.access_key: {text: "访问密钥", source: "391d64", state: machine}
+bkp.secret_key: {text: "私有密钥", source: "341f53", state: machine}
+bkp.connect: {text: "连接", source: "b65463", state: machine}
+bkp.connect_failed: {text: "连接失败：请检查地址、访问密钥和存储桶名称。备份未开启。", source: "39ba94", state: machine}
+bkp.fix_data: {text: "修正数据", source: "62085e", state: machine}
+bkp.backup_not_opened: {text: "备份未打开", source: "55dc00", state: machine}
+bkp.june_7_with_device: {text: "6 月 7 日 · {$text}", source: "c00be7", state: machine}
+bkp.backup_corrupted: {text: "备份已损坏。未从其中恢复任何数据，设备上的现有内容未更改。", source: "2301c9", state: machine}
+bkp.choose_another_backup: {text: "选择其他备份", source: "c2e3d9", state: machine}
+bkp.backup_password: {text: "备份密码", source: "d96a60", state: machine}
+bkp.today_time_with_device: {text: "今天 {$time} · {$text}", source: "eb9801", state: machine}
+bkp.recovery_file_password: {text: "恢复文件密码", source: "5cca52", state: machine}
+bkp.enter_password: {text: "输入密码", source: "570591", state: machine}
+bkp.restore: {text: "恢复", source: "3cbe6d", state: machine}
+rcv.protect_recovery: {text: "保护恢复设置", source: "6edde2", state: machine}
+rcv.one_file_password_keep_outside: {text: "一个受密码保护的文件。请保存在设备之外。", source: "d8c71f", state: machine}
+rcv.recovery_password: {text: "恢复密码", source: "8024d3", state: machine}
+rcv.min_15_characters: {text: "至少 15 个字符", source: "9384f4", state: machine}
+rcv.length_out_of_15: {text: "15 个字符中的 {$n} 个", source: "318e26", state: machine}
+rcv.repeat_password: {text: "重复密码", source: "366c24", state: machine}
+rcv.show_password: {text: "显示密码", source: "044b85", state: machine}
+rcv.forgotten_password_cannot_be_recovered: {text: "忘记的密码无法找回。", source: "2fed8d", state: machine}
+rcv.save_recovery_file: {text: "保存恢复文件", source: "2b47c6", state: machine}
+rcv.password_strength_high: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 个字符 · 强度高}}", source: "b3159d", state: machine}
+rcv.hide_password: {text: "隐藏密码", source: "e40123", state: machine}
+rcv.ensure_screen_not_seen: {text: "请确保旁人看不到屏幕。", source: "e4e12d", state: machine}
+rcv.password_length_weak: {text: "15 个字符中的 {$n} 个 · 弱", source: "f5bcd0", state: machine}
+rcv.password_requirements: {text: "至少需要 15 个字符，且密码不得属于已知密码列表，也不得只包含服务名称。", source: "258654", state: machine}
+rcv.file_saved: {text: "文件已保存", source: "8c8d1d", state: machine}
+rcv.confirmation_remaining: {text: "还需确认", source: "dafa1d", state: machine}
+rcv.saved_and_password_verified: {text: "已保存并用密码验证", source: "d0087f", state: machine}
+rcv.add_password_to_manager: {text: "将密码添加到密码管理器", source: "2e8ffe", state: machine}
+rcv.without_file_and_password_no_access: {text: "没有文件和密码，丢失所有设备后将无法恢复访问权限。", source: "cdf3cf", state: machine}
+rcv.saved_file_remember_password: {text: "我已保存文件并记住密码", source: "032305", state: machine}
+rcv.file_kept_outside_device: {text: "文件保存在此设备之外", source: "869c35", state: machine}
+rcv.file_not_saved: {text: "文件未保存：保存已取消或失败。请重试。", source: "384a07", state: machine}
+rcv.postpone_question: {text: "暂缓？", source: "19b89b", state: machine}
+rcv.password_and_recovery_file: {text: "密码和恢复文件", source: "c30588", state: machine}
+rcv.without_file_profile_data_unrecoverable: {text: "没有文件，丢失设备后无法恢复个人资料和数据。", source: "ad0526", state: machine}
+rcv.save_now: {text: "立即保存", source: "3989b7", state: machine}
+rcv.file_exported: {text: "文件已导出", source: "65648c", state: machine}
+rcv.cannot_read_back_from_location: {text: "无法从此位置重新读取", source: "58f73e", state: machine}
+rcv.export_created_not_verified: {text: "已创建导出，未验证", source: "012aa1", state: machine}
+rcv.choose_another_location: {text: "选择其他位置", source: "94bf02", state: machine}
+rcv.keep_as_is: {text: "保持原样", source: "35aa9f", state: machine}
+rcv.read_back_and_opened_from_location: {text: "已从保存位置重新读取并打开", source: "514266", state: machine}
+rcv.verified_copy: {text: "已验证副本", source: "fbb70b", state: machine}
+rcv.recovery_not_configured: {text: "恢复设置未配置", source: "024492", state: machine}
+rcv.recovery_heading: {text: "恢复", source: "b668d9", state: machine}
+rcv.restore_profile: {text: "恢复个人资料", source: "28b160", state: machine}
+rcv.file_selected: {text: "已选择文件", source: "efca39", state: machine}
+rcv.file_did_not_open: {text: "文件未打开。没有打开任何数据。请检查密码或选择其他文件。", source: "388849", state: machine}
+rcv.restored: {text: "已恢复", source: "b54d62", state: machine}
+rcv.profile_on_this_device: {text: "此设备上的个人资料", source: "829983", state: machine}
+rcv.profile_management: {text: "管理个人资料", source: "add2a1", state: machine}
+rcv.restored_new_device_key: {text: "已恢复，新的设备密钥", source: "bfb20f", state: machine}
+rcv.data_keys: {text: "数据密钥", source: "da5b5b", state: machine}
+rcv.notes_and_files: {text: "笔记和文件", source: "d8241d", state: machine}
+rcv.as_of_14_june: {text: "截至 6 月 14 日 {$time}", source: "41fcf7", state: machine}
+rcv.later_changes_may_stay_other_device: {text: "较晚的更改可能留在另一台设备上。如果该设备可用，它们将同步。", source: "a786bf", state: machine}
+rcv.profile_restored: {text: "个人资料已恢复", source: "6003e3", state: machine}
+rcv.no_data_to_restore: {text: "没有可恢复的数据", source: "c32c25", state: machine}
+rcv.not_restored_no_copy: {text: "未恢复：没有副本", source: "90a739", state: machine}
+rcv.choose_data_copy: {text: "选择数据副本", source: "0d6eec", state: machine}
+rcv.restore_data_from_storage: {text: "从存储恢复数据", source: "9e8aec", state: machine}
+rcv.open_empty_space: {text: "打开空白空间", source: "21aafe", state: machine}
+rcv.temporary_access: {text: "临时访问", source: "074fc4", state: machine}
+rcv.current_state_not_confirmed: {text: "当前状态尚未确认", source: "b703d3", state: machine}
+rcv.no_other_devices_local_only_wait_reconciliation: {text: "看不到其他设备。可以本地工作，但共享空间和密钥等待核对。", source: "582f5d", state: machine}
+rcv.work_locally: {text: "本地工作", source: "4e8603", state: machine}
+rcv.choose_recovery_file: {text: "选择恢复文件", source: "19d72d", state: machine}
+rcv.vida_file_you_saved: {text: "你保存的 .vida 文件", source: "1366d6", state: machine}
+rcv.restore: {text: "恢复", source: "3cbe6d", state: machine}
+rcv.partially_restored: {text: "已部分恢复", source: "085f0f", state: machine}
+rcv.notes_all_n_files_damaged: {text: ".input {$n :integer}\n.match $n\n* {{笔记 — 全部 · {$n} 个文件损坏}}", source: "1a72bd", state: machine}
+rcv.damaged_files_not_restored: {text: "损坏的文件未恢复。请尝试其他副本或存有这些文件的设备。", source: "a94a86", state: machine}
+rcv.choose_another_copy: {text: "选择其他副本", source: "c719b8", state: machine}
+prf.profile_name_personal: {text: "{$text} · 个人", source: "daac81", state: machine}
+prf.profile: {text: "个人资料", source: "ff4fc0", state: machine}
+prf.devices_n_online: {text: ".input {$n :integer}\n.match $n\n* {{设备 · {$n} 在线}}", source: "ea9ec1", state: machine}
+prf.this_device_online: {text: "此设备 · 在线", source: "b5d1c3", state: machine}
+prf.revoke_all_other_devices: {text: "撤销所有其他设备", source: "44a3ce", state: machine}
+prf.recovery_and_keys: {text: "恢复和密钥", source: "6e5228", state: machine}
+prf.my_profile: {text: "我的个人资料", source: "2f3df0", state: machine}
+prf.name_and_photo: {text: "姓名和照片", source: "4d17ec", state: machine}
+prf.about_me: {text: "关于我", source: "e3ba4e", state: machine}
+prf.pronouns: {text: "代词", source: "8a2aba", state: machine}
+prf.name_pronunciation: {text: "姓名发音", source: "fb4b01", state: machine}
+prf.not_recorded: {text: "未录制", source: "305cc3", state: machine}
+prf.date_of_birth: {text: "出生日期", source: "951842", state: machine}
+prf.not_specified: {text: "未指定", source: "60f1e9", state: machine}
+prf.status: {text: "状态", source: "bae7d5", state: machine}
+prf.none: {text: "无", source: "6eef66", state: machine}
+prf.how_others_see_me: {text: "他人如何看到我", source: "a0058c", state: machine}
+prf.who_sees_photo: {text: "谁可以看到照片", source: "8ab214", state: machine}
+prf.anyone_with_link: {text: "所有拥有链接的人", source: "8a78b4", state: machine}
+prf.my_contacts: {text: "我的联系人", source: "e0ce9f", state: machine}
+prf.nobody: {text: "无人", source: "148ba2", state: machine}
+prf.who_can_see: {text: "谁可以看到", source: "147ea6", state: machine}
+prf.remove: {text: "移除", source: "e96390", state: machine}
+prf.at_end_of_day: {text: "在一天结束时", source: "57f5ee", state: machine}
+prf.dont_remove: {text: "不移除", source: "3d4f5d", state: machine}
+prf.remove_status: {text: "移除状态", source: "1ef245", state: machine}
+prf.view_as: {text: "预览为", source: "1e65f8", state: machine}
+prf.person_with_link: {text: "拥有链接的人", source: "b415ce", state: machine}
+prf.profile_in_space: {text: "空间中的个人资料", source: "e5acf5", state: machine}
+prf.name_in_this_space: {text: "此空间中的姓名", source: "df8b87", state: machine}
+prf.work_details: {text: "工作信息", source: "0fce0f", state: machine}
+prf.job_title: {text: "职位", source: "0e1d5b", state: machine}
+prf.department: {text: "部门", source: "db4010", state: machine}
+prf.working_hours: {text: "工作时间", source: "85fd41", state: machine}
+prf.where_i_work: {text: "我在哪里工作", source: "ad53d5", state: machine}
+prf.remote: {text: "远程", source: "c93f65", state: machine}
+prf.away: {text: "不在岗", source: "4fae89", state: machine}
+prf.profile_fields: {text: "个人资料字段", source: "0b59c6", state: machine}
+prf.edited_by_admin: {text: "由管理员编辑", source: "516e1b", state: machine}
+prf.manager: {text: "主管", source: "babe30", state: machine}
+prf.work_phone: {text: "工作电话", source: "16bc6c", state: machine}
+prf.edited_by_member: {text: "由成员编辑", source: "b70654", state: machine}
+prf.work_email: {text: "工作邮箱", source: "432057", state: machine}
+prf.add_field: {text: "添加字段", source: "039c63", state: machine}
+prf.field_name: {text: "字段名称", source: "f08ab3", state: machine}
+prf.only_admin_edits: {text: "仅管理员可编辑", source: "97c226", state: machine}
+prf.show_on_card: {text: "在卡片中显示", source: "4b5278", state: machine}
+prf.delete_field: {text: "删除字段", source: "5ac477", state: machine}
+prf.where_works: {text: "工作地点", source: "8fcae9", state: machine}
+prf.in_office: {text: "在办公室", source: "a1ab1d", state: machine}
+prf.manage_member: {text: "管理成员", source: "a30be2", state: machine}
+prf.new_profile: {text: "新个人资料", source: "ca36da", state: machine}
+prf.separate_from_existing: {text: "与现有资料分开", source: "62beca", state: machine}
+prf.independent_own_spaces_contacts_keys: {text: "独立：拥有自己的空间、联系人和密钥", source: "1946b2", state: machine}
+prf.link_from_my_device: {text: "从我的设备关联", source: "543ad7", state: machine}
+prf.only_for_you_other_person_device_account: {text: "仅限你使用。其他人需要自己的设备账户。", source: "816270", state: machine}
+prf.flexible: {text: "弹性", source: "8bb749", state: machine}
+prf.may_12: {text: "5 月 12 日", source: "882ddb", state: machine}

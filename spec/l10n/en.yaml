@@ -1301,3 +1301,264 @@ file.file_you_time: {text: "{$file} · You · {$time}"}
 file.folder_media: {text: "“Media” folder"}
 file.folder_documents: {text: "“Documents” folder"}
 file.folder_archives: {text: "“Archives” folder"}
+bkp.recovery: {text: "Recovery"}
+bkp.recovery_file_and_data_copies: {text: "Recovery file and data copies"}
+bkp.recovery_file: {text: "Recovery file"}
+bkp.saving_confirmed_by_you: {text: "Saving confirmed by you"}
+bkp.data_copy: {text: "Data copy"}
+bkp.verified_until: {text: "Verified until June 14, {$time}"}
+bkp.test_recovery: {text: "Test recovery"}
+bkp.not_run: {text: "Not run"}
+bkp.no_independent_copy: {text: "No independent copy found outside this device."}
+bkp.create_new_file: {text: "Create new file"}
+bkp.revoke_file: {text: "Revoke file"}
+bkp.backup: {text: "Backup"}
+bkp.automatic_backups: {text: "Automatic backups"}
+bkp.enabled_google_drive: {text: "Enabled · Google Drive"}
+bkp.backup_location: {text: "Backup location"}
+bkp.disk_named: {text: "Disk “{$name}”"}
+bkp.previous_snapshot: {text: "Previous snapshot"}
+bkp.removed_by_old_copy_rule: {text: "Removed by the old-copy rule"}
+bkp.create_backup_now: {text: "Create backup now"}
+bkp.remove_old_snapshot: {text: "Remove old snapshot"}
+bkp.backup_failed: {text: "Backup failed"}
+bkp.previous_good_saved: {text: "Previous working backup saved"}
+bkp.new_file_unreadable: {text: "Couldn't read or open the new file. Work continues; your changes are on the device."}
+bkp.backup_behind: {text: "Backup is behind"}
+bkp.last_coverage: {text: "Last coverage: June 14, {$time}"}
+bkp.changes_only_on_this_device: {text: "Changes after this time exist only on this device and won't be restored if it's lost."}
+bkp.voluntary_check: {text: "Voluntary check"}
+bkp.run_check: {text: "Run check"}
+bkp.recovery_at_risk: {text: "Recovery at risk"}
+bkp.new_file_check_failed: {text: "New file check failed"}
+bkp.may_not_restore_with_this_file: {text: "Restoring with this file may fail. The revoked old file doesn't turn back on."}
+bkp.create_fixed_file: {text: "Create corrected file"}
+bkp.new_file_and_password: {text: "New file and password"}
+bkp.old_valid_until_confirmation: {text: "Old file valid until confirmation"}
+bkp.new_password: {text: "New password"}
+bkp.characters_high_strength: {text: ".input {$n :integer}\n.match $n\none {{{$n} character · high strength}}\n* {{{$n} characters · high strength}}"}
+bkp.repeat_password: {text: "Repeat password"}
+bkp.show_password: {text: "Show password"}
+bkp.old_file_valid_until_new_confirmed: {text: "The old file is valid until the new one is confirmed."}
+bkp.save_new_file: {text: "Save new file"}
+bkp.new_file_saved: {text: "New file saved"}
+bkp.saved_and_password_verified: {text: "Saved and verified with password"}
+bkp.add_password_to_manager: {text: "Add password to password manager"}
+bkp.without_file_and_password_no_access: {text: "Without the file and password, access can't be restored after losing all devices."}
+bkp.saved_file_remember_password: {text: "I saved the file and remember the password"}
+bkp.file_kept_outside_device: {text: "File is stored outside this device"}
+bkp.replace_old_file: {text: "Replace old file"}
+bkp.file_may_have_leaked: {text: "File may have leaked"}
+bkp.urgent_replacement: {text: "Urgent replacement"}
+bkp.old_file_valid_until_new_saved_confirmed: {text: "The old file stays valid until you save and confirm the new one. This doesn't erase data already copied."}
+bkp.create_file_again_title: {text: "Create the file again"}
+bkp.devices_or_keys_changed_during_replacement: {text: "Devices or keys changed during replacement"}
+bkp.prepared_file_outdated: {text: "The prepared file is outdated. The change wasn't applied; the old file remains valid."}
+bkp.create_file_again_action: {text: "Create file again"}
+bkp.two_decisions: {text: "Two decisions"}
+bkp.device_allow_or_revoke: {text: "{$text}: allow or revoke", screens: [BKP]}
+bkp.until_choice_no_new_data: {text: "This device won't receive new data or keys until you choose."}
+bkp.signed_from_device: {text: "Signed from {$text}, {$time}", screens: [BKP]}
+bkp.signed_from_tablet: {text: "Signed from a tablet, {$time}"}
+bkp.choose_revocation: {text: "Choose to revoke"}
+bkp.choose_allow: {text: "Choose to allow"}
+bkp.file_revoked: {text: "File revoked"}
+bkp.local_changes_not_published: {text: "Local changes not published"}
+bkp.access_revoked_earlier_text_stayed: {text: "This access was revoked earlier. Your unsynced text stayed on the device."}
+bkp.copy_my_text: {text: "Copy my text"}
+bkp.link_device_again: {text: "Link device again"}
+bkp.where_to_back_up: {text: "Where to back up"}
+bkp.folder_or_disk: {text: "Folder or disk"}
+bkp.choose_via_system_dialog: {text: "Choose via system dialog"}
+bkp.google_drive: {text: "Google Drive"}
+bkp.only_files_created_by_vida: {text: "Only files created by VIDA"}
+bkp.webdav: {text: "WebDAV"}
+bkp.including_nextcloud: {text: "Including Nextcloud"}
+bkp.onedrive: {text: "OneDrive"}
+bkp.dropbox: {text: "Dropbox"}
+bkp.s3_compatible_storage: {text: "S3-compatible storage"}
+bkp.copies_encrypted_provider_sees: {text: "Backups are encrypted on the device. The provider sees the account, size and time."}
+bkp.access_only_vida_files: {text: "Access only to VIDA files"}
+bkp.other_files_not_accessible: {text: "Your other files aren't accessible"}
+bkp.copies_encrypted: {text: "Backups are encrypted"}
+bkp.google_cannot_see_content: {text: "Google can't see the content"}
+bkp.sign_in_to_google: {text: "Sign in to Google"}
+bkp.username: {text: "Username"}
+bkp.app_password: {text: "App password"}
+bkp.connect_storage: {text: "Connect storage"}
+bkp.schedule: {text: "Schedule"}
+bkp.daily: {text: "Daily"}
+bkp.old_backups: {text: "Old backups"}
+bkp.retention_7_4_3: {text: "7 daily · 4 weekly · 3 monthly"}
+bkp.backup_device: {text: "Backup device"}
+bkp.wifi_only: {text: "Wi-Fi only"}
+bkp.while_charging: {text: "While charging"}
+bkp.large_files: {text: "Large files"}
+bkp.video_and_archives: {text: "Video and archives"}
+bkp.turn_on_backups: {text: "Turn on backups"}
+bkp.backup_schedule: {text: "Backup schedule"}
+bkp.default: {text: "Default"}
+bkp.weekly: {text: "Weekly"}
+bkp.manual_only: {text: "Manual only"}
+bkp.retention_3_2: {text: "3 daily · 2 weekly"}
+bkp.less_space: {text: "Less space"}
+bkp.keep_all: {text: "Keep all"}
+bkp.space_may_run_out: {text: "Space may run out"}
+bkp.old_copy_removed_after_newer_verified: {text: "The old backup is removed only after the newer one is verified."}
+bkp.verified_backup: {text: "Verified backup"}
+bkp.storage_used: {text: "Storage used"}
+bkp.storage_usage_summary: {text: ".input {$n :integer}\n.match $n\none {{{$size} GB · {$n} backup}}\n* {{{$size} GB · {$n} backups}}"}
+bkp.next: {text: "Next"}
+bkp.tomorrow_wifi_charging: {text: "Tomorrow, on Wi-Fi and while charging"}
+bkp.configure_backups: {text: "Configure backups"}
+bkp.turn_off_automatic_backups: {text: "Turn off automatic backups"}
+bkp.storage_full_last_backup: {text: "There's no space in storage. Last backup: June 12."}
+bkp.keep_fewer_backups: {text: "Keep fewer backups"}
+bkp.change_location: {text: "Change location"}
+bkp.sign_in_again_title: {text: "Sign in again"}
+bkp.google_drive_sign_in_again: {text: "Google Drive asks you to sign in again. Backups aren't being created."}
+bkp.sign_in_again: {text: "Sign in again"}
+bkp.restore_from_storage: {text: "Restore from storage"}
+bkp.recovery_file_and_password_needed: {text: "The recovery file and its password are required."}
+bkp.choose_backup: {text: "Choose backup"}
+bkp.device_with_size: {text: "{$text} · {$size} GB", screens: [BKP]}
+bkp.yesterday_at_time: {text: "Yesterday at {$time}"}
+bkp.june_7: {text: "June 7"}
+bkp.copies_encrypted_on_device: {text: "Backups are encrypted on the device"}
+bkp.region: {text: "Region"}
+bkp.bucket: {text: "Bucket"}
+bkp.access_key: {text: "Access key"}
+bkp.secret_key: {text: "Secret key"}
+bkp.connect: {text: "Connect"}
+bkp.connect_failed: {text: "Couldn't connect: check the address, access key and bucket name. Backups weren't turned on."}
+bkp.fix_data: {text: "Fix data"}
+bkp.backup_not_opened: {text: "Backup not opened"}
+bkp.june_7_with_device: {text: "June 7 · {$text}", screens: [BKP]}
+bkp.backup_corrupted: {text: "The backup is corrupted. No data was restored from it, and what's on the device wasn't changed."}
+bkp.choose_another_backup: {text: "Choose another backup"}
+bkp.backup_password: {text: "Backup password"}
+bkp.today_time_with_device: {text: "Today, {$time} · {$text}", screens: [BKP]}
+bkp.recovery_file_password: {text: "Recovery file password"}
+bkp.enter_password: {text: "Enter password"}
+bkp.restore: {text: "Restore"}
+rcv.protect_recovery: {text: "Protect recovery"}
+rcv.one_file_password_keep_outside: {text: "One file protected by a password. Keep it outside the device."}
+rcv.recovery_password: {text: "Recovery password"}
+rcv.min_15_characters: {text: "At least 15 characters"}
+rcv.length_out_of_15: {text: "{$n} of 15 characters"}
+rcv.repeat_password: {text: "Repeat password"}
+rcv.show_password: {text: "Show password"}
+rcv.forgotten_password_cannot_be_recovered: {text: "A forgotten password can't be recovered."}
+rcv.save_recovery_file: {text: "Save recovery file"}
+rcv.password_strength_high: {text: ".input {$n :integer}\n.match $n\none {{{$n} character · high strength}}\n* {{{$n} characters · high strength}}"}
+rcv.hide_password: {text: "Hide password"}
+rcv.ensure_screen_not_seen: {text: "Make sure no one else can see the screen."}
+rcv.password_length_weak: {text: "{$n} of 15 characters · weak"}
+rcv.password_requirements: {text: "At least 15 characters are required, and the password must not be on a known-password list or contain only a service name."}
+rcv.file_saved: {text: "File saved"}
+rcv.confirmation_remaining: {text: "Only confirmation remains"}
+rcv.saved_and_password_verified: {text: "Saved and verified with password"}
+rcv.add_password_to_manager: {text: "Add password to password manager"}
+rcv.without_file_and_password_no_access: {text: "Without the file and password, access can't be restored after losing all devices."}
+rcv.saved_file_remember_password: {text: "I saved the file and remember the password"}
+rcv.file_kept_outside_device: {text: "File is stored outside this device"}
+rcv.file_not_saved: {text: "The file wasn't saved: saving was canceled or failed. Try again."}
+rcv.postpone_question: {text: "Postpone?"}
+rcv.password_and_recovery_file: {text: "Password and recovery file"}
+rcv.without_file_profile_data_unrecoverable: {text: "Without the file, the profile and data can't be recovered after losing the device."}
+rcv.save_now: {text: "Save now"}
+rcv.file_exported: {text: "File exported"}
+rcv.cannot_read_back_from_location: {text: "It can't be read back from this location"}
+rcv.export_created_not_verified: {text: "Export created, not verified"}
+rcv.choose_another_location: {text: "Choose another location"}
+rcv.keep_as_is: {text: "Keep as is"}
+rcv.read_back_and_opened_from_location: {text: "Read back and opened from the save location"}
+rcv.verified_copy: {text: "Verified copy"}
+rcv.recovery_not_configured: {text: "Recovery isn't set up"}
+rcv.recovery_heading: {text: "RECOVERY"}
+rcv.restore_profile: {text: "Restore profile"}
+rcv.file_selected: {text: "File selected"}
+rcv.file_did_not_open: {text: "The file didn't open. No data was opened. Check the password or choose another file."}
+rcv.restored: {text: "Restored"}
+rcv.profile_on_this_device: {text: "Profile on this device"}
+rcv.profile_management: {text: "Profile management"}
+rcv.restored_new_device_key: {text: "Restored, new device key"}
+rcv.data_keys: {text: "Data keys"}
+rcv.notes_and_files: {text: "Notes and files"}
+rcv.as_of_14_june: {text: "As of June 14, {$time}"}
+rcv.later_changes_may_stay_other_device: {text: "Later changes may remain on another device. If it's available, they'll sync."}
+rcv.profile_restored: {text: "Profile restored"}
+rcv.no_data_to_restore: {text: "No data to restore"}
+rcv.not_restored_no_copy: {text: "Not restored: no copy"}
+rcv.choose_data_copy: {text: "Choose data copy"}
+rcv.restore_data_from_storage: {text: "Restore data from storage"}
+rcv.open_empty_space: {text: "Open empty space"}
+rcv.temporary_access: {text: "Temporary access"}
+rcv.current_state_not_confirmed: {text: "The current state isn't confirmed yet"}
+rcv.no_other_devices_local_only_wait_reconciliation: {text: "No other devices are visible. You can work locally, but shared spaces and keys are waiting for reconciliation."}
+rcv.work_locally: {text: "Work locally"}
+rcv.choose_recovery_file: {text: "Choose recovery file"}
+rcv.vida_file_you_saved: {text: "The .vida file you saved"}
+rcv.restore: {text: "Restore"}
+rcv.partially_restored: {text: "Partially restored"}
+rcv.notes_all_n_files_damaged: {text: ".input {$n :integer}\n.match $n\none {{Notes — all · {$n} file damaged}}\n* {{Notes — all · {$n} files damaged}}"}
+rcv.damaged_files_not_restored: {text: "Damaged files weren't restored. Try another copy or a device that has them."}
+rcv.choose_another_copy: {text: "Choose another copy"}
+prf.profile_name_personal: {text: "{$text} · Personal", screens: [PRF]}
+prf.profile: {text: "Profile"}
+prf.devices_n_online: {text: ".input {$n :integer}\n.match $n\none {{DEVICES · {$n} ONLINE}}\n* {{DEVICES · {$n} ONLINE}}"}
+prf.this_device_online: {text: "This device · online"}
+prf.revoke_all_other_devices: {text: "Revoke all other devices"}
+prf.recovery_and_keys: {text: "Recovery and keys"}
+prf.my_profile: {text: "My profile"}
+prf.name_and_photo: {text: "Name and photo"}
+prf.about_me: {text: "About me"}
+prf.pronouns: {text: "Pronouns"}
+prf.name_pronunciation: {text: "Name pronunciation"}
+prf.not_recorded: {text: "Not recorded"}
+prf.date_of_birth: {text: "Date of birth"}
+prf.not_specified: {text: "Not specified"}
+prf.status: {text: "Status"}
+prf.none: {text: "None"}
+prf.how_others_see_me: {text: "How others see me"}
+prf.who_sees_photo: {text: "Who sees the photo"}
+prf.anyone_with_link: {text: "Anyone with the link"}
+prf.my_contacts: {text: "My contacts"}
+prf.nobody: {text: "Nobody"}
+prf.who_can_see: {text: "Who can see"}
+prf.remove: {text: "Remove"}
+prf.at_end_of_day: {text: "At end of day"}
+prf.dont_remove: {text: "Don't remove"}
+prf.remove_status: {text: "Remove status"}
+prf.view_as: {text: "View as"}
+prf.person_with_link: {text: "Person with link"}
+prf.profile_in_space: {text: "Profile in space"}
+prf.name_in_this_space: {text: "Name in this space"}
+prf.work_details: {text: "Work details"}
+prf.job_title: {text: "Job title"}
+prf.department: {text: "Department"}
+prf.working_hours: {text: "Working hours"}
+prf.where_i_work: {text: "Where I work"}
+prf.remote: {text: "Remote"}
+prf.away: {text: "Away"}
+prf.profile_fields: {text: "Profile fields"}
+prf.edited_by_admin: {text: "Edited by admin"}
+prf.manager: {text: "Manager"}
+prf.work_phone: {text: "Work phone"}
+prf.edited_by_member: {text: "Edited by member"}
+prf.work_email: {text: "Work email"}
+prf.add_field: {text: "Add field"}
+prf.field_name: {text: "Field name"}
+prf.only_admin_edits: {text: "Only admin can edit"}
+prf.show_on_card: {text: "Show on card"}
+prf.delete_field: {text: "Delete field"}
+prf.where_works: {text: "Where they work"}
+prf.in_office: {text: "In the office"}
+prf.manage_member: {text: "Manage member"}
+prf.new_profile: {text: "New profile"}
+prf.separate_from_existing: {text: "Separate from existing"}
+prf.independent_own_spaces_contacts_keys: {text: "Independent: its own spaces, contacts and keys"}
+prf.link_from_my_device: {text: "Link from my device"}
+prf.only_for_you_other_person_device_account: {text: "Only for you. Another person needs their own device account."}
+prf.flexible: {text: "Flexible"}
+prf.may_12: {text: "May 12"}
