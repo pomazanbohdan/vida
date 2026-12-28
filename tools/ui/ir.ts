@@ -93,7 +93,7 @@ export function lookup(messages: [key: string, text: string, screens?: string[]]
   const ARG: Record<string, string> = { n: "(\\d+(?: \\d{3})*)", text: "(.+?)", size: "(\\d+(?:,\\d+)?)", time: "(\\d{1,2}:\\d\\d(?::\\d\\d)?)", file: "([^\\s«»]+\\.[a-z0-9]{2,4})" };
   const patterns = messages
     // у множині кожен варіант — окремий шаблон
-    .flatMap(([key, t]): [string, string][] => (t.startsWith(".") ? [...t.matchAll(/^\S+ \{\{(.*)\}\}$/gm)].map((m) => [key, m[1] ?? ""]) : [[key, t]]))
+    .flatMap(([key, t]): [string, string][] => (t.startsWith(".") ? [...t.matchAll(/^(?:zero|one|two|few|many|\*) \{\{([\s\S]*?)\}\}$/gm)].map((m) => [key, m[1] ?? ""]) : [[key, t]]))
     .filter(([, t]) => t.includes("{$") && !/(?<!«)\{\$(?!n\}|text\}|file\}|size\}|time\})/.test(t))
     .map(([key, t]) => {
       const names: string[] = [];

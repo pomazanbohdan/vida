@@ -13,11 +13,12 @@ export function parse(text: string): { args: string[]; variants: string[] } {
     if (text.replace(/\{\$[\w-]+\}/g, "").match(/[{}]/)) throw new Error("зайві дужки");
     return { args: [...args].sort(), variants: [] };
   }
-  const lines = text.split("\n");
+  // новий рядок усередині варіанта — частина тексту
+  const lines = text.split(/\n(?=\.match |(?:zero|one|two|few|many|\*) \{\{)/);
   const input = /^\.input \{\$([\w-]+) :(integer|string)\}$/.exec(lines[0] ?? "");
   if (!input || lines[1] !== `.match $${input[1]}`) throw new Error("очікується .input і .match того самого аргументу");
   const variants = lines.slice(2).map((l) => {
-    const m = /^(\S+) \{\{.*\}\}$/.exec(l);
+    const m = /^(\S+) \{\{[\s\S]*\}\}$/.exec(l);
     if (!m) throw new Error(`зламаний варіант «${l}»`);
     return m[1] ?? "";
   });

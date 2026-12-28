@@ -2191,3 +2191,698 @@ note.file_added: {text: "Added {$file} · {$text}", screens: [NOTE]}
 note.current_accepted: {text: "Current version accepted · {$text}", screens: [NOTE]}
 note.change_by_restore: {text: "Change by {$text}. Restoring creates a new version; the current one stays in history.", screens: [NOTE]}
 note.note_in_folder: {text: "Note · “{$name}” folder"}
+spc.new_space: {text: "New space"}
+spc.enable_apps: {text: "ENABLE APPS"}
+spc.requires_chats_notes: {text: "Requires Chats and Notes"}
+spc.depends_on_projects: {text: "Depends on Projects"}
+spc.create_space: {text: "Create space"}
+spc.separate_space: {text: "Separate space"}
+spc.suggested_by_app: {text: "Offered by the “{$name}” app"}
+spc.dependency: {text: "Dependency"}
+spc.members_invitations_pending: {text: ".input {$n :integer}\n.match $n\none {{{$n} member · 1 invitation pending}}\n* {{{$n} members · 1 invitation pending}}"}
+spc.members_upper: {text: "MEMBERS"}
+spc.guest_project_viewer: {text: "Guest · only project “{$name}” · Viewer"}
+spc.invitations_upper: {text: "INVITATIONS"}
+spc.invitation_pending_days: {text: ".input {$n :integer}\n.match $n\none {{Pending · {$n} day left}}\n* {{Pending · {$n} days left}}"}
+spc.services_upper: {text: "SERVICES"}
+spc.service_explicit_only: {text: "Service · explicit capabilities only"}
+spc.invite: {text: "Invite"}
+spc.space_named: {text: "Space “{$name}”"}
+spc.my_profile_in_space: {text: "My profile in the space"}
+spc.space_relays: {text: "Space relays"}
+spc.space_settings: {text: "Space settings"}
+spc.leave_space: {text: "Leave space"}
+spc.relays_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} relay}}\n* {{{$n} relays}}"}
+spc.services: {text: "Services"}
+spc.company_services_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} company service}}\n* {{{$n} company services}}"}
+spc.route: {text: "Route"}
+spc.direct_or_relay: {text: "Direct or via relay"}
+spc.data_copies: {text: "Data copies"}
+spc.copies_allowed: {text: "Allowed"}
+spc.copies_forbidden: {text: "Forbidden"}
+spc.apps_chats_notes_projects: {text: "Chats, notes, projects"}
+spc.default_for_members: {text: "Default for members"}
+spc.delete_space: {text: "Delete space"}
+spc.transfer_ownership_first: {text: "Transfer ownership first"}
+spc.access_closes_all_devices: {text: "Access will close on all your devices. You can return with a new invitation."}
+spc.delete_space_named_question: {text: "Delete “{$name}”?"}
+spc.in_30_days: {text: "In 30 days"}
+spc.until_then_read_export: {text: "Until then, read and export only"}
+spc.close_now: {text: "Close now"}
+spc.restorable_30_days: {text: "Can be restored for 30 days"}
+spc.without_restore: {text: "Without restore"}
+spc.offline_copies_exports_not_revocable: {text: "Copies on offline devices and exported files can't be revoked."}
+spc.check_access: {text: "Check access"}
+spc.what_name_gets_after_accepting: {text: "What {$text} gets after accepting", screens: [SPC]}
+spc.existing_vida_profile: {text: "Existing VIDA profile"}
+spc.membership: {text: "Membership"}
+spc.whole_space_named: {text: "The whole “{$name}” space"}
+spc.can_do: {text: "Can"}
+spc.member_can_desc: {text: "Update their own tasks, write in available chats"}
+spc.cannot_do: {text: "Can't"}
+spc.member_cannot_desc: {text: "Edit others' unassigned content or roles"}
+spc.invite_one_time_7_days: {text: "One-time, valid for 7 days. You can revoke it before acceptance."}
+spc.join: {text: "Join"}
+spc.space_invitation: {text: "Space invitation"}
+spc.paste_invitation: {text: "Paste invitation"}
+spc.joining_named: {text: "“{$name}” is joining."}
+spc.invited_by: {text: "Invited by {$text}", screens: [SPC]}
+spc.joining_as: {text: "You're joining as"}
+spc.member_whole_space: {text: "Member · whole space"}
+spc.you_can_do: {text: "You can"}
+spc.member_can_write_tasks: {text: "Write in available chats, manage your own tasks"}
+spc.you_cannot_do: {text: "You can't"}
+spc.member_cannot_manage: {text: "Manage members and roles"}
+spc.members_see_profile_name: {text: "Members will see your profile name."}
+spc.almost_ready: {text: "Almost ready"}
+spc.inviter_device_offline: {text: "The inviter's device isn't online yet"}
+spc.cancel_request: {text: "Cancel request"}
+spc.you_are_in_space: {text: "You're in the space"}
+spc.joined: {text: "Joined"}
+spc.invitation_invalid: {text: "Invitation isn't valid"}
+spc.join_failed: {text: "Couldn't join"}
+spc.invitation_expired_revoked_used: {text: "It has expired, was revoked or has already been used. Nothing was changed."}
+spc.try_another_invitation: {text: "Try another invitation"}
+spc.removal_closes_access: {text: "Removal closes access to the whole space. Copies on offline devices and exported files can't be revoked."}
+spc.remove_from_space: {text: "Remove from space"}
+spc.action_unavailable: {text: "Action unavailable"}
+spc.space_rule_wins: {text: "The space rule takes precedence"}
+spc.ban_deleting_files: {text: "Ban: file deletion"}
+spc.this_file: {text: "This file"}
+spc.edit_permission_not_override: {text: "Edit permission doesn't override the ban"}
+spc.space_needs_owner: {text: "A space can't be left without an owner"}
+spc.space_relays_upper: {text: "SPACE RELAYS"}
+spc.what_goes_through_relays: {text: "What goes through relays"}
+spc.all_space_apps: {text: "All space apps"}
+spc.last_relay: {text: "Last relay"}
+spc.only_relay_in_use: {text: "The space uses only this relay. Add another one first."}
+spc.revoke_invitation: {text: "Revoke invitation"}
+spc.invitation_expires_days: {text: ".input {$n :integer}\n.match $n\none {{Expires in {$n} day. Revoking doesn't affect those who already joined.}}\n* {{Expires in {$n} days. Revoking doesn't affect those who already joined.}}"}
+spc.members_expired_invitation: {text: ".input {$n :integer}\n.match $n\none {{{$n} member · 1 expired}}\n* {{{$n} members · 1 expired}}"}
+spc.invitation_expired_send_new: {text: "Expired · send a new one"}
+spc.delete_named_forever_question: {text: "Delete “{$name}” forever?"}
+spc.space_cannot_be_restored: {text: "The space and its data can't be restored."}
+spc.space_deleted_july8: {text: "The space will be deleted on July 8. Until then, read and export only."}
+spc.restore_space: {text: "Restore space"}
+spc.export_data: {text: "Export data"}
+spc.team_named: {text: "Team “{$name}”"}
+spc.member_deletes_space_july8: {text: "{$text} will delete the space on July 8. Save what you need before then.", screens: [SPC]}
+spc.export_available: {text: "Export available data"}
+spc.space_closed_until_july8: {text: "The space is closed for everyone. It can be restored until July 8."}
+spc.go_to_personal_space: {text: "Go to personal space"}
+spc.work_profile_label: {text: "Work · {$text}", screens: [SPC]}
+spc.company_revoked_access: {text: "The company ended your access. Work data has been removed from this device."}
+spc.personal_accounts_unchanged: {text: "Personal accounts and spaces haven't changed. To return, ask for a new invitation."}
+spc.remove_work_account: {text: "Remove work account"}
+spc.space_route: {text: "Space route"}
+spc.fastest_available_path: {text: "Fastest available path"}
+spc.only_through_space_servers: {text: "Only through space servers"}
+spc.no_direct_or_foreign_relays: {text: "No direct connections or third-party relays"}
+spc.devices_with_access: {text: "Devices with access"}
+spc.devices_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} device}}\n* {{{$n} devices}}"}
+spc.only_space_servers_short: {text: "Space servers only"}
+spc.server_allows_members_devices_only: {text: "The server only lets in members' devices. Personal space works as before."}
+spc.work_through_server: {text: "Working through the server"}
+spc.more_about_server: {text: "More about the server"}
+spc.online_now: {text: "Online now"}
+spc.yesterday: {text: "Yesterday"}
+spc.hours_ago: {text: ".input {$n :integer}\n.match $n\none {{{$n} hour ago}}\n* {{{$n} hours ago}}"}
+spc.revoke_device: {text: "Revoke device"}
+spc.space_server_unavailable: {text: "Space server unavailable"}
+spc.server_unavailable: {text: "Server unavailable"}
+spc.changes_stay_on_device: {text: "Changes stay on the device"}
+spc.no_connection_to_space_server: {text: "No connection to the space server. You can't send directly."}
+spc.waiting_to_send: {text: "Waiting to be sent"}
+spc.changes_saved_on_device: {text: ".input {$n :integer}\n.match $n\none {{{$n} change saved on the device}}\n* {{{$n} changes saved on the device}}"}
+spc.space_services: {text: "Space services"}
+spc.site_working: {text: "Site · Working"}
+spc.port_working: {text: "Port · Working"}
+spc.port_unavailable: {text: "Port · Unavailable"}
+spc.add_service: {text: "Add service"}
+spc.new_service: {text: "New service"}
+spc.company_network_address: {text: "Address on the company network"}
+spc.opens_in_vida: {text: "Opens in VIDA"}
+spc.port: {text: "Port"}
+spc.for_other_apps_on_device: {text: "For other apps on the device"}
+spc.selected_roles_admin_manager: {text: "Selected roles · Admin, Manager"}
+spc.publish_service: {text: "Publish service"}
+spc.except_guests: {text: "Except guests"}
+spc.selected_roles: {text: "Selected roles"}
+spc.admin_manager_roles: {text: "Admin, Manager"}
+spc.selected_people: {text: "Selected people"}
+spc.via_company_node: {text: "Via the company node"}
+spc.open_site: {text: "Open site"}
+spc.remove_service: {text: "Remove service"}
+spc.address_for_apps_on_this_device: {text: "Address for apps on this device"}
+spc.connect_port: {text: "Connect port"}
+spc.connection_active_while_vida_open: {text: "The connection works while VIDA is open."}
+spc.service_unavailable: {text: "Service unavailable"}
+spc.try_later: {text: "Try again later"}
+spc.company_node_unavailable: {text: "The company node is unavailable. Try again later."}
+spc.last_worked: {text: "Last worked"}
+spc.space_data_copies: {text: "Space data copies"}
+spc.members_copy_to_own_storage: {text: "Members copy to their own storage"}
+spc.space_data_not_in_copies: {text: "Space data isn't included in copies"}
+spc.community_public_meta: {text: "Public · {$n} · {$text}", screens: [SPC]}
+spc.new_topics_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} new · topics}}\n* {{{$n} new · topics}}"}
+spc.voice_inside_count: {text: "Voice · {$n} inside"}
+spc.access_open: {text: "Open"}
+spc.for_members: {text: "For members"}
+spc.community_description_public_note: {text: "{$text}. Everything published here is visible to everyone.", screens: [SPC]}
+spc.open_without_joining_upper: {text: "OPEN WITHOUT JOINING"}
+spc.channel_named: {text: "Channel “{$name}”"}
+spc.can_subscribe_separately: {text: "Can subscribe separately"}
+spc.can_join_separately: {text: "Can join separately"}
+spc.read_only: {text: "Read-only"}
+spc.your_main_profile: {text: "Your main profile"}
+spc.separate_profile: {text: "Separate profile"}
+spc.accept_community_rules: {text: "I accept the community rules"}
+spc.members_see_chosen_name: {text: "Members see the chosen name."}
+spc.subscribe_to_this_only: {text: "Subscribe to this only"}
+spc.community_voice_count: {text: "{$text} · {$n} of 8", screens: [SPC]}
+spc.speaking: {text: "Speaking"}
+spc.microphone_off: {text: "Microphone off"}
+spc.turn_on_microphone: {text: "Turn on microphone"}
+spc.minimize_room: {text: "Minimize room"}
+spc.leave_room: {text: "Leave room"}
+spc.you_are_in_room: {text: "You're in the room “{$name}”"}
+spc.participants_mic_off: {text: ".input {$n :integer}\n.match $n\none {{{$n} participant · microphone off}}\n* {{{$n} participants · microphone off}}"}
+spc.community_structure: {text: "Community structure"}
+spc.team_upper: {text: "TEAM"}
+spc.moderation: {text: "Moderation"}
+spc.add_part: {text: "Add part"}
+spc.add_category: {text: "Add category"}
+spc.notifications_mentions_only: {text: "Notifications: mentions only"}
+spc.share_community: {text: "Share community"}
+spc.community_rules: {text: "Community rules"}
+spc.leave_community: {text: "Leave community"}
+spc.community_management: {text: "Community management"}
+spc.respect_members: {text: "Respect members"}
+spc.no_insults_or_harassment: {text: "No insults or harassment"}
+spc.no_spam: {text: "No spam"}
+spc.ads_with_moderator_permission: {text: "Advertising only with moderators' permission"}
+spc.no_personal_data: {text: "Don't publish personal data"}
+spc.everything_visible_to_all: {text: "Everything here is visible to everyone"}
+spc.all_messages: {text: "All messages"}
+spc.mentions_only: {text: "Mentions only"}
+spc.new_community: {text: "New community"}
+spc.interests: {text: "Interests"}
+spc.preset_announcements_chat_forum: {text: "Announcements, chat, forum"}
+spc.preset_development: {text: "Development"}
+spc.preset_chat_forum_wiki_tasks: {text: "Chat, forum, wiki, tasks"}
+spc.preset_news: {text: "News"}
+spc.preset_channel_and_discussion: {text: "Channel and discussion"}
+spc.preset_empty: {text: "Empty"}
+spc.community_node: {text: "Community node"}
+spc.everything_published_here_visible: {text: "Everything published here will be visible to everyone."}
+spc.structure: {text: "Structure"}
+spc.categories_parts_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} category · 8 parts}}\n* {{{$n} categories · 8 parts}}"}
+spc.joining: {text: "Joining"}
+spc.joining_open: {text: "Open"}
+spc.reports_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} report}}\n* {{{$n} reports}}"}
+spc.delete_community: {text: "Delete community"}
+spc.joining_and_rules: {text: "Joining and rules"}
+spc.anyone_can_join: {text: "Anyone can join"}
+spc.by_request: {text: "By request"}
+spc.moderator_approves: {text: "A moderator approves"}
+spc.by_invitation: {text: "By invitation"}
+spc.link_only: {text: "By link only"}
+spc.subscribe_parts_without_joining: {text: "Subscribing to parts without joining"}
+spc.newcomer_restrictions: {text: "Newcomer restrictions"}
+spc.no_links_first_24_hours: {text: "No links for the first 24 hours"}
+spc.rules: {text: "Rules"}
+spc.rules_summary: {text: "Respect, no spam"}
+spc.save_joining: {text: "Save joining"}
+spc.category: {text: "Category"}
+spc.preset_communication: {text: "Communication"}
+spc.who_can_see_upper: {text: "WHO CAN SEE"}
+spc.including_without_joining: {text: "Including without joining"}
+spc.save_category: {text: "Save category"}
+spc.delete_category: {text: "Delete category"}
+spc.same_as_category: {text: "Same as category"}
+spc.separate_subscription: {text: "Separate subscription"}
+spc.without_joining_community: {text: "Without joining the community"}
+spc.save_part: {text: "Save part"}
+spc.delete_part: {text: "Delete part"}
+spc.part_chat: {text: "Chat"}
+spc.part_voice_room: {text: "Voice room"}
+spc.part_wiki: {text: "Wiki"}
+spc.new_category: {text: "New category"}
+spc.category_name: {text: "Category name"}
+spc.create_category: {text: "Create category"}
+spc.new_reports_short: {text: ".input {$n :integer}\n.match $n\none {{{$n} new}}\n* {{{$n} new}}"}
+spc.join_requests: {text: "Join requests"}
+spc.action_log: {text: "Action log"}
+spc.report_author_channel: {text: "{$text} · #General", screens: [SPC]}
+spc.reason_spam: {text: "Reason: spam"}
+spc.restrict_member: {text: "Restrict member"}
+spc.no_message: {text: "No message"}
+spc.approve_request: {text: "Approve request"}
+spc.request_sent: {text: "Request sent"}
+spc.open_parts_available: {text: "Open parts are already available"}
+spc.view_open_parts: {text: "View open parts"}
+spc.node_unavailable: {text: "Node unavailable"}
+spc.only_downloaded_visible: {text: "Only downloaded content is visible"}
+spc.community_node_unavailable_msg: {text: "The community node is unavailable. Only downloaded content is visible."}
+spc.last_updated: {text: "Last updated"}
+spc.view_saved: {text: "View saved"}
+spc.you_have_member_role: {text: "You have the “Member” role"}
+spc.back_to_community: {text: "Back to community"}
+spc.blocked_title_count: {text: "{$text} · {$n} · tap to unblock", screens: [SPC]}
+spc.blocked_yesterday_spam: {text: "Blocked yesterday · spam"}
+spc.blocked_june2_abuse: {text: "June 2 · abuse"}
+spc.blocked_may28_ads: {text: "May 28 · advertising"}
+spc.blocked_may20_spam: {text: "May 20 · spam"}
+spc.blocked_may11_abuse: {text: "May 11 · abuse"}
+spc.community_moderators_only: {text: "{$text} · moderators only", screens: [SPC]}
+spc.log_today_reason_spam: {text: "Today, {$time} · reason: spam"}
+spc.may28: {text: "May 28"}
+spc.access_scope: {text: "Access scope"}
+spc.admin_scope_whole_space: {text: "An admin acts only on the whole space."}
+spc.role_manager: {text: "Manager"}
+spc.role_in_invitation: {text: "Role in the invitation"}
+spc.manager_role_desc: {text: "People, roles, apps; doesn't manage owners"}
+spc.manager_role_desc2: {text: "Projects, processes, moderation; no roles"}
+spc.member_role_desc: {text: "Creates and edits their own content, writes in chats"}
+spc.commenter_role_desc: {text: "Reads, comments, reacts, writes in chats"}
+spc.viewer_role_desc: {text: "Reads only"}
+spc.admin_can: {text: "Manage the space's people, roles and apps"}
+spc.admin_cannot: {text: "Remove or demote owners"}
+spc.manager_can: {text: "Manage projects, processes and moderation"}
+spc.manager_cannot: {text: "Manage space security and roles"}
+spc.commenter_can: {text: "Read, comment, react and write in available chats"}
+spc.commenter_cannot: {text: "Create or edit content"}
+spc.viewer_can: {text: "Read available chats, notes and tasks"}
+spc.viewer_cannot: {text: "Write, comment, edit"}
+spc.team_owner_offline: {text: "Team “{$name}” · Owner offline"}
+spc.awaiting_owner_confirmation: {text: "Waiting for owner confirmation"}
+spc.rejected_rights_changed: {text: "Rejected: permissions changed"}
+spc.shared_spaces: {text: "Shared spaces"}
+spc.temporarily_closed: {text: "Temporarily closed"}
+spc.device_clock_earlier: {text: "The device time is earlier than it was. Connect to check access. Personal space works."}
+spc.my_drafts: {text: "My drafts"}
+spc.connection_states: {text: "Connection states"}
+spc.no_network_on_device: {text: "No network on the device"}
+spc.relay_or_server_not_responding: {text: "The relay or server isn't responding"}
+spc.device_only: {text: "Device only"}
+spc.only_saved_visible: {text: "Only saved content is visible"}
+spc.shared_spaces_temporarily_closed: {text: "Shared spaces are temporarily closed"}
+spc.drafts_new_fully_visible_upper: {text: "NEW · FULLY VISIBLE"}
+spc.on_device_today_time: {text: "On device · today, {$time}"}
+spc.copy_to_personal_space: {text: "Copy to personal space"}
+spc.drafts_old_after_confirmation_upper: {text: "OLD CHANGES · AFTER CONFIRMATION"}
+spc.note_change: {text: "Note change"}
+spc.titles_open_after_rights: {text: "Titles and text will open once permissions are confirmed. Nothing is erased."}
+spc.my_draft_on_device: {text: "My draft · on device"}
+spc.move_to_personal_space: {text: "Move to personal space"}
+spc.access_revoked: {text: "Access revoked"}
+spc.drafts_new_copyable_upper: {text: "NEW · CAN COPY"}
+spc.drafts_old_quarantined_upper: {text: "OLD CHANGES · QUARANTINED"}
+spc.old_changes_not_sent_opened: {text: "Old changes aren't sent or opened. Nothing is erased."}
+spc.community_public_lower: {text: "{$text} · public", screens: [SPC]}
+spc.pages_upper: {text: "PAGES"}
+spc.updated_june2: {text: "Updated June 2"}
+spc.community_for_members: {text: "{$text} · for members", screens: [SPC]}
+spc.help_needed_upper: {text: "HELP NEEDED"}
+spc.task_free: {text: "Open"}
+spc.assigned_to: {text: "Assigned to {$text}", screens: [SPC]}
+spc.community_members: {text: "Community members"}
+spc.community_relays: {text: "Community relays"}
+spc.community_relays_upper: {text: "COMMUNITY RELAYS"}
+spc.all_community_parts: {text: "All community parts"}
+spc.delete_community_named_question: {text: "Delete “{$name}”?"}
+spc.community_deleted_july8: {text: "The community will be deleted on July 8. Until then, read and export only."}
+spc.restore_community: {text: "Restore community"}
+spc.community_closed_until_july8: {text: "The community is closed for everyone. It can be restored until July 8."}
+spc.role_guest: {text: "Guest"}
+spc.guest_can: {text: "Read and comment within the project"}
+spc.guest_cannot: {text: "See the rest of the space, invite others"}
+spc.space_part: {text: "Part of the space"}
+spc.restrict_named: {text: "Restrict {$text}", screens: [SPC]}
+spc.one_week: {text: "1 week"}
+spc.forever: {text: "Forever"}
+spc.until_removed: {text: "Until removed"}
+spc.restrict: {text: "Restrict"}
+spc.changes_not_sent_yet: {text: ".input {$n :integer}\n.match $n\none {{{$n} change isn't sent yet}}\n* {{{$n} changes aren't sent yet}}"}
+spc.leave_would_lose_changes: {text: "If you leave now, they'll be lost. Wait for the network or save a copy first."}
+spc.leave_and_lose_changes: {text: "Leave and lose changes"}
+spc.wait_for_sending: {text: "Wait for sending"}
+spc.neutral_1: {text: "Private at first. You have full rights."}
+spc.neutral_2: {text: "You're the only one here with full rights. The space can't be left without such a person."}
+spc.neutral_3: {text: "Transfer ownership"}
+spc.neutral_4: {text: "Leave “{$name}”?"}
+spc.neutral_5: {text: "This is your space"}
+spc.neutral_6: {text: "You'll get admin rights"}
+spc.neutral_7: {text: "Will get ownership rights"}
+spc.neutral_8: {text: "Grant ownership rights"}
+spc.neutral_9: {text: "Invitation · {$text}", screens: [SPC]}
+spc.neutral_10: {text: ".input {$n :integer}\n.match $n\none {{{$n} member · you joined}}\n* {{{$n} members · you joined}}"}
+spc.neutral_11: {text: "You have standard access"}
+spc.neutral_12: {text: "The space was deleted. Its data is no longer available."}
+spc.neutral_13: {text: "This space exchanges data only through relay.vida.example. The server administration sees the IP address, time and volume, but not the content."}
+spc.neutral_14: {text: "Phone · {$text}", screens: [SPC]}
+spc.neutral_15: {text: "When someone is removed from the space, their devices disappear from the list."}
+spc.neutral_16: {text: "Device with access"}
+spc.neutral_17: {text: ".input {$n :integer}\n.match $n\none {{Phone · {$text} · {$n} hour ago}}\n* {{Phone · {$text} · {$n} hours ago}}", screens: [SPC]}
+spc.neutral_18: {text: "Unnamed account · {$text}", screens: [SPC]}
+spc.neutral_19: {text: "Message deleted · {$text}", screens: [SPC]}
+spc.neutral_20: {text: "Join request approved · {$text}", screens: [SPC]}
+spc.neutral_21: {text: "Blocked promo_ua · {$text}", screens: [SPC]}
+spc.neutral_22: {text: "Remove “{$name}”"}
+spc.neutral_23: {text: "Devices that already know about this don't send new data to “{$name}”. It becomes final once the owner confirms."}
+spc.neutral_24: {text: "Only the selected scope, without full rights"}
+task.folder_active: {text: "Active"}
+task.folder_team: {text: "Team"}
+task.projects_summary_12_3_june2: {text: "12 tasks · 3 mine · next June 2"}
+task.projects_summary_5_1_conflict: {text: "5 tasks · 1 conflict"}
+task.completed: {text: "Completed"}
+task.my_tasks: {text: "My tasks"}
+task.today_count: {text: "Today {$n}"}
+task.new_project: {text: "New project"}
+task.template: {text: "Template"}
+task.empty_template: {text: "Empty"}
+task.create_project: {text: "Create project"}
+task.person_personal: {text: "{$text} · Personal", screens: [TASK]}
+task.share_project: {text: "Share project"}
+task.project_personal: {text: "“{$name}” · Personal"}
+task.new_shared_space: {text: "New shared space"}
+task.move_project_there: {text: "Move project there"}
+task.move_to_existing: {text: "Move to existing"}
+task.will_be_moved_upper: {text: "WILL BE MOVED"}
+task.move_summary_8_tasks_2_notes: {text: "8 tasks and 2 notes"}
+task.view_list: {text: "View list"}
+task.view_access: {text: "View access"}
+task.project_label: {text: "Project"}
+task.column_in_progress_upper_count: {text: "IN PROGRESS · {$n}"}
+task.meta_you_june_2_subtasks_2_4: {text: "You · June 2 · 2/4 subtasks"}
+task.meta_june_5: {text: "{$text} · June 5", screens: [TASK]}
+task.column_todo_upper_count: {text: "TO DO · {$n}"}
+task.meta_june_1: {text: "{$text} · June 1", screens: [TASK]}
+task.column_done_upper_count: {text: "DONE · {$n}"}
+task.meta_may_20: {text: "{$text} · May 20", screens: [TASK]}
+task.view_board: {text: "Board"}
+task.overdue: {text: "Overdue"}
+task.done_filter: {text: "Done"}
+task.group_by_status: {text: "By status"}
+task.group_by_due: {text: "By due date"}
+task.group_by_assignee: {text: "By assignee"}
+task.project_discussions: {text: "Project discussions"}
+task.column_in_progress_count: {text: "In progress · {$n}"}
+task.meta_you_june_2_short: {text: "You · Jun 2"}
+task.meta_june_5_short: {text: "{$text} · Jun 5", screens: [TASK]}
+task.column_todo_count: {text: "To do · {$n}"}
+task.meta_june_1_short: {text: "{$text} · Jun 1", screens: [TASK]}
+task.column_done_count: {text: "Done · {$n}"}
+task.kind_with_project: {text: "Task · {$text}", screens: [TASK]}
+task.status_in_progress: {text: "Status: In progress"}
+task.june_2: {text: "June 2"}
+task.subtasks_2_of_4: {text: "SUBTASKS · 2/4"}
+task.linked_upper: {text: "LINKED"}
+task.file_size_mb: {text: "File · {$size} MB"}
+task.task_discussion: {text: "Task discussion"}
+task.planning: {text: "Planning"}
+task.planning_waits_layout: {text: "Waiting for layout · {$text}", screens: [TASK]}
+task.new_task: {text: "New task"}
+task.assignee: {text: "Assignee"}
+task.due_date_field: {text: "Due date"}
+task.june_8: {text: "June 8"}
+task.subtasks: {text: "Subtasks"}
+task.link_resource: {text: "Link resource"}
+task.link_resource_hint: {text: "Note, file, topic, or chat"}
+task.folders_projects: {text: "Folders: Projects"}
+task.role_manager: {text: "Manager"}
+task.save_subtasks: {text: "Save subtasks"}
+task.date_and_time: {text: "Date and time"}
+task.june_2026: {text: "June 2026"}
+task.save_date: {text: "Save date"}
+task.create_upper: {text: "CREATE"}
+task.resource_note: {text: "Note"}
+task.resource_forum_topic: {text: "Forum topic"}
+task.resource_chat: {text: "Chat"}
+task.resource_event: {text: "Event"}
+task.existing_upper: {text: "EXISTING"}
+task.select_existing: {text: "Select existing"}
+task.fill_field: {text: "Fill in the field"}
+task.created_by_older_version: {text: "Task created by an older version"}
+task.required_field_note: {text: "Changes can't be saved without the new field. The rest of the data stays."}
+task.field_budget_line: {text: "Budget line"}
+task.choose_or_enter: {text: "Choose or enter"}
+task.move_failed_permission: {text: "Couldn't move “{$name}” to “Done”: you need permission to change other people's tasks. The task was left unchanged."}
+task.meta_june_1_todo: {text: "{$text} · June 1 · To do", screens: [TASK]}
+task.message_assignee: {text: "Message assignee"}
+task.title_with_status: {text: "{$text} · status", screens: [TASK]}
+task.meta_today_time: {text: "{$text} · today, {$time}", screens: [TASK]}
+task.status_done: {text: "Status: Done"}
+task.status_blocked_reason: {text: "Status: Blocked. “{$name}”"}
+task.email_not_sent: {text: "Email not sent"}
+task.to_customer_after_done: {text: "To the requester after “Done”"}
+task.marked_done_email_note: {text: "Task marked “Done” on this device. The email will be sent only after the status is confirmed."}
+task.email_to_customer: {text: "Email to requester"}
+task.mail_response_lost: {text: "The mail service response was lost"}
+task.not_resending_mail: {text: "We're not sending it again: the email may already have gone out. Check with the recipient."}
+task.leave_as_is: {text: "Leave as is"}
+task.email_already_sent: {text: "Email already sent"}
+task.other_status_change_later: {text: "A different status change appeared later"}
+task.change_conflicts_email_state: {text: "Your change conflicts with the state the email was sent for. We don't erase history."}
+task.view_both_states: {text: "View both states"}
+task.message_customer: {text: "Message customer"}
+task.all_lists: {text: "All lists"}
+task.inbox: {text: "Inbox"}
+task.overdue_upper: {text: "OVERDUE"}
+task.yesterday_list: {text: "Yesterday · {$text}", screens: [TASK]}
+task.time_with_meta: {text: "{$time} · {$text}", screens: [TASK]}
+task.list_progress_1_of_3: {text: "{$text} · 1 of 3", screens: [TASK]}
+task.daily_list: {text: "Daily · {$text}", screens: [TASK]}
+task.no_date: {text: "No date"}
+task.tomorrow_upper: {text: "TOMORROW"}
+task.list_team: {text: "{$text} · Team “{$name}”", screens: [TASK]}
+task.sat_june_19_upper: {text: "SAT, JUNE 19"}
+task.time_list_team: {text: "{$time} · {$text} · Team “{$name}”", screens: [TASK]}
+task.section_preparation_upper: {text: "PREPARATION"}
+task.tomorrow_team: {text: "Tomorrow · Team “{$name}”"}
+task.event_day_upper: {text: "EVENT DAY"}
+task.june_19_team: {text: "June 19 · Team “{$name}”"}
+task.add_section: {text: "Add section"}
+task.next_7_days: {text: "Next 7 days"}
+task.assigned_to_me: {text: "Assigned to me"}
+task.lists_upper: {text: "LISTS"}
+task.new_list: {text: "New list"}
+task.eisenhower_matrix: {text: "Eisenhower Matrix"}
+task.focus: {text: "Focus"}
+task.habits: {text: "Habits"}
+task.completed_and_trash: {text: "Completed and trash"}
+task.view: {text: "View"}
+task.matrix: {text: "Matrix"}
+task.group_by_upper: {text: "GROUP BY"}
+task.by_date: {text: "By date"}
+task.by_priority: {text: "By priority"}
+task.by_list: {text: "By list"}
+task.sort_upper: {text: "SORT"}
+task.manually: {text: "Manually"}
+task.by_time: {text: "By time"}
+task.show_completed: {text: "Show completed"}
+task.select_tasks: {text: "Select tasks"}
+task.complete: {text: "Complete"}
+task.priority: {text: "Priority"}
+task.recognized_tomorrow_time: {text: "Recognized: tomorrow, {$time}"}
+task.remove_recognized_date: {text: "Remove recognized date"}
+task.tomorrow: {text: "Tomorrow"}
+task.next_week: {text: "Next week"}
+task.remove_date: {text: "Remove date"}
+task.priority_high: {text: "High"}
+task.priority_medium: {text: "Medium"}
+task.priority_low: {text: "Low"}
+task.no_priority: {text: "No priority"}
+task.subtasks_1_of_3: {text: "SUBTASKS · 1 of 3"}
+task.due_short: {text: "Due"}
+task.subtask_singular: {text: "Subtask"}
+task.attach: {text: "Attach"}
+task.defer: {text: "Postpone"}
+task.wont_do: {text: "Won't do"}
+task.duplicate: {text: "Duplicate"}
+task.completed_filter: {text: "Completed"}
+task.yesterday: {text: "Yesterday"}
+task.quadrant_urgent_important_upper: {text: "URGENT AND IMPORTANT"}
+task.quadrant_important_not_urgent_upper: {text: "IMPORTANT, NOT URGENT"}
+task.no_tasks: {text: "No tasks"}
+task.quadrant_urgent_not_important_upper: {text: "URGENT, NOT IMPORTANT"}
+task.quadrant_neither_upper: {text: "NEITHER"}
+task.pomodoro_25_min: {text: "Pomodoro · 25 min"}
+task.stopwatch: {text: "Stopwatch"}
+task.start: {text: "Start"}
+task.two_pomodoros_50_min: {text: "2 pomodoros · 50 min"}
+task.focus_task: {text: "Focus task"}
+task.daily_streak: {text: ".input {$n :integer}\n.match $n\none {{Daily · {$n}-day streak}}\n* {{Daily · {$n}-day streak}}"}
+task.mon_wed_fri_streak: {text: ".input {$n :integer}\n.match $n\none {{Mon, Wed, Fri · {$n}-day streak}}\n* {{Mon, Wed, Fri · {$n}-day streak}}"}
+task.create_habit: {text: "Create habit"}
+task.new_habit: {text: "New habit"}
+task.goal: {text: "Goal"}
+task.times_per_day_8: {text: "8 times a day"}
+task.completed_this_week: {text: "Completed this week"}
+task.on_time: {text: "On time"}
+task.focus_this_week: {text: "Focus this week"}
+task.duration_6h15m: {text: "6 h 15 min"}
+task.longest_streak: {text: "Longest streak"}
+task.project_range_june_1_14: {text: "Project · 1–14 June"}
+task.on_track: {text: "On track"}
+task.author_yesterday: {text: "{$text} · yesterday", screens: [TASK]}
+task.progress_1_of_5_next_june1: {text: "1 of 5 done · next June 1"}
+task.topic_with_replies: {text: ".input {$n :integer}\n.match $n\none {{{$text}\n{$n} reply}}\n* {{{$text}\n{$n} replies}}", screens: [TASK]}
+task.milestones: {text: "Milestones"}
+task.milestone_with_date_june2: {text: "{$text}\nJune 2", screens: [TASK]}
+task.timeline: {text: "Timeline"}
+task.tasks_count_date_range: {text: ".input {$n :integer}\n.match $n\none {{{$n} task\n1–14 June}}\n* {{{$n} tasks\n1–14 June}}"}
+task.members_and_guests: {text: "4 members\n1 guest"}
+task.week_duration: {text: "Week: 6 h 20 min"}
+task.question_with_fridays: {text: "{$text}\nFridays", screens: [TASK]}
+task.progress_0_of_2: {text: "0 of 2 done"}
+task.add_block: {text: "Add block"}
+task.about_project: {text: "About project"}
+task.june_1: {text: "June 1"}
+task.end_date_label: {text: "End"}
+task.june_14: {text: "June 14"}
+task.pinned_links_upper: {text: "PINNED LINKS"}
+task.pin_link: {text: "Pin link"}
+task.add_to_project: {text: "Add to project"}
+task.milestone_singular: {text: "Milestone"}
+task.link_existing: {text: "Link existing"}
+task.note_file_chat_types: {text: "Notes, files, chats"}
+task.linked_permissions_unchanged: {text: "Permissions for linked items don't change."}
+task.link_selected: {text: "Link selected"}
+task.author_today: {text: "{$text} · today", screens: [TASK]}
+task.author_may28: {text: "{$text} · May 28", screens: [TASK]}
+task.size_author_mb: {text: "{$size} MB · {$text}", screens: [TASK]}
+task.size_author_kb: {text: "{$n} KB · {$text}", screens: [TASK]}
+task.project_chat: {text: "Project chat"}
+task.forum_replies: {text: ".input {$n :integer}\n.match $n\none {{Forum · {$n} reply}}\n* {{Forum · {$n} replies}}"}
+task.member_with_tasks: {text: ".input {$n :integer}\n.match $n\none {{Member · {$n} task}}\n* {{Member · {$n} tasks}}"}
+task.guest_only_this_project: {text: "Guest · this project only"}
+task.invite_to_project: {text: "Invite to project"}
+task.may_20: {text: "May 20"}
+task.progress_1_of_1_done: {text: "1 of 1 task · completed"}
+task.progress_1_of_3_tasks: {text: "1 of 3 tasks"}
+task.progress_0_of_4_tasks: {text: "0 of 4 tasks"}
+task.create_milestone: {text: "Create milestone"}
+task.new_milestone: {text: "New milestone"}
+task.project_status: {text: "Project status"}
+task.at_risk: {text: "At risk"}
+task.author_may18: {text: "{$text} · May 18", screens: [TASK]}
+task.author_may12: {text: "{$text} · May 12", screens: [TASK]}
+task.update_status: {text: "Update status"}
+task.behind: {text: "Behind"}
+task.whats_happening: {text: "What's happening"}
+task.short_for_team: {text: "Short update for the team"}
+task.june_1_14: {text: "June 1–14"}
+task.june_1_3_name: {text: "June 1–3 · {$text}", screens: [TASK]}
+task.june_1_2_you: {text: "June 1–2 · You"}
+task.june_3_5_waits_layout: {text: "June 3–5 · waiting for layout"}
+task.june_6_10_unassigned: {text: "June 6–10 · no assignee"}
+task.title_waits_for: {text: "“{$name}” is waiting for"}
+task.save_dependencies: {text: "Save dependencies"}
+task.time_tracking: {text: "Time tracking"}
+task.this_week: {text: "This week"}
+task.week_total_yours: {text: "6 h 20 min · your 2 h 10 min"}
+task.you_duration_1h40: {text: "You · 1 h 40 min"}
+task.name_duration_hours: {text: "{$text} · {$n} h", screens: [TASK]}
+task.name_duration_1h40: {text: "{$text} · 1 h 40 min", screens: [TASK]}
+task.start_timer: {text: "Start timer"}
+task.add_time_manually: {text: "Add time manually"}
+task.timer_running_only_you: {text: "Timer running · only you"}
+task.discard: {text: "Discard"}
+task.fridays_2_of_4_answered: {text: "Fridays · 2 of 4 answered"}
+task.mondays_1_of_4: {text: "Mondays · 1 of 4"}
+task.create_question: {text: "Create question"}
+task.new_question: {text: "New question"}
+task.monthly: {text: "Monthly"}
+task.answers_visible_to_project_members: {text: "Project members can see the answers."}
+task.project_blocks: {text: "Project blocks"}
+task.in_personal_lists: {text: "In personal lists"}
+task.save_as_template: {text: "Save as template"}
+task.delete_project: {text: "Delete project"}
+task.templates: {text: "Templates"}
+task.template_tasks_only: {text: "Tasks only"}
+task.template_event: {text: "Event"}
+task.template_event_blocks: {text: "Tasks, milestones, discussions"}
+task.template_renovation: {text: "Renovation"}
+task.template_renovation_blocks: {text: "Tasks, files, time tracking"}
+task.your_template: {text: "Your template"}
+task.template_copies_note: {text: "A template copies blocks, tasks, and milestones, without people or files."}
+task.create_from_template: {text: "Create from template"}
+task.delete_own_template: {text: "Delete your template"}
+task.project_archived_read_only: {text: "Project is archived. Read-only."}
+task.progress_1_of_5: {text: "1 of 5 done"}
+task.delete_project_named: {text: "Delete “{$name}”?"}
+task.delete_project_consequences: {text: "Tasks, milestones, and reports will be deleted. Notes, files, and chats will remain."}
+task.milestone_name: {text: "Milestone name"}
+task.june_4: {text: "June 4"}
+task.two_dates_choose_one: {text: "Two dates from different devices. Choose one and save."}
+task.tasks_progress_1_of_3_upper: {text: "TASKS · 1 OF 3"}
+task.delete_milestone: {text: "Delete milestone"}
+task.tasks_will_remain: {text: "Tasks will remain"}
+task.task_planning: {text: "Task planning"}
+task.waiting_on: {text: "Waiting for"}
+task.task_milestone: {text: "Task milestone"}
+task.no_milestone: {text: "No milestone"}
+task.save_milestone: {text: "Save milestone"}
+task.add_time: {text: "Add time"}
+task.duration: {text: "Duration"}
+task.duration_1h30: {text: "1 h 30 min"}
+task.comment: {text: "Comment"}
+task.optional: {text: "Optional"}
+task.add_entry: {text: "Add entry"}
+task.time_entry: {text: "Time entry"}
+task.offline_change_pending_sync: {text: "Offline: the change is waiting to sync."}
+task.duration_1h40: {text: "1 h 40 min"}
+task.may_30: {text: "May 30"}
+task.delete_entry: {text: "Delete entry"}
+task.your_answer: {text: "Your answer"}
+task.answer_visible_editable: {text: "Project members can see the answer. You can edit it."}
+task.fridays: {text: "Fridays"}
+task.may_24: {text: "May 24"}
+task.not_answered_yet: {text: "Not answered yet: {$text}.", screens: [TASK]}
+task.disable_question: {text: "Turn off question"}
+task.answers_will_remain: {text: "Answers will remain"}
+task.template_name: {text: "Template name"}
+task.blocks: {text: "Blocks"}
+task.template_does_not_copy: {text: "People, files, dates, and history are not copied."}
+task.save_template: {text: "Save template"}
+task.unlink_from_project: {text: "Unlink from project"}
+task.note_stays_in_notes: {text: "The note will stay in “Notes”."}
+task.completed_june_14: {text: "Completed June 14"}
+task.completed_april_20: {text: "Completed April 20"}
+task.milestone_explainer: {text: "A milestone marks an important date and tracks the progress of its tasks."}
+task.add_due_dates_note: {text: "Add due dates to tasks to see them on the timeline."}
+task.open_tasks: {text: "Open tasks"}
+task.offline_changes_unsynced: {text: ".input {$n :integer}\n.match $n\none {{Offline. {$n} change not synced yet.}}\n* {{Offline. {$n} changes not synced yet.}}"}
+task.guest_view_only: {text: "Guest · view only"}
+task.you_see_only_this_project: {text: "You can only see this project."}
+task.retained_30_days: {text: "Kept for 30 days"}
+task.deleted_june_2: {text: "Deleted June 2"}
+task.cancelled: {text: "Cancelled"}
+task.cancelled_june_1: {text: "Cancelled June 1"}
+task.return_to_work: {text: "Return to work"}
+task.projects_summary_12_june2: {text: "12 tasks · next June 2"}
+task.give_access_to_project_members: {text: "Give access to project members"}
+task.habit_goal: {text: "Habit goal"}
+task.no_goal: {text: "No goal"}
+task.once_a_day: {text: "Once a day"}
+task.thirty_minutes_a_day: {text: "30 minutes a day"}
+task.external_action_states: {text: "External action states"}
+task.action_done: {text: "Executed"}
+task.has_confirmation: {text: "Confirmation received"}
+task.can_retry: {text: "Can retry"}
+task.unknown_if_succeeded: {text: "Unknown whether it went through"}
+task.we_do_not_retry: {text: "We don't retry automatically"}
+task.tomorrow_list_team: {text: "Tomorrow · {$text} · Team “{$name}”", screens: [TASK]}
+task.june_19_list_team: {text: "June 19 · {$text} · Team “{$name}”", screens: [TASK]}
+task.shown_in_smart_lists: {text: "In “Today”, “7 days”, and “Assigned to me”"}
+task.do_not_show: {text: "Don't show"}
+task.tasks_only_visible_in_project: {text: "Tasks are visible only in the project"}
+task.meta_june_2_subtasks_2_4: {text: "{$text} · June 2 · 2/4 subtasks", screens: [TASK]}
+task.dependency_not_added: {text: "Dependency not added"}
+task.two_time_entries: {text: "Two time entries"}
+task.two_timers_explainer: {text: "While the devices were offline, the timer was started twice. The older one was stopped when the newer one started. Both entries were saved."}
+task.neutral_1: {text: "Assignee"}
+task.neutral_2: {text: "Assignee · Owner"}
+task.neutral_3: {text: "Depends on: “{$name}”"}
+task.neutral_4: {text: "“Poster printing” already depends on “{$name}”: a reverse dependency isn't possible."}

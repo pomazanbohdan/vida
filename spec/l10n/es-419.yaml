@@ -2191,3 +2191,698 @@ note.file_added: {text: "Se añadió {$file} · {$text}", source: "de0552", stat
 note.current_accepted: {text: "Versión actual aceptada · {$text}", source: "60db81", state: machine}
 note.change_by_restore: {text: "Cambio de {$text}. Al restaurar se crea una versión nueva; la actual queda en el historial.", source: "b9feb2", state: machine}
 note.note_in_folder: {text: "Nota · carpeta «{$name}»", source: "b0f038", state: machine}
+spc.new_space: {text: "Nuevo espacio", source: "89f3d5", state: machine}
+spc.enable_apps: {text: "ACTIVAR APLICACIONES", source: "04ff7f", state: machine}
+spc.requires_chats_notes: {text: "Requiere Chats y Notas", source: "95528b", state: machine}
+spc.depends_on_projects: {text: "Depende de Proyectos", source: "e3115d", state: machine}
+spc.create_space: {text: "Crear espacio", source: "53c7ff", state: machine}
+spc.separate_space: {text: "Espacio aparte", source: "f083ed", state: machine}
+spc.suggested_by_app: {text: "Lo ofrece la aplicación «{$name}»", source: "f59420", state: machine}
+spc.dependency: {text: "Dependencia", source: "ce311a", state: machine}
+spc.members_invitations_pending: {text: ".input {$n :integer}\n.match $n\none {{{$n} miembro · 1 invitación pendiente}}\nmany {{{$n} miembros · 1 invitación pendiente}}\n* {{{$n} miembros · 1 invitación pendiente}}", source: "13d544", state: machine}
+spc.members_upper: {text: "MIEMBROS", source: "af6f41", state: machine}
+spc.guest_project_viewer: {text: "Persona invitada · solo el proyecto «{$name}» · Visualizador", source: "dc7975", state: machine}
+spc.invitations_upper: {text: "INVITACIONES", source: "22c3f8", state: machine}
+spc.invitation_pending_days: {text: ".input {$n :integer}\n.match $n\none {{Pendiente · queda {$n} día}}\nmany {{Pendiente · quedan {$n} días}}\n* {{Pendiente · quedan {$n} días}}", source: "7b864c", state: machine}
+spc.services_upper: {text: "SERVICIOS", source: "72318c", state: machine}
+spc.service_explicit_only: {text: "Servicio · solo funciones explícitas", source: "764af7", state: machine}
+spc.invite: {text: "Invitar", source: "b13660", state: machine}
+spc.space_named: {text: "Espacio «{$name}»", source: "06e608", state: machine}
+spc.my_profile_in_space: {text: "Mi perfil en el espacio", source: "c18a2e", state: machine}
+spc.space_relays: {text: "Relés del espacio", source: "3e2186", state: machine}
+spc.space_settings: {text: "Configuración del espacio", source: "8e946c", state: machine}
+spc.leave_space: {text: "Salir del espacio", source: "ffdd26", state: machine}
+spc.relays_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} relé}}\nmany {{{$n} relés}}\n* {{{$n} relés}}", source: "9c2332", state: machine}
+spc.services: {text: "Servicios", source: "5cbd58", state: machine}
+spc.company_services_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} servicio de la empresa}}\nmany {{{$n} servicios de la empresa}}\n* {{{$n} servicios de la empresa}}", source: "bcf188", state: machine}
+spc.route: {text: "Ruta", source: "499952", state: machine}
+spc.direct_or_relay: {text: "Directo o mediante relé", source: "748b37", state: machine}
+spc.data_copies: {text: "Copias de datos", source: "56c0b3", state: machine}
+spc.copies_allowed: {text: "Permitidas", source: "77c7b4", state: machine}
+spc.copies_forbidden: {text: "Prohibidas", source: "3dab5f", state: machine}
+spc.apps_chats_notes_projects: {text: "Chats, notas, proyectos", source: "2f1df6", state: machine}
+spc.default_for_members: {text: "Predeterminado para miembros", source: "d99a9a", state: machine}
+spc.delete_space: {text: "Eliminar espacio", source: "6dac23", state: machine}
+spc.transfer_ownership_first: {text: "Primero transfiere la propiedad", source: "f32679", state: machine}
+spc.access_closes_all_devices: {text: "El acceso se cerrará en todos tus dispositivos. Puedes volver con una nueva invitación.", source: "f05d8c", state: machine}
+spc.delete_space_named_question: {text: "¿Eliminar «{$name}»?", source: "6ba5f1", state: machine}
+spc.in_30_days: {text: "En 30 días", source: "669b2e", state: machine}
+spc.until_then_read_export: {text: "Hasta entonces, solo lectura y exportación", source: "db28c8", state: machine}
+spc.close_now: {text: "Cerrar ahora", source: "6cc37f", state: machine}
+spc.restorable_30_days: {text: "Se puede restaurar durante 30 días", source: "ff35c6", state: machine}
+spc.without_restore: {text: "Sin restauración", source: "aa4aaa", state: machine}
+spc.offline_copies_exports_not_revocable: {text: "Las copias en dispositivos sin conexión y los archivos exportados no se pueden revocar.", source: "233f4b", state: machine}
+spc.check_access: {text: "Verifica el acceso", source: "0ee0ff", state: machine}
+spc.what_name_gets_after_accepting: {text: "Qué recibirá {$text} al aceptar", source: "71af23", state: machine}
+spc.existing_vida_profile: {text: "Perfil de VIDA existente", source: "3e825f", state: machine}
+spc.membership: {text: "Membresía", source: "53bc96", state: machine}
+spc.whole_space_named: {text: "Todo el espacio «{$name}»", source: "f5df0a", state: machine}
+spc.can_do: {text: "Puede", source: "88e288", state: machine}
+spc.member_can_desc: {text: "Actualizar sus propias tareas, escribir en los chats disponibles", source: "9f1f6c", state: machine}
+spc.cannot_do: {text: "No puede", source: "54b31d", state: machine}
+spc.member_cannot_desc: {text: "Cambiar contenido ajeno no asignado ni roles", source: "392e50", state: machine}
+spc.invite_one_time_7_days: {text: "De un solo uso, válida por 7 días. Se puede revocar antes de aceptarla.", source: "1ba7cc", state: machine}
+spc.join: {text: "Unirse", source: "e0d731", state: machine}
+spc.space_invitation: {text: "Invitación al espacio", source: "80b177", state: machine}
+spc.paste_invitation: {text: "Pegar invitación", source: "2b4677", state: machine}
+spc.joining_named: {text: "Se une «{$name}».", source: "6d5fb9", state: machine}
+spc.invited_by: {text: "Invitación de {$text}", source: "16805f", state: machine}
+spc.joining_as: {text: "Te unirás como", source: "f9c6d2", state: machine}
+spc.member_whole_space: {text: "Miembro · todo el espacio", source: "ff2333", state: machine}
+spc.you_can_do: {text: "Puedes", source: "268916", state: machine}
+spc.member_can_write_tasks: {text: "Escribir en los chats disponibles, gestionar tus propias tareas", source: "aa440a", state: machine}
+spc.you_cannot_do: {text: "No puedes", source: "f1b587", state: machine}
+spc.member_cannot_manage: {text: "Gestionar miembros y roles", source: "84bd2e", state: machine}
+spc.members_see_profile_name: {text: "Los miembros verán el nombre de tu perfil.", source: "1159a6", state: machine}
+spc.almost_ready: {text: "Casi listo", source: "4ce934", state: machine}
+spc.inviter_device_offline: {text: "El dispositivo de quien invita aún no está en línea", source: "9d8ee7", state: machine}
+spc.cancel_request: {text: "Cancelar solicitud", source: "84837a", state: machine}
+spc.you_are_in_space: {text: "Estás en el espacio", source: "fd1aaa", state: machine}
+spc.joined: {text: "Te uniste", source: "43a1c6", state: machine}
+spc.invitation_invalid: {text: "La invitación no es válida", source: "df0090", state: machine}
+spc.join_failed: {text: "No se pudo completar la unión", source: "d3787c", state: machine}
+spc.invitation_expired_revoked_used: {text: "Venció, se revocó o ya se usó. No se cambió nada.", source: "161ebe", state: machine}
+spc.try_another_invitation: {text: "Probar otra invitación", source: "114587", state: machine}
+spc.removal_closes_access: {text: "La eliminación cierra el acceso a todo el espacio. Las copias en dispositivos sin conexión y los archivos exportados no se pueden revocar.", source: "e47759", state: machine}
+spc.remove_from_space: {text: "Quitar del espacio", source: "ed82a4", state: machine}
+spc.action_unavailable: {text: "Acción no disponible", source: "fd697e", state: machine}
+spc.space_rule_wins: {text: "Prevalece la regla del espacio", source: "8f7e1d", state: machine}
+spc.ban_deleting_files: {text: "Prohibición: eliminar archivos", source: "e1bd24", state: machine}
+spc.this_file: {text: "Este archivo", source: "66d8ea", state: machine}
+spc.edit_permission_not_override: {text: "El permiso para editar no anula la prohibición", source: "2a28ee", state: machine}
+spc.space_needs_owner: {text: "Un espacio no puede quedarse sin una persona propietaria", source: "9503b7", state: machine}
+spc.space_relays_upper: {text: "RELÉS DEL ESPACIO", source: "639ef1", state: machine}
+spc.what_goes_through_relays: {text: "Qué pasa por los relés", source: "b6d292", state: machine}
+spc.all_space_apps: {text: "Todas las aplicaciones del espacio", source: "55bac0", state: machine}
+spc.last_relay: {text: "Último relé", source: "df8cca", state: machine}
+spc.only_relay_in_use: {text: "El espacio usa solo este relé. Agrega otro primero.", source: "b4998c", state: machine}
+spc.revoke_invitation: {text: "Revocar invitación", source: "aa0129", state: machine}
+spc.invitation_expires_days: {text: ".input {$n :integer}\n.match $n\none {{Vence en {$n} día. Revocar no afecta a quienes ya se unieron.}}\nmany {{Vence en {$n} días. Revocar no afecta a quienes ya se unieron.}}\n* {{Vence en {$n} días. Revocar no afecta a quienes ya se unieron.}}", source: "a2fbb4", state: machine}
+spc.members_expired_invitation: {text: ".input {$n :integer}\n.match $n\none {{{$n} miembro · 1 vencida}}\nmany {{{$n} miembros · 1 vencida}}\n* {{{$n} miembros · 1 vencida}}", source: "732b30", state: machine}
+spc.invitation_expired_send_new: {text: "Vencida · enviar una nueva", source: "606df7", state: machine}
+spc.delete_named_forever_question: {text: "¿Eliminar «{$name}» para siempre?", source: "4e6100", state: machine}
+spc.space_cannot_be_restored: {text: "No se podrán restaurar el espacio ni sus datos.", source: "7afb13", state: machine}
+spc.space_deleted_july8: {text: "El espacio se eliminará el 8 de julio. Hasta entonces, solo lectura y exportación.", source: "1619c8", state: machine}
+spc.restore_space: {text: "Restaurar espacio", source: "c33b9d", state: machine}
+spc.export_data: {text: "Exportar datos", source: "deadb4", state: machine}
+spc.team_named: {text: "Equipo «{$name}»", source: "ce4d6c", state: machine}
+spc.member_deletes_space_july8: {text: "El espacio se eliminará el 8 de julio por {$text}. Guarda lo que necesites antes.", source: "b71082", state: machine}
+spc.export_available: {text: "Exportar lo disponible", source: "7e56f0", state: machine}
+spc.space_closed_until_july8: {text: "El espacio está cerrado para todos. Se puede restaurar hasta el 8 de julio.", source: "7c5f25", state: machine}
+spc.go_to_personal_space: {text: "Ir al espacio personal", source: "09687d", state: machine}
+spc.work_profile_label: {text: "Trabajo · {$text}", source: "426d63", state: machine}
+spc.company_revoked_access: {text: "La empresa terminó tu acceso. Los datos de trabajo se quitaron de este dispositivo.", source: "7fd259", state: machine}
+spc.personal_accounts_unchanged: {text: "Las cuentas y los espacios personales no cambiaron. Para volver, pide una invitación nueva.", source: "27991f", state: machine}
+spc.remove_work_account: {text: "Quitar cuenta de trabajo", source: "fff3f8", state: machine}
+spc.space_route: {text: "Ruta del espacio", source: "403911", state: machine}
+spc.fastest_available_path: {text: "Ruta disponible más rápida", source: "65faf5", state: machine}
+spc.only_through_space_servers: {text: "Solo a través de los servidores del espacio", source: "025c70", state: machine}
+spc.no_direct_or_foreign_relays: {text: "Sin conexiones directas ni relés ajenos", source: "a4b4bf", state: machine}
+spc.devices_with_access: {text: "Dispositivos con acceso", source: "1d324b", state: machine}
+spc.devices_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} dispositivo}}\nmany {{{$n} dispositivos}}\n* {{{$n} dispositivos}}", source: "51fbdb", state: machine}
+spc.only_space_servers_short: {text: "Solo servidores del espacio", source: "1fcec8", state: machine}
+spc.server_allows_members_devices_only: {text: "El servidor solo deja pasar dispositivos de miembros. El espacio personal funciona como antes.", source: "8da536", state: machine}
+spc.work_through_server: {text: "Trabajo a través del servidor", source: "263894", state: machine}
+spc.more_about_server: {text: "Más sobre el servidor", source: "05be1f", state: machine}
+spc.online_now: {text: "En línea ahora", source: "c93011", state: machine}
+spc.yesterday: {text: "Ayer", source: "da2483", state: machine}
+spc.hours_ago: {text: ".input {$n :integer}\n.match $n\none {{Hace {$n} hora}}\nmany {{Hace {$n} horas}}\n* {{Hace {$n} horas}}", source: "d25c94", state: machine}
+spc.revoke_device: {text: "Revocar dispositivo", source: "66468c", state: machine}
+spc.space_server_unavailable: {text: "Servidor del espacio no disponible", source: "7df6c4", state: machine}
+spc.server_unavailable: {text: "Servidor no disponible", source: "533de4", state: machine}
+spc.changes_stay_on_device: {text: "Los cambios quedan en el dispositivo", source: "a0fc2d", state: machine}
+spc.no_connection_to_space_server: {text: "Sin conexión con el servidor del espacio. No se puede enviar directamente.", source: "e25369", state: machine}
+spc.waiting_to_send: {text: "Esperando envío", source: "85d9d9", state: machine}
+spc.changes_saved_on_device: {text: ".input {$n :integer}\n.match $n\none {{{$n} cambio guardado en el dispositivo}}\nmany {{{$n} cambios guardados en el dispositivo}}\n* {{{$n} cambios guardados en el dispositivo}}", source: "ead004", state: machine}
+spc.space_services: {text: "Servicios del espacio", source: "ca81b8", state: machine}
+spc.site_working: {text: "Sitio · Funciona", source: "be8dbe", state: machine}
+spc.port_working: {text: "Puerto · Funciona", source: "cb135f", state: machine}
+spc.port_unavailable: {text: "Puerto · No disponible", source: "7dd95c", state: machine}
+spc.add_service: {text: "Agregar servicio", source: "52fe03", state: machine}
+spc.new_service: {text: "Nuevo servicio", source: "a44405", state: machine}
+spc.company_network_address: {text: "Dirección en la red de la empresa", source: "e5c8c5", state: machine}
+spc.opens_in_vida: {text: "Se abre en VIDA", source: "158314", state: machine}
+spc.port: {text: "Puerto", source: "fe0351", state: machine}
+spc.for_other_apps_on_device: {text: "Para otras aplicaciones en el dispositivo", source: "f9ff0d", state: machine}
+spc.selected_roles_admin_manager: {text: "Roles seleccionadas · Administrador, Gerente", source: "58208a", state: machine}
+spc.publish_service: {text: "Publicar servicio", source: "533c50", state: machine}
+spc.except_guests: {text: "Excepto personas invitadas", source: "f777bc", state: machine}
+spc.selected_roles: {text: "Roles seleccionadas", source: "718900", state: machine}
+spc.admin_manager_roles: {text: "Administrador, Gerente", source: "a4d55c", state: machine}
+spc.selected_people: {text: "Personas seleccionadas", source: "49a953", state: machine}
+spc.via_company_node: {text: "A través del nodo de la empresa", source: "19b0ee", state: machine}
+spc.open_site: {text: "Abrir sitio", source: "fd0f0a", state: machine}
+spc.remove_service: {text: "Quitar servicio", source: "ed3ce9", state: machine}
+spc.address_for_apps_on_this_device: {text: "Dirección para aplicaciones en este dispositivo", source: "b51a63", state: machine}
+spc.connect_port: {text: "Conectar puerto", source: "6a01a3", state: machine}
+spc.connection_active_while_vida_open: {text: "La conexión funciona mientras VIDA esté abierta.", source: "a091ab", state: machine}
+spc.service_unavailable: {text: "Servicio no disponible", source: "b87cef", state: machine}
+spc.try_later: {text: "Inténtalo más tarde", source: "20e91f", state: machine}
+spc.company_node_unavailable: {text: "El nodo de la empresa no está disponible. Inténtalo más tarde.", source: "41fd2a", state: machine}
+spc.last_worked: {text: "Último funcionamiento", source: "111600", state: machine}
+spc.space_data_copies: {text: "Copias de datos del espacio", source: "1ed0b6", state: machine}
+spc.members_copy_to_own_storage: {text: "Los miembros copian a su propio almacenamiento", source: "647011", state: machine}
+spc.space_data_not_in_copies: {text: "Los datos del espacio no se incluyen en las copias", source: "b9300c", state: machine}
+spc.community_public_meta: {text: "Pública · {$n} · {$text}", source: "d3cf9d", state: machine}
+spc.new_topics_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} nuevo · temas}}\nmany {{{$n} nuevos · temas}}\n* {{{$n} nuevos · temas}}", source: "0bdd60", state: machine}
+spc.voice_inside_count: {text: "Voz · {$n} dentro", source: "aba825", state: machine}
+spc.access_open: {text: "Abierta", source: "cf9b77", state: machine}
+spc.for_members: {text: "Para miembros", source: "d02009", state: machine}
+spc.community_description_public_note: {text: "{$text}. Todo lo publicado aquí lo ven todos.", source: "612a84", state: machine}
+spc.open_without_joining_upper: {text: "ABIERTO SIN UNIRSE", source: "2af485", state: machine}
+spc.channel_named: {text: "Canal «{$name}»", source: "517fbb", state: machine}
+spc.can_subscribe_separately: {text: "Se puede suscribir por separado", source: "113dec", state: machine}
+spc.can_join_separately: {text: "Se puede unir por separado", source: "83705d", state: machine}
+spc.read_only: {text: "Solo lectura", source: "9b19a5", state: machine}
+spc.your_main_profile: {text: "Tu perfil principal", source: "294ea1", state: machine}
+spc.separate_profile: {text: "Perfil aparte", source: "bc81e4", state: machine}
+spc.accept_community_rules: {text: "Acepto las reglas de la comunidad", source: "e75692", state: machine}
+spc.members_see_chosen_name: {text: "Los miembros ven el nombre elegido.", source: "ada70b", state: machine}
+spc.subscribe_to_this_only: {text: "Suscribirse solo a esto", source: "875290", state: machine}
+spc.community_voice_count: {text: "{$text} · {$n} de 8", source: "f8474e", state: machine}
+spc.speaking: {text: "Hablando", source: "a771fe", state: machine}
+spc.microphone_off: {text: "Micrófono apagado", source: "ef195c", state: machine}
+spc.turn_on_microphone: {text: "Activar micrófono", source: "59b653", state: machine}
+spc.minimize_room: {text: "Minimizar sala", source: "72d444", state: machine}
+spc.leave_room: {text: "Salir de la sala", source: "451c54", state: machine}
+spc.you_are_in_room: {text: "Estás en la sala «{$name}»", source: "f0b07c", state: machine}
+spc.participants_mic_off: {text: ".input {$n :integer}\n.match $n\none {{{$n} participante · micrófono apagado}}\nmany {{{$n} participantes · micrófono apagado}}\n* {{{$n} participantes · micrófono apagado}}", source: "e34001", state: machine}
+spc.community_structure: {text: "Estructura de la comunidad", source: "3e1ee8", state: machine}
+spc.team_upper: {text: "EQUIPO", source: "74cccf", state: machine}
+spc.moderation: {text: "Moderación", source: "28f3eb", state: machine}
+spc.add_part: {text: "Agregar parte", source: "57b3b6", state: machine}
+spc.add_category: {text: "Agregar categoría", source: "d169b7", state: machine}
+spc.notifications_mentions_only: {text: "Notificaciones: solo menciones", source: "4a9276", state: machine}
+spc.share_community: {text: "Compartir comunidad", source: "97324d", state: machine}
+spc.community_rules: {text: "Reglas de la comunidad", source: "2f8591", state: machine}
+spc.leave_community: {text: "Salir de la comunidad", source: "271bf4", state: machine}
+spc.community_management: {text: "Gestión de la comunidad", source: "4cb9e3", state: machine}
+spc.respect_members: {text: "Respeto a los miembros", source: "b54b48", state: machine}
+spc.no_insults_or_harassment: {text: "Sin insultos ni acoso", source: "ca10f3", state: machine}
+spc.no_spam: {text: "Sin spam", source: "bf472b", state: machine}
+spc.ads_with_moderator_permission: {text: "Publicidad solo con permiso de la moderación", source: "bea503", state: machine}
+spc.no_personal_data: {text: "No publiques datos personales", source: "74a032", state: machine}
+spc.everything_visible_to_all: {text: "Todo aquí es visible para todos", source: "1b71e1", state: machine}
+spc.all_messages: {text: "Todos los mensajes", source: "29207d", state: machine}
+spc.mentions_only: {text: "Solo menciones", source: "1dbdcf", state: machine}
+spc.new_community: {text: "Nueva comunidad", source: "231b22", state: machine}
+spc.interests: {text: "Intereses", source: "3fc547", state: machine}
+spc.preset_announcements_chat_forum: {text: "Anuncios, chat, foro", source: "dd1f97", state: machine}
+spc.preset_development: {text: "Desarrollo", source: "4c17aa", state: machine}
+spc.preset_chat_forum_wiki_tasks: {text: "Chat, foro, wiki, tareas", source: "688d98", state: machine}
+spc.preset_news: {text: "Noticias", source: "34c808", state: machine}
+spc.preset_channel_and_discussion: {text: "Canal y discusión", source: "78b278", state: machine}
+spc.preset_empty: {text: "Vacía", source: "3159fe", state: machine}
+spc.community_node: {text: "Nodo de la comunidad", source: "cd1017", state: machine}
+spc.everything_published_here_visible: {text: "Todo lo que se publique aquí será visible para todos.", source: "f1977e", state: machine}
+spc.structure: {text: "Estructura", source: "9482c5", state: machine}
+spc.categories_parts_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} categoría · 8 partes}}\nmany {{{$n} categorías · 8 partes}}\n* {{{$n} categorías · 8 partes}}", source: "0b6453", state: machine}
+spc.joining: {text: "Ingreso", source: "0bffd1", state: machine}
+spc.joining_open: {text: "Abierto", source: "cf9b77", state: machine}
+spc.reports_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} denuncia}}\nmany {{{$n} denuncias}}\n* {{{$n} denuncias}}", source: "3e7372", state: machine}
+spc.delete_community: {text: "Eliminar comunidad", source: "fe8ef8", state: machine}
+spc.joining_and_rules: {text: "Ingreso y reglas", source: "ffdb90", state: machine}
+spc.anyone_can_join: {text: "Cualquiera puede unirse", source: "6bfd44", state: machine}
+spc.by_request: {text: "Por solicitud", source: "8a7ffb", state: machine}
+spc.moderator_approves: {text: "La moderación aprueba", source: "4c8aad", state: machine}
+spc.by_invitation: {text: "Por invitación", source: "fc5f0b", state: machine}
+spc.link_only: {text: "Solo por enlace", source: "265bac", state: machine}
+spc.subscribe_parts_without_joining: {text: "Suscripción a partes sin unirse", source: "2f30ef", state: machine}
+spc.newcomer_restrictions: {text: "Restricciones para cuentas nuevas", source: "5d7920", state: machine}
+spc.no_links_first_24_hours: {text: "Sin enlaces durante las primeras 24 horas", source: "ab5ecf", state: machine}
+spc.rules: {text: "Reglas", source: "bb11a8", state: machine}
+spc.rules_summary: {text: "Respeto, sin spam", source: "0780a1", state: machine}
+spc.save_joining: {text: "Guardar ingreso", source: "90c993", state: machine}
+spc.category: {text: "Categoría", source: "a3c686", state: machine}
+spc.preset_communication: {text: "Comunicación", source: "ade0d5", state: machine}
+spc.who_can_see_upper: {text: "QUIÉN PUEDE VER", source: "2ae2cc", state: machine}
+spc.including_without_joining: {text: "Incluso sin unirse", source: "76eb4e", state: machine}
+spc.save_category: {text: "Guardar categoría", source: "ddc647", state: machine}
+spc.delete_category: {text: "Eliminar categoría", source: "a82b0f", state: machine}
+spc.same_as_category: {text: "Igual que la categoría", source: "10fd1b", state: machine}
+spc.separate_subscription: {text: "Suscripción aparte", source: "ef8b0d", state: machine}
+spc.without_joining_community: {text: "Sin unirse a la comunidad", source: "6ae240", state: machine}
+spc.save_part: {text: "Guardar parte", source: "76de76", state: machine}
+spc.delete_part: {text: "Eliminar parte", source: "35cf18", state: machine}
+spc.part_chat: {text: "Chat", source: "2ced57", state: machine}
+spc.part_voice_room: {text: "Sala de voz", source: "ff88ff", state: machine}
+spc.part_wiki: {text: "Wiki", source: "4f983a", state: machine}
+spc.new_category: {text: "Nueva categoría", source: "f41ff0", state: machine}
+spc.category_name: {text: "Nombre de la categoría", source: "ed3dc4", state: machine}
+spc.create_category: {text: "Crear categoría", source: "61495a", state: machine}
+spc.new_reports_short: {text: ".input {$n :integer}\n.match $n\none {{{$n} nueva}}\nmany {{{$n} nuevas}}\n* {{{$n} nuevas}}", source: "012c79", state: machine}
+spc.join_requests: {text: "Solicitudes de ingreso", source: "ed8709", state: machine}
+spc.action_log: {text: "Registro de acciones", source: "60eac2", state: machine}
+spc.report_author_channel: {text: "{$text} · #General", source: "79c576", state: machine}
+spc.reason_spam: {text: "Motivo: spam", source: "528f6a", state: machine}
+spc.restrict_member: {text: "Restringir miembro", source: "c3033e", state: machine}
+spc.no_message: {text: "Sin mensaje", source: "157281", state: machine}
+spc.approve_request: {text: "Aprobar solicitud", source: "3bb254", state: machine}
+spc.request_sent: {text: "Solicitud enviada", source: "168996", state: machine}
+spc.open_parts_available: {text: "Las partes abiertas ya están disponibles", source: "0b33d1", state: machine}
+spc.view_open_parts: {text: "Ver partes abiertas", source: "d4fd40", state: machine}
+spc.node_unavailable: {text: "Nodo no disponible", source: "1ef829", state: machine}
+spc.only_downloaded_visible: {text: "Solo se ve lo descargado", source: "075b38", state: machine}
+spc.community_node_unavailable_msg: {text: "El nodo de la comunidad no está disponible. Solo se ve lo descargado.", source: "9a4938", state: machine}
+spc.last_updated: {text: "Última actualización", source: "583c9e", state: machine}
+spc.view_saved: {text: "Ver lo guardado", source: "4a0ca4", state: machine}
+spc.you_have_member_role: {text: "Tienes el rol «Miembro»", source: "e67035", state: machine}
+spc.back_to_community: {text: "Volver a la comunidad", source: "4f1597", state: machine}
+spc.blocked_title_count: {text: "{$text} · {$n} · toca para desbloquear", source: "15d78d", state: machine}
+spc.blocked_yesterday_spam: {text: "Bloqueo ayer · spam", source: "c10866", state: machine}
+spc.blocked_june2_abuse: {text: "2 de junio · abuso", source: "33a450", state: machine}
+spc.blocked_may28_ads: {text: "28 de mayo · publicidad", source: "22c188", state: machine}
+spc.blocked_may20_spam: {text: "20 de mayo · spam", source: "734934", state: machine}
+spc.blocked_may11_abuse: {text: "11 de mayo · abuso", source: "d1ce9e", state: machine}
+spc.community_moderators_only: {text: "{$text} · solo para la moderación", source: "d6ba8d", state: machine}
+spc.log_today_reason_spam: {text: "Hoy, {$time} · motivo: spam", source: "9cce84", state: machine}
+spc.may28: {text: "28 de mayo", source: "3aff41", state: machine}
+spc.access_scope: {text: "Alcance del acceso", source: "e0dfba", state: machine}
+spc.admin_scope_whole_space: {text: "La administración solo actúa sobre todo el espacio.", source: "bc7e32", state: machine}
+spc.role_manager: {text: "Gerente", source: "babe30", state: machine}
+spc.role_in_invitation: {text: "Rol en la invitación", source: "49a2a7", state: machine}
+spc.manager_role_desc: {text: "Personas, roles, aplicaciones; no gestiona la propiedad", source: "cc99ac", state: machine}
+spc.manager_role_desc2: {text: "Proyectos, procesos, moderación; sin roles", source: "588d74", state: machine}
+spc.member_role_desc: {text: "Crea y edita lo propio, escribe en chats", source: "090dd5", state: machine}
+spc.commenter_role_desc: {text: "Lee, comenta, reacciona y escribe en chats", source: "e453d5", state: machine}
+spc.viewer_role_desc: {text: "Solo lee", source: "d75786", state: machine}
+spc.admin_can: {text: "Gestionar las personas, los roles y las aplicaciones del espacio", source: "93faed", state: machine}
+spc.admin_cannot: {text: "Quitar o rebajar los permisos de propiedad", source: "fbc0cd", state: machine}
+spc.manager_can: {text: "Gestionar proyectos, procesos y moderación", source: "f8ec4f", state: machine}
+spc.manager_cannot: {text: "Gestionar la seguridad del espacio y los roles", source: "21c125", state: machine}
+spc.commenter_can: {text: "Leer, comentar, reaccionar y escribir en los chats disponibles", source: "cd0731", state: machine}
+spc.commenter_cannot: {text: "Crear o modificar contenido", source: "630229", state: machine}
+spc.viewer_can: {text: "Leer los chats, las notas y las tareas disponibles", source: "c27d97", state: machine}
+spc.viewer_cannot: {text: "Escribir, comentar, modificar", source: "0ce2ce", state: machine}
+spc.team_owner_offline: {text: "Equipo «{$name}» · Titular sin conexión", source: "f1ced3", state: machine}
+spc.awaiting_owner_confirmation: {text: "Esperando confirmación de la persona propietaria", source: "ce11a0", state: machine}
+spc.rejected_rights_changed: {text: "Rechazada: los permisos cambiaron", source: "ddddf9", state: machine}
+spc.shared_spaces: {text: "Espacios compartidos", source: "ab5ee6", state: machine}
+spc.temporarily_closed: {text: "Cerrados temporalmente", source: "d491c0", state: machine}
+spc.device_clock_earlier: {text: "La hora del dispositivo es anterior a la que había. Conéctate para verificar el acceso. El espacio personal funciona.", source: "495b9f", state: machine}
+spc.my_drafts: {text: "Mis borradores", source: "3b2994", state: machine}
+spc.connection_states: {text: "Estados de conexión", source: "a9e90b", state: machine}
+spc.no_network_on_device: {text: "Sin red en el dispositivo", source: "890e3e", state: machine}
+spc.relay_or_server_not_responding: {text: "El relé o el servidor no responde", source: "479776", state: machine}
+spc.device_only: {text: "Solo en el dispositivo", source: "4d9344", state: machine}
+spc.only_saved_visible: {text: "Solo se ve lo guardado", source: "063d58", state: machine}
+spc.shared_spaces_temporarily_closed: {text: "Los espacios compartidos están cerrados temporalmente", source: "46bc1a", state: machine}
+spc.drafts_new_fully_visible_upper: {text: "NUEVOS · VISIBLES POR COMPLETO", source: "9a02da", state: machine}
+spc.on_device_today_time: {text: "En el dispositivo · hoy, {$time}", source: "373c25", state: machine}
+spc.copy_to_personal_space: {text: "Copiar al espacio personal", source: "33fe4c", state: machine}
+spc.drafts_old_after_confirmation_upper: {text: "CAMBIOS ANTIGUOS · TRAS CONFIRMACIÓN", source: "8b692c", state: machine}
+spc.note_change: {text: "Cambio de nota", source: "78716b", state: machine}
+spc.titles_open_after_rights: {text: "Los títulos y el texto se abrirán cuando se confirmen los permisos. Nada se borra.", source: "c16d4d", state: machine}
+spc.my_draft_on_device: {text: "Mi borrador · en el dispositivo", source: "387dce", state: machine}
+spc.move_to_personal_space: {text: "Mover al espacio personal", source: "2bdc0d", state: machine}
+spc.access_revoked: {text: "Acceso revocado", source: "7d420e", state: machine}
+spc.drafts_new_copyable_upper: {text: "NUEVOS · SE PUEDEN COPIAR", source: "a72c0e", state: machine}
+spc.drafts_old_quarantined_upper: {text: "CAMBIOS ANTIGUOS · EN CUARENTENA", source: "677fe4", state: machine}
+spc.old_changes_not_sent_opened: {text: "Los cambios antiguos no se envían ni se abren. Nada se borra.", source: "129710", state: machine}
+spc.community_public_lower: {text: "{$text} · pública", source: "23d3b5", state: machine}
+spc.pages_upper: {text: "PÁGINAS", source: "5d53ff", state: machine}
+spc.updated_june2: {text: "Actualizado el 2 de junio", source: "db4319", state: machine}
+spc.community_for_members: {text: "{$text} · para miembros", source: "ee9a94", state: machine}
+spc.help_needed_upper: {text: "SE NECESITA AYUDA", source: "1fe500", state: machine}
+spc.task_free: {text: "Libre", source: "cf9b77", state: machine}
+spc.assigned_to: {text: "Lo hace {$text}", source: "3dcc8e", state: machine}
+spc.community_members: {text: "Miembros de la comunidad", source: "a3ac15", state: machine}
+spc.community_relays: {text: "Relés de la comunidad", source: "fbf929", state: machine}
+spc.community_relays_upper: {text: "RELÉS DE LA COMUNIDAD", source: "d20706", state: machine}
+spc.all_community_parts: {text: "Todas las partes de la comunidad", source: "7c1527", state: machine}
+spc.delete_community_named_question: {text: "¿Eliminar «{$name}»?", source: "6ba5f1", state: machine}
+spc.community_deleted_july8: {text: "La comunidad se eliminará el 8 de julio. Hasta entonces, solo lectura y exportación.", source: "e85f6e", state: machine}
+spc.restore_community: {text: "Restaurar comunidad", source: "a0dff9", state: machine}
+spc.community_closed_until_july8: {text: "La comunidad está cerrada para todos. Se puede restaurar hasta el 8 de julio.", source: "060df3", state: machine}
+spc.role_guest: {text: "Persona invitada", source: "face83", state: machine}
+spc.guest_can: {text: "Leer y comentar dentro del proyecto", source: "5d38c4", state: machine}
+spc.guest_cannot: {text: "Ver el resto del espacio e invitar a otras personas", source: "42a3eb", state: machine}
+spc.space_part: {text: "Parte del espacio", source: "6b2282", state: machine}
+spc.restrict_named: {text: "Restringir a {$text}", source: "11c97a", state: machine}
+spc.one_week: {text: "1 semana", source: "fdb8d5", state: machine}
+spc.forever: {text: "Para siempre", source: "250248", state: machine}
+spc.until_removed: {text: "Hasta que se retire", source: "278a58", state: machine}
+spc.restrict: {text: "Restringir", source: "a66b50", state: machine}
+spc.changes_not_sent_yet: {text: ".input {$n :integer}\n.match $n\none {{{$n} cambio aún no se envió}}\nmany {{{$n} cambios aún no se enviaron}}\n* {{{$n} cambios aún no se enviaron}}", source: "caaf23", state: machine}
+spc.leave_would_lose_changes: {text: "Si sales ahora, se perderán. Espera la red o guarda una copia primero.", source: "73c631", state: machine}
+spc.leave_and_lose_changes: {text: "Salir y perder los cambios", source: "167790", state: machine}
+spc.wait_for_sending: {text: "Esperar el envío", source: "bbb2b4", state: machine}
+spc.neutral_1: {text: "Privado al principio. Tienes todos los permisos.", source: "1f29c4", state: machine}
+spc.neutral_2: {text: "Eres la única persona con todos los permisos. El espacio no puede quedar sin alguien así.", source: "fbc6bb", state: machine}
+spc.neutral_3: {text: "Transferir la propiedad", source: "a6819e", state: machine}
+spc.neutral_4: {text: "¿Salir de «{$name}»?", source: "284101", state: machine}
+spc.neutral_5: {text: "Este es tu espacio", source: "56466f", state: machine}
+spc.neutral_6: {text: "Tendrás permisos de administración", source: "91180d", state: machine}
+spc.neutral_7: {text: "Recibirá derechos de propiedad", source: "6824be", state: machine}
+spc.neutral_8: {text: "Otorgar derechos de propiedad", source: "d2a31b", state: machine}
+spc.neutral_9: {text: "Invitación · {$text}", source: "da5f40", state: machine}
+spc.neutral_10: {text: ".input {$n :integer}\n.match $n\none {{{$n} miembro · te uniste}}\nmany {{{$n} miembros · te uniste}}\n* {{{$n} miembros · te uniste}}", source: "5b89a2", state: machine}
+spc.neutral_11: {text: "Tienes acceso estándar", source: "fb31d8", state: machine}
+spc.neutral_12: {text: "El espacio se eliminó. Sus datos ya no están disponibles.", source: "7355a0", state: machine}
+spc.neutral_13: {text: "Este espacio intercambia datos solo a través de relay.vida.example. La administración del servidor ve la dirección IP, la hora y el volumen, pero no el contenido.", source: "c00b60", state: machine}
+spc.neutral_14: {text: "Teléfono · {$text}", source: "074dee", state: machine}
+spc.neutral_15: {text: "Cuando se quita a una persona del espacio, sus dispositivos desaparecen de la lista.", source: "f4e9d7", state: machine}
+spc.neutral_16: {text: "Dispositivo con acceso", source: "303719", state: machine}
+spc.neutral_17: {text: ".input {$n :integer}\n.match $n\none {{Teléfono · {$text} · hace {$n} hora}}\nmany {{Teléfono · {$text} · hace {$n} horas}}\n* {{Teléfono · {$text} · hace {$n} horas}}", source: "19d64e", state: machine}
+spc.neutral_18: {text: "Cuenta sin nombre · {$text}", source: "f03156", state: machine}
+spc.neutral_19: {text: "Mensaje eliminado · {$text}", source: "777da3", state: machine}
+spc.neutral_20: {text: "Solicitud de ingreso aceptada · {$text}", source: "e51a16", state: machine}
+spc.neutral_21: {text: "Bloqueo de promo_ua · {$text}", source: "970cda", state: machine}
+spc.neutral_22: {text: "Quitar a «{$name}»", source: "2a579e", state: machine}
+spc.neutral_23: {text: "Los dispositivos que ya lo saben no envían datos nuevos a «{$name}». Será definitivo cuando lo confirme quien tiene la propiedad.", source: "c9bb4f", state: machine}
+spc.neutral_24: {text: "Solo el alcance elegido, sin todos los permisos", source: "9d8ae5", state: machine}
+task.folder_active: {text: "Activos", source: "a733b8", state: machine}
+task.folder_team: {text: "De equipo", source: "218887", state: machine}
+task.projects_summary_12_3_june2: {text: "12 tareas · 3 mías · próxima el 2 de junio", source: "921060", state: machine}
+task.projects_summary_5_1_conflict: {text: "5 tareas · 1 conflicto", source: "ec3ca0", state: machine}
+task.completed: {text: "Completados", source: "1798b3", state: machine}
+task.my_tasks: {text: "Mis tareas", source: "55ffd9", state: machine}
+task.today_count: {text: "Hoy {$n}", source: "109084", state: machine}
+task.new_project: {text: "Nuevo proyecto", source: "e5bcbe", state: machine}
+task.template: {text: "Plantilla", source: "3ec1ae", state: machine}
+task.empty_template: {text: "Vacío", source: "3159fe", state: machine}
+task.create_project: {text: "Crear proyecto", source: "a8d8ff", state: machine}
+task.person_personal: {text: "{$text} · Personal", source: "daac81", state: machine}
+task.share_project: {text: "Compartir proyecto", source: "c282b0", state: machine}
+task.project_personal: {text: "«{$name}» · Personal", source: "30bec1", state: machine}
+task.new_shared_space: {text: "Nuevo espacio compartido", source: "7192ae", state: machine}
+task.move_project_there: {text: "Mover el proyecto allí", source: "f96c9c", state: machine}
+task.move_to_existing: {text: "Mover a uno existente", source: "dc15d9", state: machine}
+task.will_be_moved_upper: {text: "SE MOVERÁ", source: "869aee", state: machine}
+task.move_summary_8_tasks_2_notes: {text: "8 tareas y 2 notas", source: "bb2af2", state: machine}
+task.view_list: {text: "Ver lista", source: "b73a9e", state: machine}
+task.view_access: {text: "Ver acceso", source: "581b9e", state: machine}
+task.project_label: {text: "Proyecto", source: "f6f4da", state: machine}
+task.column_in_progress_upper_count: {text: "EN CURSO · {$n}", source: "7839fc", state: machine}
+task.meta_you_june_2_subtasks_2_4: {text: "Tú · 2 de junio · 2/4 subtareas", source: "535a84", state: machine}
+task.meta_june_5: {text: "{$text} · 5 de junio", source: "c22237", state: machine}
+task.column_todo_upper_count: {text: "POR HACER · {$n}", source: "35c4e2", state: machine}
+task.meta_june_1: {text: "{$text} · 1 de junio", source: "3cd25b", state: machine}
+task.column_done_upper_count: {text: "LISTO · {$n}", source: "ea2901", state: machine}
+task.meta_may_20: {text: "{$text} · 20 de mayo", source: "e61b02", state: machine}
+task.view_board: {text: "Tablero", source: "e879b0", state: machine}
+task.overdue: {text: "Vencidas", source: "07217c", state: machine}
+task.done_filter: {text: "Listas", source: "e9b450", state: machine}
+task.group_by_status: {text: "Por estado", source: "aa73cd", state: machine}
+task.group_by_due: {text: "Por vencimiento", source: "ce712c", state: machine}
+task.group_by_assignee: {text: "Por persona asignada", source: "cbb90e", state: machine}
+task.project_discussions: {text: "Debates del proyecto", source: "9a6159", state: machine}
+task.column_in_progress_count: {text: "En curso · {$n}", source: "ac93da", state: machine}
+task.meta_you_june_2_short: {text: "Tú · 2 de junio", source: "143e25", state: machine}
+task.meta_june_5_short: {text: "{$text} · 5 de junio", source: "ab4601", state: machine}
+task.column_todo_count: {text: "Por hacer · {$n}", source: "6b7d17", state: machine}
+task.meta_june_1_short: {text: "{$text} · 1 de junio", source: "82dd21", state: machine}
+task.column_done_count: {text: "Listo · {$n}", source: "5f9586", state: machine}
+task.kind_with_project: {text: "Tarea · {$text}", source: "1c60d9", state: machine}
+task.status_in_progress: {text: "Estado: En curso", source: "bd5a4e", state: machine}
+task.june_2: {text: "2 de junio", source: "f64dec", state: machine}
+task.subtasks_2_of_4: {text: "SUBTAREAS · 2/4", source: "0ca5f7", state: machine}
+task.linked_upper: {text: "VINCULADO", source: "36fb43", state: machine}
+task.file_size_mb: {text: "Archivo · {$size} MB", source: "07cadb", state: machine}
+task.task_discussion: {text: "Debate de la tarea", source: "36f1ba", state: machine}
+task.planning: {text: "Planificación", source: "000502", state: machine}
+task.planning_waits_layout: {text: "Espera el diseño · {$text}", source: "4d5bdd", state: machine}
+task.new_task: {text: "Nueva tarea", source: "17b2b8", state: machine}
+task.assignee: {text: "Responsable", source: "049e3c", state: machine}
+task.due_date_field: {text: "Vencimiento", source: "4c1aee", state: machine}
+task.june_8: {text: "8 de junio", source: "305063", state: machine}
+task.subtasks: {text: "Subtareas", source: "173312", state: machine}
+task.link_resource: {text: "Vincular recurso", source: "f62ac2", state: machine}
+task.link_resource_hint: {text: "Nota, archivo, tema o chat", source: "4519e8", state: machine}
+task.folders_projects: {text: "Carpetas: Proyectos", source: "da4373", state: machine}
+task.role_manager: {text: "Gerente", source: "babe30", state: machine}
+task.save_subtasks: {text: "Guardar subtareas", source: "785e4e", state: machine}
+task.date_and_time: {text: "Fecha y hora", source: "07c9c3", state: machine}
+task.june_2026: {text: "Junio de 2026", source: "db71b2", state: machine}
+task.save_date: {text: "Guardar fecha", source: "5f6e3a", state: machine}
+task.create_upper: {text: "CREAR", source: "cabc22", state: machine}
+task.resource_note: {text: "Nota", source: "2c924e", state: machine}
+task.resource_forum_topic: {text: "Tema del foro", source: "37bef2", state: machine}
+task.resource_chat: {text: "Chat", source: "2ced57", state: machine}
+task.resource_event: {text: "Evento", source: "ad8919", state: machine}
+task.existing_upper: {text: "EXISTENTE", source: "1395af", state: machine}
+task.select_existing: {text: "Seleccionar existente", source: "0c56f5", state: machine}
+task.fill_field: {text: "Completa el campo", source: "08d9b2", state: machine}
+task.created_by_older_version: {text: "Tarea creada por una versión anterior", source: "9716ac", state: machine}
+task.required_field_note: {text: "Sin el campo nuevo no se pueden guardar los cambios. El resto de los datos se conserva.", source: "6cf15d", state: machine}
+task.field_budget_line: {text: "Partida presupuestaria", source: "7d2425", state: machine}
+task.choose_or_enter: {text: "Elige o escribe", source: "4cb0af", state: machine}
+task.move_failed_permission: {text: "No se pudo mover «{$name}» a «Listo»: hace falta permiso para cambiar tareas de otras personas. La tarea quedó sin cambios.", source: "3d3f7e", state: machine}
+task.meta_june_1_todo: {text: "{$text} · 1 de junio · Por hacer", source: "1f4c64", state: machine}
+task.message_assignee: {text: "Escribir a la persona asignada", source: "6bd2ce", state: machine}
+task.title_with_status: {text: "{$text} · estado", source: "f92f76", state: machine}
+task.meta_today_time: {text: "{$text} · hoy, {$time}", source: "448e6d", state: machine}
+task.status_done: {text: "Estado: Listo", source: "85ba38", state: machine}
+task.status_blocked_reason: {text: "Estado: Bloqueado. «{$name}»", source: "fb277a", state: machine}
+task.email_not_sent: {text: "Correo no enviado", source: "a29529", state: machine}
+task.to_customer_after_done: {text: "A la persona que encargó tras «Listo»", source: "da605e", state: machine}
+task.marked_done_email_note: {text: "Tarea marcada como «Listo» en este dispositivo. El correo se enviará solo tras confirmar el estado.", source: "f7032c", state: machine}
+task.email_to_customer: {text: "Correo a la persona que encargó", source: "9b5efa", state: machine}
+task.mail_response_lost: {text: "Se perdió la respuesta del servicio de correo", source: "222804", state: machine}
+task.not_resending_mail: {text: "No lo reenviamos: el correo ya podría haberse enviado. Consulta con quien lo recibió.", source: "4b2ee9", state: machine}
+task.leave_as_is: {text: "Dejar como está", source: "0f69c5", state: machine}
+task.email_already_sent: {text: "El correo ya se envió", source: "30342f", state: machine}
+task.other_status_change_later: {text: "Más tarde apareció otro cambio de estado", source: "a1c960", state: machine}
+task.change_conflicts_email_state: {text: "Tu cambio entra en conflicto con el estado por el que se envió el correo. No borramos el historial.", source: "ecd286", state: machine}
+task.view_both_states: {text: "Ver ambos estados", source: "c37cd9", state: machine}
+task.message_customer: {text: "Escribir a la persona que encargó", source: "c18d6a", state: machine}
+task.all_lists: {text: "Todas las listas", source: "dac7d6", state: machine}
+task.inbox: {text: "Bandeja de entrada", source: "44caf7", state: machine}
+task.overdue_upper: {text: "VENCIDAS", source: "12070c", state: machine}
+task.yesterday_list: {text: "Ayer · {$text}", source: "4bcab4", state: machine}
+task.time_with_meta: {text: "{$time} · {$text}", source: "b14a67", state: machine}
+task.list_progress_1_of_3: {text: "{$text} · 1 de 3", source: "f7a105", state: machine}
+task.daily_list: {text: "Diario · {$text}", source: "d5adfa", state: machine}
+task.no_date: {text: "Sin fecha", source: "acb627", state: machine}
+task.tomorrow_upper: {text: "MAÑANA", source: "f08fae", state: machine}
+task.list_team: {text: "{$text} · Equipo «{$name}»", source: "3c66b3", state: machine}
+task.sat_june_19_upper: {text: "SÁB, 19 DE JUNIO", source: "18c6f0", state: machine}
+task.time_list_team: {text: "{$time} · {$text} · Equipo «{$name}»", source: "757578", state: machine}
+task.section_preparation_upper: {text: "PREPARACIÓN", source: "9d753e", state: machine}
+task.tomorrow_team: {text: "Mañana · Equipo «{$name}»", source: "98fb14", state: machine}
+task.event_day_upper: {text: "DÍA DEL EVENTO", source: "c78ef6", state: machine}
+task.june_19_team: {text: "19 de junio · Equipo «{$name}»", source: "7ccb9d", state: machine}
+task.add_section: {text: "Añadir sección", source: "f2cd7c", state: machine}
+task.next_7_days: {text: "Próximos 7 días", source: "8bc375", state: machine}
+task.assigned_to_me: {text: "Asignadas a mí", source: "5db352", state: machine}
+task.lists_upper: {text: "LISTAS", source: "f3a529", state: machine}
+task.new_list: {text: "Nueva lista", source: "d44f1a", state: machine}
+task.eisenhower_matrix: {text: "Matriz de Eisenhower", source: "623ec8", state: machine}
+task.focus: {text: "Concentración", source: "fe7f55", state: machine}
+task.habits: {text: "Hábitos", source: "45ab39", state: machine}
+task.completed_and_trash: {text: "Completadas y papelera", source: "9e7c4e", state: machine}
+task.view: {text: "Vista", source: "69bd4e", state: machine}
+task.matrix: {text: "Matriz", source: "58947e", state: machine}
+task.group_by_upper: {text: "AGRUPAR", source: "e19a59", state: machine}
+task.by_date: {text: "Por fecha", source: "98b6a4", state: machine}
+task.by_priority: {text: "Por prioridad", source: "39469b", state: machine}
+task.by_list: {text: "Por lista", source: "e2fbd5", state: machine}
+task.sort_upper: {text: "ORDENAR", source: "2434fe", state: machine}
+task.manually: {text: "Manualmente", source: "07845d", state: machine}
+task.by_time: {text: "Por hora", source: "950211", state: machine}
+task.show_completed: {text: "Mostrar completadas", source: "200034", state: machine}
+task.select_tasks: {text: "Seleccionar tareas", source: "66c6f8", state: machine}
+task.complete: {text: "Completar", source: "1f5a1a", state: machine}
+task.priority: {text: "Prioridad", source: "886cbf", state: machine}
+task.recognized_tomorrow_time: {text: "Se reconoció: mañana, {$time}", source: "20ec27", state: machine}
+task.remove_recognized_date: {text: "Quitar fecha reconocida", source: "018edd", state: machine}
+task.tomorrow: {text: "Mañana", source: "1948bf", state: machine}
+task.next_week: {text: "La próxima semana", source: "5a2076", state: machine}
+task.remove_date: {text: "Quitar fecha", source: "2fc787", state: machine}
+task.priority_high: {text: "Alta", source: "b1a595", state: machine}
+task.priority_medium: {text: "Media", source: "d40496", state: machine}
+task.priority_low: {text: "Baja", source: "a12494", state: machine}
+task.no_priority: {text: "Sin prioridad", source: "a5b285", state: machine}
+task.subtasks_1_of_3: {text: "SUBTAREAS · 1 de 3", source: "3503f0", state: machine}
+task.due_short: {text: "Vence", source: "145caf", state: machine}
+task.subtask_singular: {text: "Subtarea", source: "495f51", state: machine}
+task.attach: {text: "Adjuntar", source: "1afff0", state: machine}
+task.defer: {text: "Posponer", source: "60a484", state: machine}
+task.wont_do: {text: "No lo haré", source: "f74617", state: machine}
+task.duplicate: {text: "Duplicar", source: "972d57", state: machine}
+task.completed_filter: {text: "Completadas", source: "1798b3", state: machine}
+task.yesterday: {text: "Ayer", source: "da2483", state: machine}
+task.quadrant_urgent_important_upper: {text: "URGENTE E IMPORTANTE", source: "7dc391", state: machine}
+task.quadrant_important_not_urgent_upper: {text: "IMPORTANTE, NO URGENTE", source: "11d2d7", state: machine}
+task.no_tasks: {text: "No hay tareas", source: "e54269", state: machine}
+task.quadrant_urgent_not_important_upper: {text: "URGENTE, NO IMPORTANTE", source: "7e934f", state: machine}
+task.quadrant_neither_upper: {text: "NI LO UNO NI LO OTRO", source: "a97d09", state: machine}
+task.pomodoro_25_min: {text: "Pomodoro · 25 min", source: "28d547", state: machine}
+task.stopwatch: {text: "Cronómetro", source: "15bd6c", state: machine}
+task.start: {text: "Iniciar", source: "952f37", state: machine}
+task.two_pomodoros_50_min: {text: "2 pomodoros · 50 min", source: "5e8e56", state: machine}
+task.focus_task: {text: "Tarea de concentración", source: "cc8776", state: machine}
+task.daily_streak: {text: ".input {$n :integer}\n.match $n\none {{Diario · racha de {$n} día}}\nmany {{Diario · racha de {$n} días}}\n* {{Diario · racha de {$n} días}}", source: "0ca041", state: machine}
+task.mon_wed_fri_streak: {text: ".input {$n :integer}\n.match $n\none {{lun, mié, vie · racha de {$n} día}}\nmany {{lun, mié, vie · racha de {$n} días}}\n* {{lun, mié, vie · racha de {$n} días}}", source: "236db7", state: machine}
+task.create_habit: {text: "Crear hábito", source: "7218c6", state: machine}
+task.new_habit: {text: "Nuevo hábito", source: "874d68", state: machine}
+task.goal: {text: "Meta", source: "9fe00a", state: machine}
+task.times_per_day_8: {text: "8 veces al día", source: "bc38cc", state: machine}
+task.completed_this_week: {text: "Completadas esta semana", source: "9475cf", state: machine}
+task.on_time: {text: "A tiempo", source: "fb58f3", state: machine}
+task.focus_this_week: {text: "Concentración esta semana", source: "44d3fe", state: machine}
+task.duration_6h15m: {text: "6 h 15 min", source: "b76f95", state: machine}
+task.longest_streak: {text: "Racha más larga", source: "5800ff", state: machine}
+task.project_range_june_1_14: {text: "Proyecto · 1–14 de junio", source: "7f4604", state: machine}
+task.on_track: {text: "Según el plan", source: "38350e", state: machine}
+task.author_yesterday: {text: "{$text} · ayer", source: "e83bec", state: machine}
+task.progress_1_of_5_next_june1: {text: "1 de 5 listas · próxima el 1 de junio", source: "d594ab", state: machine}
+task.topic_with_replies: {text: ".input {$n :integer}\n.match $n\none {{{$text}\n{$n} respuesta}}\nmany {{{$text}\n{$n} respuestas}}\n* {{{$text}\n{$n} respuestas}}", source: "33fb6d", state: machine}
+task.milestones: {text: "Hitos", source: "e7bdef", state: machine}
+task.milestone_with_date_june2: {text: "{$text}\n2 de junio", source: "3a0cd6", state: machine}
+task.timeline: {text: "Cronología", source: "018514", state: machine}
+task.tasks_count_date_range: {text: ".input {$n :integer}\n.match $n\none {{{$n} tarea\n1–14 de junio}}\nmany {{{$n} tareas\n1–14 de junio}}\n* {{{$n} tareas\n1–14 de junio}}", source: "ece8ac", state: machine}
+task.members_and_guests: {text: "4 miembros\n1 persona invitada", source: "831a70", state: machine}
+task.week_duration: {text: "Semana: 6 h 20 min", source: "b90bfb", state: machine}
+task.question_with_fridays: {text: "{$text}\nlos viernes", source: "ac5b1e", state: machine}
+task.progress_0_of_2: {text: "0 de 2 listas", source: "fce0d3", state: machine}
+task.add_block: {text: "Añadir bloque", source: "e0d0ba", state: machine}
+task.about_project: {text: "Acerca del proyecto", source: "90379e", state: machine}
+task.june_1: {text: "1 de junio", source: "afdb9e", state: machine}
+task.end_date_label: {text: "Fin", source: "a2bb9d", state: machine}
+task.june_14: {text: "14 de junio", source: "2fded2", state: machine}
+task.pinned_links_upper: {text: "ENLACES FIJADOS", source: "b9aa69", state: machine}
+task.pin_link: {text: "Fijar enlace", source: "a4604a", state: machine}
+task.add_to_project: {text: "Añadir al proyecto", source: "85be7d", state: machine}
+task.milestone_singular: {text: "Hito", source: "ee37d7", state: machine}
+task.link_existing: {text: "Vincular existente", source: "051df3", state: machine}
+task.note_file_chat_types: {text: "Notas, archivos, chats", source: "126b7d", state: machine}
+task.linked_permissions_unchanged: {text: "Los permisos de lo vinculado no cambian.", source: "4d738f", state: machine}
+task.link_selected: {text: "Vincular lo seleccionado", source: "a413fc", state: machine}
+task.author_today: {text: "{$text} · hoy", source: "296312", state: machine}
+task.author_may28: {text: "{$text} · 28 de mayo", source: "29435a", state: machine}
+task.size_author_mb: {text: "{$size} MB · {$text}", source: "a18af5", state: machine}
+task.size_author_kb: {text: "{$n} KB · {$text}", source: "e9ecf6", state: machine}
+task.project_chat: {text: "Chat del proyecto", source: "70d9ad", state: machine}
+task.forum_replies: {text: ".input {$n :integer}\n.match $n\none {{Foro · {$n} respuesta}}\nmany {{Foro · {$n} respuestas}}\n* {{Foro · {$n} respuestas}}", source: "7e9629", state: machine}
+task.member_with_tasks: {text: ".input {$n :integer}\n.match $n\none {{Miembro · {$n} tarea}}\nmany {{Miembro · {$n} tareas}}\n* {{Miembro · {$n} tareas}}", source: "193f24", state: machine}
+task.guest_only_this_project: {text: "Persona invitada · solo este proyecto", source: "570451", state: machine}
+task.invite_to_project: {text: "Invitar al proyecto", source: "d1cc98", state: machine}
+task.may_20: {text: "20 de mayo", source: "f7b63c", state: machine}
+task.progress_1_of_1_done: {text: "1 de 1 tarea · completada", source: "53db7b", state: machine}
+task.progress_1_of_3_tasks: {text: "1 de 3 tareas", source: "dccdad", state: machine}
+task.progress_0_of_4_tasks: {text: "0 de 4 tareas", source: "54ee4f", state: machine}
+task.create_milestone: {text: "Crear hito", source: "5abacc", state: machine}
+task.new_milestone: {text: "Nuevo hito", source: "a3d169", state: machine}
+task.project_status: {text: "Estado del proyecto", source: "a5fbbe", state: machine}
+task.at_risk: {text: "En riesgo", source: "b04189", state: machine}
+task.author_may18: {text: "{$text} · 18 de mayo", source: "15abc9", state: machine}
+task.author_may12: {text: "{$text} · 12 de mayo", source: "28103f", state: machine}
+task.update_status: {text: "Actualizar estado", source: "eae1f5", state: machine}
+task.behind: {text: "Retrasado", source: "8dd3ec", state: machine}
+task.whats_happening: {text: "Qué está pasando", source: "52dec6", state: machine}
+task.short_for_team: {text: "Resumen para el equipo", source: "a29b70", state: machine}
+task.june_1_14: {text: "1–14 de junio", source: "9d3d49", state: machine}
+task.june_1_3_name: {text: "1–3 de junio · {$text}", source: "33e5df", state: machine}
+task.june_1_2_you: {text: "1–2 de junio · Tú", source: "b0fca5", state: machine}
+task.june_3_5_waits_layout: {text: "3–5 de junio · espera el diseño", source: "e2092a", state: machine}
+task.june_6_10_unassigned: {text: "6–10 de junio · sin responsable", source: "82f377", state: machine}
+task.title_waits_for: {text: "«{$name}» espera a", source: "69052d", state: machine}
+task.save_dependencies: {text: "Guardar dependencias", source: "842cc5", state: machine}
+task.time_tracking: {text: "Registro de tiempo", source: "5a58ca", state: machine}
+task.this_week: {text: "Esta semana", source: "7b7288", state: machine}
+task.week_total_yours: {text: "6 h 20 min · tus 2 h 10 min", source: "8cc753", state: machine}
+task.you_duration_1h40: {text: "Tú · 1 h 40 min", source: "128be4", state: machine}
+task.name_duration_hours: {text: "{$text} · {$n} h", source: "72ee24", state: machine}
+task.name_duration_1h40: {text: "{$text} · 1 h 40 min", source: "f098bf", state: machine}
+task.start_timer: {text: "Iniciar temporizador", source: "4f207a", state: machine}
+task.add_time_manually: {text: "Añadir tiempo manualmente", source: "f80e83", state: machine}
+task.timer_running_only_you: {text: "Temporizador en marcha · solo tú", source: "57288f", state: machine}
+task.discard: {text: "Descartar", source: "36fff6", state: machine}
+task.fridays_2_of_4_answered: {text: "Viernes · 2 de 4 respondieron", source: "c1d8cc", state: machine}
+task.mondays_1_of_4: {text: "Lunes · 1 de 4", source: "5b5813", state: machine}
+task.create_question: {text: "Crear pregunta", source: "f5dc45", state: machine}
+task.new_question: {text: "Nueva pregunta", source: "10c979", state: machine}
+task.monthly: {text: "Mensualmente", source: "d31edb", state: machine}
+task.answers_visible_to_project_members: {text: "Las respuestas son visibles para las personas del proyecto.", source: "3f6229", state: machine}
+task.project_blocks: {text: "Bloques del proyecto", source: "a72325", state: machine}
+task.in_personal_lists: {text: "En listas personales", source: "030118", state: machine}
+task.save_as_template: {text: "Guardar como plantilla", source: "e43831", state: machine}
+task.delete_project: {text: "Eliminar proyecto", source: "af1456", state: machine}
+task.templates: {text: "Plantillas", source: "f25b70", state: machine}
+task.template_tasks_only: {text: "Solo tareas", source: "ee8cd9", state: machine}
+task.template_event: {text: "Evento", source: "ad8919", state: machine}
+task.template_event_blocks: {text: "Tareas, hitos, debates", source: "5ddcd0", state: machine}
+task.template_renovation: {text: "Renovación", source: "16f25e", state: machine}
+task.template_renovation_blocks: {text: "Tareas, archivos, registro de tiempo", source: "6bab0f", state: machine}
+task.your_template: {text: "Tu plantilla", source: "13ec5b", state: machine}
+task.template_copies_note: {text: "Una plantilla copia bloques, tareas e hitos, sin personas ni archivos.", source: "be1ef9", state: machine}
+task.create_from_template: {text: "Crear desde plantilla", source: "0d3544", state: machine}
+task.delete_own_template: {text: "Eliminar tu plantilla", source: "f426da", state: machine}
+task.project_archived_read_only: {text: "El proyecto está archivado. Solo lectura.", source: "20d1f6", state: machine}
+task.progress_1_of_5: {text: "1 de 5 listas", source: "4f7770", state: machine}
+task.delete_project_named: {text: "¿Eliminar «{$name}»?", source: "6ba5f1", state: machine}
+task.delete_project_consequences: {text: "Se eliminarán las tareas, los hitos y los informes. Las notas, los archivos y los chats se conservarán.", source: "e4ca33", state: machine}
+task.milestone_name: {text: "Nombre del hito", source: "e1f1cf", state: machine}
+task.june_4: {text: "4 de junio", source: "18bdb4", state: machine}
+task.two_dates_choose_one: {text: "Dos fechas de distintos dispositivos. Elige una y guarda.", source: "c8c9d8", state: machine}
+task.tasks_progress_1_of_3_upper: {text: "TAREAS · 1 DE 3", source: "c5d440", state: machine}
+task.delete_milestone: {text: "Eliminar hito", source: "b1701b", state: machine}
+task.tasks_will_remain: {text: "Las tareas se conservarán", source: "9b7f1c", state: machine}
+task.task_planning: {text: "Planificación de la tarea", source: "fe486a", state: machine}
+task.waiting_on: {text: "Espera a", source: "20e0b1", state: machine}
+task.task_milestone: {text: "Hito de la tarea", source: "7dc4f7", state: machine}
+task.no_milestone: {text: "Sin hito", source: "d9d215", state: machine}
+task.save_milestone: {text: "Guardar hito", source: "6b099a", state: machine}
+task.add_time: {text: "Añadir tiempo", source: "55a8a6", state: machine}
+task.duration: {text: "Duración", source: "137000", state: machine}
+task.duration_1h30: {text: "1 h 30 min", source: "3ee4c2", state: machine}
+task.comment: {text: "Comentario", source: "153d7a", state: machine}
+task.optional: {text: "Opcional", source: "0c6c41", state: machine}
+task.add_entry: {text: "Añadir registro", source: "8c6a8e", state: machine}
+task.time_entry: {text: "Registro de tiempo", source: "88d225", state: machine}
+task.offline_change_pending_sync: {text: "Sin conexión: el cambio espera sincronizarse.", source: "c2e454", state: machine}
+task.duration_1h40: {text: "1 h 40 min", source: "88b545", state: machine}
+task.may_30: {text: "30 de mayo", source: "f66be3", state: machine}
+task.delete_entry: {text: "Eliminar registro", source: "ccaf75", state: machine}
+task.your_answer: {text: "Tu respuesta", source: "3ae5ff", state: machine}
+task.answer_visible_editable: {text: "Las personas del proyecto ven la respuesta. Puedes corregirla.", source: "ec6369", state: machine}
+task.fridays: {text: "Viernes", source: "ef372b", state: machine}
+task.may_24: {text: "24 de mayo", source: "b3b1e9", state: machine}
+task.not_answered_yet: {text: "Aún no respondieron: {$text}.", source: "7b04dd", state: machine}
+task.disable_question: {text: "Desactivar pregunta", source: "067220", state: machine}
+task.answers_will_remain: {text: "Las respuestas se conservarán", source: "4af4e5", state: machine}
+task.template_name: {text: "Nombre de la plantilla", source: "954ab9", state: machine}
+task.blocks: {text: "Bloques", source: "54c45c", state: machine}
+task.template_does_not_copy: {text: "No se copian personas, archivos, fechas ni historial.", source: "d71a98", state: machine}
+task.save_template: {text: "Guardar plantilla", source: "0885fa", state: machine}
+task.unlink_from_project: {text: "Desvincular del proyecto", source: "9ae33f", state: machine}
+task.note_stays_in_notes: {text: "La nota permanecerá en «Notas».", source: "b0cf9d", state: machine}
+task.completed_june_14: {text: "Completado el 14 de junio", source: "9a643f", state: machine}
+task.completed_april_20: {text: "Completado el 20 de abril", source: "87b561", state: machine}
+task.milestone_explainer: {text: "Un hito marca una fecha importante y calcula el avance de sus tareas.", source: "b9480f", state: machine}
+task.add_due_dates_note: {text: "Añade fechas de vencimiento a las tareas para verlas en la cronología.", source: "5d870e", state: machine}
+task.open_tasks: {text: "Abrir tareas", source: "ef2960", state: machine}
+task.offline_changes_unsynced: {text: ".input {$n :integer}\n.match $n\none {{Sin conexión. {$n} cambio aún sin sincronizar.}}\nmany {{Sin conexión. {$n} cambios aún sin sincronizar.}}\n* {{Sin conexión. {$n} cambios aún sin sincronizar.}}", source: "4caf4d", state: machine}
+task.guest_view_only: {text: "Persona invitada · solo lectura", source: "bfd881", state: machine}
+task.you_see_only_this_project: {text: "Solo puedes ver este proyecto.", source: "c3ac8a", state: machine}
+task.retained_30_days: {text: "Se conserva durante 30 días", source: "1a1563", state: machine}
+task.deleted_june_2: {text: "Eliminada el 2 de junio", source: "cceda2", state: machine}
+task.cancelled: {text: "Canceladas", source: "a1bf92", state: machine}
+task.cancelled_june_1: {text: "Cancelada el 1 de junio", source: "dc9867", state: machine}
+task.return_to_work: {text: "Volver al trabajo", source: "394744", state: machine}
+task.projects_summary_12_june2: {text: "12 tareas · próxima el 2 de junio", source: "de2438", state: machine}
+task.give_access_to_project_members: {text: "Dar acceso a las personas del proyecto", source: "36969d", state: machine}
+task.habit_goal: {text: "Meta del hábito", source: "f2790b", state: machine}
+task.no_goal: {text: "Sin meta", source: "80766c", state: machine}
+task.once_a_day: {text: "1 vez al día", source: "a9afbb", state: machine}
+task.thirty_minutes_a_day: {text: "30 minutos al día", source: "191008", state: machine}
+task.external_action_states: {text: "Estados de acción externa", source: "0985b3", state: machine}
+task.action_done: {text: "Ejecutada", source: "04632d", state: machine}
+task.has_confirmation: {text: "Hay confirmación", source: "aea357", state: machine}
+task.can_retry: {text: "Se puede repetir", source: "b47b56", state: machine}
+task.unknown_if_succeeded: {text: "Se desconoce si funcionó", source: "674291", state: machine}
+task.we_do_not_retry: {text: "No lo repetimos por nuestra cuenta", source: "7f943b", state: machine}
+task.tomorrow_list_team: {text: "Mañana · {$text} · Equipo «{$name}»", source: "fdd439", state: machine}
+task.june_19_list_team: {text: "19 de junio · {$text} · Equipo «{$name}»", source: "c448db", state: machine}
+task.shown_in_smart_lists: {text: "En «Hoy», «7 días» y «Asignadas a mí»", source: "417bc1", state: machine}
+task.do_not_show: {text: "No mostrar", source: "f864aa", state: machine}
+task.tasks_only_visible_in_project: {text: "Las tareas solo se ven en el proyecto", source: "afe221", state: machine}
+task.meta_june_2_subtasks_2_4: {text: "{$text} · 2 de junio · 2/4 subtareas", source: "60cbe0", state: machine}
+task.dependency_not_added: {text: "Dependencia no añadida", source: "50a5cd", state: machine}
+task.two_time_entries: {text: "Dos registros de tiempo", source: "bb7714", state: machine}
+task.two_timers_explainer: {text: "Mientras los dispositivos estaban sin conexión, el temporizador se inició dos veces. El más antiguo se detuvo cuando empezó el más nuevo. Ambos registros se guardaron.", source: "130be3", state: machine}
+task.neutral_1: {text: "Persona responsable", source: "049e3c", state: machine}
+task.neutral_2: {text: "Persona responsable · Propiedad", source: "836814", state: machine}
+task.neutral_3: {text: "Depende de: «{$name}»", source: "caa08d", state: machine}
+task.neutral_4: {text: "«Impresión de carteles» ya depende de «{$name}»: no es posible la dependencia inversa.", source: "a17ce5", state: machine}

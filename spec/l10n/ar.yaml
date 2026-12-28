@@ -2191,3 +2191,698 @@ note.file_added: {text: "إضافة {$file} · {$text}", source: "de0552", state
 note.current_accepted: {text: "قبول الحالية · {$text}", source: "60db81", state: machine}
 note.change_by_restore: {text: "تعديل من {$text}. تُنشئ الاستعادة إصدارًا جديدًا ويبقى الحالي في السجل.", source: "b9feb2", state: machine}
 note.note_in_folder: {text: "ملاحظة · مجلد «{$name}»", source: "b0f038", state: machine}
+spc.new_space: {text: "مساحة جديدة", source: "89f3d5", state: machine}
+spc.enable_apps: {text: "تفعيل التطبيقات", source: "04ff7f", state: machine}
+spc.requires_chats_notes: {text: "يتطلب الدردشات والملاحظات", source: "95528b", state: machine}
+spc.depends_on_projects: {text: "يعتمد على المشاريع", source: "e3115d", state: machine}
+spc.create_space: {text: "إنشاء مساحة", source: "53c7ff", state: machine}
+spc.separate_space: {text: "مساحة منفصلة", source: "f083ed", state: machine}
+spc.suggested_by_app: {text: "يوفّره تطبيق «{$name}»", source: "f59420", state: machine}
+spc.dependency: {text: "اعتماد", source: "ce311a", state: machine}
+spc.members_invitations_pending: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} عضو · دعوة واحدة معلّقة}}\none {{عضو واحد · دعوة واحدة معلّقة}}\ntwo {{عضوان · دعوة واحدة معلّقة}}\nfew {{{$n} أعضاء · دعوة واحدة معلّقة}}\nmany {{{$n} عضوًا · دعوة واحدة معلّقة}}\n* {{{$n} عضو · دعوة واحدة معلّقة}}", source: "13d544", state: machine}
+spc.members_upper: {text: "الأعضاء", source: "af6f41", state: machine}
+spc.guest_project_viewer: {text: "ضيف · مشروع «{$name}» فقط · مشاهد", source: "dc7975", state: machine}
+spc.invitations_upper: {text: "الدعوات", source: "22c3f8", state: machine}
+spc.invitation_pending_days: {text: ".input {$n :integer}\n.match $n\nzero {{معلّقة · لم يتبقَّ أي يوم}}\none {{معلّقة · بقي يوم واحد}}\ntwo {{معلّقة · بقي يومان}}\nfew {{معلّقة · بقيت {$n} أيام}}\nmany {{معلّقة · بقي {$n} يومًا}}\n* {{معلّقة · بقي {$n} يوم}}", source: "7b864c", state: machine}
+spc.services_upper: {text: "الخدمات", source: "72318c", state: machine}
+spc.service_explicit_only: {text: "خدمة · قدرات صريحة فقط", source: "764af7", state: machine}
+spc.invite: {text: "دعوة", source: "b13660", state: machine}
+spc.space_named: {text: "مساحة «{$name}»", source: "06e608", state: machine}
+spc.my_profile_in_space: {text: "ملفي الشخصي في المساحة", source: "c18a2e", state: machine}
+spc.space_relays: {text: "مُرَحِّلات المساحة", source: "3e2186", state: machine}
+spc.space_settings: {text: "إعدادات المساحة", source: "8e946c", state: machine}
+spc.leave_space: {text: "مغادرة المساحة", source: "ffdd26", state: machine}
+spc.relays_count: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} مُرَحِّل}}\none {{مُرَحِّل واحد}}\ntwo {{مُرَحِّلان}}\nfew {{{$n} مُرَحِّلات}}\nmany {{{$n} مُرَحِّلًا}}\n* {{{$n} مُرَحِّل}}", source: "9c2332", state: machine}
+spc.services: {text: "الخدمات", source: "5cbd58", state: machine}
+spc.company_services_count: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} خدمة للشركة}}\none {{خدمة واحدة للشركة}}\ntwo {{خدمتان للشركة}}\nfew {{{$n} خدمات للشركة}}\nmany {{{$n} خدمة للشركة}}\n* {{{$n} خدمة للشركة}}", source: "bcf188", state: machine}
+spc.route: {text: "المسار", source: "499952", state: machine}
+spc.direct_or_relay: {text: "مباشرةً أو عبر المُرَحِّل", source: "748b37", state: machine}
+spc.data_copies: {text: "نسخ البيانات", source: "56c0b3", state: machine}
+spc.copies_allowed: {text: "مسموحة", source: "77c7b4", state: machine}
+spc.copies_forbidden: {text: "ممنوعة", source: "3dab5f", state: machine}
+spc.apps_chats_notes_projects: {text: "الدردشات والملاحظات والمشاريع", source: "2f1df6", state: machine}
+spc.default_for_members: {text: "افتراضي للأعضاء", source: "d99a9a", state: machine}
+spc.delete_space: {text: "حذف المساحة", source: "6dac23", state: machine}
+spc.transfer_ownership_first: {text: "نقل الملكية أولًا", source: "f32679", state: machine}
+spc.access_closes_all_devices: {text: "سيُغلق الوصول على جميع أجهزتك. يمكن العودة بدعوة جديدة.", source: "f05d8c", state: machine}
+spc.delete_space_named_question: {text: "حذف «{$name}»؟", source: "6ba5f1", state: machine}
+spc.in_30_days: {text: "بعد 30 يومًا", source: "669b2e", state: machine}
+spc.until_then_read_export: {text: "حتى ذلك الحين، القراءة والتصدير فقط", source: "db28c8", state: machine}
+spc.close_now: {text: "الإغلاق الآن", source: "6cc37f", state: machine}
+spc.restorable_30_days: {text: "يمكن استعادته لمدة 30 يومًا", source: "ff35c6", state: machine}
+spc.without_restore: {text: "بلا استعادة", source: "aa4aaa", state: machine}
+spc.offline_copies_exports_not_revocable: {text: "لا يمكن سحب النسخ على الأجهزة غير المتصلة والملفات المصدَّرة.", source: "233f4b", state: machine}
+spc.check_access: {text: "التحقق من الوصول", source: "0ee0ff", state: machine}
+spc.what_name_gets_after_accepting: {text: "ما سيصبح متاحًا لـ{$text} بعد القبول", source: "71af23", state: machine}
+spc.existing_vida_profile: {text: "ملف VIDA الشخصي الموجود", source: "3e825f", state: machine}
+spc.membership: {text: "العضوية", source: "53bc96", state: machine}
+spc.whole_space_named: {text: "المساحة «{$name}» بأكملها", source: "f5df0a", state: machine}
+spc.can_do: {text: "يمكن", source: "88e288", state: machine}
+spc.member_can_desc: {text: "تحديث المهام الخاصة والكتابة في الدردشات المتاحة", source: "9f1f6c", state: machine}
+spc.cannot_do: {text: "لا يمكن", source: "54b31d", state: machine}
+spc.member_cannot_desc: {text: "تعديل محتوى الآخرين غير المُسنَد أو الأدوار", source: "392e50", state: machine}
+spc.invite_one_time_7_days: {text: "لمرة واحدة، صالحة لمدة 7 أيام. يمكن سحبها قبل القبول.", source: "1ba7cc", state: machine}
+spc.join: {text: "الانضمام", source: "e0d731", state: machine}
+spc.space_invitation: {text: "دعوة إلى المساحة", source: "80b177", state: machine}
+spc.paste_invitation: {text: "لصق الدعوة", source: "2b4677", state: machine}
+spc.joining_named: {text: "جارٍ انضمام «{$name}».", source: "6d5fb9", state: machine}
+spc.invited_by: {text: "دعوة من {$text}", source: "16805f", state: machine}
+spc.joining_as: {text: "ستنضم بصفة", source: "f9c6d2", state: machine}
+spc.member_whole_space: {text: "عضو · المساحة كاملة", source: "ff2333", state: machine}
+spc.you_can_do: {text: "بإمكانك", source: "268916", state: machine}
+spc.member_can_write_tasks: {text: "الكتابة في الدردشات المتاحة وإدارة المهام الخاصة", source: "aa440a", state: machine}
+spc.you_cannot_do: {text: "لا يمكنك", source: "f1b587", state: machine}
+spc.member_cannot_manage: {text: "إدارة الأعضاء والأدوار", source: "84bd2e", state: machine}
+spc.members_see_profile_name: {text: "سيرى الأعضاء اسم ملفك الشخصي.", source: "1159a6", state: machine}
+spc.almost_ready: {text: "على وشك الانتهاء", source: "4ce934", state: machine}
+spc.inviter_device_offline: {text: "جهاز من أرسل الدعوة ليس متصلًا بعد", source: "9d8ee7", state: machine}
+spc.cancel_request: {text: "إلغاء الطلب", source: "84837a", state: machine}
+spc.you_are_in_space: {text: "أنت في المساحة", source: "fd1aaa", state: machine}
+spc.joined: {text: "تم الانضمام", source: "43a1c6", state: machine}
+spc.invitation_invalid: {text: "الدعوة غير صالحة", source: "df0090", state: machine}
+spc.join_failed: {text: "لم يتم الانضمام", source: "d3787c", state: machine}
+spc.invitation_expired_revoked_used: {text: "انتهت صلاحيتها أو سُحبت أو استُخدمت بالفعل. لم يتغير شيء.", source: "161ebe", state: machine}
+spc.try_another_invitation: {text: "تجربة دعوة أخرى", source: "114587", state: machine}
+spc.removal_closes_access: {text: "الإزالة تغلق الوصول إلى المساحة كاملة. لا يمكن سحب النسخ على الأجهزة غير المتصلة والملفات المصدَّرة.", source: "e47759", state: machine}
+spc.remove_from_space: {text: "إزالة من المساحة", source: "ed82a4", state: machine}
+spc.action_unavailable: {text: "الإجراء غير متاح", source: "fd697e", state: machine}
+spc.space_rule_wins: {text: "قاعدة المساحة لها الأولوية", source: "8f7e1d", state: machine}
+spc.ban_deleting_files: {text: "حظر: حذف الملفات", source: "e1bd24", state: machine}
+spc.this_file: {text: "هذا الملف", source: "66d8ea", state: machine}
+spc.edit_permission_not_override: {text: "إذن التعديل لا يلغي الحظر", source: "2a28ee", state: machine}
+spc.space_needs_owner: {text: "لا يمكن أن تبقى المساحة بلا مالك", source: "9503b7", state: machine}
+spc.space_relays_upper: {text: "مُرَحِّلات المساحة", source: "639ef1", state: machine}
+spc.what_goes_through_relays: {text: "ما يمر عبر المُرَحِّلات", source: "b6d292", state: machine}
+spc.all_space_apps: {text: "جميع تطبيقات المساحة", source: "55bac0", state: machine}
+spc.last_relay: {text: "آخر مُرَحِّل", source: "df8cca", state: machine}
+spc.only_relay_in_use: {text: "تستخدم المساحة هذا المُرَحِّل وحده. يلزم إضافة غيره أولًا.", source: "b4998c", state: machine}
+spc.revoke_invitation: {text: "سحب الدعوة", source: "aa0129", state: machine}
+spc.invitation_expires_days: {text: ".input {$n :integer}\n.match $n\nzero {{تنتهي خلال {$n} يوم. لا يشمل السحب من انضم بالفعل.}}\none {{تنتهي خلال يوم واحد. لا يشمل السحب من انضم بالفعل.}}\ntwo {{تنتهي خلال يومين. لا يشمل السحب من انضم بالفعل.}}\nfew {{تنتهي خلال {$n} أيام. لا يشمل السحب من انضم بالفعل.}}\nmany {{تنتهي خلال {$n} يومًا. لا يشمل السحب من انضم بالفعل.}}\n* {{تنتهي خلال {$n} يوم. لا يشمل السحب من انضم بالفعل.}}", source: "a2fbb4", state: machine}
+spc.members_expired_invitation: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} عضو · دعوة واحدة منتهية}}\none {{عضو واحد · دعوة واحدة منتهية}}\ntwo {{عضوان · دعوة واحدة منتهية}}\nfew {{{$n} أعضاء · دعوة واحدة منتهية}}\nmany {{{$n} عضوًا · دعوة واحدة منتهية}}\n* {{{$n} عضو · دعوة واحدة منتهية}}", source: "732b30", state: machine}
+spc.invitation_expired_send_new: {text: "منتهية · إرسال دعوة جديدة", source: "606df7", state: machine}
+spc.delete_named_forever_question: {text: "حذف «{$name}» نهائيًا؟", source: "4e6100", state: machine}
+spc.space_cannot_be_restored: {text: "لن يمكن استعادة المساحة وبياناتها.", source: "7afb13", state: machine}
+spc.space_deleted_july8: {text: "ستُحذف المساحة في 8 يوليو. حتى ذلك الحين، القراءة والتصدير فقط.", source: "1619c8", state: machine}
+spc.restore_space: {text: "استعادة المساحة", source: "c33b9d", state: machine}
+spc.export_data: {text: "تصدير البيانات", source: "deadb4", state: machine}
+spc.team_named: {text: "فريق «{$name}»", source: "ce4d6c", state: machine}
+spc.member_deletes_space_july8: {text: "سيتم حذف المساحة في 8 يوليو بواسطة {$text}. يلزم حفظ ما تحتاجه قبل ذلك.", source: "b71082", state: machine}
+spc.export_available: {text: "تصدير المتاح", source: "7e56f0", state: machine}
+spc.space_closed_until_july8: {text: "المساحة مغلقة للجميع. يمكن استعادتها حتى 8 يوليو.", source: "7c5f25", state: machine}
+spc.go_to_personal_space: {text: "الانتقال إلى المساحة الشخصية", source: "09687d", state: machine}
+spc.work_profile_label: {text: "العمل · {$text}", source: "426d63", state: machine}
+spc.company_revoked_access: {text: "أنهت الشركة وصولك. أُزيلت بيانات العمل من هذا الجهاز.", source: "7fd259", state: machine}
+spc.personal_accounts_unchanged: {text: "لم تتغير الحسابات والمساحات الشخصية. للعودة، يلزم طلب دعوة جديدة.", source: "27991f", state: machine}
+spc.remove_work_account: {text: "إزالة حساب العمل", source: "fff3f8", state: machine}
+spc.space_route: {text: "مسار المساحة", source: "403911", state: machine}
+spc.fastest_available_path: {text: "أسرع مسار متاح", source: "65faf5", state: machine}
+spc.only_through_space_servers: {text: "فقط عبر خوادم المساحة", source: "025c70", state: machine}
+spc.no_direct_or_foreign_relays: {text: "بلا اتصالات مباشرة أو مُرَحِّلات خارجية", source: "a4b4bf", state: machine}
+spc.devices_with_access: {text: "الأجهزة التي لديها وصول", source: "1d324b", state: machine}
+spc.devices_count: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} جهاز}}\none {{جهاز واحد}}\ntwo {{جهازان}}\nfew {{{$n} أجهزة}}\nmany {{{$n} جهازًا}}\n* {{{$n} جهاز}}", source: "51fbdb", state: machine}
+spc.only_space_servers_short: {text: "خوادم المساحة فقط", source: "1fcec8", state: machine}
+spc.server_allows_members_devices_only: {text: "لا يسمح الخادم إلا بأجهزة الأعضاء. المساحة الشخصية تعمل كما كانت.", source: "8da536", state: machine}
+spc.work_through_server: {text: "العمل عبر الخادم", source: "263894", state: machine}
+spc.more_about_server: {text: "مزيد من المعلومات عن الخادم", source: "05be1f", state: machine}
+spc.online_now: {text: "متصل الآن", source: "c93011", state: machine}
+spc.yesterday: {text: "أمس", source: "da2483", state: machine}
+spc.hours_ago: {text: ".input {$n :integer}\n.match $n\nzero {{قبل {$n} ساعة}}\none {{قبل ساعة واحدة}}\ntwo {{قبل ساعتين}}\nfew {{قبل {$n} ساعات}}\nmany {{قبل {$n} ساعة}}\n* {{قبل {$n} ساعة}}", source: "d25c94", state: machine}
+spc.revoke_device: {text: "سحب الجهاز", source: "66468c", state: machine}
+spc.space_server_unavailable: {text: "خادم المساحة غير متاح", source: "7df6c4", state: machine}
+spc.server_unavailable: {text: "الخادم غير متاح", source: "533de4", state: machine}
+spc.changes_stay_on_device: {text: "تبقى التغييرات على الجهاز", source: "a0fc2d", state: machine}
+spc.no_connection_to_space_server: {text: "لا اتصال بخادم المساحة. لا يمكن الإرسال مباشرةً.", source: "e25369", state: machine}
+spc.waiting_to_send: {text: "بانتظار الإرسال", source: "85d9d9", state: machine}
+spc.changes_saved_on_device: {text: ".input {$n :integer}\n.match $n\nzero {{حُفظ {$n} تغيير على الجهاز}}\none {{حُفظ تغيير واحد على الجهاز}}\ntwo {{حُفظ تغييران على الجهاز}}\nfew {{حُفظت {$n} تغييرات على الجهاز}}\nmany {{حُفظ {$n} تغييرًا على الجهاز}}\n* {{حُفظ {$n} تغيير على الجهاز}}", source: "ead004", state: machine}
+spc.space_services: {text: "خدمات المساحة", source: "ca81b8", state: machine}
+spc.site_working: {text: "موقع · يعمل", source: "be8dbe", state: machine}
+spc.port_working: {text: "منفذ · يعمل", source: "cb135f", state: machine}
+spc.port_unavailable: {text: "منفذ · غير متاح", source: "7dd95c", state: machine}
+spc.add_service: {text: "إضافة خدمة", source: "52fe03", state: machine}
+spc.new_service: {text: "خدمة جديدة", source: "a44405", state: machine}
+spc.company_network_address: {text: "العنوان في شبكة الشركة", source: "e5c8c5", state: machine}
+spc.opens_in_vida: {text: "يُفتح في VIDA", source: "158314", state: machine}
+spc.port: {text: "المنفذ", source: "fe0351", state: machine}
+spc.for_other_apps_on_device: {text: "للتطبيقات الأخرى على الجهاز", source: "f9ff0d", state: machine}
+spc.selected_roles_admin_manager: {text: "الأدوار المحددة · المشرف، المدير", source: "58208a", state: machine}
+spc.publish_service: {text: "نشر الخدمة", source: "533c50", state: machine}
+spc.except_guests: {text: "باستثناء الضيوف", source: "f777bc", state: machine}
+spc.selected_roles: {text: "الأدوار المحددة", source: "718900", state: machine}
+spc.admin_manager_roles: {text: "المشرف، المدير", source: "a4d55c", state: machine}
+spc.selected_people: {text: "الأشخاص المحددون", source: "49a953", state: machine}
+spc.via_company_node: {text: "عبر عقدة الشركة", source: "19b0ee", state: machine}
+spc.open_site: {text: "فتح الموقع", source: "fd0f0a", state: machine}
+spc.remove_service: {text: "إزالة الخدمة", source: "ed3ce9", state: machine}
+spc.address_for_apps_on_this_device: {text: "العنوان لتطبيقات هذا الجهاز", source: "b51a63", state: machine}
+spc.connect_port: {text: "ربط المنفذ", source: "6a01a3", state: machine}
+spc.connection_active_while_vida_open: {text: "يبقى الاتصال فعّالًا ما دام VIDA مفتوحًا.", source: "a091ab", state: machine}
+spc.service_unavailable: {text: "الخدمة غير متاحة", source: "b87cef", state: machine}
+spc.try_later: {text: "يلزم المحاولة لاحقًا", source: "20e91f", state: machine}
+spc.company_node_unavailable: {text: "عقدة الشركة غير متاحة. يلزم المحاولة لاحقًا.", source: "41fd2a", state: machine}
+spc.last_worked: {text: "آخر مرة عمل", source: "111600", state: machine}
+spc.space_data_copies: {text: "نسخ بيانات المساحة", source: "1ed0b6", state: machine}
+spc.members_copy_to_own_storage: {text: "ينسخ الأعضاء إلى مساحاتهم الخاصة", source: "647011", state: machine}
+spc.space_data_not_in_copies: {text: "بيانات المساحة غير مضمنة في النسخ", source: "b9300c", state: machine}
+spc.community_public_meta: {text: "عام · {$n} · {$text}", source: "d3cf9d", state: machine}
+spc.new_topics_count: {text: ".input {$n :integer}\n.match $n\nzero {{لا جديد · مواضيع}}\none {{جديد واحد · مواضيع}}\ntwo {{جديدان · مواضيع}}\nfew {{{$n} جدد · مواضيع}}\nmany {{{$n} جديدًا · مواضيع}}\n* {{{$n} جديد · مواضيع}}", source: "0bdd60", state: machine}
+spc.voice_inside_count: {text: "صوت · {$n} بالداخل", source: "aba825", state: machine}
+spc.access_open: {text: "مفتوح", source: "cf9b77", state: machine}
+spc.for_members: {text: "للأعضاء", source: "d02009", state: machine}
+spc.community_description_public_note: {text: "{$text}. كل ما يُنشر هنا يراه الجميع.", source: "612a84", state: machine}
+spc.open_without_joining_upper: {text: "مفتوح دون انضمام", source: "2af485", state: machine}
+spc.channel_named: {text: "قناة «{$name}»", source: "517fbb", state: machine}
+spc.can_subscribe_separately: {text: "يمكن الاشتراك به منفصلًا", source: "113dec", state: machine}
+spc.can_join_separately: {text: "يمكن الانضمام إليه منفصلًا", source: "83705d", state: machine}
+spc.read_only: {text: "قراءة فقط", source: "9b19a5", state: machine}
+spc.your_main_profile: {text: "ملفك الشخصي الأساسي", source: "294ea1", state: machine}
+spc.separate_profile: {text: "ملف شخصي منفصل", source: "bc81e4", state: machine}
+spc.accept_community_rules: {text: "أوافق على قواعد المجتمع", source: "e75692", state: machine}
+spc.members_see_chosen_name: {text: "يرى الأعضاء الاسم المختار.", source: "ada70b", state: machine}
+spc.subscribe_to_this_only: {text: "الاشتراك بهذا فقط", source: "875290", state: machine}
+spc.community_voice_count: {text: "{$text} · {$n} من 8", source: "f8474e", state: machine}
+spc.speaking: {text: "قيد الحديث", source: "a771fe", state: machine}
+spc.microphone_off: {text: "الميكروفون مغلق", source: "ef195c", state: machine}
+spc.turn_on_microphone: {text: "تشغيل الميكروفون", source: "59b653", state: machine}
+spc.minimize_room: {text: "تصغير الغرفة", source: "72d444", state: machine}
+spc.leave_room: {text: "مغادرة الغرفة", source: "451c54", state: machine}
+spc.you_are_in_room: {text: "أنت في الغرفة «{$name}»", source: "f0b07c", state: machine}
+spc.participants_mic_off: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} مشارك · الميكروفون مغلق}}\none {{مشارك واحد · الميكروفون مغلق}}\ntwo {{مشاركان · الميكروفون مغلق}}\nfew {{{$n} مشاركين · الميكروفون مغلق}}\nmany {{{$n} مشاركًا · الميكروفون مغلق}}\n* {{{$n} مشارك · الميكروفون مغلق}}", source: "e34001", state: machine}
+spc.community_structure: {text: "هيكل المجتمع", source: "3e1ee8", state: machine}
+spc.team_upper: {text: "الفريق", source: "74cccf", state: machine}
+spc.moderation: {text: "الإشراف", source: "28f3eb", state: machine}
+spc.add_part: {text: "إضافة جزء", source: "57b3b6", state: machine}
+spc.add_category: {text: "إضافة فئة", source: "d169b7", state: machine}
+spc.notifications_mentions_only: {text: "الإشعارات: الإشارات فقط", source: "4a9276", state: machine}
+spc.share_community: {text: "مشاركة المجتمع", source: "97324d", state: machine}
+spc.community_rules: {text: "قواعد المجتمع", source: "2f8591", state: machine}
+spc.leave_community: {text: "مغادرة المجتمع", source: "271bf4", state: machine}
+spc.community_management: {text: "إدارة المجتمع", source: "4cb9e3", state: machine}
+spc.respect_members: {text: "احترام الأعضاء", source: "b54b48", state: machine}
+spc.no_insults_or_harassment: {text: "بلا إهانات أو تنمّر", source: "ca10f3", state: machine}
+spc.no_spam: {text: "بلا رسائل مزعجة", source: "bf472b", state: machine}
+spc.ads_with_moderator_permission: {text: "الإعلانات بإذن فريق الإشراف فقط", source: "bea503", state: machine}
+spc.no_personal_data: {text: "عدم نشر البيانات الشخصية", source: "74a032", state: machine}
+spc.everything_visible_to_all: {text: "كل شيء هنا مرئي للجميع", source: "1b71e1", state: machine}
+spc.all_messages: {text: "جميع الرسائل", source: "29207d", state: machine}
+spc.mentions_only: {text: "الإشارات فقط", source: "1dbdcf", state: machine}
+spc.new_community: {text: "مجتمع جديد", source: "231b22", state: machine}
+spc.interests: {text: "الاهتمامات", source: "3fc547", state: machine}
+spc.preset_announcements_chat_forum: {text: "إعلانات ودردشة ومنتدى", source: "dd1f97", state: machine}
+spc.preset_development: {text: "التطوير", source: "4c17aa", state: machine}
+spc.preset_chat_forum_wiki_tasks: {text: "دردشة ومنتدى وويكي ومهام", source: "688d98", state: machine}
+spc.preset_news: {text: "الأخبار", source: "34c808", state: machine}
+spc.preset_channel_and_discussion: {text: "قناة ونقاش", source: "78b278", state: machine}
+spc.preset_empty: {text: "فارغ", source: "3159fe", state: machine}
+spc.community_node: {text: "عقدة المجتمع", source: "cd1017", state: machine}
+spc.everything_published_here_visible: {text: "سيكون كل ما يُنشر هنا مرئيًا للجميع.", source: "f1977e", state: machine}
+spc.structure: {text: "الهيكل", source: "9482c5", state: machine}
+spc.categories_parts_count: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} فئة · 8 أجزاء}}\none {{فئة واحدة · 8 أجزاء}}\ntwo {{فئتان · 8 أجزاء}}\nfew {{{$n} فئات · 8 أجزاء}}\nmany {{{$n} فئة · 8 أجزاء}}\n* {{{$n} فئة · 8 أجزاء}}", source: "0b6453", state: machine}
+spc.joining: {text: "الانضمام", source: "0bffd1", state: machine}
+spc.joining_open: {text: "مفتوح", source: "cf9b77", state: machine}
+spc.reports_count: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} إبلاغ}}\none {{إبلاغ واحد}}\ntwo {{إبلاغان}}\nfew {{{$n} إبلاغات}}\nmany {{{$n} إبلاغًا}}\n* {{{$n} إبلاغ}}", source: "3e7372", state: machine}
+spc.delete_community: {text: "حذف المجتمع", source: "fe8ef8", state: machine}
+spc.joining_and_rules: {text: "الانضمام والقواعد", source: "ffdb90", state: machine}
+spc.anyone_can_join: {text: "يمكن لأي شخص الانضمام", source: "6bfd44", state: machine}
+spc.by_request: {text: "بناءً على طلب", source: "8a7ffb", state: machine}
+spc.moderator_approves: {text: "يوافق فريق الإشراف", source: "4c8aad", state: machine}
+spc.by_invitation: {text: "بدعوة", source: "fc5f0b", state: machine}
+spc.link_only: {text: "عبر الرابط فقط", source: "265bac", state: machine}
+spc.subscribe_parts_without_joining: {text: "الاشتراك في الأجزاء دون انضمام", source: "2f30ef", state: machine}
+spc.newcomer_restrictions: {text: "قيود على الأعضاء الجدد", source: "5d7920", state: machine}
+spc.no_links_first_24_hours: {text: "بلا روابط خلال أول 24 ساعة", source: "ab5ecf", state: machine}
+spc.rules: {text: "القواعد", source: "bb11a8", state: machine}
+spc.rules_summary: {text: "احترام وبلا رسائل مزعجة", source: "0780a1", state: machine}
+spc.save_joining: {text: "حفظ الانضمام", source: "90c993", state: machine}
+spc.category: {text: "الفئة", source: "a3c686", state: machine}
+spc.preset_communication: {text: "التواصل", source: "ade0d5", state: machine}
+spc.who_can_see_upper: {text: "من يرى", source: "2ae2cc", state: machine}
+spc.including_without_joining: {text: "بمن فيهم دون انضمام", source: "76eb4e", state: machine}
+spc.save_category: {text: "حفظ الفئة", source: "ddc647", state: machine}
+spc.delete_category: {text: "حذف الفئة", source: "a82b0f", state: machine}
+spc.same_as_category: {text: "مثل الفئة", source: "10fd1b", state: machine}
+spc.separate_subscription: {text: "اشتراك منفصل", source: "ef8b0d", state: machine}
+spc.without_joining_community: {text: "دون الانضمام إلى المجتمع", source: "6ae240", state: machine}
+spc.save_part: {text: "حفظ الجزء", source: "76de76", state: machine}
+spc.delete_part: {text: "حذف الجزء", source: "35cf18", state: machine}
+spc.part_chat: {text: "الدردشة", source: "2ced57", state: machine}
+spc.part_voice_room: {text: "غرفة صوتية", source: "ff88ff", state: machine}
+spc.part_wiki: {text: "الويكي", source: "4f983a", state: machine}
+spc.new_category: {text: "فئة جديدة", source: "f41ff0", state: machine}
+spc.category_name: {text: "اسم الفئة", source: "ed3dc4", state: machine}
+spc.create_category: {text: "إنشاء فئة", source: "61495a", state: machine}
+spc.new_reports_short: {text: ".input {$n :integer}\n.match $n\nzero {{لا إبلاغات جديدة}}\none {{إبلاغ جديد}}\ntwo {{إبلاغان جديدان}}\nfew {{{$n} إبلاغات جديدة}}\nmany {{{$n} إبلاغًا جديدًا}}\n* {{{$n} إبلاغ جديد}}", source: "012c79", state: machine}
+spc.join_requests: {text: "طلبات الانضمام", source: "ed8709", state: machine}
+spc.action_log: {text: "سجل الإجراءات", source: "60eac2", state: machine}
+spc.report_author_channel: {text: "{$text} · #عام", source: "79c576", state: machine}
+spc.reason_spam: {text: "السبب: رسائل مزعجة", source: "528f6a", state: machine}
+spc.restrict_member: {text: "تقييد العضو", source: "c3033e", state: machine}
+spc.no_message: {text: "بلا رسالة", source: "157281", state: machine}
+spc.approve_request: {text: "الموافقة على الطلب", source: "3bb254", state: machine}
+spc.request_sent: {text: "أُرسل الطلب", source: "168996", state: machine}
+spc.open_parts_available: {text: "الأجزاء المفتوحة متاحة بالفعل", source: "0b33d1", state: machine}
+spc.view_open_parts: {text: "عرض الأجزاء المفتوحة", source: "d4fd40", state: machine}
+spc.node_unavailable: {text: "العقدة غير متاحة", source: "1ef829", state: machine}
+spc.only_downloaded_visible: {text: "لا يظهر إلا ما تم تنزيله", source: "075b38", state: machine}
+spc.community_node_unavailable_msg: {text: "عقدة المجتمع غير متاحة. لا يظهر إلا ما تم تنزيله.", source: "9a4938", state: machine}
+spc.last_updated: {text: "آخر تحديث", source: "583c9e", state: machine}
+spc.view_saved: {text: "عرض المحفوظ", source: "4a0ca4", state: machine}
+spc.you_have_member_role: {text: "دورك «عضو»", source: "e67035", state: machine}
+spc.back_to_community: {text: "العودة إلى المجتمع", source: "4f1597", state: machine}
+spc.blocked_title_count: {text: "{$text} · {$n} · النقر لإلغاء الحظر", source: "15d78d", state: machine}
+spc.blocked_yesterday_spam: {text: "حظر أمس · رسائل مزعجة", source: "c10866", state: machine}
+spc.blocked_june2_abuse: {text: "2 يونيو · إساءة", source: "33a450", state: machine}
+spc.blocked_may28_ads: {text: "28 مايو · إعلانات", source: "22c188", state: machine}
+spc.blocked_may20_spam: {text: "20 مايو · رسائل مزعجة", source: "734934", state: machine}
+spc.blocked_may11_abuse: {text: "11 مايو · إساءة", source: "d1ce9e", state: machine}
+spc.community_moderators_only: {text: "{$text} · لفريق الإشراف فقط", source: "d6ba8d", state: machine}
+spc.log_today_reason_spam: {text: "اليوم، {$time} · السبب: رسائل مزعجة", source: "9cce84", state: machine}
+spc.may28: {text: "28 مايو", source: "3aff41", state: machine}
+spc.access_scope: {text: "نطاق الوصول", source: "e0dfba", state: machine}
+spc.admin_scope_whole_space: {text: "يسري دور المشرف على المساحة كاملة فقط.", source: "bc7e32", state: machine}
+spc.role_manager: {text: "المدير", source: "babe30", state: machine}
+spc.role_in_invitation: {text: "الدور في الدعوة", source: "49a2a7", state: machine}
+spc.manager_role_desc: {text: "الأشخاص والأدوار والتطبيقات؛ لا يدير المالكين", source: "cc99ac", state: machine}
+spc.manager_role_desc2: {text: "المشاريع والعمليات والإشراف؛ بلا أدوار", source: "588d74", state: machine}
+spc.member_role_desc: {text: "إنشاء المحتوى الخاص وتعديله والكتابة في الدردشات", source: "090dd5", state: machine}
+spc.commenter_role_desc: {text: "القراءة والتعليق والتفاعل والكتابة في الدردشات", source: "e453d5", state: machine}
+spc.viewer_role_desc: {text: "القراءة فقط", source: "d75786", state: machine}
+spc.admin_can: {text: "إدارة الأشخاص والأدوار والتطبيقات في المساحة", source: "93faed", state: machine}
+spc.admin_cannot: {text: "حذف المالكين أو خفض أدوارهم", source: "fbc0cd", state: machine}
+spc.manager_can: {text: "إدارة المشاريع والعمليات والإشراف", source: "f8ec4f", state: machine}
+spc.manager_cannot: {text: "إدارة أمان المساحة والأدوار", source: "21c125", state: machine}
+spc.commenter_can: {text: "القراءة والتعليق والتفاعل والكتابة في الدردشات المتاحة", source: "cd0731", state: machine}
+spc.commenter_cannot: {text: "إنشاء المحتوى أو تعديله", source: "630229", state: machine}
+spc.viewer_can: {text: "قراءة الدردشات والملاحظات والمهام المتاحة", source: "c27d97", state: machine}
+spc.viewer_cannot: {text: "الكتابة والتعليق والتعديل", source: "0ce2ce", state: machine}
+spc.team_owner_offline: {text: "فريق «{$name}» · المالك غير متصل", source: "f1ced3", state: machine}
+spc.awaiting_owner_confirmation: {text: "بانتظار تأكيد المالك", source: "ce11a0", state: machine}
+spc.rejected_rights_changed: {text: "تم الرفض: تغيّرت الصلاحيات", source: "ddddf9", state: machine}
+spc.shared_spaces: {text: "المساحات المشتركة", source: "ab5ee6", state: machine}
+spc.temporarily_closed: {text: "مغلقة مؤقتًا", source: "d491c0", state: machine}
+spc.device_clock_earlier: {text: "وقت الجهاز أسبق مما كان. يلزم الاتصال للتحقق من الوصول. المساحة الشخصية تعمل.", source: "495b9f", state: machine}
+spc.my_drafts: {text: "مسوداتي", source: "3b2994", state: machine}
+spc.connection_states: {text: "حالات الاتصال", source: "a9e90b", state: machine}
+spc.no_network_on_device: {text: "لا شبكة على الجهاز", source: "890e3e", state: machine}
+spc.relay_or_server_not_responding: {text: "المُرَحِّل أو الخادم لا يستجيب", source: "479776", state: machine}
+spc.device_only: {text: "على الجهاز فقط", source: "4d9344", state: machine}
+spc.only_saved_visible: {text: "لا يظهر إلا المحفوظ", source: "063d58", state: machine}
+spc.shared_spaces_temporarily_closed: {text: "المساحات المشتركة مغلقة مؤقتًا", source: "46bc1a", state: machine}
+spc.drafts_new_fully_visible_upper: {text: "جديدة · مرئية بالكامل", source: "9a02da", state: machine}
+spc.on_device_today_time: {text: "على الجهاز · اليوم، {$time}", source: "373c25", state: machine}
+spc.copy_to_personal_space: {text: "نسخ إلى المساحة الشخصية", source: "33fe4c", state: machine}
+spc.drafts_old_after_confirmation_upper: {text: "تغييرات قديمة · بعد التأكيد", source: "8b692c", state: machine}
+spc.note_change: {text: "تغيير ملاحظة", source: "78716b", state: machine}
+spc.titles_open_after_rights: {text: "ستُفتح العناوين والنص عند تأكيد الصلاحيات. لا يُمحى شيء.", source: "c16d4d", state: machine}
+spc.my_draft_on_device: {text: "مسودتي · على الجهاز", source: "387dce", state: machine}
+spc.move_to_personal_space: {text: "نقل إلى المساحة الشخصية", source: "2bdc0d", state: machine}
+spc.access_revoked: {text: "سُحب الوصول", source: "7d420e", state: machine}
+spc.drafts_new_copyable_upper: {text: "جديدة · يمكن نسخها", source: "a72c0e", state: machine}
+spc.drafts_old_quarantined_upper: {text: "تغييرات قديمة · في الحجر الصحي", source: "677fe4", state: machine}
+spc.old_changes_not_sent_opened: {text: "لا تُرسَل التغييرات القديمة ولا تُفتح. لا يُمحى شيء.", source: "129710", state: machine}
+spc.community_public_lower: {text: "{$text} · عام", source: "23d3b5", state: machine}
+spc.pages_upper: {text: "الصفحات", source: "5d53ff", state: machine}
+spc.updated_june2: {text: "حُدِّث في 2 يونيو", source: "db4319", state: machine}
+spc.community_for_members: {text: "{$text} · للأعضاء", source: "ee9a94", state: machine}
+spc.help_needed_upper: {text: "مطلوب مساعدة", source: "1fe500", state: machine}
+spc.task_free: {text: "متاحة", source: "cf9b77", state: machine}
+spc.assigned_to: {text: "تنفيذ المهمة: {$text}", source: "3dcc8e", state: machine}
+spc.community_members: {text: "أعضاء المجتمع", source: "a3ac15", state: machine}
+spc.community_relays: {text: "مُرَحِّلات المجتمع", source: "fbf929", state: machine}
+spc.community_relays_upper: {text: "مُرَحِّلات المجتمع", source: "d20706", state: machine}
+spc.all_community_parts: {text: "جميع أجزاء المجتمع", source: "7c1527", state: machine}
+spc.delete_community_named_question: {text: "حذف «{$name}»؟", source: "6ba5f1", state: machine}
+spc.community_deleted_july8: {text: "سيُحذف المجتمع في 8 يوليو. حتى ذلك الحين، القراءة والتصدير فقط.", source: "e85f6e", state: machine}
+spc.restore_community: {text: "استعادة المجتمع", source: "a0dff9", state: machine}
+spc.community_closed_until_july8: {text: "المجتمع مغلق للجميع. يمكن استعادته حتى 8 يوليو.", source: "060df3", state: machine}
+spc.role_guest: {text: "ضيف", source: "face83", state: machine}
+spc.guest_can: {text: "القراءة والتعليق ضمن المشروع", source: "5d38c4", state: machine}
+spc.guest_cannot: {text: "رؤية بقية المساحة ودعوة الآخرين", source: "42a3eb", state: machine}
+spc.space_part: {text: "جزء من المساحة", source: "6b2282", state: machine}
+spc.restrict_named: {text: "تقييد {$text}", source: "11c97a", state: machine}
+spc.one_week: {text: "أسبوع واحد", source: "fdb8d5", state: machine}
+spc.forever: {text: "إلى الأبد", source: "250248", state: machine}
+spc.until_removed: {text: "حتى الإزالة", source: "278a58", state: machine}
+spc.restrict: {text: "تقييد", source: "a66b50", state: machine}
+spc.changes_not_sent_yet: {text: ".input {$n :integer}\n.match $n\nzero {{لم يُرسَل {$n} تغيير بعد}}\none {{لم يُرسَل تغيير واحد بعد}}\ntwo {{لم يُرسَل تغييران بعد}}\nfew {{لم تُرسَل {$n} تغييرات بعد}}\nmany {{لم يُرسَل {$n} تغييرًا بعد}}\n* {{لم يُرسَل {$n} تغيير بعد}}", source: "caaf23", state: machine}
+spc.leave_would_lose_changes: {text: "الخروج الآن يؤدي إلى فقدانها. يلزم انتظار الشبكة أو حفظ نسخة أولًا.", source: "73c631", state: machine}
+spc.leave_and_lose_changes: {text: "الخروج وفقدان التغييرات", source: "167790", state: machine}
+spc.wait_for_sending: {text: "انتظار الإرسال", source: "bbb2b4", state: machine}
+spc.neutral_1: {text: "خاصة في البداية. لديك كامل الصلاحيات.", source: "1f29c4", state: machine}
+spc.neutral_2: {text: "لا أحد غيرك لديه كامل الصلاحيات هنا. لا يمكن أن تبقى المساحة دون شخص كهذا.", source: "fbc6bb", state: machine}
+spc.neutral_3: {text: "نقل الملكية", source: "a6819e", state: machine}
+spc.neutral_4: {text: "مغادرة «{$name}»؟", source: "284101", state: machine}
+spc.neutral_5: {text: "هذه مساحتك", source: "56466f", state: machine}
+spc.neutral_6: {text: "ستحصل على صلاحيات الإدارة", source: "91180d", state: machine}
+spc.neutral_7: {text: "ستنتقل إليه حقوق الملكية", source: "6824be", state: machine}
+spc.neutral_8: {text: "منح حقوق الملكية", source: "d2a31b", state: machine}
+spc.neutral_9: {text: "دعوة · {$text}", source: "da5f40", state: machine}
+spc.neutral_10: {text: ".input {$n :integer}\n.match $n\nzero {{الأعضاء: {$n} · تم انضمامك}}\none {{الأعضاء: {$n} · تم انضمامك}}\ntwo {{الأعضاء: {$n} · تم انضمامك}}\nfew {{الأعضاء: {$n} · تم انضمامك}}\nmany {{الأعضاء: {$n} · تم انضمامك}}\n* {{الأعضاء: {$n} · تم انضمامك}}", source: "5b89a2", state: machine}
+spc.neutral_11: {text: "صلاحيتك عادية", source: "fb31d8", state: machine}
+spc.neutral_12: {text: "حُذفت المساحة. لم تعد بياناتها متاحة.", source: "7355a0", state: machine}
+spc.neutral_13: {text: "تتبادل هذه المساحة البيانات عبر relay.vida.example فقط. ترى إدارة الخادم عنوان IP والوقت والحجم، دون المحتوى.", source: "c00b60", state: machine}
+spc.neutral_14: {text: "هاتف · {$text}", source: "074dee", state: machine}
+spc.neutral_15: {text: "عند إزالة شخص من المساحة تختفي أجهزته من القائمة.", source: "f4e9d7", state: machine}
+spc.neutral_16: {text: "جهاز لديه صلاحية وصول", source: "303719", state: machine}
+spc.neutral_17: {text: ".input {$n :integer}\n.match $n\nzero {{هاتف · {$text} · قبل {$n} س}}\none {{هاتف · {$text} · قبل {$n} س}}\ntwo {{هاتف · {$text} · قبل {$n} س}}\nfew {{هاتف · {$text} · قبل {$n} س}}\nmany {{هاتف · {$text} · قبل {$n} س}}\n* {{هاتف · {$text} · قبل {$n} س}}", source: "19d64e", state: machine}
+spc.neutral_18: {text: "حساب بلا اسم · {$text}", source: "f03156", state: machine}
+spc.neutral_19: {text: "حذف رسالة · {$text}", source: "777da3", state: machine}
+spc.neutral_20: {text: "قبول طلب الانضمام · {$text}", source: "e51a16", state: machine}
+spc.neutral_21: {text: "حظر promo_ua · {$text}", source: "970cda", state: machine}
+spc.neutral_22: {text: "إزالة «{$name}»", source: "2a579e", state: machine}
+spc.neutral_23: {text: "الأجهزة التي علمت بذلك لا ترسل بيانات جديدة إلى «{$name}». يصبح نهائيًا بعد تأكيد المالك.", source: "c9bb4f", state: machine}
+spc.neutral_24: {text: "النطاق المحدد فقط، دون كامل الصلاحيات", source: "9d8ae5", state: machine}
+task.folder_active: {text: "النشطة", source: "a733b8", state: machine}
+task.folder_team: {text: "الفرق", source: "218887", state: machine}
+task.projects_summary_12_3_june2: {text: "12 مهمة · 3 لي · الأقرب 2 يونيو", source: "921060", state: machine}
+task.projects_summary_5_1_conflict: {text: "5 مهام · تعارض واحد", source: "ec3ca0", state: machine}
+task.completed: {text: "المكتملة", source: "1798b3", state: machine}
+task.my_tasks: {text: "مهامي", source: "55ffd9", state: machine}
+task.today_count: {text: "اليوم {$n}", source: "109084", state: machine}
+task.new_project: {text: "مشروع جديد", source: "e5bcbe", state: machine}
+task.template: {text: "قالب", source: "3ec1ae", state: machine}
+task.empty_template: {text: "فارغ", source: "3159fe", state: machine}
+task.create_project: {text: "إنشاء مشروع", source: "a8d8ff", state: machine}
+task.person_personal: {text: "{$text} · شخصي", source: "daac81", state: machine}
+task.share_project: {text: "مشاركة المشروع", source: "c282b0", state: machine}
+task.project_personal: {text: "«{$name}» · شخصي", source: "30bec1", state: machine}
+task.new_shared_space: {text: "مساحة مشتركة جديدة", source: "7192ae", state: machine}
+task.move_project_there: {text: "نقل المشروع إلى هناك", source: "f96c9c", state: machine}
+task.move_to_existing: {text: "نقل إلى مساحة موجودة", source: "dc15d9", state: machine}
+task.will_be_moved_upper: {text: "سيتم النقل", source: "869aee", state: machine}
+task.move_summary_8_tasks_2_notes: {text: "8 مهام وملاحظتان", source: "bb2af2", state: machine}
+task.view_list: {text: "عرض القائمة", source: "b73a9e", state: machine}
+task.view_access: {text: "عرض الوصول", source: "581b9e", state: machine}
+task.project_label: {text: "مشروع", source: "f6f4da", state: machine}
+task.column_in_progress_upper_count: {text: "قيد التنفيذ · {$n}", source: "7839fc", state: machine}
+task.meta_you_june_2_subtasks_2_4: {text: "أنت · 2 يونيو · 2/4 مهام فرعية", source: "535a84", state: machine}
+task.meta_june_5: {text: "{$text} · 5 يونيو", source: "c22237", state: machine}
+task.column_todo_upper_count: {text: "للتنفيذ · {$n}", source: "35c4e2", state: machine}
+task.meta_june_1: {text: "{$text} · 1 يونيو", source: "3cd25b", state: machine}
+task.column_done_upper_count: {text: "تم · {$n}", source: "ea2901", state: machine}
+task.meta_may_20: {text: "{$text} · 20 مايو", source: "e61b02", state: machine}
+task.view_board: {text: "اللوحة", source: "e879b0", state: machine}
+task.overdue: {text: "المتأخرة", source: "07217c", state: machine}
+task.done_filter: {text: "المكتملة", source: "e9b450", state: machine}
+task.group_by_status: {text: "حسب الحالة", source: "aa73cd", state: machine}
+task.group_by_due: {text: "حسب الاستحقاق", source: "ce712c", state: machine}
+task.group_by_assignee: {text: "حسب المسؤول", source: "cbb90e", state: machine}
+task.project_discussions: {text: "نقاشات المشروع", source: "9a6159", state: machine}
+task.column_in_progress_count: {text: "قيد التنفيذ · {$n}", source: "ac93da", state: machine}
+task.meta_you_june_2_short: {text: "أنت · 2 يونيو", source: "143e25", state: machine}
+task.meta_june_5_short: {text: "{$text} · 5 يونيو", source: "ab4601", state: machine}
+task.column_todo_count: {text: "للتنفيذ · {$n}", source: "6b7d17", state: machine}
+task.meta_june_1_short: {text: "{$text} · 1 يونيو", source: "82dd21", state: machine}
+task.column_done_count: {text: "تم · {$n}", source: "5f9586", state: machine}
+task.kind_with_project: {text: "مهمة · {$text}", source: "1c60d9", state: machine}
+task.status_in_progress: {text: "الحالة: قيد التنفيذ", source: "bd5a4e", state: machine}
+task.june_2: {text: "2 يونيو", source: "f64dec", state: machine}
+task.subtasks_2_of_4: {text: "المهام الفرعية · 2/4", source: "0ca5f7", state: machine}
+task.linked_upper: {text: "المرتبط", source: "36fb43", state: machine}
+task.file_size_mb: {text: "ملف · {$size} م.ب", source: "07cadb", state: machine}
+task.task_discussion: {text: "نقاش المهمة", source: "36f1ba", state: machine}
+task.planning: {text: "التخطيط", source: "000502", state: machine}
+task.planning_waits_layout: {text: "بانتظار التصميم · {$text}", source: "4d5bdd", state: machine}
+task.new_task: {text: "مهمة جديدة", source: "17b2b8", state: machine}
+task.assignee: {text: "المسؤول", source: "049e3c", state: machine}
+task.due_date_field: {text: "تاريخ الاستحقاق", source: "4c1aee", state: machine}
+task.june_8: {text: "8 يونيو", source: "305063", state: machine}
+task.subtasks: {text: "المهام الفرعية", source: "173312", state: machine}
+task.link_resource: {text: "ربط مورد", source: "f62ac2", state: machine}
+task.link_resource_hint: {text: "ملاحظة أو ملف أو موضوع أو دردشة", source: "4519e8", state: machine}
+task.folders_projects: {text: "المجلدات: المشاريع", source: "da4373", state: machine}
+task.role_manager: {text: "مدير", source: "babe30", state: machine}
+task.save_subtasks: {text: "حفظ المهام الفرعية", source: "785e4e", state: machine}
+task.date_and_time: {text: "التاريخ والوقت", source: "07c9c3", state: machine}
+task.june_2026: {text: "يونيو 2026", source: "db71b2", state: machine}
+task.save_date: {text: "حفظ التاريخ", source: "5f6e3a", state: machine}
+task.create_upper: {text: "إنشاء", source: "cabc22", state: machine}
+task.resource_note: {text: "ملاحظة", source: "2c924e", state: machine}
+task.resource_forum_topic: {text: "موضوع المنتدى", source: "37bef2", state: machine}
+task.resource_chat: {text: "دردشة", source: "2ced57", state: machine}
+task.resource_event: {text: "حدث", source: "ad8919", state: machine}
+task.existing_upper: {text: "الموجود", source: "1395af", state: machine}
+task.select_existing: {text: "اختيار موجود", source: "0c56f5", state: machine}
+task.fill_field: {text: "يرجى ملء الحقل", source: "08d9b2", state: machine}
+task.created_by_older_version: {text: "أُنشئت المهمة بإصدار أقدم", source: "9716ac", state: machine}
+task.required_field_note: {text: "لا يمكن حفظ التغييرات دون الحقل الجديد. تبقى بقية البيانات كما هي.", source: "6cf15d", state: machine}
+task.field_budget_line: {text: "بند الميزانية", source: "7d2425", state: machine}
+task.choose_or_enter: {text: "اختيار أو إدخال", source: "4cb0af", state: machine}
+task.move_failed_permission: {text: "تعذّر نقل «{$name}» إلى «تم»: يلزم إذن لتغيير مهام الآخرين. بقيت المهمة دون تغيير.", source: "3d3f7e", state: machine}
+task.meta_june_1_todo: {text: "{$text} · 1 يونيو · للتنفيذ", source: "1f4c64", state: machine}
+task.message_assignee: {text: "مراسلة المسؤول", source: "6bd2ce", state: machine}
+task.title_with_status: {text: "{$text} · الحالة", source: "f92f76", state: machine}
+task.meta_today_time: {text: "{$text} · اليوم، {$time}", source: "448e6d", state: machine}
+task.status_done: {text: "الحالة: تم", source: "85ba38", state: machine}
+task.status_blocked_reason: {text: "الحالة: محظورة. «{$name}»", source: "fb277a", state: machine}
+task.email_not_sent: {text: "لم يُرسَل البريد", source: "a29529", state: machine}
+task.to_customer_after_done: {text: "إلى الجهة الطالبة بعد «تم»", source: "da605e", state: machine}
+task.marked_done_email_note: {text: "حُدّدت المهمة «تم» على هذا الجهاز. لن يُرسَل البريد إلا بعد تأكيد الحالة.", source: "f7032c", state: machine}
+task.email_to_customer: {text: "بريد إلى الجهة الطالبة", source: "9b5efa", state: machine}
+task.mail_response_lost: {text: "ضاع ردّ خدمة البريد", source: "222804", state: machine}
+task.not_resending_mail: {text: "لا نُعيد الإرسال: قد يكون البريد قد أُرسل بالفعل. يلزم التحقق مع من استلمه.", source: "4b2ee9", state: machine}
+task.leave_as_is: {text: "الإبقاء كما هو", source: "0f69c5", state: machine}
+task.email_already_sent: {text: "أُرسل البريد بالفعل", source: "30342f", state: machine}
+task.other_status_change_later: {text: "ظهر لاحقًا تغيير حالة آخر", source: "a1c960", state: machine}
+task.change_conflicts_email_state: {text: "يتعارض تغييرك مع الحالة التي أُرسل البريد لأجلها. لا نمحو السجل.", source: "ecd286", state: machine}
+task.view_both_states: {text: "عرض الحالتين", source: "c37cd9", state: machine}
+task.message_customer: {text: "مراسلة الجهة الطالبة", source: "c18d6a", state: machine}
+task.all_lists: {text: "كل القوائم", source: "dac7d6", state: machine}
+task.inbox: {text: "الوارد", source: "44caf7", state: machine}
+task.overdue_upper: {text: "المتأخرة", source: "12070c", state: machine}
+task.yesterday_list: {text: "أمس · {$text}", source: "4bcab4", state: machine}
+task.time_with_meta: {text: "{$time} · {$text}", source: "b14a67", state: machine}
+task.list_progress_1_of_3: {text: "{$text} · 1 من 3", source: "f7a105", state: machine}
+task.daily_list: {text: "يوميًا · {$text}", source: "d5adfa", state: machine}
+task.no_date: {text: "بلا تاريخ", source: "acb627", state: machine}
+task.tomorrow_upper: {text: "غدًا", source: "f08fae", state: machine}
+task.list_team: {text: "{$text} · فريق «{$name}»", source: "3c66b3", state: machine}
+task.sat_june_19_upper: {text: "السبت، 19 يونيو", source: "18c6f0", state: machine}
+task.time_list_team: {text: "{$time} · {$text} · فريق «{$name}»", source: "757578", state: machine}
+task.section_preparation_upper: {text: "التحضير", source: "9d753e", state: machine}
+task.tomorrow_team: {text: "غدًا · فريق «{$name}»", source: "98fb14", state: machine}
+task.event_day_upper: {text: "يوم الفعالية", source: "c78ef6", state: machine}
+task.june_19_team: {text: "19 يونيو · فريق «{$name}»", source: "7ccb9d", state: machine}
+task.add_section: {text: "إضافة قسم", source: "f2cd7c", state: machine}
+task.next_7_days: {text: "الأيام السبعة القادمة", source: "8bc375", state: machine}
+task.assigned_to_me: {text: "المسندة إليّ", source: "5db352", state: machine}
+task.lists_upper: {text: "القوائم", source: "f3a529", state: machine}
+task.new_list: {text: "قائمة جديدة", source: "d44f1a", state: machine}
+task.eisenhower_matrix: {text: "مصفوفة أيزنهاور", source: "623ec8", state: machine}
+task.focus: {text: "التركيز", source: "fe7f55", state: machine}
+task.habits: {text: "العادات", source: "45ab39", state: machine}
+task.completed_and_trash: {text: "المكتملة وسلة المهملات", source: "9e7c4e", state: machine}
+task.view: {text: "العرض", source: "69bd4e", state: machine}
+task.matrix: {text: "المصفوفة", source: "58947e", state: machine}
+task.group_by_upper: {text: "التجميع", source: "e19a59", state: machine}
+task.by_date: {text: "حسب التاريخ", source: "98b6a4", state: machine}
+task.by_priority: {text: "حسب الأولوية", source: "39469b", state: machine}
+task.by_list: {text: "حسب القائمة", source: "e2fbd5", state: machine}
+task.sort_upper: {text: "الترتيب", source: "2434fe", state: machine}
+task.manually: {text: "يدويًا", source: "07845d", state: machine}
+task.by_time: {text: "حسب الوقت", source: "950211", state: machine}
+task.show_completed: {text: "إظهار المكتملة", source: "200034", state: machine}
+task.select_tasks: {text: "اختيار المهام", source: "66c6f8", state: machine}
+task.complete: {text: "إكمال", source: "1f5a1a", state: machine}
+task.priority: {text: "الأولوية", source: "886cbf", state: machine}
+task.recognized_tomorrow_time: {text: "تم التعرّف: غدًا، {$time}", source: "20ec27", state: machine}
+task.remove_recognized_date: {text: "إزالة التاريخ المتعرَّف عليه", source: "018edd", state: machine}
+task.tomorrow: {text: "غدًا", source: "1948bf", state: machine}
+task.next_week: {text: "الأسبوع القادم", source: "5a2076", state: machine}
+task.remove_date: {text: "إزالة التاريخ", source: "2fc787", state: machine}
+task.priority_high: {text: "عالية", source: "b1a595", state: machine}
+task.priority_medium: {text: "متوسطة", source: "d40496", state: machine}
+task.priority_low: {text: "منخفضة", source: "a12494", state: machine}
+task.no_priority: {text: "بلا أولوية", source: "a5b285", state: machine}
+task.subtasks_1_of_3: {text: "المهام الفرعية · 1 من 3", source: "3503f0", state: machine}
+task.due_short: {text: "الاستحقاق", source: "145caf", state: machine}
+task.subtask_singular: {text: "مهمة فرعية", source: "495f51", state: machine}
+task.attach: {text: "إرفاق", source: "1afff0", state: machine}
+task.defer: {text: "تأجيل", source: "60a484", state: machine}
+task.wont_do: {text: "لن تُنفَّذ", source: "f74617", state: machine}
+task.duplicate: {text: "تكرار", source: "972d57", state: machine}
+task.completed_filter: {text: "المكتملة", source: "1798b3", state: machine}
+task.yesterday: {text: "أمس", source: "da2483", state: machine}
+task.quadrant_urgent_important_upper: {text: "عاجل ومهم", source: "7dc391", state: machine}
+task.quadrant_important_not_urgent_upper: {text: "مهم وغير عاجل", source: "11d2d7", state: machine}
+task.no_tasks: {text: "لا توجد مهام", source: "e54269", state: machine}
+task.quadrant_urgent_not_important_upper: {text: "عاجل وغير مهم", source: "7e934f", state: machine}
+task.quadrant_neither_upper: {text: "لا هذا ولا ذاك", source: "a97d09", state: machine}
+task.pomodoro_25_min: {text: "بومودورو · 25 دقيقة", source: "28d547", state: machine}
+task.stopwatch: {text: "ساعة الإيقاف", source: "15bd6c", state: machine}
+task.start: {text: "بدء", source: "952f37", state: machine}
+task.two_pomodoros_50_min: {text: "بومودوروان · 50 دقيقة", source: "5e8e56", state: machine}
+task.focus_task: {text: "مهمة التركيز", source: "cc8776", state: machine}
+task.daily_streak: {text: ".input {$n :integer}\n.match $n\nzero {{يوميًا · سلسلة {$n} يوم}}\none {{يوميًا · سلسلة يوم واحد}}\ntwo {{يوميًا · سلسلة يومين}}\nfew {{يوميًا · سلسلة {$n} أيام}}\nmany {{يوميًا · سلسلة {$n} يومًا}}\n* {{يوميًا · سلسلة {$n} يوم}}", source: "0ca041", state: machine}
+task.mon_wed_fri_streak: {text: ".input {$n :integer}\n.match $n\nzero {{الاثنين، الأربعاء، الجمعة · سلسلة {$n} يوم}}\none {{الاثنين، الأربعاء، الجمعة · سلسلة يوم واحد}}\ntwo {{الاثنين، الأربعاء، الجمعة · سلسلة يومين}}\nfew {{الاثنين، الأربعاء، الجمعة · سلسلة {$n} أيام}}\nmany {{الاثنين، الأربعاء، الجمعة · سلسلة {$n} يومًا}}\n* {{الاثنين، الأربعاء، الجمعة · سلسلة {$n} يوم}}", source: "236db7", state: machine}
+task.create_habit: {text: "إنشاء عادة", source: "7218c6", state: machine}
+task.new_habit: {text: "عادة جديدة", source: "874d68", state: machine}
+task.goal: {text: "الهدف", source: "9fe00a", state: machine}
+task.times_per_day_8: {text: "8 مرات يوميًا", source: "bc38cc", state: machine}
+task.completed_this_week: {text: "ما أُنجز هذا الأسبوع", source: "9475cf", state: machine}
+task.on_time: {text: "في الوقت المحدد", source: "fb58f3", state: machine}
+task.focus_this_week: {text: "التركيز هذا الأسبوع", source: "44d3fe", state: machine}
+task.duration_6h15m: {text: "6 س 15 د", source: "b76f95", state: machine}
+task.longest_streak: {text: "أطول سلسلة", source: "5800ff", state: machine}
+task.project_range_june_1_14: {text: "مشروع · 1–14 يونيو", source: "7f4604", state: machine}
+task.on_track: {text: "حسب الخطة", source: "38350e", state: machine}
+task.author_yesterday: {text: "{$text} · أمس", source: "e83bec", state: machine}
+task.progress_1_of_5_next_june1: {text: "1 من 5 منجزة · التالية 1 يونيو", source: "d594ab", state: machine}
+task.topic_with_replies: {text: ".input {$n :integer}\n.match $n\nzero {{{$text}\nلا ردود}}\none {{{$text}\nرد واحد}}\ntwo {{{$text}\nردان}}\nfew {{{$text}\n{$n} ردود}}\nmany {{{$text}\n{$n} ردًا}}\n* {{{$text}\n{$n} رد}}", source: "33fb6d", state: machine}
+task.milestones: {text: "المراحل", source: "e7bdef", state: machine}
+task.milestone_with_date_june2: {text: "{$text}\n2 يونيو", source: "3a0cd6", state: machine}
+task.timeline: {text: "الجدول الزمني", source: "018514", state: machine}
+task.tasks_count_date_range: {text: ".input {$n :integer}\n.match $n\nzero {{لا مهام\n1–14 يونيو}}\none {{مهمة واحدة\n1–14 يونيو}}\ntwo {{مهمتان\n1–14 يونيو}}\nfew {{{$n} مهام\n1–14 يونيو}}\nmany {{{$n} مهمة\n1–14 يونيو}}\n* {{{$n} مهمة\n1–14 يونيو}}", source: "ece8ac", state: machine}
+task.members_and_guests: {text: "4 أعضاء\nضيف واحد", source: "831a70", state: machine}
+task.week_duration: {text: "الأسبوع: 6 س 20 د", source: "b90bfb", state: machine}
+task.question_with_fridays: {text: "{$text}\nكل جمعة", source: "ac5b1e", state: machine}
+task.progress_0_of_2: {text: "0 من 2 منجزة", source: "fce0d3", state: machine}
+task.add_block: {text: "إضافة كتلة", source: "e0d0ba", state: machine}
+task.about_project: {text: "عن المشروع", source: "90379e", state: machine}
+task.june_1: {text: "1 يونيو", source: "afdb9e", state: machine}
+task.end_date_label: {text: "النهاية", source: "a2bb9d", state: machine}
+task.june_14: {text: "14 يونيو", source: "2fded2", state: machine}
+task.pinned_links_upper: {text: "الروابط المثبّتة", source: "b9aa69", state: machine}
+task.pin_link: {text: "تثبيت الرابط", source: "a4604a", state: machine}
+task.add_to_project: {text: "إضافة إلى المشروع", source: "85be7d", state: machine}
+task.milestone_singular: {text: "مرحلة", source: "ee37d7", state: machine}
+task.link_existing: {text: "ربط موجود", source: "051df3", state: machine}
+task.note_file_chat_types: {text: "الملاحظات والملفات والدردشات", source: "126b7d", state: machine}
+task.linked_permissions_unchanged: {text: "لا تتغيّر أذونات العناصر المرتبطة.", source: "4d738f", state: machine}
+task.link_selected: {text: "ربط المحدد", source: "a413fc", state: machine}
+task.author_today: {text: "{$text} · اليوم", source: "296312", state: machine}
+task.author_may28: {text: "{$text} · 28 مايو", source: "29435a", state: machine}
+task.size_author_mb: {text: "{$size} م.ب · {$text}", source: "a18af5", state: machine}
+task.size_author_kb: {text: "{$n} ك.ب · {$text}", source: "e9ecf6", state: machine}
+task.project_chat: {text: "دردشة المشروع", source: "70d9ad", state: machine}
+task.forum_replies: {text: ".input {$n :integer}\n.match $n\nzero {{المنتدى · لا ردود}}\none {{المنتدى · رد واحد}}\ntwo {{المنتدى · ردان}}\nfew {{المنتدى · {$n} ردود}}\nmany {{المنتدى · {$n} ردًا}}\n* {{المنتدى · {$n} رد}}", source: "7e9629", state: machine}
+task.member_with_tasks: {text: ".input {$n :integer}\n.match $n\nzero {{عضو · لا مهام}}\none {{عضو · مهمة واحدة}}\ntwo {{عضو · مهمتان}}\nfew {{عضو · {$n} مهام}}\nmany {{عضو · {$n} مهمة}}\n* {{عضو · {$n} مهمة}}", source: "193f24", state: machine}
+task.guest_only_this_project: {text: "ضيف · هذا المشروع فقط", source: "570451", state: machine}
+task.invite_to_project: {text: "دعوة إلى المشروع", source: "d1cc98", state: machine}
+task.may_20: {text: "20 مايو", source: "f7b63c", state: machine}
+task.progress_1_of_1_done: {text: "1 من 1 مهمة · مكتملة", source: "53db7b", state: machine}
+task.progress_1_of_3_tasks: {text: "1 من 3 مهام", source: "dccdad", state: machine}
+task.progress_0_of_4_tasks: {text: "0 من 4 مهام", source: "54ee4f", state: machine}
+task.create_milestone: {text: "إنشاء مرحلة", source: "5abacc", state: machine}
+task.new_milestone: {text: "مرحلة جديدة", source: "a3d169", state: machine}
+task.project_status: {text: "حالة المشروع", source: "a5fbbe", state: machine}
+task.at_risk: {text: "في خطر", source: "b04189", state: machine}
+task.author_may18: {text: "{$text} · 18 مايو", source: "15abc9", state: machine}
+task.author_may12: {text: "{$text} · 12 مايو", source: "28103f", state: machine}
+task.update_status: {text: "تحديث الحالة", source: "eae1f5", state: machine}
+task.behind: {text: "متأخر", source: "8dd3ec", state: machine}
+task.whats_happening: {text: "ما الذي يجري", source: "52dec6", state: machine}
+task.short_for_team: {text: "ملخص موجز للفريق", source: "a29b70", state: machine}
+task.june_1_14: {text: "1–14 يونيو", source: "9d3d49", state: machine}
+task.june_1_3_name: {text: "1–3 يونيو · {$text}", source: "33e5df", state: machine}
+task.june_1_2_you: {text: "1–2 يونيو · أنت", source: "b0fca5", state: machine}
+task.june_3_5_waits_layout: {text: "3–5 يونيو · بانتظار التصميم", source: "e2092a", state: machine}
+task.june_6_10_unassigned: {text: "6–10 يونيو · بدون مسؤول", source: "82f377", state: machine}
+task.title_waits_for: {text: "«{$name}» بانتظار", source: "69052d", state: machine}
+task.save_dependencies: {text: "حفظ التبعيات", source: "842cc5", state: machine}
+task.time_tracking: {text: "تسجيل الوقت", source: "5a58ca", state: machine}
+task.this_week: {text: "هذا الأسبوع", source: "7b7288", state: machine}
+task.week_total_yours: {text: "6 س 20 د · لك 2 س 10 د", source: "8cc753", state: machine}
+task.you_duration_1h40: {text: "أنت · 1 س 40 د", source: "128be4", state: machine}
+task.name_duration_hours: {text: "{$text} · {$n} س", source: "72ee24", state: machine}
+task.name_duration_1h40: {text: "{$text} · 1 س 40 د", source: "f098bf", state: machine}
+task.start_timer: {text: "بدء المؤقت", source: "4f207a", state: machine}
+task.add_time_manually: {text: "إضافة وقت يدويًا", source: "f80e83", state: machine}
+task.timer_running_only_you: {text: "المؤقت يعمل · أنت فقط", source: "57288f", state: machine}
+task.discard: {text: "تجاهل", source: "36fff6", state: machine}
+task.fridays_2_of_4_answered: {text: "كل جمعة · 2 من 4 أجابوا", source: "c1d8cc", state: machine}
+task.mondays_1_of_4: {text: "كل اثنين · 1 من 4", source: "5b5813", state: machine}
+task.create_question: {text: "إنشاء سؤال", source: "f5dc45", state: machine}
+task.new_question: {text: "سؤال جديد", source: "10c979", state: machine}
+task.monthly: {text: "شهريًا", source: "d31edb", state: machine}
+task.answers_visible_to_project_members: {text: "يرى أعضاء المشروع الإجابات.", source: "3f6229", state: machine}
+task.project_blocks: {text: "كتل المشروع", source: "a72325", state: machine}
+task.in_personal_lists: {text: "في القوائم الشخصية", source: "030118", state: machine}
+task.save_as_template: {text: "حفظ كقالب", source: "e43831", state: machine}
+task.delete_project: {text: "حذف المشروع", source: "af1456", state: machine}
+task.templates: {text: "القوالب", source: "f25b70", state: machine}
+task.template_tasks_only: {text: "المهام فقط", source: "ee8cd9", state: machine}
+task.template_event: {text: "فعالية", source: "ad8919", state: machine}
+task.template_event_blocks: {text: "مهام ومراحل ونقاشات", source: "5ddcd0", state: machine}
+task.template_renovation: {text: "ترميم", source: "16f25e", state: machine}
+task.template_renovation_blocks: {text: "مهام وملفات وتسجيل الوقت", source: "6bab0f", state: machine}
+task.your_template: {text: "قالبك", source: "13ec5b", state: machine}
+task.template_copies_note: {text: "ينسخ القالب الكتل والمهام والمراحل، دون الأشخاص أو الملفات.", source: "be1ef9", state: machine}
+task.create_from_template: {text: "إنشاء من قالب", source: "0d3544", state: machine}
+task.delete_own_template: {text: "حذف قالبك", source: "f426da", state: machine}
+task.project_archived_read_only: {text: "المشروع في الأرشيف. للقراءة فقط.", source: "20d1f6", state: machine}
+task.progress_1_of_5: {text: "1 من 5 منجزة", source: "4f7770", state: machine}
+task.delete_project_named: {text: "حذف «{$name}»؟", source: "6ba5f1", state: machine}
+task.delete_project_consequences: {text: "ستُحذف المهام والمراحل والتقارير. ستبقى الملاحظات والملفات والدردشات.", source: "e4ca33", state: machine}
+task.milestone_name: {text: "اسم المرحلة", source: "e1f1cf", state: machine}
+task.june_4: {text: "4 يونيو", source: "18bdb4", state: machine}
+task.two_dates_choose_one: {text: "تاريخان من جهازين مختلفين. يلزم اختيار أحدهما وحفظه.", source: "c8c9d8", state: machine}
+task.tasks_progress_1_of_3_upper: {text: "المهام · 1 من 3", source: "c5d440", state: machine}
+task.delete_milestone: {text: "حذف المرحلة", source: "b1701b", state: machine}
+task.tasks_will_remain: {text: "ستبقى المهام", source: "9b7f1c", state: machine}
+task.task_planning: {text: "تخطيط المهمة", source: "fe486a", state: machine}
+task.waiting_on: {text: "بانتظار", source: "20e0b1", state: machine}
+task.task_milestone: {text: "مرحلة المهمة", source: "7dc4f7", state: machine}
+task.no_milestone: {text: "بلا مرحلة", source: "d9d215", state: machine}
+task.save_milestone: {text: "حفظ المرحلة", source: "6b099a", state: machine}
+task.add_time: {text: "إضافة وقت", source: "55a8a6", state: machine}
+task.duration: {text: "المدة", source: "137000", state: machine}
+task.duration_1h30: {text: "1 س 30 د", source: "3ee4c2", state: machine}
+task.comment: {text: "تعليق", source: "153d7a", state: machine}
+task.optional: {text: "اختياري", source: "0c6c41", state: machine}
+task.add_entry: {text: "إضافة سجل", source: "8c6a8e", state: machine}
+task.time_entry: {text: "سجل الوقت", source: "88d225", state: machine}
+task.offline_change_pending_sync: {text: "دون اتصال: التغيير بانتظار المزامنة.", source: "c2e454", state: machine}
+task.duration_1h40: {text: "1 س 40 د", source: "88b545", state: machine}
+task.may_30: {text: "30 مايو", source: "f66be3", state: machine}
+task.delete_entry: {text: "حذف السجل", source: "ccaf75", state: machine}
+task.your_answer: {text: "إجابتك", source: "3ae5ff", state: machine}
+task.answer_visible_editable: {text: "يرى أعضاء المشروع الإجابة، ويمكن تصحيحها.", source: "ec6369", state: machine}
+task.fridays: {text: "كل جمعة", source: "ef372b", state: machine}
+task.may_24: {text: "24 مايو", source: "b3b1e9", state: machine}
+task.not_answered_yet: {text: "لم يجيبوا بعد: {$text}.", source: "7b04dd", state: machine}
+task.disable_question: {text: "إيقاف السؤال", source: "067220", state: machine}
+task.answers_will_remain: {text: "ستبقى الإجابات", source: "4af4e5", state: machine}
+task.template_name: {text: "اسم القالب", source: "954ab9", state: machine}
+task.blocks: {text: "الكتل", source: "54c45c", state: machine}
+task.template_does_not_copy: {text: "لا يُنسخ الأشخاص ولا الملفات ولا المواعيد ولا السجل.", source: "d71a98", state: machine}
+task.save_template: {text: "حفظ القالب", source: "0885fa", state: machine}
+task.unlink_from_project: {text: "إلغاء الربط بالمشروع", source: "9ae33f", state: machine}
+task.note_stays_in_notes: {text: "ستبقى الملاحظة في «الملاحظات».", source: "b0cf9d", state: machine}
+task.completed_june_14: {text: "اكتمل في 14 يونيو", source: "9a643f", state: machine}
+task.completed_april_20: {text: "اكتمل في 20 أبريل", source: "87b561", state: machine}
+task.milestone_explainer: {text: "تحدّد المرحلة تاريخًا مهمًا وتحسب تقدّم مهامها.", source: "b9480f", state: machine}
+task.add_due_dates_note: {text: "إضافة تواريخ استحقاق للمهام لإظهارها في الجدول الزمني.", source: "5d870e", state: machine}
+task.open_tasks: {text: "فتح المهام", source: "ef2960", state: machine}
+task.offline_changes_unsynced: {text: ".input {$n :integer}\n.match $n\nzero {{دون اتصال. لم تتم مزامنة {$n} تغيير بعد.}}\none {{دون اتصال. لم تتم مزامنة تغيير واحد بعد.}}\ntwo {{دون اتصال. لم تتم مزامنة تغييرين بعد.}}\nfew {{دون اتصال. لم تتم مزامنة {$n} تغييرات بعد.}}\nmany {{دون اتصال. لم تتم مزامنة {$n} تغييرًا بعد.}}\n* {{دون اتصال. لم تتم مزامنة {$n} تغيير بعد.}}", source: "4caf4d", state: machine}
+task.guest_view_only: {text: "ضيف · للعرض فقط", source: "bfd881", state: machine}
+task.you_see_only_this_project: {text: "ترى هذا المشروع فقط.", source: "c3ac8a", state: machine}
+task.retained_30_days: {text: "تُحفظ لمدة 30 يومًا", source: "1a1563", state: machine}
+task.deleted_june_2: {text: "حُذفت في 2 يونيو", source: "cceda2", state: machine}
+task.cancelled: {text: "الملغاة", source: "a1bf92", state: machine}
+task.cancelled_june_1: {text: "أُلغيت في 1 يونيو", source: "dc9867", state: machine}
+task.return_to_work: {text: "إعادة إلى العمل", source: "394744", state: machine}
+task.projects_summary_12_june2: {text: "12 مهمة · الأقرب 2 يونيو", source: "de2438", state: machine}
+task.give_access_to_project_members: {text: "منح الوصول إلى أعضاء المشروع", source: "36969d", state: machine}
+task.habit_goal: {text: "هدف العادة", source: "f2790b", state: machine}
+task.no_goal: {text: "بلا هدف", source: "80766c", state: machine}
+task.once_a_day: {text: "مرة واحدة يوميًا", source: "a9afbb", state: machine}
+task.thirty_minutes_a_day: {text: "30 دقيقة يوميًا", source: "191008", state: machine}
+task.external_action_states: {text: "حالات الإجراء الخارجي", source: "0985b3", state: machine}
+task.action_done: {text: "تم التنفيذ", source: "04632d", state: machine}
+task.has_confirmation: {text: "يوجد تأكيد", source: "aea357", state: machine}
+task.can_retry: {text: "يمكن إعادة المحاولة", source: "b47b56", state: machine}
+task.unknown_if_succeeded: {text: "غير معروف إن نجح", source: "674291", state: machine}
+task.we_do_not_retry: {text: "لا نُعيد المحاولة تلقائيًا", source: "7f943b", state: machine}
+task.tomorrow_list_team: {text: "غدًا · {$text} · فريق «{$name}»", source: "fdd439", state: machine}
+task.june_19_list_team: {text: "19 يونيو · {$text} · فريق «{$name}»", source: "c448db", state: machine}
+task.shown_in_smart_lists: {text: "في «اليوم» و«7 أيام» و«المسندة إليّ»", source: "417bc1", state: machine}
+task.do_not_show: {text: "عدم العرض", source: "f864aa", state: machine}
+task.tasks_only_visible_in_project: {text: "المهام ظاهرة في المشروع فقط", source: "afe221", state: machine}
+task.meta_june_2_subtasks_2_4: {text: "{$text} · 2 يونيو · 2/4 مهام فرعية", source: "60cbe0", state: machine}
+task.dependency_not_added: {text: "لم تُضف التبعية", source: "50a5cd", state: machine}
+task.two_time_entries: {text: "سجلان للوقت", source: "bb7714", state: machine}
+task.two_timers_explainer: {text: "أثناء عدم اتصال الأجهزة، شُغّل المؤقت مرتين. أُوقف الأقدم عند بدء الأحدث. حُفظ السجلان.", source: "130be3", state: machine}
+task.neutral_1: {text: "الجهة المسؤولة", source: "049e3c", state: machine}
+task.neutral_2: {text: "الجهة المسؤولة · الملكية", source: "836814", state: machine}
+task.neutral_3: {text: "يعتمد على: «{$name}»", source: "caa08d", state: machine}
+task.neutral_4: {text: "«طباعة الملصقات» تعتمد بالفعل على «{$name}»: لا يمكن إنشاء اعتماد عكسي.", source: "a17ce5", state: machine}
