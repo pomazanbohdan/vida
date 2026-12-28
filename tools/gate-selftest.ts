@@ -77,7 +77,7 @@ const cases: Case[] = [
   },
   {
     name: "пропущений переклад",
-    expect: "C7",
+    expect: "C4 тести",
     plant: () => replace("spec/l10n/en.yaml", /^onb\.onb05\.body:.*\r?\n/m, ""),
   },
   {
