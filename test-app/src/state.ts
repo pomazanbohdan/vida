@@ -13,6 +13,8 @@ const EFFECTS: [RegExp, string, string, boolean][] = [
   [/^TASK-62$/, "done:Проєкт в архіві", "archived", true],
   [/^TASK-64$/, "done:Проєкт повернено", "archived", false],
   [/^INF-01$/, "undo:Заблоковано", "blocked", true],
+  [/^INF-01$/, "undo:Заблоковано", "sharing", false],
+  [/^MSG-57$/, "done:Поширення зупинено", "sharing", false],
   [/^INF-11$/, "done:Розблоковано", "blocked", false],
   [/^SET-12$/, "undo:Розблоковано", "blocked", false],
   [/^MSG-47$/, "done:Чат видалено", "chatGone", true],
@@ -46,8 +48,8 @@ export function redirect(done: Done, id: string): string {
   if (done.archived && /^NOTE-(11|16|25|26)$/.test(id)) return "NOTE-56";
   // видалена розмова не повертається, заблокована теж
   const call = /^CALL-(0[234]|1[028]|23)$/.test(id);
-  if (done.chatGone && (call || /^(MSG-(02|19|52)|INF-(01|11))$/.test(id))) return "CHL-28";
-  if (done.blocked && (call || /^MSG-(02|19|20|52)$/.test(id))) return "INF-11";
+  if (done.chatGone && (call || /^(MSG-(02|19|52|56|57)|INF-(01|11))$/.test(id))) return "CHL-28";
+  if (done.blocked && (call || /^MSG-(02|19|20|52|56|57)$/.test(id))) return "INF-11";
   if (done.noWork && id === "NAV-28") return "NAV-03";
   return id;
 }

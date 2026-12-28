@@ -84,7 +84,7 @@ states:
   CHL-01: ["CHL-19","CHL-15"]
   CHN-01: ["CHN-09","CHN-04"]
   FRM-05: ["FRM-12","MSG-10"]
-  MSG-02: ["MSG-22","INF-11","MSG-19","CALL-23","MSG-45","MSG-48","MSG-52"]
+  MSG-02: ["MSG-22","INF-11","MSG-19","CALL-23","MSG-45","MSG-48","MSG-52","MSG-56"]
   CHN-05: ["INF-10"]
   NOTE-01: ["NOTE-20","NOTE-03"]
   TASK-09: ["TASK-89","TASK-56","TASK-19","TASK-20","TASK-21","TASK-16"]
@@ -626,6 +626,8 @@ routes:
   CHL-01: {"Збережене":"CHL-18","Особисті":"CHL-02","Групи":"CHL-03","Канали":"CHL-04","Оголошення «Маяк»":"CHN-01","square-pen":"CHL-19","search":"CHL-07","Дизайн":"FRM-01","Андрій Бондар":"MSG-02","Дизайн · чат":"MSG-01","Софія Мельник":"toast:Ця розмова в демо не показана","Архів":"CHL-17","Робота":"CHL-05","•••":"CHL-10","sliders-horizontal":"CHL-06"}
   MSG-01: {"Про розмову":"INF-02","paperclip":"MSG-11","phone":"CALL-08","video":"CALL-08","Макет запрошення · У роботі":"TASK-09","print.xlsx · 48 КБ":"FILE-06","Закріплено: макети до пʼятниці":"MSG-17","mic":"MSG-08","Стан доставки":"MSG-53"}
   MSG-02: {"Про розмову":"INF-01","paperclip":"MSG-11","phone":"CALL-02","video":"CALL-02","mic":"toast:Утримуйте, щоб записати голосове","Стан доставки":"MSG-53"}
+  MSG-56: {"Про розмову":"INF-01","paperclip":"MSG-11","phone":"CALL-02","video":"CALL-02","mic":"toast:Утримуйте, щоб записати голосове","Стан доставки":"MSG-53","Ви ділитеся місцем":"MSG-57"}
+  MSG-57: {"Зупинити поширення":"done:Поширення зупинено>MSG-02"}
   MSG-17: {"Відповісти":"back","Видалити для всіх":"back"}
   CALL-01: {"phone-off":"back","mic":"CALL-08","video":"CALL-08"}
   CALL-08: {"phone-off":"CALL-10","message-circle":"MSG-01","users":"SPC-03","mic":"toast:Мікрофон вимкнено","video":"toast:Камеру вимкнено","volume-2":"toast:Звук на динамік","monitor":"CALL-09"}

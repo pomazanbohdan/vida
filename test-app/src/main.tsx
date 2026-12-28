@@ -18,7 +18,7 @@ const flipped = new Map<string, boolean>();
 const removed = new Set<string>();
 const acted = new Map<string, number>();
 // різновиди одного екрана: вибір між ними не додає крок «Назад»
-const VARIANTS = [["SPC-09", "SPC-71", "SPC-72", "SPC-73", "SPC-74"], ["CON-14", "CON-29"], ["MSG-02", "INF-11"]];
+const VARIANTS = [["SPC-09", "SPC-71", "SPC-72", "SPC-73", "SPC-74"], ["CON-14", "CON-29"], ["MSG-02", "INF-11", "MSG-56"]];
 const sameScreen = (a: string, b: string) => VARIANTS.some((v) => v.includes(a) && v.includes(b));
 let direction: "slide-next" | "slide-back" = "slide-next";
 function variant(id: string): string {
@@ -33,6 +33,7 @@ function variant(id: string): string {
   if (id === "SPC-77") done.locked = true;
   const next = redirect(done, id);
   if (next !== id) return next;
+  if (id === "MSG-02" && done.sharing) return "MSG-56";
   if (id === "ONB-04" && done.postponed && !done.confirmed) return "ONB-05";
   if (id === "NAV-01") return done.postponed && !done.confirmed ? "NAV-12" : id;
   if (id !== "RCV-01" && !(id === "RCV-04" && done.confirmed) && !(id === "RCV-02" && (done.package || done.failed))) return id;
@@ -203,6 +204,8 @@ function App() {
         });
       // у «Збереженому» немає співрозмовника
       if (to === "MSG-46" && trail().at(-1) === "CHL-18") return go("confirm:Видалити зі «Збереженого»?|Видалити|done:Видалено>CHL-18");
+      // своє місце наживо в особистій розмові видно в ній, доки не зупинено (REQ-CHAT-017)
+      if (to.startsWith("done:Ділимося місцем") && /^MSG-(02|56)$/.test(ownRoom([...trail(), from]) ?? "")) done.sharing = true;
       const was = done.blocked;
       effect(done, from, to, !pressed.current || pressed.current.includes("Андрій Бондар"), trail().at(-1));
       // запрошення з нового простору не переносить у старий
