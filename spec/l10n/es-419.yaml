@@ -1479,7 +1479,7 @@ rcv.recovery_heading: {text: "RECUPERACIÓN", source: "b668d9", state: machine}
 rcv.restore_profile: {text: "Restaurar perfil", source: "28b160", state: machine}
 rcv.file_selected: {text: "Archivo seleccionado", source: "efca39", state: machine}
 rcv.file_did_not_open: {text: "El archivo no se abrió. No se abrieron datos. Verifica la contraseña o elige otro archivo.", source: "388849", state: machine}
-rcv.restored: {text: "Restaurado", source: "b54d62", state: machine}
+rcv.restored: {text: "Se restauró", source: "b54d62", state: machine}
 rcv.profile_on_this_device: {text: "Perfil en este dispositivo", source: "829983", state: machine}
 rcv.profile_management: {text: "Gestión del perfil", source: "add2a1", state: machine}
 rcv.restored_new_device_key: {text: "Restaurado, nueva clave de dispositivo", source: "bfb20f", state: machine}
@@ -1515,9 +1515,9 @@ prf.name_and_photo: {text: "Nombre y foto", source: "4d17ec", state: machine}
 prf.about_me: {text: "Sobre mí", source: "e3ba4e", state: machine}
 prf.pronouns: {text: "Pronombres", source: "8a2aba", state: machine}
 prf.name_pronunciation: {text: "Pronunciación del nombre", source: "fb4b01", state: machine}
-prf.not_recorded: {text: "No grabado", source: "305cc3", state: machine}
+prf.not_recorded: {text: "No grabada", source: "305cc3", state: machine}
 prf.date_of_birth: {text: "Fecha de nacimiento", source: "951842", state: machine}
-prf.not_specified: {text: "No especificado", source: "60f1e9", state: machine}
+prf.not_specified: {text: "No especificada", source: "60f1e9", state: machine}
 prf.status: {text: "Estado", source: "bae7d5", state: machine}
 prf.none: {text: "Ninguno", source: "6eef66", state: machine}
 prf.how_others_see_me: {text: "Cómo me ven los demás", source: "a0058c", state: machine}

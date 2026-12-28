@@ -1434,7 +1434,7 @@ bkp.connect_failed: {text: "تعذّر الاتصال: يلزم التحقق م�
 bkp.fix_data: {text: "تصحيح البيانات", source: "62085e", state: machine}
 bkp.backup_not_opened: {text: "لم تُفتح النسخة الاحتياطية", source: "55dc00", state: machine}
 bkp.june_7_with_device: {text: "7 يونيو · {$text}", source: "c00be7", state: machine}
-bkp.backup_corrupted: {text: "النسخة الاحتياطية تالفة. لم تُستعاد أي بيانات منها، ولم يتغيّر الموجود على الجهاز.", source: "2301c9", state: machine}
+bkp.backup_corrupted: {text: "النسخة الاحتياطية تالفة. لم تُستعد أي بيانات منها، ولم يتغيّر الموجود على الجهاز.", source: "2301c9", state: machine}
 bkp.choose_another_backup: {text: "اختيار نسخة احتياطية أخرى", source: "c2e3d9", state: machine}
 bkp.backup_password: {text: "كلمة مرور النسخة الاحتياطية", source: "d96a60", state: machine}
 bkp.today_time_with_device: {text: "اليوم، {$time} · {$text}", source: "eb9801", state: machine}
@@ -1556,7 +1556,7 @@ prf.where_works: {text: "مكان العمل", source: "8fcae9", state: machine}
 prf.in_office: {text: "في المكتب", source: "a1ab1d", state: machine}
 prf.manage_member: {text: "إدارة العضو", source: "a30be2", state: machine}
 prf.new_profile: {text: "ملف شخصي جديد", source: "ca36da", state: machine}
-prf.separate_from_existing: {text: "منفصل عن الملفات الموجودة", source: "62beca", state: machine}
+prf.separate_from_existing: {text: "منفصل عن الملفات الشخصية الموجودة", source: "62beca", state: machine}
 prf.independent_own_spaces_contacts_keys: {text: "مستقل: مساحات وجهات اتصال ومفاتيح خاصة به", source: "1946b2", state: machine}
 prf.link_from_my_device: {text: "الربط من جهازي", source: "543ad7", state: machine}
 prf.only_for_you_other_person_device_account: {text: "لك وحدك. على الشخص الآخر استخدام حساب جهازه الخاص.", source: "816270", state: machine}

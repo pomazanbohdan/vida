@@ -1428,7 +1428,7 @@ bkp.copies_encrypted_on_device: {text: "备份在设备上加密", source: "8765
 bkp.region: {text: "区域", source: "0f2171", state: machine}
 bkp.bucket: {text: "存储桶", source: "40dafe", state: machine}
 bkp.access_key: {text: "访问密钥", source: "391d64", state: machine}
-bkp.secret_key: {text: "私有密钥", source: "341f53", state: machine}
+bkp.secret_key: {text: "秘密访问密钥", source: "341f53", state: machine}
 bkp.connect: {text: "连接", source: "b65463", state: machine}
 bkp.connect_failed: {text: "连接失败：请检查地址、访问密钥和存储桶名称。备份未开启。", source: "39ba94", state: machine}
 bkp.fix_data: {text: "修正数据", source: "62085e", state: machine}
