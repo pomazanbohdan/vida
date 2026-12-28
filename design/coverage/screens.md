@@ -454,6 +454,7 @@
 | NOTE-58 | Версія нотатки | 15 Нотатки | — |
 | NOTE-25 | Конфлікт нотатки | 15 Нотатки | notes-knowledge, signed-log-engine |
 | NOTE-26 | Збережено офлайн | 15 Нотатки | first-run, files, notes-knowledge, project-app |
+| NOTE-71 | Ідеї для стендів | 15 Нотатки | — |
 | NOTE-27 | Синхронізовано | 15 Нотатки | first-run |
 | NOTE-28 | Немає інших пристроїв | 15 Нотатки | first-run |
 | NOTE-29 | Пристрої не в мережі | 15 Нотатки | first-run |

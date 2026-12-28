@@ -29,6 +29,14 @@ const EFFECTS: [RegExp, string, string, boolean][] = [
   [/^DEV-16$/, "done:Інші пристрої відкликано", "noBrowser", true],
   [/^DEV-16$/, "done:Інші пристрої відкликано", "noLaptop", true],
   [/^CALL-25$/, "done:Журнал очищено", "noLog", true],
+  [/^NOTE-67$/, "done:Нотатку видалено", "noFair", true],
+  [/^NOTE-67$/, "done:Повернуто з архіву", "noFair", true],
+  [/^NOTE-68$/, "done:Нотатку видалено", "noEstimate", true],
+  [/^NOTE-68$/, "done:Повернуто з архіву", "noEstimate", true],
+  [/^NOTE-69$/, "done:Нотатку видалено", "noDraft", true],
+  [/^NOTE-69$/, "done:Нотатку відновлено", "noDraft", true],
+  [/^NOTE-70$/, "done:Доступ відкликано", "noSofia", true],
+  [/^FILE-16$/, "done:Доступ до файла надано", "revoked NOTE-34", false],
 ];
 /** label — підпис натиснутого рядка: у «Заблоковані» є й інші люди */
 export function effect(done: Done, screen: string, to: string, label = true, origin = "") {
@@ -77,6 +85,10 @@ export function prune(done: Done, screen: Node & { id: string }): Node {
     (done.leftGroup && /^CHL-/.test(screen.id) && (row(n, "Дизайн") || row(n, "Дизайн · чат"))) ||
     (done[`revoked ${shared(screen.id)}`] && row(n, "Ірина Гнатюк")) ||
     (done.noYard && screen.id === "NOTE-23" && row(n, "plan-yard.pdf")) ||
+    (done.noFair && screen.id === "NOTE-08" && n.n === "Card Ярмарок 2025") ||
+    (done.noEstimate && screen.id === "NOTE-08" && n.n === "Card Старий кошторис") ||
+    (done.noDraft && screen.id === "NOTE-09" && row(n, "Чернетка афіші")) ||
+    (done.noSofia && screen.id === "NOTE-33" && row(n, "Софія Мельник")) ||
     (done.noBrowser && screen.id === "PRF-01" && row(n, "Браузер Chrome")) ||
     (done.noLaptop && screen.id === "PRF-01" && row(n, "Ноутбук Windows")) ||
     (done.noBrowser && done.noLaptop && n.n === "Button Відкликати всі інші пристрої") ||

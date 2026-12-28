@@ -28,7 +28,7 @@ const chosen = (screen: string, n: Node, value?: string): Node => {
     ...(pick !== undefined && n.n === "Subtitle" ? { t: pick } : {}),
     // збережений загальний обсяг видно й у заголовках релея
     ...(/^DATA-(17|22)$/.test(screen) && picked.has("DATA-17|total") && /з 10 ГБ$/.test(n.t ?? "")
-      ? { t: n.t!.replace(/10 ГБ$/, picked.get("DATA-17|total")!) }
+      ? { t: n.t!.replace(/з 10 ГБ$/, picked.get("DATA-17|total")!) }
       : {}),
     ...(n.ch ? { ch: n.ch.map((c) => chosen(screen, c, pick)) } : {}),
   };
@@ -326,7 +326,7 @@ function App() {
       const words = (n: Node): string => [n.t ?? "", ...(n.ch?.map(words) ?? [])].join(" ");
       const hit = nodes(screen).find((n) => n.l === l);
       pressed.current = hit ? words(hit) : "";
-      if (hit && l.k === "row") opener = `${screen.id}|${titleOf(hit)}`;
+      opener = hit && l.k === "row" ? `${screen.id}|${titleOf(hit)}` : "";
       // знятий перед поширенням файл отримувач не бачить
       if (screen.id === "NOTE-22" && l.to === "NOTE-23") {
         const file = nodes(screen).find((n) => n.checked !== undefined && words(n).includes("plan-yard.pdf"));
@@ -341,7 +341,7 @@ function App() {
         const per = value("Обсяг на людину");
         picked.set("DATA-17|Зберігання", `${value("Строк зберігання")} · ${per === "Без ліміту" ? "без ліміту" : `${per} на людину`}`);
         const total = value("Обсяг загалом");
-        if (total && total !== "Без ліміту") picked.set("DATA-17|total", total);
+        if (total) picked.set("DATA-17|total", total === "Без ліміту" ? "ГБ · без ліміту" : `з ${total}`);
       }
       const no = refused(done, screen.id, nodes(screen).find((n) => n.l === l)!, l.to);
       if (no) return setToast({ text: no });
@@ -421,7 +421,7 @@ function App() {
     },
     toggle: (n, group) => {
       const value = n.role === "radio" && n.l?.to === "back" ? titleOf(n) : undefined;
-      if (value) picked.set(opener, value);
+      if (value && opener.startsWith(`${trail().at(-1)}|`)) picked.set(opener, value);
       if (n.role === "radio")
         for (const o of group) if (o.role === "radio") flipped.set(flipKey(o), o === n || o.l === n.l);
       if (n.role !== "radio") flipped.set(flipKey(n), !ctx.checked(n));
