@@ -36,7 +36,7 @@ const sheetRow=(sh,ic,label,danger)=>{const c=LIB.findOne(x=>x.type==='COMPONENT
 const headerTitle=(s,title,sub)=>{const t=texts(s.children[0]),big=t.reduce((a,b)=>b.fontSize>a.fontSize?b:a);big.characters=title;big.fontSize=28
   const st=t[t.indexOf(big)+1];if(st&&!/Онлайн|Офлайн/.test(st.characters)){st.characters=sub||' ';st.fontSize=13;st.visible=!!sub}}
 const flowOf=prefix=>{const s=screens().find(f=>f.name.startsWith(prefix+'-'));if(!s)throw new Error('немає розділу '+prefix);return s.parent}
-const ISSUED={"ACT":10,"APP":24,"APR":7,"BKP":28,"CAL":36,"CALL":24,"CHL":29,"CHN":22,"CON":36,"DATA":33,"DEV":15,"FILE":15,"FRM":23,"INF":42,"MSG":57,"NAV":29,"NOTE":57,"ONB":11,"PRF":13,"RCV":17,"SET":36,"SPC":94,"TASK":98,"WEB":14,"WIN":5} // пише `bun run spec ids`
+const ISSUED={"ACT":10,"APP":24,"APR":7,"BKP":28,"CAL":36,"CALL":24,"CHL":29,"CHN":22,"CON":37,"DATA":33,"DEV":15,"FILE":15,"FRM":23,"INF":42,"MSG":57,"NAV":29,"NOTE":57,"ONB":11,"PRF":13,"RCV":17,"SET":36,"SPC":94,"TASK":98,"WEB":14,"WIN":5} // пише `bun run spec ids`
 const nextId=prefix=>prefix+'-'+String(Math.max(ISSUED[prefix]||0,...screens().filter(f=>f.name.startsWith(prefix+'-')).map(f=>+f.name.split(/[- ]/)[1]))+1).padStart(2,'0')
 // шаблони шукаємо за будовою, а не за ID
 const template=sheet=>screens().find(s=>sheet?s.children.some(c=>c.name==='Sheet'):/^Type=Back, Actions=0, Lines=4, Variant=1/.test(s.children[0]?.mainComponent?.name||'')&&s.children.length===2&&s.children[1].name==='Content')
