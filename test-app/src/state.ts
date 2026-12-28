@@ -24,6 +24,11 @@ const EFFECTS: [RegExp, string, string, boolean][] = [
   [/^MSG-47$/, "done:Чат видалено", "chatGone", true],
   [/^INF-02$/, "done:Ви вийшли з групи", "leftGroup", true],
   [/^NAV-13$|^SPC-27$|^SET-/, "done:Акаунт прибрано", "noWork", true],
+  [/^DEV-13$/, "done:Доступ відкликано", "noBrowser", true],
+  [/^DEV-15$/, "done:Доступ відкликано", "noLaptop", true],
+  [/^DEV-16$/, "done:Інші пристрої відкликано", "noBrowser", true],
+  [/^DEV-16$/, "done:Інші пристрої відкликано", "noLaptop", true],
+  [/^CALL-25$/, "done:Журнал очищено", "noLog", true],
 ];
 /** label — підпис натиснутого рядка: у «Заблоковані» є й інші люди */
 export function effect(done: Done, screen: string, to: string, label = true, origin = "") {
@@ -71,13 +76,20 @@ export function prune(done: Done, screen: Node & { id: string }): Node {
     (done.blocked && screen.id === "INF-01" && row(n, "Заблокувати")) ||
     (done.leftGroup && /^CHL-/.test(screen.id) && (row(n, "Дизайн") || row(n, "Дизайн · чат"))) ||
     (done[`revoked ${shared(screen.id)}`] && row(n, "Ірина Гнатюк")) ||
-    (done.noYard && screen.id === "NOTE-23" && row(n, "plan-yard.pdf"));
+    (done.noYard && screen.id === "NOTE-23" && row(n, "plan-yard.pdf")) ||
+    (done.noBrowser && screen.id === "PRF-01" && row(n, "Браузер Chrome")) ||
+    (done.noLaptop && screen.id === "PRF-01" && row(n, "Ноутбук Windows")) ||
+    (done.noBrowser && done.noLaptop && n.n === "Button Відкликати всі інші пристрої") ||
+    (done.noLog && screen.id === "CALL-25" && (n.n === "Group" || n.n === "Button Очистити журнал" || /^(СЬОГОДНІ|ВЧОРА)$/.test(n.t ?? "")));
   const clean = (n: Node): Node => ({
     ...n,
     ...(screen.id === "SPC-53" && n.t === "Відкритий" && (done.byRequest || done.byInvite)
       ? { t: done.byRequest ? "За запитом" : "За запрошенням" }
       : {}),
     ...(done.persona && !done.left && n.t === "olenka_dev" ? { t: "Олена Коваль" } : {}),
+    ...((done.noBrowser || done.noLaptop) && screen.id === "PRF-01" && n.t === "ПРИСТРОЇ · 2 ОНЛАЙН"
+      ? { t: done.noLaptop ? "ПРИСТРОЇ · 1 ОНЛАЙН" : "ПРИСТРОЇ · 2 ОНЛАЙН" }
+      : {}),
     ...(done.blocked && screen.id === "SET-12" && n.t === "Петро Сич" ? { t: "Андрій Бондар" } : {}),
     ...(done.blocked && screen.id === "SET-12" && n.t === "ПС" ? { t: "АБ" } : {}),
     ...(n.ch ? { ch: n.ch.filter((c) => !gone(c)).map(clean) } : {}),

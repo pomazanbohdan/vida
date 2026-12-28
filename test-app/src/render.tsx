@@ -283,7 +283,7 @@ export function View({ n, parent, ctx, caption }: { n: Node; parent?: Node; ctx:
         e.preventDefault();
         e.stopPropagation();
         // вибір, що веде на інший екран, показує той екран; решта перемикається на місці
-        if (n.role && (link.to === "toggle" || /^(theme|palette):/.test(link.to)))
+        if (n.role && (link.to === "toggle" || (n.role === "radio" && link.to === "back") || /^(theme|palette):/.test(link.to)))
           ctx.toggle(n, parent?.ch ?? []);
         if (local) ctx.act(key);
         else if (link.to !== "toggle") ctx.follow(link);

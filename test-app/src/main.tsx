@@ -15,6 +15,20 @@ const idAt = (to: string) => /(?:^|[>|])([A-Z]{3,4}-\d\d)$/.exec(to)?.[1];
 // стани, що виникають із раніше зробленого (як variant() у прототипі)
 const done: Done = {};
 const flipped = new Map<string, boolean>();
+/** «екран|рядок» → вибране у шторці, відкритій із цього рядка */
+const picked = new Map<string, string>();
+let opener = "";
+const titleOf = (n: Node): string | undefined =>
+  n.n === "Title" ? n.t : n.ch?.map(titleOf).find((t) => t !== undefined);
+/** Рядок показує вибране значення замість намальованого. */
+const chosen = (screen: string, n: Node, value?: string): Node => {
+  const pick = n.l?.k === "row" ? picked.get(`${screen}|${titleOf(n)}`) : value;
+  return {
+    ...n,
+    ...(pick !== undefined && n.n === "Subtitle" ? { t: pick } : {}),
+    ...(n.ch ? { ch: n.ch.map((c) => chosen(screen, c, pick)) } : {}),
+  };
+};
 const removed = new Set<string>();
 const acted = new Map<string, number>();
 // різновиди одного екрана: вибір між ними не додає крок «Назад»
@@ -30,6 +44,7 @@ function variant(id: string): string {
     // наслідки дій із правами (вихід, блок, архів) «Назад» до першого запуску не скасовує
     for (const k of ["confirmed", "package", "failed", "postponed"]) delete done[k];
     flipped.clear();
+    picked.clear();
     removed.clear();
     acted.clear();
   }
@@ -145,7 +160,7 @@ function App() {
   const theme = usePalette();
   const [tick, setTick] = useState(0);
   const loaded = inContext(showTasks(useScreen(tick)), trail().includes(START));
-  const screen = loaded && (prune(done, loaded) as Screen);
+  const screen = loaded && (chosen(loaded.id, prune(done, loaded)) as Screen);
   const fit = useFit(screen?.r[2] ?? 1, screen?.r[3] ?? 1);
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
@@ -307,6 +322,7 @@ function App() {
       const words = (n: Node): string => [n.t ?? "", ...(n.ch?.map(words) ?? [])].join(" ");
       const hit = nodes(screen).find((n) => n.l === l);
       pressed.current = hit ? words(hit) : "";
+      if (hit && l.k === "row") opener = `${screen.id}|${titleOf(hit)}`;
       // знятий перед поширенням файл отримувач не бачить
       if (screen.id === "NOTE-22" && l.to === "NOTE-23") {
         const file = nodes(screen).find((n) => n.checked !== undefined && words(n).includes("plan-yard.pdf"));
@@ -389,6 +405,8 @@ function App() {
       return flipped.get(flipKey(n)) ?? n.checked!;
     },
     toggle: (n, group) => {
+      const value = n.role === "radio" && n.l?.to === "back" ? titleOf(n) : undefined;
+      if (value) picked.set(opener, value);
       if (n.role === "radio")
         for (const o of group) if (o.role === "radio") flipped.set(flipKey(o), o === n || o.l === n.l);
       if (n.role !== "radio") flipped.set(flipKey(n), !ctx.checked(n));

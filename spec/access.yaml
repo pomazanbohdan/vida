@@ -46,9 +46,9 @@ readonly:
     may: [SPC-43, CHL-28, NAV-06, "toast:*"]
   гість проєкту:
     screens: [TASK-80, TASK-94, TASK-95, TASK-96, NOTE-56, FILE-14, NAV-29]
-    may: [NAV-03, "toast:Лише перегляд", "toast:Завантаження триває"]
+    may: [NAV-03, "toast:Лише перегляд", "toast:Завантаження триває", "toast:Відкриється перегляд файлу"]
   архів проєкту:
     # власник проєкту: активність і повернення з архіву (PRJ-R14, PRJ-R15)
     screens: [TASK-64, TASK-94, TASK-95, TASK-96, NOTE-56, FILE-14, NAV-29]
-    may: [NAV-03, NAV-06, TASK-42, "toast:Лише перегляд", "toast:Завантаження триває"]
+    may: [NAV-03, NAV-06, TASK-42, "toast:Лише перегляд", "toast:Завантаження триває", "toast:Відкриється перегляд файлу"]
 debt: {}
