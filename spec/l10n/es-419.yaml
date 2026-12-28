@@ -1905,7 +1905,7 @@ cal.timezone_moved_from: {text: "Europe/Kyiv · reprogramado desde las {$time}",
 cal.join_video_call: {text: "Unirse a la videollamada", source: "c49a5f", state: machine}
 cal.time_changed_previous_ignored: {text: "La hora cambió. Tu respuesta anterior ya no cuenta.", source: "230dfe", state: machine}
 cal.time_changed_guests_answer_again: {text: "La hora cambió. Las personas invitadas deben responder de nuevo.", source: "4442df", state: machine}
-cal.you_awaiting_reply: {text: "Tú — esperando respuesta", source: "1156bc", state: machine}
+cal.you_awaiting_reply: {text: "Tú — sin respuesta", source: "274c2f", state: machine}
 cal.rsvp_yes: {text: "Asistiré", source: "d0c5eb", state: machine}
 cal.rsvp_maybe: {text: "Quizás", source: "56dd8d", state: machine}
 cal.rsvp_no: {text: "No podré", source: "e70de6", state: machine}
@@ -1951,7 +1951,7 @@ cal.add_file: {text: "Añadir archivo", source: "4881d0", state: machine}
 cal.no_reminder: {text: "Sin recordatorio", source: "0206be", state: machine}
 cal.event_time: {text: "Hora del evento", source: "795e7a", state: machine}
 cal.guest_attending: {text: "{$text} — asistirá", source: "3f5f91", state: machine}
-cal.guest_awaiting_reply: {text: "{$text} — esperando respuesta", source: "d92a65", state: machine}
+cal.guest_awaiting_reply: {text: "{$text} — sin respuesta", source: "7c686d", state: machine}
 cal.edit_event: {text: "Editar evento", source: "a70284", state: machine}
 cal.delete_event: {text: "Eliminar evento", source: "cb30da", state: machine}
 cal.change_event: {text: "Cambiar evento", source: "431a4d", state: machine}

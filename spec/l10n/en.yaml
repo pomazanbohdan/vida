@@ -1905,7 +1905,7 @@ cal.timezone_moved_from: {text: "Europe/Kyiv · moved from {$time}"}
 cal.join_video_call: {text: "Join video call"}
 cal.time_changed_previous_ignored: {text: "The time has changed. Your previous response doesn't count."}
 cal.time_changed_guests_answer_again: {text: "The time has changed. Guests need to respond again."}
-cal.you_awaiting_reply: {text: "You — awaiting reply"}
+cal.you_awaiting_reply: {text: "You — no reply yet"}
 cal.rsvp_yes: {text: "Going"}
 cal.rsvp_maybe: {text: "Maybe"}
 cal.rsvp_no: {text: "Can't go"}
@@ -1951,7 +1951,7 @@ cal.add_file: {text: "Add file"}
 cal.no_reminder: {text: "No reminder"}
 cal.event_time: {text: "Event time"}
 cal.guest_attending: {text: "{$text} — attending", screens: [CAL]}
-cal.guest_awaiting_reply: {text: "{$text} — awaiting reply", screens: [CAL]}
+cal.guest_awaiting_reply: {text: "{$text} — no reply yet", screens: [CAL]}
 cal.edit_event: {text: "Edit event"}
 cal.delete_event: {text: "Delete event"}
 cal.change_event: {text: "Change event"}

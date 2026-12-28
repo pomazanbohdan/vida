@@ -1905,7 +1905,7 @@ cal.timezone_moved_from: {text: "Europe/Kyiv · تغيير الموعد من {$t
 cal.join_video_call: {text: "الانضمام إلى مكالمة الفيديو", source: "c49a5f", state: machine}
 cal.time_changed_previous_ignored: {text: "تغيّر الوقت. لا يُحتسب ردّك السابق.", source: "230dfe", state: machine}
 cal.time_changed_guests_answer_again: {text: "تغيّر الوقت. على الضيوف الرد من جديد.", source: "4442df", state: machine}
-cal.you_awaiting_reply: {text: "أنت — بانتظار الرد", source: "1156bc", state: machine}
+cal.you_awaiting_reply: {text: "أنت — لا رد بعد", source: "274c2f", state: machine}
 cal.rsvp_yes: {text: "سأحضر", source: "d0c5eb", state: machine}
 cal.rsvp_maybe: {text: "ربما", source: "56dd8d", state: machine}
 cal.rsvp_no: {text: "لن أتمكن", source: "e70de6", state: machine}
@@ -1951,7 +1951,7 @@ cal.add_file: {text: "إضافة ملف", source: "4881d0", state: machine}
 cal.no_reminder: {text: "دون تذكير", source: "0206be", state: machine}
 cal.event_time: {text: "وقت الحدث", source: "795e7a", state: machine}
 cal.guest_attending: {text: "{$text} — حضور", source: "3f5f91", state: machine}
-cal.guest_awaiting_reply: {text: "{$text} — بانتظار الرد", source: "d92a65", state: machine}
+cal.guest_awaiting_reply: {text: "{$text} — لا رد بعد", source: "7c686d", state: machine}
 cal.edit_event: {text: "تعديل الحدث", source: "a70284", state: machine}
 cal.delete_event: {text: "حذف الحدث", source: "cb30da", state: machine}
 cal.change_event: {text: "تغيير الحدث", source: "431a4d", state: machine}
@@ -2056,7 +2056,7 @@ frm.topic_created_by: {text: "{$text} · إنشاء الموضوع  ·  #1", sou
 frm.moderates: {text: "{$text} · الإشراف  ·  #3", source: "7d435e", state: machine}
 frm.your_forum: {text: "منتدى · منتداك", source: "9cd8ce", state: machine}
 frm.quoted_forum: {text: "منتدى «{$name}»", source: "6a4d4d", state: machine}
-note.tab_mine: {text: "ملاحظاتي", source: "d42af7", state: machine}
+note.tab_mine: {text: "الخاصة بي", source: "d42af7", state: machine}
 note.tab_shared: {text: "المشتركة", source: "50d0d8", state: machine}
 note.pinned_heading: {text: "المثبّتة", source: "177986", state: machine}
 note.notes_count: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} ملاحظة}}\none {{ملاحظة واحدة}}\ntwo {{ملاحظتان}}\nfew {{{$n} ملاحظات}}\nmany {{{$n} ملاحظةً}}\n* {{{$n} ملاحظة}}", source: "ace5d2", state: machine}

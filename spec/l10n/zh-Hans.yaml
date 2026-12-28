@@ -1905,7 +1905,7 @@ cal.timezone_moved_from: {text: "Europe/Kyiv · 由 {$time} 改期", source: "e9
 cal.join_video_call: {text: "加入视频通话", source: "c49a5f", state: machine}
 cal.time_changed_previous_ignored: {text: "时间已更改，之前的回复不再计入。", source: "230dfe", state: machine}
 cal.time_changed_guests_answer_again: {text: "时间已更改，来宾需要重新回复。", source: "4442df", state: machine}
-cal.you_awaiting_reply: {text: "你 — 等待回复", source: "1156bc", state: machine}
+cal.you_awaiting_reply: {text: "你 — 尚未回复", source: "274c2f", state: machine}
 cal.rsvp_yes: {text: "参加", source: "d0c5eb", state: machine}
 cal.rsvp_maybe: {text: "可能", source: "56dd8d", state: machine}
 cal.rsvp_no: {text: "不参加", source: "e70de6", state: machine}
@@ -1951,7 +1951,7 @@ cal.add_file: {text: "添加文件", source: "4881d0", state: machine}
 cal.no_reminder: {text: "不提醒", source: "0206be", state: machine}
 cal.event_time: {text: "日程时间", source: "795e7a", state: machine}
 cal.guest_attending: {text: "{$text} — 将参加", source: "3f5f91", state: machine}
-cal.guest_awaiting_reply: {text: "{$text} — 等待回复", source: "d92a65", state: machine}
+cal.guest_awaiting_reply: {text: "{$text} — 尚未回复", source: "7c686d", state: machine}
 cal.edit_event: {text: "编辑日程", source: "a70284", state: machine}
 cal.delete_event: {text: "删除日程", source: "cb30da", state: machine}
 cal.change_event: {text: "更改日程", source: "431a4d", state: machine}

@@ -1838,7 +1838,7 @@ cal.june_21_10: {text: "21. Juni, 10:00", source: "30c33e", state: machine}
 cal.june_16_9_12: {text: "16. Juni, 9:00–12:00", source: "1f911b", state: machine}
 cal.time_10_1030_weekly: {text: "10:00–10:30 · wöchentlich", source: "fb6176", state: machine}
 cal.prev_week: {text: "‹ Vorherige Woche", source: "23be14", state: machine}
-cal.next: {text: "Nächster ›", source: "51802b", state: machine}
+cal.next: {text: "Nächste ›", source: "51802b", state: machine}
 cal.prev_days: {text: "‹ Vorherige Tage", source: "e0d97b", state: machine}
 cal.next_days: {text: "Nächste Tage ›", source: "7c9795", state: machine}
 cal.prev_day: {text: "‹ Vorheriger Tag", source: "012932", state: machine}
@@ -1905,7 +1905,7 @@ cal.timezone_moved_from: {text: "Europe/Kyiv · verschoben von {$time}", source:
 cal.join_video_call: {text: "Videoanruf beitreten", source: "c49a5f", state: machine}
 cal.time_changed_previous_ignored: {text: "Die Zeit hat sich geändert. Deine frühere Antwort zählt nicht.", source: "230dfe", state: machine}
 cal.time_changed_guests_answer_again: {text: "Die Zeit hat sich geändert. Gäste müssen erneut antworten.", source: "4442df", state: machine}
-cal.you_awaiting_reply: {text: "Du — wartest auf Antwort", source: "1156bc", state: machine}
+cal.you_awaiting_reply: {text: "Du — noch keine Antwort", source: "274c2f", state: machine}
 cal.rsvp_yes: {text: "Zusagen", source: "d0c5eb", state: machine}
 cal.rsvp_maybe: {text: "Vielleicht", source: "56dd8d", state: machine}
 cal.rsvp_no: {text: "Absagen", source: "e70de6", state: machine}
@@ -1951,7 +1951,7 @@ cal.add_file: {text: "Datei hinzufügen", source: "4881d0", state: machine}
 cal.no_reminder: {text: "Keine Erinnerung", source: "0206be", state: machine}
 cal.event_time: {text: "Terminzeit", source: "795e7a", state: machine}
 cal.guest_attending: {text: "{$text} — nimmt teil", source: "3f5f91", state: machine}
-cal.guest_awaiting_reply: {text: "{$text} — wartet auf Antwort", source: "d92a65", state: machine}
+cal.guest_awaiting_reply: {text: "{$text} — noch keine Antwort", source: "7c686d", state: machine}
 cal.edit_event: {text: "Termin bearbeiten", source: "a70284", state: machine}
 cal.delete_event: {text: "Termin löschen", source: "cb30da", state: machine}
 cal.change_event: {text: "Termin ändern", source: "431a4d", state: machine}

@@ -446,7 +446,7 @@ msg.choose_file: {text: "Вибрати файл", source: "eb7eb7", state: revi
 msg.voice_title: {text: "Голосове", source: "999deb", state: reviewed}
 msg.no_mic: {text: "Без мікрофона голосове не записати.", source: "df70b6", state: reviewed}
 msg.write_text: {text: "Написати текстом", source: "78a8fc", state: reviewed}
-msg.not_all_see: {text: "{$file} бачите не всі в чаті «{$name}».", source: "e7e5eb", state: reviewed}
+msg.not_all_see: {text: "{$file} бачать не всі в чаті «{$name}».", source: "e7e5eb", state: reviewed}
 msg.grant_chat: {text: "Дати доступ чату", source: "7b521c", state: reviewed}
 msg.read_only_new_too: {text: "Лише читання, також новим учасникам", source: "2f9667", state: reviewed}
 msg.send_without_access: {text: "Надіслати без доступу", source: "a94a48", state: reviewed}
@@ -1905,7 +1905,7 @@ cal.timezone_moved_from: {text: "Europe/Kyiv · перенесено з {$time}"
 cal.join_video_call: {text: "Приєднатися до відеодзвінка", source: "c49a5f", state: reviewed}
 cal.time_changed_previous_ignored: {text: "Час змінено. Попередня відповідь не враховується.", source: "230dfe", state: reviewed}
 cal.time_changed_guests_answer_again: {text: "Час змінено. Гості відповідають заново.", source: "4442df", state: reviewed}
-cal.you_awaiting_reply: {text: "Ви — очікує відповіді", source: "1156bc", state: reviewed}
+cal.you_awaiting_reply: {text: "Ви — без відповіді", source: "274c2f", state: reviewed}
 cal.rsvp_yes: {text: "Прийду", source: "d0c5eb", state: reviewed}
 cal.rsvp_maybe: {text: "Можливо", source: "56dd8d", state: reviewed}
 cal.rsvp_no: {text: "Не зможу", source: "e70de6", state: reviewed}
@@ -1943,7 +1943,7 @@ cal.birthdays_from_contacts: {text: "Дні народження з контак
 cal.attachments_heading: {text: "ВКЛАДЕННЯ", source: "b8aca6", state: reviewed}
 cal.add_attachment: {text: "Додати вкладення", source: "8577ca", state: reviewed}
 cal.save_description: {text: "Зберегти опис", source: "3f4bbf", state: reviewed}
-cal.file_not_all_see: {text: "{$file} бачите не всі.", source: "7f97ed", state: reviewed}
+cal.file_not_all_see: {text: "{$file} бачать не всі.", source: "7f97ed", state: reviewed}
 cal.give_access_to_guests: {text: "Дати доступ гостям події", source: "86dcfa", state: reviewed}
 cal.read_only: {text: "Лише читання", source: "601dcc", state: reviewed}
 cal.add_without_access: {text: "Додати без доступу", source: "b2d9ef", state: reviewed}
@@ -1951,7 +1951,7 @@ cal.add_file: {text: "Додати файл", source: "4881d0", state: reviewed}
 cal.no_reminder: {text: "Не нагадувати", source: "0206be", state: reviewed}
 cal.event_time: {text: "Час події", source: "795e7a", state: reviewed}
 cal.guest_attending: {text: "{$text} — прийде", source: "3f5f91", state: reviewed}
-cal.guest_awaiting_reply: {text: "{$text} — очікує відповіді", source: "d92a65", state: reviewed}
+cal.guest_awaiting_reply: {text: "{$text} — без відповіді", source: "7c686d", state: reviewed}
 cal.edit_event: {text: "Редагувати подію", source: "a70284", state: reviewed}
 cal.delete_event: {text: "Видалити подію", source: "cb30da", state: reviewed}
 cal.change_event: {text: "Змінити подію", source: "431a4d", state: reviewed}
@@ -2167,7 +2167,7 @@ note.new_name: {text: "Нова назва", source: "9e627c", state: reviewed}
 note.you_today: {text: "Ви · сьогодні", source: "c5adff", state: reviewed}
 note.you_yesterday: {text: "Ви · вчора", source: "ff26ae", state: reviewed}
 note.readers_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$n} читач не має доступу}}\nfew {{{$n} читачі не мають доступу}}\nmany {{{$n} читачів не мають доступу}}\n* {{{$n} читача не мають доступу}}", source: "362623", state: reviewed}
-note.not_everyone_can_see_file: {text: "{$file} бачите не всі.", source: "7f97ed", state: reviewed}
+note.not_everyone_can_see_file: {text: "{$file} бачать не всі.", source: "7f97ed", state: reviewed}
 note.give_readers_access: {text: "Дати доступ читачам нотатки", source: "2cd353", state: reviewed}
 note.add_without_access: {text: "Додати без доступу", source: "b2d9ef", state: reviewed}
 note.add_to_note: {text: "Додати в нотатку", source: "8b3263", state: reviewed}
