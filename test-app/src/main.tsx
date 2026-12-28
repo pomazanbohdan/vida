@@ -21,6 +21,10 @@ const acted = new Map<string, number>();
 const VARIANTS = [["SPC-09", "SPC-71", "SPC-72", "SPC-73", "SPC-74"], ["CON-14", "CON-29"], ["SPC-09", "SPC-91"], ["MSG-02", "INF-11", "MSG-56"]];
 const sameScreen = (a: string, b: string) => VARIANTS.some((v) => v.includes(a) && v.includes(b));
 let direction: "slide-next" | "slide-back" = "slide-next";
+/** Екрани одного префікса; невідомий префікс — стартові. */
+const screensOf = async (prefix: string): Promise<Screens> =>
+  ((await (load[prefix] ?? load.ONB!)()) as { default: Screens }).default;
+
 function variant(id: string): string {
   if (id === "ONB-01" || id === "ONB-02") {
     // наслідки дій із правами (вихід, блок, архів) «Назад» до першого запуску не скасовує
@@ -102,11 +106,11 @@ function useScreen(tick: number) {
     let live = true;
     const shown = variant(id);
     document.documentElement.dataset.busy = "";
-    void (load[shown.split("-")[0]!] ?? load.ONB!)()
+    void screensOf(shown.split("-")[0]!)
       .then(async (m) => {
-        let next = (m as { default: Screens }).default[shown] ?? null;
-        if (next && outside(done, next)) next = (await load.CHL!()).default["CHL-01"] ?? null;
-        if (next && locked(done, next)) next = (await load.SPC!()).default["SPC-77"] ?? null;
+        let next = m[shown] ?? null;
+        if (next && outside(done, next)) next = (await screensOf("CHL"))["CHL-01"] ?? null;
+        if (next && locked(done, next)) next = (await screensOf("SPC"))["SPC-77"] ?? null;
         if (live) {
           setScreen(next);
           delete document.documentElement.dataset.busy;
@@ -179,7 +183,7 @@ function App() {
   /** текст натиснутого елемента: кому саме адресована дія */
   const pressed = useRef("");
   const go = useCallback(
-    (to: string) => {
+    (to: string): void => {
       const [kind, value = ""] = to.split(/:(.*)/s);
       const from = screenOf();
       // учасник із пошуку потрапляє в спільноту, колишній — у перегляд
@@ -296,7 +300,7 @@ function App() {
   );
 
   if (!screen) return <p className="p-6">Завантаження…</p>;
-  const flipKey = (n: Node) => `${screen.id}:${n.l?.t ?? n.r}`;
+  const flipKey = (n: Node) => `${screen.id}:${n.l?.t ?? n.r.join()}`;
   const ctx: Ctx = withTasks({
     screen: screen.id,
     follow: (l: Link) => {
@@ -363,7 +367,7 @@ function App() {
       setTick((t) => t + 1);
     },
     revealed: nodes(screen).some(
-      (n) => n.l?.to === "toast:Пароль показано" && (acted.get(`${screen.id}:${n.r}`) ?? 0) % 2 === 1,
+      (n) => n.l?.to === "toast:Пароль показано" && (acted.get(`${screen.id}:${n.r.join()}`) ?? 0) % 2 === 1,
     ),
     run: (a: Action, key) => {
       if (a.go) return go(a.go);

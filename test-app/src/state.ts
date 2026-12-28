@@ -64,7 +64,7 @@ const has = (n: Node, text: string): boolean => n.t === text || !!n.ch?.some((c)
 export function prune(done: Done, screen: Node & { id: string }): Node {
   const row = (n: Node, text: string) => n.l?.k === "row" && has(n, text);
   const gone = (n: Node) =>
-    (done.left && ((!done.subscribed && row(n, "Оголошення Rust UA")) || n.l?.t === "Rail Rust" || n.t === "RU")) ||
+    (done.left && ((!done.subscribed && row(n, "Оголошення Rust UA")) || n.n === "Button Rail Rust" || n.t === "RU")) ||
     (done.chatGone && /^CHL-(0[12]|17|26|28)$/.test(screen.id) && row(n, "Андрій Бондар")) ||
     (done.noWork && row(n, "Олена К.")) ||
     (done.archived && screen.id === "TASK-01" && row(n, "Літній фестиваль")) ||

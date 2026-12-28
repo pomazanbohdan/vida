@@ -1,0 +1,6 @@
+# Хеші згенерованого рахуються з байтів: кінці рядків однакові всюди.
+* text=auto eol=lf
+*.fig binary
+*.png binary
+*.woff2 binary
+*.ttf binary

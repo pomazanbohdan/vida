@@ -55,7 +55,7 @@ export function rowMenu(n: Node, ctx: Ctx) {
   const all = [...swipe.right, ...swipe.left].filter((a, i, list) => list.findIndex((o) => o.label === a.label) === i);
   return () =>
     ctx.menu(
-      [...all.map((a): [string, () => void] => [a.label, () => ctx.run(a, `${ctx.screen}:${n.r}`)]), ["Відкрити", () => ctx.follow(n.l!)]],
+      [...all.map((a): [string, () => void] => [a.label, () => ctx.run(a, `${ctx.screen}:${n.r.join()}`)]), ["Відкрити", () => ctx.follow(n.l!)]],
       nameOf(n),
     );
 }
@@ -144,7 +144,7 @@ function grown(list: Node[], ctx: Ctx): Node[] {
     const link = adder(c);
     const k = out.indexOf(c);
     if (!link || k < 1) return;
-    const times = ctx.count(`${ctx.screen}:${link.r}`);
+    const times = ctx.count(`${ctx.screen}:${link.r.join()}`);
     if (!times) return;
     const copies = (of: Node) => Array.from({ length: times }, (_, i) => blank(of, i));
     // новий пункт іде в найближчий список із прапорцями, а не в сусідню картку
@@ -174,7 +174,7 @@ export function View({ n, parent, ctx, caption }: { n: Node; parent?: Node; ctx:
   const s = style(n, parent);
   const link = n.l;
   let body: ReactNode;
-  const key = `${ctx.screen}:${n.r}`;
+  const key = `${ctx.screen}:${n.r.join()}`;
   if (link?.k === "input")
     return (
       <Composer

@@ -26,6 +26,7 @@ rules:
   - {path: "tools/**", fate: keep}
   - {path: "test-app/**", fate: keep}
   - {path: ".github/**", fate: keep}
+  - {path: ".githooks/**", fate: keep}
   - {path: ".agents/**", fate: keep}
-  - {path: "{AGENTS.md,README.md,LICENSE,CONTRIBUTING.md,work.md,package.json,bun.lock,tsconfig.json,.gitignore,skills-lock.json}", fate: keep}
+  - {path: "{AGENTS.md,README.md,LICENSE,CONTRIBUTING.md,work.md,package.json,bun.lock,tsconfig.json,.gitignore,.gitattributes,skills-lock.json}", fate: keep}
   - {path: "LICENSES/**", fate: keep}
