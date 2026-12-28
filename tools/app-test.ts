@@ -68,13 +68,15 @@ for (const id of Object.keys(proto)) {
     }
 }
 // поведінка: фокус на «Скасувати», «Назад» за прямим посиланням, повернення після done: без цілі
+// замість пауз: екран зʼявився й сторінка стихла (100 мс без змін, не довше 2 с)
+const settled = `new Promise(done=>{let t;const end=()=>{if((!document.querySelector('main[data-screen]')||'busy' in document.documentElement.dataset||'moving' in document.documentElement.dataset)&&Date.now()-t0<5000){t=setTimeout(end,50);return}o.disconnect();removeEventListener('hashchange',poke);done()};const poke=()=>{clearTimeout(t);t=setTimeout(end,Date.now()-t0<2000?150:0)};const t0=Date.now(),o=new MutationObserver(poke);o.observe(document.documentElement,{subtree:true,childList:true,attributes:true,characterData:true});addEventListener('hashchange',poke);poke()})`;
 const probe = async (from: string, script: string) => {
   await settle(from);
   await Bun.sleep(150);
   return String(await view.evaluate(`new Promise(done=>{const q=s=>document.querySelector(s);${script}})`));
 };
 for (const [from, to] of [["CHL-01", "MSG-01"]] as const) {
-  const hash = await probe(from, `q('a[href="#${to}"]').click();setTimeout(()=>{dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));setTimeout(()=>done(location.hash),150)},150)`);
+  const hash = await probe(from, `q('a[href="#${to}"]').click();(async()=>{const settled=()=>${settled};await settled();dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));await settled();done(location.hash)})()`);
   if (hash !== "#" + from) problems.push(`Esc із ${to}: ${hash}`);
 }
 const nav = Bun.YAML.parse(await Bun.file(join(ROOT, "spec/nav.yaml")).text()) as { routes: Record<string, Record<string, string>> };
@@ -83,8 +85,6 @@ const focused = await probe(confirmAt[0], `const a=[...document.querySelectorAll
 if (focused !== "Скасувати") problems.push(`підтвердження на ${confirmAt[0]}: у фокусі «${focused}»`);
 
 // жести, меню, поля й перемикачі (spec/behaviour.yaml)
-// замість пауз: екран зʼявився й сторінка стихла (100 мс без змін, не довше 2 с)
-const settled = `new Promise(done=>{let t;const end=()=>{if(!document.querySelector('main[data-screen]')&&Date.now()-t0<3000){t=setTimeout(end,50);return}o.disconnect();removeEventListener('hashchange',poke);done()};const poke=()=>{clearTimeout(t);t=setTimeout(end,Date.now()-t0<2000?100:0)};const t0=Date.now(),o=new MutationObserver(poke);o.observe(document.documentElement,{subtree:true,childList:true,attributes:true,characterData:true});addEventListener('hashchange',poke);poke()})`;
 const helpers = `const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],wait=ms=>new Promise(r=>setTimeout(r,ms)),settled=()=>${settled};
   const pe=(el,type,x,y)=>el.dispatchEvent(new PointerEvent(type,{bubbles:true,pointerId:1,clientX:x,clientY:y,button:0,buttons:type==='pointerup'?0:1}));
   const swipe=async(el,dx)=>{const r=el.getBoundingClientRect(),y=r.top+r.height/2,x=r.left+r.width/2;pe(el,'pointerdown',x,y);await wait(20);pe(el,'pointermove',x+dx/2,y);await wait(30);pe(el,'pointermove',x+dx,y);await wait(30);pe(el,'pointerup',x+dx,y);await wait(150)};
@@ -173,6 +173,15 @@ walk("TASK-42", ["#TASK-62", "Архівувати", "@TASK-24", "Виконат
 walk("SPC-44", ["Підписатися лише на це", "@SPC-41", ...leave], "вихід прибирає підписку, оформлену раніше", /^#CHL-28\|(?![\s\S]*Rust UA)/);
 walk("CHL-28", ["#MSG-02", "#INF-01", "Заблокувати", "@MSG-01", "#INF-02", "Вийти з групи", "Вийти з групи", "@MSG-01"], "після виходу з групи її чат не відкривається", /\|(?![\s\S]*Дизайн\n3 учасники)/);
 walk("TASK-76", ["#TASK-64", "@NOTE-16"], "архів зі списку архіву теж лише читання", /\|[\s\S]*лише читання/);
+const team = ["#MSG-01", "#MSG-11", "#MSG-32", "#MSG-23"];
+walk("CHL-01", [...team, "Надіслати без доступу", "Надіслати файл"], "вибір «без доступу» не видає прав", /^(?![\s\S]*Доступ дано)[\s\S]*без доступу/);
+walk("TASK-48", ["#TASK-87", "#TASK-88", "Додати без доступу", "Додати файл"], "файл задачі без доступу не видає прав", /^(?![\s\S]*Доступ дано)[\s\S]*без доступу/);
+walk("CHN-03", ["#MSG-11", "#MSG-32", "#MSG-23", "Відкрити всім і надіслати"], "доступ з обговорення каналу — для його аудиторії", /^#CHN-03\|/);
+walk("CHL-28", ["#MSG-02", "#INF-01", "Заблокувати", "^", "#NAV-06", "#TASK-17", "#MSG-01"], "центр подій не повертає в заблоковану розмову", /^#MSG-01\|/);
+walk("TASK-50", ["#NOTE-35", "Зберегти роль"], "роль гостя проєкту повертає в проєкт", /^#TASK-50\|/);
+walk("TASK-50", ["#NOTE-35", "Відкликати доступ", "Відкликати доступ", "@NOTE-31"], "відкликання в проєкті не чіпає нотатку", /\|[\s\S]*Ірина Гнатюк/);
+walk("NAV-08", ["#NAV-19", "Андрій Бондар"], "фільтр пошуку по всіх просторах не перемикає простір", /У всіх просторах/);
+walk("SPC-54", ["За запитом", "Зберегти вступ"], "спосіб вступу зберігається", /^#SPC-53\|[\s\S]*За запитом/);
 await Promise.all(Array.from({ length: Math.min(6, navigator.hardwareConcurrency) }, async () => {
   const own = serve();
   const at = `http://127.0.0.1:${own.port}/`;

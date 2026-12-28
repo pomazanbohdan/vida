@@ -13,14 +13,17 @@ const OWN = [...DIRECT, ...COMMUNITY, "CHN-20", "FRM-22"];
 const TEAM = ["MSG-01", "MSG-13", "MSG-26", "MSG-35", "MSG-49", "MSG-50"];
 /** розмова поза командою, з якої відкрито аркуш; «Вкласти» чи його наслідки */
 export function ownRoom(path: string[]): string | undefined {
-  const room = path.findLast((id) => OWN.includes(id) || TEAM.includes(id));
+  const room = lastRoom(path);
   return room && OWN.includes(room) ? room : undefined;
 }
+/** Розмова, з якої досі відкрито аркуші: перехід у розділ чи центр подій її лишає. */
+const lastRoom = (path: string[]) =>
+  path.slice(path.findLastIndex((id) => /^(NAV|TASK)-/.test(id)) + 1).findLast((id) => OWN.includes(id) || TEAM.includes(id));
 /** path — пройдені екрани, останній поточний. Аркуш, відкритий з особистої чи
  *  спільнотної розмови, повертає в неї, а не в розмову команди. */
 export function home(path: string[], target: string): string {
   if (!TEAM.includes(target)) return target;
-  const room = path.findLast((id) => OWN.includes(id) || TEAM.includes(id));
+  const room = lastRoom(path);
   return room && OWN.includes(room) ? room : target;
 }
 

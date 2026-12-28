@@ -9,6 +9,7 @@ export type Done = Record<string, boolean>;
 const EFFECTS: [RegExp, string, string, boolean][] = [
   [/^SPC-48$/, "done:Ви вийшли зі спільноти", "left", true],
   [/^SPC-53$/, "done:Спільноту видалено", "left", true],
+  [/^SPC-53$/, "done:Спільноту видалено", "deleted", true],
   [/^TASK-62$/, "done:Проєкт в архіві", "archived", true],
   [/^TASK-64$/, "done:Проєкт повернено", "archived", false],
   [/^INF-01$/, "undo:Заблоковано", "blocked", true],
@@ -16,11 +17,12 @@ const EFFECTS: [RegExp, string, string, boolean][] = [
   [/^SET-12$/, "undo:Розблоковано", "blocked", false],
   [/^MSG-47$/, "done:Чат видалено", "chatGone", true],
   [/^INF-02$/, "done:Ви вийшли з групи", "leftGroup", true],
-  [/^NOTE-35$/, "done:Доступ відкликано", "revoked", true],
   [/^NAV-13$|^SPC-27$|^SET-/, "done:Акаунт прибрано", "noWork", true],
 ];
 /** label — підпис натиснутого рядка: у «Заблоковані» є й інші люди */
-export function effect(done: Done, screen: string, to: string, label = true) {
+export function effect(done: Done, screen: string, to: string, label = true, origin = "") {
+  // відкликання стосується лише того, звідки відкрили аркуш ролі: нотатки, файла чи проєкту
+  if (screen === "NOTE-35" && to.startsWith("done:Доступ відкликано")) done[`revoked ${shared(origin)}`] = true;
   for (const [at, action, flag, value] of EFFECTS)
     if (at.test(screen) && to.startsWith(action) && (screen !== "SET-12" || label)) done[flag] = value;
   // вихід прибирає й підписки, оформлені раніше (REQ-COMM-010)
@@ -28,6 +30,8 @@ export function effect(done: Done, screen: string, to: string, label = true) {
     for (const k of ["persona", "inRoom", "subscribed"]) delete done[k];
 }
 
+/** різні стани доступу до однієї нотатки — один ресурс */
+const shared = (id: string) => (/^NOTE-3[1-3]$/.test(id) ? "NOTE-31" : id);
 /** екрани учасника спільноти */
 const MEMBER = /^(SPC-(4[156789]|5[03-9]|6[0-24-7]|8[2356])|CHN-20|FRM-22|MSG-54|WEB-11)$/;
 /** екрани проєкту, де його змінюють */
@@ -36,6 +40,7 @@ const PROJECT = /^TASK-(0[689]|10|17|4[2-46-9]|45|5[0-4789]|6[0-2]|6[67]|5[56]|7
 export function redirect(done: Done, id: string): string {
   // екран архіву означає архів, хоч би звідки його відкрили (PRJ-R14)
   if (id === "TASK-64") done.archived = true;
+  if (done.deleted && (MEMBER.test(id) || /^(SPC-(4[234]|84)|MSG-55)$/.test(id))) return "CHL-28";
   if (done.left && MEMBER.test(id) && !(done.subscribed && id === "CHN-20")) return "SPC-42";
   if (done.archived && PROJECT.test(id)) return "TASK-64";
   if (done.archived && /^NOTE-(11|16|25|26)$/.test(id)) return "NOTE-56";
@@ -59,10 +64,13 @@ export function prune(done: Done, screen: Node & { id: string }): Node {
     (done.archived && screen.id === "TASK-01" && row(n, "Літній фестиваль")) ||
     (done.blocked && screen.id === "INF-01" && row(n, "Заблокувати")) ||
     (done.leftGroup && /^CHL-/.test(screen.id) && (row(n, "Дизайн") || row(n, "Дизайн · чат"))) ||
-    (done.revoked && /^NOTE-3[1-4]$/.test(screen.id) && row(n, "Ірина Гнатюк")) ||
+    (done[`revoked ${shared(screen.id)}`] && row(n, "Ірина Гнатюк")) ||
     (done.noYard && screen.id === "NOTE-23" && row(n, "plan-yard.pdf"));
   const clean = (n: Node): Node => ({
     ...n,
+    ...(screen.id === "SPC-53" && n.t === "Відкритий" && (done.byRequest || done.byInvite)
+      ? { t: done.byRequest ? "За запитом" : "За запрошенням" }
+      : {}),
     ...(done.persona && !done.left && n.t === "olenka_dev" ? { t: "Олена Коваль" } : {}),
     ...(done.blocked && screen.id === "SET-12" && n.t === "Петро Сич" ? { t: "Андрій Бондар" } : {}),
     ...(done.blocked && screen.id === "SET-12" && n.t === "ПС" ? { t: "АБ" } : {}),

@@ -100,12 +100,16 @@ function useScreen(tick: number) {
   useEffect(() => {
     let live = true;
     const shown = variant(id);
+    document.documentElement.dataset.busy = "";
     void (load[shown.split("-")[0]!] ?? load.ONB!)()
       .then(async (m) => {
         let next = (m as { default: Screens }).default[shown] ?? null;
         if (next && outside(done, next)) next = (await load.CHL!()).default["CHL-01"] ?? null;
         if (next && locked(done, next)) next = (await load.SPC!()).default["SPC-77"] ?? null;
-        if (live) setScreen(next);
+        if (live) {
+          setScreen(next);
+          delete document.documentElement.dataset.busy;
+        }
       })
       // після оновлення демо старі частини зникають: перечитати сторінку
       .catch(() => location.reload());
@@ -182,14 +186,25 @@ function App() {
       // файл із особистої розмови чи обговорення: права й доступ ті самі, що в команді
       const own = /^MSG-2[34]$/.test(to) ? ownRoom([...trail(), from]) : undefined;
       if (own === "CHL-18") return go("done:Файл надіслано>CHL-18");
+      if (own && to === "MSG-24")
+        return go(`confirm:Ви не власник файла? Співрозмовник не побачить його, доки власник не дасть доступ.|Надіслати без доступу|done:Надіслано без доступу>${own}`);
+      if (own && /^CHN-/.test(own))
+        return go(`confirm:Відкрити файл усім? Канал публічний: файл зможе читати кожен.|Відкрити всім і надіслати|done:Файл надіслано>${own}`);
+      if (own && !/^(MSG-(02|19|52))$/.test(own))
+        return go(`confirm:Дати доступ учасникам обговорення? Без доступу файл не відкриється. Лише читання.|Дати доступ і надіслати|done:Доступ дано, файл надіслано>${own}`);
       if (own)
-        return go(to === "MSG-24"
-          ? `confirm:Ви не власник файла? Співрозмовник не побачить його, доки власник не дасть доступ.|Надіслати без доступу|done:Надіслано без доступу>${own}`
-          : `confirm:Дати доступ співрозмовнику? Без доступу файл не відкриється. Лише читання.|Дати доступ і надіслати|done:Доступ дано, файл надіслано>${own}`);
+        return setAsk({
+          kind: "menu",
+          title: "Співрозмовник не має доступу до файла",
+          items: [
+            ["Дати доступ і надіслати", () => go(`done:Доступ дано, файл надіслано>${own}`)],
+            ["Надіслати без доступу", () => go(`done:Надіслано без доступу>${own}`)],
+          ],
+        });
       // у «Збереженому» немає співрозмовника
       if (to === "MSG-46" && trail().at(-1) === "CHL-18") return go("confirm:Видалити зі «Збереженого»?|Видалити|done:Видалено>CHL-18");
       const was = done.blocked;
-      effect(done, from, to, !pressed.current || pressed.current.includes("Андрій Бондар"));
+      effect(done, from, to, !pressed.current || pressed.current.includes("Андрій Бондар"), trail().at(-1));
       // запрошення з нового простору не переносить у старий
       if (idAt(to) === "SPC-03" && trail().includes("SPC-87")) return go("done:Запрошення надіслано>SPC-87");
       if (from === "SPC-44" && to.startsWith("done:")) done.subscribed = true;
@@ -261,6 +276,7 @@ function App() {
       else if (idAt(to)) {
         // імпорт контактів під час першого запуску
         const path = trail();
+        if (/^NAV-2[12]$/.test(to) && path.lastIndexOf("NAV-23") > path.lastIndexOf("NAV-08")) return go("done:Фільтр застосовано>NAV-23");
         const next = to === "CON-01" && /^(CON-24|CON-21|CON-19|CON-17)$/.test(from) && path.includes("ONB-06") ? "ONB-07" : home([...path, from], to);
         // аркуш повернув у розмову, з якої його відкрито
         if (next !== to && path.includes(next)) return go(`done:Надіслано>${next}`);
@@ -298,12 +314,21 @@ function App() {
         done.persona = on("Олена Коваль");
         delete done.left;
       }
+      // вибраний спосіб вступу видно в керуванні спільнотою
+      if (screen.id === "SPC-54" && l.to.startsWith("done:")) {
+        const marked = nodes(screen).find((n) => n.role === "radio" && ctx.checked(n));
+        const pick = marked && ["За запитом", "За запрошенням"].find((t) => words(marked).includes(t));
+        done.byRequest = pick === "За запитом";
+        done.byInvite = pick === "За запрошенням";
+      }
       if (l.to === "more") {
         // кнопка «…» відкриває меню свого рядка
         const own = nodes(screen).find((n) => n.l === l)!;
         const [x, y] = [own.r[0] + own.r[2] / 2, own.r[1] + own.r[3] / 2];
         const row = nodes(screen).find((n) => n.l?.k === "row" && rect(n, x, y));
         if (row) rowMenu(row, ctx)?.();
+      } else if (l.to.startsWith("done:Доступ дано, файл") && nodes(screen).some((n) => n.checked !== undefined && /без доступу/.test(words(n)) && ctx.checked(n))) {
+        go(screen.id === "MSG-23" ? "done:Надіслано без доступу>MSG-26" : l.to.replace(/Доступ дано, файл ([^>]+)/, "Файл $1 без доступу"));
       } else if (l.to !== "msg" && l.to !== "toggle") go(l.to);
     },
     href: (l) => (idAt(l.to) === l.to ? `#${l.to}` : undefined),

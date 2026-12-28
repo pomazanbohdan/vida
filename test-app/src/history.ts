@@ -13,6 +13,20 @@ export function push(id: string) {
   changed();
 }
 
+/** history.go асинхронний: доки крок не зроблено, сторінка це позначає */
+function go(delta: number, then?: () => void) {
+  document.documentElement.dataset.moving = "";
+  addEventListener(
+    "popstate",
+    () => {
+      then?.();
+      delete document.documentElement.dataset.moving;
+    },
+    { once: true },
+  );
+  history.go(delta);
+}
+
 /** Поточним стає id, а шляхом до нього — keep (початок чинного шляху). */
 export function settle(id: string, keep: string[] = trail()) {
   const apply = () => {
@@ -21,13 +35,12 @@ export function settle(id: string, keep: string[] = trail()) {
   };
   const steps = trail().length - keep.length;
   if (steps <= 0) return apply();
-  addEventListener("popstate", apply, { once: true });
-  history.go(-steps);
+  go(-steps, apply);
 }
 
 /** «Назад» за прямим посиланням не виводить із демо. */
 export function back(steps = 1) {
   const have = trail().length;
-  if (have) history.go(-Math.min(steps, have));
+  if (have) go(-Math.min(steps, have));
   else if (screenOf() !== START) settle(START, []);
 }
