@@ -393,20 +393,20 @@ set.contacts_count: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 位联系�
 chat.preview.unread: {text: ".input {$n :integer}\n.match $n\n* {{{$text} · {$n} 条新消息}}", source: "1af68d", state: machine}
 msg.pinned: {text: "已置顶：{$text}", source: "3f24e5", state: machine}
 msg.task_in_progress: {text: "{$text} · 进行中", source: "8c0183", state: machine}
-msg.edited: {text: "{$text} · 已编辑", source: "e3b8bb", state: machine}
-msg.voice: {text: "语音消息 · {$text}", source: "dd11b3", state: machine}
+msg.edited: {text: "{$time} · 已编辑", source: "2e0c13", state: machine}
+msg.voice: {text: "语音消息 · {$time}", source: "01b9ad", state: machine}
 msg.on_device: {text: "在本机", source: "7977af", state: machine}
 msg.send_silently: {text: "静音发送", source: "77e012", state: machine}
 msg.schedule: {text: "定时发送", source: "0a8ada", state: machine}
 msg.when_to_send: {text: "发送时间", source: "b95470", state: machine}
 msg.in_an_hour: {text: "一小时后", source: "7e2376", state: machine}
-msg.tomorrow_at: {text: "明天 {$text}", source: "06d215", state: machine}
+msg.tomorrow_at: {text: "明天 {$time}", source: "871310", state: machine}
 msg.pick_date: {text: "选择日期和时间", source: "c4aa38", state: machine}
 msg.sent_when_online: {text: "设备联网后发送。", source: "3f00a2", state: machine}
-msg.scheduled_tomorrow: {text: "已定时：明天 {$text}", source: "ad2956", state: machine}
+msg.scheduled_tomorrow: {text: "已定时：明天 {$time}", source: "9e0561", state: machine}
 msg.send_now: {text: "立即发送", source: "dae330", state: machine}
 msg.change_time: {text: "更改时间", source: "56e81d", state: machine}
-msg.recording: {text: "● {$text}   ‹ 滑动取消", source: "bd5907", state: machine}
+msg.recording: {text: "● {$time}   ‹ 滑动取消", source: "4f2a93", state: machine}
 msg.mention: {text: "提及", source: "512580", state: machine}
 msg.all_members: {text: "所有成员", source: "2ed2c0", state: machine}
 msg.attach.photo: {text: "照片", source: "d01d90", state: machine}
@@ -426,14 +426,14 @@ msg.share_live: {text: "共享实时位置", source: "824abf", state: machine}
 msg.minutes15: {text: "15 分钟", source: "899761", state: machine}
 msg.hour1: {text: "1 小时", source: "f030c3", state: machine}
 msg.members: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 位成员}}", source: "3d0fe5", state: machine}
-msg.votes: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 票 · {$text}}}", source: "65865d", state: machine}
+msg.votes: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 票 · {$time}}}", source: "eabc6d", state: machine}
 msg.file_kb: {text: "{$text} · {$n} KB", source: "cb3350", state: machine}
 msg.details: {text: "消息详情", source: "57cf91", state: machine}
 msg.written_offline: {text: "离线撰写", source: "c8eed7", state: machine}
-msg.today_at: {text: "今天 {$text}", source: "5c08ff", state: machine}
+msg.today_at: {text: "今天 {$time}", source: "9f960f", state: machine}
 msg.sent: {text: "已发送", source: "35f49d", state: machine}
-msg.read_at: {text: "已读 · {$text}", source: "3b421f", state: machine}
-msg.delivered_at: {text: "已送达 · {$text}", source: "1ba134", state: machine}
+msg.read_at: {text: "已读 · {$time}", source: "4ef2a1", state: machine}
+msg.delivered_at: {text: "已送达 · {$time}", source: "e4408c", state: machine}
 msg.delete_for_all: {text: "为所有人删除", source: "e055a8", state: machine}
 msg.with_file: {text: "带文件的消息", source: "146df4", state: machine}
 msg.no_space: {text: "设备空间不足。消息未发布。", source: "3ada02", state: machine}
@@ -463,7 +463,7 @@ msg.access_request: {text: "访问申请", source: "b41f0e", state: machine}
 msg.asks_to_read: {text: "{$text} 申请查看 {$file}。", source: "1101e2", state: machine}
 msg.grant_access: {text: "授权", source: "c84625", state: machine}
 msg.decline_request: {text: "拒绝申请", source: "860da6", state: machine}
-msg.delivered_of: {text: "已送达 {$text}", source: "2b19e4", state: machine}
+msg.delivered_of: {text: "已送达 {$done}/{$total}", source: "52f193", state: machine}
 msg.file_no_access: {text: "无权访问的文件", source: "73e3d6", state: machine}
 msg.who_can_share_sees: {text: "可分享此文件的人会看到申请。", source: "3464b1", state: machine}
 msg.request_access: {text: "申请访问权限", source: "859ca6", state: machine}
@@ -477,7 +477,7 @@ msg.not_your_owner: {text: "您不是所有者", source: "27ddc5", state: machin
 msg.everyone_here_sees: {text: "此处所有人可见", source: "ca32c4", state: machine}
 msg.size_mb: {text: "{$n} MB", source: "ebcafe", state: machine}
 msg.members_no_access: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 位成员没有访问权限}}", source: "c0f5cb", state: machine}
-msg.time_no_access: {text: ".input {$n :integer}\n.match $n\n* {{{$text} · {$n} 人无访问权限}}", source: "71d75d", state: machine}
+msg.time_no_access: {text: ".input {$n :integer}\n.match $n\n* {{{$time} · {$n} 人无访问权限}}", source: "785109", state: machine}
 msg.wont_see: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 位成员将看不到 {$file}。文件所有者可以授权。}}", source: "fc5387", state: machine}
 msg.file_not_loaded: {text: "{$file} · {$n} MB · 未下载", source: "face29", state: machine}
 msg.file_loading: {text: "{$file} · 正在下载 · {$size}/{$n} MB", source: "bee05e", state: machine}
@@ -2542,7 +2542,7 @@ task.view_list: {text: "查看列表", source: "b73a9e", state: machine}
 task.view_access: {text: "查看访问权限", source: "581b9e", state: machine}
 task.project_label: {text: "项目", source: "f6f4da", state: machine}
 task.column_in_progress_upper_count: {text: "进行中 · {$n}", source: "7839fc", state: machine}
-task.meta_you_june_2_subtasks_2_4: {text: "你 · {$date} · {$done}/{$total} 个子任务", source: "ccc86f", state: machine}
+task.meta_you_june_2_subtasks_2_4: {text: "你 · {$date} · {$done}/{$total} 个子任务", source: "a9fa74", state: machine}
 task.column_todo_upper_count: {text: "待办 · {$n}", source: "35c4e2", state: machine}
 task.column_done_upper_count: {text: "完成 · {$n}", source: "ea2901", state: machine}
 task.view_board: {text: "看板", source: "e879b0", state: machine}
@@ -2820,7 +2820,7 @@ task.june_19_list_team: {text: "{$date} · {$text} · 团队“{$name}”", sour
 task.shown_in_smart_lists: {text: "在“今天”、“7 天”和“分配给我”中", source: "417bc1", state: machine}
 task.do_not_show: {text: "不显示", source: "f864aa", state: machine}
 task.tasks_only_visible_in_project: {text: "任务仅在项目中可见", source: "afe221", state: machine}
-task.meta_june_2_subtasks_2_4: {text: "{$text} · {$date} · {$done}/{$total} 个子任务", source: "7f1177", state: machine}
+task.meta_june_2_subtasks_2_4: {text: "{$text} · {$date} · {$done}/{$total} 个子任务", source: "7931e6", state: machine}
 task.dependency_not_added: {text: "未添加依赖关系", source: "50a5cd", state: machine}
 task.two_time_entries: {text: "两条时间记录", source: "bb7714", state: machine}
 task.two_timers_explainer: {text: "设备离线期间，计时器被启动了两次。较新的计时器启动时，较旧的停止。两条记录都已保存。", source: "130be3", state: machine}

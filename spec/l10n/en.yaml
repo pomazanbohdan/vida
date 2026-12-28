@@ -393,20 +393,20 @@ set.contacts_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} contact}
 chat.preview.unread: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} new}}\n* {{{$text} · {$n} new}}", screens: [CHL]}
 msg.pinned: {text: "Pinned: {$text}", screens: [MSG]}
 msg.task_in_progress: {text: "{$text} · In progress", screens: [MSG]}
-msg.edited: {text: "{$text} · edited", screens: [MSG]}
-msg.voice: {text: "Voice message · {$text}", screens: [MSG]}
+msg.edited: {text: "{$time} · edited"}
+msg.voice: {text: "Voice message · {$time}"}
 msg.on_device: {text: "on device"}
 msg.send_silently: {text: "Send without sound"}
 msg.schedule: {text: "Schedule"}
 msg.when_to_send: {text: "When to send"}
 msg.in_an_hour: {text: "In an hour"}
-msg.tomorrow_at: {text: "Tomorrow, {$text}", screens: [MSG]}
+msg.tomorrow_at: {text: "Tomorrow, {$time}"}
 msg.pick_date: {text: "Pick date and time"}
 msg.sent_when_online: {text: "Will be sent when the device is online."}
-msg.scheduled_tomorrow: {text: "Scheduled: tomorrow, {$text}", screens: [MSG]}
+msg.scheduled_tomorrow: {text: "Scheduled: tomorrow, {$time}"}
 msg.send_now: {text: "Send now"}
 msg.change_time: {text: "Change time"}
-msg.recording: {text: "● {$text}   ‹ swipe to cancel", screens: [MSG]}
+msg.recording: {text: "● {$time}   ‹ swipe to cancel"}
 msg.mention: {text: "Mention"}
 msg.all_members: {text: "All members"}
 msg.attach.photo: {text: "Photo"}
@@ -426,14 +426,14 @@ msg.share_live: {text: "Share live location"}
 msg.minutes15: {text: "15 minutes"}
 msg.hour1: {text: "1 hour"}
 msg.members: {text: ".input {$n :integer}\n.match $n\none {{{$n} member}}\n* {{{$n} members}}"}
-msg.votes: {text: ".input {$n :integer}\n.match $n\none {{{$n} vote · {$text}}}\n* {{{$n} votes · {$text}}}", screens: [MSG]}
+msg.votes: {text: ".input {$n :integer}\n.match $n\none {{{$n} vote · {$time}}}\n* {{{$n} votes · {$time}}}"}
 msg.file_kb: {text: "{$text} · {$n} KB", screens: [CHL, MSG]}
 msg.details: {text: "Message details"}
 msg.written_offline: {text: "Written offline"}
-msg.today_at: {text: "today, {$text}", screens: [MSG]}
+msg.today_at: {text: "today, {$time}"}
 msg.sent: {text: "Sent"}
-msg.read_at: {text: "Read · {$text}", screens: [MSG]}
-msg.delivered_at: {text: "Delivered · {$text}", screens: [MSG]}
+msg.read_at: {text: "Read · {$time}"}
+msg.delivered_at: {text: "Delivered · {$time}"}
 msg.delete_for_all: {text: "Delete for everyone"}
 msg.with_file: {text: "Message with a file"}
 msg.no_space: {text: "No space on the device. The message wasn't published."}
@@ -463,7 +463,7 @@ msg.access_request: {text: "Access request"}
 msg.asks_to_read: {text: "{$text} asks to read {$file}.", screens: [MSG]}
 msg.grant_access: {text: "Give access"}
 msg.decline_request: {text: "Decline request"}
-msg.delivered_of: {text: "delivered {$text}", screens: [MSG]}
+msg.delivered_of: {text: "delivered {$done}/{$total}"}
 msg.file_no_access: {text: "File without access"}
 msg.who_can_share_sees: {text: "Someone who can share this file will see the request."}
 msg.request_access: {text: "Request access"}
@@ -477,7 +477,7 @@ msg.not_your_owner: {text: "You're not the owner"}
 msg.everyone_here_sees: {text: "Everyone here can see it"}
 msg.size_mb: {text: "{$n} MB"}
 msg.members_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$n} member doesn't have access}}\n* {{{$n} members don't have access}}"}
-msg.time_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} without access}}\n* {{{$text} · {$n} without access}}", screens: [MSG]}
+msg.time_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$time} · {$n} without access}}\n* {{{$time} · {$n} without access}}"}
 msg.wont_see: {text: ".input {$n :integer}\n.match $n\none {{{$n} member won't see {$file}. The file owner can give access.}}\n* {{{$n} members won't see {$file}. The file owner can give access.}}"}
 msg.file_not_loaded: {text: "{$file} · {$n} MB · not downloaded"}
 msg.file_loading: {text: "{$file} · downloading · {$size} of {$n} MB"}
@@ -2542,7 +2542,7 @@ task.view_list: {text: "View list"}
 task.view_access: {text: "View access"}
 task.project_label: {text: "Project"}
 task.column_in_progress_upper_count: {text: "IN PROGRESS · {$n}"}
-task.meta_you_june_2_subtasks_2_4: {text: "You · {$date} · {$done}/{$total} subtasks"}
+task.meta_you_june_2_subtasks_2_4: {text: "You · {$date} · subtasks: {$done}/{$total}"}
 task.column_todo_upper_count: {text: "TO DO · {$n}"}
 task.column_done_upper_count: {text: "DONE · {$n}"}
 task.view_board: {text: "Board"}
@@ -2820,7 +2820,7 @@ task.june_19_list_team: {text: "{$date} · {$text} · Team “{$name}”", scree
 task.shown_in_smart_lists: {text: "In “Today”, “7 days”, and “Assigned to me”"}
 task.do_not_show: {text: "Don't show"}
 task.tasks_only_visible_in_project: {text: "Tasks are visible only in the project"}
-task.meta_june_2_subtasks_2_4: {text: "{$text} · {$date} · {$done}/{$total} subtasks", screens: ["TASK"]}
+task.meta_june_2_subtasks_2_4: {text: "{$text} · {$date} · subtasks: {$done}/{$total}", screens: ["TASK"]}
 task.dependency_not_added: {text: "Dependency not added"}
 task.two_time_entries: {text: "Two time entries"}
 task.two_timers_explainer: {text: "While the devices were offline, the timer was started twice. The older one was stopped when the newer one started. Both entries were saved."}

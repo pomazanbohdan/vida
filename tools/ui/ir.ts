@@ -127,17 +127,19 @@ export function lookup(messages: [key: string, text: string, screens?: string[]]
       const names: string[] = [];
       const parts = t.split(/\{\$([\w-]+)\}/);
       const source = parts.map((part, i) => (i % 2 ? (names.push(part), ARG[part] ?? "([^«»]+)") : RegExp.escape(part))).join("");
-      return { key, names, only: names.includes("text") ? scope.get(key) : undefined, re: new RegExp(`^${source}$`), fixed: parts.filter((_, i) => !(i % 2)).join("").length };
+      return { key, names, texts: names.filter((n) => n === "text").length, only: names.includes("text") ? scope.get(key) : undefined, re: new RegExp(`^${source}$`), fixed: parts.filter((_, i) => !(i % 2)).join("").length };
     })
     // спершу довший незмінний текст: «… · доставлено» точніший за «Ви: {$text}»
-    .sort((a, b) => b.fixed - a.fixed);
+    .sort((a, b) => b.fixed - a.fixed || a.texts - b.texts);
+  const dateOnly = new RegExp(`^${ARG.date}$`);
   return (text, section = "") => {
     const key = exact.get(text);
     if (key) return { key };
     for (const p of patterns) {
       if (p.only && !p.only.includes(section)) continue;
       const m = p.re.exec(text);
-      if (m) return { key: p.key, args: Object.fromEntries(p.names.map((n, i) => [n, n === "date" || n === "month" ? isoDate(m[i + 1] ?? "") : (m[i + 1] ?? "")])) };
+      // дата цілком — не вміст людини: для неї є {$date}
+      if (m && !p.names.some((n, i) => n === "text" && dateOnly.test(m[i + 1] ?? ""))) return { key: p.key, args: Object.fromEntries(p.names.map((n, i) => [n, n === "date" || n === "month" ? isoDate(m[i + 1] ?? "") : (m[i + 1] ?? "")])) };
     }
     return undefined;
   };

@@ -393,20 +393,20 @@ set.contacts_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} Kontakt}
 chat.preview.unread: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} neu}}\n* {{{$text} · {$n} neu}}", source: "1af68d", state: machine}
 msg.pinned: {text: "Angeheftet: {$text}", source: "3f24e5", state: machine}
 msg.task_in_progress: {text: "{$text} · In Arbeit", source: "8c0183", state: machine}
-msg.edited: {text: "{$text} · bearbeitet", source: "e3b8bb", state: machine}
-msg.voice: {text: "Sprachnachricht · {$text}", source: "dd11b3", state: machine}
+msg.edited: {text: "{$time} · bearbeitet", source: "2e0c13", state: machine}
+msg.voice: {text: "Sprachnachricht · {$time}", source: "01b9ad", state: machine}
 msg.on_device: {text: "auf dem Gerät", source: "7977af", state: machine}
 msg.send_silently: {text: "Ohne Ton senden", source: "77e012", state: machine}
 msg.schedule: {text: "Planen", source: "0a8ada", state: machine}
 msg.when_to_send: {text: "Wann senden", source: "b95470", state: machine}
 msg.in_an_hour: {text: "In einer Stunde", source: "7e2376", state: machine}
-msg.tomorrow_at: {text: "Morgen, {$text}", source: "06d215", state: machine}
+msg.tomorrow_at: {text: "Morgen, {$time}", source: "871310", state: machine}
 msg.pick_date: {text: "Datum und Uhrzeit wählen", source: "c4aa38", state: machine}
 msg.sent_when_online: {text: "Wird gesendet, sobald das Gerät online ist.", source: "3f00a2", state: machine}
-msg.scheduled_tomorrow: {text: "Geplant: morgen, {$text}", source: "ad2956", state: machine}
+msg.scheduled_tomorrow: {text: "Geplant: morgen, {$time}", source: "9e0561", state: machine}
 msg.send_now: {text: "Jetzt senden", source: "dae330", state: machine}
 msg.change_time: {text: "Zeit ändern", source: "56e81d", state: machine}
-msg.recording: {text: "● {$text}   ‹ zum Abbrechen wischen", source: "bd5907", state: machine}
+msg.recording: {text: "● {$time}   ‹ zum Abbrechen wischen", source: "4f2a93", state: machine}
 msg.mention: {text: "Erwähnen", source: "512580", state: machine}
 msg.all_members: {text: "Alle Mitglieder", source: "2ed2c0", state: machine}
 msg.attach.photo: {text: "Foto", source: "d01d90", state: machine}
@@ -426,14 +426,14 @@ msg.share_live: {text: "Live-Standort teilen", source: "824abf", state: machine}
 msg.minutes15: {text: "15 Minuten", source: "899761", state: machine}
 msg.hour1: {text: "1 Stunde", source: "f030c3", state: machine}
 msg.members: {text: ".input {$n :integer}\n.match $n\none {{{$n} Mitglied}}\n* {{{$n} Mitglieder}}", source: "3d0fe5", state: machine}
-msg.votes: {text: ".input {$n :integer}\n.match $n\none {{{$n} Stimme · {$text}}}\n* {{{$n} Stimmen · {$text}}}", source: "65865d", state: machine}
+msg.votes: {text: ".input {$n :integer}\n.match $n\none {{{$n} Stimme · {$time}}}\n* {{{$n} Stimmen · {$time}}}", source: "eabc6d", state: machine}
 msg.file_kb: {text: "{$text} · {$n} KB", source: "cb3350", state: machine}
 msg.details: {text: "Nachrichtendetails", source: "57cf91", state: machine}
 msg.written_offline: {text: "Offline geschrieben", source: "c8eed7", state: machine}
-msg.today_at: {text: "heute, {$text}", source: "5c08ff", state: machine}
+msg.today_at: {text: "heute, {$time}", source: "9f960f", state: machine}
 msg.sent: {text: "Gesendet", source: "35f49d", state: machine}
-msg.read_at: {text: "Gelesen · {$text}", source: "3b421f", state: machine}
-msg.delivered_at: {text: "Zugestellt · {$text}", source: "1ba134", state: machine}
+msg.read_at: {text: "Gelesen · {$time}", source: "4ef2a1", state: machine}
+msg.delivered_at: {text: "Zugestellt · {$time}", source: "e4408c", state: machine}
 msg.delete_for_all: {text: "Für alle löschen", source: "e055a8", state: machine}
 msg.with_file: {text: "Nachricht mit Datei", source: "146df4", state: machine}
 msg.no_space: {text: "Kein Speicherplatz auf dem Gerät. Die Nachricht wurde nicht veröffentlicht.", source: "3ada02", state: machine}
@@ -463,7 +463,7 @@ msg.access_request: {text: "Zugriffsanfrage", source: "b41f0e", state: machine}
 msg.asks_to_read: {text: "{$text} möchte {$file} lesen.", source: "1101e2", state: machine}
 msg.grant_access: {text: "Zugriff geben", source: "c84625", state: machine}
 msg.decline_request: {text: "Anfrage ablehnen", source: "860da6", state: machine}
-msg.delivered_of: {text: "zugestellt {$text}", source: "2b19e4", state: machine}
+msg.delivered_of: {text: "zugestellt {$done}/{$total}", source: "52f193", state: machine}
 msg.file_no_access: {text: "Datei ohne Zugriff", source: "73e3d6", state: machine}
 msg.who_can_share_sees: {text: "Die Anfrage sieht, wer diese Datei teilen darf.", source: "3464b1", state: machine}
 msg.request_access: {text: "Zugriff anfragen", source: "859ca6", state: machine}
@@ -477,7 +477,7 @@ msg.not_your_owner: {text: "Du bist nicht Eigentümer", source: "27ddc5", state:
 msg.everyone_here_sees: {text: "Alle hier sehen es", source: "ca32c4", state: machine}
 msg.size_mb: {text: "{$n} MB", source: "ebcafe", state: machine}
 msg.members_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$n} Mitglied hat keinen Zugriff}}\n* {{{$n} Mitglieder haben keinen Zugriff}}", source: "c0f5cb", state: machine}
-msg.time_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} ohne Zugriff}}\n* {{{$text} · {$n} ohne Zugriff}}", source: "71d75d", state: machine}
+msg.time_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$time} · {$n} ohne Zugriff}}\n* {{{$time} · {$n} ohne Zugriff}}", source: "785109", state: machine}
 msg.wont_see: {text: ".input {$n :integer}\n.match $n\none {{{$n} Mitglied sieht {$file} nicht. Zugriff kann der Eigentümer der Datei geben.}}\n* {{{$n} Mitglieder sehen {$file} nicht. Zugriff kann der Eigentümer der Datei geben.}}", source: "fc5387", state: machine}
 msg.file_not_loaded: {text: "{$file} · {$n} MB · nicht heruntergeladen", source: "face29", state: machine}
 msg.file_loading: {text: "{$file} · wird heruntergeladen · {$size} von {$n} MB", source: "bee05e", state: machine}
@@ -2542,7 +2542,7 @@ task.view_list: {text: "Liste ansehen", source: "b73a9e", state: machine}
 task.view_access: {text: "Zugriff ansehen", source: "581b9e", state: machine}
 task.project_label: {text: "Projekt", source: "f6f4da", state: machine}
 task.column_in_progress_upper_count: {text: "IN ARBEIT · {$n}", source: "7839fc", state: machine}
-task.meta_you_june_2_subtasks_2_4: {text: "Du · {$date} · {$done}/{$total} Teilaufgaben", source: "ccc86f", state: machine}
+task.meta_you_june_2_subtasks_2_4: {text: "Du · {$date} · Unteraufgaben: {$done}/{$total}", source: "a9fa74", state: machine}
 task.column_todo_upper_count: {text: "ZU TUN · {$n}", source: "35c4e2", state: machine}
 task.column_done_upper_count: {text: "FERTIG · {$n}", source: "ea2901", state: machine}
 task.view_board: {text: "Board", source: "e879b0", state: machine}
@@ -2820,7 +2820,7 @@ task.june_19_list_team: {text: "{$date} · {$text} · Team „{$name}“", sourc
 task.shown_in_smart_lists: {text: "In „Heute“, „7 Tage“ und „Mir zugewiesen“", source: "417bc1", state: machine}
 task.do_not_show: {text: "Nicht anzeigen", source: "f864aa", state: machine}
 task.tasks_only_visible_in_project: {text: "Aufgaben sind nur im Projekt sichtbar", source: "afe221", state: machine}
-task.meta_june_2_subtasks_2_4: {text: "{$text} · {$date} · {$done}/{$total} Teilaufgaben", source: "7f1177", state: machine}
+task.meta_june_2_subtasks_2_4: {text: "{$text} · {$date} · Unteraufgaben: {$done}/{$total}", source: "7931e6", state: machine}
 task.dependency_not_added: {text: "Abhängigkeit nicht hinzugefügt", source: "50a5cd", state: machine}
 task.two_time_entries: {text: "Zwei Zeiteinträge", source: "bb7714", state: machine}
 task.two_timers_explainer: {text: "Während die Geräte offline waren, wurde der Timer zweimal gestartet. Der ältere wurde gestoppt, als der neuere startete. Beide Einträge wurden gespeichert.", source: "130be3", state: machine}

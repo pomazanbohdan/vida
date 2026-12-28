@@ -393,20 +393,20 @@ set.contacts_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} конт
 chat.preview.unread: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} новий}}\nfew {{{$text} · {$n} нові}}\nmany {{{$text} · {$n} нових}}\n* {{{$text} · {$n} нового}}", source: "1af68d", state: reviewed}
 msg.pinned: {text: "Закріплено: {$text}", source: "3f24e5", state: reviewed}
 msg.task_in_progress: {text: "{$text} · У роботі", source: "8c0183", state: reviewed}
-msg.edited: {text: "{$text} · ред.", source: "e3b8bb", state: reviewed}
-msg.voice: {text: "Голосове повідомлення · {$text}", source: "dd11b3", state: reviewed}
+msg.edited: {text: "{$time} · ред.", source: "2e0c13", state: reviewed}
+msg.voice: {text: "Голосове повідомлення · {$time}", source: "01b9ad", state: reviewed}
 msg.on_device: {text: "на пристрої", source: "7977af", state: reviewed}
 msg.send_silently: {text: "Надіслати без звуку", source: "77e012", state: reviewed}
 msg.schedule: {text: "Запланувати", source: "0a8ada", state: reviewed}
 msg.when_to_send: {text: "Коли надіслати", source: "b95470", state: reviewed}
 msg.in_an_hour: {text: "Через годину", source: "7e2376", state: reviewed}
-msg.tomorrow_at: {text: "Завтра, {$text}", source: "06d215", state: reviewed}
+msg.tomorrow_at: {text: "Завтра, {$time}", source: "871310", state: reviewed}
 msg.pick_date: {text: "Обрати дату й час", source: "c4aa38", state: reviewed}
 msg.sent_when_online: {text: "Надішлеться, коли пристрій буде в мережі.", source: "3f00a2", state: reviewed}
-msg.scheduled_tomorrow: {text: "Заплановано: завтра, {$text}", source: "ad2956", state: reviewed}
+msg.scheduled_tomorrow: {text: "Заплановано: завтра, {$time}", source: "9e0561", state: reviewed}
 msg.send_now: {text: "Надіслати зараз", source: "dae330", state: reviewed}
 msg.change_time: {text: "Змінити час", source: "56e81d", state: reviewed}
-msg.recording: {text: "● {$text}   ‹ свайп, щоб скасувати", source: "bd5907", state: reviewed}
+msg.recording: {text: "● {$time}   ‹ свайп, щоб скасувати", source: "4f2a93", state: reviewed}
 msg.mention: {text: "Згадати", source: "512580", state: reviewed}
 msg.all_members: {text: "Усі учасники", source: "2ed2c0", state: reviewed}
 msg.attach.photo: {text: "Фото", source: "d01d90", state: reviewed}
@@ -426,14 +426,14 @@ msg.share_live: {text: "Ділитися наживо", source: "824abf", state:
 msg.minutes15: {text: "15 хвилин", source: "899761", state: reviewed}
 msg.hour1: {text: "1 година", source: "f030c3", state: reviewed}
 msg.members: {text: ".input {$n :integer}\n.match $n\none {{{$n} учасник}}\nfew {{{$n} учасники}}\nmany {{{$n} учасників}}\n* {{{$n} учасника}}", source: "3d0fe5", state: reviewed}
-msg.votes: {text: ".input {$n :integer}\n.match $n\none {{{$n} голос · {$text}}}\nfew {{{$n} голоси · {$text}}}\nmany {{{$n} голосів · {$text}}}\n* {{{$n} голосу · {$text}}}", source: "65865d", state: reviewed}
+msg.votes: {text: ".input {$n :integer}\n.match $n\none {{{$n} голос · {$time}}}\nfew {{{$n} голоси · {$time}}}\nmany {{{$n} голосів · {$time}}}\n* {{{$n} голосу · {$time}}}", source: "eabc6d", state: reviewed}
 msg.file_kb: {text: "{$text} · {$n} КБ", source: "cb3350", state: reviewed}
 msg.details: {text: "Деталі повідомлення", source: "57cf91", state: reviewed}
 msg.written_offline: {text: "Написано офлайн", source: "c8eed7", state: reviewed}
-msg.today_at: {text: "сьогодні, {$text}", source: "5c08ff", state: reviewed}
+msg.today_at: {text: "сьогодні, {$time}", source: "9f960f", state: reviewed}
 msg.sent: {text: "Надіслано", source: "35f49d", state: reviewed}
-msg.read_at: {text: "Прочитано · {$text}", source: "3b421f", state: reviewed}
-msg.delivered_at: {text: "Доставлено · {$text}", source: "1ba134", state: reviewed}
+msg.read_at: {text: "Прочитано · {$time}", source: "4ef2a1", state: reviewed}
+msg.delivered_at: {text: "Доставлено · {$time}", source: "e4408c", state: reviewed}
 msg.delete_for_all: {text: "Видалити для всіх", source: "e055a8", state: reviewed}
 msg.with_file: {text: "Повідомлення з файлом", source: "146df4", state: reviewed}
 msg.no_space: {text: "Немає місця на пристрої. Повідомлення не опубліковане.", source: "3ada02", state: reviewed}
@@ -463,7 +463,7 @@ msg.access_request: {text: "Запит доступу", source: "b41f0e", state:
 msg.asks_to_read: {text: "{$text} просить читати {$file}.", source: "1101e2", state: reviewed}
 msg.grant_access: {text: "Дати доступ", source: "c84625", state: reviewed}
 msg.decline_request: {text: "Відхилити запит", source: "860da6", state: reviewed}
-msg.delivered_of: {text: "доставлено {$text}", source: "2b19e4", state: reviewed}
+msg.delivered_of: {text: "доставлено {$done}/{$total}", source: "52f193", state: reviewed}
 msg.file_no_access: {text: "Файл без доступу", source: "73e3d6", state: reviewed}
 msg.who_can_share_sees: {text: "Запит побачить той, хто може ділитися цим файлом.", source: "3464b1", state: reviewed}
 msg.request_access: {text: "Попросити доступ", source: "859ca6", state: reviewed}
@@ -477,7 +477,7 @@ msg.not_your_owner: {text: "Власник — не ви", source: "27ddc5", sta
 msg.everyone_here_sees: {text: "Бачать усі тут", source: "ca32c4", state: reviewed}
 msg.size_mb: {text: "{$n} МБ", source: "ebcafe", state: reviewed}
 msg.members_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$n} учасник не має доступу}}\nfew {{{$n} учасники не мають доступу}}\nmany {{{$n} учасників не мають доступу}}\n* {{{$n} учасника не мають доступу}}", source: "c0f5cb", state: reviewed}
-msg.time_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} не має доступу}}\nfew {{{$text} · {$n} не мають доступу}}\nmany {{{$text} · {$n} не мають доступу}}\n* {{{$text} · {$n} не мають доступу}}", source: "71d75d", state: reviewed}
+msg.time_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$time} · {$n} не має доступу}}\nfew {{{$time} · {$n} не мають доступу}}\nmany {{{$time} · {$n} не мають доступу}}\n* {{{$time} · {$n} не мають доступу}}", source: "785109", state: reviewed}
 msg.wont_see: {text: ".input {$n :integer}\n.match $n\none {{{$n} учасник не побачить {$file}. Доступ може дати власник файла.}}\nfew {{{$n} учасники не побачать {$file}. Доступ може дати власник файла.}}\nmany {{{$n} учасників не побачать {$file}. Доступ може дати власник файла.}}\n* {{{$n} учасника не побачать {$file}. Доступ може дати власник файла.}}", source: "fc5387", state: reviewed}
 msg.file_not_loaded: {text: "{$file} · {$n} МБ · не завантажено", source: "face29", state: reviewed}
 msg.file_loading: {text: "{$file} · завантажується · {$size} з {$n} МБ", source: "bee05e", state: reviewed}
@@ -2542,7 +2542,7 @@ task.view_list: {text: "Переглянути перелік", source: "b73a9e"
 task.view_access: {text: "Переглянути доступ", source: "581b9e", state: reviewed}
 task.project_label: {text: "Проєкт", source: "f6f4da", state: reviewed}
 task.column_in_progress_upper_count: {text: "У РОБОТІ · {$n}", source: "7839fc", state: reviewed}
-task.meta_you_june_2_subtasks_2_4: {text: "Ви · {$date} · {$done}/{$total} підзадач", source: "ccc86f", state: reviewed}
+task.meta_you_june_2_subtasks_2_4: {text: "Ви · {$date} · {$done}/{$total} підзадач", source: "a9fa74", state: reviewed}
 task.column_todo_upper_count: {text: "ЗРОБИТИ · {$n}", source: "35c4e2", state: reviewed}
 task.column_done_upper_count: {text: "ГОТОВО · {$n}", source: "ea2901", state: reviewed}
 task.view_board: {text: "Дошка", source: "e879b0", state: reviewed}
@@ -2820,7 +2820,7 @@ task.june_19_list_team: {text: "{$date} · {$text} · Команда «{$name}»
 task.shown_in_smart_lists: {text: "У «Сьогодні», «7 днів» і «Призначені мені»", source: "417bc1", state: reviewed}
 task.do_not_show: {text: "Не показувати", source: "f864aa", state: reviewed}
 task.tasks_only_visible_in_project: {text: "Задачі видно лише в проєкті", source: "afe221", state: reviewed}
-task.meta_june_2_subtasks_2_4: {text: "{$text} · {$date} · {$done}/{$total} підзадач", source: "7f1177", state: reviewed}
+task.meta_june_2_subtasks_2_4: {text: "{$text} · {$date} · {$done}/{$total} підзадач", source: "7931e6", state: reviewed}
 task.dependency_not_added: {text: "Залежність не додано", source: "50a5cd", state: reviewed}
 task.two_time_entries: {text: "Два записи часу", source: "bb7714", state: reviewed}
 task.two_timers_explainer: {text: "Поки пристрої були офлайн, таймер запустили двічі. Старіший зупинено, коли почався новіший. Обидва записи збережені.", source: "130be3", state: reviewed}
