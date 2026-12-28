@@ -332,6 +332,9 @@ function App() {
         const pick = nodes(screen).find((n) => n.role === "radio" && ctx.checked(n));
         return go(`done:Членство вибрано>${pick && words(pick).includes("Гість") ? "SPC-91" : "SPC-09"}`);
       }
+      // приватним канал стає лише після попередження (REQ-CHAT-011)
+      if (screen.id === "CHN-19" && l.to.startsWith("done:") && nodes(screen).some((n) => n.role === "radio" && ctx.checked(n) && words(n).includes("Приватний")))
+        return go(`confirm:Зробити канал приватним? Підписники лишаться, публічна адреса перестане діяти, нові — лише за запрошенням.|Зробити приватним|${l.to}`);
       // вибраний спосіб вступу видно в керуванні спільнотою
       if (screen.id === "SPC-54" && l.to.startsWith("done:")) {
         const marked = nodes(screen).find((n) => n.role === "radio" && ctx.checked(n));
