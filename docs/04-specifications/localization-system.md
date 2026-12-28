@@ -17,13 +17,21 @@ last_updated: 2026-12-28
 
 ## Формат
 
-| Варіант | Плюс | Мінус |
-|---|---|---|
-| **ICU MessageFormat, підмножина** (рекомендовано) | підтримують інструменти перекладачів; простий розбір | старший стандарт |
-| [Unicode MessageFormat 2](https://unicode-org.github.io/icu/userguide/format_parse/messages/mf2.html) | стабільна специфікація, наступник | реалізації ICU — technology preview; [впровадження ще мале](https://www.locize.com/blog/messageformat-2-i18next) |
-| [Fluent](https://github.com/projectfluent/fluent/wiki/Fluent-and-ICU-MessageFormat) | зручний для граматики | не стандарт Unicode, немає реалізації на Blood |
+**[Unicode MessageFormat 2](https://github.com/unicode-org/message-format-wg/tree/main/spec)** одразу (рішення власника 2026-12-28). Специфікація стабільна з [CLDR 47](https://blog.unicode.org/2025/03/unicode-cldr-47-release-messageformat-2.html).
 
-Підмножина: `{name}`, `{count, plural, …}`, `{kind, select, …}`, `#`. Дати, числа й одиниці в повідомлення передаються вже відформатованими. Без вкладення понад один рівень і без розмітки. Така підмножина перекладається в MF2 механічно, коли інструменти дозріють.
+| Мова | Реалізація на 2026-12-28 |
+|---|---|
+| JavaScript | [`messageformat` 4](https://github.com/messageformat/messageformat) |
+| Java, C++ | ICU4J, ICU4C — technology preview |
+| Python | сторонній [`messageformat2`](https://pypi.org/project/messageformat2/) |
+| Go, Swift, .NET, PHP, Dart, Rust | готового випуску пошук не знайшов |
+| Blood | немає: пишемо власний виконавець підмножини |
+
+Повсюдним формат ще не є. Для VIDA це терпимо: потрібні лише перевірка на етапі збірки (JavaScript) і власний виконавець. Ризик — інструменти перекладачів: їхня підтримка MF2 не підтверджена.
+
+Підмножина: `{$name}`, `.input` і `.match` з `:integer` (множина) та `:string` (вибір), обовʼязковий варіант `*`. Дати, числа й одиниці передаються вже відформатованими. Розмітку, `.local` і власні функції не використовуємо.
+
+Розбір на збірці: `messageformat` як `devDependency` (у Bun такого немає); пакет додається разом із генератором.
 
 ## Файли
 
@@ -40,9 +48,23 @@ spec/l10n/
 
 ```yaml
 # en.yaml
-files.count: {text: "{count, plural, one {# file} other {# files}}", note: "Лічильник у заголовку папки"}
+files.count:
+  note: Лічильник у заголовку папки
+  text: |-
+    .input {$count :integer}
+    .match $count
+    one {{{$count} file}}
+    *   {{{$count} files}}
 # uk.yaml
-files.count: {text: "{count, plural, one {# файл} few {# файли} many {# файлів} other {# файлу}}", source: 3f2a9c}
+files.count:
+  source: 3f2a9c
+  text: |-
+    .input {$count :integer}
+    .match $count
+    one {{{$count} файл}}
+    few {{{$count} файли}}
+    many {{{$count} файлів}}
+    *    {{{$count} файлу}}
 ```
 
 ## Шлях від макета
@@ -112,6 +134,7 @@ RTL: компоненти `ui/kit` із першого дня використо
 
 ## Рішення власника
 
-1. ICU MessageFormat зараз, MF2 пізніше.
-2. Ключі смислові, присвоюються людиною (чернетку пропонує конвеєр).
-3. Машинні чернетки дозволені до рецензії.
+Формат — MF2 (погоджено). Чекають підтвердження:
+
+1. Ключі смислові, присвоюються людиною (чернетку пропонує конвеєр).
+2. Машинні чернетки дозволені до рецензії.
