@@ -198,7 +198,7 @@ set.set11.what_is_stored_copy_deletion: {text: "What is stored, copy, deletion"}
 set.set12.person: {text: "Person"}
 set.set12.channel: {text: "Channel"}
 set.set13.read_only_until_you_agree: {text: "Read-only until you agree"}
-set.set13.version_2_0: {text: "Version 2.0"}
+set.set13.version_2_0: {text: "Version {$version}"}
 set.set13.adds_barcodes_and_a_new: {text: "Adds barcodes and a new list format"}
 set.set13.new_permissions: {text: "New permissions"}
 set.set13.camera: {text: "Camera"}
@@ -570,7 +570,6 @@ inf.mute_8_hours: {text: "Mute for 8 hours"}
 inf.mute_forever: {text: "Mute forever"}
 inf.days: {text: ".input {$n :integer}\n.match $n\none {{{$n} day}}\n* {{{$n} days}}"}
 inf.disappearing_copies_note: {text: "Copies saved by others won't disappear."}
-inf.author_date: {text: "{$text} · June 12", screens: [INF]}
 inf.kind_task: {text: "Task"}
 inf.query_label: {text: "Query"}
 inf.pinned_label: {text: "Pinned"}
@@ -636,14 +635,14 @@ inf.group_relays: {text: "Group relays"}
 inf.relays_from_space: {text: "FROM SPACE"}
 inf.relay_changes_in_space: {text: "Changes in the space"}
 inf.relays_additional: {text: "ADDITIONAL"}
-inf.days_per_member_gb: {text: ".input {$n :integer}\n.match $n\none {{{$n} day · 1 GB per member}}\n* {{{$n} days · 1 GB per member}}"}
+inf.days_per_member_gb: {text: ".input {$n :integer}\n.match $n\none {{{$n} day · {$gb} GB per member}}\n* {{{$n} days · {$gb} GB per member}}"}
 inf.section_main: {text: "MAIN"}
-inf.link_active_summary: {text: ".input {$n :integer}\n.match $n\none {{Active · {$n} day left · 4 joined}}\n* {{Active · {$n} days left · 4 joined}}"}
-inf.link_until_2_of_10: {text: "Until June 14 · 2 of 10"}
+inf.link_active_summary: {text: ".input {$n :integer}\n.match $n\none {{Active · {$n} day left · {$joined} joined}}\n* {{Active · {$n} days left · {$joined} joined}}"}
+inf.link_until_2_of_10: {text: "Until {$date} · {$used} of {$total}"}
 inf.section_revoked: {text: "REVOKED"}
-inf.link_revoked_2_june: {text: "Revoked on June 2"}
+inf.link_revoked_2_june: {text: "Revoked on {$date}"}
 inf.section_expired: {text: "EXPIRED"}
-inf.link_expired_1_june: {text: "Expired on June 1"}
+inf.link_expired_1_june: {text: "Expired on {$date}"}
 inf.create_link: {text: "Create link"}
 inf.new_link: {text: "New link"}
 inf.validity_header: {text: "VALID"}
@@ -676,8 +675,6 @@ inf.remove_member: {text: "Remove member"}
 inf.show_actions: {text: "Show actions"}
 inf.period_48h: {text: "Last 48 hours"}
 inf.yesterday_time: {text: "yesterday, {$time}"}
-inf.date_12_june: {text: "June 12"}
-inf.date_11_june: {text: "June 11"}
 inf.action_relay_added: {text: "Relay added"}
 inf.relays_view_title: {text: "Relays: view"}
 inf.changed_by_owner_admins: {text: "The owner and admins can change this."}
@@ -693,14 +690,12 @@ inf.remove_relay: {text: "Remove relay"}
 inf.on_community_relays: {text: "On community relays"}
 inf.retention_period: {text: "Retention period"}
 inf.quota_per_member: {text: "Per-member quota"}
-inf.one_gb: {text: "1 GB"}
 inf.quota_total: {text: "Total quota"}
-inf.twenty_gb: {text: "20 GB"}
 inf.storage_used_note: {text: "{$size} GB used. The owner and admins can change this."}
 inf.storage_full_note: {text: "When storage is full, the oldest data is deleted."}
 inf.status_expired: {text: "Expired"}
 inf.need_new_link: {text: "A new link is needed"}
-inf.expired_note_1_june: {text: "Expired on June 1. You can't join with this link anymore."}
+inf.expired_note_1_june: {text: "Expired on {$date}. You can't join with this link anymore."}
 inf.create_new_link: {text: "Create a new link"}
 inf.access_states: {text: "Access states"}
 inf.state_active: {text: "Active"}
@@ -868,7 +863,7 @@ con.team_chat: {text: "Team chat"}
 con.who_to_give_access: {text: "Who to give access to"}
 con.card_access: {text: "Card access"}
 con.sees_phone_changes_since_today: {text: "Sees phone changes · since today"}
-con.sees_phone_changes_since_dec_12: {text: "Sees phone changes · since December 12"}
+con.sees_phone_changes_since_dec_12: {text: "Sees phone changes · since {$date}"}
 con.revoke_access_by_tap_note: {text: "Tap a recipient to revoke access. What they already received will remain."}
 con.recipient_no_longer_receives_changes: {text: "This recipient no longer receives card changes. Other access grants are unchanged."}
 con.vcf_import: {text: "Import .vcf"}
@@ -923,7 +918,7 @@ apr.one_more_vote_needed: {text: "One more vote needed"}
 apr.saved_and_sent: {text: "Saved and sent"}
 apr.not_approval_yet: {text: "This is not an approval yet"}
 apr.votes_heading: {text: "Votes"}
-apr.votes_progress: {text: "{$n} of 2 required"}
+apr.votes_progress: {text: "{$n} of {$total} required"}
 apr.your_decision: {text: "Your decision"}
 apr.exact_revision: {text: "This exact revision"}
 apr.approve: {text: "Approve"}
@@ -931,11 +926,10 @@ apr.rejected: {text: "Rejected"}
 apr.reason: {text: "Reason"}
 apr.create_new_revision: {text: "Create new revision"}
 apr.new_votes_needed: {text: "New votes needed"}
-apr.revision_replaced: {text: "Revision {$n} replaced 1"}
+apr.revision_replaced: {text: "Revision {$n} replaced {$prev}"}
 apr.previous_votes_history: {text: "Previous votes are kept in history, but they don't apply to the new revision."}
 apr.view_revision: {text: "View revision {$n}"}
 apr.not_booked_yet: {text: "Not booked yet"}
-apr.booking_hall_date: {text: "{$text} · June 14", screens: [APR]}
 apr.request_saved_on_device: {text: "The request is saved on the device. A booking will be made only after the responsible party replies."}
 apr.decision_states: {text: "Decision states"}
 apr.another_person_decides: {text: "Another person decides"}
@@ -961,9 +955,9 @@ chn.discussion_linked_chat: {text: "Discussion · linked chat"}
 chn.task_in_progress: {text: "{$text} · In progress", screens: [CHN]}
 chn.channel_forum: {text: "Channel forum"}
 chn.sections_heading: {text: "SECTIONS"}
-chn.section_meta_time: {text: ".input {$n :integer}\n.match $n\none {{{$n} topic · 64 posts · last: {$text}, {$time}}}\n* {{{$n} topics · 64 posts · last: {$text}, {$time}}}", screens: [CHN]}
-chn.section_meta_yesterday: {text: ".input {$n :integer}\n.match $n\none {{{$n} topic · 31 posts · last: {$text}, yesterday}}\n* {{{$n} topics · 31 posts · last: {$text}, yesterday}}", screens: [CHN]}
-chn.section_meta_monday: {text: ".input {$n :integer}\n.match $n\none {{{$n} topic · 9 posts · last: {$text}, Mon}}\n* {{{$n} topics · 9 posts · last: {$text}, Mon}}", screens: [CHN]}
+chn.section_meta_time: {text: ".input {$n :integer}\n.match $n\none {{{$n} topic · posts: {$posts} · last: {$text}, {$time}}}\n* {{{$n} topics · posts: {$posts} · last: {$text}, {$time}}}", screens: ["CHN"]}
+chn.section_meta_yesterday: {text: ".input {$n :integer}\n.match $n\none {{{$n} topic · posts: {$posts} · last: {$text}, yesterday}}\n* {{{$n} topics · posts: {$posts} · last: {$text}, yesterday}}", screens: ["CHN","FRM"]}
+chn.section_meta_monday: {text: ".input {$n :integer}\n.match $n\none {{{$n} topic · posts: {$posts} · last: {$text}, Mon}}\n* {{{$n} topics · posts: {$posts} · last: {$text}, Mon}}", screens: ["CHN","FRM"]}
 chn.subscribers_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} subscriber}}\n* {{{$n} subscribers}}"}
 chn.block_channel: {text: "Block channel"}
 chn.unsubscribe: {text: "Unsubscribe"}
@@ -974,7 +968,6 @@ chn.post_text: {text: "Post text"}
 chn.publish: {text: "Publish"}
 chn.scheduled: {text: "Scheduled"}
 chn.tomorrow_at: {text: "Tomorrow, {$time}"}
-chn.june14_at: {text: "June 14, {$time}"}
 chn.statistics: {text: "Statistics"}
 chn.for_7_days: {text: "Over 7 days"}
 chn.reactions_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} reaction}}\n* {{{$n} reactions}}"}
@@ -990,8 +983,7 @@ chn.perm_edit_channel_profile: {text: "Edit channel profile"}
 chn.perm_invite_subscribers: {text: "Invite subscribers"}
 chn.post_comments: {text: "Comments on posts"}
 chn.no_discussion: {text: "No discussion"}
-chn.since_june_2: {text: "Since June 2"}
-chn.since_june_5: {text: "Since June 5"}
+chn.since_june_2: {text: "Since {$date}"}
 chn.add_subscriber: {text: "Add subscriber"}
 chn.channel_relays: {text: "Channel relays"}
 chn.subscribers_receive_relay_list: {text: "Subscribers receive the list along with the link."}
@@ -1157,12 +1149,12 @@ data.who_uses: {text: "Who uses it"}
 data.selected_contacts_count: {text: ".input {$n :integer}\n.match $n\none {{Selected contact · {$n}}}\n* {{Selected contacts · {$n}}}"}
 data.what_goes_through_relay: {text: "What goes through the relay"}
 data.chats_notes: {text: "Chats, notes"}
-data.days_per_person_gb: {text: ".input {$n :integer}\n.match $n\none {{{$n} day · 1 GB per person}}\n* {{{$n} days · 1 GB per person}}"}
+data.days_per_person_gb: {text: ".input {$n :integer}\n.match $n\none {{{$n} day · {$gb} GB per person}}\n* {{{$n} days · {$gb} GB per person}}"}
 data.users_and_quota: {text: "Users and quota"}
-data.contacts_count_usage: {text: ".input {$n :integer}\n.match $n\none {{{$n} contact · 850 MB}}\n* {{{$n} contacts · 850 MB}}"}
+data.contacts_count_usage: {text: ".input {$n :integer}\n.match $n\none {{{$n} contact · {$mb} MB}}\n* {{{$n} contacts · {$mb} MB}}"}
 data.state: {text: "Status"}
 data.foreign_relay_my_usage: {text: "Someone else's relay · my usage: {$n} MB"}
-data.days_gb_owner_sets: {text: ".input {$n :integer}\n.match $n\none {{{$n} day · 1 GB · set by the owner}}\n* {{{$n} days · 1 GB · set by the owner}}"}
+data.days_gb_owner_sets: {text: ".input {$n :integer}\n.match $n\none {{{$n} day · {$gb} GB · set by the owner}}\n* {{{$n} days · {$gb} GB · set by the owner}}"}
 data.only_me: {text: "Only me"}
 data.all_added_contacts: {text: "All added contacts"}
 data.used_size_of_total: {text: "{$size} of {$n} GB used"}
@@ -1175,7 +1167,7 @@ data.no_limit: {text: "No limit"}
 data.individual_limit_used_mb: {text: "Individual limit · {$n} MB used"}
 data.same_as_everyone: {text: "Same as everyone"}
 data.revoke_access: {text: "Revoke access"}
-data.used_size_of_full_total: {text: "{$n} of 10 GB used"}
+data.used_size_of_full_total: {text: "{$n} of {$total} GB used"}
 data.storage_full_oldest_deleted: {text: "Storage is full: the oldest data on the relay is deleted. Copies on devices remain."}
 data.change_limit: {text: "Change limit"}
 data.direct_only_note: {text: "Direct connection only on this device. Messages wait until both of you are online. Space relays don't change."}
@@ -1183,7 +1175,7 @@ data.not_connected_yet: {text: "Not connected yet"}
 data.can_do: {text: "Can do"}
 data.relay_capabilities: {text: "Delivery, channel search, calls"}
 data.limits: {text: "Limits"}
-data.days_gb: {text: ".input {$n :integer}\n.match $n\none {{{$n} day · 1 GB}}\n* {{{$n} days · 1 GB}}"}
+data.days_gb: {text: ".input {$n :integer}\n.match $n\none {{{$n} day · {$gb} GB}}\n* {{{$n} days · {$gb} GB}}"}
 data.what_owner_sees: {text: "What the owner sees"}
 data.relay_sees_ip_time_size: {text: "IP, time and volume. Content is encrypted"}
 data.connect_relay: {text: "Connect relay"}
@@ -1194,8 +1186,7 @@ data.relay_unavailable: {text: "Relay unavailable"}
 data.backup_working: {text: "Backup is working"}
 data.relay_unavailable_since_time: {text: "Relay unavailable since {$time}. Backup is working."}
 data.users: {text: "Users"}
-data.usage_mb_of_gb_5: {text: "{$n} MB of 5 GB"}
-data.usage_mb_of_gb_1: {text: "{$n} MB of 1 GB"}
+data.usage_mb_of_gb_5: {text: "{$n} MB of {$total} GB"}
 data.entries_count_no_content: {text: ".input {$n :integer}\n.match $n\none {{{$n} entry · without message content}}\n* {{{$n} entries · without message content}}"}
 data.connection_restored: {text: "Connection restored"}
 data.log_time_network: {text: "{$time} · network"}
@@ -1204,7 +1195,7 @@ data.log_time_attempt: {text: "{$time} · attempt {$n}"}
 data.sync_completed: {text: "Sync completed"}
 data.log_time_entries: {text: ".input {$n :integer}\n.match $n\none {{{$time} · {$n} entry}}\n* {{{$time} · {$n} entries}}"}
 data.app_launched: {text: "App launched"}
-data.log_time_version: {text: "{$time} · version 1.0"}
+data.log_time_version: {text: "{$time} · version {$version}"}
 data.new_entries: {text: "New entries"}
 data.identical_entries: {text: "Identical"}
 data.count_will_be_skipped: {text: ".input {$n :integer}\n.match $n\none {{{$n} · will be skipped}}\n* {{{$n} · will be skipped}}"}
@@ -1306,7 +1297,7 @@ bkp.recovery_file_and_data_copies: {text: "Recovery file and data copies"}
 bkp.recovery_file: {text: "Recovery file"}
 bkp.saving_confirmed_by_you: {text: "Saving confirmed by you"}
 bkp.data_copy: {text: "Data copy"}
-bkp.verified_until: {text: "Verified until June 14, {$time}"}
+bkp.verified_until: {text: "Verified until {$date}, {$time}"}
 bkp.test_recovery: {text: "Test recovery"}
 bkp.not_run: {text: "Not run"}
 bkp.no_independent_copy: {text: "No independent copy found outside this device."}
@@ -1325,7 +1316,7 @@ bkp.backup_failed: {text: "Backup failed"}
 bkp.previous_good_saved: {text: "Previous working backup saved"}
 bkp.new_file_unreadable: {text: "Couldn't read or open the new file. Work continues; your changes are on the device."}
 bkp.backup_behind: {text: "Backup is behind"}
-bkp.last_coverage: {text: "Last coverage: June 14, {$time}"}
+bkp.last_coverage: {text: "Last coverage: {$date}, {$time}"}
 bkp.changes_only_on_this_device: {text: "Changes after this time exist only on this device and won't be restored if it's lost."}
 bkp.voluntary_check: {text: "Voluntary check"}
 bkp.run_check: {text: "Run check"}
@@ -1412,7 +1403,7 @@ bkp.next: {text: "Next"}
 bkp.tomorrow_wifi_charging: {text: "Tomorrow, on Wi-Fi and while charging"}
 bkp.configure_backups: {text: "Configure backups"}
 bkp.turn_off_automatic_backups: {text: "Turn off automatic backups"}
-bkp.storage_full_last_backup: {text: "There's no space in storage. Last backup: June 12."}
+bkp.storage_full_last_backup: {text: "There's no space in storage. Last backup: {$date}."}
 bkp.keep_fewer_backups: {text: "Keep fewer backups"}
 bkp.change_location: {text: "Change location"}
 bkp.sign_in_again_title: {text: "Sign in again"}
@@ -1423,7 +1414,6 @@ bkp.recovery_file_and_password_needed: {text: "The recovery file and its passwor
 bkp.choose_backup: {text: "Choose backup"}
 bkp.device_with_size: {text: "{$text} · {$size} GB", screens: [BKP]}
 bkp.yesterday_at_time: {text: "Yesterday at {$time}"}
-bkp.june_7: {text: "June 7"}
 bkp.copies_encrypted_on_device: {text: "Backups are encrypted on the device"}
 bkp.region: {text: "Region"}
 bkp.bucket: {text: "Bucket"}
@@ -1433,7 +1423,7 @@ bkp.connect: {text: "Connect"}
 bkp.connect_failed: {text: "Couldn't connect: check the address, access key and bucket name. Backups weren't turned on."}
 bkp.fix_data: {text: "Fix data"}
 bkp.backup_not_opened: {text: "Backup not opened"}
-bkp.june_7_with_device: {text: "June 7 · {$text}", screens: [BKP]}
+bkp.june_7_with_device: {text: "{$date} · {$text}", screens: ["BKP","TASK"]}
 bkp.backup_corrupted: {text: "The backup is corrupted. No data was restored from it, and what's on the device wasn't changed."}
 bkp.choose_another_backup: {text: "Choose another backup"}
 bkp.backup_password: {text: "Backup password"}
@@ -1485,7 +1475,7 @@ rcv.profile_management: {text: "Profile management"}
 rcv.restored_new_device_key: {text: "Restored, new device key"}
 rcv.data_keys: {text: "Data keys"}
 rcv.notes_and_files: {text: "Notes and files"}
-rcv.as_of_14_june: {text: "As of June 14, {$time}"}
+rcv.as_of_14_june: {text: "As of {$date}, {$time}"}
 rcv.later_changes_may_stay_other_device: {text: "Later changes may remain on another device. If it's available, they'll sync."}
 rcv.profile_restored: {text: "Profile restored"}
 rcv.no_data_to_restore: {text: "No data to restore"}
@@ -1561,7 +1551,6 @@ prf.independent_own_spaces_contacts_keys: {text: "Independent: its own spaces, c
 prf.link_from_my_device: {text: "Link from my device"}
 prf.only_for_you_other_person_device_account: {text: "Only for you. Another person needs their own device account."}
 prf.flexible: {text: "Flexible"}
-prf.may_12: {text: "May 12"}
 call.incoming_video_call: {text: "Incoming video call"}
 call.for_profile: {text: "For profile: {$text}", screens: [CALL]}
 call.chat_group_meta: {text: "Chat “{$name}” · group"}
@@ -1667,7 +1656,7 @@ nav.task_move_no_permission_item: {text: "{$text} · Moving a task · no permiss
 nav.access_terminated: {text: "Access terminated"}
 nav.work_data_removed_item: {text: "Work · {$text} · work data removed", screens: [NAV]}
 nav.space_will_be_deleted: {text: "Space will be deleted"}
-nav.space_deleted_event: {text: "{$text} · Team “{$name}” · July 8", screens: [NAV]}
+nav.space_deleted_event: {text: "{$text} · Team “{$name}” · {$date}", screens: ["NAV"]}
 nav.relay_opened: {text: "A relay was opened for you"}
 nav.personal_user_unread: {text: "Personal · {$text} · unread", screens: [NAV]}
 nav.task_assigned: {text: "You've been assigned a task"}
@@ -1694,7 +1683,7 @@ nav.new_thought: {text: "New thought…"}
 nav.save_draft: {text: "Save draft"}
 nav.lose_device_lose_data: {text: "Lose the device — lose the data"}
 nav.user_connected_you: {text: "You were connected · {$text}", screens: [NAV]}
-nav.days_gb_for_you: {text: ".input {$n :integer}\n.match $n\none {{{$n} day · 1 GB for you}}\n* {{{$n} days · 1 GB for you}}"}
+nav.days_gb_for_you: {text: ".input {$n :integer}\n.match $n\none {{{$n} day · {$gb} GB for you}}\n* {{{$n} days · {$gb} GB for you}}"}
 nav.what_it_gives: {text: "What this gives you"}
 nav.relay_benefit: {text: "Delivery and sync when you aren't online at the same time"}
 nav.old_data_deleted: {text: "Old data beyond the limit is deleted from the relay."}
@@ -1777,7 +1766,7 @@ win.device_online: {text: "Device online"}
 win.preview_unread: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} new}}\n* {{{$text} · {$n} new}}", screens: [WIN]}
 win.preview_you_delivered: {text: "You: {$text} · delivered", screens: [WIN]}
 win.members_chat_forum: {text: ".input {$n :integer}\n.match $n\none {{{$n} member · Chat | Forum}}\n* {{{$n} members · Chat | Forum}}"}
-win.delivered_fraction: {text: "{$time} · delivered {$n}/5"}
+win.delivered_fraction: {text: "{$time} · delivered {$n}/{$total}"}
 win.message_enter_send: {text: "Message · Enter — send"}
 win.context: {text: "Context"}
 win.task_in_progress: {text: "Task · in progress"}
@@ -1789,7 +1778,6 @@ win.editing_now: {text: "{$text} · editing now", screens: [WIN]}
 win.links: {text: "Links"}
 win.board_view_hint: {text: "List | Board · Ctrl+N — new task"}
 win.todo_column: {text: "To do"}
-win.assignee_date: {text: "{$text} · Jun {$n}", screens: [WIN]}
 win.no_assignee: {text: "No assignee"}
 win.in_progress: {text: "In progress"}
 win.status_in_progress_assignee: {text: "Status: In progress · {$text}", screens: [WIN]}
@@ -1819,24 +1807,12 @@ cal.weekday_thursday: {text: "Thursday"}
 cal.weekday_friday: {text: "Friday"}
 cal.weekdays: {text: "Days of the week"}
 cal.weekdays_mon_wed_fri: {text: "Mon, Wed, Fri"}
-cal.june_2027: {text: "June 2027"}
-cal.june_2027_upper: {text: "JUNE 2027"}
-cal.july_2027: {text: "July 2027"}
-cal.prev_month_may: {text: "‹ May"}
-cal.next_month_july: {text: "July ›"}
-cal.july_1: {text: "July 1"}
-cal.july_7: {text: "July 7"}
-cal.july_14: {text: "July 14"}
-cal.august_31: {text: "August 31"}
-cal.july_1_2027: {text: "July 1, 2027"}
-cal.june_3_2027: {text: "June 3, 2027"}
-cal.june_3_17_18: {text: "June 3, 17:00–18:00"}
-cal.june_3_17_18_comma: {text: "June 3, 17:00–18:00"}
-cal.june_3_18_19: {text: "June 3, 18:00–19:00"}
-cal.june_14_10_weekly: {text: "June 14, 10:00 · weekly"}
-cal.june_21_10: {text: "June 21, 10:00"}
-cal.june_16_9_12: {text: "June 16, 9:00–12:00"}
-cal.time_10_1030_weekly: {text: "10:00–10:30 · weekly"}
+cal.prev_month_may: {text: "‹ {$month}"}
+cal.next_month_july: {text: "{$month} ›"}
+cal.june_3_17_18: {text: "{$date}, {$time}–{$until}"}
+cal.june_3_17_18_comma: {text: "{$date}, {$time}–{$until}"}
+cal.june_14_10_weekly: {text: "{$date}, {$time} · weekly"}
+cal.time_10_1030_weekly: {text: "{$time}–{$until} · weekly"}
 cal.prev_week: {text: "‹ Previous week"}
 cal.next: {text: "Next ›"}
 cal.prev_days: {text: "‹ Previous days"}
@@ -1874,7 +1850,7 @@ cal.unknown: {text: "Unknown"}
 cal.upcoming_time: {text: "SUGGESTED TIME"}
 cal.all_selected_free: {text: "All selected are free"}
 cal.weekly_on_monday: {text: "Weekly on Monday"}
-cal.monthly_on_14: {text: "Monthly on the 14th"}
+cal.monthly_on_14: {text: "Monthly on day {$day}"}
 cal.yearly: {text: "Yearly"}
 cal.every_weekday: {text: "Every weekday"}
 cal.custom_rule: {text: "Custom rule"}
@@ -1883,7 +1859,7 @@ cal.event_task_or_habit: {text: "Event, task, or habit"}
 cal.every: {text: "Every"}
 cal.ends: {text: "ENDS"}
 cal.never: {text: "Never"}
-cal.after_10_times: {text: "After 10 times"}
+cal.after_10_times: {text: ".input {$n :integer}\n.match $n\none {{After {$n} time}}\n* {{After {$n} times}}"}
 cal.from_completion_date: {text: "From completion date"}
 cal.for_tasks: {text: "For tasks"}
 cal.remind_10_minutes_before: {text: "10 minutes before"}
@@ -1900,7 +1876,7 @@ cal.event_color: {text: "Event color"}
 cal.place_home: {text: "Home"}
 cal.other_place: {text: "Other place"}
 cal.days: {text: "Days"}
-cal.weekly_10_1030: {text: "Weekly, 10:00–10:30"}
+cal.weekly_10_1030: {text: "Weekly, {$time}–{$until}"}
 cal.timezone_moved_from: {text: "Europe/Kyiv · moved from {$time}"}
 cal.join_video_call: {text: "Join video call"}
 cal.time_changed_previous_ignored: {text: "The time has changed. Your previous response doesn't count."}
@@ -1964,7 +1940,7 @@ cal.guests_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$n} guest 
 cal.office_named: {text: "“{$name}” office"}
 cal.invitation_from: {text: "Invitation · {$text}", screens: [CAL]}
 cal.free_status: {text: "Free"}
-cal.busy_range: {text: "Busy 17:00–18:00"}
+cal.busy_range: {text: "Busy {$time}–{$until}"}
 cal.organized_by: {text: "Organized by {$text}", screens: [CAL]}
 cal.you_organize: {text: "You're organizing this event"}
 frm.pinned_heading: {text: "PINNED"}
@@ -1973,9 +1949,6 @@ frm.topic_preview_time: {text: "{$text} · {$time}", screens: [FRM]}
 frm.topic_preview_yesterday: {text: "{$text} · yesterday", screens: [FRM]}
 frm.topic_preview_you_monday: {text: "You: {$text} · Mon", screens: [FRM]}
 frm.subsections_heading: {text: "SUBSECTIONS"}
-frm.june_12_1014: {text: "June 12, 10:14"}
-frm.june_12_1102: {text: "June 12, 11:02"}
-frm.june_12_1206: {text: "June 12, 12:06"}
 frm.create_topic: {text: "Create topic"}
 frm.manage_forum: {text: "Manage forum"}
 frm.forum_named: {text: "Forum · {$text}", screens: [FRM]}
@@ -2037,23 +2010,21 @@ frm.forum_sections: {text: "Forum sections"}
 frm.participants_topics: {text: ".input {$n :integer}\n.match $n\none {{{$n} participant · topics}}\n* {{{$n} participants · topics}}"}
 frm.topic_preview_unread: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} new}}\n* {{{$text} · {$n} new}}", screens: [FRM]}
 frm.forum_sections_count: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} section}}\n* {{{$text} · {$n} sections}}", screens: [FRM]}
-frm.section_meta_time: {text: ".input {$n :integer}\n.match $n\none {{{$n} sub-section · 8 topics · last: {$text}, {$time}}}\n* {{{$n} sub-sections · 8 topics · last: {$text}, {$time}}}", screens: [FRM]}
-frm.topic_meta_posts_yesterday: {text: ".input {$n :integer}\n.match $n\none {{{$n} topic · 31 posts · last: {$text}, yesterday}}\n* {{{$n} topics · 31 posts · last: {$text}, yesterday}}", screens: [FRM]}
-frm.topic_meta_posts_monday: {text: ".input {$n :integer}\n.match $n\none {{{$n} topic · 9 posts · last: {$text}, Mon}}\n* {{{$n} topics · 9 posts · last: {$text}, Mon}}", screens: [FRM]}
+frm.section_meta_time: {text: ".input {$n :integer}\n.match $n\none {{{$n} sub-section · topics: {$topics} · last: {$text}, {$time}}}\n* {{{$n} sub-sections · topics: {$topics} · last: {$text}, {$time}}}", screens: ["FRM"]}
 frm.topic_meta_time: {text: ".input {$n :integer}\n.match $n\none {{{$n} topic · last: {$text}, {$time}}}\n* {{{$n} topics · last: {$text}, {$time}}}", screens: [FRM]}
 frm.topic_meta_yesterday: {text: ".input {$n :integer}\n.match $n\none {{{$n} topic · last: {$text}, yesterday}}\n* {{{$n} topics · last: {$text}, yesterday}}", screens: [FRM]}
-frm.pinned_topic_meta: {text: ".input {$n :integer}\n.match $n\none {{Pinned · {$text} · {$n} reply · 58 views}}\n* {{Pinned · {$text} · {$n} replies · 58 views}}", screens: [FRM]}
-frm.topic_row_yesterday: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} reply · 71 · yesterday}}\n* {{{$text} · {$n} replies · 71 · yesterday}}", screens: [FRM]}
-frm.closed_topic_meta: {text: ".input {$n :integer}\n.match $n\none {{Closed · {$text} · {$n} reply · 90}}\n* {{Closed · {$text} · {$n} replies · 90}}", screens: [FRM]}
+frm.pinned_topic_meta: {text: ".input {$n :integer}\n.match $n\none {{Pinned · {$text} · {$n} reply · views: {$views}}}\n* {{Pinned · {$text} · {$n} replies · views: {$views}}}", screens: ["FRM"]}
+frm.topic_row_yesterday: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} reply · {$views} · yesterday}}\n* {{{$text} · {$n} replies · {$views} · yesterday}}", screens: ["FRM"]}
+frm.closed_topic_meta: {text: ".input {$n :integer}\n.match $n\none {{Closed · {$text} · {$n} reply · {$views}}}\n* {{Closed · {$text} · {$n} replies · {$views}}}", screens: ["FRM"]}
 frm.section_topics: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} topic}}\n* {{{$text} · {$n} topics}}", screens: [FRM]}
 frm.section_replies: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} reply}}\n* {{{$text} · {$n} replies}}", screens: [FRM]}
 frm.author_replies: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} reply}}\n* {{{$text} · {$n} replies}}", screens: [FRM]}
-frm.subsections_topics: {text: ".input {$n :integer}\n.match $n\none {{{$n} sub-section · 8 topics}}\n* {{{$n} sub-sections · 8 topics}}"}
+frm.subsections_topics: {text: ".input {$n :integer}\n.match $n\none {{{$n} sub-section · topics: {$topics}}}\n* {{{$n} sub-sections · topics: {$topics}}}"}
 frm.topic_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} topic}}\n* {{{$n} topics}}"}
 frm.forum_named_sections: {text: ".input {$n :integer}\n.match $n\none {{Forum {$text} · {$n} section}}\n* {{Forum {$text} · {$n} sections}}", screens: [FRM]}
-frm.topic_stats: {text: ".input {$n :integer}\n.match $n\none {{{$n} reply · 143 views · last: {$text}, {$time}}}\n* {{{$n} replies · 143 views · last: {$text}, {$time}}}", screens: [FRM]}
-frm.topic_created_by: {text: "{$text} · created the topic  ·  #1", screens: [FRM]}
-frm.moderates: {text: "{$text} · moderates  ·  #3", screens: [FRM]}
+frm.topic_stats: {text: ".input {$n :integer}\n.match $n\none {{{$n} reply · views: {$views} · last: {$text}, {$time}}}\n* {{{$n} replies · views: {$views} · last: {$text}, {$time}}}", screens: ["FRM"]}
+frm.topic_created_by: {text: "{$text} · created the topic  ·  #{$num}", screens: ["FRM"]}
+frm.moderates: {text: "{$text} · moderates  ·  #{$num}", screens: ["FRM"]}
 frm.your_forum: {text: "Forum · your forum"}
 frm.quoted_forum: {text: "“{$name}” forum"}
 note.tab_mine: {text: "Mine"}
@@ -2124,7 +2095,6 @@ note.offline_changes_merged: {text: "Offline changes merged"}
 note.yesterday_time_no_conflicts: {text: "Yesterday, {$time} · no conflicts"}
 note.conflict_resolved: {text: "Conflict resolved"}
 note.created: {text: "Note created"}
-note.author_june2: {text: "{$text} · June 2", screens: [NOTE]}
 note.two_variants: {text: "Two variants"}
 note.row_named: {text: "{$text} · row “{$name}”", screens: [NOTE]}
 note.current_variant: {text: "Current"}
@@ -2199,7 +2169,7 @@ spc.create_space: {text: "Create space"}
 spc.separate_space: {text: "Separate space"}
 spc.suggested_by_app: {text: "Offered by the “{$name}” app"}
 spc.dependency: {text: "Dependency"}
-spc.members_invitations_pending: {text: ".input {$n :integer}\n.match $n\none {{{$n} member · 1 invitation pending}}\n* {{{$n} members · 1 invitation pending}}"}
+spc.members_invitations_pending: {text: ".input {$n :integer}\n.match $n\none {{{$n} member · invitations pending: {$pending}}}\n* {{{$n} members · invitations pending: {$pending}}}"}
 spc.members_upper: {text: "MEMBERS"}
 spc.guest_project_viewer: {text: "Guest · only project “{$name}” · Viewer"}
 spc.invitations_upper: {text: "INVITATIONS"}
@@ -2278,17 +2248,17 @@ spc.last_relay: {text: "Last relay"}
 spc.only_relay_in_use: {text: "The space uses only this relay. Add another one first."}
 spc.revoke_invitation: {text: "Revoke invitation"}
 spc.invitation_expires_days: {text: ".input {$n :integer}\n.match $n\none {{Expires in {$n} day. Revoking doesn't affect those who already joined.}}\n* {{Expires in {$n} days. Revoking doesn't affect those who already joined.}}"}
-spc.members_expired_invitation: {text: ".input {$n :integer}\n.match $n\none {{{$n} member · 1 expired}}\n* {{{$n} members · 1 expired}}"}
+spc.members_expired_invitation: {text: ".input {$n :integer}\n.match $n\none {{{$n} member · expired: {$expired}}}\n* {{{$n} members · expired: {$expired}}}"}
 spc.invitation_expired_send_new: {text: "Expired · send a new one"}
 spc.delete_named_forever_question: {text: "Delete “{$name}” forever?"}
 spc.space_cannot_be_restored: {text: "The space and its data can't be restored."}
-spc.space_deleted_july8: {text: "The space will be deleted on July 8. Until then, read and export only."}
+spc.space_deleted_july8: {text: "The space will be deleted on {$date}. Until then, read and export only."}
 spc.restore_space: {text: "Restore space"}
 spc.export_data: {text: "Export data"}
 spc.team_named: {text: "Team “{$name}”"}
-spc.member_deletes_space_july8: {text: "{$text} will delete the space on July 8. Save what you need before then.", screens: [SPC]}
+spc.member_deletes_space_july8: {text: "{$text} will delete the space on {$date}. Save what you need before then.", screens: ["SPC"]}
 spc.export_available: {text: "Export available data"}
-spc.space_closed_until_july8: {text: "The space is closed for everyone. It can be restored until July 8."}
+spc.space_closed_until_july8: {text: "The space is closed for everyone. It can be restored until {$date}."}
 spc.go_to_personal_space: {text: "Go to personal space"}
 spc.work_profile_label: {text: "Work · {$text}", screens: [SPC]}
 spc.company_revoked_access: {text: "The company ended your access. Work data has been removed from this device."}
@@ -2396,7 +2366,7 @@ spc.preset_empty: {text: "Empty"}
 spc.community_node: {text: "Community node"}
 spc.everything_published_here_visible: {text: "Everything published here will be visible to everyone."}
 spc.structure: {text: "Structure"}
-spc.categories_parts_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} category · 8 parts}}\n* {{{$n} categories · 8 parts}}"}
+spc.categories_parts_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} category · parts: {$parts}}}\n* {{{$n} categories · parts: {$parts}}}"}
 spc.joining: {text: "Joining"}
 spc.joining_open: {text: "Open"}
 spc.reports_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} report}}\n* {{{$n} reports}}"}
@@ -2450,13 +2420,11 @@ spc.you_have_member_role: {text: "You have the “Member” role"}
 spc.back_to_community: {text: "Back to community"}
 spc.blocked_title_count: {text: "{$text} · {$n} · tap to unblock", screens: [SPC]}
 spc.blocked_yesterday_spam: {text: "Blocked yesterday · spam"}
-spc.blocked_june2_abuse: {text: "June 2 · abuse"}
-spc.blocked_may28_ads: {text: "May 28 · advertising"}
-spc.blocked_may20_spam: {text: "May 20 · spam"}
-spc.blocked_may11_abuse: {text: "May 11 · abuse"}
+spc.blocked_june2_abuse: {text: "{$date} · abuse"}
+spc.blocked_may28_ads: {text: "{$date} · advertising"}
+spc.blocked_may20_spam: {text: "{$date} · spam"}
 spc.community_moderators_only: {text: "{$text} · moderators only", screens: [SPC]}
 spc.log_today_reason_spam: {text: "Today, {$time} · reason: spam"}
-spc.may28: {text: "May 28"}
 spc.access_scope: {text: "Access scope"}
 spc.admin_scope_whole_space: {text: "An admin acts only on the whole space."}
 spc.role_manager: {text: "Manager"}
@@ -2501,7 +2469,7 @@ spc.drafts_old_quarantined_upper: {text: "OLD CHANGES · QUARANTINED"}
 spc.old_changes_not_sent_opened: {text: "Old changes aren't sent or opened. Nothing is erased."}
 spc.community_public_lower: {text: "{$text} · public", screens: [SPC]}
 spc.pages_upper: {text: "PAGES"}
-spc.updated_june2: {text: "Updated June 2"}
+spc.updated_june2: {text: "Updated {$date}"}
 spc.community_for_members: {text: "{$text} · for members", screens: [SPC]}
 spc.help_needed_upper: {text: "HELP NEEDED"}
 spc.task_free: {text: "Open"}
@@ -2511,9 +2479,9 @@ spc.community_relays: {text: "Community relays"}
 spc.community_relays_upper: {text: "COMMUNITY RELAYS"}
 spc.all_community_parts: {text: "All community parts"}
 spc.delete_community_named_question: {text: "Delete “{$name}”?"}
-spc.community_deleted_july8: {text: "The community will be deleted on July 8. Until then, read and export only."}
+spc.community_deleted_july8: {text: "The community will be deleted on {$date}. Until then, read and export only."}
 spc.restore_community: {text: "Restore community"}
-spc.community_closed_until_july8: {text: "The community is closed for everyone. It can be restored until July 8."}
+spc.community_closed_until_july8: {text: "The community is closed for everyone. It can be restored until {$date}."}
 spc.role_guest: {text: "Guest"}
 spc.guest_can: {text: "Read and comment within the project"}
 spc.guest_cannot: {text: "See the rest of the space, invite others"}
@@ -2553,8 +2521,8 @@ spc.neutral_23: {text: "Devices that already know about this don't send new data
 spc.neutral_24: {text: "Only the selected scope, without full rights"}
 task.folder_active: {text: "Active"}
 task.folder_team: {text: "Team"}
-task.projects_summary_12_3_june2: {text: "12 tasks · 3 mine · next June 2"}
-task.projects_summary_5_1_conflict: {text: "5 tasks · 1 conflict"}
+task.projects_summary_12_3_june2: {text: "Tasks: {$total} · mine: {$mine} · next {$date}"}
+task.projects_summary_5_1_conflict: {text: "Tasks: {$total} · conflicts: {$conflicts}"}
 task.completed: {text: "Completed"}
 task.my_tasks: {text: "My tasks"}
 task.today_count: {text: "Today {$n}"}
@@ -2569,17 +2537,14 @@ task.new_shared_space: {text: "New shared space"}
 task.move_project_there: {text: "Move project there"}
 task.move_to_existing: {text: "Move to existing"}
 task.will_be_moved_upper: {text: "WILL BE MOVED"}
-task.move_summary_8_tasks_2_notes: {text: "8 tasks and 2 notes"}
+task.move_summary_8_tasks_2_notes: {text: "Tasks: {$total} · notes: {$notes}"}
 task.view_list: {text: "View list"}
 task.view_access: {text: "View access"}
 task.project_label: {text: "Project"}
 task.column_in_progress_upper_count: {text: "IN PROGRESS · {$n}"}
-task.meta_you_june_2_subtasks_2_4: {text: "You · June 2 · 2/4 subtasks"}
-task.meta_june_5: {text: "{$text} · June 5", screens: [TASK]}
+task.meta_you_june_2_subtasks_2_4: {text: "You · {$date} · {$done}/{$total} subtasks"}
 task.column_todo_upper_count: {text: "TO DO · {$n}"}
-task.meta_june_1: {text: "{$text} · June 1", screens: [TASK]}
 task.column_done_upper_count: {text: "DONE · {$n}"}
-task.meta_may_20: {text: "{$text} · May 20", screens: [TASK]}
 task.view_board: {text: "Board"}
 task.overdue: {text: "Overdue"}
 task.done_filter: {text: "Done"}
@@ -2588,15 +2553,12 @@ task.group_by_due: {text: "By due date"}
 task.group_by_assignee: {text: "By assignee"}
 task.project_discussions: {text: "Project discussions"}
 task.column_in_progress_count: {text: "In progress · {$n}"}
-task.meta_you_june_2_short: {text: "You · Jun 2"}
-task.meta_june_5_short: {text: "{$text} · Jun 5", screens: [TASK]}
+task.meta_you_june_2_short: {text: "You · {$date}"}
 task.column_todo_count: {text: "To do · {$n}"}
-task.meta_june_1_short: {text: "{$text} · Jun 1", screens: [TASK]}
 task.column_done_count: {text: "Done · {$n}"}
 task.kind_with_project: {text: "Task · {$text}", screens: [TASK]}
 task.status_in_progress: {text: "Status: In progress"}
-task.june_2: {text: "June 2"}
-task.subtasks_2_of_4: {text: "SUBTASKS · 2/4"}
+task.subtasks_2_of_4: {text: "SUBTASKS · {$done}/{$total}"}
 task.linked_upper: {text: "LINKED"}
 task.file_size_mb: {text: "File · {$size} MB"}
 task.task_discussion: {text: "Task discussion"}
@@ -2605,7 +2567,6 @@ task.planning_waits_layout: {text: "Waiting for layout · {$text}", screens: [TA
 task.new_task: {text: "New task"}
 task.assignee: {text: "Assignee"}
 task.due_date_field: {text: "Due date"}
-task.june_8: {text: "June 8"}
 task.subtasks: {text: "Subtasks"}
 task.link_resource: {text: "Link resource"}
 task.link_resource_hint: {text: "Note, file, topic, or chat"}
@@ -2613,7 +2574,6 @@ task.folders_projects: {text: "Folders: Projects"}
 task.role_manager: {text: "Manager"}
 task.save_subtasks: {text: "Save subtasks"}
 task.date_and_time: {text: "Date and time"}
-task.june_2026: {text: "June 2026"}
 task.save_date: {text: "Save date"}
 task.create_upper: {text: "CREATE"}
 task.resource_note: {text: "Note"}
@@ -2628,7 +2588,7 @@ task.required_field_note: {text: "Changes can't be saved without the new field. 
 task.field_budget_line: {text: "Budget line"}
 task.choose_or_enter: {text: "Choose or enter"}
 task.move_failed_permission: {text: "Couldn't move “{$name}” to “Done”: you need permission to change other people's tasks. The task was left unchanged."}
-task.meta_june_1_todo: {text: "{$text} · June 1 · To do", screens: [TASK]}
+task.meta_june_1_todo: {text: "{$text} · {$date} · To do", screens: ["TASK"]}
 task.message_assignee: {text: "Message assignee"}
 task.title_with_status: {text: "{$text} · status", screens: [TASK]}
 task.meta_today_time: {text: "{$text} · today, {$time}", screens: [TASK]}
@@ -2651,17 +2611,16 @@ task.inbox: {text: "Inbox"}
 task.overdue_upper: {text: "OVERDUE"}
 task.yesterday_list: {text: "Yesterday · {$text}", screens: [TASK]}
 task.time_with_meta: {text: "{$time} · {$text}", screens: [TASK]}
-task.list_progress_1_of_3: {text: "{$text} · 1 of 3", screens: [TASK]}
+task.list_progress_1_of_3: {text: "{$text} · {$done} of {$total}", screens: ["TASK"]}
 task.daily_list: {text: "Daily · streak {$n}"}
 task.no_date: {text: "No date"}
 task.tomorrow_upper: {text: "TOMORROW"}
 task.list_team: {text: "{$text} · Team “{$name}”", screens: [TASK]}
-task.sat_june_19_upper: {text: "SAT, JUNE 19"}
 task.time_list_team: {text: "{$time} · {$text} · Team “{$name}”", screens: [TASK]}
 task.section_preparation_upper: {text: "PREPARATION"}
 task.tomorrow_team: {text: "Tomorrow · Team “{$name}”"}
 task.event_day_upper: {text: "EVENT DAY"}
-task.june_19_team: {text: "June 19 · Team “{$name}”"}
+task.june_19_team: {text: "{$date} · Team “{$name}”"}
 task.add_section: {text: "Add section"}
 task.next_7_days: {text: "Next 7 days"}
 task.assigned_to_me: {text: "Assigned to me"}
@@ -2693,7 +2652,7 @@ task.priority_high: {text: "High"}
 task.priority_medium: {text: "Medium"}
 task.priority_low: {text: "Low"}
 task.no_priority: {text: "No priority"}
-task.subtasks_1_of_3: {text: "SUBTASKS · 1 of 3"}
+task.subtasks_1_of_3: {text: "SUBTASKS · {$done} of {$total}"}
 task.due_short: {text: "Due"}
 task.subtask_singular: {text: "Subtask"}
 task.attach: {text: "Attach"}
@@ -2710,37 +2669,34 @@ task.quadrant_neither_upper: {text: "NEITHER"}
 task.pomodoro_25_min: {text: "Pomodoro · 25 min"}
 task.stopwatch: {text: "Stopwatch"}
 task.start: {text: "Start"}
-task.two_pomodoros_50_min: {text: "2 pomodoros · 50 min"}
+task.two_pomodoros_50_min: {text: "Pomodoros: {$count} · {$m} min"}
 task.focus_task: {text: "Focus task"}
 task.daily_streak: {text: ".input {$n :integer}\n.match $n\none {{Daily · {$n}-day streak}}\n* {{Daily · {$n}-day streak}}"}
 task.mon_wed_fri_streak: {text: ".input {$n :integer}\n.match $n\none {{Mon, Wed, Fri · {$n}-day streak}}\n* {{Mon, Wed, Fri · {$n}-day streak}}"}
 task.create_habit: {text: "Create habit"}
 task.new_habit: {text: "New habit"}
 task.goal: {text: "Goal"}
-task.times_per_day_8: {text: "8 times a day"}
+task.times_per_day_8: {text: ".input {$n :integer}\n.match $n\none {{{$n} time a day}}\n* {{{$n} times a day}}"}
 task.completed_this_week: {text: "Completed this week"}
 task.on_time: {text: "On time"}
 task.focus_this_week: {text: "Focus this week"}
-task.duration_6h15m: {text: "6 h 15 min"}
 task.longest_streak: {text: "Longest streak"}
-task.project_range_june_1_14: {text: "Project · 1–14 June"}
+task.project_range_june_1_14: {text: "Project · {$date}"}
 task.on_track: {text: "On track"}
 task.author_yesterday: {text: "{$text} · yesterday", screens: [TASK]}
-task.progress_1_of_5_next_june1: {text: "1 of 5 done · next June 1"}
+task.progress_1_of_5_next_june1: {text: "{$done} of {$total} done · next {$date}"}
 task.topic_with_replies: {text: ".input {$n :integer}\n.match $n\none {{{$text}\n{$n} reply}}\n* {{{$text}\n{$n} replies}}", screens: [TASK]}
 task.milestones: {text: "Milestones"}
-task.milestone_with_date_june2: {text: "{$text}\nJune 2", screens: [TASK]}
+task.milestone_with_date_june2: {text: "{$text}\n{$date}", screens: ["TASK"]}
 task.timeline: {text: "Timeline"}
-task.tasks_count_date_range: {text: ".input {$n :integer}\n.match $n\none {{{$n} task\n1–14 June}}\n* {{{$n} tasks\n1–14 June}}"}
-task.members_and_guests: {text: "4 members\n1 guest"}
-task.week_duration: {text: "Week: 6 h 20 min"}
+task.tasks_count_date_range: {text: "Tasks: {$total}\n{$date}"}
+task.members_and_guests: {text: "Members: {$total}\nguests: {$guests}"}
+task.week_duration: {text: "Week: {$h} h {$m} min"}
 task.question_with_fridays: {text: "{$text}\nFridays", screens: [TASK]}
-task.progress_0_of_2: {text: "0 of 2 done"}
+task.progress_0_of_2: {text: "{$done} of {$total} done"}
 task.add_block: {text: "Add block"}
 task.about_project: {text: "About project"}
-task.june_1: {text: "June 1"}
 task.end_date_label: {text: "End"}
-task.june_14: {text: "June 14"}
 task.pinned_links_upper: {text: "PINNED LINKS"}
 task.pin_link: {text: "Pin link"}
 task.add_to_project: {text: "Add to project"}
@@ -2750,7 +2706,6 @@ task.note_file_chat_types: {text: "Notes, files, chats"}
 task.linked_permissions_unchanged: {text: "Permissions for linked items don't change."}
 task.link_selected: {text: "Link selected"}
 task.author_today: {text: "{$text} · today", screens: [TASK]}
-task.author_may28: {text: "{$text} · May 28", screens: [TASK]}
 task.size_author_mb: {text: "{$size} MB · {$text}", screens: [TASK]}
 task.size_author_kb: {text: "{$n} KB · {$text}", screens: [TASK]}
 task.project_chat: {text: "Project chat"}
@@ -2758,39 +2713,33 @@ task.forum_replies: {text: ".input {$n :integer}\n.match $n\none {{Forum · {$n}
 task.member_with_tasks: {text: ".input {$n :integer}\n.match $n\none {{Member · {$n} task}}\n* {{Member · {$n} tasks}}"}
 task.guest_only_this_project: {text: "Guest · this project only"}
 task.invite_to_project: {text: "Invite to project"}
-task.may_20: {text: "May 20"}
-task.progress_1_of_1_done: {text: "1 of 1 task · completed"}
-task.progress_1_of_3_tasks: {text: "1 of 3 tasks"}
-task.progress_0_of_4_tasks: {text: "0 of 4 tasks"}
+task.progress_1_of_1_done: {text: "{$done} of {$total} tasks · completed"}
+task.progress_1_of_3_tasks: {text: "{$done} of {$total} tasks"}
 task.create_milestone: {text: "Create milestone"}
 task.new_milestone: {text: "New milestone"}
 task.project_status: {text: "Project status"}
 task.at_risk: {text: "At risk"}
-task.author_may18: {text: "{$text} · May 18", screens: [TASK]}
-task.author_may12: {text: "{$text} · May 12", screens: [TASK]}
 task.update_status: {text: "Update status"}
 task.behind: {text: "Behind"}
 task.whats_happening: {text: "What's happening"}
 task.short_for_team: {text: "Short update for the team"}
-task.june_1_14: {text: "June 1–14"}
-task.june_1_3_name: {text: "June 1–3 · {$text}", screens: [TASK]}
-task.june_1_2_you: {text: "June 1–2 · You"}
-task.june_3_5_waits_layout: {text: "June 3–5 · waiting for layout"}
-task.june_6_10_unassigned: {text: "June 6–10 · no assignee"}
+task.june_1_2_you: {text: "{$date} · You"}
+task.june_3_5_waits_layout: {text: "{$date} · waiting for “{$name}”"}
+task.june_6_10_unassigned: {text: "{$date} · no assignee"}
 task.title_waits_for: {text: "“{$name}” is waiting for"}
 task.save_dependencies: {text: "Save dependencies"}
 task.time_tracking: {text: "Time tracking"}
 task.this_week: {text: "This week"}
-task.week_total_yours: {text: "6 h 20 min · your 2 h 10 min"}
-task.you_duration_1h40: {text: "You · 1 h 40 min"}
+task.week_total_yours: {text: "{$h} h {$m} min · your {$yh} h {$ym} min"}
+task.you_duration_1h40: {text: "You · {$h} h {$m} min"}
 task.name_duration_hours: {text: "{$text} · {$n} h", screens: [TASK]}
-task.name_duration_1h40: {text: "{$text} · 1 h 40 min", screens: [TASK]}
+task.name_duration_1h40: {text: "{$text} · {$h} h {$m} min", screens: ["TASK"]}
 task.start_timer: {text: "Start timer"}
 task.add_time_manually: {text: "Add time manually"}
 task.timer_running_only_you: {text: "Timer running · only you"}
 task.discard: {text: "Discard"}
-task.fridays_2_of_4_answered: {text: "Fridays · 2 of 4 answered"}
-task.mondays_1_of_4: {text: "Mondays · 1 of 4"}
+task.fridays_2_of_4_answered: {text: "Fridays · {$done} of {$total} answered"}
+task.mondays_1_of_4: {text: "Mondays · {$done} of {$total}"}
 task.create_question: {text: "Create question"}
 task.new_question: {text: "New question"}
 task.monthly: {text: "Monthly"}
@@ -2810,13 +2759,11 @@ task.template_copies_note: {text: "A template copies blocks, tasks, and mileston
 task.create_from_template: {text: "Create from template"}
 task.delete_own_template: {text: "Delete your template"}
 task.project_archived_read_only: {text: "Project is archived. Read-only."}
-task.progress_1_of_5: {text: "1 of 5 done"}
 task.delete_project_named: {text: "Delete “{$name}”?"}
 task.delete_project_consequences: {text: "Tasks, milestones, and reports will be deleted. Notes, files, and chats will remain."}
 task.milestone_name: {text: "Milestone name"}
-task.june_4: {text: "June 4"}
 task.two_dates_choose_one: {text: "Two dates from different devices. Choose one and save."}
-task.tasks_progress_1_of_3_upper: {text: "TASKS · 1 OF 3"}
+task.tasks_progress_1_of_3_upper: {text: "TASKS · {$done} OF {$total}"}
 task.delete_milestone: {text: "Delete milestone"}
 task.tasks_will_remain: {text: "Tasks will remain"}
 task.task_planning: {text: "Task planning"}
@@ -2826,19 +2773,15 @@ task.no_milestone: {text: "No milestone"}
 task.save_milestone: {text: "Save milestone"}
 task.add_time: {text: "Add time"}
 task.duration: {text: "Duration"}
-task.duration_1h30: {text: "1 h 30 min"}
 task.comment: {text: "Comment"}
 task.optional: {text: "Optional"}
 task.add_entry: {text: "Add entry"}
 task.time_entry: {text: "Time entry"}
 task.offline_change_pending_sync: {text: "Offline: the change is waiting to sync."}
-task.duration_1h40: {text: "1 h 40 min"}
-task.may_30: {text: "May 30"}
 task.delete_entry: {text: "Delete entry"}
 task.your_answer: {text: "Your answer"}
 task.answer_visible_editable: {text: "Project members can see the answer. You can edit it."}
 task.fridays: {text: "Fridays"}
-task.may_24: {text: "May 24"}
 task.not_answered_yet: {text: "Not answered yet: {$text}.", screens: [TASK]}
 task.disable_question: {text: "Turn off question"}
 task.answers_will_remain: {text: "Answers will remain"}
@@ -2848,8 +2791,7 @@ task.template_does_not_copy: {text: "People, files, dates, and history are not c
 task.save_template: {text: "Save template"}
 task.unlink_from_project: {text: "Unlink from project"}
 task.note_stays_in_notes: {text: "The note will stay in “Notes”."}
-task.completed_june_14: {text: "Completed June 14"}
-task.completed_april_20: {text: "Completed April 20"}
+task.completed_june_14: {text: "Completed {$date}"}
 task.milestone_explainer: {text: "A milestone marks an important date and tracks the progress of its tasks."}
 task.add_due_dates_note: {text: "Add due dates to tasks to see them on the timeline."}
 task.open_tasks: {text: "Open tasks"}
@@ -2857,11 +2799,11 @@ task.offline_changes_unsynced: {text: ".input {$n :integer}\n.match $n\none {{Of
 task.guest_view_only: {text: "Guest · view only"}
 task.you_see_only_this_project: {text: "You can only see this project."}
 task.retained_30_days: {text: "Kept for 30 days"}
-task.deleted_june_2: {text: "Deleted June 2"}
+task.deleted_june_2: {text: "Deleted {$date}"}
 task.cancelled: {text: "Cancelled"}
-task.cancelled_june_1: {text: "Cancelled June 1"}
+task.cancelled_june_1: {text: "Cancelled {$date}"}
 task.return_to_work: {text: "Return to work"}
-task.projects_summary_12_june2: {text: "12 tasks · next June 2"}
+task.projects_summary_12_june2: {text: "Tasks: {$total} · next {$date}"}
 task.give_access_to_project_members: {text: "Give access to project members"}
 task.habit_goal: {text: "Habit goal"}
 task.no_goal: {text: "No goal"}
@@ -2874,20 +2816,26 @@ task.can_retry: {text: "Can retry"}
 task.unknown_if_succeeded: {text: "Unknown whether it went through"}
 task.we_do_not_retry: {text: "We don't retry automatically"}
 task.tomorrow_list_team: {text: "Tomorrow · {$text} · Team “{$name}”", screens: [TASK]}
-task.june_19_list_team: {text: "June 19 · {$text} · Team “{$name}”", screens: [TASK]}
+task.june_19_list_team: {text: "{$date} · {$text} · Team “{$name}”", screens: ["TASK"]}
 task.shown_in_smart_lists: {text: "In “Today”, “7 days”, and “Assigned to me”"}
 task.do_not_show: {text: "Don't show"}
 task.tasks_only_visible_in_project: {text: "Tasks are visible only in the project"}
-task.meta_june_2_subtasks_2_4: {text: "{$text} · June 2 · 2/4 subtasks", screens: [TASK]}
+task.meta_june_2_subtasks_2_4: {text: "{$text} · {$date} · {$done}/{$total} subtasks", screens: ["TASK"]}
 task.dependency_not_added: {text: "Dependency not added"}
 task.two_time_entries: {text: "Two time entries"}
 task.two_timers_explainer: {text: "While the devices were offline, the timer was started twice. The older one was stopped when the newer one started. Both entries were saved."}
 task.neutral_1: {text: "Assignee"}
 task.neutral_2: {text: "Assignee · Owner"}
 task.neutral_3: {text: "Depends on: “{$name}”"}
-task.neutral_4: {text: "“Poster printing” already depends on “{$name}”: a reverse dependency isn't possible."}
+task.neutral_4: {text: "“{$name}” already depends on “{$other}”: a reverse dependency isn't possible."}
 task.goal_label: {text: "Goal"}
 spc.kind_task_board: {text: "Task board"}
 spc.kind_events: {text: "Events"}
 task.folder_active_named: {text: "“Active” folder"}
 task.daily_in_list: {text: "Daily · {$text}", screens: [TASK]}
+fmt.text_date: {text: "{$text} · {$date}", screens: ["APR","INF","NOTE","TASK","WIN"]}
+fmt.date: {text: "{$date}"}
+fmt.gb: {text: "{$gb} GB"}
+fmt.date_time: {text: "{$date}, {$time}"}
+fmt.month: {text: "{$month}"}
+fmt.duration: {text: "{$h} h {$m} min"}

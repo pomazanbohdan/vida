@@ -81,6 +81,11 @@ const cases: Case[] = [
     plant: () => replace("spec/l10n/en.yaml", /^onb\.onb05\.body:.*\r?\n/m, ""),
   },
   {
+    name: "вшита в каталог дата макета",
+    expect: "C4 тести",
+    plant: () => replace("spec/l10n/uk.yaml", /\{\$date\}/, "12 червня"),
+  },
+  {
     name: "напис закритого розділу без ключа",
     expect: "C7",
     plant: () => replace("spec/l10n/data.yaml", '"Олена Коваль",', ""),

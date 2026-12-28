@@ -198,7 +198,7 @@ set.set11.what_is_stored_copy_deletion: {text: "Was gespeichert wird, Kopie, Lö
 set.set12.person: {text: "Person", source: "8c41ae", state: machine}
 set.set12.channel: {text: "Kanal", source: "879f0b", state: machine}
 set.set13.read_only_until_you_agree: {text: "Bis zur Zustimmung nur Lesen", source: "18aaa1", state: machine}
-set.set13.version_2_0: {text: "Version 2.0", source: "3c9533", state: machine}
+set.set13.version_2_0: {text: "Version {$version}", source: "d29dc1", state: machine}
 set.set13.adds_barcodes_and_a_new: {text: "Neu: Strichcodes und ein neues Listenformat", source: "d35bfc", state: machine}
 set.set13.new_permissions: {text: "Neue Berechtigungen", source: "05dbd6", state: machine}
 set.set13.camera: {text: "Kamera", source: "4da9c9", state: machine}
@@ -570,7 +570,6 @@ inf.mute_8_hours: {text: "Für 8 Stunden stumm", source: "e7d88c", state: machin
 inf.mute_forever: {text: "Für immer stumm", source: "f6e58b", state: machine}
 inf.days: {text: ".input {$n :integer}\n.match $n\none {{{$n} Tag}}\n* {{{$n} Tage}}", source: "91353d", state: machine}
 inf.disappearing_copies_note: {text: "Von anderen gespeicherte Kopien verschwinden nicht.", source: "26017a", state: machine}
-inf.author_date: {text: "{$text} · 12. Juni", source: "56fb46", state: machine}
 inf.kind_task: {text: "Aufgabe", source: "7bb0dd", state: machine}
 inf.query_label: {text: "Abfrage", source: "a618b4", state: machine}
 inf.pinned_label: {text: "Angeheftet", source: "f93121", state: machine}
@@ -636,14 +635,14 @@ inf.group_relays: {text: "Gruppenrelays", source: "99703a", state: machine}
 inf.relays_from_space: {text: "VOM BEREICH", source: "90d5a6", state: machine}
 inf.relay_changes_in_space: {text: "Ändert sich im Bereich", source: "f5b982", state: machine}
 inf.relays_additional: {text: "ZUSÄTZLICH", source: "ca7786", state: machine}
-inf.days_per_member_gb: {text: ".input {$n :integer}\n.match $n\none {{{$n} Tag · 1 GB pro Mitglied}}\n* {{{$n} Tage · 1 GB pro Mitglied}}", source: "69814d", state: machine}
+inf.days_per_member_gb: {text: ".input {$n :integer}\n.match $n\none {{{$n} Tag · {$gb} GB pro Mitglied}}\n* {{{$n} Tage · {$gb} GB pro Mitglied}}", source: "2d43e8", state: machine}
 inf.section_main: {text: "HAUPT", source: "12b2b7", state: machine}
-inf.link_active_summary: {text: ".input {$n :integer}\n.match $n\none {{Aktiv · noch {$n} Tag · 4 beigetreten}}\n* {{Aktiv · noch {$n} Tage · 4 beigetreten}}", source: "4cb9bd", state: machine}
-inf.link_until_2_of_10: {text: "Bis 14. Juni · 2 von 10", source: "e89afc", state: machine}
+inf.link_active_summary: {text: ".input {$n :integer}\n.match $n\none {{Aktiv · noch {$n} Tag · {$joined} beigetreten}}\n* {{Aktiv · noch {$n} Tage · {$joined} beigetreten}}", source: "b92a9d", state: machine}
+inf.link_until_2_of_10: {text: "Bis {$date} · {$used} von {$total}", source: "8e4c31", state: machine}
 inf.section_revoked: {text: "WIDERRUFEN", source: "cfd92d", state: machine}
-inf.link_revoked_2_june: {text: "Am 2. Juni widerrufen", source: "0adf33", state: machine}
+inf.link_revoked_2_june: {text: "Am {$date} widerrufen", source: "897640", state: machine}
 inf.section_expired: {text: "ABGELAUFEN", source: "72c0bb", state: machine}
-inf.link_expired_1_june: {text: "Am 1. Juni abgelaufen", source: "ad3505", state: machine}
+inf.link_expired_1_june: {text: "Am {$date} abgelaufen", source: "e2e605", state: machine}
 inf.create_link: {text: "Link erstellen", source: "17b825", state: machine}
 inf.new_link: {text: "Neuer Link", source: "88dfa9", state: machine}
 inf.validity_header: {text: "GÜLTIG", source: "66bb2f", state: machine}
@@ -676,8 +675,6 @@ inf.remove_member: {text: "Mitglied entfernen", source: "1c31d1", state: machine
 inf.show_actions: {text: "Aktionen anzeigen", source: "d8de24", state: machine}
 inf.period_48h: {text: "Letzte 48 Stunden", source: "11ccc8", state: machine}
 inf.yesterday_time: {text: "gestern, {$time}", source: "cb6434", state: machine}
-inf.date_12_june: {text: "12. Juni", source: "d68a2a", state: machine}
-inf.date_11_june: {text: "11. Juni", source: "dee06a", state: machine}
 inf.action_relay_added: {text: "Relay hinzugefügt", source: "73993c", state: machine}
 inf.relays_view_title: {text: "Relays: Ansicht", source: "c95077", state: machine}
 inf.changed_by_owner_admins: {text: "Änderbar durch Inhaber und Admins.", source: "125c58", state: machine}
@@ -693,14 +690,12 @@ inf.remove_relay: {text: "Relay entfernen", source: "5a216c", state: machine}
 inf.on_community_relays: {text: "Auf Community-Relays", source: "caba55", state: machine}
 inf.retention_period: {text: "Aufbewahrungsdauer", source: "9393bf", state: machine}
 inf.quota_per_member: {text: "Kontingent pro Mitglied", source: "f0e597", state: machine}
-inf.one_gb: {text: "1 GB", source: "33015e", state: machine}
 inf.quota_total: {text: "Gesamtkontingent", source: "d5060b", state: machine}
-inf.twenty_gb: {text: "20 GB", source: "e4037b", state: machine}
 inf.storage_used_note: {text: "{$size} GB belegt. Änderbar durch Inhaber und Admins.", source: "32e343", state: machine}
 inf.storage_full_note: {text: "Ist der Speicher voll, werden die ältesten Daten gelöscht.", source: "6a8ede", state: machine}
 inf.status_expired: {text: "Abgelaufen", source: "a689a9", state: machine}
 inf.need_new_link: {text: "Ein neuer Link ist nötig", source: "3b37cd", state: machine}
-inf.expired_note_1_june: {text: "Am 1. Juni abgelaufen. Mit diesem Link ist kein Beitritt mehr möglich.", source: "ffbd7f", state: machine}
+inf.expired_note_1_june: {text: "Am {$date} abgelaufen. Mit diesem Link ist kein Beitritt mehr möglich.", source: "c5b6f7", state: machine}
 inf.create_new_link: {text: "Neuen Link erstellen", source: "a62db8", state: machine}
 inf.access_states: {text: "Zugriffsstatus", source: "d04901", state: machine}
 inf.state_active: {text: "Aktiv", source: "a733b8", state: machine}
@@ -868,7 +863,7 @@ con.team_chat: {text: "Team-Chat", source: "9f4fb6", state: machine}
 con.who_to_give_access: {text: "Wem Zugriff geben", source: "602c0e", state: machine}
 con.card_access: {text: "Kartenzugriff", source: "5fd760", state: machine}
 con.sees_phone_changes_since_today: {text: "Sieht Telefonänderungen · seit heute", source: "f049d7", state: machine}
-con.sees_phone_changes_since_dec_12: {text: "Sieht Telefonänderungen · seit 12. Dezember", source: "c43b7e", state: machine}
+con.sees_phone_changes_since_dec_12: {text: "Sieht Telefonänderungen · seit {$date}", source: "cb73a3", state: machine}
 con.revoke_access_by_tap_note: {text: "Person antippen, um den Zugriff zu widerrufen. Bereits Erhaltenes bleibt.", source: "8a4867", state: machine}
 con.recipient_no_longer_receives_changes: {text: "Diese Person erhält keine Kartenänderungen mehr. Andere Zugriffe sind unverändert.", source: "65b224", state: machine}
 con.vcf_import: {text: "Datei .vcf importieren", source: "d996f4", state: machine}
@@ -923,7 +918,7 @@ apr.one_more_vote_needed: {text: "Noch eine Stimme nötig", source: "7680d2", st
 apr.saved_and_sent: {text: "Gespeichert und gesendet", source: "e1109a", state: machine}
 apr.not_approval_yet: {text: "Das ist noch keine Genehmigung", source: "863ef9", state: machine}
 apr.votes_heading: {text: "Stimmen", source: "b66c4b", state: machine}
-apr.votes_progress: {text: "{$n} von 2 erforderlich", source: "1f5acb", state: machine}
+apr.votes_progress: {text: "{$n} von {$total} erforderlich", source: "ac3b89", state: machine}
 apr.your_decision: {text: "Deine Entscheidung", source: "a2bb6a", state: machine}
 apr.exact_revision: {text: "Genau diese Version", source: "38be67", state: machine}
 apr.approve: {text: "Genehmigen", source: "7b2c7f", state: machine}
@@ -931,11 +926,10 @@ apr.rejected: {text: "Abgelehnt", source: "27eeb7", state: machine}
 apr.reason: {text: "Grund", source: "f219cc", state: machine}
 apr.create_new_revision: {text: "Neue Version erstellen", source: "f103e9", state: machine}
 apr.new_votes_needed: {text: "Neue Stimmen erforderlich", source: "e88fbd", state: machine}
-apr.revision_replaced: {text: "Version {$n} hat Version 1 ersetzt", source: "85d8d4", state: machine}
+apr.revision_replaced: {text: "Version {$n} hat Version {$prev} ersetzt", source: "45c959", state: machine}
 apr.previous_votes_history: {text: "Frühere Stimmen bleiben im Verlauf erhalten, gelten aber nicht für die neue Version.", source: "3b9f9d", state: machine}
 apr.view_revision: {text: "Version {$n} ansehen", source: "4b9ce2", state: machine}
 apr.not_booked_yet: {text: "Noch nicht gebucht", source: "4bb1cd", state: machine}
-apr.booking_hall_date: {text: "{$text} · 14. Juni", source: "32adde", state: machine}
 apr.request_saved_on_device: {text: "Die Anfrage ist auf dem Gerät gespeichert. Eine Buchung erfolgt erst nach Antwort der zuständigen Stelle.", source: "0f68eb", state: machine}
 apr.decision_states: {text: "Entscheidungszustände", source: "dab1b7", state: machine}
 apr.another_person_decides: {text: "Eine andere Person entscheidet", source: "af1f69", state: machine}
@@ -961,9 +955,9 @@ chn.discussion_linked_chat: {text: "Diskussion · verknüpfter Chat", source: "f
 chn.task_in_progress: {text: "{$text} · In Arbeit", source: "8c0183", state: machine}
 chn.channel_forum: {text: "Kanalforum", source: "a9a234", state: machine}
 chn.sections_heading: {text: "BEREICHE", source: "295da7", state: machine}
-chn.section_meta_time: {text: ".input {$n :integer}\n.match $n\none {{{$n} Thema · 64 Beiträge · zuletzt: {$text}, {$time}}}\n* {{{$n} Themen · 64 Beiträge · zuletzt: {$text}, {$time}}}", source: "a0fea7", state: machine}
-chn.section_meta_yesterday: {text: ".input {$n :integer}\n.match $n\none {{{$n} Thema · 31 Beiträge · zuletzt: {$text}, gestern}}\n* {{{$n} Themen · 31 Beiträge · zuletzt: {$text}, gestern}}", source: "a72791", state: machine}
-chn.section_meta_monday: {text: ".input {$n :integer}\n.match $n\none {{{$n} Thema · 9 Beiträge · zuletzt: {$text}, Mo}}\n* {{{$n} Themen · 9 Beiträge · zuletzt: {$text}, Mo}}", source: "a57696", state: machine}
+chn.section_meta_time: {text: ".input {$n :integer}\n.match $n\none {{{$n} Thema · Beiträge: {$posts} · zuletzt: {$text}, {$time}}}\n* {{{$n} Themen · Beiträge: {$posts} · zuletzt: {$text}, {$time}}}", source: "c31aff", state: machine}
+chn.section_meta_yesterday: {text: ".input {$n :integer}\n.match $n\none {{{$n} Thema · Beiträge: {$posts} · zuletzt: {$text}, gestern}}\n* {{{$n} Themen · Beiträge: {$posts} · zuletzt: {$text}, gestern}}", source: "072541", state: machine}
+chn.section_meta_monday: {text: ".input {$n :integer}\n.match $n\none {{{$n} Thema · Beiträge: {$posts} · zuletzt: {$text}, Mo}}\n* {{{$n} Themen · Beiträge: {$posts} · zuletzt: {$text}, Mo}}", source: "f85c4d", state: machine}
 chn.subscribers_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} Abonnent}}\n* {{{$n} Abonnenten}}", source: "f87cfe", state: machine}
 chn.block_channel: {text: "Kanal blockieren", source: "90a1ba", state: machine}
 chn.unsubscribe: {text: "Abbestellen", source: "834cc0", state: machine}
@@ -974,7 +968,6 @@ chn.post_text: {text: "Beitragstext", source: "582c91", state: machine}
 chn.publish: {text: "Veröffentlichen", source: "565640", state: machine}
 chn.scheduled: {text: "Geplant", source: "1cd1bd", state: machine}
 chn.tomorrow_at: {text: "Morgen, {$time}", source: "871310", state: machine}
-chn.june14_at: {text: "14. Juni, {$time}", source: "7d3adf", state: machine}
 chn.statistics: {text: "Statistik", source: "2086b2", state: machine}
 chn.for_7_days: {text: "Letzte 7 Tage", source: "83c77a", state: machine}
 chn.reactions_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} Reaktion}}\n* {{{$n} Reaktionen}}", source: "db5e71", state: machine}
@@ -990,8 +983,7 @@ chn.perm_edit_channel_profile: {text: "Kanalprofil bearbeiten", source: "92ac3d"
 chn.perm_invite_subscribers: {text: "Abonnenten einladen", source: "6ccbc4", state: machine}
 chn.post_comments: {text: "Kommentare zu Beiträgen", source: "474f45", state: machine}
 chn.no_discussion: {text: "Keine Diskussion", source: "95a3e0", state: machine}
-chn.since_june_2: {text: "Seit 2. Juni", source: "11a60f", state: machine}
-chn.since_june_5: {text: "Seit 5. Juni", source: "860997", state: machine}
+chn.since_june_2: {text: "Seit {$date}", source: "1a7807", state: machine}
 chn.add_subscriber: {text: "Abonnenten hinzufügen", source: "47e9da", state: machine}
 chn.channel_relays: {text: "Kanal-Relays", source: "0ec8cd", state: machine}
 chn.subscribers_receive_relay_list: {text: "Abonnenten erhalten die Liste zusammen mit dem Link.", source: "9dc105", state: machine}
@@ -1157,12 +1149,12 @@ data.who_uses: {text: "Wer nutzt es", source: "54f8de", state: machine}
 data.selected_contacts_count: {text: ".input {$n :integer}\n.match $n\none {{Ausgewählter Kontakt · {$n}}}\n* {{Ausgewählte Kontakte · {$n}}}", source: "92c0a7", state: machine}
 data.what_goes_through_relay: {text: "Was über das Relay läuft", source: "6df06b", state: machine}
 data.chats_notes: {text: "Chats, Notizen", source: "ad845a", state: machine}
-data.days_per_person_gb: {text: ".input {$n :integer}\n.match $n\none {{{$n} Tag · 1 GB pro Person}}\n* {{{$n} Tage · 1 GB pro Person}}", source: "93fded", state: machine}
+data.days_per_person_gb: {text: ".input {$n :integer}\n.match $n\none {{{$n} Tag · {$gb} GB pro Person}}\n* {{{$n} Tage · {$gb} GB pro Person}}", source: "43530c", state: machine}
 data.users_and_quota: {text: "Nutzer und Kontingent", source: "6add01", state: machine}
-data.contacts_count_usage: {text: ".input {$n :integer}\n.match $n\none {{{$n} Kontakt · 850 MB}}\n* {{{$n} Kontakte · 850 MB}}", source: "c8713a", state: machine}
+data.contacts_count_usage: {text: ".input {$n :integer}\n.match $n\none {{{$n} Kontakt · {$mb} MB}}\n* {{{$n} Kontakte · {$mb} MB}}", source: "f96dae", state: machine}
 data.state: {text: "Status", source: "bae7d5", state: machine}
 data.foreign_relay_my_usage: {text: "Fremdes Relay · meine Nutzung: {$n} MB", source: "743043", state: machine}
-data.days_gb_owner_sets: {text: ".input {$n :integer}\n.match $n\none {{{$n} Tag · 1 GB · von der Eigentümerseite festgelegt}}\n* {{{$n} Tage · 1 GB · von der Eigentümerseite festgelegt}}", source: "6743e5", state: machine}
+data.days_gb_owner_sets: {text: ".input {$n :integer}\n.match $n\none {{{$n} Tag · {$gb} GB · von der Eigentümerseite festgelegt}}\n* {{{$n} Tage · {$gb} GB · von der Eigentümerseite festgelegt}}", source: "02eb5d", state: machine}
 data.only_me: {text: "Nur ich", source: "7631b1", state: machine}
 data.all_added_contacts: {text: "Alle hinzugefügten Kontakte", source: "bc7186", state: machine}
 data.used_size_of_total: {text: "{$size} von {$n} GB belegt", source: "630983", state: machine}
@@ -1175,7 +1167,7 @@ data.no_limit: {text: "Kein Limit", source: "10850b", state: machine}
 data.individual_limit_used_mb: {text: "Individuelles Limit · {$n} MB belegt", source: "c80bc7", state: machine}
 data.same_as_everyone: {text: "Wie für alle", source: "639692", state: machine}
 data.revoke_access: {text: "Zugriff entziehen", source: "094386", state: machine}
-data.used_size_of_full_total: {text: "{$n} von 10 GB belegt", source: "3d06fd", state: machine}
+data.used_size_of_full_total: {text: "{$n} von {$total} GB belegt", source: "8b88e7", state: machine}
 data.storage_full_oldest_deleted: {text: "Der Speicher ist voll: Die ältesten Daten auf dem Relay werden gelöscht. Kopien auf den Geräten bleiben erhalten.", source: "d59fb5", state: machine}
 data.change_limit: {text: "Limit ändern", source: "d1aa98", state: machine}
 data.direct_only_note: {text: "Nur Direktverbindung auf diesem Gerät. Nachrichten warten, bis beide online sind. Die Bereichsrelays ändern sich nicht.", source: "01782c", state: machine}
@@ -1183,7 +1175,7 @@ data.not_connected_yet: {text: "Noch nicht verbunden", source: "d98c2e", state: 
 data.can_do: {text: "Kann", source: "54c686", state: machine}
 data.relay_capabilities: {text: "Zustellung, Kanalsuche, Anrufe", source: "61577b", state: machine}
 data.limits: {text: "Limits", source: "61a0ae", state: machine}
-data.days_gb: {text: ".input {$n :integer}\n.match $n\none {{{$n} Tag · 1 GB}}\n* {{{$n} Tage · 1 GB}}", source: "38fbfd", state: machine}
+data.days_gb: {text: ".input {$n :integer}\n.match $n\none {{{$n} Tag · {$gb} GB}}\n* {{{$n} Tage · {$gb} GB}}", source: "546b7f", state: machine}
 data.what_owner_sees: {text: "Was auf Eigentümerseite sichtbar ist", source: "8561bc", state: machine}
 data.relay_sees_ip_time_size: {text: "IP, Zeit und Volumen. Inhalte sind verschlüsselt", source: "fb4011", state: machine}
 data.connect_relay: {text: "Relay verbinden", source: "da228c", state: machine}
@@ -1194,8 +1186,7 @@ data.relay_unavailable: {text: "Relay nicht verfügbar", source: "24d4fb", state
 data.backup_working: {text: "Reserve arbeitet", source: "baf588", state: machine}
 data.relay_unavailable_since_time: {text: "Relay seit {$time} nicht verfügbar. Reserve arbeitet.", source: "63a9c5", state: machine}
 data.users: {text: "Nutzer", source: "57f2b1", state: machine}
-data.usage_mb_of_gb_5: {text: "{$n} MB von 5 GB", source: "972da4", state: machine}
-data.usage_mb_of_gb_1: {text: "{$n} MB von 1 GB", source: "6f6681", state: machine}
+data.usage_mb_of_gb_5: {text: "{$n} MB von {$total} GB", source: "8a975f", state: machine}
 data.entries_count_no_content: {text: ".input {$n :integer}\n.match $n\none {{{$n} Eintrag · ohne Nachrichteninhalt}}\n* {{{$n} Einträge · ohne Nachrichteninhalt}}", source: "077949", state: machine}
 data.connection_restored: {text: "Verbindung wiederhergestellt", source: "2f0c29", state: machine}
 data.log_time_network: {text: "{$time} · Netzwerk", source: "84f877", state: machine}
@@ -1204,7 +1195,7 @@ data.log_time_attempt: {text: "{$time} · Versuch {$n}", source: "2c90ed", state
 data.sync_completed: {text: "Synchronisierung abgeschlossen", source: "816239", state: machine}
 data.log_time_entries: {text: ".input {$n :integer}\n.match $n\none {{{$time} · {$n} Eintrag}}\n* {{{$time} · {$n} Einträge}}", source: "387e8e", state: machine}
 data.app_launched: {text: "App gestartet", source: "604516", state: machine}
-data.log_time_version: {text: "{$time} · Version 1.0", source: "a464db", state: machine}
+data.log_time_version: {text: "{$time} · Version {$version}", source: "135b92", state: machine}
 data.new_entries: {text: "Neue Einträge", source: "7c684d", state: machine}
 data.identical_entries: {text: "Identische", source: "2e4a19", state: machine}
 data.count_will_be_skipped: {text: ".input {$n :integer}\n.match $n\none {{{$n} · wird übersprungen}}\n* {{{$n} · werden übersprungen}}", source: "97f320", state: machine}
@@ -1306,7 +1297,7 @@ bkp.recovery_file_and_data_copies: {text: "Wiederherstellungsdatei und Datenkopi
 bkp.recovery_file: {text: "Wiederherstellungsdatei", source: "de67c7", state: machine}
 bkp.saving_confirmed_by_you: {text: "Speichern von dir bestätigt", source: "ca20b6", state: machine}
 bkp.data_copy: {text: "Datenkopie", source: "f01467", state: machine}
-bkp.verified_until: {text: "Geprüft bis 14. Juni, {$time}", source: "e7d7fa", state: machine}
+bkp.verified_until: {text: "Geprüft bis {$date}, {$time}", source: "cd4f90", state: machine}
 bkp.test_recovery: {text: "Testwiederherstellung", source: "778617", state: machine}
 bkp.not_run: {text: "Nicht gestartet", source: "9e019c", state: machine}
 bkp.no_independent_copy: {text: "Keine unabhängige Kopie außerhalb dieses Geräts gefunden.", source: "9606b0", state: machine}
@@ -1325,7 +1316,7 @@ bkp.backup_failed: {text: "Sicherung fehlgeschlagen", source: "7e1a41", state: m
 bkp.previous_good_saved: {text: "Vorherige funktionierende Sicherung gespeichert", source: "f298ae", state: machine}
 bkp.new_file_unreadable: {text: "Die neue Datei konnte nicht gelesen oder geöffnet werden. Die Arbeit läuft weiter; deine Änderungen sind auf dem Gerät.", source: "48d009", state: machine}
 bkp.backup_behind: {text: "Sicherung ist veraltet", source: "6393bc", state: machine}
-bkp.last_coverage: {text: "Letzte Abdeckung: 14. Juni, {$time}", source: "b358b8", state: machine}
+bkp.last_coverage: {text: "Letzte Abdeckung: {$date}, {$time}", source: "77138a", state: machine}
 bkp.changes_only_on_this_device: {text: "Änderungen nach diesem Zeitpunkt sind nur auf diesem Gerät und werden nicht wiederhergestellt, wenn es verloren geht.", source: "2dfcce", state: machine}
 bkp.voluntary_check: {text: "Freiwillige Prüfung", source: "2cb93b", state: machine}
 bkp.run_check: {text: "Prüfung starten", source: "470146", state: machine}
@@ -1412,7 +1403,7 @@ bkp.next: {text: "Nächste", source: "bc9819", state: machine}
 bkp.tomorrow_wifi_charging: {text: "Morgen, über WLAN und beim Laden", source: "3554f0", state: machine}
 bkp.configure_backups: {text: "Sicherungen einrichten", source: "566291", state: machine}
 bkp.turn_off_automatic_backups: {text: "Automatische Sicherungen deaktivieren", source: "45103f", state: machine}
-bkp.storage_full_last_backup: {text: "Im Speicher ist kein Platz mehr. Letzte Sicherung: 12. Juni.", source: "a7a77b", state: machine}
+bkp.storage_full_last_backup: {text: "Im Speicher ist kein Platz mehr. Letzte Sicherung: {$date}.", source: "3a634d", state: machine}
 bkp.keep_fewer_backups: {text: "Weniger Sicherungen behalten", source: "b96174", state: machine}
 bkp.change_location: {text: "Speicherort ändern", source: "04410a", state: machine}
 bkp.sign_in_again_title: {text: "Erneut anmelden", source: "7842ff", state: machine}
@@ -1423,7 +1414,6 @@ bkp.recovery_file_and_password_needed: {text: "Die Wiederherstellungsdatei und i
 bkp.choose_backup: {text: "Sicherung wählen", source: "aefa8f", state: machine}
 bkp.device_with_size: {text: "{$text} · {$size} GB", source: "75fd70", state: machine}
 bkp.yesterday_at_time: {text: "Gestern um {$time}", source: "dd11b1", state: machine}
-bkp.june_7: {text: "7. Juni", source: "40885a", state: machine}
 bkp.copies_encrypted_on_device: {text: "Sicherungen werden auf dem Gerät verschlüsselt", source: "876518", state: machine}
 bkp.region: {text: "Region", source: "0f2171", state: machine}
 bkp.bucket: {text: "Bucket", source: "40dafe", state: machine}
@@ -1433,7 +1423,7 @@ bkp.connect: {text: "Verbinden", source: "b65463", state: machine}
 bkp.connect_failed: {text: "Verbindung fehlgeschlagen: Prüfe Adresse, Zugriffsschlüssel und Bucket-Namen. Sicherungen wurden nicht aktiviert.", source: "39ba94", state: machine}
 bkp.fix_data: {text: "Daten korrigieren", source: "62085e", state: machine}
 bkp.backup_not_opened: {text: "Sicherung nicht geöffnet", source: "55dc00", state: machine}
-bkp.june_7_with_device: {text: "7. Juni · {$text}", source: "c00be7", state: machine}
+bkp.june_7_with_device: {text: "{$date} · {$text}", source: "ab671a", state: machine}
 bkp.backup_corrupted: {text: "Die Sicherung ist beschädigt. Aus ihr wurden keine Daten wiederhergestellt, vorhandene Daten auf dem Gerät wurden nicht geändert.", source: "2301c9", state: machine}
 bkp.choose_another_backup: {text: "Andere Sicherung wählen", source: "c2e3d9", state: machine}
 bkp.backup_password: {text: "Sicherungspasswort", source: "d96a60", state: machine}
@@ -1485,7 +1475,7 @@ rcv.profile_management: {text: "Profilverwaltung", source: "add2a1", state: mach
 rcv.restored_new_device_key: {text: "Wiederhergestellt, neuer Geräteschlüssel", source: "bfb20f", state: machine}
 rcv.data_keys: {text: "Datenschlüssel", source: "da5b5b", state: machine}
 rcv.notes_and_files: {text: "Notizen und Dateien", source: "d8241d", state: machine}
-rcv.as_of_14_june: {text: "Stand 14. Juni, {$time}", source: "41fcf7", state: machine}
+rcv.as_of_14_june: {text: "Stand {$date}, {$time}", source: "a00b84", state: machine}
 rcv.later_changes_may_stay_other_device: {text: "Spätere Änderungen können auf einem anderen Gerät geblieben sein. Wenn es verfügbar ist, werden sie synchronisiert.", source: "a786bf", state: machine}
 rcv.profile_restored: {text: "Profil wiederhergestellt", source: "6003e3", state: machine}
 rcv.no_data_to_restore: {text: "Keine Daten zum Wiederherstellen", source: "c32c25", state: machine}
@@ -1561,7 +1551,6 @@ prf.independent_own_spaces_contacts_keys: {text: "Unabhängig: eigene Bereiche, 
 prf.link_from_my_device: {text: "Von meinem Gerät koppeln", source: "543ad7", state: machine}
 prf.only_for_you_other_person_device_account: {text: "Nur für dich. Eine andere Person braucht ihr eigenes Gerätekonto.", source: "816270", state: machine}
 prf.flexible: {text: "Flexibel", source: "8bb749", state: machine}
-prf.may_12: {text: "12. Mai", source: "882ddb", state: machine}
 call.incoming_video_call: {text: "Eingehender Videoanruf", source: "a8f54a", state: machine}
 call.for_profile: {text: "Für das Profil: {$text}", source: "689854", state: machine}
 call.chat_group_meta: {text: "Chat „{$name}“ · Gruppe", source: "2e438a", state: machine}
@@ -1667,7 +1656,7 @@ nav.task_move_no_permission_item: {text: "{$text} · Aufgabe verschieben · kein
 nav.access_terminated: {text: "Zugriff beendet", source: "4d4105", state: machine}
 nav.work_data_removed_item: {text: "Geschäftlich · {$text} · Arbeitsdaten entfernt", source: "1d7fb5", state: machine}
 nav.space_will_be_deleted: {text: "Bereich wird gelöscht", source: "4e0671", state: machine}
-nav.space_deleted_event: {text: "{$text} · Team „{$name}“ · 8. Juli", source: "780ffc", state: machine}
+nav.space_deleted_event: {text: "{$text} · Team „{$name}“ · {$date}", source: "f98654", state: machine}
 nav.relay_opened: {text: "Ein Relay wurde für dich freigegeben", source: "a3c455", state: machine}
 nav.personal_user_unread: {text: "Persönlich · {$text} · ungelesen", source: "c4d8e5", state: machine}
 nav.task_assigned: {text: "Dir wurde eine Aufgabe zugewiesen", source: "a66663", state: machine}
@@ -1694,7 +1683,7 @@ nav.new_thought: {text: "Neuer Gedanke…", source: "fc74ea", state: machine}
 nav.save_draft: {text: "Entwurf speichern", source: "4f2563", state: machine}
 nav.lose_device_lose_data: {text: "Gerät verloren — Daten verloren", source: "f20203", state: machine}
 nav.user_connected_you: {text: "Du wurdest verbunden · {$text}", source: "473c8a", state: machine}
-nav.days_gb_for_you: {text: ".input {$n :integer}\n.match $n\none {{{$n} Tag · 1 GB für dich}}\n* {{{$n} Tage · 1 GB für dich}}", source: "8703a6", state: machine}
+nav.days_gb_for_you: {text: ".input {$n :integer}\n.match $n\none {{{$n} Tag · {$gb} GB für dich}}\n* {{{$n} Tage · {$gb} GB für dich}}", source: "9e3772", state: machine}
 nav.what_it_gives: {text: "Was das bringt", source: "5ad1c0", state: machine}
 nav.relay_benefit: {text: "Zustellung und Synchronisierung, wenn ihr nicht gleichzeitig online seid", source: "0ca45a", state: machine}
 nav.old_data_deleted: {text: "Alte Daten über dem Limit werden vom Relay gelöscht.", source: "7c9c12", state: machine}
@@ -1777,7 +1766,7 @@ win.device_online: {text: "Gerät online", source: "5b9f7c", state: machine}
 win.preview_unread: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} neu}}\n* {{{$text} · {$n} neu}}", source: "1af68d", state: machine}
 win.preview_you_delivered: {text: "Du: {$text} · zugestellt", source: "289126", state: machine}
 win.members_chat_forum: {text: ".input {$n :integer}\n.match $n\none {{{$n} Mitglied · Chat | Forum}}\n* {{{$n} Mitglieder · Chat | Forum}}", source: "05b15b", state: machine}
-win.delivered_fraction: {text: "{$time} · zugestellt {$n}/5", source: "6b7d1b", state: machine}
+win.delivered_fraction: {text: "{$time} · zugestellt {$n}/{$total}", source: "dc5d3c", state: machine}
 win.message_enter_send: {text: "Nachricht · Enter — senden", source: "a35865", state: machine}
 win.context: {text: "Kontext", source: "cc11b3", state: machine}
 win.task_in_progress: {text: "Aufgabe · in Arbeit", source: "91010b", state: machine}
@@ -1789,7 +1778,6 @@ win.editing_now: {text: "{$text} · bearbeitet gerade", source: "f1113a", state:
 win.links: {text: "Verknüpfungen", source: "014bcd", state: machine}
 win.board_view_hint: {text: "Liste | Board · Ctrl+N — neue Aufgabe", source: "8f666f", state: machine}
 win.todo_column: {text: "Zu tun", source: "8665ae", state: machine}
-win.assignee_date: {text: "{$text} · {$n}. Juni", source: "cfd54b", state: machine}
 win.no_assignee: {text: "Nicht zugewiesen", source: "2ad6e4", state: machine}
 win.in_progress: {text: "In Arbeit", source: "b6bd42", state: machine}
 win.status_in_progress_assignee: {text: "Status: In Arbeit · {$text}", source: "0c5a07", state: machine}
@@ -1819,24 +1807,12 @@ cal.weekday_thursday: {text: "Donnerstag", source: "76031d", state: machine}
 cal.weekday_friday: {text: "Freitag", source: "d166e8", state: machine}
 cal.weekdays: {text: "Wochentage", source: "a11e1f", state: machine}
 cal.weekdays_mon_wed_fri: {text: "Mo, Mi, Fr", source: "d3b16c", state: machine}
-cal.june_2027: {text: "Juni 2027", source: "28c390", state: machine}
-cal.june_2027_upper: {text: "JUNI 2027", source: "8e2449", state: machine}
-cal.july_2027: {text: "Juli 2027", source: "82cda9", state: machine}
-cal.prev_month_may: {text: "‹ Mai", source: "e71f2c", state: machine}
-cal.next_month_july: {text: "Juli ›", source: "3eb2f7", state: machine}
-cal.july_1: {text: "1. Juli", source: "197c8d", state: machine}
-cal.july_7: {text: "7. Juli", source: "ca6737", state: machine}
-cal.july_14: {text: "14. Juli", source: "5a52fb", state: machine}
-cal.august_31: {text: "31. August", source: "05cf8d", state: machine}
-cal.july_1_2027: {text: "1. Juli 2027", source: "466f55", state: machine}
-cal.june_3_2027: {text: "3. Juni 2027", source: "789919", state: machine}
-cal.june_3_17_18: {text: "3. Juni, 17:00–18:00", source: "d4a10f", state: machine}
-cal.june_3_17_18_comma: {text: "3. Juni, 17:00–18:00", source: "d4a10f", state: machine}
-cal.june_3_18_19: {text: "3. Juni, 18:00–19:00", source: "2ac93d", state: machine}
-cal.june_14_10_weekly: {text: "14. Juni, 10:00 · wöchentlich", source: "7bb6e2", state: machine}
-cal.june_21_10: {text: "21. Juni, 10:00", source: "30c33e", state: machine}
-cal.june_16_9_12: {text: "16. Juni, 9:00–12:00", source: "1f911b", state: machine}
-cal.time_10_1030_weekly: {text: "10:00–10:30 · wöchentlich", source: "fb6176", state: machine}
+cal.prev_month_may: {text: "‹ {$month}", source: "2dee24", state: machine}
+cal.next_month_july: {text: "{$month} ›", source: "1757fe", state: machine}
+cal.june_3_17_18: {text: "{$date}, {$time}–{$until}", source: "ef08f3", state: machine}
+cal.june_3_17_18_comma: {text: "{$date}, {$time}–{$until}", source: "ef08f3", state: machine}
+cal.june_14_10_weekly: {text: "{$date}, {$time} · wöchentlich", source: "dbbec2", state: machine}
+cal.time_10_1030_weekly: {text: "{$time}–{$until} · wöchentlich", source: "e3d3e7", state: machine}
 cal.prev_week: {text: "‹ Vorherige Woche", source: "23be14", state: machine}
 cal.next: {text: "Nächste ›", source: "51802b", state: machine}
 cal.prev_days: {text: "‹ Vorherige Tage", source: "e0d97b", state: machine}
@@ -1874,7 +1850,7 @@ cal.unknown: {text: "Unbekannt", source: "bc7819", state: machine}
 cal.upcoming_time: {text: "VORGESCHLAGENE ZEIT", source: "582ebe", state: machine}
 cal.all_selected_free: {text: "Alle Ausgewählten sind frei", source: "c938d0", state: machine}
 cal.weekly_on_monday: {text: "Wöchentlich am Montag", source: "006a5b", state: machine}
-cal.monthly_on_14: {text: "Monatlich am 14.", source: "30d851", state: machine}
+cal.monthly_on_14: {text: "Monatlich am {$day}.", source: "60ea21", state: machine}
 cal.yearly: {text: "Jährlich", source: "7622eb", state: machine}
 cal.every_weekday: {text: "Werktags", source: "66a1aa", state: machine}
 cal.custom_rule: {text: "Eigene Regel", source: "3bc9e5", state: machine}
@@ -1883,7 +1859,7 @@ cal.event_task_or_habit: {text: "Termin, Aufgabe oder Gewohnheit", source: "642c
 cal.every: {text: "Alle", source: "3560d9", state: machine}
 cal.ends: {text: "ENDE", source: "2ead21", state: machine}
 cal.never: {text: "Nie", source: "80c305", state: machine}
-cal.after_10_times: {text: "Nach 10 Mal", source: "26574d", state: machine}
+cal.after_10_times: {text: ".input {$n :integer}\n.match $n\none {{Nach {$n} Mal}}\n* {{Nach {$n} Mal}}", source: "9a1247", state: machine}
 cal.from_completion_date: {text: "Ab Abschlussdatum", source: "3fd52d", state: machine}
 cal.for_tasks: {text: "Für Aufgaben", source: "b1af94", state: machine}
 cal.remind_10_minutes_before: {text: "10 Minuten vorher", source: "b1e2cd", state: machine}
@@ -1900,7 +1876,7 @@ cal.event_color: {text: "Terminfarbe", source: "674491", state: machine}
 cal.place_home: {text: "Zuhause", source: "70f8bb", state: machine}
 cal.other_place: {text: "Anderer Ort", source: "e12923", state: machine}
 cal.days: {text: "Tage", source: "f6bb0f", state: machine}
-cal.weekly_10_1030: {text: "Wöchentlich, 10:00–10:30", source: "146c38", state: machine}
+cal.weekly_10_1030: {text: "Wöchentlich, {$time}–{$until}", source: "9c053c", state: machine}
 cal.timezone_moved_from: {text: "Europe/Kyiv · verschoben von {$time}", source: "e92634", state: machine}
 cal.join_video_call: {text: "Videoanruf beitreten", source: "c49a5f", state: machine}
 cal.time_changed_previous_ignored: {text: "Die Zeit hat sich geändert. Deine frühere Antwort zählt nicht.", source: "230dfe", state: machine}
@@ -1964,7 +1940,7 @@ cal.guests_no_access: {text: ".input {$n :integer}\n.match $n\none {{{$n} Gast h
 cal.office_named: {text: "Büro „{$name}“", source: "7cbd7c", state: machine}
 cal.invitation_from: {text: "Einladung · {$text}", source: "da5f40", state: machine}
 cal.free_status: {text: "Frei", source: "75f527", state: machine}
-cal.busy_range: {text: "Belegt 17:00–18:00", source: "55f138", state: machine}
+cal.busy_range: {text: "Belegt {$time}–{$until}", source: "47cbde", state: machine}
 cal.organized_by: {text: "Organisiert von {$text}", source: "5ebe02", state: machine}
 cal.you_organize: {text: "Du organisierst diesen Termin", source: "c52d38", state: machine}
 frm.pinned_heading: {text: "ANGEHEFTET", source: "177986", state: machine}
@@ -1973,9 +1949,6 @@ frm.topic_preview_time: {text: "{$text} · {$time}", source: "ab245f", state: ma
 frm.topic_preview_yesterday: {text: "{$text} · gestern", source: "e83bec", state: machine}
 frm.topic_preview_you_monday: {text: "Du: {$text} · Mo", source: "14b1a8", state: machine}
 frm.subsections_heading: {text: "UNTERBEREICHE", source: "4e8785", state: machine}
-frm.june_12_1014: {text: "12. Juni, 10:14", source: "cea809", state: machine}
-frm.june_12_1102: {text: "12. Juni, 11:02", source: "98d2e5", state: machine}
-frm.june_12_1206: {text: "12. Juni, 12:06", source: "034fc8", state: machine}
 frm.create_topic: {text: "Thema erstellen", source: "93e21d", state: machine}
 frm.manage_forum: {text: "Forum verwalten", source: "0fb784", state: machine}
 frm.forum_named: {text: "Forum · {$text}", source: "63fb85", state: machine}
@@ -2037,23 +2010,21 @@ frm.forum_sections: {text: "Forenbereiche", source: "9743bb", state: machine}
 frm.participants_topics: {text: ".input {$n :integer}\n.match $n\none {{{$n} Mitglied · Themen}}\n* {{{$n} Mitglieder · Themen}}", source: "eb98e5", state: machine}
 frm.topic_preview_unread: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} neu}}\n* {{{$text} · {$n} neu}}", source: "1af68d", state: machine}
 frm.forum_sections_count: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} Bereich}}\n* {{{$text} · {$n} Bereiche}}", source: "2cb368", state: machine}
-frm.section_meta_time: {text: ".input {$n :integer}\n.match $n\none {{{$n} Unterbereich · 8 Themen · zuletzt: {$text}, {$time}}}\n* {{{$n} Unterbereiche · 8 Themen · zuletzt: {$text}, {$time}}}", source: "04de70", state: machine}
-frm.topic_meta_posts_yesterday: {text: ".input {$n :integer}\n.match $n\none {{{$n} Thema · 31 Beiträge · zuletzt: {$text}, gestern}}\n* {{{$n} Themen · 31 Beiträge · zuletzt: {$text}, gestern}}", source: "a72791", state: machine}
-frm.topic_meta_posts_monday: {text: ".input {$n :integer}\n.match $n\none {{{$n} Thema · 9 Beiträge · zuletzt: {$text}, Mo}}\n* {{{$n} Themen · 9 Beiträge · zuletzt: {$text}, Mo}}", source: "a57696", state: machine}
+frm.section_meta_time: {text: ".input {$n :integer}\n.match $n\none {{{$n} Unterbereich · Themen: {$topics} · zuletzt: {$text}, {$time}}}\n* {{{$n} Unterbereiche · Themen: {$topics} · zuletzt: {$text}, {$time}}}", source: "27c57c", state: machine}
 frm.topic_meta_time: {text: ".input {$n :integer}\n.match $n\none {{{$n} Thema · zuletzt: {$text}, {$time}}}\n* {{{$n} Themen · zuletzt: {$text}, {$time}}}", source: "91c744", state: machine}
 frm.topic_meta_yesterday: {text: ".input {$n :integer}\n.match $n\none {{{$n} Thema · zuletzt: {$text}, gestern}}\n* {{{$n} Themen · zuletzt: {$text}, gestern}}", source: "655671", state: machine}
-frm.pinned_topic_meta: {text: ".input {$n :integer}\n.match $n\none {{Angeheftet · {$text} · {$n} Antwort · 58 Aufrufe}}\n* {{Angeheftet · {$text} · {$n} Antworten · 58 Aufrufe}}", source: "237701", state: machine}
-frm.topic_row_yesterday: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} Antwort · 71 · gestern}}\n* {{{$text} · {$n} Antworten · 71 · gestern}}", source: "f951da", state: machine}
-frm.closed_topic_meta: {text: ".input {$n :integer}\n.match $n\none {{Geschlossen · {$text} · {$n} Antwort · 90}}\n* {{Geschlossen · {$text} · {$n} Antworten · 90}}", source: "d8aeb8", state: machine}
+frm.pinned_topic_meta: {text: ".input {$n :integer}\n.match $n\none {{Angeheftet · {$text} · {$n} Antwort · Aufrufe: {$views}}}\n* {{Angeheftet · {$text} · {$n} Antworten · Aufrufe: {$views}}}", source: "e39903", state: machine}
+frm.topic_row_yesterday: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} Antwort · {$views} · gestern}}\n* {{{$text} · {$n} Antworten · {$views} · gestern}}", source: "cd7181", state: machine}
+frm.closed_topic_meta: {text: ".input {$n :integer}\n.match $n\none {{Geschlossen · {$text} · {$n} Antwort · {$views}}}\n* {{Geschlossen · {$text} · {$n} Antworten · {$views}}}", source: "7707aa", state: machine}
 frm.section_topics: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} Thema}}\n* {{{$text} · {$n} Themen}}", source: "f3e6b2", state: machine}
 frm.section_replies: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} Antwort}}\n* {{{$text} · {$n} Antworten}}", source: "1b49b7", state: machine}
 frm.author_replies: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} Antwort}}\n* {{{$text} · {$n} Antworten}}", source: "1b49b7", state: machine}
-frm.subsections_topics: {text: ".input {$n :integer}\n.match $n\none {{{$n} Unterbereich · 8 Themen}}\n* {{{$n} Unterbereiche · 8 Themen}}", source: "b1f6e1", state: machine}
+frm.subsections_topics: {text: ".input {$n :integer}\n.match $n\none {{{$n} Unterbereich · Themen: {$topics}}}\n* {{{$n} Unterbereiche · Themen: {$topics}}}", source: "903c05", state: machine}
 frm.topic_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} Thema}}\n* {{{$n} Themen}}", source: "e268e4", state: machine}
 frm.forum_named_sections: {text: ".input {$n :integer}\n.match $n\none {{Forum {$text} · {$n} Bereich}}\n* {{Forum {$text} · {$n} Bereiche}}", source: "8221cf", state: machine}
-frm.topic_stats: {text: ".input {$n :integer}\n.match $n\none {{{$n} Antwort · 143 Aufrufe · zuletzt: {$text}, {$time}}}\n* {{{$n} Antworten · 143 Aufrufe · zuletzt: {$text}, {$time}}}", source: "117866", state: machine}
-frm.topic_created_by: {text: "{$text} · Thema erstellt  ·  #1", source: "1a9d87", state: machine}
-frm.moderates: {text: "{$text} · moderiert  ·  #3", source: "7d435e", state: machine}
+frm.topic_stats: {text: ".input {$n :integer}\n.match $n\none {{{$n} Antwort · Aufrufe: {$views} · zuletzt: {$text}, {$time}}}\n* {{{$n} Antworten · Aufrufe: {$views} · zuletzt: {$text}, {$time}}}", source: "d7b051", state: machine}
+frm.topic_created_by: {text: "{$text} · Thema erstellt  ·  #{$num}", source: "c186b4", state: machine}
+frm.moderates: {text: "{$text} · moderiert  ·  #{$num}", source: "1bbbcf", state: machine}
 frm.your_forum: {text: "Forum · dein Forum", source: "9cd8ce", state: machine}
 frm.quoted_forum: {text: "Forum „{$name}“", source: "6a4d4d", state: machine}
 note.tab_mine: {text: "Meine", source: "d42af7", state: machine}
@@ -2124,7 +2095,6 @@ note.offline_changes_merged: {text: "Offline-Änderungen zusammengeführt", sour
 note.yesterday_time_no_conflicts: {text: "Gestern, {$time} · ohne Konflikte", source: "5342c8", state: machine}
 note.conflict_resolved: {text: "Konflikt gelöst", source: "589783", state: machine}
 note.created: {text: "Notiz erstellt", source: "0de2c4", state: machine}
-note.author_june2: {text: "{$text} · 2. Juni", source: "6f3db2", state: machine}
 note.two_variants: {text: "Zwei Varianten", source: "671a7a", state: machine}
 note.row_named: {text: "{$text} · Zeile „{$name}“", source: "a72920", state: machine}
 note.current_variant: {text: "Aktuell", source: "4fc0e2", state: machine}
@@ -2199,7 +2169,7 @@ spc.create_space: {text: "Bereich erstellen", source: "53c7ff", state: machine}
 spc.separate_space: {text: "Eigener Bereich", source: "f083ed", state: machine}
 spc.suggested_by_app: {text: "Wird von der App „{$name}“ angeboten", source: "f59420", state: machine}
 spc.dependency: {text: "Abhängigkeit", source: "ce311a", state: machine}
-spc.members_invitations_pending: {text: ".input {$n :integer}\n.match $n\none {{{$n} Mitglied · 1 Einladung ausstehend}}\n* {{{$n} Mitglieder · 1 Einladung ausstehend}}", source: "13d544", state: machine}
+spc.members_invitations_pending: {text: ".input {$n :integer}\n.match $n\none {{{$n} Mitglied · Einladungen ausstehend: {$pending}}}\n* {{{$n} Mitglieder · Einladungen ausstehend: {$pending}}}", source: "3f384c", state: machine}
 spc.members_upper: {text: "MITGLIEDER", source: "af6f41", state: machine}
 spc.guest_project_viewer: {text: "Gast · nur Projekt „{$name}“ · Betrachter", source: "dc7975", state: machine}
 spc.invitations_upper: {text: "EINLADUNGEN", source: "22c3f8", state: machine}
@@ -2278,17 +2248,17 @@ spc.last_relay: {text: "Letztes Relay", source: "df8cca", state: machine}
 spc.only_relay_in_use: {text: "Der Bereich nutzt nur dieses Relay. Füge zuerst ein weiteres hinzu.", source: "b4998c", state: machine}
 spc.revoke_invitation: {text: "Einladung widerrufen", source: "aa0129", state: machine}
 spc.invitation_expires_days: {text: ".input {$n :integer}\n.match $n\none {{Läuft in {$n} Tag ab. Der Widerruf gilt nicht für bereits Beigetretene.}}\n* {{Läuft in {$n} Tagen ab. Der Widerruf gilt nicht für bereits Beigetretene.}}", source: "a2fbb4", state: machine}
-spc.members_expired_invitation: {text: ".input {$n :integer}\n.match $n\none {{{$n} Mitglied · 1 abgelaufen}}\n* {{{$n} Mitglieder · 1 abgelaufen}}", source: "732b30", state: machine}
+spc.members_expired_invitation: {text: ".input {$n :integer}\n.match $n\none {{{$n} Mitglied · abgelaufen: {$expired}}}\n* {{{$n} Mitglieder · abgelaufen: {$expired}}}", source: "7ea925", state: machine}
 spc.invitation_expired_send_new: {text: "Abgelaufen · neue Einladung senden", source: "606df7", state: machine}
 spc.delete_named_forever_question: {text: "„{$name}“ endgültig löschen?", source: "4e6100", state: machine}
 spc.space_cannot_be_restored: {text: "Der Bereich und seine Daten können nicht wiederhergestellt werden.", source: "7afb13", state: machine}
-spc.space_deleted_july8: {text: "Der Bereich wird am 8. Juli gelöscht. Bis dahin nur Lesen und Export.", source: "1619c8", state: machine}
+spc.space_deleted_july8: {text: "Der Bereich wird am {$date} gelöscht. Bis dahin nur Lesen und Export.", source: "44232b", state: machine}
 spc.restore_space: {text: "Bereich wiederherstellen", source: "c33b9d", state: machine}
 spc.export_data: {text: "Daten exportieren", source: "deadb4", state: machine}
 spc.team_named: {text: "Team „{$name}“", source: "ce4d6c", state: machine}
-spc.member_deletes_space_july8: {text: "{$text} löscht den Bereich am 8. Juli. Speichere bis dahin das Nötige.", source: "b71082", state: machine}
+spc.member_deletes_space_july8: {text: "{$text} löscht den Bereich am {$date}. Speichere bis dahin das Nötige.", source: "0d2b82", state: machine}
 spc.export_available: {text: "Verfügbares exportieren", source: "7e56f0", state: machine}
-spc.space_closed_until_july8: {text: "Der Bereich ist für alle geschlossen. Eine Wiederherstellung ist bis 8. Juli möglich.", source: "7c5f25", state: machine}
+spc.space_closed_until_july8: {text: "Der Bereich ist für alle geschlossen. Eine Wiederherstellung ist bis {$date} möglich.", source: "a62ff2", state: machine}
 spc.go_to_personal_space: {text: "Zum persönlichen Bereich wechseln", source: "09687d", state: machine}
 spc.work_profile_label: {text: "Arbeit · {$text}", source: "426d63", state: machine}
 spc.company_revoked_access: {text: "Das Unternehmen hat deinen Zugang beendet. Arbeitsdaten wurden von diesem Gerät entfernt.", source: "7fd259", state: machine}
@@ -2396,7 +2366,7 @@ spc.preset_empty: {text: "Leer", source: "3159fe", state: machine}
 spc.community_node: {text: "Community-Knoten", source: "cd1017", state: machine}
 spc.everything_published_here_visible: {text: "Alles hier Veröffentlichte ist für alle sichtbar.", source: "f1977e", state: machine}
 spc.structure: {text: "Struktur", source: "9482c5", state: machine}
-spc.categories_parts_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} Kategorie · 8 Teile}}\n* {{{$n} Kategorien · 8 Teile}}", source: "0b6453", state: machine}
+spc.categories_parts_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} Kategorie · Teile: {$parts}}}\n* {{{$n} Kategorien · Teile: {$parts}}}", source: "fc0250", state: machine}
 spc.joining: {text: "Beitritt", source: "0bffd1", state: machine}
 spc.joining_open: {text: "Offen", source: "cf9b77", state: machine}
 spc.reports_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} Meldung}}\n* {{{$n} Meldungen}}", source: "3e7372", state: machine}
@@ -2450,13 +2420,11 @@ spc.you_have_member_role: {text: "Du hast die Rolle „Mitglied“", source: "e6
 spc.back_to_community: {text: "Zurück zur Community", source: "4f1597", state: machine}
 spc.blocked_title_count: {text: "{$text} · {$n} · zum Entsperren tippen", source: "15d78d", state: machine}
 spc.blocked_yesterday_spam: {text: "Gestern blockiert · Spam", source: "c10866", state: machine}
-spc.blocked_june2_abuse: {text: "2. Juni · Beleidigung", source: "33a450", state: machine}
-spc.blocked_may28_ads: {text: "28. Mai · Werbung", source: "22c188", state: machine}
-spc.blocked_may20_spam: {text: "20. Mai · Spam", source: "734934", state: machine}
-spc.blocked_may11_abuse: {text: "11. Mai · Beleidigung", source: "d1ce9e", state: machine}
+spc.blocked_june2_abuse: {text: "{$date} · Beleidigung", source: "8ad0aa", state: machine}
+spc.blocked_may28_ads: {text: "{$date} · Werbung", source: "d51815", state: machine}
+spc.blocked_may20_spam: {text: "{$date} · Spam", source: "439817", state: machine}
 spc.community_moderators_only: {text: "{$text} · nur für die Moderation", source: "d6ba8d", state: machine}
 spc.log_today_reason_spam: {text: "Heute, {$time} · Grund: Spam", source: "9cce84", state: machine}
-spc.may28: {text: "28. Mai", source: "3aff41", state: machine}
 spc.access_scope: {text: "Zugriffsumfang", source: "e0dfba", state: machine}
 spc.admin_scope_whole_space: {text: "Die Administration wirkt nur auf den gesamten Bereich.", source: "bc7e32", state: machine}
 spc.role_manager: {text: "Manager", source: "babe30", state: machine}
@@ -2501,7 +2469,7 @@ spc.drafts_old_quarantined_upper: {text: "ALTE ÄNDERUNGEN · IN QUARANTÄNE", s
 spc.old_changes_not_sent_opened: {text: "Alte Änderungen werden weder gesendet noch geöffnet. Nichts wird gelöscht.", source: "129710", state: machine}
 spc.community_public_lower: {text: "{$text} · öffentlich", source: "23d3b5", state: machine}
 spc.pages_upper: {text: "SEITEN", source: "5d53ff", state: machine}
-spc.updated_june2: {text: "Am 2. Juni aktualisiert", source: "db4319", state: machine}
+spc.updated_june2: {text: "Am {$date} aktualisiert", source: "afa36c", state: machine}
 spc.community_for_members: {text: "{$text} · für Mitglieder", source: "ee9a94", state: machine}
 spc.help_needed_upper: {text: "HILFE GESUCHT", source: "1fe500", state: machine}
 spc.task_free: {text: "Offen", source: "cf9b77", state: machine}
@@ -2511,9 +2479,9 @@ spc.community_relays: {text: "Community-Relays", source: "fbf929", state: machin
 spc.community_relays_upper: {text: "COMMUNITY-RELAYS", source: "d20706", state: machine}
 spc.all_community_parts: {text: "Alle Teile der Community", source: "7c1527", state: machine}
 spc.delete_community_named_question: {text: "„{$name}“ löschen?", source: "6ba5f1", state: machine}
-spc.community_deleted_july8: {text: "Die Community wird am 8. Juli gelöscht. Bis dahin nur Lesen und Export.", source: "e85f6e", state: machine}
+spc.community_deleted_july8: {text: "Die Community wird am {$date} gelöscht. Bis dahin nur Lesen und Export.", source: "3f12ac", state: machine}
 spc.restore_community: {text: "Community wiederherstellen", source: "a0dff9", state: machine}
-spc.community_closed_until_july8: {text: "Die Community ist für alle geschlossen. Eine Wiederherstellung ist bis 8. Juli möglich.", source: "060df3", state: machine}
+spc.community_closed_until_july8: {text: "Die Community ist für alle geschlossen. Eine Wiederherstellung ist bis {$date} möglich.", source: "436494", state: machine}
 spc.role_guest: {text: "Gast", source: "face83", state: machine}
 spc.guest_can: {text: "Innerhalb des Projekts lesen und kommentieren", source: "5d38c4", state: machine}
 spc.guest_cannot: {text: "Den Rest des Bereichs sehen, andere einladen", source: "42a3eb", state: machine}
@@ -2553,8 +2521,8 @@ spc.neutral_23: {text: "Geräte, die bereits davon wissen, senden keine neuen Da
 spc.neutral_24: {text: "Nur der gewählte Umfang, ohne volle Rechte", source: "9d8ae5", state: machine}
 task.folder_active: {text: "Aktiv", source: "a733b8", state: machine}
 task.folder_team: {text: "Team", source: "218887", state: machine}
-task.projects_summary_12_3_june2: {text: "12 Aufgaben · 3 meine · nächste am 2. Juni", source: "921060", state: machine}
-task.projects_summary_5_1_conflict: {text: "5 Aufgaben · 1 Konflikt", source: "ec3ca0", state: machine}
+task.projects_summary_12_3_june2: {text: "Aufgaben: {$total} · meine: {$mine} · nächste am {$date}", source: "127b29", state: machine}
+task.projects_summary_5_1_conflict: {text: "Aufgaben: {$total} · Konflikte: {$conflicts}", source: "5c7211", state: machine}
 task.completed: {text: "Abgeschlossen", source: "1798b3", state: machine}
 task.my_tasks: {text: "Meine Aufgaben", source: "55ffd9", state: machine}
 task.today_count: {text: "Heute {$n}", source: "109084", state: machine}
@@ -2569,17 +2537,14 @@ task.new_shared_space: {text: "Neuer gemeinsamer Bereich", source: "7192ae", sta
 task.move_project_there: {text: "Projekt dorthin verschieben", source: "f96c9c", state: machine}
 task.move_to_existing: {text: "In vorhandenen Bereich", source: "dc15d9", state: machine}
 task.will_be_moved_upper: {text: "WIRD VERSCHOBEN", source: "869aee", state: machine}
-task.move_summary_8_tasks_2_notes: {text: "8 Aufgaben und 2 Notizen", source: "bb2af2", state: machine}
+task.move_summary_8_tasks_2_notes: {text: "Aufgaben: {$total} · Notizen: {$notes}", source: "d01eb7", state: machine}
 task.view_list: {text: "Liste ansehen", source: "b73a9e", state: machine}
 task.view_access: {text: "Zugriff ansehen", source: "581b9e", state: machine}
 task.project_label: {text: "Projekt", source: "f6f4da", state: machine}
 task.column_in_progress_upper_count: {text: "IN ARBEIT · {$n}", source: "7839fc", state: machine}
-task.meta_you_june_2_subtasks_2_4: {text: "Du · 2. Juni · 2/4 Teilaufgaben", source: "535a84", state: machine}
-task.meta_june_5: {text: "{$text} · 5. Juni", source: "c22237", state: machine}
+task.meta_you_june_2_subtasks_2_4: {text: "Du · {$date} · {$done}/{$total} Teilaufgaben", source: "ccc86f", state: machine}
 task.column_todo_upper_count: {text: "ZU TUN · {$n}", source: "35c4e2", state: machine}
-task.meta_june_1: {text: "{$text} · 1. Juni", source: "3cd25b", state: machine}
 task.column_done_upper_count: {text: "FERTIG · {$n}", source: "ea2901", state: machine}
-task.meta_may_20: {text: "{$text} · 20. Mai", source: "e61b02", state: machine}
 task.view_board: {text: "Board", source: "e879b0", state: machine}
 task.overdue: {text: "Überfällig", source: "07217c", state: machine}
 task.done_filter: {text: "Erledigt", source: "e9b450", state: machine}
@@ -2588,15 +2553,12 @@ task.group_by_due: {text: "Nach Fälligkeit", source: "ce712c", state: machine}
 task.group_by_assignee: {text: "Nach Person", source: "cbb90e", state: machine}
 task.project_discussions: {text: "Projektdiskussionen", source: "9a6159", state: machine}
 task.column_in_progress_count: {text: "In Arbeit · {$n}", source: "ac93da", state: machine}
-task.meta_you_june_2_short: {text: "Du · 2. Juni", source: "143e25", state: machine}
-task.meta_june_5_short: {text: "{$text} · 5. Juni", source: "ab4601", state: machine}
+task.meta_you_june_2_short: {text: "Du · {$date}", source: "14359d", state: machine}
 task.column_todo_count: {text: "Zu tun · {$n}", source: "6b7d17", state: machine}
-task.meta_june_1_short: {text: "{$text} · 1. Juni", source: "82dd21", state: machine}
 task.column_done_count: {text: "Fertig · {$n}", source: "5f9586", state: machine}
 task.kind_with_project: {text: "Aufgabe · {$text}", source: "1c60d9", state: machine}
 task.status_in_progress: {text: "Status: In Arbeit", source: "bd5a4e", state: machine}
-task.june_2: {text: "2. Juni", source: "f64dec", state: machine}
-task.subtasks_2_of_4: {text: "TEILAUFGABEN · 2/4", source: "0ca5f7", state: machine}
+task.subtasks_2_of_4: {text: "TEILAUFGABEN · {$done}/{$total}", source: "ec8c04", state: machine}
 task.linked_upper: {text: "VERKNÜPFT", source: "36fb43", state: machine}
 task.file_size_mb: {text: "Datei · {$size} MB", source: "07cadb", state: machine}
 task.task_discussion: {text: "Aufgabendiskussion", source: "36f1ba", state: machine}
@@ -2605,7 +2567,6 @@ task.planning_waits_layout: {text: "Wartet auf Layout · {$text}", source: "4d5b
 task.new_task: {text: "Neue Aufgabe", source: "17b2b8", state: machine}
 task.assignee: {text: "Zuständig", source: "049e3c", state: machine}
 task.due_date_field: {text: "Fälligkeit", source: "4c1aee", state: machine}
-task.june_8: {text: "8. Juni", source: "305063", state: machine}
 task.subtasks: {text: "Teilaufgaben", source: "173312", state: machine}
 task.link_resource: {text: "Ressource verknüpfen", source: "f62ac2", state: machine}
 task.link_resource_hint: {text: "Notiz, Datei, Thema oder Chat", source: "4519e8", state: machine}
@@ -2613,7 +2574,6 @@ task.folders_projects: {text: "Ordner: Projekte", source: "da4373", state: machi
 task.role_manager: {text: "Führungskraft", source: "babe30", state: machine}
 task.save_subtasks: {text: "Teilaufgaben speichern", source: "785e4e", state: machine}
 task.date_and_time: {text: "Datum und Uhrzeit", source: "07c9c3", state: machine}
-task.june_2026: {text: "Juni 2026", source: "db71b2", state: machine}
 task.save_date: {text: "Datum speichern", source: "5f6e3a", state: machine}
 task.create_upper: {text: "ERSTELLEN", source: "cabc22", state: machine}
 task.resource_note: {text: "Notiz", source: "2c924e", state: machine}
@@ -2628,7 +2588,7 @@ task.required_field_note: {text: "Ohne das neue Feld lassen sich Änderungen nic
 task.field_budget_line: {text: "Budgetposten", source: "7d2425", state: machine}
 task.choose_or_enter: {text: "Auswählen oder eingeben", source: "4cb0af", state: machine}
 task.move_failed_permission: {text: "„{$name}“ konnte nicht nach „Fertig“ verschoben werden: Zum Ändern fremder Aufgaben fehlt die Berechtigung. Die Aufgabe blieb unverändert.", source: "3d3f7e", state: machine}
-task.meta_june_1_todo: {text: "{$text} · 1. Juni · Zu tun", source: "1f4c64", state: machine}
+task.meta_june_1_todo: {text: "{$text} · {$date} · Zu tun", source: "44b6fc", state: machine}
 task.message_assignee: {text: "Zugewiesene Person anschreiben", source: "6bd2ce", state: machine}
 task.title_with_status: {text: "{$text} · Status", source: "f92f76", state: machine}
 task.meta_today_time: {text: "{$text} · heute, {$time}", source: "448e6d", state: machine}
@@ -2651,17 +2611,16 @@ task.inbox: {text: "Eingang", source: "44caf7", state: machine}
 task.overdue_upper: {text: "ÜBERFÄLLIG", source: "12070c", state: machine}
 task.yesterday_list: {text: "Gestern · {$text}", source: "4bcab4", state: machine}
 task.time_with_meta: {text: "{$time} · {$text}", source: "b14a67", state: machine}
-task.list_progress_1_of_3: {text: "{$text} · 1 von 3", source: "f7a105", state: machine}
+task.list_progress_1_of_3: {text: "{$text} · {$done} von {$total}", source: "30a942", state: machine}
 task.daily_list: {text: "Täglich · Serie {$n}", source: "f524a4", state: machine}
 task.no_date: {text: "Kein Datum", source: "acb627", state: machine}
 task.tomorrow_upper: {text: "MORGEN", source: "f08fae", state: machine}
 task.list_team: {text: "{$text} · Team „{$name}“", source: "3c66b3", state: machine}
-task.sat_june_19_upper: {text: "SA, 19. JUNI", source: "18c6f0", state: machine}
 task.time_list_team: {text: "{$time} · {$text} · Team „{$name}“", source: "757578", state: machine}
 task.section_preparation_upper: {text: "VORBEREITUNG", source: "9d753e", state: machine}
 task.tomorrow_team: {text: "Morgen · Team „{$name}“", source: "98fb14", state: machine}
 task.event_day_upper: {text: "VERANSTALTUNGSTAG", source: "c78ef6", state: machine}
-task.june_19_team: {text: "19. Juni · Team „{$name}“", source: "7ccb9d", state: machine}
+task.june_19_team: {text: "{$date} · Team „{$name}“", source: "5d8afd", state: machine}
 task.add_section: {text: "Abschnitt hinzufügen", source: "f2cd7c", state: machine}
 task.next_7_days: {text: "Nächste 7 Tage", source: "8bc375", state: machine}
 task.assigned_to_me: {text: "Mir zugewiesen", source: "5db352", state: machine}
@@ -2693,7 +2652,7 @@ task.priority_high: {text: "Hoch", source: "b1a595", state: machine}
 task.priority_medium: {text: "Mittel", source: "d40496", state: machine}
 task.priority_low: {text: "Niedrig", source: "a12494", state: machine}
 task.no_priority: {text: "Keine Priorität", source: "a5b285", state: machine}
-task.subtasks_1_of_3: {text: "TEILAUFGABEN · 1 von 3", source: "3503f0", state: machine}
+task.subtasks_1_of_3: {text: "TEILAUFGABEN · {$done} von {$total}", source: "8b4601", state: machine}
 task.due_short: {text: "Fällig", source: "145caf", state: machine}
 task.subtask_singular: {text: "Teilaufgabe", source: "495f51", state: machine}
 task.attach: {text: "Anhängen", source: "1afff0", state: machine}
@@ -2710,37 +2669,34 @@ task.quadrant_neither_upper: {text: "WEDER NOCH", source: "a97d09", state: machi
 task.pomodoro_25_min: {text: "Pomodoro · 25 Min.", source: "28d547", state: machine}
 task.stopwatch: {text: "Stoppuhr", source: "15bd6c", state: machine}
 task.start: {text: "Starten", source: "952f37", state: machine}
-task.two_pomodoros_50_min: {text: "2 Pomodoros · 50 Min.", source: "5e8e56", state: machine}
+task.two_pomodoros_50_min: {text: "Pomodoros: {$count} · {$m} Min.", source: "3c2632", state: machine}
 task.focus_task: {text: "Fokusaufgabe", source: "cc8776", state: machine}
 task.daily_streak: {text: ".input {$n :integer}\n.match $n\none {{Täglich · Serie {$n} Tag}}\n* {{Täglich · Serie {$n} Tage}}", source: "0ca041", state: machine}
 task.mon_wed_fri_streak: {text: ".input {$n :integer}\n.match $n\none {{Mo, Mi, Fr · Serie {$n} Tag}}\n* {{Mo, Mi, Fr · Serie {$n} Tage}}", source: "236db7", state: machine}
 task.create_habit: {text: "Gewohnheit erstellen", source: "7218c6", state: machine}
 task.new_habit: {text: "Neue Gewohnheit", source: "874d68", state: machine}
 task.goal: {text: "Ziel", source: "9fe00a", state: machine}
-task.times_per_day_8: {text: "8-mal am Tag", source: "bc38cc", state: machine}
+task.times_per_day_8: {text: ".input {$n :integer}\n.match $n\none {{{$n}-mal am Tag}}\n* {{{$n}-mal am Tag}}", source: "489c26", state: machine}
 task.completed_this_week: {text: "Diese Woche erledigt", source: "9475cf", state: machine}
 task.on_time: {text: "Pünktlich", source: "fb58f3", state: machine}
 task.focus_this_week: {text: "Fokus diese Woche", source: "44d3fe", state: machine}
-task.duration_6h15m: {text: "6 Std. 15 Min.", source: "b76f95", state: machine}
 task.longest_streak: {text: "Längste Serie", source: "5800ff", state: machine}
-task.project_range_june_1_14: {text: "Projekt · 1.–14. Juni", source: "7f4604", state: machine}
+task.project_range_june_1_14: {text: "Projekt · {$date}", source: "e6bd99", state: machine}
 task.on_track: {text: "Im Zeitplan", source: "38350e", state: machine}
 task.author_yesterday: {text: "{$text} · gestern", source: "e83bec", state: machine}
-task.progress_1_of_5_next_june1: {text: "1 von 5 erledigt · nächste am 1. Juni", source: "d594ab", state: machine}
+task.progress_1_of_5_next_june1: {text: "{$done} von {$total} erledigt · nächste am {$date}", source: "1d6071", state: machine}
 task.topic_with_replies: {text: ".input {$n :integer}\n.match $n\none {{{$text}\n{$n} Antwort}}\n* {{{$text}\n{$n} Antworten}}", source: "33fb6d", state: machine}
 task.milestones: {text: "Meilensteine", source: "e7bdef", state: machine}
-task.milestone_with_date_june2: {text: "{$text}\n2. Juni", source: "3a0cd6", state: machine}
+task.milestone_with_date_june2: {text: "{$text}\n{$date}", source: "7e4808", state: machine}
 task.timeline: {text: "Zeitleiste", source: "018514", state: machine}
-task.tasks_count_date_range: {text: ".input {$n :integer}\n.match $n\none {{{$n} Aufgabe\n1.–14. Juni}}\n* {{{$n} Aufgaben\n1.–14. Juni}}", source: "ece8ac", state: machine}
-task.members_and_guests: {text: "4 Mitglieder\n1 Gast", source: "831a70", state: machine}
-task.week_duration: {text: "Woche: 6 Std. 20 Min.", source: "b90bfb", state: machine}
+task.tasks_count_date_range: {text: "Aufgaben: {$total}\n{$date}", source: "129da0", state: machine}
+task.members_and_guests: {text: "Mitglieder: {$total}\nGäste: {$guests}", source: "4e93d2", state: machine}
+task.week_duration: {text: "Woche: {$h} Std. {$m} Min.", source: "6dad74", state: machine}
 task.question_with_fridays: {text: "{$text}\nfreitags", source: "ac5b1e", state: machine}
-task.progress_0_of_2: {text: "0 von 2 erledigt", source: "fce0d3", state: machine}
+task.progress_0_of_2: {text: "{$done} von {$total} erledigt", source: "2b6bb7", state: machine}
 task.add_block: {text: "Block hinzufügen", source: "e0d0ba", state: machine}
 task.about_project: {text: "Über das Projekt", source: "90379e", state: machine}
-task.june_1: {text: "1. Juni", source: "afdb9e", state: machine}
 task.end_date_label: {text: "Ende", source: "a2bb9d", state: machine}
-task.june_14: {text: "14. Juni", source: "2fded2", state: machine}
 task.pinned_links_upper: {text: "ANGEHEFTETE LINKS", source: "b9aa69", state: machine}
 task.pin_link: {text: "Link anheften", source: "a4604a", state: machine}
 task.add_to_project: {text: "Zum Projekt hinzufügen", source: "85be7d", state: machine}
@@ -2750,7 +2706,6 @@ task.note_file_chat_types: {text: "Notizen, Dateien, Chats", source: "126b7d", s
 task.linked_permissions_unchanged: {text: "Berechtigungen für Verknüpftes ändern sich nicht.", source: "4d738f", state: machine}
 task.link_selected: {text: "Ausgewähltes verknüpfen", source: "a413fc", state: machine}
 task.author_today: {text: "{$text} · heute", source: "296312", state: machine}
-task.author_may28: {text: "{$text} · 28. Mai", source: "29435a", state: machine}
 task.size_author_mb: {text: "{$size} MB · {$text}", source: "a18af5", state: machine}
 task.size_author_kb: {text: "{$n} KB · {$text}", source: "e9ecf6", state: machine}
 task.project_chat: {text: "Projektchat", source: "70d9ad", state: machine}
@@ -2758,39 +2713,33 @@ task.forum_replies: {text: ".input {$n :integer}\n.match $n\none {{Forum · {$n}
 task.member_with_tasks: {text: ".input {$n :integer}\n.match $n\none {{Mitglied · {$n} Aufgabe}}\n* {{Mitglied · {$n} Aufgaben}}", source: "193f24", state: machine}
 task.guest_only_this_project: {text: "Gast · nur dieses Projekt", source: "570451", state: machine}
 task.invite_to_project: {text: "Zum Projekt einladen", source: "d1cc98", state: machine}
-task.may_20: {text: "20. Mai", source: "f7b63c", state: machine}
-task.progress_1_of_1_done: {text: "1 von 1 Aufgabe · abgeschlossen", source: "53db7b", state: machine}
-task.progress_1_of_3_tasks: {text: "1 von 3 Aufgaben", source: "dccdad", state: machine}
-task.progress_0_of_4_tasks: {text: "0 von 4 Aufgaben", source: "54ee4f", state: machine}
+task.progress_1_of_1_done: {text: "{$done} von {$total} Aufgaben · abgeschlossen", source: "2a0369", state: machine}
+task.progress_1_of_3_tasks: {text: "{$done} von {$total} Aufgaben", source: "b68695", state: machine}
 task.create_milestone: {text: "Meilenstein erstellen", source: "5abacc", state: machine}
 task.new_milestone: {text: "Neuer Meilenstein", source: "a3d169", state: machine}
 task.project_status: {text: "Projektstatus", source: "a5fbbe", state: machine}
 task.at_risk: {text: "Gefährdet", source: "b04189", state: machine}
-task.author_may18: {text: "{$text} · 18. Mai", source: "15abc9", state: machine}
-task.author_may12: {text: "{$text} · 12. Mai", source: "28103f", state: machine}
 task.update_status: {text: "Status aktualisieren", source: "eae1f5", state: machine}
 task.behind: {text: "Im Verzug", source: "8dd3ec", state: machine}
 task.whats_happening: {text: "Was passiert", source: "52dec6", state: machine}
 task.short_for_team: {text: "Kurzinfo für das Team", source: "a29b70", state: machine}
-task.june_1_14: {text: "1.–14. Juni", source: "9d3d49", state: machine}
-task.june_1_3_name: {text: "1.–3. Juni · {$text}", source: "33e5df", state: machine}
-task.june_1_2_you: {text: "1.–2. Juni · Du", source: "b0fca5", state: machine}
-task.june_3_5_waits_layout: {text: "3.–5. Juni · wartet auf Layout", source: "e2092a", state: machine}
-task.june_6_10_unassigned: {text: "6.–10. Juni · nicht zugewiesen", source: "82f377", state: machine}
+task.june_1_2_you: {text: "{$date} · Du", source: "d22654", state: machine}
+task.june_3_5_waits_layout: {text: "{$date} · wartet auf „{$name}“", source: "bc6005", state: machine}
+task.june_6_10_unassigned: {text: "{$date} · nicht zugewiesen", source: "c3d84d", state: machine}
 task.title_waits_for: {text: "„{$name}“ wartet auf", source: "69052d", state: machine}
 task.save_dependencies: {text: "Abhängigkeiten speichern", source: "842cc5", state: machine}
 task.time_tracking: {text: "Zeiterfassung", source: "5a58ca", state: machine}
 task.this_week: {text: "Diese Woche", source: "7b7288", state: machine}
-task.week_total_yours: {text: "6 Std. 20 Min. · deine 2 Std. 10 Min.", source: "8cc753", state: machine}
-task.you_duration_1h40: {text: "Du · 1 Std. 40 Min.", source: "128be4", state: machine}
+task.week_total_yours: {text: "{$h} Std. {$m} Min. · deine {$yh} Std. {$ym} Min.", source: "689985", state: machine}
+task.you_duration_1h40: {text: "Du · {$h} Std. {$m} Min.", source: "9e9182", state: machine}
 task.name_duration_hours: {text: "{$text} · {$n} Std.", source: "72ee24", state: machine}
-task.name_duration_1h40: {text: "{$text} · 1 Std. 40 Min.", source: "f098bf", state: machine}
+task.name_duration_1h40: {text: "{$text} · {$h} Std. {$m} Min.", source: "a107bb", state: machine}
 task.start_timer: {text: "Timer starten", source: "4f207a", state: machine}
 task.add_time_manually: {text: "Zeit manuell hinzufügen", source: "f80e83", state: machine}
 task.timer_running_only_you: {text: "Timer läuft · nur du", source: "57288f", state: machine}
 task.discard: {text: "Verwerfen", source: "36fff6", state: machine}
-task.fridays_2_of_4_answered: {text: "Freitags · 2 von 4 haben geantwortet", source: "c1d8cc", state: machine}
-task.mondays_1_of_4: {text: "Montags · 1 von 4", source: "5b5813", state: machine}
+task.fridays_2_of_4_answered: {text: "Freitags · {$done} von {$total} haben geantwortet", source: "326330", state: machine}
+task.mondays_1_of_4: {text: "Montags · {$done} von {$total}", source: "4a6608", state: machine}
 task.create_question: {text: "Frage erstellen", source: "f5dc45", state: machine}
 task.new_question: {text: "Neue Frage", source: "10c979", state: machine}
 task.monthly: {text: "Monatlich", source: "d31edb", state: machine}
@@ -2810,13 +2759,11 @@ task.template_copies_note: {text: "Eine Vorlage kopiert Blöcke, Aufgaben und Me
 task.create_from_template: {text: "Aus Vorlage erstellen", source: "0d3544", state: machine}
 task.delete_own_template: {text: "Eigene Vorlage löschen", source: "f426da", state: machine}
 task.project_archived_read_only: {text: "Projekt ist archiviert. Nur Lesen.", source: "20d1f6", state: machine}
-task.progress_1_of_5: {text: "1 von 5 erledigt", source: "4f7770", state: machine}
 task.delete_project_named: {text: "„{$name}“ löschen?", source: "6ba5f1", state: machine}
 task.delete_project_consequences: {text: "Aufgaben, Meilensteine und Berichte werden gelöscht. Notizen, Dateien und Chats bleiben erhalten.", source: "e4ca33", state: machine}
 task.milestone_name: {text: "Name des Meilensteins", source: "e1f1cf", state: machine}
-task.june_4: {text: "4. Juni", source: "18bdb4", state: machine}
 task.two_dates_choose_one: {text: "Zwei Daten von verschiedenen Geräten. Wähle ein Datum und speichere.", source: "c8c9d8", state: machine}
-task.tasks_progress_1_of_3_upper: {text: "AUFGABEN · 1 VON 3", source: "c5d440", state: machine}
+task.tasks_progress_1_of_3_upper: {text: "AUFGABEN · {$done} VON {$total}", source: "5d5ec5", state: machine}
 task.delete_milestone: {text: "Meilenstein löschen", source: "b1701b", state: machine}
 task.tasks_will_remain: {text: "Aufgaben bleiben erhalten", source: "9b7f1c", state: machine}
 task.task_planning: {text: "Aufgabenplanung", source: "fe486a", state: machine}
@@ -2826,19 +2773,15 @@ task.no_milestone: {text: "Kein Meilenstein", source: "d9d215", state: machine}
 task.save_milestone: {text: "Meilenstein speichern", source: "6b099a", state: machine}
 task.add_time: {text: "Zeit hinzufügen", source: "55a8a6", state: machine}
 task.duration: {text: "Dauer", source: "137000", state: machine}
-task.duration_1h30: {text: "1 Std. 30 Min.", source: "3ee4c2", state: machine}
 task.comment: {text: "Kommentar", source: "153d7a", state: machine}
 task.optional: {text: "Optional", source: "0c6c41", state: machine}
 task.add_entry: {text: "Eintrag hinzufügen", source: "8c6a8e", state: machine}
 task.time_entry: {text: "Zeiteintrag", source: "88d225", state: machine}
 task.offline_change_pending_sync: {text: "Offline: Die Änderung wartet auf die Synchronisierung.", source: "c2e454", state: machine}
-task.duration_1h40: {text: "1 Std. 40 Min.", source: "88b545", state: machine}
-task.may_30: {text: "30. Mai", source: "f66be3", state: machine}
 task.delete_entry: {text: "Eintrag löschen", source: "ccaf75", state: machine}
 task.your_answer: {text: "Deine Antwort", source: "3ae5ff", state: machine}
 task.answer_visible_editable: {text: "Projektmitglieder sehen die Antwort. Du kannst sie bearbeiten.", source: "ec6369", state: machine}
 task.fridays: {text: "Freitags", source: "ef372b", state: machine}
-task.may_24: {text: "24. Mai", source: "b3b1e9", state: machine}
 task.not_answered_yet: {text: "Noch nicht geantwortet: {$text}.", source: "7b04dd", state: machine}
 task.disable_question: {text: "Frage deaktivieren", source: "067220", state: machine}
 task.answers_will_remain: {text: "Antworten bleiben erhalten", source: "4af4e5", state: machine}
@@ -2848,8 +2791,7 @@ task.template_does_not_copy: {text: "Personen, Dateien, Fristen und Verlauf werd
 task.save_template: {text: "Vorlage speichern", source: "0885fa", state: machine}
 task.unlink_from_project: {text: "Vom Projekt trennen", source: "9ae33f", state: machine}
 task.note_stays_in_notes: {text: "Die Notiz bleibt in „Notizen“.", source: "b0cf9d", state: machine}
-task.completed_june_14: {text: "Abgeschlossen am 14. Juni", source: "9a643f", state: machine}
-task.completed_april_20: {text: "Abgeschlossen am 20. April", source: "87b561", state: machine}
+task.completed_june_14: {text: "Abgeschlossen am {$date}", source: "c809f0", state: machine}
 task.milestone_explainer: {text: "Ein Meilenstein markiert ein wichtiges Datum und berechnet den Fortschritt seiner Aufgaben.", source: "b9480f", state: machine}
 task.add_due_dates_note: {text: "Füge Aufgaben Fristen hinzu, um sie auf der Zeitleiste zu sehen.", source: "5d870e", state: machine}
 task.open_tasks: {text: "Aufgaben öffnen", source: "ef2960", state: machine}
@@ -2857,11 +2799,11 @@ task.offline_changes_unsynced: {text: ".input {$n :integer}\n.match $n\none {{Of
 task.guest_view_only: {text: "Gast · nur ansehen", source: "bfd881", state: machine}
 task.you_see_only_this_project: {text: "Du siehst nur dieses Projekt.", source: "c3ac8a", state: machine}
 task.retained_30_days: {text: "Wird 30 Tage aufbewahrt", source: "1a1563", state: machine}
-task.deleted_june_2: {text: "Gelöscht am 2. Juni", source: "cceda2", state: machine}
+task.deleted_june_2: {text: "Gelöscht am {$date}", source: "7e5c7d", state: machine}
 task.cancelled: {text: "Abgebrochen", source: "a1bf92", state: machine}
-task.cancelled_june_1: {text: "Abgebrochen am 1. Juni", source: "dc9867", state: machine}
+task.cancelled_june_1: {text: "Abgebrochen am {$date}", source: "48b507", state: machine}
 task.return_to_work: {text: "Zurück in Arbeit", source: "394744", state: machine}
-task.projects_summary_12_june2: {text: "12 Aufgaben · nächste am 2. Juni", source: "de2438", state: machine}
+task.projects_summary_12_june2: {text: "Aufgaben: {$total} · nächste am {$date}", source: "cbbb1a", state: machine}
 task.give_access_to_project_members: {text: "Projektmitgliedern Zugriff geben", source: "36969d", state: machine}
 task.habit_goal: {text: "Gewohnheitsziel", source: "f2790b", state: machine}
 task.no_goal: {text: "Kein Ziel", source: "80766c", state: machine}
@@ -2874,20 +2816,26 @@ task.can_retry: {text: "Kann wiederholt werden", source: "b47b56", state: machin
 task.unknown_if_succeeded: {text: "Unbekannt, ob es durchgegangen ist", source: "674291", state: machine}
 task.we_do_not_retry: {text: "Wir wiederholen nicht von selbst", source: "7f943b", state: machine}
 task.tomorrow_list_team: {text: "Morgen · {$text} · Team „{$name}“", source: "fdd439", state: machine}
-task.june_19_list_team: {text: "19. Juni · {$text} · Team „{$name}“", source: "c448db", state: machine}
+task.june_19_list_team: {text: "{$date} · {$text} · Team „{$name}“", source: "7c3542", state: machine}
 task.shown_in_smart_lists: {text: "In „Heute“, „7 Tage“ und „Mir zugewiesen“", source: "417bc1", state: machine}
 task.do_not_show: {text: "Nicht anzeigen", source: "f864aa", state: machine}
 task.tasks_only_visible_in_project: {text: "Aufgaben sind nur im Projekt sichtbar", source: "afe221", state: machine}
-task.meta_june_2_subtasks_2_4: {text: "{$text} · 2. Juni · 2/4 Teilaufgaben", source: "60cbe0", state: machine}
+task.meta_june_2_subtasks_2_4: {text: "{$text} · {$date} · {$done}/{$total} Teilaufgaben", source: "7f1177", state: machine}
 task.dependency_not_added: {text: "Abhängigkeit nicht hinzugefügt", source: "50a5cd", state: machine}
 task.two_time_entries: {text: "Zwei Zeiteinträge", source: "bb7714", state: machine}
 task.two_timers_explainer: {text: "Während die Geräte offline waren, wurde der Timer zweimal gestartet. Der ältere wurde gestoppt, als der neuere startete. Beide Einträge wurden gespeichert.", source: "130be3", state: machine}
 task.neutral_1: {text: "Zuständige Person", source: "049e3c", state: machine}
 task.neutral_2: {text: "Zuständige Person · Eigentümerrolle", source: "836814", state: machine}
 task.neutral_3: {text: "Abhängig von: „{$name}“", source: "caa08d", state: machine}
-task.neutral_4: {text: "„Plakatdruck“ hängt bereits von „{$name}“ ab: Eine umgekehrte Abhängigkeit ist nicht möglich.", source: "a17ce5", state: machine}
+task.neutral_4: {text: "„{$name}“ hängt bereits von „{$other}“ ab: Eine umgekehrte Abhängigkeit ist nicht möglich.", source: "512ddf", state: machine}
 task.goal_label: {text: "Ziel", source: "9fe00a", state: machine}
 spc.kind_task_board: {text: "Aufgabenboard", source: "b91b91", state: machine}
 spc.kind_events: {text: "Termine", source: "c5497b", state: machine}
 task.folder_active_named: {text: "Ordner „Aktiv“", source: "6f2f11", state: machine}
 task.daily_in_list: {text: "Täglich · {$text}", source: "d5adfa", state: machine}
+fmt.text_date: {text: "{$text} · {$date}", source: "6e1588", state: machine}
+fmt.date: {text: "{$date}", source: "e3aa6b", state: machine}
+fmt.gb: {text: "{$gb} GB", source: "2f957a", state: machine}
+fmt.date_time: {text: "{$date}, {$time}", source: "aff612", state: machine}
+fmt.month: {text: "{$month}", source: "63fbdb", state: machine}
+fmt.duration: {text: "{$h} Std. {$m} Min.", source: "9a5a30", state: machine}

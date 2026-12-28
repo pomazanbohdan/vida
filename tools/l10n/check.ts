@@ -28,6 +28,30 @@ export function parse(text: string): { args: string[]; variants: string[] } {
   return { args: [...args, input[1] ?? ""].filter((a, i, all) => all.indexOf(a) === i).sort(), variants };
 }
 
+const MONTH = /січ(?:ень|ня)|лют(?:ий|ого)|берез(?:ень|ня)|квіт(?:ень|ня)|трав(?:ень|ня)|черв(?:ень|ня|\.)|лип(?:ень|ня)|серп(?:ень|ня)|верес(?:ень|ня)|жовт(?:ень|ня)|листопад|груд(?:ень|ня)|\b(?:January|February|April|June|July|August|September|October|November|December)\b/i;
+
+export interface Fixed {
+  /** ключ → числа, що є сталою продукту, а не даними макета */
+  numbers: Record<string, string[]>;
+  /** основи вигаданих імен і назв макета */
+  names: string[];
+}
+
+/** Вшиті дати, кількості й імена в мові макета та базовій: їх передають аргументами. */
+export function baked(catalogs: Catalog[], { numbers, names }: Fixed): string[] {
+  const out = new Set<string>();
+  for (const catalog of catalogs)
+    for (const [key, m] of Object.entries(catalog)) {
+      // без заголовка множини, міток варіантів і аргументів
+      const text = m.text.replace(/^\.input.*\n\.match.*\n/, "").replace(/^(?:zero|one|two|few|many|\*) \{\{|\}\}$/gm, "").replace(/\{\$[\w-]+\}/g, " ");
+      if (MONTH.test(text)) out.add(`${key}: вшита дата`);
+      for (const n of text.match(/\d+/g) ?? []) if (!numbers[key]?.includes(n)) out.add(`${key}: вшите число ${n}`);
+      const name = names.find((x) => text.includes(x));
+      if (name) out.add(`${key}: вшита назва з макета «${name}»`);
+    }
+  return [...out];
+}
+
 export function check(catalogs: Record<string, Catalog>, base: string): string[] {
   const problems: string[] = [];
   const main = catalogs[base] ?? {};
@@ -67,8 +91,9 @@ export async function catalogs(): Promise<{ base: string; source: string; all: R
 }
 
 if (import.meta.main) {
-  const { base, all } = await catalogs();
-  const problems = check(all, base);
+  const { base, source, all } = await catalogs();
+  const fixed = Bun.YAML.parse(await Bun.file(join(ROOT, "spec/l10n/fixed.yaml")).text()) as Fixed;
+  const problems = [...check(all, base), ...baked([all[source] ?? {}, all[base] ?? {}], fixed)];
   console.log(problems.join("\n") || `OK: мов ${Object.keys(all).length}, ключів ${Object.keys(all[base] ?? {}).length}`);
   process.exit(problems.length ? 1 : 0);
 }

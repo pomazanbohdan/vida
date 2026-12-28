@@ -1,7 +1,7 @@
 // Макет і переходи → проміжний опис UI (build/ui/ir.json) з перевіркою. Запуск: bun run ui:ir
 import { join } from "node:path";
 import { ROOT } from "../lib.ts";
-import { catalogs, check } from "../l10n/check.ts";
+import { baked, catalogs, check, type Fixed } from "../l10n/check.ts";
 import type { Link, Node, Screen } from "../../test-app/src/types.ts";
 
 export type Action =
@@ -84,17 +84,45 @@ export const origin = (l: Link) => ({
 
 export type Message = { key: string; args?: Record<string, string> };
 
+const MONTHS = ["січ", "лют", "бер", "квіт", "трав", "черв", "лип", "серп", "вер", "жовт", "лист", "груд"];
+const DAY_MONTH = "(?:січня|лютого|березня|квітня|травня|червня|липня|серпня|вересня|жовтня|листопада|грудня|СІЧНЯ|ЛЮТОГО|БЕРЕЗНЯ|КВІТНЯ|ТРАВНЯ|ЧЕРВНЯ|ЛИПНЯ|СЕРПНЯ|ВЕРЕСНЯ|ЖОВТНЯ|ЛИСТОПАДА|ГРУДНЯ|черв\\.)";
+const MONTH_YEAR = "(?:Січень|Лютий|Березень|Квітень|Травень|Червень|Липень|Серпень|Вересень|Жовтень|Листопад|Грудень|ЧЕРВЕНЬ)(?: \\d{4})?";
+const NUMBER = "(\\d+(?: \\d{3})*)";
+const COUNTS = ["n", "total", "used", "posts", "topics", "views", "joined", "mine", "conflicts", "notes", "guests", "done", "parts", "pending", "expired", "prev", "num", "count", "h", "m", "yh", "ym", "day", "gb", "mb"];
+const ARG: Record<string, string> = {
+  ...Object.fromEntries(COUNTS.map((name) => [name, NUMBER])),
+  text: "(.+?)",
+  size: "(\\d+(?:,\\d+)?)",
+  version: "(\\d+(?:\\.\\d+)+)",
+  time: "(\\d{1,2}:\\d\\d(?::\\d\\d)?)",
+  until: "(\\d{1,2}:\\d\\d)",
+  file: "([^\\s«»]+\\.[a-z0-9]{2,4})",
+  date: `((?:(?:СБ|сб), )?\\d{1,2}(?:–\\d{1,2})? ${DAY_MONTH}(?: \\d{4})?)`,
+  month: `(${MONTH_YEAR})`,
+};
+
+/** Дата макета → ISO 8601, щоб застосунок форматував її мовою людини: «3–5 червня» → «--06-03/--06-05». */
+export function isoDate(text: string): string {
+  const t = text.toLowerCase().replace(/^сб, /, "");
+  const month = String(MONTHS.findIndex((name) => t.includes(name)) + 1).padStart(2, "0");
+  const year = /\d{4}/.exec(t)?.[0];
+  const days = /^(\d{1,2})(?:–(\d{1,2}))? /.exec(t);
+  if (!days) return `${year ?? "-"}-${month}`;
+  const one = (day: string) => `${year ?? "-"}-${month}-${day.padStart(2, "0")}`;
+  return [days[1], days[2]].flatMap((d) => (d ? [one(d)] : [])).join("/");
+}
+
 /** Напис → ключ: точний рядок, інакше шаблон із {$аргументом} мови макета. */
 export function lookup(messages: [key: string, text: string, screens?: string[]][]): (text: string, section?: string) => Message | undefined {
   const exact = new Map(messages.map(([k, t]) => [t, k]));
   // шаблон із {$text} чіпляє будь-який вміст, тож діє лише в названих розділах
   const scope = new Map(messages.map(([k, , s]) => [k, s ?? []]));
-  // {$n} — число, {$size} — число з комою, {$time} — час, {$file} — назва файлу з розширенням, {$text} — вміст людини; інші аргументи лише в лапках «…», інакше шаблон ловив би будь-що
-  const ARG: Record<string, string> = { n: "(\\d+(?: \\d{3})*)", text: "(.+?)", size: "(\\d+(?:,\\d+)?)", time: "(\\d{1,2}:\\d\\d(?::\\d\\d)?)", file: "([^\\s«»]+\\.[a-z0-9]{2,4})" };
+  // {$n} та інші кількості — число, {$size} — число з комою, {$time}/{$until} — час, {$date}/{$month} — дата макета,
+  // {$file} — назва файлу з розширенням, {$text} — вміст людини; інші аргументи лише в лапках «…», інакше шаблон ловив би будь-що
   const patterns = messages
     // у множині кожен варіант — окремий шаблон
     .flatMap(([key, t]): [string, string][] => (t.startsWith(".") ? [...t.matchAll(/^(?:zero|one|two|few|many|\*) \{\{([\s\S]*?)\}\}$/gm)].map((m) => [key, m[1] ?? ""]) : [[key, t]]))
-    .filter(([, t]) => t.includes("{$") && !/(?<!«)\{\$(?!n\}|text\}|file\}|size\}|time\})/.test(t))
+    .filter(([, t]) => t.includes("{$") && [...t.matchAll(/(«?)\{\$([\w-]+)\}/g)].every(([, quoted, name]) => quoted || (name ?? "") in ARG))
     .map(([key, t]) => {
       const names: string[] = [];
       const parts = t.split(/\{\$([\w-]+)\}/);
@@ -109,7 +137,7 @@ export function lookup(messages: [key: string, text: string, screens?: string[]]
     for (const p of patterns) {
       if (p.only && !p.only.includes(section)) continue;
       const m = p.re.exec(text);
-      if (m) return { key: p.key, args: Object.fromEntries(p.names.map((n, i) => [n, m[i + 1] ?? ""])) };
+      if (m) return { key: p.key, args: Object.fromEntries(p.names.map((n, i) => [n, n === "date" || n === "month" ? isoDate(m[i + 1] ?? "") : (m[i + 1] ?? "")])) };
     }
     return undefined;
   };
@@ -214,7 +242,7 @@ if (import.meta.main) {
   const sheets = new Set(nav.sheets);
   // текст інтерфейсу отримує ключ за точним рядком мови макета
   const { base, source, all: lang } = await catalogs();
-  const broken = check(lang, base);
+  const broken = [...check(lang, base), ...baked([lang[source] ?? {}, lang[base] ?? {}], await yaml<Fixed>("spec/l10n/fixed.yaml"))];
   if (broken.length) {
     console.log(broken.join("\n"));
     process.exit(1);
