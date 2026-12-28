@@ -46,7 +46,8 @@ const newScreen=(prefix,name,{title=name,sub='',after,fn}={})=>{const flow=flowO
   s.name=id+' '+name;headerTitle(s,title,sub);const c=body(s);for(const k of [...c.children])k.remove();c.itemSpacing=8;fn?.(c,s);return s}
 const newSheet=(prefix,name,{title=name,after,fn}={})=>{const flow=flowOf(prefix),id=nextId(prefix),s=template(true).clone()
   if(after)flow.insertChild(flow.children.indexOf(F(after))+1,s);else flow.appendChild(s)
-  s.name=id+' '+name;const sh=body(s);for(const c of [...sh.children])c.remove();text(sh,title,17,'SemiBold');fn?.(sh,s);return s}
+  s.name=id+' '+name;const sh=body(s);for(const c of [...sh.children])c.remove();sheetTitle(sh,title);fn?.(sh,s);return s}
+const sheetTitle=(sh,str,size=17)=>{const i=inst(sh,comp('Sheet title'));i.name='Sheet title';const t=texts(i)[0];t.fontSize=size;t.characters=str;return i}
 // компоненти, що створюються один раз у бібліотеці й далі лише інстансуються
 const newComp=(name,dir,gap)=>{const c=figma.createComponent();c.name=name;LIB.appendChild(c);c.x=0;c.y=Math.max(0,...LIB.children.filter(k=>k!==c).map(k=>k.y+k.height))+40;c.layoutMode=dir;c.itemSpacing=gap;c.fills=[];return c}
 const ensure=(name,build)=>LIB.findOne(c=>c.type==='COMPONENT'&&c.name===name)||build()

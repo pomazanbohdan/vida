@@ -35,6 +35,8 @@ export interface IrNode {
 
 export interface Registry {
   fig: Record<string, { kit: string; variant?: string; state?: string }>;
+  /** кадри з довільним вмістом, які розпізнаються за назвою вузла */
+  frames?: Registry["fig"];
 }
 
 export function action(to: string, sheets: Set<string>, known: Set<string>): Action {
@@ -168,7 +170,7 @@ export function screenIr(
   key: (text: string, section?: string) => Message | undefined = () => undefined,
 ): IrNode {
   const visit = (n: Node, id: string, parent?: Node): IrNode => {
-    const entry = n.set ? registry.fig[n.set] : undefined;
+    const entry = n.set ? registry.fig[n.set] : registry.frames?.[n.n];
     if (n.set && !entry) throw new Error(`${screen.id}: компонент «${n.set}» не описаний у spec/ui/components.yaml`);
     const style = Object.fromEntries(STYLE.filter((k) => n[k] !== undefined).map((k) => [k, n[k]]));
     const out: IrNode = {

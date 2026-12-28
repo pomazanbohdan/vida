@@ -2,6 +2,7 @@
 # Невідома назва в макеті зупиняє `bun tools/ui/ir.ts`. ready: false — компонент ще не оформлений у .fig.
 fig:
   Header: {kit: header}
+  "Sheet title": {kit: sheet-title, ref: shadcn_ui ShadSheet}
   "Sheet row": {kit: sheet-row, ref: shadcn_ui ShadSheet}
   "ShadItem/Tile": {kit: list-tile, variant: tile}
   "ShadItem/Avatar": {kit: list-tile, variant: avatar}
@@ -71,9 +72,11 @@ fig:
   "Filter chip/Action": {kit: filter-chip, variant: action}
   "Reaction chip/Filled": {kit: reaction-chip, variant: filled}
   "Reaction chip/Plain": {kit: reaction-chip}
+# кадри з довільним вмістом: не інстанс, а вузол макета з цією назвою
+frames:
+  Sheet: {kit: sheet, ref: shadcn_ui ShadSheet}
 # намальовано вручну; оформити компонентами
 planned:
-  - {kit: sheet, was: "кадр Sheet"}
   - {kit: dock, was: "кадр Dock"}
   - {kit: action-bar, was: "кадр Actions"}
   - {kit: board-column, was: "кадр Column"}
