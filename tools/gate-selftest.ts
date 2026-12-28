@@ -38,12 +38,12 @@ const cases: Case[] = [
   { name: "заборонений шлях", expect: "C0 заборонені", plant: () => write(".env", "A=1\n") },
   { name: "помилка типу", expect: "C1 типи", plant: () => write("tools/probe.ts", `export const n: number = "x";\n`) },
   { name: "новий any", expect: "C2", plant: () => write("tools/probe.ts", "export const probe: any = 1;\n") },
-  { name: "test.only", expect: "C3 тести", plant: () => replace(TEST, /^test\(/m, "test.only(") },
+  { name: "test.only", expect: "no-focused-tests", plant: () => replace(TEST, /^test\(/m, "test.only(") },
   { name: "тест без expect", expect: "C3 тести", plant: () => append(TEST, `\ntest("порожній", () => {});\n`) },
   {
     name: "вимкнена перевірка доступу",
     expect: "C4 тести",
-    plant: () => replace("tools/access.ts", /(export function check\([\s\S]*?\{\r?\n)/, "$1  if (1) return [];\n"),
+    plant: () => replace("tools/access.ts", /(export function check\([\s\S]*?\{\r?\n)/, "$1  if (Date.now() > 0) return [];\n"),
   },
   {
     name: "маршрут без кнопки",
