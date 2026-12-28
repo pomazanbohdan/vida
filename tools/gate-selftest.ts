@@ -76,6 +76,16 @@ const cases: Case[] = [
     plant: () => write("test-app/src/generated/icons.json", "{}"),
   },
   {
+    name: "пропущений переклад",
+    expect: "C7",
+    plant: () => replace("spec/l10n/en.yaml", /^onb\.onb05\.body:.*\r?\n/m, ""),
+  },
+  {
+    name: "напис закритого розділу без ключа",
+    expect: "C7",
+    plant: () => replace("spec/l10n/uk.yaml", /^onb\.onb05\.body:.*\r?\n/m, ""),
+  },
+  {
     name: "частковий коміт: у коміті поламано, у робочій копії полагоджено",
     expect: "✗ C5",
     plant: async () => {

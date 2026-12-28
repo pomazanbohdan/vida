@@ -1,7 +1,7 @@
 // Макет і переходи → проміжний опис UI (build/ui/ir.json) з перевіркою. Запуск: bun run ui:ir
 import { join } from "node:path";
 import { ROOT } from "../lib.ts";
-import { catalogs } from "../l10n/check.ts";
+import { catalogs, check } from "../l10n/check.ts";
 import type { Link, Node, Screen } from "../../test-app/src/types.ts";
 
 export type Action =
@@ -206,7 +206,12 @@ if (import.meta.main) {
   const known = new Set(all.map((s) => s.id));
   const sheets = new Set(nav.sheets);
   // текст інтерфейсу отримує ключ за точним рядком мови макета
-  const { source, all: lang } = await catalogs();
+  const { base, source, all: lang } = await catalogs();
+  const broken = check(lang, base);
+  if (broken.length) {
+    console.log(broken.join("\n"));
+    process.exit(1);
+  }
   const find = lookup(Object.entries(lang[source] ?? {}).map(([k, m]) => [k, m.text]));
   let keyed = 0;
   let raw = 0;
@@ -226,7 +231,6 @@ if (import.meta.main) {
     states: s.states.map(([id]) => id),
     backdrop: s.backdrop,
   }));
-  await Bun.write(join(ROOT, "build/ui/ir.json"), JSON.stringify(ir));
   const { done } = await yaml<{ done: string[] }>("spec/l10n/locales.yaml");
   const { literals } = await yaml<{ literals: string[] }>("spec/l10n/data.yaml");
   const lost = missing(ir, done, new Set(literals));
@@ -234,6 +238,7 @@ if (import.meta.main) {
     console.log(`написи без ключа в закритих розділах:\n${lost.join("\n")}`);
     process.exit(1);
   }
+  await Bun.write(join(ROOT, "build/ui/ir.json"), JSON.stringify(ir));
   const tokens = await yaml<Scale>("spec/ui/tokens.yaml");
   const off = offscale(ir.map((s) => s.root), tokens);
   if (off.length) console.log(`поза шкалою токенів: ${off.join(", ")}`);
