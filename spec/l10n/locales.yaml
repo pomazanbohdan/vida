@@ -3,6 +3,6 @@ base: en
 source: uk
 stage: [uk, en, de, es-419, zh-Hans, ar]
 rtl: [ar]
-# розділи екранів, де кожен напис уже має ключ або є даними; `bun run ui:ir` це перевіряє
-done: [ONB, SET, CHL]
+# розділи або окремі екрани, де кожен напис уже має ключ або є даними; `bun run ui:ir` це перевіряє
+done: [ONB, SET, CHL, MSG-01, MSG-02, MSG-03, MSG-04, MSG-05, MSG-06, MSG-07, MSG-08, MSG-09, MSG-10, MSG-11, MSG-12, MSG-13, MSG-14, MSG-15, MSG-16]
 release: [uk, en, es-419, es-ES, pt-BR, pt-PT, hi-IN, id-ID, ar, de-DE, fr-FR, ja-JP, ko-KR, tr-TR, zh-Hans, zh-Hant, pl-PL, it-IT, ro-RO, cs-CZ, nl-NL]

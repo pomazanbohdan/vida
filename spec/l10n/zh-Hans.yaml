@@ -391,3 +391,39 @@ chat.chats_count_shared: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 个�
 chat.connected_count: {text: ".input {$n :integer}\n.match $n\n* {{已连接 {$n} 个}}", source: "5610c3", state: machine}
 set.contacts_count: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 位联系人}}", source: "95a6f4", state: machine}
 chat.preview.unread: {text: ".input {$n :integer}\n.match $n\n* {{{$text} · {$n} 条新消息}}", source: "1af68d", state: machine}
+msg.pinned: {text: "已置顶：{$text}", source: "3f24e5", state: machine}
+msg.task_in_progress: {text: "{$text} · 进行中", source: "8c0183", state: machine}
+msg.edited: {text: "{$text} · 已编辑", source: "e3b8bb", state: machine}
+msg.voice: {text: "语音消息 · {$text}", source: "dd11b3", state: machine}
+msg.on_device: {text: "在本机", source: "7977af", state: machine}
+msg.send_silently: {text: "静音发送", source: "77e012", state: machine}
+msg.schedule: {text: "定时发送", source: "0a8ada", state: machine}
+msg.when_to_send: {text: "发送时间", source: "b95470", state: machine}
+msg.in_an_hour: {text: "一小时后", source: "7e2376", state: machine}
+msg.tomorrow_at: {text: "明天 {$text}", source: "06d215", state: machine}
+msg.pick_date: {text: "选择日期和时间", source: "c4aa38", state: machine}
+msg.sent_when_online: {text: "设备联网后发送。", source: "3f00a2", state: machine}
+msg.scheduled_tomorrow: {text: "已定时：明天 {$text}", source: "ad2956", state: machine}
+msg.send_now: {text: "立即发送", source: "dae330", state: machine}
+msg.change_time: {text: "更改时间", source: "56e81d", state: machine}
+msg.recording: {text: "● {$text}   ‹ 滑动取消", source: "bd5907", state: machine}
+msg.mention: {text: "提及", source: "512580", state: machine}
+msg.all_members: {text: "所有成员", source: "2ed2c0", state: machine}
+msg.attach.photo: {text: "照片", source: "d01d90", state: machine}
+msg.attach.file: {text: "文件", source: "2c3caf", state: machine}
+msg.attach.location: {text: "位置", source: "d219c6", state: machine}
+msg.attach.contact: {text: "联系人", source: "b37456", state: machine}
+msg.attach.stickers: {text: "贴纸", source: "9dca59", state: machine}
+msg.attach.disappearing: {text: "阅后即焚", source: "53ab0f", state: machine}
+msg.poll.question: {text: "问题", source: "002ff5", state: machine}
+msg.poll.option: {text: "选项 {$n}", source: "3e2347", state: machine}
+msg.poll.add_option: {text: "添加选项", source: "a20144", state: machine}
+msg.poll.multiple: {text: "可多选", source: "3d47a2", state: machine}
+msg.poll.send: {text: "发送投票", source: "63c3ee", state: machine}
+msg.sticker_search: {text: "贴纸、GIF 或表情", source: "371e5c", state: machine}
+msg.current_location: {text: "当前位置", source: "75ea6a", state: machine}
+msg.share_live: {text: "共享实时位置", source: "824abf", state: machine}
+msg.minutes15: {text: "15 分钟", source: "899761", state: machine}
+msg.hour1: {text: "1 小时", source: "f030c3", state: machine}
+msg.members: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 位成员}}", source: "3d0fe5", state: machine}
+msg.votes: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 票 · {$text}}}", source: "65865d", state: machine}

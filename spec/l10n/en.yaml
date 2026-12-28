@@ -391,3 +391,39 @@ chat.chats_count_shared: {text: ".input {$n :integer}\n.match $n\none {{{$n} cha
 chat.connected_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} connected}}\n* {{{$n} connected}}"}
 set.contacts_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} contact}}\n* {{{$n} contacts}}"}
 chat.preview.unread: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} new}}\n* {{{$text} · {$n} new}}", screens: [CHL]}
+msg.pinned: {text: "Pinned: {$text}", screens: [MSG]}
+msg.task_in_progress: {text: "{$text} · In progress", screens: [MSG]}
+msg.edited: {text: "{$text} · edited", screens: [MSG]}
+msg.voice: {text: "Voice message · {$text}", screens: [MSG]}
+msg.on_device: {text: "on device"}
+msg.send_silently: {text: "Send without sound"}
+msg.schedule: {text: "Schedule"}
+msg.when_to_send: {text: "When to send"}
+msg.in_an_hour: {text: "In an hour"}
+msg.tomorrow_at: {text: "Tomorrow, {$text}", screens: [MSG]}
+msg.pick_date: {text: "Pick date and time"}
+msg.sent_when_online: {text: "Will be sent when the device is online."}
+msg.scheduled_tomorrow: {text: "Scheduled: tomorrow, {$text}", screens: [MSG]}
+msg.send_now: {text: "Send now"}
+msg.change_time: {text: "Change time"}
+msg.recording: {text: "● {$text}   ‹ swipe to cancel", screens: [MSG]}
+msg.mention: {text: "Mention"}
+msg.all_members: {text: "All members"}
+msg.attach.photo: {text: "Photo"}
+msg.attach.file: {text: "File"}
+msg.attach.location: {text: "Location"}
+msg.attach.contact: {text: "Contact"}
+msg.attach.stickers: {text: "Stickers"}
+msg.attach.disappearing: {text: "Disappearing"}
+msg.poll.question: {text: "Question"}
+msg.poll.option: {text: "Option {$n}"}
+msg.poll.add_option: {text: "Add option"}
+msg.poll.multiple: {text: "Multiple answers"}
+msg.poll.send: {text: "Send poll"}
+msg.sticker_search: {text: "Sticker, GIF or emoji"}
+msg.current_location: {text: "Current location"}
+msg.share_live: {text: "Share live location"}
+msg.minutes15: {text: "15 minutes"}
+msg.hour1: {text: "1 hour"}
+msg.members: {text: ".input {$n :integer}\n.match $n\none {{{$n} member}}\n* {{{$n} members}}"}
+msg.votes: {text: ".input {$n :integer}\n.match $n\none {{{$n} vote · {$text}}}\n* {{{$n} votes · {$text}}}", screens: [MSG]}

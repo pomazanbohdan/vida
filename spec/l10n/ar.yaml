@@ -391,3 +391,39 @@ chat.chats_count_shared: {text: ".input {$n :integer}\n.match $n\nzero {{لا د
 chat.connected_count: {text: ".input {$n :integer}\n.match $n\nzero {{لا اتصالات}}\none {{متصل واحد}}\ntwo {{متصلان}}\nfew {{{$n} متصلين}}\nmany {{{$n} متصلًا}}\n* {{{$n} متصل}}", source: "5610c3", state: machine}
 set.contacts_count: {text: ".input {$n :integer}\n.match $n\nzero {{لا جهات اتصال}}\none {{جهة اتصال واحدة}}\ntwo {{جهتا اتصال}}\nfew {{{$n} جهات اتصال}}\nmany {{{$n} جهة اتصال}}\n* {{{$n} جهة اتصال}}", source: "95a6f4", state: machine}
 chat.preview.unread: {text: ".input {$n :integer}\n.match $n\nzero {{{$text} · لا جديد}}\none {{{$text} · رسالة جديدة}}\ntwo {{{$text} · رسالتان جديدتان}}\nfew {{{$text} · {$n} رسائل جديدة}}\nmany {{{$text} · {$n} رسالة جديدة}}\n* {{{$text} · {$n} رسالة جديدة}}", source: "1af68d", state: machine}
+msg.pinned: {text: "مثبّت: {$text}", source: "3f24e5", state: machine}
+msg.task_in_progress: {text: "{$text} · قيد التنفيذ", source: "8c0183", state: machine}
+msg.edited: {text: "{$text} · معدّل", source: "e3b8bb", state: machine}
+msg.voice: {text: "رسالة صوتية · {$text}", source: "dd11b3", state: machine}
+msg.on_device: {text: "على الجهاز", source: "7977af", state: machine}
+msg.send_silently: {text: "إرسال بدون صوت", source: "77e012", state: machine}
+msg.schedule: {text: "جدولة", source: "0a8ada", state: machine}
+msg.when_to_send: {text: "وقت الإرسال", source: "b95470", state: machine}
+msg.in_an_hour: {text: "بعد ساعة", source: "7e2376", state: machine}
+msg.tomorrow_at: {text: "غدًا، {$text}", source: "06d215", state: machine}
+msg.pick_date: {text: "اختيار التاريخ والوقت", source: "c4aa38", state: machine}
+msg.sent_when_online: {text: "ستُرسل عندما يكون الجهاز متصلًا.", source: "3f00a2", state: machine}
+msg.scheduled_tomorrow: {text: "مجدولة: غدًا، {$text}", source: "ad2956", state: machine}
+msg.send_now: {text: "إرسال الآن", source: "dae330", state: machine}
+msg.change_time: {text: "تغيير الوقت", source: "56e81d", state: machine}
+msg.recording: {text: "● {$text}   ‹ اسحب للإلغاء", source: "bd5907", state: machine}
+msg.mention: {text: "إشارة", source: "512580", state: machine}
+msg.all_members: {text: "جميع الأعضاء", source: "2ed2c0", state: machine}
+msg.attach.photo: {text: "صورة", source: "d01d90", state: machine}
+msg.attach.file: {text: "ملف", source: "2c3caf", state: machine}
+msg.attach.location: {text: "الموقع", source: "d219c6", state: machine}
+msg.attach.contact: {text: "جهة اتصال", source: "b37456", state: machine}
+msg.attach.stickers: {text: "ملصقات", source: "9dca59", state: machine}
+msg.attach.disappearing: {text: "ذاتية الاختفاء", source: "53ab0f", state: machine}
+msg.poll.question: {text: "السؤال", source: "002ff5", state: machine}
+msg.poll.option: {text: "الخيار {$n}", source: "3e2347", state: machine}
+msg.poll.add_option: {text: "إضافة خيار", source: "a20144", state: machine}
+msg.poll.multiple: {text: "إجابات متعددة", source: "3d47a2", state: machine}
+msg.poll.send: {text: "إرسال الاستطلاع", source: "63c3ee", state: machine}
+msg.sticker_search: {text: "ملصق أو GIF أو إيموجي", source: "371e5c", state: machine}
+msg.current_location: {text: "الموقع الحالي", source: "75ea6a", state: machine}
+msg.share_live: {text: "مشاركة الموقع المباشر", source: "824abf", state: machine}
+msg.minutes15: {text: "15 دقيقة", source: "899761", state: machine}
+msg.hour1: {text: "ساعة واحدة", source: "f030c3", state: machine}
+msg.members: {text: ".input {$n :integer}\n.match $n\nzero {{لا أعضاء}}\none {{عضو واحد}}\ntwo {{عضوان}}\nfew {{{$n} أعضاء}}\nmany {{{$n} عضوًا}}\n* {{{$n} عضو}}", source: "3d0fe5", state: machine}
+msg.votes: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} صوت · {$text}}}\none {{صوت واحد · {$text}}}\ntwo {{صوتان · {$text}}}\nfew {{{$n} أصوات · {$text}}}\nmany {{{$n} صوتًا · {$text}}}\n* {{{$n} صوت · {$text}}}", source: "65865d", state: machine}

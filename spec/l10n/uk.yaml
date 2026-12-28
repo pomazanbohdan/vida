@@ -391,3 +391,39 @@ chat.chats_count_shared: {text: ".input {$n :integer}\n.match $n\none {{{$n} ч�
 chat.connected_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} підключений}}\nfew {{{$n} підключені}}\nmany {{{$n} підключених}}\n* {{{$n} підключеного}}", source: "5610c3", state: reviewed}
 set.contacts_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} контакт}}\nfew {{{$n} контакти}}\nmany {{{$n} контактів}}\n* {{{$n} контакту}}", source: "95a6f4", state: reviewed}
 chat.preview.unread: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} новий}}\nfew {{{$text} · {$n} нові}}\nmany {{{$text} · {$n} нових}}\n* {{{$text} · {$n} нового}}", source: "1af68d", state: reviewed}
+msg.pinned: {text: "Закріплено: {$text}", source: "3f24e5", state: reviewed}
+msg.task_in_progress: {text: "{$text} · У роботі", source: "8c0183", state: reviewed}
+msg.edited: {text: "{$text} · ред.", source: "e3b8bb", state: reviewed}
+msg.voice: {text: "Голосове повідомлення · {$text}", source: "dd11b3", state: reviewed}
+msg.on_device: {text: "на пристрої", source: "7977af", state: reviewed}
+msg.send_silently: {text: "Надіслати без звуку", source: "77e012", state: reviewed}
+msg.schedule: {text: "Запланувати", source: "0a8ada", state: reviewed}
+msg.when_to_send: {text: "Коли надіслати", source: "b95470", state: reviewed}
+msg.in_an_hour: {text: "Через годину", source: "7e2376", state: reviewed}
+msg.tomorrow_at: {text: "Завтра, {$text}", source: "06d215", state: reviewed}
+msg.pick_date: {text: "Обрати дату й час", source: "c4aa38", state: reviewed}
+msg.sent_when_online: {text: "Надішлеться, коли пристрій буде в мережі.", source: "3f00a2", state: reviewed}
+msg.scheduled_tomorrow: {text: "Заплановано: завтра, {$text}", source: "ad2956", state: reviewed}
+msg.send_now: {text: "Надіслати зараз", source: "dae330", state: reviewed}
+msg.change_time: {text: "Змінити час", source: "56e81d", state: reviewed}
+msg.recording: {text: "● {$text}   ‹ свайп, щоб скасувати", source: "bd5907", state: reviewed}
+msg.mention: {text: "Згадати", source: "512580", state: reviewed}
+msg.all_members: {text: "Усі учасники", source: "2ed2c0", state: reviewed}
+msg.attach.photo: {text: "Фото", source: "d01d90", state: reviewed}
+msg.attach.file: {text: "Файл", source: "2c3caf", state: reviewed}
+msg.attach.location: {text: "Місце", source: "d219c6", state: reviewed}
+msg.attach.contact: {text: "Контакт", source: "b37456", state: reviewed}
+msg.attach.stickers: {text: "Стікери", source: "9dca59", state: reviewed}
+msg.attach.disappearing: {text: "Зникаючі", source: "53ab0f", state: reviewed}
+msg.poll.question: {text: "Запитання", source: "002ff5", state: reviewed}
+msg.poll.option: {text: "Варіант {$n}", source: "3e2347", state: reviewed}
+msg.poll.add_option: {text: "Додати варіант", source: "a20144", state: reviewed}
+msg.poll.multiple: {text: "Кілька відповідей", source: "3d47a2", state: reviewed}
+msg.poll.send: {text: "Надіслати опитування", source: "63c3ee", state: reviewed}
+msg.sticker_search: {text: "Стікер, GIF або емодзі", source: "371e5c", state: reviewed}
+msg.current_location: {text: "Поточне місце", source: "75ea6a", state: reviewed}
+msg.share_live: {text: "Ділитися наживо", source: "824abf", state: reviewed}
+msg.minutes15: {text: "15 хвилин", source: "899761", state: reviewed}
+msg.hour1: {text: "1 година", source: "f030c3", state: reviewed}
+msg.members: {text: ".input {$n :integer}\n.match $n\none {{{$n} учасник}}\nfew {{{$n} учасники}}\nmany {{{$n} учасників}}\n* {{{$n} учасника}}", source: "3d0fe5", state: reviewed}
+msg.votes: {text: ".input {$n :integer}\n.match $n\none {{{$n} голос · {$text}}}\nfew {{{$n} голоси · {$text}}}\nmany {{{$n} голосів · {$text}}}\n* {{{$n} голосу · {$text}}}", source: "65865d", state: reviewed}

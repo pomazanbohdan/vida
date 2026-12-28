@@ -391,3 +391,39 @@ chat.chats_count_shared: {text: ".input {$n :integer}\n.match $n\none {{{$n} cha
 chat.connected_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} conectado}}\nmany {{{$n} de conectados}}\n* {{{$n} conectados}}", source: "5610c3", state: machine}
 set.contacts_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} contacto}}\nmany {{{$n} de contactos}}\n* {{{$n} contactos}}", source: "95a6f4", state: machine}
 chat.preview.unread: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} nuevo}}\nmany {{{$text} · {$n} nuevos}}\n* {{{$text} · {$n} nuevos}}", source: "1af68d", state: machine}
+msg.pinned: {text: "Fijado: {$text}", source: "3f24e5", state: machine}
+msg.task_in_progress: {text: "{$text} · En curso", source: "8c0183", state: machine}
+msg.edited: {text: "{$text} · editado", source: "e3b8bb", state: machine}
+msg.voice: {text: "Mensaje de voz · {$text}", source: "dd11b3", state: machine}
+msg.on_device: {text: "en el dispositivo", source: "7977af", state: machine}
+msg.send_silently: {text: "Enviar sin sonido", source: "77e012", state: machine}
+msg.schedule: {text: "Programar", source: "0a8ada", state: machine}
+msg.when_to_send: {text: "Cuándo enviar", source: "b95470", state: machine}
+msg.in_an_hour: {text: "En una hora", source: "7e2376", state: machine}
+msg.tomorrow_at: {text: "Mañana, {$text}", source: "06d215", state: machine}
+msg.pick_date: {text: "Elegir fecha y hora", source: "c4aa38", state: machine}
+msg.sent_when_online: {text: "Se enviará cuando el dispositivo tenga conexión.", source: "3f00a2", state: machine}
+msg.scheduled_tomorrow: {text: "Programado: mañana, {$text}", source: "ad2956", state: machine}
+msg.send_now: {text: "Enviar ahora", source: "dae330", state: machine}
+msg.change_time: {text: "Cambiar hora", source: "56e81d", state: machine}
+msg.recording: {text: "● {$text}   ‹ desliza para cancelar", source: "bd5907", state: machine}
+msg.mention: {text: "Mencionar", source: "512580", state: machine}
+msg.all_members: {text: "Todos los miembros", source: "2ed2c0", state: machine}
+msg.attach.photo: {text: "Foto", source: "d01d90", state: machine}
+msg.attach.file: {text: "Archivo", source: "2c3caf", state: machine}
+msg.attach.location: {text: "Ubicación", source: "d219c6", state: machine}
+msg.attach.contact: {text: "Contacto", source: "b37456", state: machine}
+msg.attach.stickers: {text: "Stickers", source: "9dca59", state: machine}
+msg.attach.disappearing: {text: "Temporales", source: "53ab0f", state: machine}
+msg.poll.question: {text: "Pregunta", source: "002ff5", state: machine}
+msg.poll.option: {text: "Opción {$n}", source: "3e2347", state: machine}
+msg.poll.add_option: {text: "Añadir opción", source: "a20144", state: machine}
+msg.poll.multiple: {text: "Varias respuestas", source: "3d47a2", state: machine}
+msg.poll.send: {text: "Enviar encuesta", source: "63c3ee", state: machine}
+msg.sticker_search: {text: "Sticker, GIF o emoji", source: "371e5c", state: machine}
+msg.current_location: {text: "Ubicación actual", source: "75ea6a", state: machine}
+msg.share_live: {text: "Compartir en tiempo real", source: "824abf", state: machine}
+msg.minutes15: {text: "15 minutos", source: "899761", state: machine}
+msg.hour1: {text: "1 hora", source: "f030c3", state: machine}
+msg.members: {text: ".input {$n :integer}\n.match $n\none {{{$n} miembro}}\nmany {{{$n} de miembros}}\n* {{{$n} miembros}}", source: "3d0fe5", state: machine}
+msg.votes: {text: ".input {$n :integer}\n.match $n\none {{{$n} voto · {$text}}}\nmany {{{$n} de votos · {$text}}}\n* {{{$n} votos · {$text}}}", source: "65865d", state: machine}

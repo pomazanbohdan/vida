@@ -119,7 +119,7 @@ export function lookup(messages: [key: string, text: string, screens?: string[]]
 export function missing(screens: { screen: string; root: IrNode }[], done: string[], data: Set<string>): string[] {
   const out: string[] = [];
   for (const { screen, root } of screens) {
-    if (!done.includes(screen.split("-")[0] ?? "")) continue;
+    if (!done.includes(screen) && !done.includes(screen.split("-")[0] ?? "")) continue;
     const visit = (n: IrNode) => {
       // знаки без літер перекладати нічого
       if (n.text && "raw" in n.text && /\p{L}/u.test(n.text.raw) && !data.has(n.text.raw)) out.push(`${screen}: «${n.text.raw}»`);
