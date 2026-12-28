@@ -126,7 +126,7 @@ routes:
   SET-36: {"Отримати копію або видалити":"DATA-01"}
   APP-18: {"apps.example.org":"confirm:Прибрати джерело apps.example.org? Встановлені з нього застосунки лишаться без оновлень.|Прибрати|done:Джерело прибрано>APP-07","tools.example.net":"confirm:Прибрати джерело tools.example.net? Встановлені з нього застосунки лишаться без оновлень.|Прибрати|done:Джерело прибрано>APP-07"}
   CALL-23: {"phone-off":"back","mic":"CALL-03","video":"CALL-04"}
-  CALL-22: {"monitor":"toast:Екран уже показує Андрій","phone-off":"CALL-10","message-circle":"MSG-01","mic":"toast:Мікрофон вимкнено","video":"toast:Камеру вимкнено","volume-2":"toast:Звук на динамік","users":"SPC-03"}
+  CALL-22: {"monitor":"toast:Екран уже показує Андрій","phone-off":"done:Ви вийшли з дзвінка>MSG-01","message-circle":"MSG-01","mic":"toast:Мікрофон вимкнено","video":"toast:Камеру вимкнено","volume-2":"toast:Звук на динамік","users":"SPC-03"}
   MSG-44: {"Про розмову":"INF-02","paperclip":"MSG-11","phone":"CALL-08","video":"CALL-08","Макет запрошення · У роботі":"TASK-09","print.xlsx · 48 КБ":"FILE-06","Закріплено: макети до пʼятниці":"MSG-17","mic":"MSG-08","Стан доставки":"MSG-53"}
   MSG-43: {"Відкрити налаштування":"toast:Відкриються налаштування телефона"}
   MSG-42: {"Зупинити поширення":"done:Поширення зупинено>MSG-50"}
@@ -637,7 +637,7 @@ routes:
   MSG-57: {"Зупинити поширення":"done:Поширення зупинено>MSG-02"}
   MSG-17: {"Відповісти":"back","Видалити для всіх":"back"}
   CALL-01: {"phone-off":"back","mic":"CALL-08","video":"CALL-08"}
-  CALL-08: {"phone-off":"CALL-10","message-circle":"MSG-01","users":"SPC-03","mic":"toast:Мікрофон вимкнено","video":"toast:Камеру вимкнено","volume-2":"toast:Звук на динамік","monitor":"CALL-09"}
+  CALL-08: {"phone-off":"done:Ви вийшли з дзвінка>MSG-01","message-circle":"MSG-01","users":"SPC-03","mic":"toast:Мікрофон вимкнено","video":"toast:Камеру вимкнено","volume-2":"toast:Звук на динамік","monitor":"CALL-09"}
   CALL-10: {"Передзвонити":"CALL-02","Написати повідомлення":"MSG-02"}
   NOTE-01: {"search":"NAV-08","План фестивалю":"NOTE-11","Бюджет":"NOTE-25","Тексти запрошення":"NOTE-26","Ретроспективи":"NOTE-06","Мої":"NOTE-45","Спільні":"toast:Відкриється папка «Спільні»","Фестиваль":"toast:Відкриється папка «Фестиваль»","•••":"NOTE-04","Список":"NOTE-13","Малюнок":"NOTE-14","Голос":"NOTE-15","Фото":"toast:Відкриється системний вибір фото","Нотатка":"NOTE-21","Купити на ярмарок":"NOTE-13","Ідеї для стендів":"NOTE-26","sliders-horizontal":"NOTE-07"}
   NOTE-11: {"at-sign":"MSG-10","share-2":"NOTE-31","ellipsis":"NOTE-16","Макет запрошення":"TASK-09","Обговорення":"NOTE-12","bold":"toast:Жирний","italic":"toast:Курсив","heading":"toast:Заголовок","list":"toast:Список","list-checks":"toast:Список задач","link":"toast:Вставити посилання","paperclip":"NOTE-49","Згадано в":"NOTE-42","Стан":"NOTE-53"}
@@ -796,7 +796,7 @@ routes:
   SET-11: {"Заблоковані":"SET-12","Дані та права":"SET-36"}
   CAL-23: {"Google":"CAL-22","Календар телефона":"CAL-22","Додати календар":"CAL-22","Імпортувати .ics":"toast:Виберіть файл .ics","Експортувати .ics":"toast:Файл календаря збережено"}
   CAL-22: {"Google":"done:Google підключено>CAL-23","Microsoft":"done:Microsoft підключено>CAL-23","Календар телефона":"done:Календар телефона підключено>CAL-23"}
-  CALL-09: {"monitor":"back","phone-off":"CALL-10","message-circle":"MSG-01","mic":"toast:Мікрофон вимкнено","video":"toast:Камеру вимкнено","volume-2":"toast:Звук на динамік","Зупинити показ":"back"}
+  CALL-09: {"monitor":"back","phone-off":"done:Ви вийшли з дзвінка>MSG-01","message-circle":"MSG-01","mic":"toast:Мікрофон вимкнено","video":"toast:Камеру вимкнено","volume-2":"toast:Звук на динамік","Зупинити показ":"back"}
   SET-10: {"Приватність":"SET-11","Папки чатів":"CHL-10","Заблоковані":"SET-12"}
   PRF-02: {"Олена Коваль":"PRF-03","Про себе":"PRF-04","Займенники":"PRF-04","Вимова імені":"toast:Утримуйте, щоб записати вимову","Дата народження":"PRF-04","Статус":"PRF-05","Як мене бачать":"PRF-06"}
   PRF-04: {"Зберегти":"done:Збережено"}
