@@ -2524,7 +2524,7 @@ spc.forever: {text: "永久", source: "250248", state: machine}
 spc.until_removed: {text: "直到解除", source: "278a58", state: machine}
 spc.restrict: {text: "限制", source: "a66b50", state: machine}
 spc.changes_not_sent_yet: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 项更改尚未发送}}", source: "caaf23", state: machine}
-spc.leave_would_lose_changes: {text: "如果现在退出，这些更改将丢失。请等待网络恢复，或先保存副本。", source: "73c631", state: machine}
+spc.leave_would_lose_changes: {text: "如果现在退出，未保存的内容将丢失。请等待网络恢复，或先保存副本。", source: "ff3ecf", state: machine}
 spc.leave_and_lose_changes: {text: "退出并丢失更改", source: "167790", state: machine}
 spc.wait_for_sending: {text: "等待发送", source: "bbb2b4", state: machine}
 spc.neutral_1: {text: "起初为私有。你拥有全部权限。", source: "1f29c4", state: machine}
@@ -2539,7 +2539,7 @@ spc.neutral_9: {text: "邀请 · {$text}", source: "da5f40", state: machine}
 spc.neutral_10: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 位成员 · 你已加入}}", source: "5b89a2", state: machine}
 spc.neutral_11: {text: "你的访问权限为普通级别", source: "fb31d8", state: machine}
 spc.neutral_12: {text: "空间已删除。其数据不再可用。", source: "7355a0", state: machine}
-spc.neutral_13: {text: "此空间仅通过 relay.vida.example 交换数据。服务器管理方可看到 IP 地址、时间和流量，但看不到内容。", source: "c00b60", state: machine}
+spc.neutral_13: {text: "此空间仅通过 {$text} 交换数据。服务器管理方可看到 IP 地址、时间和流量，但看不到内容。", source: "2c4729", state: machine}
 spc.neutral_14: {text: "手机 · {$text}", source: "074dee", state: machine}
 spc.neutral_15: {text: "将某人移出空间后，其设备会从列表中消失。", source: "f4e9d7", state: machine}
 spc.neutral_16: {text: "有访问权限的设备", source: "303719", state: machine}
@@ -2547,7 +2547,7 @@ spc.neutral_17: {text: ".input {$n :integer}\n.match $n\n* {{手机 · {$text} �
 spc.neutral_18: {text: "未命名账户 · {$text}", source: "f03156", state: machine}
 spc.neutral_19: {text: "消息已删除 · {$text}", source: "777da3", state: machine}
 spc.neutral_20: {text: "加入申请已通过 · {$text}", source: "e51a16", state: machine}
-spc.neutral_21: {text: "已封禁 promo_ua · {$text}", source: "970cda", state: machine}
+spc.neutral_21: {text: "已封禁“{$name}” · {$text}", source: "539085", state: machine}
 spc.neutral_22: {text: "移除“{$name}”", source: "2a579e", state: machine}
 spc.neutral_23: {text: "已知晓此事的设备不会再向“{$name}”发送新数据。所有者确认后最终生效。", source: "c9bb4f", state: machine}
 spc.neutral_24: {text: "仅限所选范围，无完整权限", source: "9d8ae5", state: machine}
@@ -2652,7 +2652,7 @@ task.overdue_upper: {text: "已逾期", source: "12070c", state: machine}
 task.yesterday_list: {text: "昨天 · {$text}", source: "4bcab4", state: machine}
 task.time_with_meta: {text: "{$time} · {$text}", source: "b14a67", state: machine}
 task.list_progress_1_of_3: {text: "{$text} · 1/3", source: "f7a105", state: machine}
-task.daily_list: {text: "每天 · {$text}", source: "d5adfa", state: machine}
+task.daily_list: {text: "每天 · 连续 {$n}", source: "f524a4", state: machine}
 task.no_date: {text: "无日期", source: "acb627", state: machine}
 task.tomorrow_upper: {text: "明天", source: "f08fae", state: machine}
 task.list_team: {text: "{$text} · 团队“{$name}”", source: "3c66b3", state: machine}
@@ -2836,7 +2836,7 @@ task.duration_1h40: {text: "1 小时 40 分钟", source: "88b545", state: machin
 task.may_30: {text: "5月30日", source: "f66be3", state: machine}
 task.delete_entry: {text: "删除记录", source: "ccaf75", state: machine}
 task.your_answer: {text: "你的回答", source: "3ae5ff", state: machine}
-task.answer_visible_editable: {text: "项目成员可以看到回答，也可以修改。", source: "ec6369", state: machine}
+task.answer_visible_editable: {text: "项目成员可以看到回答。你可以修改它。", source: "ec6369", state: machine}
 task.fridays: {text: "每周五", source: "ef372b", state: machine}
 task.may_24: {text: "5月24日", source: "b3b1e9", state: machine}
 task.not_answered_yet: {text: "尚未回复：{$text}。", source: "7b04dd", state: machine}
@@ -2886,3 +2886,8 @@ task.neutral_1: {text: "负责人", source: "049e3c", state: machine}
 task.neutral_2: {text: "负责人 · 所有者", source: "836814", state: machine}
 task.neutral_3: {text: "依赖于：“{$name}”", source: "caa08d", state: machine}
 task.neutral_4: {text: "“海报印刷”已依赖“{$name}”：无法建立反向依赖。", source: "a17ce5", state: machine}
+task.goal_label: {text: "目标", source: "9fe00a", state: machine}
+spc.kind_task_board: {text: "任务看板", source: "b91b91", state: machine}
+spc.kind_events: {text: "活动", source: "c5497b", state: machine}
+task.folder_active_named: {text: "“进行中”文件夹", source: "6f2f11", state: machine}
+task.daily_in_list: {text: "每天 · {$text}", source: "d5adfa", state: machine}

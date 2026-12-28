@@ -2461,13 +2461,13 @@ spc.access_scope: {text: "Alcance del acceso", source: "e0dfba", state: machine}
 spc.admin_scope_whole_space: {text: "La administración solo actúa sobre todo el espacio.", source: "bc7e32", state: machine}
 spc.role_manager: {text: "Gerente", source: "babe30", state: machine}
 spc.role_in_invitation: {text: "Rol en la invitación", source: "49a2a7", state: machine}
-spc.manager_role_desc: {text: "Personas, roles, aplicaciones; no gestiona la propiedad", source: "cc99ac", state: machine}
+spc.manager_role_desc: {text: "Personas, roles, aplicaciones; no gestiona a quienes tienen la propiedad", source: "cc99ac", state: machine}
 spc.manager_role_desc2: {text: "Proyectos, procesos, moderación; sin roles", source: "588d74", state: machine}
 spc.member_role_desc: {text: "Crea y edita lo propio, escribe en chats", source: "090dd5", state: machine}
 spc.commenter_role_desc: {text: "Lee, comenta, reacciona y escribe en chats", source: "e453d5", state: machine}
 spc.viewer_role_desc: {text: "Solo lee", source: "d75786", state: machine}
 spc.admin_can: {text: "Gestionar las personas, los roles y las aplicaciones del espacio", source: "93faed", state: machine}
-spc.admin_cannot: {text: "Quitar o rebajar los permisos de propiedad", source: "fbc0cd", state: machine}
+spc.admin_cannot: {text: "Quitar o degradar a quienes tienen la propiedad", source: "fbc0cd", state: machine}
 spc.manager_can: {text: "Gestionar proyectos, procesos y moderación", source: "f8ec4f", state: machine}
 spc.manager_cannot: {text: "Gestionar la seguridad del espacio y los roles", source: "21c125", state: machine}
 spc.commenter_can: {text: "Leer, comentar, reaccionar y escribir en los chats disponibles", source: "cd0731", state: machine}
@@ -2524,7 +2524,7 @@ spc.forever: {text: "Para siempre", source: "250248", state: machine}
 spc.until_removed: {text: "Hasta que se retire", source: "278a58", state: machine}
 spc.restrict: {text: "Restringir", source: "a66b50", state: machine}
 spc.changes_not_sent_yet: {text: ".input {$n :integer}\n.match $n\none {{{$n} cambio aún no se envió}}\nmany {{{$n} cambios aún no se enviaron}}\n* {{{$n} cambios aún no se enviaron}}", source: "caaf23", state: machine}
-spc.leave_would_lose_changes: {text: "Si sales ahora, se perderán. Espera la red o guarda una copia primero.", source: "73c631", state: machine}
+spc.leave_would_lose_changes: {text: "Si sales ahora, se perderá lo no guardado. Espera la red o guarda una copia primero.", source: "ff3ecf", state: machine}
 spc.leave_and_lose_changes: {text: "Salir y perder los cambios", source: "167790", state: machine}
 spc.wait_for_sending: {text: "Esperar el envío", source: "bbb2b4", state: machine}
 spc.neutral_1: {text: "Privado al principio. Tienes todos los permisos.", source: "1f29c4", state: machine}
@@ -2539,7 +2539,7 @@ spc.neutral_9: {text: "Invitación · {$text}", source: "da5f40", state: machine
 spc.neutral_10: {text: ".input {$n :integer}\n.match $n\none {{{$n} miembro · te uniste}}\nmany {{{$n} miembros · te uniste}}\n* {{{$n} miembros · te uniste}}", source: "5b89a2", state: machine}
 spc.neutral_11: {text: "Tienes acceso estándar", source: "fb31d8", state: machine}
 spc.neutral_12: {text: "El espacio se eliminó. Sus datos ya no están disponibles.", source: "7355a0", state: machine}
-spc.neutral_13: {text: "Este espacio intercambia datos solo a través de relay.vida.example. La administración del servidor ve la dirección IP, la hora y el volumen, pero no el contenido.", source: "c00b60", state: machine}
+spc.neutral_13: {text: "Este espacio intercambia datos solo a través de {$text}. La administración del servidor ve la dirección IP, la hora y el volumen, pero no el contenido.", source: "2c4729", state: machine}
 spc.neutral_14: {text: "Teléfono · {$text}", source: "074dee", state: machine}
 spc.neutral_15: {text: "Cuando se quita a una persona del espacio, sus dispositivos desaparecen de la lista.", source: "f4e9d7", state: machine}
 spc.neutral_16: {text: "Dispositivo con acceso", source: "303719", state: machine}
@@ -2547,7 +2547,7 @@ spc.neutral_17: {text: ".input {$n :integer}\n.match $n\none {{Teléfono · {$te
 spc.neutral_18: {text: "Cuenta sin nombre · {$text}", source: "f03156", state: machine}
 spc.neutral_19: {text: "Mensaje eliminado · {$text}", source: "777da3", state: machine}
 spc.neutral_20: {text: "Solicitud de ingreso aceptada · {$text}", source: "e51a16", state: machine}
-spc.neutral_21: {text: "Bloqueo de promo_ua · {$text}", source: "970cda", state: machine}
+spc.neutral_21: {text: "Bloqueo de «{$name}» · {$text}", source: "539085", state: machine}
 spc.neutral_22: {text: "Quitar a «{$name}»", source: "2a579e", state: machine}
 spc.neutral_23: {text: "Los dispositivos que ya lo saben no envían datos nuevos a «{$name}». Será definitivo cuando lo confirme quien tiene la propiedad.", source: "c9bb4f", state: machine}
 spc.neutral_24: {text: "Solo el alcance elegido, sin todos los permisos", source: "9d8ae5", state: machine}
@@ -2652,7 +2652,7 @@ task.overdue_upper: {text: "VENCIDAS", source: "12070c", state: machine}
 task.yesterday_list: {text: "Ayer · {$text}", source: "4bcab4", state: machine}
 task.time_with_meta: {text: "{$time} · {$text}", source: "b14a67", state: machine}
 task.list_progress_1_of_3: {text: "{$text} · 1 de 3", source: "f7a105", state: machine}
-task.daily_list: {text: "Diario · {$text}", source: "d5adfa", state: machine}
+task.daily_list: {text: "Diario · racha {$n}", source: "f524a4", state: machine}
 task.no_date: {text: "Sin fecha", source: "acb627", state: machine}
 task.tomorrow_upper: {text: "MAÑANA", source: "f08fae", state: machine}
 task.list_team: {text: "{$text} · Equipo «{$name}»", source: "3c66b3", state: machine}
@@ -2883,6 +2883,11 @@ task.dependency_not_added: {text: "Dependencia no añadida", source: "50a5cd", s
 task.two_time_entries: {text: "Dos registros de tiempo", source: "bb7714", state: machine}
 task.two_timers_explainer: {text: "Mientras los dispositivos estaban sin conexión, el temporizador se inició dos veces. El más antiguo se detuvo cuando empezó el más nuevo. Ambos registros se guardaron.", source: "130be3", state: machine}
 task.neutral_1: {text: "Persona responsable", source: "049e3c", state: machine}
-task.neutral_2: {text: "Persona responsable · Propiedad", source: "836814", state: machine}
+task.neutral_2: {text: "Persona responsable · Rol de propietario", source: "836814", state: machine}
 task.neutral_3: {text: "Depende de: «{$name}»", source: "caa08d", state: machine}
 task.neutral_4: {text: "«Impresión de carteles» ya depende de «{$name}»: no es posible la dependencia inversa.", source: "a17ce5", state: machine}
+task.goal_label: {text: "Meta", source: "9fe00a", state: machine}
+spc.kind_task_board: {text: "Tablero de tareas", source: "b91b91", state: machine}
+spc.kind_events: {text: "Eventos", source: "c5497b", state: machine}
+task.folder_active_named: {text: "Carpeta «Activos»", source: "6f2f11", state: machine}
+task.daily_in_list: {text: "Diario · {$text}", source: "d5adfa", state: machine}

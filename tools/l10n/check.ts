@@ -14,11 +14,11 @@ export function parse(text: string): { args: string[]; variants: string[] } {
     return { args: [...args].sort(), variants: [] };
   }
   // новий рядок усередині варіанта — частина тексту
-  const lines = text.split(/\n(?=\.match |(?:zero|one|two|few|many|\*) \{\{)/);
+  const lines = text.split(/\n(?=\.match |\S+ \{\{)/);
   const input = /^\.input \{\$([\w-]+) :(integer|string)\}$/.exec(lines[0] ?? "");
   if (!input || lines[1] !== `.match $${input[1]}`) throw new Error("очікується .input і .match того самого аргументу");
   const variants = lines.slice(2).map((l) => {
-    const m = /^(\S+) \{\{[\s\S]*\}\}$/.exec(l);
+    const m = /^(zero|one|two|few|many|\*) \{\{(?:(?!\}\})[\s\S])*(?:\{\$[\w-]+\})?\}\}$/.exec(l);
     if (!m) throw new Error(`зламаний варіант «${l}»`);
     return m[1] ?? "";
   });

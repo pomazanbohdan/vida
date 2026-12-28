@@ -2461,13 +2461,13 @@ spc.access_scope: {text: "Zugriffsumfang", source: "e0dfba", state: machine}
 spc.admin_scope_whole_space: {text: "Die Administration wirkt nur auf den gesamten Bereich.", source: "bc7e32", state: machine}
 spc.role_manager: {text: "Manager", source: "babe30", state: machine}
 spc.role_in_invitation: {text: "Rolle in der Einladung", source: "49a2a7", state: machine}
-spc.manager_role_desc: {text: "Personen, Rollen, Apps; nicht die Inhaberschaft", source: "cc99ac", state: machine}
+spc.manager_role_desc: {text: "Personen, Rollen, Apps; verwaltet keine Personen mit Inhaberrechten", source: "cc99ac", state: machine}
 spc.manager_role_desc2: {text: "Projekte, Prozesse, Moderation; keine Rollen", source: "588d74", state: machine}
 spc.member_role_desc: {text: "Erstellt und ändert Eigenes, schreibt in Chats", source: "090dd5", state: machine}
 spc.commenter_role_desc: {text: "Liest, kommentiert, reagiert, schreibt in Chats", source: "e453d5", state: machine}
 spc.viewer_role_desc: {text: "Liest nur", source: "d75786", state: machine}
 spc.admin_can: {text: "Personen, Rollen und Apps des Bereichs verwalten", source: "93faed", state: machine}
-spc.admin_cannot: {text: "Eigentümerrechte entziehen oder herabsetzen", source: "fbc0cd", state: machine}
+spc.admin_cannot: {text: "Personen mit Inhaberrechten entfernen oder herabstufen", source: "fbc0cd", state: machine}
 spc.manager_can: {text: "Projekte, Prozesse und Moderation verwalten", source: "f8ec4f", state: machine}
 spc.manager_cannot: {text: "Sicherheit des Bereichs und Rollen verwalten", source: "21c125", state: machine}
 spc.commenter_can: {text: "In verfügbaren Chats lesen, kommentieren, reagieren und schreiben", source: "cd0731", state: machine}
@@ -2524,7 +2524,7 @@ spc.forever: {text: "Für immer", source: "250248", state: machine}
 spc.until_removed: {text: "Bis zur Aufhebung", source: "278a58", state: machine}
 spc.restrict: {text: "Einschränken", source: "a66b50", state: machine}
 spc.changes_not_sent_yet: {text: ".input {$n :integer}\n.match $n\none {{{$n} Änderung ist noch nicht gesendet}}\n* {{{$n} Änderungen sind noch nicht gesendet}}", source: "caaf23", state: machine}
-spc.leave_would_lose_changes: {text: "Wenn du jetzt gehst, gehen sie verloren. Warte auf das Netzwerk oder speichere zuerst eine Kopie.", source: "73c631", state: machine}
+spc.leave_would_lose_changes: {text: "Wenn du jetzt gehst, geht Ungespeichertes verloren. Warte auf das Netzwerk oder speichere zuerst eine Kopie.", source: "ff3ecf", state: machine}
 spc.leave_and_lose_changes: {text: "Verlassen und Änderungen verlieren", source: "167790", state: machine}
 spc.wait_for_sending: {text: "Auf das Senden warten", source: "bbb2b4", state: machine}
 spc.neutral_1: {text: "Zunächst privat. Du hast alle Rechte.", source: "1f29c4", state: machine}
@@ -2539,7 +2539,7 @@ spc.neutral_9: {text: "Einladung · {$text}", source: "da5f40", state: machine}
 spc.neutral_10: {text: ".input {$n :integer}\n.match $n\none {{{$n} Mitglied · du bist dabei}}\n* {{{$n} Mitglieder · du bist dabei}}", source: "5b89a2", state: machine}
 spc.neutral_11: {text: "Du hast normalen Zugriff", source: "fb31d8", state: machine}
 spc.neutral_12: {text: "Der Bereich wurde gelöscht. Seine Daten sind nicht mehr verfügbar.", source: "7355a0", state: machine}
-spc.neutral_13: {text: "Dieser Bereich tauscht Daten nur über relay.vida.example aus. Die Serververwaltung sieht IP-Adresse, Zeit und Datenmenge, aber nicht den Inhalt.", source: "c00b60", state: machine}
+spc.neutral_13: {text: "Dieser Bereich tauscht Daten nur über {$text} aus. Die Serververwaltung sieht IP-Adresse, Zeit und Datenmenge, aber nicht den Inhalt.", source: "2c4729", state: machine}
 spc.neutral_14: {text: "Telefon · {$text}", source: "074dee", state: machine}
 spc.neutral_15: {text: "Wird eine Person aus dem Bereich entfernt, verschwinden ihre Geräte aus der Liste.", source: "f4e9d7", state: machine}
 spc.neutral_16: {text: "Gerät mit Zugriff", source: "303719", state: machine}
@@ -2547,7 +2547,7 @@ spc.neutral_17: {text: ".input {$n :integer}\n.match $n\none {{Telefon · {$text
 spc.neutral_18: {text: "Konto ohne Namen · {$text}", source: "f03156", state: machine}
 spc.neutral_19: {text: "Nachricht gelöscht · {$text}", source: "777da3", state: machine}
 spc.neutral_20: {text: "Beitrittsanfrage angenommen · {$text}", source: "e51a16", state: machine}
-spc.neutral_21: {text: "promo_ua blockiert · {$text}", source: "970cda", state: machine}
+spc.neutral_21: {text: "„{$name}“ blockiert · {$text}", source: "539085", state: machine}
 spc.neutral_22: {text: "„{$name}“ entfernen", source: "2a579e", state: machine}
 spc.neutral_23: {text: "Geräte, die bereits davon wissen, senden keine neuen Daten an „{$name}“. Endgültig wird es nach der Bestätigung durch die Eigentumsseite.", source: "c9bb4f", state: machine}
 spc.neutral_24: {text: "Nur der gewählte Umfang, ohne volle Rechte", source: "9d8ae5", state: machine}
@@ -2652,7 +2652,7 @@ task.overdue_upper: {text: "ÜBERFÄLLIG", source: "12070c", state: machine}
 task.yesterday_list: {text: "Gestern · {$text}", source: "4bcab4", state: machine}
 task.time_with_meta: {text: "{$time} · {$text}", source: "b14a67", state: machine}
 task.list_progress_1_of_3: {text: "{$text} · 1 von 3", source: "f7a105", state: machine}
-task.daily_list: {text: "Täglich · {$text}", source: "d5adfa", state: machine}
+task.daily_list: {text: "Täglich · Serie {$n}", source: "f524a4", state: machine}
 task.no_date: {text: "Kein Datum", source: "acb627", state: machine}
 task.tomorrow_upper: {text: "MORGEN", source: "f08fae", state: machine}
 task.list_team: {text: "{$text} · Team „{$name}“", source: "3c66b3", state: machine}
@@ -2883,6 +2883,11 @@ task.dependency_not_added: {text: "Abhängigkeit nicht hinzugefügt", source: "5
 task.two_time_entries: {text: "Zwei Zeiteinträge", source: "bb7714", state: machine}
 task.two_timers_explainer: {text: "Während die Geräte offline waren, wurde der Timer zweimal gestartet. Der ältere wurde gestoppt, als der neuere startete. Beide Einträge wurden gespeichert.", source: "130be3", state: machine}
 task.neutral_1: {text: "Zuständige Person", source: "049e3c", state: machine}
-task.neutral_2: {text: "Zuständige Person · Eigentum", source: "836814", state: machine}
+task.neutral_2: {text: "Zuständige Person · Eigentümerrolle", source: "836814", state: machine}
 task.neutral_3: {text: "Abhängig von: „{$name}“", source: "caa08d", state: machine}
 task.neutral_4: {text: "„Plakatdruck“ hängt bereits von „{$name}“ ab: Eine umgekehrte Abhängigkeit ist nicht möglich.", source: "a17ce5", state: machine}
+task.goal_label: {text: "Ziel", source: "9fe00a", state: machine}
+spc.kind_task_board: {text: "Aufgabenboard", source: "b91b91", state: machine}
+spc.kind_events: {text: "Termine", source: "c5497b", state: machine}
+task.folder_active_named: {text: "Ordner „Aktiv“", source: "6f2f11", state: machine}
+task.daily_in_list: {text: "Täglich · {$text}", source: "d5adfa", state: machine}

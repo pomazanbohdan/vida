@@ -2247,7 +2247,7 @@ spc.space_invitation: {text: "دعوة إلى المساحة", source: "80b177",
 spc.paste_invitation: {text: "لصق الدعوة", source: "2b4677", state: machine}
 spc.joining_named: {text: "جارٍ انضمام «{$name}».", source: "6d5fb9", state: machine}
 spc.invited_by: {text: "دعوة من {$text}", source: "16805f", state: machine}
-spc.joining_as: {text: "ستنضم بصفة", source: "f9c6d2", state: machine}
+spc.joining_as: {text: "صفة الانضمام", source: "f9c6d2", state: machine}
 spc.member_whole_space: {text: "عضو · المساحة كاملة", source: "ff2333", state: machine}
 spc.you_can_do: {text: "بإمكانك", source: "268916", state: machine}
 spc.member_can_write_tasks: {text: "الكتابة في الدردشات المتاحة وإدارة المهام الخاصة", source: "aa440a", state: machine}
@@ -2344,7 +2344,7 @@ spc.space_data_copies: {text: "نسخ بيانات المساحة", source: "1ed
 spc.members_copy_to_own_storage: {text: "ينسخ الأعضاء إلى مساحاتهم الخاصة", source: "647011", state: machine}
 spc.space_data_not_in_copies: {text: "بيانات المساحة غير مضمنة في النسخ", source: "b9300c", state: machine}
 spc.community_public_meta: {text: "عام · {$n} · {$text}", source: "d3cf9d", state: machine}
-spc.new_topics_count: {text: ".input {$n :integer}\n.match $n\nzero {{لا جديد · مواضيع}}\none {{جديد واحد · مواضيع}}\ntwo {{جديدان · مواضيع}}\nfew {{{$n} جدد · مواضيع}}\nmany {{{$n} جديدًا · مواضيع}}\n* {{{$n} جديد · مواضيع}}", source: "0bdd60", state: machine}
+spc.new_topics_count: {text: ".input {$n :integer}\n.match $n\nzero {{لا جديد · مواضيع}}\none {{جديد واحد · مواضيع}}\ntwo {{جديدان · مواضيع}}\nfew {{{$n} جديدة · مواضيع}}\nmany {{{$n} جديدًا · مواضيع}}\n* {{{$n} جديد · مواضيع}}", source: "0bdd60", state: machine}
 spc.voice_inside_count: {text: "صوت · {$n} بالداخل", source: "aba825", state: machine}
 spc.access_open: {text: "مفتوح", source: "cf9b77", state: machine}
 spc.for_members: {text: "للأعضاء", source: "d02009", state: machine}
@@ -2524,7 +2524,7 @@ spc.forever: {text: "إلى الأبد", source: "250248", state: machine}
 spc.until_removed: {text: "حتى الإزالة", source: "278a58", state: machine}
 spc.restrict: {text: "تقييد", source: "a66b50", state: machine}
 spc.changes_not_sent_yet: {text: ".input {$n :integer}\n.match $n\nzero {{لم يُرسَل {$n} تغيير بعد}}\none {{لم يُرسَل تغيير واحد بعد}}\ntwo {{لم يُرسَل تغييران بعد}}\nfew {{لم تُرسَل {$n} تغييرات بعد}}\nmany {{لم يُرسَل {$n} تغييرًا بعد}}\n* {{لم يُرسَل {$n} تغيير بعد}}", source: "caaf23", state: machine}
-spc.leave_would_lose_changes: {text: "الخروج الآن يؤدي إلى فقدانها. يلزم انتظار الشبكة أو حفظ نسخة أولًا.", source: "73c631", state: machine}
+spc.leave_would_lose_changes: {text: "الخروج الآن يؤدي إلى فقدان غير المحفوظ. يلزم انتظار الشبكة أو حفظ نسخة أولًا.", source: "ff3ecf", state: machine}
 spc.leave_and_lose_changes: {text: "الخروج وفقدان التغييرات", source: "167790", state: machine}
 spc.wait_for_sending: {text: "انتظار الإرسال", source: "bbb2b4", state: machine}
 spc.neutral_1: {text: "خاصة في البداية. لديك كامل الصلاحيات.", source: "1f29c4", state: machine}
@@ -2532,14 +2532,14 @@ spc.neutral_2: {text: "لا أحد غيرك لديه كامل الصلاحيات
 spc.neutral_3: {text: "نقل الملكية", source: "a6819e", state: machine}
 spc.neutral_4: {text: "مغادرة «{$name}»؟", source: "284101", state: machine}
 spc.neutral_5: {text: "هذه مساحتك", source: "56466f", state: machine}
-spc.neutral_6: {text: "ستحصل على صلاحيات الإدارة", source: "91180d", state: machine}
-spc.neutral_7: {text: "ستنتقل إليه حقوق الملكية", source: "6824be", state: machine}
+spc.neutral_6: {text: "صلاحيات الإدارة ستُمنح لك", source: "91180d", state: machine}
+spc.neutral_7: {text: "انتقال حقوق الملكية", source: "6824be", state: machine}
 spc.neutral_8: {text: "منح حقوق الملكية", source: "d2a31b", state: machine}
 spc.neutral_9: {text: "دعوة · {$text}", source: "da5f40", state: machine}
 spc.neutral_10: {text: ".input {$n :integer}\n.match $n\nzero {{الأعضاء: {$n} · تم انضمامك}}\none {{الأعضاء: {$n} · تم انضمامك}}\ntwo {{الأعضاء: {$n} · تم انضمامك}}\nfew {{الأعضاء: {$n} · تم انضمامك}}\nmany {{الأعضاء: {$n} · تم انضمامك}}\n* {{الأعضاء: {$n} · تم انضمامك}}", source: "5b89a2", state: machine}
 spc.neutral_11: {text: "صلاحيتك عادية", source: "fb31d8", state: machine}
 spc.neutral_12: {text: "حُذفت المساحة. لم تعد بياناتها متاحة.", source: "7355a0", state: machine}
-spc.neutral_13: {text: "تتبادل هذه المساحة البيانات عبر relay.vida.example فقط. ترى إدارة الخادم عنوان IP والوقت والحجم، دون المحتوى.", source: "c00b60", state: machine}
+spc.neutral_13: {text: "تتبادل هذه المساحة البيانات عبر {$text} فقط. ترى إدارة الخادم عنوان IP والوقت والحجم، دون المحتوى.", source: "2c4729", state: machine}
 spc.neutral_14: {text: "هاتف · {$text}", source: "074dee", state: machine}
 spc.neutral_15: {text: "عند إزالة شخص من المساحة تختفي أجهزته من القائمة.", source: "f4e9d7", state: machine}
 spc.neutral_16: {text: "جهاز لديه صلاحية وصول", source: "303719", state: machine}
@@ -2547,7 +2547,7 @@ spc.neutral_17: {text: ".input {$n :integer}\n.match $n\nzero {{هاتف · {$te
 spc.neutral_18: {text: "حساب بلا اسم · {$text}", source: "f03156", state: machine}
 spc.neutral_19: {text: "حذف رسالة · {$text}", source: "777da3", state: machine}
 spc.neutral_20: {text: "قبول طلب الانضمام · {$text}", source: "e51a16", state: machine}
-spc.neutral_21: {text: "حظر promo_ua · {$text}", source: "970cda", state: machine}
+spc.neutral_21: {text: "حظر «{$name}» · {$text}", source: "539085", state: machine}
 spc.neutral_22: {text: "إزالة «{$name}»", source: "2a579e", state: machine}
 spc.neutral_23: {text: "الأجهزة التي علمت بذلك لا ترسل بيانات جديدة إلى «{$name}». يصبح نهائيًا بعد تأكيد المالك.", source: "c9bb4f", state: machine}
 spc.neutral_24: {text: "النطاق المحدد فقط، دون كامل الصلاحيات", source: "9d8ae5", state: machine}
@@ -2652,7 +2652,7 @@ task.overdue_upper: {text: "المتأخرة", source: "12070c", state: machine}
 task.yesterday_list: {text: "أمس · {$text}", source: "4bcab4", state: machine}
 task.time_with_meta: {text: "{$time} · {$text}", source: "b14a67", state: machine}
 task.list_progress_1_of_3: {text: "{$text} · 1 من 3", source: "f7a105", state: machine}
-task.daily_list: {text: "يوميًا · {$text}", source: "d5adfa", state: machine}
+task.daily_list: {text: "يوميًا · السلسلة {$n}", source: "f524a4", state: machine}
 task.no_date: {text: "بلا تاريخ", source: "acb627", state: machine}
 task.tomorrow_upper: {text: "غدًا", source: "f08fae", state: machine}
 task.list_team: {text: "{$text} · فريق «{$name}»", source: "3c66b3", state: machine}
@@ -2883,6 +2883,11 @@ task.dependency_not_added: {text: "لم تُضف التبعية", source: "50a5c
 task.two_time_entries: {text: "سجلان للوقت", source: "bb7714", state: machine}
 task.two_timers_explainer: {text: "أثناء عدم اتصال الأجهزة، شُغّل المؤقت مرتين. أُوقف الأقدم عند بدء الأحدث. حُفظ السجلان.", source: "130be3", state: machine}
 task.neutral_1: {text: "الجهة المسؤولة", source: "049e3c", state: machine}
-task.neutral_2: {text: "الجهة المسؤولة · الملكية", source: "836814", state: machine}
+task.neutral_2: {text: "الجهة المسؤولة · دور المالك", source: "836814", state: machine}
 task.neutral_3: {text: "يعتمد على: «{$name}»", source: "caa08d", state: machine}
 task.neutral_4: {text: "«طباعة الملصقات» تعتمد بالفعل على «{$name}»: لا يمكن إنشاء اعتماد عكسي.", source: "a17ce5", state: machine}
+task.goal_label: {text: "الهدف", source: "9fe00a", state: machine}
+spc.kind_task_board: {text: "لوحة المهام", source: "b91b91", state: machine}
+spc.kind_events: {text: "الأحداث", source: "c5497b", state: machine}
+task.folder_active_named: {text: "مجلد «النشطة»", source: "6f2f11", state: machine}
+task.daily_in_list: {text: "يوميًا · {$text}", source: "d5adfa", state: machine}

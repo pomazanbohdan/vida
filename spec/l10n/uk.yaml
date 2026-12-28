@@ -2524,7 +2524,7 @@ spc.forever: {text: "Назавжди", source: "250248", state: reviewed}
 spc.until_removed: {text: "Доки не знімете", source: "278a58", state: reviewed}
 spc.restrict: {text: "Обмежити", source: "a66b50", state: reviewed}
 spc.changes_not_sent_yet: {text: ".input {$n :integer}\n.match $n\none {{{$n} зміна ще не відправлена}}\nfew {{{$n} зміни ще не відправлені}}\nmany {{{$n} змін ще не відправлено}}\n* {{{$n} зміни ще не відправлені}}", source: "caaf23", state: reviewed}
-spc.leave_would_lose_changes: {text: "Якщо вийти зараз, вони пропадуть. Дочекайтеся мережі або спершу збережіть копію.", source: "73c631", state: reviewed}
+spc.leave_would_lose_changes: {text: "Якщо вийти зараз, незбережене пропаде. Дочекайтеся мережі або спершу збережіть копію.", source: "ff3ecf", state: reviewed}
 spc.leave_and_lose_changes: {text: "Вийти й втратити зміни", source: "167790", state: reviewed}
 spc.wait_for_sending: {text: "Дочекатися відправки", source: "bbb2b4", state: reviewed}
 spc.neutral_1: {text: "Спочатку приватний. Повні права у вас.", source: "1f29c4", state: reviewed}
@@ -2539,7 +2539,7 @@ spc.neutral_9: {text: "Запрошення · {$text}", source: "da5f40", state
 spc.neutral_10: {text: ".input {$n :integer}\n.match $n\none {{{$n} учасник · ви приєдналися}}\nfew {{{$n} учасники · ви приєдналися}}\nmany {{{$n} учасників · ви приєдналися}}\n* {{{$n} учасника · ви приєдналися}}", source: "5b89a2", state: reviewed}
 spc.neutral_11: {text: "Ваш доступ — звичайний", source: "fb31d8", state: reviewed}
 spc.neutral_12: {text: "Простір видалено. Його дані більше недоступні.", source: "7355a0", state: reviewed}
-spc.neutral_13: {text: "Цей простір обмінюється даними лише через relay.vida.example. Адміністрація сервера бачить IP-адресу, час і обсяг, але не вміст.", source: "c00b60", state: reviewed}
+spc.neutral_13: {text: "Цей простір обмінюється даними лише через {$text}. Адміністрація сервера бачить IP-адресу, час і обсяг, але не вміст.", source: "2c4729", state: reviewed}
 spc.neutral_14: {text: "Телефон · {$text}", source: "074dee", state: reviewed}
 spc.neutral_15: {text: "Коли людину прибирають із простору, її пристрої зникають зі списку.", source: "f4e9d7", state: reviewed}
 spc.neutral_16: {text: "Пристрій із доступом", source: "303719", state: reviewed}
@@ -2547,7 +2547,7 @@ spc.neutral_17: {text: ".input {$n :integer}\n.match $n\none {{Телефон ·
 spc.neutral_18: {text: "Акаунт без імені · {$text}", source: "f03156", state: reviewed}
 spc.neutral_19: {text: "Повідомлення видалено · {$text}", source: "777da3", state: reviewed}
 spc.neutral_20: {text: "Запит на вступ прийнято · {$text}", source: "e51a16", state: reviewed}
-spc.neutral_21: {text: "Заблоковано promo_ua · {$text}", source: "970cda", state: reviewed}
+spc.neutral_21: {text: "Заблоковано «{$name}» · {$text}", source: "539085", state: reviewed}
 spc.neutral_22: {text: "Видалити «{$name}»", source: "2a579e", state: reviewed}
 spc.neutral_23: {text: "Пристрої, які вже знають про це, не надсилають нові дані для «{$name}». Остаточно — після підтвердження власника.", source: "c9bb4f", state: reviewed}
 spc.neutral_24: {text: "Лише вибраний обсяг, без повних прав", source: "9d8ae5", state: reviewed}
@@ -2652,7 +2652,7 @@ task.overdue_upper: {text: "ПРОСТРОЧЕНІ", source: "12070c", state: re
 task.yesterday_list: {text: "Вчора · {$text}", source: "4bcab4", state: reviewed}
 task.time_with_meta: {text: "{$time} · {$text}", source: "b14a67", state: reviewed}
 task.list_progress_1_of_3: {text: "{$text} · 1 з 3", source: "f7a105", state: reviewed}
-task.daily_list: {text: "Щодня · {$text}", source: "d5adfa", state: reviewed}
+task.daily_list: {text: "Щодня · серія {$n}", source: "f524a4", state: reviewed}
 task.no_date: {text: "Без дати", source: "acb627", state: reviewed}
 task.tomorrow_upper: {text: "ЗАВТРА", source: "f08fae", state: reviewed}
 task.list_team: {text: "{$text} · Команда «{$name}»", source: "3c66b3", state: reviewed}
@@ -2886,3 +2886,8 @@ task.neutral_1: {text: "Відповідальна особа", source: "049e3c"
 task.neutral_2: {text: "Відповідальна особа · Власник", source: "836814", state: reviewed}
 task.neutral_3: {text: "Залежність: «{$name}»", source: "caa08d", state: reviewed}
 task.neutral_4: {text: "«Друк афіш» уже залежить від «{$name}»: зворотна залежність неможлива.", source: "a17ce5", state: reviewed}
+task.goal_label: {text: "Мета", source: "9fe00a", state: reviewed}
+spc.kind_task_board: {text: "Дошка задач", source: "b91b91", state: reviewed}
+spc.kind_events: {text: "Події", source: "c5497b", state: reviewed}
+task.folder_active_named: {text: "Папка «Активні»", source: "6f2f11", state: reviewed}
+task.daily_in_list: {text: "Щодня · {$text}", source: "d5adfa", state: reviewed}

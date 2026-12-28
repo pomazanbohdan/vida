@@ -4,6 +4,11 @@ import { catalogs, check, hash, parse } from "./check.ts";
 const en = { "a.b": { text: "Hi {$name}" } };
 const ok = { text: "Привіт, {$name}", source: hash("Hi {$name}") };
 
+test("зламаний варіант між справними не поглинається", () => {
+  const catalog = { k: { text: ".input {$n :integer}\n.match $n\none {{a}}\nbroken {{b}}\n* {{c}}" } };
+  expect(check({ en: catalog }, "en").join()).toContain("зламаний варіант");
+});
+
 test("каталоги репозиторію цілі", async () => {
   const { base, all } = await catalogs();
   expect(check(all, base)).toEqual([]);

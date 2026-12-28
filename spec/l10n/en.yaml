@@ -2524,7 +2524,7 @@ spc.forever: {text: "Forever"}
 spc.until_removed: {text: "Until removed"}
 spc.restrict: {text: "Restrict"}
 spc.changes_not_sent_yet: {text: ".input {$n :integer}\n.match $n\none {{{$n} change isn't sent yet}}\n* {{{$n} changes aren't sent yet}}"}
-spc.leave_would_lose_changes: {text: "If you leave now, they'll be lost. Wait for the network or save a copy first."}
+spc.leave_would_lose_changes: {text: "If you leave now, unsaved data will be lost. Wait for the network or save a copy first."}
 spc.leave_and_lose_changes: {text: "Leave and lose changes"}
 spc.wait_for_sending: {text: "Wait for sending"}
 spc.neutral_1: {text: "Private at first. You have full rights."}
@@ -2539,7 +2539,7 @@ spc.neutral_9: {text: "Invitation · {$text}", screens: [SPC]}
 spc.neutral_10: {text: ".input {$n :integer}\n.match $n\none {{{$n} member · you joined}}\n* {{{$n} members · you joined}}"}
 spc.neutral_11: {text: "You have standard access"}
 spc.neutral_12: {text: "The space was deleted. Its data is no longer available."}
-spc.neutral_13: {text: "This space exchanges data only through relay.vida.example. The server administration sees the IP address, time and volume, but not the content."}
+spc.neutral_13: {text: "This space exchanges data only through {$text}. The server administration sees the IP address, time and volume, but not the content.", screens: [SPC]}
 spc.neutral_14: {text: "Phone · {$text}", screens: [SPC]}
 spc.neutral_15: {text: "When someone is removed from the space, their devices disappear from the list."}
 spc.neutral_16: {text: "Device with access"}
@@ -2547,7 +2547,7 @@ spc.neutral_17: {text: ".input {$n :integer}\n.match $n\none {{Phone · {$text} 
 spc.neutral_18: {text: "Unnamed account · {$text}", screens: [SPC]}
 spc.neutral_19: {text: "Message deleted · {$text}", screens: [SPC]}
 spc.neutral_20: {text: "Join request approved · {$text}", screens: [SPC]}
-spc.neutral_21: {text: "Blocked promo_ua · {$text}", screens: [SPC]}
+spc.neutral_21: {text: "Blocked “{$name}” · {$text}", screens: [SPC]}
 spc.neutral_22: {text: "Remove “{$name}”"}
 spc.neutral_23: {text: "Devices that already know about this don't send new data to “{$name}”. It becomes final once the owner confirms."}
 spc.neutral_24: {text: "Only the selected scope, without full rights"}
@@ -2652,7 +2652,7 @@ task.overdue_upper: {text: "OVERDUE"}
 task.yesterday_list: {text: "Yesterday · {$text}", screens: [TASK]}
 task.time_with_meta: {text: "{$time} · {$text}", screens: [TASK]}
 task.list_progress_1_of_3: {text: "{$text} · 1 of 3", screens: [TASK]}
-task.daily_list: {text: "Daily · {$text}", screens: [TASK]}
+task.daily_list: {text: "Daily · streak {$n}"}
 task.no_date: {text: "No date"}
 task.tomorrow_upper: {text: "TOMORROW"}
 task.list_team: {text: "{$text} · Team “{$name}”", screens: [TASK]}
@@ -2886,3 +2886,8 @@ task.neutral_1: {text: "Assignee"}
 task.neutral_2: {text: "Assignee · Owner"}
 task.neutral_3: {text: "Depends on: “{$name}”"}
 task.neutral_4: {text: "“Poster printing” already depends on “{$name}”: a reverse dependency isn't possible."}
+task.goal_label: {text: "Goal"}
+spc.kind_task_board: {text: "Task board"}
+spc.kind_events: {text: "Events"}
+task.folder_active_named: {text: "“Active” folder"}
+task.daily_in_list: {text: "Daily · {$text}", screens: [TASK]}
