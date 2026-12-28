@@ -317,6 +317,16 @@ function App() {
         done.persona = on("Олена Коваль");
         delete done.left;
       }
+      // режим видалення простору чи спільноти — той, що вибрано (REQ-ACL-022)
+      if (/^SPC-(08|88)$/.test(screen.id) && l.to.startsWith("done:")) {
+        const mode = words(nodes(screen).find((n) => n.role === "radio" && ctx.checked(n)) ?? screen);
+        const space = screen.id === "SPC-08";
+        if (mode.includes("Закрити зараз")) return go(space ? "done:Простір закрито>SPC-25" : "done:Спільноту закрито>SPC-90");
+        if (mode.includes("Видалити назавжди"))
+          return space
+            ? go("SPC-22")
+            : go("confirm:Видалити спільноту Rust UA назавжди? Відновити її й дані буде неможливо.|Видалити назавжди|done:Спільноту видалено>CHL-28");
+      }
       // вибраний спосіб вступу видно в керуванні спільнотою
       if (screen.id === "SPC-54" && l.to.startsWith("done:")) {
         const marked = nodes(screen).find((n) => n.role === "radio" && ctx.checked(n));

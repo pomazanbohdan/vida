@@ -8,8 +8,12 @@ export type Done = Record<string, boolean>;
  *  дія в іншому місці стосується іншої людини чи речі. */
 const EFFECTS: [RegExp, string, string, boolean][] = [
   [/^SPC-48$/, "done:Ви вийшли зі спільноти", "left", true],
-  [/^SPC-53$/, "done:Спільноту видалено", "left", true],
-  [/^SPC-53$/, "done:Спільноту видалено", "deleted", true],
+  [/^SPC-88$/, "done:Спільноту видалено", "left", true],
+  [/^SPC-88$/, "done:Спільноту видалено", "deleted", true],
+  [/^SPC-88$/, "done:Спільноту закрито", "left", true],
+  [/^SPC-88$/, "done:Спільноту закрито", "deleted", true],
+  [/^SPC-(89|90)$/, "done:Спільноту відновлено", "left", false],
+  [/^SPC-(89|90)$/, "done:Спільноту відновлено", "deleted", false],
   [/^TASK-62$/, "done:Проєкт в архіві", "archived", true],
   [/^TASK-64$/, "done:Проєкт повернено", "archived", false],
   [/^INF-01$/, "undo:Заблоковано", "blocked", true],
@@ -28,7 +32,7 @@ export function effect(done: Done, screen: string, to: string, label = true, ori
   for (const [at, action, flag, value] of EFFECTS)
     if (at.test(screen) && to.startsWith(action) && (screen !== "SET-12" || label)) done[flag] = value;
   // вихід прибирає й підписки, оформлені раніше (REQ-COMM-010)
-  if (/^done:(Ви вийшли зі спільноти|Спільноту видалено)/.test(to))
+  if (/^done:(Ви вийшли зі спільноти|Спільноту видалено|Спільноту закрито)/.test(to))
     for (const k of ["persona", "inRoom", "subscribed"]) delete done[k];
 }
 
