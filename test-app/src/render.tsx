@@ -124,6 +124,7 @@ export function Icon({ name, color }: { name: string; color?: string }) {
   );
 }
 
+const someText = (n: Node, s: string): boolean => Boolean(n.t?.startsWith(s)) || (n.ch?.some((c) => someText(c, s)) ?? false);
 const hasText = (n: Node): boolean => Boolean(n.t) || (n.ch?.some(hasText) ?? false);
 
 const adder = (n: Node): Node | undefined =>
@@ -250,7 +251,8 @@ export function View({ n, parent, ctx, caption }: { n: Node; parent?: Node; ctx:
         message={message ? { reply: () => ctx.go(moves!.reply), react: () => ctx.toast("Реакцію 👍 додано") } : undefined}
         open={() => ctx.follow(link)}
         // своє повідомлення притиснуте праворуч і має інше меню
-        hold={message ? () => ctx.go(moves!.hold) : note ? () => ctx.go("NOTE-03") : folder ? () => ctx.go("CHL-14") : rowMenu(n, ctx)}
+        // голосове має власне меню з розшифровкою (REQ-CHAT-036)
+        hold={message ? () => ctx.go(moves!.hold === "MSG-48" && someText(n, "Голосове повідомлення") ? "MSG-58" : moves!.hold) : note ? () => ctx.go("NOTE-03") : folder ? () => ctx.go("CHL-14") : rowMenu(n, ctx)}
         delay={message ? 450 : 500}
         gone={ctx.gone(key)}
         run={(a) => ctx.run(a, key)}
