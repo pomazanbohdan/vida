@@ -18,7 +18,7 @@ export interface IrNode {
   kit: string;
   variant?: string;
   state?: string;
-  text?: { key: string } | { raw: string };
+  text?: { key: string; args?: Record<string, string> } | { raw: string };
   icon?: string;
   action?: Action;
   /** звідки натиск і що саме ним передано: вид зони, підпис дії, значення, номер перемикача */
@@ -82,12 +82,53 @@ export const origin = (l: Link) => ({
   ...(l.t === undefined ? {} : { toggle: l.t }),
 });
 
+export type Message = { key: string; args?: Record<string, string> };
+
+/** Напис → ключ: точний рядок, інакше шаблон із {$аргументом} мови макета. */
+export function lookup(messages: [key: string, text: string][]): (text: string) => Message | undefined {
+  const exact = new Map(messages.map(([k, t]) => [t, k]));
+  const patterns = messages
+    .filter(([, t]) => !t.startsWith(".") && t.includes("{$"))
+    .map(([key, t]) => {
+      const names: string[] = [];
+      const source = t
+        .split(/\{\$([\w-]+)\}/)
+        .map((part, i) => (i % 2 ? (names.push(part), "(\\d+)") : RegExp.escape(part)))
+        .join("");
+      return { key, names, re: new RegExp(`^${source}$`) };
+    });
+  return (text) => {
+    const key = exact.get(text);
+    if (key) return { key };
+    for (const p of patterns) {
+      const m = p.re.exec(text);
+      if (m) return { key: p.key, args: Object.fromEntries(p.names.map((n, i) => [n, m[i + 1] ?? ""])) };
+    }
+    return undefined;
+  };
+}
+
+/** Написи без ключа в закритих розділах: переклад там пропущено. */
+export function missing(screens: { screen: string; root: IrNode }[], done: string[], data: Set<string>): string[] {
+  const out: string[] = [];
+  for (const { screen, root } of screens) {
+    if (!done.includes(screen.split("-")[0] ?? "")) continue;
+    const visit = (n: IrNode) => {
+      // знаки без літер перекладати нічого
+      if (n.text && "raw" in n.text && /\p{L}/u.test(n.text.raw) && !data.has(n.text.raw)) out.push(`${screen}: «${n.text.raw}»`);
+      n.children?.forEach(visit);
+    };
+    visit(root);
+  }
+  return out;
+}
+
 export function screenIr(
   screen: Screen,
   registry: Registry,
   sheets: Set<string>,
   known: Set<string>,
-  key: (text: string) => string | undefined = () => undefined,
+  key: (text: string) => Message | undefined = () => undefined,
 ): IrNode {
   const visit = (n: Node, id: string, parent?: Node): IrNode => {
     const entry = n.set ? registry.fig[n.set] : undefined;
@@ -106,7 +147,7 @@ export function screenIr(
     };
     if (n.t !== undefined) {
       const found = key(n.t);
-      out.text = found ? { key: found } : { raw: n.t };
+      out.text = found ?? { raw: n.t };
     }
     if (n.l) {
       out.action = action(n.l.to, sheets, known);
@@ -166,11 +207,11 @@ if (import.meta.main) {
   const sheets = new Set(nav.sheets);
   // текст інтерфейсу отримує ключ за точним рядком мови макета
   const { source, all: lang } = await catalogs();
-  const keys = new Map(Object.entries(lang[source] ?? {}).map(([k, m]) => [m.text, k]));
+  const find = lookup(Object.entries(lang[source] ?? {}).map(([k, m]) => [k, m.text]));
   let keyed = 0;
   let raw = 0;
   const key = (text: string) => {
-    const k = keys.get(text);
+    const k = find(text);
     if (k) keyed++;
     else raw++;
     return k;
@@ -186,6 +227,13 @@ if (import.meta.main) {
     backdrop: s.backdrop,
   }));
   await Bun.write(join(ROOT, "build/ui/ir.json"), JSON.stringify(ir));
+  const { done } = await yaml<{ done: string[] }>("spec/l10n/locales.yaml");
+  const { literals } = await yaml<{ literals: string[] }>("spec/l10n/data.yaml");
+  const lost = missing(ir, done, new Set(literals));
+  if (lost.length) {
+    console.log(`написи без ключа в закритих розділах:\n${lost.join("\n")}`);
+    process.exit(1);
+  }
   const tokens = await yaml<Scale>("spec/ui/tokens.yaml");
   const off = offscale(ir.map((s) => s.root), tokens);
   if (off.length) console.log(`поза шкалою токенів: ${off.join(", ")}`);

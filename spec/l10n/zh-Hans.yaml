@@ -85,3 +85,49 @@ state.no_results: {text: "未找到结果", source: "b993b0", state: machine}
 state.error: {text: "加载失败", source: "8b7b6b", state: machine}
 state.offline_note: {text: "更改会保存在本设备上，稍后发送。", source: "6668a3", state: machine}
 state.no_access: {text: "无权访问", source: "63bde5", state: machine}
+onb.step: {text: "第 {$n} 步，共 5 步", source: "01f168", state: machine}
+onb.step_android: {text: "第 {$n} 步，共 5 步 · 仅限 Android", source: "a38436", state: machine}
+onb.onb02.title: {text: "他人眼中的你", source: "8a5e0e", state: machine}
+onb.onb02.hint: {text: "你向其公开身份的人会看到这些内容。", source: "690c83", state: machine}
+button.add_photo: {text: "添加照片", source: "d14349", state: machine}
+button.back: {text: "返回", source: "b52b36", state: machine}
+onb.onb03.header: {text: "未保存", source: "3d5640", state: machine}
+onb.onb03.title: {text: "未能创建身份", source: "0d255a", state: machine}
+onb.onb03.body: {text: "无法将数据写入设备。请释放空间后重试。", source: "18b14a", state: machine}
+onb.onb04.title: {text: "在个人空间中启用哪些功能", source: "6592c3", state: machine}
+onb.onb04.always: {text: "始终启用", source: "6c6c36", state: machine}
+onb.onb04.chats_hint: {text: "私聊和群聊", source: "6dfdb3", state: machine}
+onb.onb04.notes_hint: {text: "文档、链接、历史记录", source: "61b233", state: machine}
+onb.onb04.tasks_hint: {text: "个人清单、习惯、专注", source: "a1f6df", state: machine}
+onb.onb04.optional: {text: "可选", source: "a10c3f", state: machine}
+onb.onb04.projects_hint: {text: "看板、里程碑与团队协作", source: "b0e1e9", state: machine}
+onb.onb04.calendar_hint: {text: "日程和提醒", source: "0eca96", state: machine}
+onb.onb04.files_hint: {text: "版本与权限", source: "ef2c24", state: machine}
+onb.onb04.contacts_hint: {text: "人物名片", source: "e4b372", state: machine}
+onb.onb05.body: {text: "恢复设置已推迟：设备丢失后将无法找回访问权限。", source: "101f96", state: machine}
+onb.onb05.setup: {text: "立即设置", source: "ab6d6d", state: machine}
+onb.onb06.title: {text: "添加联系人？", source: "f95860", state: machine}
+onb.onb06.body: {text: "从手机中选择联系人。“联系人”模块仅在个人空间启用。", source: "5ee8ec", state: machine}
+onb.onb06.pick: {text: "从手机选择", source: "631184", state: machine}
+button.skip: {text: "跳过", source: "3da474", state: machine}
+onb.onb07.title: {text: "要更频繁地保持连接吗？", source: "752123", state: machine}
+onb.onb07.normal: {text: "普通模式", source: "6a091e", state: machine}
+onb.onb07.normal_hint: {text: "按系统规则唤醒并重新连接", source: "08dd3b", state: machine}
+onb.onb07.high: {text: "增强在线", source: "76cad5", state: machine}
+onb.onb07.high_hint: {text: "更耗电，可能显示常驻通知", source: "2f031d", state: machine}
+onb.onb07.open: {text: "打开我的空间", source: "d271c4", state: machine}
+onb.onb08.allow: {text: "允许并启用", source: "1a22eb", state: machine}
+onb.onb08.keep: {text: "保留普通模式", source: "524c24", state: machine}
+onb.onb09.header: {text: "ANDROID 系统窗口", source: "1a4f79", state: machine}
+onb.onb09.title: {text: "允许 VIDA 发送通知吗？", source: "11becd", state: machine}
+onb.onb09.note: {text: "此窗口由 Android 显示，而非 VIDA。", source: "d7789c", state: machine}
+button.allow: {text: "允许", source: "3ad0e3", state: machine}
+button.dont_allow: {text: "不允许", source: "63da96", state: machine}
+onb.onb10.title: {text: "仍为普通模式", source: "382257", state: machine}
+onb.onb10.header: {text: "未授予通知权限。", source: "b376ce", state: machine}
+onb.onb10.body: {text: "没有通知权限，增强在线不会启用。数据和同步在普通模式下正常工作。", source: "c28925", state: machine}
+onb.onb11.header: {text: "新设备", source: "7c3ea2", state: machine}
+onb.onb11.title: {text: "请更新 VIDA", source: "295fda", state: machine}
+onb.onb11.newer: {text: "来自更新版本的文件", source: "3a8602", state: machine}
+onb.onb11.body: {text: "此客户端无法读取该文件。文件未被修改，也未进行任何部分恢复。", source: "c80c90", state: machine}
+button.update: {text: "更新", source: "fb91e2", state: machine}

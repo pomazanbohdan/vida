@@ -85,3 +85,49 @@ state.no_results: {text: "Sin resultados", source: "b993b0", state: machine}
 state.error: {text: "No se pudo cargar", source: "8b7b6b", state: machine}
 state.offline_note: {text: "Los cambios se guardan en el dispositivo y se envían más tarde.", source: "6668a3", state: machine}
 state.no_access: {text: "Sin acceso", source: "63bde5", state: machine}
+onb.step: {text: "PASO {$n} DE 5", source: "01f168", state: machine}
+onb.step_android: {text: "PASO {$n} DE 5 · SOLO ANDROID", source: "a38436", state: machine}
+onb.onb02.title: {text: "Cómo te verán", source: "8a5e0e", state: machine}
+onb.onb02.hint: {text: "Verán estos campos las personas con quienes compartas tu perfil.", source: "690c83", state: machine}
+button.add_photo: {text: "Añadir foto", source: "d14349", state: machine}
+button.back: {text: "Atrás", source: "b52b36", state: machine}
+onb.onb03.header: {text: "No guardado", source: "3d5640", state: machine}
+onb.onb03.title: {text: "No se creó el perfil", source: "0d255a", state: machine}
+onb.onb03.body: {text: "No se pudieron guardar los datos en el dispositivo. Libera espacio e inténtalo de nuevo.", source: "18b14a", state: machine}
+onb.onb04.title: {text: "Qué activar en tu espacio personal", source: "6592c3", state: machine}
+onb.onb04.always: {text: "SIEMPRE ACTIVO", source: "6c6c36", state: machine}
+onb.onb04.chats_hint: {text: "Conversaciones directas y de grupo", source: "6dfdb3", state: machine}
+onb.onb04.notes_hint: {text: "Documentos, enlaces, historial", source: "61b233", state: machine}
+onb.onb04.tasks_hint: {text: "Listas personales, hábitos, concentración", source: "a1f6df", state: machine}
+onb.onb04.optional: {text: "OPCIONAL", source: "a10c3f", state: machine}
+onb.onb04.projects_hint: {text: "Tableros, hitos y trabajo en equipo", source: "b0e1e9", state: machine}
+onb.onb04.calendar_hint: {text: "Eventos y recordatorios", source: "0eca96", state: machine}
+onb.onb04.files_hint: {text: "Versiones y acceso", source: "ef2c24", state: machine}
+onb.onb04.contacts_hint: {text: "Fichas de personas", source: "e4b372", state: machine}
+onb.onb05.body: {text: "Recuperación pospuesta: si pierdes el dispositivo, no podrás recuperar el acceso.", source: "101f96", state: machine}
+onb.onb05.setup: {text: "Configurar ahora", source: "ab6d6d", state: machine}
+onb.onb06.title: {text: "¿Añadir contactos?", source: "f95860", state: machine}
+onb.onb06.body: {text: "Elige personas del teléfono. El módulo Contactos solo se activa en tu espacio personal.", source: "5ee8ec", state: machine}
+onb.onb06.pick: {text: "Elegir del teléfono", source: "631184", state: machine}
+button.skip: {text: "Omitir", source: "3da474", state: machine}
+onb.onb07.title: {text: "¿Estar conectado más a menudo?", source: "752123", state: machine}
+onb.onb07.normal: {text: "Modo normal", source: "6a091e", state: machine}
+onb.onb07.normal_hint: {text: "Se activa y reconecta según las reglas del sistema", source: "08dd3b", state: machine}
+onb.onb07.high: {text: "Mayor disponibilidad", source: "76cad5", state: machine}
+onb.onb07.high_hint: {text: "Gasta más batería; puede haber una notificación permanente", source: "2f031d", state: machine}
+onb.onb07.open: {text: "Abrir mi espacio", source: "d271c4", state: machine}
+onb.onb08.allow: {text: "Permitir y activar", source: "1a22eb", state: machine}
+onb.onb08.keep: {text: "Mantener el modo normal", source: "524c24", state: machine}
+onb.onb09.header: {text: "DIÁLOGO DEL SISTEMA ANDROID", source: "1a4f79", state: machine}
+onb.onb09.title: {text: "¿Permitir que VIDA envíe notificaciones?", source: "11becd", state: machine}
+onb.onb09.note: {text: "Este cuadro lo muestra Android, no VIDA.", source: "d7789c", state: machine}
+button.allow: {text: "Permitir", source: "3ad0e3", state: machine}
+button.dont_allow: {text: "No permitir", source: "63da96", state: machine}
+onb.onb10.title: {text: "Sigue el modo normal", source: "382257", state: machine}
+onb.onb10.header: {text: "No se concedió el permiso de notificaciones.", source: "b376ce", state: machine}
+onb.onb10.body: {text: "Sin notificaciones no se activa la mayor disponibilidad. Los datos y la sincronización funcionan en modo normal.", source: "c28925", state: machine}
+onb.onb11.header: {text: "Dispositivo nuevo", source: "7c3ea2", state: machine}
+onb.onb11.title: {text: "Actualiza VIDA", source: "295fda", state: machine}
+onb.onb11.newer: {text: "Archivo de una versión más reciente", source: "3a8602", state: machine}
+onb.onb11.body: {text: "Esta aplicación no puede leer el archivo. No se modificó ni se restauró nada parcialmente.", source: "c80c90", state: machine}
+button.update: {text: "Actualizar", source: "fb91e2", state: machine}

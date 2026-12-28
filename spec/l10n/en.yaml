@@ -85,3 +85,49 @@ state.no_results: {text: "No results"}
 state.error: {text: "Couldn't load"}
 state.offline_note: {text: "Changes are saved on this device and sent later."}
 state.no_access: {text: "No access"}
+onb.step: {text: "STEP {$n} OF 5"}
+onb.step_android: {text: "STEP {$n} OF 5 · ANDROID ONLY"}
+onb.onb02.title: {text: "How others will see you"}
+onb.onb02.hint: {text: "People you share your profile with will see these fields."}
+button.add_photo: {text: "Add photo"}
+button.back: {text: "Back"}
+onb.onb03.header: {text: "Not saved"}
+onb.onb03.title: {text: "Profile not created"}
+onb.onb03.body: {text: "Couldn't write data to the device. Free up space and try again."}
+onb.onb04.title: {text: "What to turn on in your personal space"}
+onb.onb04.always: {text: "ALWAYS ON"}
+onb.onb04.chats_hint: {text: "Direct and group conversations"}
+onb.onb04.notes_hint: {text: "Documents, links, history"}
+onb.onb04.tasks_hint: {text: "Personal lists, habits, focus"}
+onb.onb04.optional: {text: "OPTIONAL"}
+onb.onb04.projects_hint: {text: "Boards, milestones and teamwork"}
+onb.onb04.calendar_hint: {text: "Events and reminders"}
+onb.onb04.files_hint: {text: "Versions and access"}
+onb.onb04.contacts_hint: {text: "People's cards"}
+onb.onb05.body: {text: "Recovery is postponed: if you lose the device, access cannot be restored."}
+onb.onb05.setup: {text: "Set up now"}
+onb.onb06.title: {text: "Add contacts?"}
+onb.onb06.body: {text: "Pick people from your phone. The Contacts module turns on only in your personal space."}
+onb.onb06.pick: {text: "Choose from phone"}
+button.skip: {text: "Skip"}
+onb.onb07.title: {text: "Stay connected more often?"}
+onb.onb07.normal: {text: "Standard mode"}
+onb.onb07.normal_hint: {text: "Wakes and reconnects as the system allows"}
+onb.onb07.high: {text: "Higher availability"}
+onb.onb07.high_hint: {text: "Uses more battery; a persistent notification may appear"}
+onb.onb07.open: {text: "Open my space"}
+onb.onb08.allow: {text: "Allow and turn on"}
+onb.onb08.keep: {text: "Keep standard mode"}
+onb.onb09.header: {text: "ANDROID SYSTEM DIALOG"}
+onb.onb09.title: {text: "Allow VIDA to send notifications?"}
+onb.onb09.note: {text: "Android shows this dialog, not VIDA."}
+button.allow: {text: "Allow"}
+button.dont_allow: {text: "Don't allow"}
+onb.onb10.title: {text: "Standard mode stays on"}
+onb.onb10.header: {text: "Notification permission was not granted."}
+onb.onb10.body: {text: "Without notifications, higher availability stays off. Data and sync work in standard mode."}
+onb.onb11.header: {text: "New device"}
+onb.onb11.title: {text: "Update VIDA"}
+onb.onb11.newer: {text: "File from a newer version"}
+onb.onb11.body: {text: "This app can't read the file. It wasn't changed and nothing was partially restored."}
+button.update: {text: "Update"}

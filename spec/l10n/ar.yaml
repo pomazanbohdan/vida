@@ -85,3 +85,49 @@ state.no_results: {text: "لا توجد نتائج", source: "b993b0", state: ma
 state.error: {text: "تعذّر التحميل", source: "8b7b6b", state: machine}
 state.offline_note: {text: "تُحفظ التغييرات على الجهاز وتُرسل لاحقًا.", source: "6668a3", state: machine}
 state.no_access: {text: "لا يوجد وصول", source: "63bde5", state: machine}
+onb.step: {text: "الخطوة {$n} من 5", source: "01f168", state: machine}
+onb.step_android: {text: "الخطوة {$n} من 5 · Android فقط", source: "a38436", state: machine}
+onb.onb02.title: {text: "كيف سيراك الآخرون", source: "8a5e0e", state: machine}
+onb.onb02.hint: {text: "سيرى هذه الحقول من تشاركهم ملفك الشخصي.", source: "690c83", state: machine}
+button.add_photo: {text: "إضافة صورة", source: "d14349", state: machine}
+button.back: {text: "رجوع", source: "b52b36", state: machine}
+onb.onb03.header: {text: "لم يُحفظ", source: "3d5640", state: machine}
+onb.onb03.title: {text: "لم يُنشأ الملف الشخصي", source: "0d255a", state: machine}
+onb.onb03.body: {text: "تعذّرت كتابة البيانات على الجهاز. أخلِ مساحة وأعد المحاولة.", source: "18b14a", state: machine}
+onb.onb04.title: {text: "ما الذي تريد تشغيله في مساحتك الشخصية", source: "6592c3", state: machine}
+onb.onb04.always: {text: "مفعّل دائمًا", source: "6c6c36", state: machine}
+onb.onb04.chats_hint: {text: "المحادثات المباشرة والجماعية", source: "6dfdb3", state: machine}
+onb.onb04.notes_hint: {text: "المستندات والروابط والسجل", source: "61b233", state: machine}
+onb.onb04.tasks_hint: {text: "القوائم الشخصية والعادات والتركيز", source: "a1f6df", state: machine}
+onb.onb04.optional: {text: "اختياري", source: "a10c3f", state: machine}
+onb.onb04.projects_hint: {text: "اللوحات والمراحل والعمل الجماعي", source: "b0e1e9", state: machine}
+onb.onb04.calendar_hint: {text: "الأحداث والتذكيرات", source: "0eca96", state: machine}
+onb.onb04.files_hint: {text: "الإصدارات والوصول", source: "ef2c24", state: machine}
+onb.onb04.contacts_hint: {text: "بطاقات الأشخاص", source: "e4b372", state: machine}
+onb.onb05.body: {text: "أُجّل إعداد الاسترداد: إذا فقدت الجهاز فلن تستعيد الوصول.", source: "101f96", state: machine}
+onb.onb05.setup: {text: "الإعداد الآن", source: "ab6d6d", state: machine}
+onb.onb06.title: {text: "إضافة جهات اتصال؟", source: "f95860", state: machine}
+onb.onb06.body: {text: "اختر أشخاصًا من هاتفك. تُشغَّل وحدة «جهات الاتصال» في مساحتك الشخصية فقط.", source: "5ee8ec", state: machine}
+onb.onb06.pick: {text: "الاختيار من الهاتف", source: "631184", state: machine}
+button.skip: {text: "تخطٍّ", source: "3da474", state: machine}
+onb.onb07.title: {text: "هل تريد البقاء متصلًا أكثر؟", source: "752123", state: machine}
+onb.onb07.normal: {text: "الوضع العادي", source: "6a091e", state: machine}
+onb.onb07.normal_hint: {text: "يستيقظ ويعيد الاتصال وفق قواعد النظام", source: "08dd3b", state: machine}
+onb.onb07.high: {text: "إتاحة معزّزة", source: "76cad5", state: machine}
+onb.onb07.high_hint: {text: "استهلاك أكبر للبطارية وقد يظهر إشعار دائم", source: "2f031d", state: machine}
+onb.onb07.open: {text: "فتح مساحتي", source: "d271c4", state: machine}
+onb.onb08.allow: {text: "السماح والتشغيل", source: "1a22eb", state: machine}
+onb.onb08.keep: {text: "الإبقاء على الوضع العادي", source: "524c24", state: machine}
+onb.onb09.header: {text: "مربّع حوار نظام Android", source: "1a4f79", state: machine}
+onb.onb09.title: {text: "هل تسمح لتطبيق VIDA بإرسال الإشعارات؟", source: "11becd", state: machine}
+onb.onb09.note: {text: "يعرض Android هذا المربّع، لا VIDA.", source: "d7789c", state: machine}
+button.allow: {text: "سماح", source: "3ad0e3", state: machine}
+button.dont_allow: {text: "عدم السماح", source: "63da96", state: machine}
+onb.onb10.title: {text: "بقي الوضع العادي", source: "382257", state: machine}
+onb.onb10.header: {text: "لم يُمنح إذن الإشعارات.", source: "b376ce", state: machine}
+onb.onb10.body: {text: "دون الإشعارات لا تُشغَّل الإتاحة المعزّزة. تعمل البيانات والمزامنة في الوضع العادي.", source: "c28925", state: machine}
+onb.onb11.header: {text: "جهاز جديد", source: "7c3ea2", state: machine}
+onb.onb11.title: {text: "حدِّث VIDA", source: "295fda", state: machine}
+onb.onb11.newer: {text: "ملف من إصدار أحدث", source: "3a8602", state: machine}
+onb.onb11.body: {text: "لا يستطيع هذا التطبيق قراءة الملف. لم يُغيَّر ولم يُستعَد أي جزء.", source: "c80c90", state: machine}
+button.update: {text: "تحديث", source: "fb91e2", state: machine}

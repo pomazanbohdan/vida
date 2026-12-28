@@ -3,4 +3,6 @@ base: en
 source: uk
 stage: [uk, en, de, es-419, zh-Hans, ar]
 rtl: [ar]
+# розділи екранів, де кожен напис уже має ключ або є даними; `bun run ui:ir` це перевіряє
+done: [ONB]
 release: [uk, en, es-419, es-ES, pt-BR, pt-PT, hi-IN, id-ID, ar, de-DE, fr-FR, ja-JP, ko-KR, tr-TR, zh-Hans, zh-Hant, pl-PL, it-IT, ro-RO, cs-CZ, nl-NL]

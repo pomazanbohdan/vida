@@ -85,3 +85,49 @@ state.no_results: {text: "Нічого не знайдено", source: "b993b0",
 state.error: {text: "Не вдалося завантажити", source: "8b7b6b", state: reviewed}
 state.offline_note: {text: "Зміни зберігаються на пристрої й надішлються пізніше.", source: "6668a3", state: reviewed}
 state.no_access: {text: "Немає доступу", source: "63bde5", state: reviewed}
+onb.step: {text: "КРОК {$n} З 5", source: "01f168", state: reviewed}
+onb.step_android: {text: "КРОК {$n} З 5 · ЛИШЕ ANDROID", source: "a38436", state: reviewed}
+onb.onb02.title: {text: "Як вас бачитимуть", source: "8a5e0e", state: reviewed}
+onb.onb02.hint: {text: "Ці поля побачать люди, яким ви відкриєте профіль.", source: "690c83", state: reviewed}
+button.add_photo: {text: "Додати фото", source: "d14349", state: reviewed}
+button.back: {text: "Назад", source: "b52b36", state: reviewed}
+onb.onb03.header: {text: "Не збережено", source: "3d5640", state: reviewed}
+onb.onb03.title: {text: "Профіль не створено", source: "0d255a", state: reviewed}
+onb.onb03.body: {text: "Не вдалося записати дані на пристрій. Звільніть місце й повторіть.", source: "18b14a", state: reviewed}
+onb.onb04.title: {text: "Що увімкнути в особистому просторі", source: "6592c3", state: reviewed}
+onb.onb04.always: {text: "ЗАВЖДИ УВІМКНЕНО", source: "6c6c36", state: reviewed}
+onb.onb04.chats_hint: {text: "Особисті й групові розмови", source: "6dfdb3", state: reviewed}
+onb.onb04.notes_hint: {text: "Документи, звʼязки, історія", source: "61b233", state: reviewed}
+onb.onb04.tasks_hint: {text: "Особисті списки, звички, фокус", source: "a1f6df", state: reviewed}
+onb.onb04.optional: {text: "ЗА БАЖАННЯМ", source: "a10c3f", state: reviewed}
+onb.onb04.projects_hint: {text: "Дошки, віхи й робота командою", source: "b0e1e9", state: reviewed}
+onb.onb04.calendar_hint: {text: "Події й нагадування", source: "0eca96", state: reviewed}
+onb.onb04.files_hint: {text: "Версії та доступ", source: "ef2c24", state: reviewed}
+onb.onb04.contacts_hint: {text: "Картки людей", source: "e4b372", state: reviewed}
+onb.onb05.body: {text: "Відновлення відкладено: після втрати пристрою доступ не повернути.", source: "101f96", state: reviewed}
+onb.onb05.setup: {text: "Налаштувати зараз", source: "ab6d6d", state: reviewed}
+onb.onb06.title: {text: "Додати контакти?", source: "f95860", state: reviewed}
+onb.onb06.body: {text: "Оберіть людей із телефона. Увімкнеться модуль «Контакти» лише в особистому просторі.", source: "5ee8ec", state: reviewed}
+onb.onb06.pick: {text: "Обрати з телефона", source: "631184", state: reviewed}
+button.skip: {text: "Пропустити", source: "3da474", state: reviewed}
+onb.onb07.title: {text: "Частіше бути на звʼязку?", source: "752123", state: reviewed}
+onb.onb07.normal: {text: "Звичайний режим", source: "6a091e", state: reviewed}
+onb.onb07.normal_hint: {text: "Пробуджується й перепідключається за правилами системи", source: "08dd3b", state: reviewed}
+onb.onb07.high: {text: "Підвищена доступність", source: "76cad5", state: reviewed}
+onb.onb07.high_hint: {text: "Більше витрат батареї, можливе постійне сповіщення", source: "2f031d", state: reviewed}
+onb.onb07.open: {text: "Відкрити мій простір", source: "d271c4", state: reviewed}
+onb.onb08.allow: {text: "Дозволити й увімкнути", source: "1a22eb", state: reviewed}
+onb.onb08.keep: {text: "Залишити звичайний режим", source: "524c24", state: reviewed}
+onb.onb09.header: {text: "СИСТЕМНЕ ВІКНО ANDROID", source: "1a4f79", state: reviewed}
+onb.onb09.title: {text: "Дозволити VIDA надсилати сповіщення?", source: "11becd", state: reviewed}
+onb.onb09.note: {text: "Це вікно показує Android, а не VIDA.", source: "d7789c", state: reviewed}
+button.allow: {text: "Дозволити", source: "3ad0e3", state: reviewed}
+button.dont_allow: {text: "Не дозволяти", source: "63da96", state: reviewed}
+onb.onb10.title: {text: "Лишився звичайний режим", source: "382257", state: reviewed}
+onb.onb10.header: {text: "Дозвіл на сповіщення не надано.", source: "b376ce", state: reviewed}
+onb.onb10.body: {text: "Без сповіщень підвищену доступність не увімкнено. Дані й синхронізація у звичайному режимі працюють.", source: "c28925", state: reviewed}
+onb.onb11.header: {text: "Новий пристрій", source: "7c3ea2", state: reviewed}
+onb.onb11.title: {text: "Оновіть VIDA", source: "295fda", state: reviewed}
+onb.onb11.newer: {text: "Файл новішої версії", source: "3a8602", state: reviewed}
+onb.onb11.body: {text: "Цей клієнт не читає такий файл. Його не змінено, нічого не відновлено частково.", source: "c80c90", state: reviewed}
+button.update: {text: "Оновити", source: "fb91e2", state: reviewed}

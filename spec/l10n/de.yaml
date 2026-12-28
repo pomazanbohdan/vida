@@ -85,3 +85,49 @@ state.no_results: {text: "Keine Ergebnisse", source: "b993b0", state: machine}
 state.error: {text: "Laden fehlgeschlagen", source: "8b7b6b", state: machine}
 state.offline_note: {text: "Änderungen werden auf dem Gerät gespeichert und später gesendet.", source: "6668a3", state: machine}
 state.no_access: {text: "Kein Zugriff", source: "63bde5", state: machine}
+onb.step: {text: "SCHRITT {$n} VON 5", source: "01f168", state: machine}
+onb.step_android: {text: "SCHRITT {$n} VON 5 · NUR ANDROID", source: "a38436", state: machine}
+onb.onb02.title: {text: "So sehen dich andere", source: "8a5e0e", state: machine}
+onb.onb02.hint: {text: "Diese Felder sehen die Personen, denen du dein Profil freigibst.", source: "690c83", state: machine}
+button.add_photo: {text: "Foto hinzufügen", source: "d14349", state: machine}
+button.back: {text: "Zurück", source: "b52b36", state: machine}
+onb.onb03.header: {text: "Nicht gespeichert", source: "3d5640", state: machine}
+onb.onb03.title: {text: "Profil nicht erstellt", source: "0d255a", state: machine}
+onb.onb03.body: {text: "Die Daten konnten nicht auf dem Gerät gespeichert werden. Gib Speicherplatz frei und versuche es erneut.", source: "18b14a", state: machine}
+onb.onb04.title: {text: "Was im persönlichen Bereich aktiviert werden soll", source: "6592c3", state: machine}
+onb.onb04.always: {text: "IMMER AKTIV", source: "6c6c36", state: machine}
+onb.onb04.chats_hint: {text: "Einzel- und Gruppenunterhaltungen", source: "6dfdb3", state: machine}
+onb.onb04.notes_hint: {text: "Dokumente, Verknüpfungen, Verlauf", source: "61b233", state: machine}
+onb.onb04.tasks_hint: {text: "Eigene Listen, Gewohnheiten, Fokus", source: "a1f6df", state: machine}
+onb.onb04.optional: {text: "OPTIONAL", source: "a10c3f", state: machine}
+onb.onb04.projects_hint: {text: "Boards, Meilensteine und Teamarbeit", source: "b0e1e9", state: machine}
+onb.onb04.calendar_hint: {text: "Termine und Erinnerungen", source: "0eca96", state: machine}
+onb.onb04.files_hint: {text: "Versionen und Zugriff", source: "ef2c24", state: machine}
+onb.onb04.contacts_hint: {text: "Personenkarten", source: "e4b372", state: machine}
+onb.onb05.body: {text: "Wiederherstellung aufgeschoben: Bei Geräteverlust lässt sich der Zugang nicht zurückholen.", source: "101f96", state: machine}
+onb.onb05.setup: {text: "Jetzt einrichten", source: "ab6d6d", state: machine}
+onb.onb06.title: {text: "Kontakte hinzufügen?", source: "f95860", state: machine}
+onb.onb06.body: {text: "Wähle Personen aus dem Telefon. Das Modul „Kontakte“ wird nur im persönlichen Bereich aktiviert.", source: "5ee8ec", state: machine}
+onb.onb06.pick: {text: "Vom Telefon wählen", source: "631184", state: machine}
+button.skip: {text: "Überspringen", source: "3da474", state: machine}
+onb.onb07.title: {text: "Öfter erreichbar sein?", source: "752123", state: machine}
+onb.onb07.normal: {text: "Normaler Modus", source: "6a091e", state: machine}
+onb.onb07.normal_hint: {text: "Wird nach den Regeln des Systems geweckt und neu verbunden", source: "08dd3b", state: machine}
+onb.onb07.high: {text: "Erhöhte Erreichbarkeit", source: "76cad5", state: machine}
+onb.onb07.high_hint: {text: "Höherer Akkuverbrauch, eventuell dauerhafte Benachrichtigung", source: "2f031d", state: machine}
+onb.onb07.open: {text: "Meinen Bereich öffnen", source: "d271c4", state: machine}
+onb.onb08.allow: {text: "Erlauben und aktivieren", source: "1a22eb", state: machine}
+onb.onb08.keep: {text: "Normalen Modus beibehalten", source: "524c24", state: machine}
+onb.onb09.header: {text: "ANDROID-SYSTEMDIALOG", source: "1a4f79", state: machine}
+onb.onb09.title: {text: "Darf VIDA Benachrichtigungen senden?", source: "11becd", state: machine}
+onb.onb09.note: {text: "Dieses Fenster zeigt Android, nicht VIDA.", source: "d7789c", state: machine}
+button.allow: {text: "Erlauben", source: "3ad0e3", state: machine}
+button.dont_allow: {text: "Nicht erlauben", source: "63da96", state: machine}
+onb.onb10.title: {text: "Normaler Modus bleibt aktiv", source: "382257", state: machine}
+onb.onb10.header: {text: "Benachrichtigungen wurden nicht erlaubt.", source: "b376ce", state: machine}
+onb.onb10.body: {text: "Ohne Benachrichtigungen bleibt die erhöhte Erreichbarkeit aus. Daten und Synchronisierung funktionieren im normalen Modus.", source: "c28925", state: machine}
+onb.onb11.header: {text: "Neues Gerät", source: "7c3ea2", state: machine}
+onb.onb11.title: {text: "VIDA aktualisieren", source: "295fda", state: machine}
+onb.onb11.newer: {text: "Datei einer neueren Version", source: "3a8602", state: machine}
+onb.onb11.body: {text: "Diese App kann die Datei nicht lesen. Sie wurde nicht verändert, nichts wurde teilweise wiederhergestellt.", source: "c80c90", state: machine}
+button.update: {text: "Aktualisieren", source: "fb91e2", state: machine}

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { action, screenIr } from "./ir.ts";
+import { action, lookup, missing, screenIr } from "./ir.ts";
 import type { Screen } from "../../test-app/src/types.ts";
 
 const known = new Set(["AAA-01", "AAA-02"]);
@@ -28,6 +28,14 @@ test("стан перемикача, аргумент дії й місце на�
   expect([toggle?.role, toggle?.checked]).toEqual(["switch", true]);
   expect([up?.source?.arg, heart?.source?.arg]).toEqual(["👍", "❤️"]);
   expect(abs?.rect).toEqual([0, 0, 1, 1]);
+});
+test("лічильник дістає ключ з аргументом, пропуск у закритому розділі видно", () => {
+  const find = lookup([["onb.step", "КРОК {$n} З 5"], ["b.save", "Зберегти"]]);
+  expect(find("КРОК 3 З 5")).toEqual({ key: "onb.step", args: { n: "3" } });
+  expect(find("КРОК три З 5")).toBeUndefined();
+  const ir = screenIr(screen([box({ t: "Нове" }), box({ t: "Дані" }), box({ t: "•" })]), { fig: {} }, sheets, known, find);
+  expect(missing([{ screen: "AAA-01", root: ir }], ["AAA"], new Set(["Дані"]))).toEqual(["AAA-01: «Нове»"]);
+  expect(missing([{ screen: "AAA-01", root: ir }], [], new Set())).toEqual([]);
 });
 test("однакові сусіди мають різні стабільні ID", () => {
   const ir = screenIr(screen([box({}), box({})]), { fig: {} }, sheets, known);
