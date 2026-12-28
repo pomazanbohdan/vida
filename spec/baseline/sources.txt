@@ -4,7 +4,9 @@ docs/00-governance/contour-status.md
 docs/00-governance/decision-batch-epics-1-2-2026-09-28.md
 docs/00-governance/development-readiness.md
 docs/00-governance/discussion-roadmap.md
+docs/00-governance/open-items-2026-12-28.md
 docs/00-governance/open-questions.md
+docs/00-governance/precommit-gates.md
 docs/00-governance/refactoring-pwa-plan.md
 docs/00-governance/research-traceability.md
 docs/00-governance/spec-consolidation-plan.md
@@ -56,6 +58,7 @@ docs/03-architecture/stack-selection-brief.md
 docs/03-architecture/transport-sync-architecture.md
 docs/03-architecture/windows-client-options.md
 docs/04-specifications/README.md
+docs/04-specifications/adaptive-layout.md
 docs/04-specifications/app-package-runtime-baseline.md
 docs/04-specifications/blob-store-contract.md
 docs/04-specifications/crdt-editor-conformance.md
@@ -69,6 +72,7 @@ docs/04-specifications/fixtures/note-v1.hex
 docs/04-specifications/fixtures/operation-finality-v1.yaml
 docs/04-specifications/fixtures/platform-resource-v1.yaml
 docs/04-specifications/identity-domain-contract.md
+docs/04-specifications/localization-system.md
 docs/04-specifications/operation-finality-contract.md
 docs/04-specifications/operation-semantics-catalog.md
 docs/04-specifications/persona-controller-recovery-wire-v1.md
