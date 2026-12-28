@@ -83,6 +83,7 @@ docs/04-specifications/space-membership-contract.md
 docs/04-specifications/sync-log-contract.md
 docs/04-specifications/sync-presence-status-model.md
 docs/04-specifications/vida-node-host-contract.md
+docs/06-engineering/blood-rules.md
 materials/implementation-artifacts/deferred-work.md
 materials/implementation-artifacts/spec-oq-0022-0024-controller-recovery-proof.md
 materials/planning-artifacts/architecture/architecture-vida-2026-09-19/ARCHITECTURE-SPINE.md

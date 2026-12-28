@@ -66,13 +66,16 @@ fig:
   "Project/Timeline row": {kit: project-row, variant: timeline}
   Sidebar: {kit: sidebar}
   "Pane header": {kit: header, variant: pane}
+  "Filter chip/On": {kit: filter-chip, state: on}
+  "Filter chip/Off": {kit: filter-chip, state: off}
+  "Filter chip/Action": {kit: filter-chip, variant: action}
+  "Reaction chip/Filled": {kit: reaction-chip, variant: filled}
+  "Reaction chip/Plain": {kit: reaction-chip}
 # намальовано вручну; оформити компонентами
 planned:
   - {kit: sheet, was: "кадр Sheet"}
-  - {kit: reaction-bar, was: "кнопки 👍 ❤️ 😂 🎉"}
   - {kit: dock, was: "кадр Dock"}
   - {kit: action-bar, was: "кадр Actions"}
-  - {kit: filter-chips, was: "кнопки Усе / Автор / Простір / Тип"}
   - {kit: board-column, was: "кадр Column"}
   - {kit: card-grid, was: "кадр Grid"}
   - {kit: call-stage, was: "кадр Stage"}
