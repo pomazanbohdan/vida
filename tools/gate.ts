@@ -69,7 +69,7 @@ async function withSnapshot(oid: string | null, run: (s: Snapshot) => Promise<vo
       // GIT_INDEX_FILE уже вказує на тимчасовий індекс при частковому коміті
       await copyFile(resolve(ROOT, (await git("rev-parse", "--git-path", "index")).trim()), index);
     }
-    const out = await sh(["git", "checkout-index", "-a", "-f", `--prefix=${dir.replaceAll("\\", "/")}/`], ROOT, env);
+    const out = await sh(["git", "-c", "core.autocrlf=false", "checkout-index", "-a", "-f", `--prefix=${dir.replaceAll("\\", "/")}/`], ROOT, env);
     if (out.code) fail("знімок", out.err);
     await mkdir(join(ROOT, "build/cache"), { recursive: true });
     await mkdir(join(dir, "build"), { recursive: true });
@@ -81,6 +81,12 @@ async function withSnapshot(oid: string | null, run: (s: Snapshot) => Promise<vo
     for (const link of links) await unlink(link).catch(() => rmdir(link).catch(() => {}));
     if (links.every((l) => !existsSync(l))) await rm(tmp, { recursive: true, force: true });
   }
+}
+
+async function gitIn(s: Snapshot, ...args: string[]) {
+  const r = await sh(["git", ...args], s.dir, s.env);
+  if (r.code) fail("git", r.err);
+  return r.out;
 }
 
 async function step(gate: string, s: Snapshot, cmd: string[]) {
@@ -100,7 +106,12 @@ interface LintFile {
 /** Діагностика = файл + правило + текст рядка: зсув рядків не робить її новою. */
 async function lint(dir: string, env: Env) {
   const r = await sh(
-    ["bun", "lint", "--type-aware", "--all", "-f", "json", "tools", "test-app/src"],
+    ["bun", "lint", "--type-aware", "--all", "-f", "json",
+      "--rule", "bun:test/expect-expect: error",
+      "--rule", "bun:test/valid-expect: error",
+      "--rule", "bun:test/no-disabled-tests: error",
+      "--rule", "bun:test/no-focused-tests: error",
+      "tools", "test-app/src"],
     dir,
     env,
   );
@@ -119,41 +130,55 @@ async function lint(dir: string, env: Env) {
   return { counts, errors };
 }
 
-async function ratchet(s: Snapshot) {
+/** Файл із ревізії; null, якщо ревізії чи файла там немає. */
+async function at(rev: string | undefined, file: string) {
+  if (!rev) return null;
+  const r = await sh(["git", "show", `${rev}:${file}`]);
+  return r.code ? null : r.out;
+}
+
+/** `base` — попередня ревізія: дописати зауваження в базову лінію тим самим комітом не вийде. */
+async function ratchet(s: Snapshot, base?: string) {
   const { counts, errors } = await lint(s.dir, s.env);
   if (errors.length) fail("C2/C3 lint", errors.join("\n"));
-  const base = (await Bun.file(join(s.dir, BASELINE)).json()) as Record<string, number>;
-  const grown = Object.keys(counts).filter((k) => counts[k]! > (base[k] ?? 0));
-  if (grown.length) fail("C2 нові зауваження lint", grown.join("\n"));
+  const before = process.env.VIDA_BASELINE_OK ? null : await at(base, BASELINE);
+  const allowed = JSON.parse(before ?? (await Bun.file(join(s.dir, BASELINE)).text())) as Record<
+    string,
+    number
+  >;
+  const grown = Object.keys(counts).filter((k) => (counts[k] ?? 0) > (allowed[k] ?? 0));
+  if (grown.length)
+    fail("C2 нові зауваження lint", `${grown.join("\n")}\nЯкщо це погоджено: VIDA_BASELINE_OK=1`);
 }
 
 // ── C3: тести, що нічого не доводять ─────────────────────────────────────
+// Фокус, пропуски, тест без expect чи без матчера ловлять правила bun:test у C2.
 
-/** Тіла викликів test()/it(): рядки й коментарі прибрано, дужки рахуються. */
-function testBodies(source: string): string[] {
-  const code = source.replace(
+const TESTS = /^(tools|test-app)\/.*\.test\.tsx?$/;
+/** Коментарі й рядки не є кодом. */
+const code = (source: string) =>
+  source.replace(
     /\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`/g,
-    (m) => (m.startsWith("/") ? "" : '""'),
+    '""',
   );
-  return [...code.matchAll(/(?<![.\w])(?:test|it)(?:\.each\([^)]*\))?\(/g)].map((m) => {
-    let depth = 1;
-    let at = m.index + m[0].length;
-    for (; at < code.length && depth; at++) depth += code[at] === "(" ? 1 : code[at] === ")" ? -1 : 0;
-    return code.slice(m.index, at);
-  });
-}
+const testCount = (source: string) => code(source).match(/(?<![.\w])(?:test|it)(?:\.each)?\(/g)?.length ?? 0;
 
-async function testRules(s: Snapshot) {
-  for await (const path of new Bun.Glob("{tools,test-app}/**/*.test.{ts,tsx}").scan(s.dir)) {
-    if (path.includes("node_modules")) continue;
-    const text = await Bun.file(join(s.dir, path)).text();
-    const hit = /\b(?:test|it|describe)\.(?:only|skip|todo)\b|\b(?:Bun\.sleep|setTimeout)\s*\(/.exec(text);
+async function testRules(s: Snapshot, base?: string) {
+  let now = 0;
+  for (const path of (await gitIn(s, "ls-files", "-z")).split("\0").filter((p) => TESTS.test(p))) {
+    const text = code(await Bun.file(join(s.dir, path)).text());
+    const hit = /\b(?:test|it|describe)\.(?:skip|todo)\b|\b(?:Bun\.sleep|setTimeout)\s*\(/.exec(text);
     if (hit) fail("C3 тести", `${path}: ${hit[0]}`);
-    const bodies = testBodies(text);
-    if (!bodies.length) fail("C3 тести", `${path}: жодного тесту`);
-    if (bodies.some((b) => !/\b(?:expect|assert)\w*\s*[(.]/.test(b)))
-      fail("C3 тести", `${path}: тест без expect`);
+    now += testCount(await Bun.file(join(s.dir, path)).text());
   }
+  if (!base || process.env.VIDA_TESTS_OK) return;
+  const tree = await sh(["git", "ls-tree", "-r", "-z", "--name-only", base]);
+  if (tree.code) return;
+  let before = 0;
+  for (const path of tree.out.split("\0").filter((p) => TESTS.test(p)))
+    before += testCount((await at(base, path)) ?? "");
+  if (now < before)
+    fail("C3 тести", `тестів стало менше: ${before} → ${now}\nЯкщо це погоджено: VIDA_TESTS_OK=1`);
 }
 
 // ── C5: переходи не зникають мовчки ──────────────────────────────────────
@@ -192,8 +217,8 @@ async function preCommit() {
   await withSnapshot(null, async (s) => {
     // усе разом коштує секунди, тож вибору за шляхами тут немає: нічого не пропустити
     await step("C1 типи", s, ["bun", "check"]);
-    await ratchet(s);
-    await testRules(s);
+    await ratchet(s, "HEAD");
+    await testRules(s, "HEAD");
     await step("C4 тести", s, ["bun", "test"]);
     await step("C5 згенероване", s, ["bun", "run", "app:generate"]);
     await step("C5/C6 verify --fast", s, ["bun", "tools/verify.ts", "--fast"]);
@@ -207,29 +232,32 @@ async function preCommit() {
 }
 
 async function commitMsg(file: string) {
-  if (!/^Signed-off-by: .+ <.+>$/m.test(await Bun.file(file).text()))
+  const trailers = await git("interpret-trailers", "--parse", file);
+  if (!/^Signed-off-by: .+ <.+>$/m.test(trailers))
     fail("commit-msg", "немає Signed-off-by: комітьте з git commit -s");
 }
 
 const APP = /^(test-app\/|tools\/|spec\/(nav|behaviour|stubs)\.yaml$|design\/(screens|prototypes)\/|package\.json$|bun\.lock$)/;
 
-async function prePush() {
+async function prePush(remoteName = "origin") {
   const lines = (await Bun.stdin.text()).split("\n").filter(Boolean);
   for (const line of lines) {
     const [, oid = "", , remote = ""] = line.split(" ");
     if (ZERO.test(oid)) continue; // видалення гілки
     const known = !ZERO.test(remote) && (await sh(["git", "cat-file", "-e", `${remote}^{commit}`])).code === 0;
-    const range = known ? [`${remote}..${oid}`] : [oid, "--not", "--remotes"];
-    // кожен новий коміт окремо: секрет, прибраний пізніше, теж піде на сервер
-    const log = await git("log", "-p", "-U0", "--no-color", "--format=commit %H", ...range);
-    const paths = (await git("log", "--name-only", "--format=", "--diff-filter=ACMR", ...range))
-      .split("\n")
-      .filter(Boolean);
-    forbid(log, paths);
+    const range = known ? [oid, "--not", remote, `--remotes=${remoteName}`] : [oid, "--not", `--remotes=${remoteName}`];
+    // кожен новий коміт щодо кожного з батьків (-m): секрет міг прийти злиттям чи зникнути пізніше
+    const log = await git("log", "-m", "-p", "-U0", "--no-color", "--format=commit %H", ...range);
+    const names = async (...args: string[]) => (await git(...args)).split("\0").map((p) => p.trim()).filter(Boolean);
+    forbid(log, await names("log", "-m", "--no-renames", "--name-only", "-z", "--format=", "--diff-filter=AM", ...range));
+    // що зміниться на сервері: різниця дерев бачить видалення, перейменування й відкат назад
+    const changed = known ? await names("diff", "--no-renames", "--name-only", "-z", remote, oid) : null;
     await withSnapshot(oid, async (s) => {
+      await ratchet(s, known ? remote : undefined);
+      await testRules(s, known ? remote : undefined);
       await step("P1 verify", s, ["bun", "tools/verify.ts"]);
       await step("P1 тести", s, ["bun", "test"]);
-      if (!known || paths.some((p) => APP.test(p))) await step("P2 демо", s, ["bun", "run", "app:test"]);
+      if (!changed || changed.some((p) => APP.test(p))) await step("P2 демо", s, ["bun", "run", "app:test"]);
     });
   }
 }
@@ -245,8 +273,9 @@ async function ci(base?: string) {
   }
   const here: Snapshot = { dir: ROOT, env: process.env };
   await step("типи", here, ["bun", "check"]);
-  await ratchet(here);
-  await testRules(here);
+  const known = base && !ZERO.test(base) ? base : undefined;
+  await ratchet(here, known);
+  await testRules(here, known);
   await step("тести", here, ["bun", "test"]);
   await step("збірка демо", here, ["bun", "run", "app:build"]);
 }
@@ -261,7 +290,7 @@ const [command, arg] = process.argv.slice(2);
 const commands: Record<string, () => Promise<void>> = {
   "pre-commit": preCommit,
   "commit-msg": () => commitMsg(arg!),
-  "pre-push": prePush,
+  "pre-push": () => prePush(arg),
   ci: () => ci(arg),
   baseline: writeBaseline,
 };

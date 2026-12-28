@@ -39,7 +39,18 @@ const cases: Case[] = [
   { name: "помилка типу", expect: "C1 типи", plant: () => write("tools/probe.ts", `export const n: number = "x";\n`) },
   { name: "новий any", expect: "C2", plant: () => write("tools/probe.ts", "export const probe: any = 1;\n") },
   { name: "test.only", expect: "no-focused-tests", plant: () => replace(TEST, /^test\(/m, "test.only(") },
-  { name: "тест без expect", expect: "C3 тести", plant: () => append(TEST, `\ntest("порожній", () => {});\n`) },
+  { name: "тест без expect", expect: "expect-expect", plant: () => append(TEST, `\ntest("порожній", () => {});\n`) },
+  { name: "expect без матчера", expect: "valid-expect", plant: () => append(TEST, `\ntest("x", () => { expect(1); });\n`) },
+  { name: "видалені тести", expect: "C3 тести", plant: () => rm(join(repo, TEST)) },
+  { name: "коментар із test.skip", expect: "✓", plant: () => append(TEST, "// test.skip( у коментарі\n") },
+  {
+    name: "any разом із базовою лінією",
+    expect: "C2 нові",
+    plant: async () => {
+      await write("tools/probe.ts", "export const probe: any = 1;\n");
+      await $`bun tools/gate.ts baseline`.cwd(repo).quiet();
+    },
+  },
   {
     name: "вимкнена перевірка доступу",
     expect: "C4 тести",
@@ -93,7 +104,7 @@ try {
     if (!ok) failed++;
     console.log(`${ok ? "ok  " : "FAIL"} ${c.name}${ok ? "" : `\n${out.slice(-700)}`}`);
   }
-  for (const [message, pass] of [["fix: x\n", false], ["fix: x\n\nSigned-off-by: A <a@b.c>\n", true]] as const) {
+  for (const [message, pass] of [["fix: x\n", false], ["fix: x\n\nSigned-off-by: A <a@b.c>\n\nще текст\n", false], ["fix: x\n\nSigned-off-by: A <a@b.c>\n", true]] as const) {
     await write("build/msg", message);
     const r = await $`bun tools/gate.ts commit-msg build/msg`.cwd(repo).nothrow().quiet();
     if ((r.exitCode === 0) !== pass) failed++;
