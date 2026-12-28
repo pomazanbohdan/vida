@@ -554,3 +554,4 @@ msg.topic_of: {text: "{$text} · tema", source: "5b08e4", state: machine}
 date.mon_short: {text: "lun", source: "24b2a0", state: machine}
 msg.comments: {text: "Comentarios", source: "fce06e", state: machine}
 msg.space_members: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} miembro}}\nmany {{{$text} · {$n} miembros}}\n* {{{$text} · {$n} miembros}}", source: "75b670", state: machine}
+chat.space_personal: {text: "{$text} · Personal", source: "daac81", state: machine}

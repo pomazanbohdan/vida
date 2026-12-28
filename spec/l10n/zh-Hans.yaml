@@ -554,3 +554,4 @@ msg.topic_of: {text: "{$text} · 话题", source: "5b08e4", state: machine}
 date.mon_short: {text: "周一", source: "24b2a0", state: machine}
 msg.comments: {text: "评论", source: "fce06e", state: machine}
 msg.space_members: {text: ".input {$n :integer}\n.match $n\n* {{{$text} · {$n} 位成员}}", source: "75b670", state: machine}
+chat.space_personal: {text: "{$text} · 个人", source: "daac81", state: machine}

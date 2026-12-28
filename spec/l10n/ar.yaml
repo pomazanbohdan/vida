@@ -106,7 +106,7 @@ onb.onb04.contacts_hint: {text: "بطاقات الأشخاص", source: "e4b372",
 onb.onb05.body: {text: "أُجّل إعداد الاسترداد: إذا فقدت الجهاز فلن تستعيد الوصول.", source: "101f96", state: machine}
 onb.onb05.setup: {text: "الإعداد الآن", source: "ab6d6d", state: machine}
 onb.onb06.title: {text: "إضافة جهات اتصال؟", source: "f95860", state: machine}
-onb.onb06.body: {text: "اختر أشخاصًا من هاتفك. تُشغَّل وحدة «جهات الاتصال» في مساحتك الشخصية فقط.", source: "5ee8ec", state: machine}
+onb.onb06.body: {text: "يمكنك اختيار أشخاص من هاتفك. تُشغَّل وحدة «جهات الاتصال» في مساحتك الشخصية فقط.", source: "5ee8ec", state: machine}
 onb.onb06.pick: {text: "الاختيار من الهاتف", source: "631184", state: machine}
 button.skip: {text: "تخطٍّ", source: "3da474", state: machine}
 onb.onb07.title: {text: "هل تريد البقاء متصلًا أكثر؟", source: "752123", state: machine}
@@ -218,7 +218,7 @@ set.set14.while_locked_notifications_hide_text: {text: "أثناء القفل ت
 set.set14.recovery_and_devices: {text: "الاسترداد والأجهزة", source: "acae20", state: machine}
 set.set15.vida_is_locked: {text: "تطبيق VIDA مقفل", source: "713d57", state: machine}
 set.set15.unlock_with_fingerprint: {text: "الفتح بالبصمة", source: "ce8845", state: machine}
-set.set15.enter_device_pin: {text: "أدخل رمز PIN للجهاز", source: "4340a4", state: machine}
+set.set15.enter_device_pin: {text: "إدخال رمز PIN للجهاز", source: "4340a4", state: machine}
 set.set16.lock_unavailable: {text: "القفل غير متاح", source: "e0aad9", state: machine}
 set.set16.turn_on_screen_lock_on: {text: "فعّل قفل الشاشة على الجهاز", source: "1845c4", state: machine}
 set.set16.open_device_settings: {text: "فتح إعدادات الجهاز", source: "dcce56", state: machine}
@@ -331,7 +331,7 @@ chat.chl11.share_folder: {text: "مشاركة المجلد", source: "687c04", s
 chat.chl12.chat_name: {text: "اسم الدردشة", source: "b681d5", state: machine}
 chat.chl12.others: {text: "أخرى", source: "dee988", state: machine}
 chat.chl13.folder_order: {text: "ترتيب المجلدات", source: "3bc031", state: machine}
-chat.chl13.drag_to_reorder: {text: "اسحب لتغيير الترتيب", source: "e7541f", state: machine}
+chat.chl13.drag_to_reorder: {text: "السحب لتغيير الترتيب", source: "e7541f", state: machine}
 chat.chl13.always_first: {text: "الأول دائمًا", source: "2859a9", state: machine}
 chat.chl14.read_all: {text: "قراءة الكل", source: "d14d59", state: machine}
 chat.chl14.edit_folder: {text: "تعديل المجلد", source: "ac0ef1", state: machine}
@@ -363,7 +363,7 @@ chat.chl22.linked_chat_and_comments: {text: "دردشة مرتبطة وتعلي�
 chat.chl22.create_channel: {text: "إنشاء قناة", source: "715cda", state: machine}
 chat.chl23.add_channel: {text: "إضافة قناة", source: "901e48", state: machine}
 chat.chl23.qr_file_or_link: {text: "رمز QR أو ملف أو رابط", source: "590ff7", state: machine}
-chat.chl24.scan_a_qr_code: {text: "امسح رمز QR", source: "8b2858", state: machine}
+chat.chl24.scan_a_qr_code: {text: "مسح رمز QR", source: "8b2858", state: machine}
 chat.chl24.channel_qr: {text: "رمز QR للقناة", source: "e1204d", state: machine}
 chat.chl25.channel_not_opened: {text: "لم تُفتح القناة", source: "b66960", state: machine}
 chat.chl25.the_qr_or_link_has: {text: "لا يحتوي الرمز أو الرابط على قناة، أو أنها غير متاحة.", source: "555919", state: machine}
@@ -406,7 +406,7 @@ msg.sent_when_online: {text: "ستُرسل عندما يكون الجهاز مت
 msg.scheduled_tomorrow: {text: "مجدولة: غدًا، {$text}", source: "ad2956", state: machine}
 msg.send_now: {text: "إرسال الآن", source: "dae330", state: machine}
 msg.change_time: {text: "تغيير الوقت", source: "56e81d", state: machine}
-msg.recording: {text: "● {$text}   ‹ اسحب للإلغاء", source: "bd5907", state: machine}
+msg.recording: {text: "● {$text}   ‹ السحب للإلغاء", source: "bd5907", state: machine}
 msg.mention: {text: "إشارة", source: "512580", state: machine}
 msg.all_members: {text: "جميع الأعضاء", source: "2ed2c0", state: machine}
 msg.attach.photo: {text: "صورة", source: "d01d90", state: machine}
@@ -437,7 +437,7 @@ msg.delivered_at: {text: "سُلِّمت · {$text}", source: "1ba134", state: m
 msg.delete_for_all: {text: "حذف لدى الجميع", source: "e055a8", state: machine}
 msg.with_file: {text: "رسالة مع ملف", source: "146df4", state: machine}
 msg.no_space: {text: "لا توجد مساحة على الجهاز. لم تُنشر الرسالة.", source: "3ada02", state: machine}
-msg.undelivered_retry: {text: "لم تُسلَّم · أعد الإرسال", source: "fa09e8", state: machine}
+msg.undelivered_retry: {text: "لم تُسلَّم · إعادة الإرسال", source: "fa09e8", state: machine}
 msg.undelivered: {text: "لم تُسلَّم", source: "7e7e06", state: machine}
 msg.relay_dropped: {text: "حذف المُرحِّل الرسالة قبل استلامها: نفدت السعة.", source: "1b905b", state: machine}
 msg.send_again: {text: "إعادة الإرسال", source: "9fafcf", state: machine}
@@ -445,7 +445,7 @@ msg.no_photo_access: {text: "دون إذن الوصول لا يستطيع VIDA �
 msg.choose_file: {text: "اختيار ملف", source: "eb7eb7", state: machine}
 msg.voice_title: {text: "رسالة صوتية", source: "999deb", state: machine}
 msg.no_mic: {text: "لا يمكن تسجيل رسالة صوتية دون الميكروفون.", source: "df70b6", state: machine}
-msg.write_text: {text: "اكتب بدلًا من ذلك", source: "78a8fc", state: machine}
+msg.write_text: {text: "الكتابة بدلًا من ذلك", source: "78a8fc", state: machine}
 msg.not_all_see: {text: "لا يستطيع كل من في «{$name}» رؤية {$file}.", source: "e7e5eb", state: machine}
 msg.grant_chat: {text: "منح المحادثة حق الوصول", source: "7b521c", state: machine}
 msg.read_only_new_too: {text: "قراءة فقط، وللأعضاء الجدد أيضًا", source: "2f9667", state: machine}
@@ -540,7 +540,7 @@ msg.status.stored: {text: "حُفظت على جهاز المستلم", source: "
 msg.status.read: {text: "قُرئت", source: "852b43", state: machine}
 msg.status.read_hint: {text: "رمز ملوّن؛ إذا كانت إيصالات القراءة مفعّلة", source: "a21be0", state: machine}
 msg.status.failed: {text: "لم تُرسل", source: "587c50", state: machine}
-msg.status.retry: {text: "انقر لإعادة المحاولة", source: "8b0284", state: machine}
+msg.status.retry: {text: "النقر لإعادة المحاولة", source: "8b0284", state: machine}
 msg.general: {text: "عام", source: "9239ee", state: machine}
 msg.join_community: {text: "الانضمام إلى المجتمع", source: "ebfa5d", state: machine}
 msg.stops_seeing: {text: "لن تظهر أماكنك بعد الآن لدى {$text}", source: "7c935e", state: machine}
@@ -554,3 +554,4 @@ msg.topic_of: {text: "{$text} · موضوع", source: "5b08e4", state: machine}
 date.mon_short: {text: "الاثنين", source: "24b2a0", state: machine}
 msg.comments: {text: "التعليقات", source: "fce06e", state: machine}
 msg.space_members: {text: ".input {$n :integer}\n.match $n\nzero {{{$text} · لا أعضاء}}\none {{{$text} · عضو واحد}}\ntwo {{{$text} · عضوان}}\nfew {{{$text} · {$n} أعضاء}}\nmany {{{$text} · {$n} عضوًا}}\n* {{{$text} · {$n} عضو}}", source: "75b670", state: machine}
+chat.space_personal: {text: "{$text} · شخصي", source: "daac81", state: machine}

@@ -554,3 +554,4 @@ msg.topic_of: {text: "{$text} · тема", source: "5b08e4", state: reviewed}
 date.mon_short: {text: "пн", source: "24b2a0", state: reviewed}
 msg.comments: {text: "Коментарі", source: "fce06e", state: reviewed}
 msg.space_members: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} учасник}}\nfew {{{$text} · {$n} учасники}}\nmany {{{$text} · {$n} учасників}}\n* {{{$text} · {$n} учасника}}", source: "75b670", state: reviewed}
+chat.space_personal: {text: "{$text} · Особистий", source: "daac81", state: reviewed}

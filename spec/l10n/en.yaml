@@ -554,3 +554,4 @@ msg.topic_of: {text: "{$text} · topic", screens: [MSG]}
 date.mon_short: {text: "Mon"}
 msg.comments: {text: "Comments"}
 msg.space_members: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} member}}\n* {{{$text} · {$n} members}}", screens: [MSG]}
+chat.space_personal: {text: "{$text} · Personal", screens: [CHL]}
