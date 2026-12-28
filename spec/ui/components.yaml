@@ -3,6 +3,8 @@
 fig:
   Header: {kit: header}
   "Sheet title": {kit: sheet-title, ref: shadcn_ui ShadSheet}
+  "Attach tile": {kit: attachment-tile}
+  Stat: {kit: stat}
   "Sheet row": {kit: sheet-row, ref: shadcn_ui ShadSheet}
   "ShadItem/Tile": {kit: list-tile, variant: tile}
   "ShadItem/Avatar": {kit: list-tile, variant: avatar}
@@ -75,12 +77,10 @@ fig:
 # кадри з довільним вмістом: не інстанс, а вузол макета з цією назвою
 frames:
   Sheet: {kit: sheet, ref: shadcn_ui ShadSheet}
-# намальовано вручну; оформити компонентами
-planned:
-  - {kit: dock, was: "кадр Dock"}
-  - {kit: action-bar, was: "кадр Actions"}
-  - {kit: board-column, was: "кадр Column"}
-  - {kit: card-grid, was: "кадр Grid"}
-  - {kit: call-stage, was: "кадр Stage"}
-  - {kit: attachment-tile, was: "кнопки вкладень"}
-  - {kit: stats, was: "кадр Stats"}
+  Dock: {kit: dock}
+  Actions: {kit: action-bar}
+  Column: {kit: board-column}
+  Grid: {kit: card-grid}
+  "Time grid": {kit: time-grid}
+  Stage: {kit: call-stage}
+  Stats: {kit: stats}

@@ -48,5 +48,5 @@ more:
   sheet_backdrop: тло шторки веде назад
 source_sha:
   design/prototypes/tools/template.html: "44ad265894"
-  design/prototypes/tools/dump-screens.js: "362833107d"
+  design/prototypes/tools/dump-screens.js: "127338806d"
   tools/build.ts: "66a2da5028"

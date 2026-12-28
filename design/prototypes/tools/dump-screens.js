@@ -35,7 +35,7 @@ for(const p of figma.root.children.filter(p=>/^\d\d /.test(p.name)&&!/^00 |Те�
    if(n.type==='INSTANCE'&&m==='Editor'){const f=n.findOne(c=>c.name==='Area'), t=n.findOne(c=>c.name==='Editor toolbar'); add(f,'area',txt(f)[0]||''); t.children.forEach((c,i)=>add(c,'md',String(i))); return }
    if(m.startsWith('FAB ')) add(n,'fab',m)
    else if(n.type==='INSTANCE'&&m.startsWith('Message')&&!p.name.includes('Windows')){ if(n.children[0]) add(n.children[0],'msg','msg') }
-   else if(m.startsWith('Button ')) add(n,'button',n.type==='FRAME'||n.mainComponent?.name==='Message status'?m.slice(7):txt(n)[0])
+   else if(m.startsWith('Button ')) add(n,'button',n.type==='FRAME'||['Message status','Attach tile'].includes(n.mainComponent?.name)?m.slice(7):txt(n)[0])
    else if(m.startsWith('Row ')&&m!=='Row Web') add(n,'row',txt(n.children.find(c=>c.name==='Text')||n)[0])
    else if(/^(Tab|Nav) /.test(m)) add(n,'nav',m.slice(4))
    else if(m==='Persona'||m==='Persona switcher') add(n,'persona','persona')
