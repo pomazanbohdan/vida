@@ -141,7 +141,6 @@ set.set01.language: {text: "Language"}
 set.set01.off_this_device: {text: "Off · this device"}
 set.set01.network: {text: "Network"}
 set.set01.2_relays_tor_off: {text: "2 relays · Tor off"}
-set.set01.space_maiak: {text: "SPACE “MAIAK”"}
 set.set01.apps: {text: "Apps"}
 set.set01.members_and_roles: {text: "Members and roles"}
 set.set01.data: {text: "DATA"}
@@ -199,7 +198,6 @@ set.set11.data_and_rights: {text: "Data and rights"}
 set.set11.what_is_stored_copy_deletion: {text: "What is stored, copy, deletion"}
 set.set12.person: {text: "Person"}
 set.set12.channel: {text: "Channel"}
-set.set13.new_permissions_for_inventory: {text: "New permissions for “Inventory”"}
 set.set13.read_only_until_you_agree: {text: "Read-only until you agree"}
 set.set13.version_2_0: {text: "Version 2.0"}
 set.set13.adds_barcodes_and_a_new: {text: "Adds barcodes and a new list format"}
@@ -303,3 +301,5 @@ set.set41.terms: {text: "Terms"}
 set.set41.draft_not_yet_published: {text: "Draft, not yet published"}
 set.set41.you_are_responsible_for_the: {text: "You are responsible for the content you share. Copies others already received cannot be recalled."}
 set.set41.the_full_text_and_responsible: {text: "The full text and responsible party will be set before public release."}
+set.set01.space_named: {text: "SPACE “{$name}”"}
+set.set13.new_permissions_for: {text: "New permissions for “{$app}”"}

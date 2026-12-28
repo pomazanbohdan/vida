@@ -141,7 +141,6 @@ set.set01.language: {text: "Sprache", source: "89b86a", state: machine}
 set.set01.off_this_device: {text: "Aus · dieses Gerät", source: "66448c", state: machine}
 set.set01.network: {text: "Netzwerk", source: "53ebc5", state: machine}
 set.set01.2_relays_tor_off: {text: "2 Relays · Tor aus", source: "8f2513", state: machine}
-set.set01.space_maiak: {text: "BEREICH „MAJAK“", source: "1e4b54", state: machine}
 set.set01.apps: {text: "Anwendungen", source: "d9a368", state: machine}
 set.set01.members_and_roles: {text: "Mitglieder und Rollen", source: "9332ef", state: machine}
 set.set01.data: {text: "DATEN", source: "580393", state: machine}
@@ -199,7 +198,6 @@ set.set11.data_and_rights: {text: "Daten und Rechte", source: "bad0c0", state: m
 set.set11.what_is_stored_copy_deletion: {text: "Was gespeichert wird, Kopie, Löschen", source: "098f35", state: machine}
 set.set12.person: {text: "Person", source: "8c41ae", state: machine}
 set.set12.channel: {text: "Kanal", source: "879f0b", state: machine}
-set.set13.new_permissions_for_inventory: {text: "Neue Berechtigungen für „Inventar“", source: "c8cf46", state: machine}
 set.set13.read_only_until_you_agree: {text: "Bis zur Zustimmung nur Lesen", source: "18aaa1", state: machine}
 set.set13.version_2_0: {text: "Version 2.0", source: "3c9533", state: machine}
 set.set13.adds_barcodes_and_a_new: {text: "Neu: Strichcodes und ein neues Listenformat", source: "d35bfc", state: machine}
@@ -303,3 +301,5 @@ set.set41.terms: {text: "Bedingungen", source: "a55a27", state: machine}
 set.set41.draft_not_yet_published: {text: "Entwurf vor Veröffentlichung", source: "3eb37f", state: machine}
 set.set41.you_are_responsible_for_the: {text: "Du bist für geteilte Inhalte verantwortlich. Bereits empfangene Kopien lassen sich nicht zurückrufen.", source: "97abfe", state: machine}
 set.set41.the_full_text_and_responsible: {text: "Vollständiger Text und verantwortliche Stelle werden vor der Veröffentlichung festgelegt.", source: "34b0e5", state: machine}
+set.set01.space_named: {text: "BEREICH „{$name}“", source: "3854f6", state: machine}
+set.set13.new_permissions_for: {text: "Neue Berechtigungen für „{$app}“", source: "0fde0c", state: machine}

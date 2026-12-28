@@ -141,7 +141,6 @@ set.set01.language: {text: "语言", source: "89b86a", state: machine}
 set.set01.off_this_device: {text: "已关闭 · 本设备", source: "66448c", state: machine}
 set.set01.network: {text: "网络", source: "53ebc5", state: machine}
 set.set01.2_relays_tor_off: {text: "2 个中继 · Tor 已关闭", source: "8f2513", state: machine}
-set.set01.space_maiak: {text: "“MAIAK”空间", source: "1e4b54", state: machine}
 set.set01.apps: {text: "应用", source: "d9a368", state: machine}
 set.set01.members_and_roles: {text: "成员与角色", source: "9332ef", state: machine}
 set.set01.data: {text: "数据", source: "580393", state: machine}
@@ -199,7 +198,6 @@ set.set11.data_and_rights: {text: "数据与权利", source: "bad0c0", state: ma
 set.set11.what_is_stored_copy_deletion: {text: "存储内容、副本、删除", source: "098f35", state: machine}
 set.set12.person: {text: "个人", source: "8c41ae", state: machine}
 set.set12.channel: {text: "频道", source: "879f0b", state: machine}
-set.set13.new_permissions_for_inventory: {text: "“库存”的新权限", source: "c8cf46", state: machine}
 set.set13.read_only_until_you_agree: {text: "同意前仅可读取", source: "18aaa1", state: machine}
 set.set13.version_2_0: {text: "版本 2.0", source: "3c9533", state: machine}
 set.set13.adds_barcodes_and_a_new: {text: "新增条形码和新的清单格式", source: "d35bfc", state: machine}
@@ -303,3 +301,5 @@ set.set41.terms: {text: "条款", source: "a55a27", state: machine}
 set.set41.draft_not_yet_published: {text: "发布前草案", source: "3eb37f", state: machine}
 set.set41.you_are_responsible_for_the: {text: "你需对分享的内容负责。他人已收到的副本无法撤回。", source: "97abfe", state: machine}
 set.set41.the_full_text_and_responsible: {text: "完整条款和负责方将在公开发布前确定。", source: "34b0e5", state: machine}
+set.set01.space_named: {text: "“{$name}”空间", source: "3854f6", state: machine}
+set.set13.new_permissions_for: {text: "“{$app}”的新权限", source: "0fde0c", state: machine}

@@ -33,6 +33,9 @@ test("лічильник дістає ключ з аргументом, проп
   const find = lookup([["onb.step", "КРОК {$n} З 5"], ["b.save", "Зберегти"]]);
   expect(find("КРОК 3 З 5")).toEqual({ key: "onb.step", args: { n: "3" } });
   expect(find("КРОК три З 5")).toBeUndefined();
+  const named = lookup([["s", "ПРОСТІР «{$name}»"], ["g", "Привіт, {$name}"]]);
+  expect(named("ПРОСТІР «МАЯК»")).toEqual({ key: "s", args: { name: "МАЯК" } });
+  expect(named("Привіт, світе")).toBeUndefined();
   const ir = screenIr(screen([box({ t: "Нове" }), box({ t: "Дані" }), box({ t: "•" })]), { fig: {} }, sheets, known, find);
   expect(missing([{ screen: "AAA-01", root: ir }], ["AAA"], new Set(["Дані"]))).toEqual(["AAA-01: «Нове»"]);
   expect(missing([{ screen: "AAA-01", root: ir }], [], new Set())).toEqual([]);

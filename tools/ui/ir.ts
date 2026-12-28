@@ -88,12 +88,13 @@ export type Message = { key: string; args?: Record<string, string> };
 export function lookup(messages: [key: string, text: string][]): (text: string) => Message | undefined {
   const exact = new Map(messages.map(([k, t]) => [t, k]));
   const patterns = messages
-    .filter(([, t]) => !t.startsWith(".") && t.includes("{$"))
+    // назва в лапках: без них шаблон ловив би будь-який напис
+    .filter(([, t]) => !t.startsWith(".") && t.includes("{$") && !/(?<!«)\{\$(?!n\})/.test(t))
     .map(([key, t]) => {
       const names: string[] = [];
       const source = t
         .split(/\{\$([\w-]+)\}/)
-        .map((part, i) => (i % 2 ? (names.push(part), "(\\d+)") : RegExp.escape(part)))
+        .map((part, i) => (i % 2 ? (names.push(part), part === "n" ? "(\\d+)" : "([^«»]+)") : RegExp.escape(part)))
         .join("");
       return { key, names, re: new RegExp(`^${source}$`) };
     });

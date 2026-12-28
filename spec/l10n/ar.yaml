@@ -141,7 +141,6 @@ set.set01.language: {text: "اللغة", source: "89b86a", state: machine}
 set.set01.off_this_device: {text: "متوقف · هذا الجهاز", source: "66448c", state: machine}
 set.set01.network: {text: "الشبكة", source: "53ebc5", state: machine}
 set.set01.2_relays_tor_off: {text: "مُرحِّلان · Tor متوقف", source: "8f2513", state: machine}
-set.set01.space_maiak: {text: "مساحة «ماياك»", source: "1e4b54", state: machine}
 set.set01.apps: {text: "التطبيقات", source: "d9a368", state: machine}
 set.set01.members_and_roles: {text: "الأعضاء والأدوار", source: "9332ef", state: machine}
 set.set01.data: {text: "البيانات", source: "580393", state: machine}
@@ -177,7 +176,7 @@ set.set04.allowed: {text: "مسموح", source: "77c7b4", state: machine}
 set.set04.read_state: {text: "حالة القراءة", source: "4d2bef", state: machine}
 set.set04.shared_across_all_devices: {text: "مشتركة بين كل الأجهزة", source: "7ea441", state: machine}
 set.set04.wake_up: {text: "الإيقاظ", source: "5c3d54", state: machine}
-set.set04.public_profile_only: {text: "للملف العام فقط", source: "71670e", state: machine}
+set.set04.public_profile_only: {text: "للملف الشخصي العام فقط", source: "71670e", state: machine}
 set.set04.do_not_disturb: {text: "عدم الإزعاج", source: "622f0e", state: machine}
 set.set04.off_quiet_hours: {text: "متوقف · ساعات الهدوء", source: "c24f8a", state: machine}
 set.set05.android_this_device_only: {text: "Android · هذا الجهاز فقط", source: "4a1277", state: machine}
@@ -199,7 +198,6 @@ set.set11.data_and_rights: {text: "البيانات والحقوق", source: "ba
 set.set11.what_is_stored_copy_deletion: {text: "ما يُخزَّن والنسخة والحذف", source: "098f35", state: machine}
 set.set12.person: {text: "شخص", source: "8c41ae", state: machine}
 set.set12.channel: {text: "قناة", source: "879f0b", state: machine}
-set.set13.new_permissions_for_inventory: {text: "أذونات جديدة لتطبيق «الجرد»", source: "c8cf46", state: machine}
 set.set13.read_only_until_you_agree: {text: "للقراءة فقط حتى الموافقة", source: "18aaa1", state: machine}
 set.set13.version_2_0: {text: "الإصدار 2.0", source: "3c9533", state: machine}
 set.set13.adds_barcodes_and_a_new: {text: "يضيف الرموز الشريطية وتنسيقًا جديدًا للقوائم", source: "d35bfc", state: machine}
@@ -230,8 +228,8 @@ set.set17.add_one_in_your_device: {text: "أضفها من إعدادات الج�
 set.set18.wake_up_via_relay: {text: "الإيقاظ عبر المُرحِّل", source: "8fea92", state: machine}
 set.set18.what_the_relay_sees: {text: "ما يراه المُرحِّل", source: "f1e6dd", state: machine}
 set.set18.device_token_and_time_no: {text: "رمز الجهاز والوقت دون أي محتوى", source: "497f5f", state: machine}
-set.set18.for_public_profiles_only: {text: "للملفات العامة فقط.", source: "a2c612", state: machine}
-set.set19.an_anonymous_profile_is_not: {text: "لا يُسجَّل الملف المجهول لدى أي خدمة إشعارات خارجية.", source: "db7820", state: machine}
+set.set18.for_public_profiles_only: {text: "للملفات الشخصية العامة فقط.", source: "a2c612", state: machine}
+set.set19.an_anonymous_profile_is_not: {text: "لا يُسجَّل الملف الشخصي المجهول لدى أي خدمة إشعارات خارجية.", source: "db7820", state: machine}
 set.set20.calls_and_messages_arrive_silently: {text: "تصل المكالمات والرسائل دون تنبيه ما دام VIDA مغلقًا.", source: "879857", state: machine}
 set.set20.open_phone_settings: {text: "فتح إعدادات الهاتف", source: "3e3acb", state: machine}
 set.set21.doesn_t_change_language_or: {text: "لا يغيّر اللغة أو البيانات", source: "e2ef83", state: machine}
@@ -303,3 +301,5 @@ set.set41.terms: {text: "الشروط", source: "a55a27", state: machine}
 set.set41.draft_not_yet_published: {text: "مسودة قبل النشر", source: "3eb37f", state: machine}
 set.set41.you_are_responsible_for_the: {text: "أنت مسؤول عن المحتوى الذي تشاركه. لا يمكن استرجاع النسخ التي تلقّاها الآخرون.", source: "97abfe", state: machine}
 set.set41.the_full_text_and_responsible: {text: "سيُحدَّد النص الكامل والجهة المسؤولة قبل الإصدار العام.", source: "34b0e5", state: machine}
+set.set01.space_named: {text: "مساحة «{$name}»", source: "3854f6", state: machine}
+set.set13.new_permissions_for: {text: "أذونات جديدة لتطبيق «{$app}»", source: "0fde0c", state: machine}

@@ -141,7 +141,6 @@ set.set01.language: {text: "Idioma", source: "89b86a", state: machine}
 set.set01.off_this_device: {text: "Desactivado · este dispositivo", source: "66448c", state: machine}
 set.set01.network: {text: "Red", source: "53ebc5", state: machine}
 set.set01.2_relays_tor_off: {text: "2 relés · Tor desactivado", source: "8f2513", state: machine}
-set.set01.space_maiak: {text: "ESPACIO «MAIAK»", source: "1e4b54", state: machine}
 set.set01.apps: {text: "Aplicaciones", source: "d9a368", state: machine}
 set.set01.members_and_roles: {text: "Miembros y roles", source: "9332ef", state: machine}
 set.set01.data: {text: "DATOS", source: "580393", state: machine}
@@ -199,7 +198,6 @@ set.set11.data_and_rights: {text: "Datos y derechos", source: "bad0c0", state: m
 set.set11.what_is_stored_copy_deletion: {text: "Qué se guarda, copia, eliminación", source: "098f35", state: machine}
 set.set12.person: {text: "Persona", source: "8c41ae", state: machine}
 set.set12.channel: {text: "Canal", source: "879f0b", state: machine}
-set.set13.new_permissions_for_inventory: {text: "Nuevos permisos de «Inventario»", source: "c8cf46", state: machine}
 set.set13.read_only_until_you_agree: {text: "Solo lectura hasta que aceptes", source: "18aaa1", state: machine}
 set.set13.version_2_0: {text: "Versión 2.0", source: "3c9533", state: machine}
 set.set13.adds_barcodes_and_a_new: {text: "Añade códigos de barras y un nuevo formato de listas", source: "d35bfc", state: machine}
@@ -303,3 +301,5 @@ set.set41.terms: {text: "Condiciones", source: "a55a27", state: machine}
 set.set41.draft_not_yet_published: {text: "Borrador previo a la publicación", source: "3eb37f", state: machine}
 set.set41.you_are_responsible_for_the: {text: "Eres responsable del contenido que compartes. Las copias que otros ya recibieron no se pueden retirar.", source: "97abfe", state: machine}
 set.set41.the_full_text_and_responsible: {text: "El texto completo y el responsable se definirán antes del lanzamiento público.", source: "34b0e5", state: machine}
+set.set01.space_named: {text: "ESPACIO «{$name}»", source: "3854f6", state: machine}
+set.set13.new_permissions_for: {text: "Nuevos permisos de «{$app}»", source: "0fde0c", state: machine}

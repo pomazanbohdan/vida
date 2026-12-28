@@ -141,7 +141,6 @@ set.set01.language: {text: "Мова", source: "89b86a", state: reviewed}
 set.set01.off_this_device: {text: "Вимкнено · цей пристрій", source: "66448c", state: reviewed}
 set.set01.network: {text: "Мережа", source: "53ebc5", state: reviewed}
 set.set01.2_relays_tor_off: {text: "2 релеї · Tor вимкнено", source: "8f2513", state: reviewed}
-set.set01.space_maiak: {text: "ПРОСТІР «МАЯК»", source: "1e4b54", state: reviewed}
 set.set01.apps: {text: "Застосунки", source: "d9a368", state: reviewed}
 set.set01.members_and_roles: {text: "Учасники й ролі", source: "9332ef", state: reviewed}
 set.set01.data: {text: "ДАНІ", source: "580393", state: reviewed}
@@ -199,7 +198,6 @@ set.set11.data_and_rights: {text: "Дані та права", source: "bad0c0", 
 set.set11.what_is_stored_copy_deletion: {text: "Що зберігається, копія, видалення", source: "098f35", state: reviewed}
 set.set12.person: {text: "Людина", source: "8c41ae", state: reviewed}
 set.set12.channel: {text: "Канал", source: "879f0b", state: reviewed}
-set.set13.new_permissions_for_inventory: {text: "Нові дозволи «Інвентар»", source: "c8cf46", state: reviewed}
 set.set13.read_only_until_you_agree: {text: "До згоди — лише читання", source: "18aaa1", state: reviewed}
 set.set13.version_2_0: {text: "Версія 2.0", source: "3c9533", state: reviewed}
 set.set13.adds_barcodes_and_a_new: {text: "Додає штрихкоди й новий формат списків", source: "d35bfc", state: reviewed}
@@ -303,3 +301,5 @@ set.set41.terms: {text: "Умови", source: "a55a27", state: reviewed}
 set.set41.draft_not_yet_published: {text: "Чернетка до публікації", source: "3eb37f", state: reviewed}
 set.set41.you_are_responsible_for_the: {text: "Ви відповідаєте за вміст, яким ділитеся. Копії, вже отримані іншими, відкликати неможливо.", source: "97abfe", state: reviewed}
 set.set41.the_full_text_and_responsible: {text: "Повний текст і відповідальну особу визначимо до публічного випуску.", source: "34b0e5", state: reviewed}
+set.set01.space_named: {text: "ПРОСТІР «{$name}»", source: "3854f6", state: reviewed}
+set.set13.new_permissions_for: {text: "Нові дозволи «{$app}»", source: "0fde0c", state: reviewed}
