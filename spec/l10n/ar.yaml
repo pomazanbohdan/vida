@@ -794,7 +794,7 @@ con.enabled: {text: "مفعّل", source: "df174a", state: machine}
 con.private_identity: {text: "الهوية الخاصة", source: "7b42ce", state: machine}
 con.not_shared: {text: "لا تُشارَك", source: "0872bf", state: machine}
 con.snapshot: {text: "لقطة", source: "b08ae3", state: machine}
-con.snapshot_default: {text: "لا يُحدَّث · افتراضي", source: "230532", state: machine}
+con.snapshot_default: {text: "لا تُحدَّث · افتراضية", source: "230532", state: machine}
 con.updatable_access: {text: "وصول قابل للتحديث", source: "830e72", state: machine}
 con.can_be_revoked: {text: "يمكن سحبه", source: "f0183c", state: machine}
 con.what_to_remove: {text: "ما الذي يُزال تحديدًا", source: "e2c4c1", state: machine}

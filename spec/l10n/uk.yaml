@@ -867,7 +867,7 @@ con.who_to_share_with: {text: "Кому передати", source: "1c6026", sta
 con.team_chat: {text: "Чат команди", source: "9f4fb6", state: reviewed}
 con.who_to_give_access: {text: "Кому відкрити доступ", source: "602c0e", state: reviewed}
 con.card_access: {text: "Доступ до картки", source: "5fd760", state: reviewed}
-con.sees_phone_changes_since_today: {text: "Бачить зміни телефону · з сьогодні", source: "f049d7", state: reviewed}
+con.sees_phone_changes_since_today: {text: "Бачить зміни телефону · відсьогодні", source: "f049d7", state: reviewed}
 con.sees_phone_changes_since_dec_12: {text: "Бачить зміни телефону · з 12 грудня", source: "c43b7e", state: reviewed}
 con.revoke_access_by_tap_note: {text: "Дотик по отримувачу — відкликати доступ. Уже отримане в нього лишиться.", source: "8a4867", state: reviewed}
 con.recipient_no_longer_receives_changes: {text: "Цей отримувач більше не отримує змін картки. Інші доступи не змінилися.", source: "65b224", state: reviewed}

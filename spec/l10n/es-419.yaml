@@ -863,7 +863,7 @@ con.website: {text: "Sitio web", source: "2e8a57", state: machine}
 con.contact_person: {text: "Persona de contacto", source: "b6ca92", state: machine}
 con.email: {text: "Correo electrónico", source: "84add5", state: machine}
 con.save_card: {text: "Guardar tarjeta", source: "053e07", state: machine}
-con.who_to_share_with: {text: "A quién compartir", source: "1c6026", state: machine}
+con.who_to_share_with: {text: "Con quién compartir", source: "1c6026", state: machine}
 con.team_chat: {text: "Chat del equipo", source: "9f4fb6", state: machine}
 con.who_to_give_access: {text: "A quién dar acceso", source: "602c0e", state: machine}
 con.card_access: {text: "Acceso a la tarjeta", source: "5fd760", state: machine}

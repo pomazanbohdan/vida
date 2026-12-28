@@ -867,8 +867,8 @@ con.who_to_share_with: {text: "分享给谁", source: "1c6026", state: machine}
 con.team_chat: {text: "团队聊天", source: "9f4fb6", state: machine}
 con.who_to_give_access: {text: "向谁开放访问", source: "602c0e", state: machine}
 con.card_access: {text: "卡片访问权限", source: "5fd760", state: machine}
-con.sees_phone_changes_since_today: {text: "可查看手机更改 · 从今天起", source: "f049d7", state: machine}
-con.sees_phone_changes_since_dec_12: {text: "可查看手机更改 · 自 12 月 12 日起", source: "c43b7e", state: machine}
+con.sees_phone_changes_since_today: {text: "可查看电话号码变更 · 从今天起", source: "f049d7", state: machine}
+con.sees_phone_changes_since_dec_12: {text: "可查看电话号码变更 · 自 12 月 12 日起", source: "c43b7e", state: machine}
 con.revoke_access_by_tap_note: {text: "轻点接收者以撤销访问。对方已收到的内容会保留。", source: "8a4867", state: machine}
 con.recipient_no_longer_receives_changes: {text: "该接收者不再接收卡片更改。其他访问权限未变。", source: "65b224", state: machine}
 con.vcf_import: {text: "导入 .vcf", source: "d996f4", state: machine}
@@ -883,7 +883,7 @@ con.mail: {text: "邮箱", source: "92379c", state: machine}
 con.contact_notes: {text: "联系人备注", source: "83436f", state: machine}
 con.stay_here: {text: "保留在此处", source: "cc643c", state: machine}
 con.new_unlinked_card: {text: "将创建一张新卡片，与原卡片不关联。", source: "cd4ff2", state: machine}
-con.only_you: {text: "仅你可见", source: "64fe84", state: machine}
+con.only_you: {text: "只有你", source: "64fe84", state: machine}
 con.create_copy: {text: "创建副本", source: "2a1829", state: machine}
 con.record_deleted_in_source: {text: "来源中的记录已删除", source: "50ea20", state: machine}
 con.delete_in_vida_too: {text: "也在 VIDA 中删除", source: "f0cc0c", state: machine}
