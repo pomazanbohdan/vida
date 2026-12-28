@@ -555,3 +555,175 @@ date.mon_short: {text: "Mon"}
 msg.comments: {text: "Comments"}
 msg.space_members: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} member}}\n* {{{$text} · {$n} members}}", screens: [MSG]}
 chat.space_personal: {text: "{$text} · Personal", screens: [CHL]}
+inf.media_files: {text: "Media and files"}
+inf.notifications_enabled: {text: "Enabled"}
+inf.disappearing_messages: {text: "Disappearing messages"}
+inf.block: {text: "Block"}
+inf.delete_chat: {text: "Delete chat"}
+inf.my_tag: {text: "My tag"}
+inf.group_management: {text: "Group management"}
+inf.members: {text: "Members"}
+inf.add_member: {text: "Add member"}
+inf.leave_group: {text: "Leave group"}
+inf.mute_1_hour: {text: "Mute for 1 hour"}
+inf.mute_8_hours: {text: "Mute for 8 hours"}
+inf.mute_forever: {text: "Mute forever"}
+inf.days: {text: ".input {$n :integer}\n.match $n\none {{{$n} day}}\n* {{{$n} days}}"}
+inf.disappearing_copies_note: {text: "Copies saved by others won't disappear."}
+inf.author_date: {text: "{$text} · June 12", screens: [INF]}
+inf.kind_task: {text: "Task"}
+inf.query_label: {text: "Query"}
+inf.pinned_label: {text: "Pinned"}
+inf.member_permissions: {text: "Member permissions"}
+inf.perm_send_messages: {text: "Send messages"}
+inf.perm_send_files: {text: "Send files"}
+inf.perm_add_members: {text: "Add members"}
+inf.perm_pin: {text: "Pin"}
+inf.perm_create_topics: {text: "Create topics"}
+inf.slow_mode: {text: "Slow mode"}
+inf.slow_mode_30s: {text: ".input {$n :integer}\n.match $n\none {{{$n} message per 30 seconds}}\n* {{{$n} messages per 30 seconds}}"}
+inf.slow_mode_5m: {text: ".input {$n :integer}\n.match $n\none {{{$n} message per 5 minutes}}\n* {{{$n} messages per 5 minutes}}"}
+inf.tag_in_group: {text: "Tag in this group"}
+inf.action_message: {text: "Message"}
+inf.role_and_tag: {text: "Role and tag"}
+inf.forbid_writing: {text: "Forbid writing"}
+inf.block_in_group: {text: "Block in group"}
+inf.remove_from_group: {text: "Remove from group"}
+inf.pinned_message: {text: "Pinned: {$text}", screens: [INF]}
+inf.task_in_progress: {text: "{$text} · In progress", screens: [INF]}
+inf.file_size_kb: {text: "{$file} · {$n} KB"}
+inf.time_edited: {text: "{$time} · edited"}
+inf.slow_mode_wait_time: {text: "You can write again in {$time}"}
+inf.blocked_banner: {text: "Blocked"}
+inf.voice_with_duration: {text: "Voice message · {$time}"}
+inf.unblock: {text: "Unblock"}
+inf.report_title: {text: "Report"}
+inf.report_spam: {text: "Spam"}
+inf.report_abuse_or_harassment: {text: "Abuse or harassment"}
+inf.report_fraud: {text: "Fraud"}
+inf.report_other: {text: "Other"}
+inf.report_note: {text: "Admins will receive the report and the selected message."}
+inf.submit_report: {text: "Submit report"}
+inf.reports_title: {text: "Reports"}
+inf.report_item_time: {text: "Message · {$text} · {$time}", screens: [INF]}
+inf.report_abuse: {text: "Abuse"}
+inf.report_item_yesterday: {text: "Message · {$text} · yesterday", screens: [INF]}
+inf.delete_message: {text: "Delete message"}
+inf.dismiss_report: {text: "Dismiss report"}
+inf.management: {text: "Management"}
+inf.group_owner_label: {text: "{$text} · you're the owner", screens: [INF]}
+inf.name_and_description: {text: "Name and description"}
+inf.group_type: {text: "Group type"}
+inf.private_group: {text: "Private"}
+inf.invite_links: {text: "Invite links"}
+inf.join_requests: {text: "Join requests"}
+inf.admins: {text: "Admins"}
+inf.reactions: {text: "Reactions"}
+inf.deleted_members: {text: "Deleted"}
+inf.recent_actions: {text: "Recent actions"}
+inf.history_for_new: {text: "History for new members"}
+inf.delete_group: {text: "Delete group"}
+inf.description: {text: "Description"}
+inf.change_photo: {text: "Change photo"}
+inf.type_and_access: {text: "Type and access"}
+inf.public_group: {text: "Public"}
+inf.address: {text: "Address"}
+inf.address_created_from_key: {text: "{$text} · created from a key", screens: [INF]}
+inf.approve_requests: {text: "Approve requests"}
+inf.restrict_copy_forward: {text: "Restrict copying and forwarding"}
+inf.from_space_count: {text: "From space · {$n}"}
+inf.group_relays: {text: "Group relays"}
+inf.relays_from_space: {text: "FROM SPACE"}
+inf.relay_changes_in_space: {text: "Changes in the space"}
+inf.relays_additional: {text: "ADDITIONAL"}
+inf.days_per_member_gb: {text: ".input {$n :integer}\n.match $n\none {{{$n} day · 1 GB per member}}\n* {{{$n} days · 1 GB per member}}"}
+inf.section_main: {text: "MAIN"}
+inf.link_active_summary: {text: ".input {$n :integer}\n.match $n\none {{Active · {$n} day left · 4 joined}}\n* {{Active · {$n} days left · 4 joined}}"}
+inf.link_until_2_of_10: {text: "Until June 14 · 2 of 10"}
+inf.section_revoked: {text: "REVOKED"}
+inf.link_revoked_2_june: {text: "Revoked on June 2"}
+inf.section_expired: {text: "EXPIRED"}
+inf.link_expired_1_june: {text: "Expired on June 1"}
+inf.create_link: {text: "Create link"}
+inf.new_link: {text: "New link"}
+inf.validity_header: {text: "VALID"}
+inf.no_expiry: {text: "No expiry"}
+inf.join_limit_header: {text: "JOIN LIMIT"}
+inf.no_limit: {text: "No limit"}
+inf.revoke: {text: "Revoke"}
+inf.pending_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} waiting}}\n* {{{$n} waiting}}"}
+inf.via_link_name: {text: "Via the link “{$name}”"}
+inf.via_search: {text: "Via search"}
+inf.approve_all: {text: "Approve all"}
+inf.approve: {text: "Approve"}
+inf.role_admin_all_rights: {text: "Admin · all rights"}
+inf.role_moderator_messages: {text: "Moderator · messages"}
+inf.add_admin: {text: "Add admin"}
+inf.group_admin_title: {text: "Group admin"}
+inf.role_label: {text: "Role label"}
+inf.perm_edit_group_profile: {text: "Edit group profile"}
+inf.perm_delete_messages: {text: "Delete messages"}
+inf.perm_block_members: {text: "Block members"}
+inf.perm_invite_links: {text: "Invite by link"}
+inf.perm_manage_topics: {text: "Manage topics"}
+inf.perm_add_admins: {text: "Add admins"}
+inf.transfer_ownership: {text: "Transfer ownership"}
+inf.revoke_rights: {text: "Revoke rights"}
+inf.reactions_selected_only: {text: "Selected only"}
+inf.reactions_off: {text: "Off"}
+inf.unknown_id: {text: "Unknown {$text}", screens: [INF]}
+inf.remove_member: {text: "Remove member"}
+inf.show_actions: {text: "Show actions"}
+inf.period_48h: {text: ".input {$n :integer}\n.match $n\none {{Last {$n} hour}}\n* {{Last {$n} hours}}"}
+inf.yesterday_time: {text: "yesterday, {$time}"}
+inf.date_12_june: {text: "June 12"}
+inf.date_11_june: {text: "June 11"}
+inf.action_relay_added: {text: "Relay added"}
+inf.relays_view_title: {text: "Relays: view"}
+inf.changed_by_owner_admins: {text: "The owner and admins can change this."}
+inf.pending_confirmation_title: {text: "Awaiting confirmation"}
+inf.relays_group: {text: "Relays · {$text}", screens: [INF]}
+inf.relay_change_pending_note: {text: "The change is awaiting confirmation. The old relays are still active."}
+inf.status_pending: {text: "Pending"}
+inf.relay_being_removed: {text: "Relay being removed"}
+inf.relay_removed_works_days: {text: ".input {$n :integer}\n.match $n\none {{Removed · works for {$n} more day}}\n* {{Removed · works for {$n} more days}}"}
+inf.remove_relay_question: {text: "Remove relay?"}
+inf.remove_relay_note: {text: ".input {$n :integer}\n.match $n\none {{It will keep receiving and sending data for {$n} more day so offline members get the new list.}}\n* {{It will keep receiving and sending data for {$n} more days so offline members get the new list.}}"}
+inf.remove_relay: {text: "Remove relay"}
+inf.on_community_relays: {text: "On community relays"}
+inf.retention_period: {text: "Retention period"}
+inf.quota_per_member: {text: "Per-member quota"}
+inf.one_gb: {text: "1 GB"}
+inf.quota_total: {text: "Total quota"}
+inf.twenty_gb: {text: "20 GB"}
+inf.storage_used_note: {text: "{$size} GB used. The owner and admins can change this."}
+inf.storage_full_note: {text: "When storage is full, the oldest data is deleted."}
+inf.status_expired: {text: "Expired"}
+inf.need_new_link: {text: "A new link is needed"}
+inf.expired_note_1_june: {text: "Expired on June 1. You can't join with this link anymore."}
+inf.create_new_link: {text: "Create a new link"}
+inf.access_states: {text: "Access states"}
+inf.state_active: {text: "Active"}
+inf.state_active_desc: {text: "Works now"}
+inf.state_expiring: {text: "Expiring"}
+inf.state_expiring_desc: {text: "Will end soon"}
+inf.state_needs_new: {text: "Needs a new one"}
+inf.state_revoked: {text: "Revoked"}
+inf.state_revoked_desc: {text: "Revoked early"}
+inf.state_blocked: {text: "Blocked"}
+inf.state_blocked_desc: {text: "Actions are not allowed"}
+inf.author_in_chat: {text: "Author in chat"}
+inf.type_in_chat: {text: "Type in chat"}
+inf.type_text: {text: "Text"}
+inf.type_photo_video: {text: "Photos and videos"}
+inf.filter_author_selected: {text: "Author: selected"}
+inf.no_results_filters: {text: "Nothing found with the selected filters."}
+inf.filter_type_selected: {text: "Type: selected"}
+inf.voice_message: {text: "Voice message"}
+inf.can_manage_members: {text: "Can manage members"}
+inf.log_blocked_yesterday: {text: "Blocked · {$text} · yesterday", screens: [INF]}
+inf.log_blocked_id: {text: "Blocked “{$name}” · {$text}", screens: [INF]}
+inf.log_message_deleted: {text: "Message deleted · {$text}", screens: [INF]}
+inf.log_link_created: {text: "Link “{$name}” created · {$text}", screens: [INF]}
+inf.log_slow_mode_on: {text: "Slow mode turned on · {$text}", screens: [INF]}
+inf.log_message_pinned: {text: "Message pinned · {$text}", screens: [INF]}

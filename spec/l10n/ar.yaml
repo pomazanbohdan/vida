@@ -555,3 +555,175 @@ date.mon_short: {text: "الاثنين", source: "24b2a0", state: machine}
 msg.comments: {text: "التعليقات", source: "fce06e", state: machine}
 msg.space_members: {text: ".input {$n :integer}\n.match $n\nzero {{{$text} · لا أعضاء}}\none {{{$text} · عضو واحد}}\ntwo {{{$text} · عضوان}}\nfew {{{$text} · {$n} أعضاء}}\nmany {{{$text} · {$n} عضوًا}}\n* {{{$text} · {$n} عضو}}", source: "75b670", state: machine}
 chat.space_personal: {text: "{$text} · شخصي", source: "daac81", state: machine}
+inf.media_files: {text: "الوسائط والملفات", source: "b5a7a8", state: machine}
+inf.notifications_enabled: {text: "مفعّلة", source: "df174a", state: machine}
+inf.disappearing_messages: {text: "الرسائل ذاتية الاختفاء", source: "57e7d6", state: machine}
+inf.block: {text: "حظر", source: "82dd2c", state: machine}
+inf.delete_chat: {text: "حذف المحادثة", source: "db9121", state: machine}
+inf.my_tag: {text: "وسمي", source: "235389", state: machine}
+inf.group_management: {text: "إدارة المجموعة", source: "a344cd", state: machine}
+inf.members: {text: "الأعضاء", source: "1cb449", state: machine}
+inf.add_member: {text: "إضافة عضو", source: "170ad0", state: machine}
+inf.leave_group: {text: "مغادرة المجموعة", source: "925789", state: machine}
+inf.mute_1_hour: {text: "كتم لمدة ساعة واحدة", source: "0b1bf2", state: machine}
+inf.mute_8_hours: {text: "كتم لمدة 8 ساعات", source: "e7d88c", state: machine}
+inf.mute_forever: {text: "كتم دائم", source: "f6e58b", state: machine}
+inf.days: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} يوم}}\none {{{$n} يوم}}\ntwo {{{$n} يوم}}\nfew {{{$n} أيام}}\nmany {{{$n} يومًا}}\n* {{{$n} يوم}}", source: "91353d", state: machine}
+inf.disappearing_copies_note: {text: "لن تختفي النسخ المحفوظة لدى الآخرين.", source: "26017a", state: machine}
+inf.author_date: {text: "{$text} · 12 يونيو", source: "56fb46", state: machine}
+inf.kind_task: {text: "مهمة", source: "7bb0dd", state: machine}
+inf.query_label: {text: "الاستعلام", source: "a618b4", state: machine}
+inf.pinned_label: {text: "مثبّت", source: "f93121", state: machine}
+inf.member_permissions: {text: "صلاحيات الأعضاء", source: "c9c6b8", state: machine}
+inf.perm_send_messages: {text: "إرسال الرسائل", source: "beb222", state: machine}
+inf.perm_send_files: {text: "إرسال الملفات", source: "ea4b35", state: machine}
+inf.perm_add_members: {text: "إضافة أعضاء", source: "b51503", state: machine}
+inf.perm_pin: {text: "تثبيت", source: "9c9184", state: machine}
+inf.perm_create_topics: {text: "إنشاء المواضيع", source: "5df6aa", state: machine}
+inf.slow_mode: {text: "الوضع البطيء", source: "e96f67", state: machine}
+inf.slow_mode_30s: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} رسالة كل 30 ثانية}}\none {{{$n} رسالة كل 30 ثانية}}\ntwo {{{$n} رسالة كل 30 ثانية}}\nfew {{{$n} رسائل كل 30 ثانية}}\nmany {{{$n} رسالة كل 30 ثانية}}\n* {{{$n} رسالة كل 30 ثانية}}", source: "d6aed1", state: machine}
+inf.slow_mode_5m: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} رسالة كل 5 دقائق}}\none {{{$n} رسالة كل 5 دقائق}}\ntwo {{{$n} رسالة كل 5 دقائق}}\nfew {{{$n} رسائل كل 5 دقائق}}\nmany {{{$n} رسالة كل 5 دقائق}}\n* {{{$n} رسالة كل 5 دقائق}}", source: "2f0497", state: machine}
+inf.tag_in_group: {text: "الوسم في هذه المجموعة", source: "c66446", state: machine}
+inf.action_message: {text: "مراسلة", source: "68f414", state: machine}
+inf.role_and_tag: {text: "الدور والوسم", source: "9b3e8e", state: machine}
+inf.forbid_writing: {text: "منع الكتابة", source: "c11838", state: machine}
+inf.block_in_group: {text: "الحظر في المجموعة", source: "cc5cf6", state: machine}
+inf.remove_from_group: {text: "إزالة من المجموعة", source: "f19f89", state: machine}
+inf.pinned_message: {text: "مثبّت: {$text}", source: "3f24e5", state: machine}
+inf.task_in_progress: {text: "{$text} · قيد التنفيذ", source: "8c0183", state: machine}
+inf.file_size_kb: {text: "{$file} · {$n} ك.ب", source: "f067cd", state: machine}
+inf.time_edited: {text: "{$time} · معدّل", source: "2e0c13", state: machine}
+inf.slow_mode_wait_time: {text: "يمكن الكتابة مرة أخرى بعد {$time}", source: "7de55a", state: machine}
+inf.blocked_banner: {text: "محظور", source: "99613c", state: machine}
+inf.voice_with_duration: {text: "رسالة صوتية · {$time}", source: "01b9ad", state: machine}
+inf.unblock: {text: "إلغاء الحظر", source: "12aabd", state: machine}
+inf.report_title: {text: "إبلاغ", source: "ee45c3", state: machine}
+inf.report_spam: {text: "رسائل مزعجة", source: "d8628a", state: machine}
+inf.report_abuse_or_harassment: {text: "الإساءة أو التحرش", source: "5c6d2a", state: machine}
+inf.report_fraud: {text: "احتيال", source: "86b476", state: machine}
+inf.report_other: {text: "أخرى", source: "6e6a6f", state: machine}
+inf.report_note: {text: "سيصل الإبلاغ والرسالة المحددة إلى المشرفين.", source: "ef1b7c", state: machine}
+inf.submit_report: {text: "إرسال الإبلاغ", source: "a66812", state: machine}
+inf.reports_title: {text: "الإبلاغات", source: "88bc3f", state: machine}
+inf.report_item_time: {text: "رسالة · {$text} · {$time}", source: "015300", state: machine}
+inf.report_abuse: {text: "إساءة", source: "411d6e", state: machine}
+inf.report_item_yesterday: {text: "رسالة · {$text} · أمس", source: "113509", state: machine}
+inf.delete_message: {text: "حذف الرسالة", source: "3c82c2", state: machine}
+inf.dismiss_report: {text: "رفض الإبلاغ", source: "004232", state: machine}
+inf.management: {text: "الإدارة", source: "63cecc", state: machine}
+inf.group_owner_label: {text: "{$text} · أنت المالك", source: "ad724a", state: machine}
+inf.name_and_description: {text: "الاسم والوصف", source: "fa2fb5", state: machine}
+inf.group_type: {text: "نوع المجموعة", source: "44b5df", state: machine}
+inf.private_group: {text: "خاصة", source: "237dfa", state: machine}
+inf.invite_links: {text: "روابط الدعوة", source: "b6a8f6", state: machine}
+inf.join_requests: {text: "طلبات الانضمام", source: "ed8709", state: machine}
+inf.admins: {text: "المشرفون", source: "ed6b52", state: machine}
+inf.reactions: {text: "التفاعلات", source: "16d1d6", state: machine}
+inf.deleted_members: {text: "المحذوفون", source: "441bda", state: machine}
+inf.recent_actions: {text: "الإجراءات الأخيرة", source: "a21511", state: machine}
+inf.history_for_new: {text: "السجل للأعضاء الجدد", source: "f419f2", state: machine}
+inf.delete_group: {text: "حذف المجموعة", source: "b6f15b", state: machine}
+inf.description: {text: "الوصف", source: "55f8eb", state: machine}
+inf.change_photo: {text: "تغيير الصورة", source: "ed5690", state: machine}
+inf.type_and_access: {text: "النوع والوصول", source: "f5639e", state: machine}
+inf.public_group: {text: "عامة", source: "dc5eb7", state: machine}
+inf.address: {text: "العنوان", source: "d70f93", state: machine}
+inf.address_created_from_key: {text: "{$text} · أُنشئت من مفتاح", source: "65db45", state: machine}
+inf.approve_requests: {text: "الموافقة على الطلبات", source: "fbcb5d", state: machine}
+inf.restrict_copy_forward: {text: "منع النسخ وإعادة الإرسال", source: "bbf5e3", state: machine}
+inf.from_space_count: {text: "من المساحة · {$n}", source: "dc35e7", state: machine}
+inf.group_relays: {text: "مُرحِّلات المجموعة", source: "99703a", state: machine}
+inf.relays_from_space: {text: "من المساحة", source: "90d5a6", state: machine}
+inf.relay_changes_in_space: {text: "يتغير في المساحة", source: "f5b982", state: machine}
+inf.relays_additional: {text: "إضافية", source: "ca7786", state: machine}
+inf.days_per_member_gb: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} يوم · 1 غ.ب لكل عضو}}\none {{{$n} يوم · 1 غ.ب لكل عضو}}\ntwo {{{$n} يوم · 1 غ.ب لكل عضو}}\nfew {{{$n} أيام · 1 غ.ب لكل عضو}}\nmany {{{$n} يومًا · 1 غ.ب لكل عضو}}\n* {{{$n} يوم · 1 غ.ب لكل عضو}}", source: "69814d", state: machine}
+inf.section_main: {text: "الرئيسي", source: "12b2b7", state: machine}
+inf.link_active_summary: {text: ".input {$n :integer}\n.match $n\nzero {{نشط · المتبقي {$n} يوم · عدد المنضمين: 4}}\none {{نشط · المتبقي {$n} يوم · عدد المنضمين: 4}}\ntwo {{نشط · المتبقي {$n} يوم · عدد المنضمين: 4}}\nfew {{نشط · المتبقي {$n} أيام · عدد المنضمين: 4}}\nmany {{نشط · المتبقي {$n} يومًا · عدد المنضمين: 4}}\n* {{نشط · المتبقي {$n} يوم · عدد المنضمين: 4}}", source: "4cb9bd", state: machine}
+inf.link_until_2_of_10: {text: "حتى 14 يونيو · 2 من 10", source: "e89afc", state: machine}
+inf.section_revoked: {text: "الملغاة", source: "cfd92d", state: machine}
+inf.link_revoked_2_june: {text: "أُلغي في 2 يونيو", source: "0adf33", state: machine}
+inf.section_expired: {text: "منتهية", source: "72c0bb", state: machine}
+inf.link_expired_1_june: {text: "انتهى في 1 يونيو", source: "ad3505", state: machine}
+inf.create_link: {text: "إنشاء رابط", source: "17b825", state: machine}
+inf.new_link: {text: "رابط جديد", source: "88dfa9", state: machine}
+inf.validity_header: {text: "الصلاحية", source: "66bb2f", state: machine}
+inf.no_expiry: {text: "بلا انتهاء", source: "39d436", state: machine}
+inf.join_limit_header: {text: "حد الانضمام", source: "243fd0", state: machine}
+inf.no_limit: {text: "بلا حد", source: "10850b", state: machine}
+inf.revoke: {text: "سحب", source: "0be720", state: machine}
+inf.pending_count: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} بانتظار الموافقة}}\none {{{$n} بانتظار الموافقة}}\ntwo {{{$n} بانتظار الموافقة}}\nfew {{{$n} بانتظار الموافقة}}\nmany {{{$n} بانتظار الموافقة}}\n* {{{$n} بانتظار الموافقة}}", source: "d4ab53", state: machine}
+inf.via_link_name: {text: "عبر الرابط «{$name}»", source: "495638", state: machine}
+inf.via_search: {text: "عبر البحث", source: "2728b1", state: machine}
+inf.approve_all: {text: "قبول الكل", source: "8818d9", state: machine}
+inf.approve: {text: "قبول", source: "7b2c7f", state: machine}
+inf.role_admin_all_rights: {text: "المشرف · جميع الصلاحيات", source: "f0b5d3", state: machine}
+inf.role_moderator_messages: {text: "مشرف محتوى · الرسائل", source: "459e0d", state: machine}
+inf.add_admin: {text: "إضافة مشرف", source: "572145", state: machine}
+inf.group_admin_title: {text: "مشرف المجموعة", source: "ebbe8c", state: machine}
+inf.role_label: {text: "وسم الدور", source: "62eb8a", state: machine}
+inf.perm_edit_group_profile: {text: "تعديل ملف المجموعة", source: "19fc11", state: machine}
+inf.perm_delete_messages: {text: "حذف الرسائل", source: "93f367", state: machine}
+inf.perm_block_members: {text: "حظر الأعضاء", source: "833ff6", state: machine}
+inf.perm_invite_links: {text: "الدعوة عبر الروابط", source: "58db4a", state: machine}
+inf.perm_manage_topics: {text: "إدارة المواضيع", source: "5e7181", state: machine}
+inf.perm_add_admins: {text: "إضافة المشرفين", source: "d7c788", state: machine}
+inf.transfer_ownership: {text: "نقل الملكية", source: "a6819e", state: machine}
+inf.revoke_rights: {text: "سحب الصلاحيات", source: "975ac1", state: machine}
+inf.reactions_selected_only: {text: "المحددة فقط", source: "1a64d7", state: machine}
+inf.reactions_off: {text: "معطّلة", source: "e3de5a", state: machine}
+inf.unknown_id: {text: "مجهول {$text}", source: "9da578", state: machine}
+inf.remove_member: {text: "إزالة عضو", source: "1c31d1", state: machine}
+inf.show_actions: {text: "عرض الإجراءات", source: "d8de24", state: machine}
+inf.period_48h: {text: ".input {$n :integer}\n.match $n\nzero {{آخر {$n} ساعة}}\none {{آخر {$n} ساعة}}\ntwo {{آخر {$n} ساعة}}\nfew {{آخر {$n} ساعات}}\nmany {{آخر {$n} ساعة}}\n* {{آخر {$n} ساعة}}", source: "b6807f", state: machine}
+inf.yesterday_time: {text: "أمس، {$time}", source: "cb6434", state: machine}
+inf.date_12_june: {text: "12 يونيو", source: "d68a2a", state: machine}
+inf.date_11_june: {text: "11 يونيو", source: "dee06a", state: machine}
+inf.action_relay_added: {text: "أُضيف المُرحِّل", source: "73993c", state: machine}
+inf.relays_view_title: {text: "المُرحِّلات: عرض", source: "c95077", state: machine}
+inf.changed_by_owner_admins: {text: "التغيير متاح للمالك والمشرفين.", source: "125c58", state: machine}
+inf.pending_confirmation_title: {text: "بانتظار التأكيد", source: "26f45c", state: machine}
+inf.relays_group: {text: "المُرحِّلات · {$text}", source: "43d0b7", state: machine}
+inf.relay_change_pending_note: {text: "التغيير بانتظار التأكيد. المُرحِّلات القديمة ما زالت تعمل.", source: "5a342d", state: machine}
+inf.status_pending: {text: "قيد الانتظار", source: "96f608", state: machine}
+inf.relay_being_removed: {text: "يجري إزالة المُرحِّل", source: "9cb7c9", state: machine}
+inf.relay_removed_works_days: {text: ".input {$n :integer}\n.match $n\nzero {{تمت الإزالة · نشط لمدة {$n} يوم إضافي}}\none {{تمت الإزالة · نشط لمدة {$n} يوم إضافي}}\ntwo {{تمت الإزالة · نشط لمدة {$n} يوم إضافي}}\nfew {{تمت الإزالة · نشط لمدة {$n} أيام إضافية}}\nmany {{تمت الإزالة · نشط لمدة {$n} يومًا إضافيًا}}\n* {{تمت الإزالة · نشط لمدة {$n} يوم إضافي}}", source: "c282d9", state: machine}
+inf.remove_relay_question: {text: "إزالة المُرحِّل؟", source: "0cb0b8", state: machine}
+inf.remove_relay_note: {text: ".input {$n :integer}\n.match $n\nzero {{لمدة {$n} يوم إضافي ستستمر عملية استقبال البيانات وإرسالها لوصول القائمة الجديدة إلى الأعضاء غير المتصلين.}}\none {{لمدة {$n} يوم إضافي ستستمر عملية استقبال البيانات وإرسالها لوصول القائمة الجديدة إلى الأعضاء غير المتصلين.}}\ntwo {{لمدة {$n} يوم إضافي ستستمر عملية استقبال البيانات وإرسالها لوصول القائمة الجديدة إلى الأعضاء غير المتصلين.}}\nfew {{لمدة {$n} أيام إضافية ستستمر عملية استقبال البيانات وإرسالها لوصول القائمة الجديدة إلى الأعضاء غير المتصلين.}}\nmany {{لمدة {$n} يومًا إضافيًا ستستمر عملية استقبال البيانات وإرسالها لوصول القائمة الجديدة إلى الأعضاء غير المتصلين.}}\n* {{لمدة {$n} يوم إضافي ستستمر عملية استقبال البيانات وإرسالها لوصول القائمة الجديدة إلى الأعضاء غير المتصلين.}}", source: "c61a02", state: machine}
+inf.remove_relay: {text: "إزالة المُرحِّل", source: "5a216c", state: machine}
+inf.on_community_relays: {text: "على مُرحِّلات المجتمع", source: "caba55", state: machine}
+inf.retention_period: {text: "مدة الحفظ", source: "9393bf", state: machine}
+inf.quota_per_member: {text: "السعة لكل عضو", source: "f0e597", state: machine}
+inf.one_gb: {text: "1 غ.ب", source: "33015e", state: machine}
+inf.quota_total: {text: "إجمالي السعة", source: "d5060b", state: machine}
+inf.twenty_gb: {text: "20 غ.ب", source: "e4037b", state: machine}
+inf.storage_used_note: {text: "المستخدم {$size} غ.ب. التغيير متاح للمالك والمشرفين.", source: "32e343", state: machine}
+inf.storage_full_note: {text: "عند امتلاء السعة، تُحذف أقدم البيانات.", source: "6a8ede", state: machine}
+inf.status_expired: {text: "منتهٍ", source: "a689a9", state: machine}
+inf.need_new_link: {text: "مطلوب رابط جديد", source: "3b37cd", state: machine}
+inf.expired_note_1_june: {text: "انتهى في 1 يونيو. لم يعد يمكن الانضمام عبر هذا الرابط.", source: "ffbd7f", state: machine}
+inf.create_new_link: {text: "إنشاء رابط جديد", source: "a62db8", state: machine}
+inf.access_states: {text: "حالات الوصول", source: "d04901", state: machine}
+inf.state_active: {text: "نشط", source: "a733b8", state: machine}
+inf.state_active_desc: {text: "سارٍ الآن", source: "4ca2d8", state: machine}
+inf.state_expiring: {text: "قارب على الانتهاء", source: "b98d67", state: machine}
+inf.state_expiring_desc: {text: "سينتهي قريبًا", source: "825a6a", state: machine}
+inf.state_needs_new: {text: "مطلوب جديد", source: "84243d", state: machine}
+inf.state_revoked: {text: "مسحوب", source: "85f17a", state: machine}
+inf.state_revoked_desc: {text: "أُلغي قبل موعده", source: "9c9ffe", state: machine}
+inf.state_blocked: {text: "محظور", source: "99613c", state: machine}
+inf.state_blocked_desc: {text: "الإجراءات غير مسموحة", source: "342c12", state: machine}
+inf.author_in_chat: {text: "المؤلف في المحادثة", source: "b0571f", state: machine}
+inf.type_in_chat: {text: "النوع في المحادثة", source: "3ca4bd", state: machine}
+inf.type_text: {text: "نص", source: "c3328c", state: machine}
+inf.type_photo_video: {text: "الصور والفيديو", source: "bfc3b7", state: machine}
+inf.filter_author_selected: {text: "المؤلف: محدد", source: "e963ec", state: machine}
+inf.no_results_filters: {text: "لا توجد نتائج مطابقة للفلاتر المحددة.", source: "972eec", state: machine}
+inf.filter_type_selected: {text: "النوع: محدد", source: "17a4ab", state: machine}
+inf.voice_message: {text: "رسالة صوتية", source: "999deb", state: machine}
+inf.can_manage_members: {text: "يمكن إدارة الأعضاء", source: "f44997", state: machine}
+inf.log_blocked_yesterday: {text: "حظر · {$text} · أمس", source: "f81e1c", state: machine}
+inf.log_blocked_id: {text: "حظر «{$name}» · {$text}", source: "539085", state: machine}
+inf.log_message_deleted: {text: "حذف رسالة · {$text}", source: "777da3", state: machine}
+inf.log_link_created: {text: "إنشاء الرابط «{$name}» · {$text}", source: "543c0e", state: machine}
+inf.log_slow_mode_on: {text: "تفعيل الوضع البطيء · {$text}", source: "33d714", state: machine}
+inf.log_message_pinned: {text: "تثبيت رسالة · {$text}", source: "36087f", state: machine}
