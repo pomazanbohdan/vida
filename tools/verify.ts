@@ -12,14 +12,18 @@ import { units } from "./units.ts";
 const problems: string[] = [];
 const fail = (area: string, text: string) => problems.push(`${area}: ${text}`);
 
-for (const [area, run] of [
-  ["типи", Bun.$`bun check tools`],
-  ["лінт", Bun.$`bun lint --type-aware tools`],
-] as const) {
-  const r = await run.cwd(ROOT).nothrow().quiet();
-  if (r.exitCode)
-    fail(area, (r.stdout.toString() + r.stderr.toString()).slice(0, 800));
-}
+await Promise.all(
+  (
+    [
+      ["типи", Bun.$`bun check tools`],
+      ["лінт", Bun.$`bun lint --type-aware tools`],
+    ] as const
+  ).map(async ([area, run]) => {
+    const r = await run.cwd(ROOT).nothrow().quiet();
+    if (r.exitCode)
+      fail(area, (r.stdout.toString() + r.stderr.toString()).slice(0, 800));
+  }),
+);
 
 const rules = await manifest();
 for (const f of await files())

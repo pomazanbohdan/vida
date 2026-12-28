@@ -91,7 +91,7 @@ export async function build(audit = false): Promise<void> {
       links: BuiltLink[];
       states: string[];
       svg: string;
-      tg: (Toggle & { svg: string })[];
+      tg: (Omit<Toggle, "alt"> & { svg: string })[];
     }
   > = {};
   const used = new Set<string>();
@@ -144,9 +144,9 @@ export async function build(audit = false): Promise<void> {
       states: nav.states[sid] ?? [],
       svg,
       // префікс id: вбудовані SVG не мають ділити clipPath з основним екраном
-      tg: s.tg.map((g, n) => ({
+      tg: s.tg.map(({ alt, ...g }, n) => ({
         ...g,
-        svg: clean(result.svg[`alt ${g.alt}`], sid).replace(
+        svg: clean(result.svg[`alt ${alt}`], sid).replace(
           /(id="|url\(#|href="#)/g,
           (m) => `${m}t${n}-`,
         ),

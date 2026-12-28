@@ -1,3 +1,4 @@
+import { rm, utimes } from "node:fs/promises";
 import { join } from "node:path";
 
 export const ROOT = join(import.meta.dir, "..");
@@ -15,10 +16,30 @@ export async function evaluate<T>(code: string, out?: string): Promise<T> {
   h.update(await Bun.file(FIG).bytes());
   h.update(await Bun.file(join(ROOT, "bun.lock")).bytes());
   const cache = Bun.file(join(ROOT, "build/cache", `${h.update(code).digest("hex")}.json`));
-  if (await cache.exists()) return (await cache.json()) as T;
+  if (await cache.exists()) {
+    const now = new Date();
+    await utimes(cache.name!, now, now);
+    return (await cache.json()) as T;
+  }
   const result = await run<T>(code);
   await Bun.write(cache, JSON.stringify(result));
+  await prune();
   return result;
+}
+
+/** Кеш тримає лише нещодавно вживане в межах CACHE_LIMIT. */
+const CACHE_LIMIT = 500e6;
+async function prune(): Promise<void> {
+  const dir = join(ROOT, "build/cache");
+  const entries = await Promise.all(
+    [...new Bun.Glob("*.json").scanSync(dir)].map(async (name) => ({
+      path: join(dir, name),
+      ...(await Bun.file(join(dir, name)).stat()),
+    })),
+  );
+  let total = 0;
+  for (const e of entries.toSorted((a, b) => b.mtimeMs - a.mtimeMs))
+    if ((total += e.size) > CACHE_LIMIT) await rm(e.path, { force: true });
 }
 
 async function run<T>(code: string, out?: string): Promise<T> {

@@ -5,7 +5,7 @@ import { ROOT, prototype } from "./lib.ts";
 import { buildApp, DIST } from "./app.ts";
 
 await buildApp();
-const server = Bun.serve({
+const serve = () => Bun.serve({
   port: 0,
   hostname: "127.0.0.1",
   fetch(req) {
@@ -14,6 +14,7 @@ const server = Bun.serve({
   },
   error: () => new Response(null, { status: 404 }),
 });
+const server = serve();
 const base = `http://127.0.0.1:${server.port}/`;
 const view = new Bun.WebView({ width: 390, height: 872 });
 await view.navigate(base);
@@ -82,24 +83,27 @@ const focused = await probe(confirmAt[0], `const a=[...document.querySelectorAll
 if (focused !== "Скасувати") problems.push(`підтвердження на ${confirmAt[0]}: у фокусі «${focused}»`);
 
 // жести, меню, поля й перемикачі (spec/behaviour.yaml)
-const helpers = `const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],wait=ms=>new Promise(r=>setTimeout(r,ms));
+// замість пауз: екран зʼявився й сторінка стихла (100 мс без змін, не довше 2 с)
+const settled = `new Promise(done=>{let t;const end=()=>{if(!document.querySelector('main[data-screen]')&&Date.now()-t0<3000){t=setTimeout(end,50);return}o.disconnect();removeEventListener('hashchange',poke);done()};const poke=()=>{clearTimeout(t);t=setTimeout(end,Date.now()-t0<2000?100:0)};const t0=Date.now(),o=new MutationObserver(poke);o.observe(document.documentElement,{subtree:true,childList:true,attributes:true,characterData:true});addEventListener('hashchange',poke);poke()})`;
+const helpers = `const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],wait=ms=>new Promise(r=>setTimeout(r,ms)),settled=()=>${settled};
   const pe=(el,type,x,y)=>el.dispatchEvent(new PointerEvent(type,{bubbles:true,pointerId:1,clientX:x,clientY:y,button:0,buttons:type==='pointerup'?0:1}));
   const swipe=async(el,dx)=>{const r=el.getBoundingClientRect(),y=r.top+r.height/2,x=r.left+r.width/2;pe(el,'pointerdown',x,y);await wait(20);pe(el,'pointermove',x+dx/2,y);await wait(30);pe(el,'pointermove',x+dx,y);await wait(30);pe(el,'pointerup',x+dx,y);await wait(150)};
   const type=async(el,v)=>{Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el),'value').set.call(el,v);el.dispatchEvent(new Event('input',{bubbles:true}));await wait(80)};
   const button=t=>all('button').find(b=>b.textContent.trim()===t);
   const dialog=()=>q('[role=dialog]')?.innerText??'';
   const status=()=>q('[role=status]')?.innerText??'';`;
-const act = async (screen: string, name: string, script: string, want: RegExp) => {
+const actIn = async (view: Bun.WebView, base: string, screen: string, name: string, script: string, want: RegExp) => {
   // новий запит: зміна самого лише #ID не є завантаженням, і navigate не завершується
   await view.navigate(`${base}?b=${behaviours}#${screen}`);
   console.error("поведінка", screen, name);
-  await Bun.sleep(400);
+  await view.evaluate(settled);
   const got = String(await view.evaluate(`(async()=>{${helpers}${script}})().catch(e=>'помилка '+e.message)`));
   // впалий прохід не рахується успіхом, навіть коли очікування — «чогось немає»
   if (!want.test(got) || (got.startsWith("помилка") && want.test(""))) problems.push(`${screen} ${name}: «${got.slice(0, 120)}»`);
   behaviours++;
 };
 let behaviours = 0;
+const act = (screen: string, name: string, script: string, want: RegExp) => actIn(view, base, screen, name, script, want);
 const row = `q('main a[data-press=swipe]')`;
 await act("CHL-01", "повний свайп праворуч", `await swipe(${row},320);return status()`, /Закріплено/);
 await act("CHL-01", "частковий свайп відкриває кнопки", `await swipe(${row},-100);return all('button').map(b=>b.textContent).join()`, /Без звуку.*Архів/);
@@ -128,44 +132,60 @@ await act("NAV-12", "відновлення з простору — без кр�
 await act("CHL-01", "накладена рейка не ламає розкладку", `const m=q('main'),c=[...m.querySelectorAll('a')].find(a=>a.innerText.includes('Андрій Бондар')).getBoundingClientRect();return [c.left>=48,c.top>90&&c.top<600].join()`, /^true,true$/);
 await act("MSG-01", "кнопка емодзі стоїть біля повідомлення", `const h=q('main').firstElementChild.getBoundingClientRect();return String(all('main a[href="#ACT-03"]').every(e=>e.getBoundingClientRect().top>100))+','+all('main a[href="#ACT-03"]').length`, /^true,[1-9]/);
 // межі просторів натисканнями: крок — "#ID" (посилання) або підпис елемента
-const walk = async (start: string, steps: string[], name: string, want: RegExp) =>
-  act(start, name, `const tap=async s=>{if(s[0]==='@'){location.hash=s.slice(1);return wait(500)}if(s==='<'){history.back();return wait(350)}if(s==='^'){dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));return wait(350)}const e=s[0]==='#'?q('main a[href="'+s+'"]'):[...all('[data-modal] button'),...all('main a,main button')].find(e=>(e.getAttribute('aria-label')||e.innerText).trim().startsWith(s))??[...all('[data-modal] button'),...all('main a,main button')].find(e=>e.innerText.includes(s));if(!e)throw new Error('немає '+s+' на '+location.hash);e.click();await wait(350)};for(const s of ${JSON.stringify(steps)})await tap(s);return location.hash+'|'+q('main').innerText+'|'+status()`, want);
-await walk("CHL-28", ["#MSG-02", "#MSG-11", "#MSG-12", "Надіслати опитування"], "опитування з особистої розмови лишається в ній", /^#MSG-02\|/);
-await walk("CHL-28", ["#CHL-18", "#MSG-11", "#MSG-32", "З пристрою"], "файл зі «Збереженого» лишається в ньому", /^#CHL-18\|/);
-await walk("CHL-28", ["#MSG-02", "#MSG-11", "#MSG-15", "Поточне місце"], "місце з особистої розмови лишається в ній", /^#MSG-02\|/);
-await walk("CHL-01", ["#MSG-01", "#MSG-11", "#MSG-12", "Надіслати опитування"], "опитування в команді", /^#MSG-13\|/);
-await walk("SPC-43", ["Приєднатися"], "вступ без згоди з правилами", /^#SPC-43\|[\s\S]*прийміть правила/);
-await walk("SPC-43", ["Приймаю правила спільноти", "Олена Коваль", "Приєднатися"], "вступ із вибраним профілем", /^#SPC-41\|Олена Коваль/);
-await walk("SPC-41", ["#SPC-48", "Вийти зі спільноти", "Вийти"], "вихід прибирає підписку", /^#CHL-28\|(?![\s\S]*Rust UA)/);
-await walk("NAV-10", ["Перевірити"], "доступ без мережі не відкривається", /^#NAV-10\|/);
+// Сценарії незалежні: виконуються паралельно, кожен потік — на власному порту,
+// тобто з власним localStorage, і кожен сценарій починає з порожнього.
+const walks: [string, string[], string, RegExp][] = [];
+const walk = (...w: [string, string[], string, RegExp]) => void walks.push(w);
+const script = (steps: string[]) => `const find=s=>s[0]==='#'?q('main a[href="'+s+'"]'):[...all('[data-modal] button'),...all('main a,main button')].find(e=>(e.getAttribute('aria-label')||e.innerText).trim().startsWith(s))??[...all('[data-modal] button'),...all('main a,main button')].find(e=>e.innerText.includes(s));const tap=async s=>{if(s[0]==='@')location.hash=s.slice(1);else if(s==='<')history.back();else if(s==='^')dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));else{let e=find(s);for(let i=0;!e&&i<20;i++){await wait(50);e=find(s)}if(!e)throw new Error('немає '+s+' на '+location.hash);e.click()}await settled()};for(const s of ${JSON.stringify(steps)})await tap(s);return location.hash+'|'+q('main').innerText+'|'+status()`;
+walk("CHL-28", ["#MSG-02", "#MSG-11", "#MSG-12", "Надіслати опитування"], "опитування з особистої розмови лишається в ній", /^#MSG-02\|/);
+walk("CHL-28", ["#CHL-18", "#MSG-11", "#MSG-32", "З пристрою"], "файл зі «Збереженого» лишається в ньому", /^#CHL-18\|/);
+walk("CHL-28", ["#MSG-02", "#MSG-11", "#MSG-15", "Поточне місце"], "місце з особистої розмови лишається в ній", /^#MSG-02\|/);
+walk("CHL-01", ["#MSG-01", "#MSG-11", "#MSG-12", "Надіслати опитування"], "опитування в команді", /^#MSG-13\|/);
+walk("SPC-43", ["Приєднатися"], "вступ без згоди з правилами", /^#SPC-43\|[\s\S]*прийміть правила/);
+walk("SPC-43", ["Приймаю правила спільноти", "Олена Коваль", "Приєднатися"], "вступ із вибраним профілем", /^#SPC-41\|Олена Коваль/);
+walk("SPC-41", ["#SPC-48", "Вийти зі спільноти", "Вийти"], "вихід прибирає підписку", /^#CHL-28\|(?![\s\S]*Rust UA)/);
+walk("NAV-10", ["Перевірити"], "доступ без мережі не відкривається", /^#NAV-10\|/);
 // «^» — «Назад» (Esc)
 const leave = ["#SPC-48", "Вийти зі спільноти", "Вийти"];
-await walk("SPC-41", [...leave, "^"], "«Назад» після виходу не повертає учасника", /^#SPC-41\|[\s\S]*Приєднатися до спільноти/);
-await walk("SPC-41", [...leave, "RU"], "рейки «RU» після виходу немає", /помилка немає RU/);
-await walk("TASK-42", ["#TASK-62", "Архівувати", "^"], "«Назад» після архіву не відкриває активний проєкт", /\|[\s\S]*Лише читання/);
-await walk("CHL-28", ["#MSG-02", "#INF-01", "Заблокувати", "^", "#MSG-02"], "блокування не знімається навігацією", /\|[\s\S]*Заблоковано/);
-await walk("CHL-28", ["#MSG-02", "#MSG-11", "#MSG-32", "#MSG-23", "Дати доступ і надіслати"], "доступ до файла з особистої розмови дається співрозмовнику", /^#MSG-02\|/);
-await walk("SPC-87", ["#SPC-09", "Надіслати запрошення"], "запрошення з нового простору лишає в ньому", /^#SPC-87\|/);
-await walk("SPC-77", ["#NAV-01", "ОК", "#CHL-01"], "замок за годинником тримає простір команди", /\|Олена Коваль|\|[\s\S]*Тимчасово закриті/);
-await walk("CHL-28", ["#CHL-18", "Повідомлення: дії", "Видалити", "Видалити"], "видалення зі «Збереженого» лишається в ньому", /^#CHL-18\|/);
-await walk("CHL-28", ["#CHL-18", "Повідомлення: дії", "Деталі"], "деталі особистого не показують чужих адресатів", /^(?![\s\S]*Марко Лис)/);
-await walk("CHL-28", ["#MSG-02", "#INF-01", "Заблокувати", "^", "#NAV-06", "#TASK-17", "#MSG-01", "Повідомлення: дії", "#ACT-07", "Андрій Бондар"], "заблокованому не пересилається", /Не надіслано/);
+walk("SPC-41", [...leave, "^"], "«Назад» після виходу не повертає учасника", /^#SPC-41\|[\s\S]*Приєднатися до спільноти/);
+walk("SPC-41", [...leave, "RU"], "рейки «RU» після виходу немає", /помилка немає RU/);
+walk("TASK-42", ["#TASK-62", "Архівувати", "^"], "«Назад» після архіву не відкриває активний проєкт", /\|[\s\S]*Лише читання/);
+walk("CHL-28", ["#MSG-02", "#INF-01", "Заблокувати", "^", "#MSG-02"], "блокування не знімається навігацією", /\|[\s\S]*Заблоковано/);
+walk("CHL-28", ["#MSG-02", "#MSG-11", "#MSG-32", "#MSG-23", "Дати доступ і надіслати"], "доступ до файла з особистої розмови дається співрозмовнику", /^#MSG-02\|/);
+walk("SPC-87", ["#SPC-09", "Надіслати запрошення"], "запрошення з нового простору лишає в ньому", /^#SPC-87\|/);
+walk("SPC-77", ["#NAV-01", "ОК", "#CHL-01"], "замок за годинником тримає простір команди", /\|Олена Коваль|\|[\s\S]*Тимчасово закриті/);
+walk("CHL-28", ["#CHL-18", "Повідомлення: дії", "Видалити", "Видалити"], "видалення зі «Збереженого» лишається в ньому", /^#CHL-18\|/);
+walk("CHL-28", ["#CHL-18", "Повідомлення: дії", "Деталі"], "деталі особистого не показують чужих адресатів", /^(?![\s\S]*Марко Лис)/);
+walk("CHL-28", ["#MSG-02", "#INF-01", "Заблокувати", "^", "#NAV-06", "#TASK-17", "#MSG-01", "Повідомлення: дії", "#ACT-07", "Андрій Бондар"], "заблокованому не пересилається", /Не надіслано/);
 // «<» — системна «Назад»
-await walk("CHL-28", ["#MSG-02", "#MSG-11", "^", "<", "#MSG-32", "З пристрою"], "закритий аркуш не лишається позаду", /помилка немає #MSG-32 на #CHL-28/);
-await walk("CHL-28", ["#MSG-02", "#MSG-11", "#MSG-15", "Поточне місце", "<"], "надісланий аркуш не лишається позаду", /^#CHL-28\|/);
-await walk("CHL-28", ["#MSG-02", "#CALL-02", "^", "#INF-01", "Заблокувати", "<"], "після блокування системна «Назад» не повертає дзвінок", /^(?![\s\S]*Дзвонимо)/);
+walk("CHL-28", ["#MSG-02", "#MSG-11", "^", "<", "#MSG-32", "З пристрою"], "закритий аркуш не лишається позаду", /помилка немає #MSG-32 на #CHL-28/);
+walk("CHL-28", ["#MSG-02", "#MSG-11", "#MSG-15", "Поточне місце", "<"], "надісланий аркуш не лишається позаду", /^#CHL-28\|/);
+walk("CHL-28", ["#MSG-02", "#CALL-02", "^", "#INF-01", "Заблокувати", "<"], "після блокування системна «Назад» не повертає дзвінок", /^(?![\s\S]*Дзвонимо)/);
 const block = ["#MSG-02", "#INF-01", "Заблокувати", "^"];
-await walk("CHL-28", [...block, "#NAV-06", "#TASK-17", "#MSG-01", "Повідомлення: дії", "Зберегти", "Скасувати", "^", "^", "^", "^", "#MSG-02"], "чуже «Скасувати» не знімає блокування", /\|[\s\S]*Заблоковано/);
+walk("CHL-28", [...block, "#NAV-06", "#TASK-17", "#MSG-01", "Повідомлення: дії", "Зберегти", "Скасувати", "^", "^", "^", "^", "#MSG-02"], "чуже «Скасувати» не знімає блокування", /\|[\s\S]*Заблоковано/);
 for (const [screen, name] of [["CON-28", "картка"], ["CON-29 CON-30", "оновлюваний доступ"]] as const)
-  await walk("CHL-28", [...block, "#NAV-06", "#TASK-17", "#MSG-01", "^", "^", "^", "ОК", "#CHL-01", "#NAV-04", "#CON-01", "#CON-09", "#CON-14", ...screen.split(" ").map((id) => "#" + id), "Андрій Бондар"], name + " заблокованому не передається", /Не надіслано/);
-await walk("CHN-05", ["#MSG-11", "#MSG-15", "Поточне місце"], "місце з обговорення лишається в ньому", /^#CHN-05\|/);
-await walk("SET-12", ["Петро Сич", "Скасувати", "@MSG-02"], "«Скасувати» розблокування іншого не блокує Андрія", /\|(?![\s\S]*Заблоковано)/);
+  walk("CHL-28", [...block, "#NAV-06", "#TASK-17", "#MSG-01", "^", "^", "^", "ОК", "#CHL-01", "#NAV-04", "#CON-01", "#CON-09", "#CON-14", ...screen.split(" ").map((id) => "#" + id), "Андрій Бондар"], name + " заблокованому не передається", /Не надіслано/);
+walk("CHN-05", ["#MSG-11", "#MSG-15", "Поточне місце"], "місце з обговорення лишається в ньому", /^#CHN-05\|/);
+walk("SET-12", ["Петро Сич", "Скасувати", "@MSG-02"], "«Скасувати» розблокування іншого не блокує Андрія", /\|(?![\s\S]*Заблоковано)/);
 for (const room of ["MSG-02", "CHL-18"] as const)
-  await walk("CHL-28", ["#" + room, "#MSG-11", "#MSG-32", "#MSG-24", ...(room === "MSG-02" ? ["Надіслати без доступу"] : [])], "чужий файл з " + room, new RegExp(`^#${room}\\|`));
-await walk("TASK-42", ["#TASK-62", "Архівувати", "@TASK-24", "Виконати", "Виконати"], "задача архіву не виконується з особистого списку", /Проєкт в архіві/);
-await walk("SPC-44", ["Підписатися лише на це", "@SPC-41", ...leave], "вихід прибирає підписку, оформлену раніше", /^#CHL-28\|(?![\s\S]*Rust UA)/);
-await walk("CHL-28", ["#MSG-02", "#INF-01", "Заблокувати", "@MSG-01", "#INF-02", "Вийти з групи", "Вийти з групи", "@MSG-01"], "після виходу з групи її чат не відкривається", /\|(?![\s\S]*Дизайн\n3 учасники)/);
-await walk("TASK-76", ["#TASK-64", "@NOTE-16"], "архів зі списку архіву теж лише читання", /\|[\s\S]*лише читання/);
+  walk("CHL-28", ["#" + room, "#MSG-11", "#MSG-32", "#MSG-24", ...(room === "MSG-02" ? ["Надіслати без доступу"] : [])], "чужий файл з " + room, new RegExp(`^#${room}\\|`));
+walk("TASK-42", ["#TASK-62", "Архівувати", "@TASK-24", "Виконати", "Виконати"], "задача архіву не виконується з особистого списку", /Проєкт в архіві/);
+walk("SPC-44", ["Підписатися лише на це", "@SPC-41", ...leave], "вихід прибирає підписку, оформлену раніше", /^#CHL-28\|(?![\s\S]*Rust UA)/);
+walk("CHL-28", ["#MSG-02", "#INF-01", "Заблокувати", "@MSG-01", "#INF-02", "Вийти з групи", "Вийти з групи", "@MSG-01"], "після виходу з групи її чат не відкривається", /\|(?![\s\S]*Дизайн\n3 учасники)/);
+walk("TASK-76", ["#TASK-64", "@NOTE-16"], "архів зі списку архіву теж лише читання", /\|[\s\S]*лише читання/);
+await Promise.all(Array.from({ length: Math.min(6, navigator.hardwareConcurrency) }, async () => {
+  const own = serve();
+  const at = `http://127.0.0.1:${own.port}/`;
+  const tab = new Bun.WebView({ width: 390, height: 872 });
+  await tab.navigate(at);
+  for (let w = walks.shift(); w; w = walks.shift()) {
+    const [start, steps, name, want] = w;
+    await tab.evaluate("localStorage.clear()");
+    await actIn(tab, at, start, name, script(steps), want);
+  }
+  tab.close();
+  await own.stop(true);
+}));
 for (const id of shots) {
   // десктопні знімаються у вікні ноутбука
   const desk = proto[id]!.w > 430;
