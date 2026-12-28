@@ -1562,3 +1562,245 @@ prf.link_from_my_device: {text: "Підʼєднати з мого пристро
 prf.only_for_you_other_person_device_account: {text: "Лише для вас. Іншій людині потрібен свій обліковий запис пристрою.", source: "816270", state: reviewed}
 prf.flexible: {text: "Гнучкі", source: "8bb749", state: reviewed}
 prf.may_12: {text: "12 травня", source: "882ddb", state: reviewed}
+call.incoming_video_call: {text: "Вхідний відеодзвінок", source: "a8f54a", state: reviewed}
+call.for_profile: {text: "Для профілю: {$text}", source: "689854", state: reviewed}
+call.chat_group_meta: {text: "Чат «{$name}» · груповий", source: "2e438a", state: reviewed}
+call.audio_only: {text: "Лише звук", source: "bdba76", state: reviewed}
+call.personal_call: {text: "Особистий дзвінок", source: "0ad1cd", state: reviewed}
+call.calling: {text: "Дзвонимо…", source: "acd4a6", state: reviewed}
+call.e2e_encryption: {text: "Наскрізне шифрування", source: "c58c65", state: reviewed}
+call.e2e_encryption_time: {text: "Наскрізне шифрування · {$time}", source: "d14710", state: reviewed}
+call.you: {text: "Ви", source: "905cb3", state: reviewed}
+call.in_progress: {text: "Дзвінок триває", source: "f6e3ec", state: reviewed}
+call.answered_on: {text: "Відповідь на «{$name}»", source: "1155c5", state: reviewed}
+call.participant: {text: "Учасник дзвінка", source: "fa9b7f", state: reviewed}
+call.missed_call: {text: "Пропущений дзвінок", source: "0200c2", state: reviewed}
+call.audio_call: {text: "Аудіодзвінок", source: "fb04a1", state: reviewed}
+call.no_answer_short: {text: "Без відповіді", source: "a9c16d", state: reviewed}
+call.call_back: {text: "Передзвонити", source: "d5b475", state: reviewed}
+call.write_message: {text: "Написати повідомлення", source: "46bfc6", state: reviewed}
+call.connecting: {text: "Зʼєднуємо…", source: "fd3e79", state: reviewed}
+call.mic_not_sending: {text: "Мікрофон ще не передає", source: "6ee88e", state: reviewed}
+call.awaiting_confirmation: {text: "Очікуємо підтвердження, що відповіли саме ви з цього пристрою.", source: "5eefe5", state: reviewed}
+call.end_call: {text: "Завершити", source: "a2bb9d", state: reviewed}
+call.e2e_encryption_count: {text: "Наскрізне шифрування · {$n} з 8", source: "c99a7b", state: reviewed}
+call.attachments_paused: {text: "Вкладення не передаються, доки триває дзвінок.", source: "68679a", state: reviewed}
+call.muted_name: {text: "{$text} · без звуку", source: "9a7937", state: reviewed}
+call.you_sharing_screen: {text: "Ви показуєте екран", source: "0e8406", state: reviewed}
+call.stop_sharing: {text: "Зупинити показ", source: "0e45ae", state: reviewed}
+call.network_changed: {text: "Мережа змінилася. Перепідключаємося із захистом…", source: "5187c5", state: reviewed}
+call.you_are_out: {text: "Ви поза дзвінком", source: "929ca2", state: reviewed}
+call.rights_changed: {text: "Права змінилися", source: "4008b4", state: reviewed}
+call.removed_from_call: {text: "Вас видалили з розмови. Повторне приєднання неможливе, нові звук і відео не розшифровуються.", source: "e93bc9", state: reviewed}
+call.open_chats: {text: "Відкрити чати", source: "a48503", state: reviewed}
+call.e2e_via_relay: {text: "Наскрізне шифрування · через релей", source: "da0fed", state: reviewed}
+call.microphone: {text: "Мікрофон", source: "242805", state: reviewed}
+call.no_mic_warning: {text: "Без мікрофона вас не почують.", source: "187d99", state: reviewed}
+call.join_listen_only: {text: "Приєднатися й лише слухати", source: "a8143d", state: reviewed}
+call.no_camera_warning: {text: "Без камери вас не побачать.", source: "f4e497", state: reviewed}
+call.continue_audio_only: {text: "Продовжити лише зі звуком", source: "b5c578", state: reviewed}
+call.no_answer: {text: "Немає відповіді", source: "a9c16d", state: reviewed}
+call.record_voice: {text: "Записати голосове", source: "ccfd33", state: reviewed}
+call.busy: {text: "Зараз в іншому дзвінку", source: "bfd7fe", state: reviewed}
+call.unreachable_no_network: {text: "Не вдалося додзвонитися · немає мережі", source: "a7b53f", state: reviewed}
+call.incoming_from: {text: "Дзвонить {$text}", source: "a71767", state: reviewed}
+call.end_and_answer: {text: "Завершити й відповісти", source: "4139a3", state: reviewed}
+call.sharing_screen: {text: "{$text} показує екран", source: "3aac2c", state: reviewed}
+call.incoming_call: {text: "Вхідний дзвінок", source: "7af30b", state: reviewed}
+call.personal_chat_e2e: {text: "Особистий чат · наскрізне шифрування", source: "c44d06", state: reviewed}
+call.group_call_count: {text: "Груповий дзвінок · {$n} з 8", source: "d4c8ee", state: reviewed}
+call.no_free_slots: {text: "Вільних місць немає", source: "4bbe1a", state: reviewed}
+call.call_full: {text: ".input {$n :integer}\n.match $n\none {{У дзвінку вже {$n} учасник. Приєднатися можна, коли хтось вийде.}}\nfew {{У дзвінку вже {$n} учасники. Приєднатися можна, коли хтось вийде.}}\nmany {{У дзвінку вже {$n} учасників. Приєднатися можна, коли хтось вийде.}}\n* {{У дзвінку вже {$n} учасника. Приєднатися можна, коли хтось вийде.}}", source: "1bc5e6", state: reviewed}
+call.calls: {text: "Дзвінки", source: "0a19b7", state: reviewed}
+call.this_device_only: {text: "Лише на цьому пристрої", source: "dbcd4a", state: reviewed}
+call.today_upper: {text: "СЬОГОДНІ", source: "7a4686", state: reviewed}
+call.missed_at: {text: "Пропущений · {$time}", source: "69758d", state: reviewed}
+call.group_minutes: {text: ".input {$n :integer}\n.match $n\none {{Груповий · {$n} хв · {$time}}}\nfew {{Груповий · {$n} хв · {$time}}}\nmany {{Груповий · {$n} хв · {$time}}}\n* {{Груповий · {$n} хв · {$time}}}", source: "57495a", state: reviewed}
+call.yesterday_upper: {text: "ВЧОРА", source: "a05fa5", state: reviewed}
+call.clear_log: {text: "Очистити журнал", source: "634a37", state: reviewed}
+call.ended: {text: "Дзвінок завершено", source: "9933a4", state: reviewed}
+call.reconnect_failed: {text: "Не вдалося відновити захищене зʼєднання.", source: "6dcf58", state: reviewed}
+call.outgoing_call_log: {text: "Вихідний дзвінок · {$n} хв · {$time}", source: "8fd1d8", state: reviewed}
+nav.header_personal: {text: "{$text} · Особистий", source: "daac81", state: reviewed}
+nav.no_notes: {text: "Нотаток ще немає", source: "d2a1e7", state: reviewed}
+nav.projects_off: {text: "Проєкти не активовано", source: "c5da94", state: reviewed}
+nav.enable_in_space: {text: "Увімкнути в цьому просторі", source: "3ab95e", state: reviewed}
+nav.other_device: {text: "Інший пристрій", source: "f7b753", state: reviewed}
+nav.link_by_invite: {text: "Підʼєднати за запрошенням", source: "bb350b", state: reviewed}
+nav.add_person: {text: "Додати людину", source: "cdfcbc", state: reviewed}
+nav.team_space: {text: "Командний простір", source: "cdf9c1", state: reviewed}
+nav.separate_from_personal: {text: "Окремо від особистого", source: "10851c", state: reviewed}
+nav.profiles: {text: "Профілі", source: "0c2a93", state: reviewed}
+nav.profile_and_devices: {text: "Профіль і пристрої", source: "0164db", state: reviewed}
+nav.personal_devices_online: {text: ".input {$n :integer}\n.match $n\none {{Особиста · {$n} пристрій онлайн}}\nfew {{Особиста · {$n} пристрої онлайн}}\nmany {{Особиста · {$n} пристроїв онлайн}}\n* {{Особиста · {$n} пристрою онлайн}}", source: "1322bf", state: reviewed}
+nav.work_profile_host: {text: "Робоча · {$text}", source: "426d63", state: reviewed}
+nav.spaces: {text: "Простори", source: "9b584b", state: reviewed}
+nav.space: {text: "Простір", source: "6d8c9b", state: reviewed}
+nav.only_you_synced: {text: "Лише ви · синхронізовано", source: "fb3971", state: reviewed}
+nav.members_new: {text: ".input {$n :integer}\n.match $n\none {{{$n} учасник · є нове}}\nfew {{{$n} учасники · є нове}}\nmany {{{$n} учасників · є нове}}\n* {{{$n} учасника · є нове}}", source: "0c82e8", state: reviewed}
+nav.open_community: {text: "Відкрити {$text}", source: "b6c68f", state: reviewed}
+nav.find_community: {text: "Знайти спільноту", source: "a7aec7", state: reviewed}
+nav.more_in_space_named: {text: "Ще в «{$name}»", source: "482275", state: reviewed}
+nav.space_events: {text: "Події простору", source: "f79508", state: reviewed}
+nav.space_cards: {text: "Картки цього простору", source: "138496", state: reviewed}
+nav.calls: {text: "Дзвінки", source: "0a19b7", state: reviewed}
+nav.call_log_this_device: {text: "Журнал на цьому пристрої", source: "d317a8", state: reviewed}
+nav.search_in_space: {text: "Пошук у просторі", source: "d5279c", state: reviewed}
+nav.activity_sync: {text: "Активність і синхронізація", source: "4f65b9", state: reviewed}
+nav.conflicts_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} конфлікт}}\nfew {{{$n} конфлікти}}\nmany {{{$n} конфліктів}}\n* {{{$n} конфлікту}}", source: "11ff43", state: reviewed}
+nav.customize_menu: {text: "Налаштувати меню", source: "6292ac", state: reviewed}
+nav.settings_and_apps: {text: "Налаштування та застосунки", source: "6ae7bd", state: reviewed}
+nav.create_shared_space: {text: "Створити спільний простір", source: "3c21e6", state: reviewed}
+nav.join_space: {text: "Приєднатися до простору", source: "a4d083", state: reviewed}
+nav.add_profile: {text: "Додати профіль", source: "b8e7f0", state: reviewed}
+nav.create_community: {text: "Створити спільноту", source: "a1970e", state: reviewed}
+nav.activity: {text: "Активність", source: "81c0d9", state: reviewed}
+nav.what_happened: {text: "Що сталося без вас", source: "2e98ab", state: reviewed}
+nav.task_conflict: {text: "Конфлікт у задачі", source: "ba9a36", state: reviewed}
+nav.two_statuses_item: {text: "{$text} · «{$name}» · два статуси", source: "7c6e41", state: reviewed}
+nav.sync_later_note: {text: "{$text} · Нотатка «{$name}» · синхронізуємо пізніше", source: "b442e4", state: reviewed}
+nav.syncing: {text: "Синхронізується", source: "4ae6fa", state: reviewed}
+nav.file_progress_item: {text: "{$text} · {$file} · {$n}%", source: "f01389", state: reviewed}
+nav.message_in_chat_item: {text: "{$text} · Повідомлення в «{$name}»", source: "0cc62f", state: reviewed}
+nav.confirmed_other_device_item: {text: "{$text} · «{$name}» · підтверджено іншим пристроєм", source: "ce5f4e", state: reviewed}
+nav.task_move_no_permission_item: {text: "{$text} · Переміщення задачі · немає права", source: "d9df69", state: reviewed}
+nav.access_terminated: {text: "Доступ припинено", source: "4d4105", state: reviewed}
+nav.work_data_removed_item: {text: "Робочий · {$text} · робочі дані прибрано", source: "1d7fb5", state: reviewed}
+nav.space_will_be_deleted: {text: "Простір буде видалено", source: "4e0671", state: reviewed}
+nav.space_deleted_event: {text: "{$text} · Команда «{$name}» · 8 липня", source: "780ffc", state: reviewed}
+nav.relay_opened: {text: "Вам відкрили релей", source: "a3c455", state: reviewed}
+nav.personal_user_unread: {text: "Особистий · {$text} · непрочитане", source: "c4d8e5", state: reviewed}
+nav.task_assigned: {text: "Вам призначено задачу", source: "a66663", state: reviewed}
+nav.unread_item: {text: "{$text} · Непрочитане", source: "b3964a", state: reviewed}
+nav.reply_in_topic: {text: "Відповідь у темі", source: "b1ba6c", state: reviewed}
+nav.read_item: {text: "{$text} · Прочитано", source: "9b3f9d", state: reviewed}
+nav.missed_call: {text: "Пропущений дзвінок", source: "0200c2", state: reviewed}
+nav.personal_read: {text: "Особистий · Прочитано", source: "0107f5", state: reviewed}
+nav.project_at_risk: {text: "Проєкт: є ризик", source: "a7c633", state: reviewed}
+nav.all_spaces: {text: "У всіх просторах", source: "0191ae", state: reviewed}
+nav.search_local_only: {text: "Шукаємо лише в даних цього пристрою.", source: "406b3b", state: reviewed}
+nav.task_in_progress_item: {text: "{$text} · Задача · у роботі", source: "13a403", state: reviewed}
+nav.note_changed_yesterday_item: {text: "{$text} · Нотатка · змінено вчора", source: "e01c5f", state: reviewed}
+nav.file_not_downloaded_item: {text: "{$text} · Файл · не завантажено", source: "be4710", state: reviewed}
+nav.unsearched_content: {text: "Незавантажений вміст і недоступні простори не переглядалися.", source: "66833b", state: reviewed}
+nav.rights_need_check: {text: "Права слід перевірити", source: "e88155", state: reviewed}
+nav.check_access_online: {text: "Доступ до цього простору треба перевірити. Підʼєднайтеся до мережі.", source: "9a7ffd", state: reviewed}
+nav.open_my_drafts: {text: "Відкрити мої чернетки", source: "421ecc", state: reviewed}
+nav.to_personal_space: {text: "До особистого простору", source: "708f6e", state: reviewed}
+nav.new_draft: {text: "Нова чернетка", source: "c5a608", state: reviewed}
+nav.space_locked: {text: "Простір заблоковано до звірки прав", source: "56a563", state: reviewed}
+nav.draft_saved_after_check: {text: "Старий вміст закритий. Чернетка збережеться тут і буде надіслана лише після перевірки прав.", source: "6a9181", state: reviewed}
+nav.new_thought: {text: "Нова думка…", source: "fc74ea", state: reviewed}
+nav.save_draft: {text: "Зберегти чернетку", source: "4f2563", state: reviewed}
+nav.lose_device_lose_data: {text: "Втратите пристрій — втратите дані", source: "f20203", state: reviewed}
+nav.user_connected_you: {text: "{$text} підключив вас", source: "3d7325", state: reviewed}
+nav.days_gb_for_you: {text: ".input {$n :integer}\n.match $n\none {{{$n} день · 1 ГБ для вас}}\nfew {{{$n} дні · 1 ГБ для вас}}\nmany {{{$n} днів · 1 ГБ для вас}}\n* {{{$n} дня · 1 ГБ для вас}}", source: "8703a6", state: reviewed}
+nav.what_it_gives: {text: "Що це дає", source: "5ad1c0", state: reviewed}
+nav.relay_benefit: {text: "Доставка й синхронізація, коли ви не одночасно в мережі", source: "0ca45a", state: reviewed}
+nav.old_data_deleted: {text: "Старі дані понад ліміт видаляються з релея.", source: "7c9c12", state: reviewed}
+nav.setup_relay: {text: "Налаштувати релей", source: "3037e6", state: reviewed}
+nav.tap_app_to_move: {text: "Торкніться застосунку, щоб перемістити його.", source: "2a1994", state: reviewed}
+nav.bottom_panel: {text: "У НИЖНІЙ ПАНЕЛІ", source: "82adbb", state: reviewed}
+nav.in_more: {text: "У «ЩЕ»", source: "bb8daa", state: reviewed}
+nav.save_menu: {text: "Зберегти меню", source: "d8cf5b", state: reviewed}
+nav.reset_space_order: {text: "Повернути порядок простору", source: "7520b2", state: reviewed}
+nav.move_up: {text: "Перемістити вище", source: "b4f57c", state: reviewed}
+nav.move_down: {text: "Перемістити нижче", source: "260ff8", state: reviewed}
+nav.remove_from_menu: {text: "Прибрати з меню", source: "ea44a4", state: reviewed}
+nav.app_order: {text: "Порядок застосунків", source: "ae71d0", state: reviewed}
+nav.menu_shared_note: {text: "Так меню бачать учасники, доки не змінять його для себе.", source: "45398a", state: reviewed}
+nav.not_performed: {text: "Не виконано", source: "0c6a89", state: reviewed}
+nav.note_for_task: {text: "Нотатка для задачі «{$name}»", source: "688336", state: reviewed}
+nav.rule_missing_in_new_version: {text: "{$text} · У новій версії немає цього правила", source: "4708ab", state: reviewed}
+nav.personal_space: {text: "Особистий простір", source: "a17a0e", state: reviewed}
+nav.all_spaces_label: {text: "Усі простори", source: "625ecd", state: reviewed}
+nav.in_space_named: {text: "У просторі «{$name}»", source: "cc37f9", state: reviewed}
+nav.chat_sender: {text: "Чат «{$name}» · {$text}", source: "0f2cb9", state: reviewed}
+nav.search_this_device_only: {text: "Пошук лише на цьому пристрої", source: "f4b0ee", state: reviewed}
+nav.space_selected: {text: "Простір: обрано", source: "dff723", state: reviewed}
+nav.more_in_personal: {text: "Ще в «Особистому»", source: "8f5c52", state: reviewed}
+nav.add_modules: {text: "Додати модулі", source: "54d522", state: reviewed}
+nav.modules_list: {text: "Проєкти, Календар, Файли, Контакти", source: "b85cce", state: reviewed}
+nav.work_profile_header: {text: "{$text} · Робочий", source: "c59c3d", state: reviewed}
+nav.only_project_named: {text: "Лише проєкт «{$name}»", source: "fb51aa", state: reviewed}
+nav.in_progress_today: {text: "У роботі · сьогодні", source: "b72b85", state: reviewed}
+nav.updated_yesterday: {text: "Оновлено вчора", source: "5e9218", state: reviewed}
+nav.role_change_of: {text: "{$text} · Зміна ролі «{$name}»", source: "01c09a", state: reviewed}
+nav.chat_author: {text: "Чат «{$name}» · {$text}", source: "0f2cb9", state: reviewed}
+nav.relay_of: {text: "Релей «{$name}»", source: "ad08a4", state: reviewed}
+web.vida_in_browser: {text: "VIDA у браузері", source: "44a5e0", state: reviewed}
+web.code_loaded_from: {text: "Код завантажено з {$text}", source: "33c118", state: reviewed}
+web.check_address_trust: {text: "Перевірте адресу: джерело коду — межа довіри", source: "8339aa", state: reviewed}
+web.data_in_browser: {text: "Дані живуть у цьому браузері", source: "58cd97", state: reviewed}
+web.browser_data_not_backup: {text: "Очищення або витіснення може їх видалити. Це не резервна копія.", source: "0c64bc", state: reviewed}
+web.open_invite_trusted: {text: "Відкрийте запрошення з довіреного пристрою", source: "0ffe08", state: reviewed}
+web.invite_options: {text: "QR камерою, картинка, файл або текст", source: "490d4a", state: reviewed}
+web.open_invite: {text: "Відкрити запрошення", source: "3c43c2", state: reviewed}
+web.activity: {text: "Активність", source: "81c0d9", state: reviewed}
+web.device_online: {text: "Пристрій онлайн", source: "5b9f7c", state: reviewed}
+web.verification_code: {text: "Ваш код звіряння", source: "ab44f8", state: reviewed}
+web.enter_code_trusted: {text: "Введіть код на довіреному пристрої. Нікому його не називайте.", source: "321d1f", state: reviewed}
+web.check_status: {text: "Перевірити стан", source: "07adf9", state: reviewed}
+web.new_connection_needed: {text: "Потрібне нове підключення", source: "640c19", state: reviewed}
+web.browser_cleared: {text: "Дані браузера очищено. Старий доступ не переноситься: відкрийте нове запрошення, а старий браузер відкличте з довіреного пристрою.", source: "ecbc59", state: reviewed}
+web.restore_from_file: {text: "Відновити з файлу", source: "027982", state: reviewed}
+web.browser_may_erase: {text: "Браузер може стерти дані", source: "cc0f7f", state: reviewed}
+web.no_persistent_storage: {text: "Постійне сховище не надано", source: "361dd0", state: reviewed}
+web.saving_works_but: {text: "Збереження працює, але браузер може видалити дані. Створіть копію.", source: "f7f043", state: reviewed}
+web.make_copy: {text: "Зробити копію", source: "fdf343", state: reviewed}
+web.reload_page: {text: "Оновіть сторінку", source: "a38c5d", state: reviewed}
+web.mixed_versions: {text: "Частини застосунку різних версій", source: "1fe973", state: reviewed}
+web.no_writes_versions_mismatch: {text: "Нічого не записуємо, доки версії не збігаються. Збережене на місці.", source: "186d9c", state: reviewed}
+web.restart: {text: "Перезавантажити", source: "cce715", state: reviewed}
+web.tor_unavailable: {text: "Tor тут недоступний", source: "8de2d3", state: reviewed}
+web.profile_requires_tor: {text: "Профіль вимагає Tor", source: "36ea08", state: reviewed}
+web.client_no_tor_fallback: {text: "Web-клієнт не виконує дії, що вимагають Tor, і не переходить на прямий звʼязок.", source: "ace55e", state: reviewed}
+web.save_recovery_file: {text: "Збережіть файл відновлення", source: "85b9e7", state: reviewed}
+web.without_file_browser_wipe: {text: "Без нього очищення даних браузера знищить профіль. Крок обовʼязковий.", source: "0a867c", state: reviewed}
+web.profile_created: {text: "Профіль створено", source: "96c2ad", state: reviewed}
+web.recommend_second_device: {text: "Радимо підʼєднати другий пристрій: тоді дані не залежатимуть лише від цього браузера.", source: "7902ec", state: reviewed}
+web.open_vida: {text: "Відкрити VIDA", source: "bc13fe", state: reviewed}
+web.link_second_device: {text: "Підʼєднати другий пристрій", source: "2df820", state: reviewed}
+web.public_count: {text: "Публічна · {$n}", source: "d86383", state: reviewed}
+web.news_upper: {text: "НОВИНИ", source: "9f621e", state: reviewed}
+web.new_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} новий}}\nfew {{{$n} нових}}\nmany {{{$n} нових}}\n* {{{$n} нового}}", source: "012c79", state: reviewed}
+web.communication_upper: {text: "СПІЛКУВАННЯ", source: "1dfa5f", state: reviewed}
+web.inside_count: {text: "{$n} всередині", source: "6ebdac", state: reviewed}
+web.development_upper: {text: "РОЗРОБКА", source: "4bf9f8", state: reviewed}
+web.community_menu: {text: "Меню спільноти", source: "af3edc", state: reviewed}
+web.channel_general: {text: "# Загальний", source: "2eb070", state: reviewed}
+web.write_to_channel: {text: "Написати в «{$name}»", source: "bea411", state: reviewed}
+web.choose_invite_method: {text: "Оберіть, як передати запрошення.", source: "fbe03c", state: reviewed}
+web.scan_qr_camera: {text: "Сканувати QR камерою", source: "d1c9c3", state: reviewed}
+win.activity: {text: "Активність", source: "81c0d9", state: reviewed}
+win.device_online: {text: "Пристрій онлайн", source: "5b9f7c", state: reviewed}
+win.preview_unread: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} новий}}\nfew {{{$text} · {$n} нових}}\nmany {{{$text} · {$n} нових}}\n* {{{$text} · {$n} нового}}", source: "1af68d", state: reviewed}
+win.preview_you_delivered: {text: "Ви: {$text} · доставлено", source: "289126", state: reviewed}
+win.members_chat_forum: {text: ".input {$n :integer}\n.match $n\none {{{$n} учасник · Чат | Форум}}\nfew {{{$n} учасники · Чат | Форум}}\nmany {{{$n} учасників · Чат | Форум}}\n* {{{$n} учасника · Чат | Форум}}", source: "05b15b", state: reviewed}
+win.delivered_fraction: {text: "{$time} · доставлено {$n}/5", source: "6b7d1b", state: reviewed}
+win.message_enter_send: {text: "Повідомлення · Enter — надіслати", source: "a35865", state: reviewed}
+win.context: {text: "Контекст", source: "cc11b3", state: reviewed}
+win.task_in_progress: {text: "Задача · у роботі", source: "91010b", state: reviewed}
+win.size_kb: {text: "{$n} КБ", source: "1054af", state: reviewed}
+win.pinned: {text: "Закріплене", source: "f93121", state: reviewed}
+win.section_named: {text: "Розділ «{$name}»", source: "236e38", state: reviewed}
+win.conflict: {text: "Конфлікт", source: "39f7b0", state: reviewed}
+win.editing_now: {text: "{$text} · редагує зараз", source: "f1113a", state: reviewed}
+win.links: {text: "Звʼязки", source: "014bcd", state: reviewed}
+win.board_view_hint: {text: "Список | Дошка · Ctrl+N — нова задача", source: "8f666f", state: reviewed}
+win.todo_column: {text: "Зробити", source: "8665ae", state: reviewed}
+win.assignee_date: {text: "{$text} · {$n} черв.", source: "cfd54b", state: reviewed}
+win.no_assignee: {text: "Без виконавця", source: "2ad6e4", state: reviewed}
+win.in_progress: {text: "У роботі", source: "b6bd42", state: reviewed}
+win.status_in_progress_assignee: {text: "Статус: У роботі · {$text}", source: "0c5a07", state: reviewed}
+win.space_already_open: {text: "Простір уже відкрито", source: "93e774", state: reviewed}
+win.one_window_writes: {text: "Записує лише одне вікно", source: "9f8ae6", state: reviewed}
+win.wait_only: {text: "Щоб не зіпсувати дані, тут лише очікування.", source: "a0c890", state: reviewed}
+win.go_to_window: {text: "Перейти до того вікна", source: "1d6f27", state: reviewed}
+win.try_here: {text: "Спробувати тут", source: "c92f5c", state: reviewed}
+win.tray_title: {text: "VIDA в треї", source: "c2be9c", state: reviewed}
+win.window_closed_app_running: {text: "Вікно закрите, застосунок працює", source: "7b9338", state: reviewed}
+win.open_vida: {text: "Відкрити VIDA", source: "bc13fe", state: reviewed}
+win.tray_shortcut: {text: "Ctrl+Shift+V", source: "a939f7", state: reviewed}
+win.actions_saved: {text: ".input {$n :integer}\n.match $n\none {{{$n} дію збережено на пристрої}}\nfew {{{$n} дії збережено на пристрої}}\nmany {{{$n} дій збережено на пристрої}}\n* {{{$n} дії збережено на пристрої}}", source: "2959ab", state: reviewed}
+win.quit_vida: {text: "Вийти з VIDA", source: "e9bbda", state: reviewed}

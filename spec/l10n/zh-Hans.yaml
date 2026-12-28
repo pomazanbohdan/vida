@@ -1562,3 +1562,245 @@ prf.link_from_my_device: {text: "从我的设备关联", source: "543ad7", state
 prf.only_for_you_other_person_device_account: {text: "仅限你使用。其他人需要自己的设备账户。", source: "816270", state: machine}
 prf.flexible: {text: "弹性", source: "8bb749", state: machine}
 prf.may_12: {text: "5 月 12 日", source: "882ddb", state: machine}
+call.incoming_video_call: {text: "视频来电", source: "a8f54a", state: machine}
+call.for_profile: {text: "用于个人资料：{$text}", source: "689854", state: machine}
+call.chat_group_meta: {text: "聊天“{$name}” · 群组", source: "2e438a", state: machine}
+call.audio_only: {text: "仅音频", source: "bdba76", state: machine}
+call.personal_call: {text: "个人通话", source: "0ad1cd", state: machine}
+call.calling: {text: "正在呼叫…", source: "acd4a6", state: machine}
+call.e2e_encryption: {text: "端到端加密", source: "c58c65", state: machine}
+call.e2e_encryption_time: {text: "端到端加密 · {$time}", source: "d14710", state: machine}
+call.you: {text: "你", source: "905cb3", state: machine}
+call.in_progress: {text: "通话进行中", source: "f6e3ec", state: machine}
+call.answered_on: {text: "在“{$name}”上接听", source: "1155c5", state: machine}
+call.participant: {text: "通话参与者", source: "fa9b7f", state: machine}
+call.missed_call: {text: "未接来电", source: "0200c2", state: machine}
+call.audio_call: {text: "语音通话", source: "fb04a1", state: machine}
+call.no_answer_short: {text: "无人接听", source: "a9c16d", state: machine}
+call.call_back: {text: "回拨", source: "d5b475", state: machine}
+call.write_message: {text: "写消息", source: "46bfc6", state: machine}
+call.connecting: {text: "正在连接…", source: "fd3e79", state: machine}
+call.mic_not_sending: {text: "麦克风尚未传输", source: "6ee88e", state: machine}
+call.awaiting_confirmation: {text: "正在等待确认：在此设备上接听的是你本人。", source: "5eefe5", state: machine}
+call.end_call: {text: "结束", source: "a2bb9d", state: machine}
+call.e2e_encryption_count: {text: "端到端加密 · {$n}/8", source: "c99a7b", state: machine}
+call.attachments_paused: {text: "通话期间不传输附件。", source: "68679a", state: machine}
+call.muted_name: {text: "{$text} · 已静音", source: "9a7937", state: machine}
+call.you_sharing_screen: {text: "你正在共享屏幕", source: "0e8406", state: machine}
+call.stop_sharing: {text: "停止共享", source: "0e45ae", state: machine}
+call.network_changed: {text: "网络已更改。正在安全地重新连接…", source: "5187c5", state: machine}
+call.you_are_out: {text: "你已不在通话中", source: "929ca2", state: machine}
+call.rights_changed: {text: "权限已更改", source: "4008b4", state: machine}
+call.removed_from_call: {text: "你已被移出对话。无法重新加入，新的音频和视频不会被解密。", source: "e93bc9", state: machine}
+call.open_chats: {text: "打开聊天", source: "a48503", state: machine}
+call.e2e_via_relay: {text: "端到端加密 · 经由中继", source: "da0fed", state: machine}
+call.microphone: {text: "麦克风", source: "242805", state: machine}
+call.no_mic_warning: {text: "没有麦克风，别人就听不到你。", source: "187d99", state: machine}
+call.join_listen_only: {text: "加入并仅收听", source: "a8143d", state: machine}
+call.no_camera_warning: {text: "没有摄像头，其他人将看不到你。", source: "f4e497", state: machine}
+call.continue_audio_only: {text: "仅以音频继续", source: "b5c578", state: machine}
+call.no_answer: {text: "无人接听", source: "a9c16d", state: machine}
+call.record_voice: {text: "录制语音消息", source: "ccfd33", state: machine}
+call.busy: {text: "当前正在另一通话中", source: "bfd7fe", state: machine}
+call.unreachable_no_network: {text: "无法接通 · 没有网络", source: "a7b53f", state: machine}
+call.incoming_from: {text: "{$text} 正在呼叫", source: "a71767", state: machine}
+call.end_and_answer: {text: "结束并接听", source: "4139a3", state: machine}
+call.sharing_screen: {text: "{$text} 正在共享屏幕", source: "3aac2c", state: machine}
+call.incoming_call: {text: "来电", source: "7af30b", state: machine}
+call.personal_chat_e2e: {text: "私聊会话 · 端到端加密", source: "c44d06", state: machine}
+call.group_call_count: {text: "群组通话 · {$n}/8", source: "d4c8ee", state: machine}
+call.no_free_slots: {text: "没有空位", source: "4bbe1a", state: machine}
+call.call_full: {text: ".input {$n :integer}\n.match $n\n* {{通话中已有 {$n} 位参与者。有人离开后即可加入。}}", source: "1bc5e6", state: machine}
+call.calls: {text: "通话", source: "0a19b7", state: machine}
+call.this_device_only: {text: "仅在此设备上", source: "dbcd4a", state: machine}
+call.today_upper: {text: "今天", source: "7a4686", state: machine}
+call.missed_at: {text: "未接 · {$time}", source: "69758d", state: machine}
+call.group_minutes: {text: ".input {$n :integer}\n.match $n\n* {{群组 · {$n} 分钟 · {$time}}}", source: "57495a", state: machine}
+call.yesterday_upper: {text: "昨天", source: "a05fa5", state: machine}
+call.clear_log: {text: "清除通话记录", source: "634a37", state: machine}
+call.ended: {text: "通话已结束", source: "9933a4", state: machine}
+call.reconnect_failed: {text: "无法恢复安全连接。", source: "6dcf58", state: machine}
+call.outgoing_call_log: {text: "呼出通话 · {$n} 分钟 · {$time}", source: "8fd1d8", state: machine}
+nav.header_personal: {text: "{$text} · 个人", source: "daac81", state: machine}
+nav.no_notes: {text: "还没有笔记", source: "d2a1e7", state: machine}
+nav.projects_off: {text: "项目未启用", source: "c5da94", state: machine}
+nav.enable_in_space: {text: "在此空间中启用", source: "3ab95e", state: machine}
+nav.other_device: {text: "另一台设备", source: "f7b753", state: machine}
+nav.link_by_invite: {text: "通过邀请关联", source: "bb350b", state: machine}
+nav.add_person: {text: "添加联系人", source: "cdfcbc", state: machine}
+nav.team_space: {text: "团队空间", source: "cdf9c1", state: machine}
+nav.separate_from_personal: {text: "与个人空间分开", source: "10851c", state: machine}
+nav.profiles: {text: "个人资料", source: "0c2a93", state: machine}
+nav.profile_and_devices: {text: "个人资料与设备", source: "0164db", state: machine}
+nav.personal_devices_online: {text: ".input {$n :integer}\n.match $n\n* {{个人 · {$n} 台设备在线}}", source: "1322bf", state: machine}
+nav.work_profile_host: {text: "工作 · {$text}", source: "426d63", state: machine}
+nav.spaces: {text: "空间", source: "9b584b", state: machine}
+nav.space: {text: "空间", source: "6d8c9b", state: machine}
+nav.only_you_synced: {text: "仅你 · 已同步", source: "fb3971", state: machine}
+nav.members_new: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 位成员 · 有新内容}}", source: "0c82e8", state: machine}
+nav.open_community: {text: "打开 {$text}", source: "b6c68f", state: machine}
+nav.find_community: {text: "查找社区", source: "a7aec7", state: machine}
+nav.more_in_space_named: {text: "“{$name}”中的更多内容", source: "482275", state: machine}
+nav.space_events: {text: "空间事件", source: "f79508", state: machine}
+nav.space_cards: {text: "此空间中的卡片", source: "138496", state: machine}
+nav.calls: {text: "通话", source: "0a19b7", state: machine}
+nav.call_log_this_device: {text: "本设备上的通话记录", source: "d317a8", state: machine}
+nav.search_in_space: {text: "在空间中搜索", source: "d5279c", state: machine}
+nav.activity_sync: {text: "活动与同步", source: "4f65b9", state: machine}
+nav.conflicts_count: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 个冲突}}", source: "11ff43", state: machine}
+nav.customize_menu: {text: "自定义菜单", source: "6292ac", state: machine}
+nav.settings_and_apps: {text: "设置与应用", source: "6ae7bd", state: machine}
+nav.create_shared_space: {text: "创建共享空间", source: "3c21e6", state: machine}
+nav.join_space: {text: "加入空间", source: "a4d083", state: machine}
+nav.add_profile: {text: "添加个人资料", source: "b8e7f0", state: machine}
+nav.create_community: {text: "创建社区", source: "a1970e", state: machine}
+nav.activity: {text: "活动", source: "81c0d9", state: machine}
+nav.what_happened: {text: "你不在时发生了什么", source: "2e98ab", state: machine}
+nav.task_conflict: {text: "任务冲突", source: "ba9a36", state: machine}
+nav.two_statuses_item: {text: "{$text} · “{$name}” · 两个状态", source: "7c6e41", state: machine}
+nav.sync_later_note: {text: "{$text} · 笔记“{$name}” · 稍后同步", source: "b442e4", state: machine}
+nav.syncing: {text: "正在同步", source: "4ae6fa", state: machine}
+nav.file_progress_item: {text: "{$text} · {$file} · {$n}%", source: "f01389", state: machine}
+nav.message_in_chat_item: {text: "{$text} · “{$name}”中的消息", source: "0cc62f", state: machine}
+nav.confirmed_other_device_item: {text: "{$text} · “{$name}” · 已由另一台设备确认", source: "ce5f4e", state: machine}
+nav.task_move_no_permission_item: {text: "{$text} · 移动任务 · 无权限", source: "d9df69", state: machine}
+nav.access_terminated: {text: "访问已终止", source: "4d4105", state: machine}
+nav.work_data_removed_item: {text: "工作 · {$text} · 工作数据已移除", source: "1d7fb5", state: machine}
+nav.space_will_be_deleted: {text: "空间将被删除", source: "4e0671", state: machine}
+nav.space_deleted_event: {text: "{$text} · 团队“{$name}” · 7月8日", source: "780ffc", state: machine}
+nav.relay_opened: {text: "已为你开放中继", source: "a3c455", state: machine}
+nav.personal_user_unread: {text: "个人 · {$text} · 未读", source: "c4d8e5", state: machine}
+nav.task_assigned: {text: "已为你分配任务", source: "a66663", state: machine}
+nav.unread_item: {text: "{$text} · 未读", source: "b3964a", state: machine}
+nav.reply_in_topic: {text: "话题中的回复", source: "b1ba6c", state: machine}
+nav.read_item: {text: "{$text} · 已读", source: "9b3f9d", state: machine}
+nav.missed_call: {text: "未接来电", source: "0200c2", state: machine}
+nav.personal_read: {text: "个人 · 已读", source: "0107f5", state: machine}
+nav.project_at_risk: {text: "项目：有风险", source: "a7c633", state: machine}
+nav.all_spaces: {text: "在所有空间中", source: "0191ae", state: machine}
+nav.search_local_only: {text: "仅在本设备的数据中搜索。", source: "406b3b", state: machine}
+nav.task_in_progress_item: {text: "{$text} · 任务 · 进行中", source: "13a403", state: machine}
+nav.note_changed_yesterday_item: {text: "{$text} · 笔记 · 昨天修改", source: "e01c5f", state: machine}
+nav.file_not_downloaded_item: {text: "{$text} · 文件 · 未下载", source: "be4710", state: machine}
+nav.unsearched_content: {text: "未下载的内容和不可用的空间未被搜索。", source: "66833b", state: machine}
+nav.rights_need_check: {text: "需要核实权限", source: "e88155", state: machine}
+nav.check_access_online: {text: "需要核实对此空间的访问权限。请连接到网络。", source: "9a7ffd", state: machine}
+nav.open_my_drafts: {text: "打开我的草稿", source: "421ecc", state: machine}
+nav.to_personal_space: {text: "前往个人空间", source: "708f6e", state: machine}
+nav.new_draft: {text: "新草稿", source: "c5a608", state: machine}
+nav.space_locked: {text: "空间已锁定，等待权限核实", source: "56a563", state: machine}
+nav.draft_saved_after_check: {text: "旧内容已关闭。草稿会保存在这里，只有在核实权限后才会发送。", source: "6a9181", state: machine}
+nav.new_thought: {text: "新想法…", source: "fc74ea", state: machine}
+nav.save_draft: {text: "保存草稿", source: "4f2563", state: machine}
+nav.lose_device_lose_data: {text: "丢失设备，就会丢失数据", source: "f20203", state: machine}
+nav.user_connected_you: {text: "{$text} 将你连接", source: "3d7325", state: machine}
+nav.days_gb_for_you: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 天 · 1 GB 供你使用}}", source: "8703a6", state: machine}
+nav.what_it_gives: {text: "这带来什么", source: "5ad1c0", state: machine}
+nav.relay_benefit: {text: "当你和对方不在线时完成递送与同步", source: "0ca45a", state: machine}
+nav.old_data_deleted: {text: "超出限额的旧数据会从中继上删除。", source: "7c9c12", state: machine}
+nav.setup_relay: {text: "设置中继", source: "3037e6", state: machine}
+nav.tap_app_to_move: {text: "点按应用以移动它。", source: "2a1994", state: machine}
+nav.bottom_panel: {text: "在底部面板中", source: "82adbb", state: machine}
+nav.in_more: {text: "在“更多”中", source: "bb8daa", state: machine}
+nav.save_menu: {text: "保存菜单", source: "d8cf5b", state: machine}
+nav.reset_space_order: {text: "恢复空间顺序", source: "7520b2", state: machine}
+nav.move_up: {text: "上移", source: "b4f57c", state: machine}
+nav.move_down: {text: "下移", source: "260ff8", state: machine}
+nav.remove_from_menu: {text: "从菜单中移除", source: "ea44a4", state: machine}
+nav.app_order: {text: "应用顺序", source: "ae71d0", state: machine}
+nav.menu_shared_note: {text: "成员看到的菜单就是这样，直到他们为自己更改。", source: "45398a", state: machine}
+nav.not_performed: {text: "未执行", source: "0c6a89", state: machine}
+nav.note_for_task: {text: "任务“{$name}”的笔记", source: "688336", state: machine}
+nav.rule_missing_in_new_version: {text: "{$text} · 新版本中没有此规则", source: "4708ab", state: machine}
+nav.personal_space: {text: "个人空间", source: "a17a0e", state: machine}
+nav.all_spaces_label: {text: "所有空间", source: "625ecd", state: machine}
+nav.in_space_named: {text: "在“{$name}”空间中", source: "cc37f9", state: machine}
+nav.chat_sender: {text: "聊天“{$name}” · {$text}", source: "0f2cb9", state: machine}
+nav.search_this_device_only: {text: "仅在此设备上搜索", source: "f4b0ee", state: machine}
+nav.space_selected: {text: "空间：已选", source: "dff723", state: machine}
+nav.more_in_personal: {text: "“个人”中的更多内容", source: "8f5c52", state: machine}
+nav.add_modules: {text: "添加模块", source: "54d522", state: machine}
+nav.modules_list: {text: "项目、日历、文件、联系人", source: "b85cce", state: machine}
+nav.work_profile_header: {text: "{$text} · 工作", source: "c59c3d", state: machine}
+nav.only_project_named: {text: "仅项目“{$name}”", source: "fb51aa", state: machine}
+nav.in_progress_today: {text: "进行中 · 今天", source: "b72b85", state: machine}
+nav.updated_yesterday: {text: "昨天更新", source: "5e9218", state: machine}
+nav.role_change_of: {text: "{$text} · “{$name}”的角色变更", source: "01c09a", state: machine}
+nav.chat_author: {text: "聊天“{$name}” · {$text}", source: "0f2cb9", state: machine}
+nav.relay_of: {text: "中继“{$name}”", source: "ad08a4", state: machine}
+web.vida_in_browser: {text: "浏览器中的 VIDA", source: "44a5e0", state: machine}
+web.code_loaded_from: {text: "代码加载自 {$text}", source: "33c118", state: machine}
+web.check_address_trust: {text: "请检查地址：代码来源即信任边界", source: "8339aa", state: machine}
+web.data_in_browser: {text: "数据保存在此浏览器中", source: "58cd97", state: machine}
+web.browser_data_not_backup: {text: "清理或逐出可能会删除这些数据。这不是备份。", source: "0c64bc", state: machine}
+web.open_invite_trusted: {text: "在受信任的设备上打开邀请", source: "0ffe08", state: machine}
+web.invite_options: {text: "用相机扫描二维码、图片、文件或文本", source: "490d4a", state: machine}
+web.open_invite: {text: "打开邀请", source: "3c43c2", state: machine}
+web.activity: {text: "活动", source: "81c0d9", state: machine}
+web.device_online: {text: "设备在线", source: "5b9f7c", state: machine}
+web.verification_code: {text: "你的验证码", source: "ab44f8", state: machine}
+web.enter_code_trusted: {text: "请在受信任的设备上输入该代码。不要告诉任何人。", source: "321d1f", state: machine}
+web.check_status: {text: "检查状态", source: "07adf9", state: machine}
+web.new_connection_needed: {text: "需要重新连接", source: "640c19", state: machine}
+web.browser_cleared: {text: "浏览器数据已清除。旧访问不会迁移：请打开新的邀请，并在受信任的设备上撤销旧浏览器。", source: "ecbc59", state: machine}
+web.restore_from_file: {text: "从文件恢复", source: "027982", state: machine}
+web.browser_may_erase: {text: "浏览器可能会清除数据", source: "cc0f7f", state: machine}
+web.no_persistent_storage: {text: "未获得持久存储", source: "361dd0", state: machine}
+web.saving_works_but: {text: "保存功能可用，但浏览器可能会删除数据。请创建备份。", source: "f7f043", state: machine}
+web.make_copy: {text: "创建备份", source: "fdf343", state: machine}
+web.reload_page: {text: "刷新页面", source: "a38c5d", state: machine}
+web.mixed_versions: {text: "应用各部分版本不一致", source: "1fe973", state: machine}
+web.no_writes_versions_mismatch: {text: "版本不一致时不会写入任何内容。已保存的数据保持不变。", source: "186d9c", state: machine}
+web.restart: {text: "重新加载", source: "cce715", state: machine}
+web.tor_unavailable: {text: "此处 Tor 不可用", source: "8de2d3", state: machine}
+web.profile_requires_tor: {text: "个人资料要求使用 Tor", source: "36ea08", state: machine}
+web.client_no_tor_fallback: {text: "Web 客户端不会执行需要 Tor 的操作，也不会改用直连。", source: "ace55e", state: machine}
+web.save_recovery_file: {text: "保存恢复文件", source: "85b9e7", state: machine}
+web.without_file_browser_wipe: {text: "没有它，清除浏览器数据将销毁个人资料。此步骤是必需的。", source: "0a867c", state: machine}
+web.profile_created: {text: "个人资料已创建", source: "96c2ad", state: machine}
+web.recommend_second_device: {text: "建议关联第二台设备：这样数据就不会只依赖此浏览器。", source: "7902ec", state: machine}
+web.open_vida: {text: "打开 VIDA", source: "bc13fe", state: machine}
+web.link_second_device: {text: "关联第二台设备", source: "2df820", state: machine}
+web.public_count: {text: "公开 · {$n}", source: "d86383", state: machine}
+web.news_upper: {text: "新闻", source: "9f621e", state: machine}
+web.new_count: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 条新消息}}", source: "012c79", state: machine}
+web.communication_upper: {text: "交流", source: "1dfa5f", state: machine}
+web.inside_count: {text: "{$n} 人在内", source: "6ebdac", state: machine}
+web.development_upper: {text: "开发", source: "4bf9f8", state: machine}
+web.community_menu: {text: "社区菜单", source: "af3edc", state: machine}
+web.channel_general: {text: "# 综合", source: "2eb070", state: machine}
+web.write_to_channel: {text: "在“{$name}”中写消息", source: "bea411", state: machine}
+web.choose_invite_method: {text: "选择如何传递邀请。", source: "fbe03c", state: machine}
+web.scan_qr_camera: {text: "用相机扫描二维码", source: "d1c9c3", state: machine}
+win.activity: {text: "活动", source: "81c0d9", state: machine}
+win.device_online: {text: "设备在线", source: "5b9f7c", state: machine}
+win.preview_unread: {text: ".input {$n :integer}\n.match $n\n* {{{$text} · {$n} 条新消息}}", source: "1af68d", state: machine}
+win.preview_you_delivered: {text: "你：{$text} · 已送达", source: "289126", state: machine}
+win.members_chat_forum: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 位成员 · 聊天 | 论坛}}", source: "05b15b", state: machine}
+win.delivered_fraction: {text: "{$time} · 已送达 {$n}/5", source: "6b7d1b", state: machine}
+win.message_enter_send: {text: "消息 · Enter — 发送", source: "a35865", state: machine}
+win.context: {text: "上下文", source: "cc11b3", state: machine}
+win.task_in_progress: {text: "任务 · 进行中", source: "91010b", state: machine}
+win.size_kb: {text: "{$n} KB", source: "1054af", state: machine}
+win.pinned: {text: "已置顶", source: "f93121", state: machine}
+win.section_named: {text: "“{$name}”分区", source: "236e38", state: machine}
+win.conflict: {text: "冲突", source: "39f7b0", state: machine}
+win.editing_now: {text: "{$text} · 正在编辑", source: "f1113a", state: machine}
+win.links: {text: "关联", source: "014bcd", state: machine}
+win.board_view_hint: {text: "列表 | 看板 · Ctrl+N — 新建任务", source: "8f666f", state: machine}
+win.todo_column: {text: "待办", source: "8665ae", state: machine}
+win.assignee_date: {text: "{$text} · 6月{$n}日", source: "cfd54b", state: machine}
+win.no_assignee: {text: "未分配", source: "2ad6e4", state: machine}
+win.in_progress: {text: "进行中", source: "b6bd42", state: machine}
+win.status_in_progress_assignee: {text: "状态：进行中 · {$text}", source: "0c5a07", state: machine}
+win.space_already_open: {text: "空间已打开", source: "93e774", state: machine}
+win.one_window_writes: {text: "仅一个窗口写入", source: "9f8ae6", state: machine}
+win.wait_only: {text: "为避免损坏数据，此处仅等待。", source: "a0c890", state: machine}
+win.go_to_window: {text: "转到该窗口", source: "1d6f27", state: machine}
+win.try_here: {text: "在此尝试", source: "c92f5c", state: machine}
+win.tray_title: {text: "系统托盘中的 VIDA", source: "c2be9c", state: machine}
+win.window_closed_app_running: {text: "窗口已关闭，应用仍在运行", source: "7b9338", state: machine}
+win.open_vida: {text: "打开 VIDA", source: "bc13fe", state: machine}
+win.tray_shortcut: {text: "Ctrl+Shift+V", source: "a939f7", state: machine}
+win.actions_saved: {text: ".input {$n :integer}\n.match $n\n* {{已在本设备上保存 {$n} 项操作}}", source: "2959ab", state: machine}
+win.quit_vida: {text: "退出 VIDA", source: "e9bbda", state: machine}

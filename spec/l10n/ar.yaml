@@ -1562,3 +1562,245 @@ prf.link_from_my_device: {text: "الربط من جهازي", source: "543ad7", 
 prf.only_for_you_other_person_device_account: {text: "لك وحدك. على الشخص الآخر استخدام حساب جهازه الخاص.", source: "816270", state: machine}
 prf.flexible: {text: "مرنة", source: "8bb749", state: machine}
 prf.may_12: {text: "12 مايو", source: "882ddb", state: machine}
+call.incoming_video_call: {text: "مكالمة فيديو واردة", source: "a8f54a", state: machine}
+call.for_profile: {text: "للملف الشخصي: {$text}", source: "689854", state: machine}
+call.chat_group_meta: {text: "دردشة «{$name}» · جماعية", source: "2e438a", state: machine}
+call.audio_only: {text: "صوت فقط", source: "bdba76", state: machine}
+call.personal_call: {text: "مكالمة شخصية", source: "0ad1cd", state: machine}
+call.calling: {text: "جارٍ الاتصال…", source: "acd4a6", state: machine}
+call.e2e_encryption: {text: "تشفير طرف إلى طرف", source: "c58c65", state: machine}
+call.e2e_encryption_time: {text: "تشفير طرف إلى طرف · {$time}", source: "d14710", state: machine}
+call.you: {text: "أنت", source: "905cb3", state: machine}
+call.in_progress: {text: "المكالمة جارية", source: "f6e3ec", state: machine}
+call.answered_on: {text: "تمت الإجابة على «{$name}»", source: "1155c5", state: machine}
+call.participant: {text: "مشارك في المكالمة", source: "fa9b7f", state: machine}
+call.missed_call: {text: "مكالمة فائتة", source: "0200c2", state: machine}
+call.audio_call: {text: "مكالمة صوتية", source: "fb04a1", state: machine}
+call.no_answer_short: {text: "لا يوجد رد", source: "a9c16d", state: machine}
+call.call_back: {text: "إعادة الاتصال", source: "d5b475", state: machine}
+call.write_message: {text: "كتابة رسالة", source: "46bfc6", state: machine}
+call.connecting: {text: "جارٍ الربط…", source: "fd3e79", state: machine}
+call.mic_not_sending: {text: "الميكروفون لا ينقل بعد", source: "6ee88e", state: machine}
+call.awaiting_confirmation: {text: "بانتظار تأكيد أن الرد جاء من هذا الجهاز ومنك.", source: "5eefe5", state: machine}
+call.end_call: {text: "إنهاء", source: "a2bb9d", state: machine}
+call.e2e_encryption_count: {text: "تشفير طرف إلى طرف · {$n} من 8", source: "c99a7b", state: machine}
+call.attachments_paused: {text: "لا تُرسَل المرفقات أثناء استمرار المكالمة.", source: "68679a", state: machine}
+call.muted_name: {text: "{$text} · بدون صوت", source: "9a7937", state: machine}
+call.you_sharing_screen: {text: "شاشتك تُعرض الآن", source: "0e8406", state: machine}
+call.stop_sharing: {text: "إيقاف المشاركة", source: "0e45ae", state: machine}
+call.network_changed: {text: "تغيّرت الشبكة. جارٍ إعادة الاتصال بشكل آمن…", source: "5187c5", state: machine}
+call.you_are_out: {text: "أنت خارج المكالمة", source: "929ca2", state: machine}
+call.rights_changed: {text: "تغيّرت الصلاحيات", source: "4008b4", state: machine}
+call.removed_from_call: {text: "تمت إزالتك من المحادثة. لا يمكن إعادة الانضمام، ولا يُفكّ تشفير أي صوت أو فيديو جديد.", source: "e93bc9", state: machine}
+call.open_chats: {text: "فتح الدردشات", source: "a48503", state: machine}
+call.e2e_via_relay: {text: "تشفير طرف إلى طرف · عبر المُرحِّل", source: "da0fed", state: machine}
+call.microphone: {text: "الميكروفون", source: "242805", state: machine}
+call.no_mic_warning: {text: "بدون الميكروفون لن يُسمع صوتك.", source: "187d99", state: machine}
+call.join_listen_only: {text: "الانضمام والاستماع فقط", source: "a8143d", state: machine}
+call.no_camera_warning: {text: "بدون الكاميرا لن يراك أحد.", source: "f4e497", state: machine}
+call.continue_audio_only: {text: "المتابعة بالصوت فقط", source: "b5c578", state: machine}
+call.no_answer: {text: "لا يوجد رد", source: "a9c16d", state: machine}
+call.record_voice: {text: "تسجيل رسالة صوتية", source: "ccfd33", state: machine}
+call.busy: {text: "في مكالمة أخرى الآن", source: "bfd7fe", state: machine}
+call.unreachable_no_network: {text: "تعذّر الاتصال · لا توجد شبكة", source: "a7b53f", state: machine}
+call.incoming_from: {text: "مكالمة واردة من {$text}", source: "a71767", state: machine}
+call.end_and_answer: {text: "إنهاء والرد", source: "4139a3", state: machine}
+call.sharing_screen: {text: "مشاركة الشاشة من {$text}", source: "3aac2c", state: machine}
+call.incoming_call: {text: "مكالمة واردة", source: "7af30b", state: machine}
+call.personal_chat_e2e: {text: "دردشة مباشرة · تشفير طرف إلى طرف", source: "c44d06", state: machine}
+call.group_call_count: {text: "مكالمة جماعية · {$n} من 8", source: "d4c8ee", state: machine}
+call.no_free_slots: {text: "لا توجد أماكن شاغرة", source: "4bbe1a", state: machine}
+call.call_full: {text: ".input {$n :integer}\n.match $n\nzero {{المكالمة تضم بالفعل {$n} مشارك. يمكن الانضمام عند مغادرة أحد المشاركين.}}\none {{المكالمة تضم بالفعل مشاركًا واحدًا. يمكن الانضمام عند مغادرة أحد المشاركين.}}\ntwo {{المكالمة تضم بالفعل مشاركين اثنين. يمكن الانضمام عند مغادرة أحد المشاركين.}}\nfew {{المكالمة تضم بالفعل {$n} مشاركين. يمكن الانضمام عند مغادرة أحد المشاركين.}}\nmany {{المكالمة تضم بالفعل {$n} مشاركًا. يمكن الانضمام عند مغادرة أحد المشاركين.}}\n* {{المكالمة تضم بالفعل {$n} مشارك. يمكن الانضمام عند مغادرة أحد المشاركين.}}", source: "1bc5e6", state: machine}
+call.calls: {text: "المكالمات", source: "0a19b7", state: machine}
+call.this_device_only: {text: "على هذا الجهاز فقط", source: "dbcd4a", state: machine}
+call.today_upper: {text: "اليوم", source: "7a4686", state: machine}
+call.missed_at: {text: "فائتة · {$time}", source: "69758d", state: machine}
+call.group_minutes: {text: ".input {$n :integer}\n.match $n\nzero {{جماعية · {$n} دقيقة · {$time}}}\none {{جماعية · دقيقة واحدة · {$time}}}\ntwo {{جماعية · دقيقتان · {$time}}}\nfew {{جماعية · {$n} دقائق · {$time}}}\nmany {{جماعية · {$n} دقيقةً · {$time}}}\n* {{جماعية · {$n} دقيقة · {$time}}}", source: "57495a", state: machine}
+call.yesterday_upper: {text: "أمس", source: "a05fa5", state: machine}
+call.clear_log: {text: "مسح سجل المكالمات", source: "634a37", state: machine}
+call.ended: {text: "انتهت المكالمة", source: "9933a4", state: machine}
+call.reconnect_failed: {text: "تعذّرت استعادة الاتصال الآمن.", source: "6dcf58", state: machine}
+call.outgoing_call_log: {text: "مكالمة صادرة · {$n} د · {$time}", source: "8fd1d8", state: machine}
+nav.header_personal: {text: "{$text} · شخصي", source: "daac81", state: machine}
+nav.no_notes: {text: "لا توجد ملاحظات بعد", source: "d2a1e7", state: machine}
+nav.projects_off: {text: "المشاريع غير مفعّلة", source: "c5da94", state: machine}
+nav.enable_in_space: {text: "تفعيل في هذه المساحة", source: "3ab95e", state: machine}
+nav.other_device: {text: "جهاز آخر", source: "f7b753", state: machine}
+nav.link_by_invite: {text: "الربط عبر دعوة", source: "bb350b", state: machine}
+nav.add_person: {text: "إضافة شخص", source: "cdfcbc", state: machine}
+nav.team_space: {text: "مساحة الفريق", source: "cdf9c1", state: machine}
+nav.separate_from_personal: {text: "منفصل عن الشخصي", source: "10851c", state: machine}
+nav.profiles: {text: "الملفات الشخصية", source: "0c2a93", state: machine}
+nav.profile_and_devices: {text: "الملف الشخصي والأجهزة", source: "0164db", state: machine}
+nav.personal_devices_online: {text: ".input {$n :integer}\n.match $n\nzero {{شخصية · {$n} جهاز متصل}}\none {{شخصية · جهاز واحد متصل}}\ntwo {{شخصية · جهازان متصلان}}\nfew {{شخصية · {$n} أجهزة متصلة}}\nmany {{شخصية · {$n} جهازًا متصلًا}}\n* {{شخصية · {$n} جهاز متصل}}", source: "1322bf", state: machine}
+nav.work_profile_host: {text: "عمل · {$text}", source: "426d63", state: machine}
+nav.spaces: {text: "المساحات", source: "9b584b", state: machine}
+nav.space: {text: "المساحة", source: "6d8c9b", state: machine}
+nav.only_you_synced: {text: "أنت وحدك · تمت المزامنة", source: "fb3971", state: machine}
+nav.members_new: {text: ".input {$n :integer}\n.match $n\nzero {{لا أعضاء · جديد}}\none {{عضو واحد · جديد}}\ntwo {{عضوان · جديد}}\nfew {{{$n} أعضاء · جديد}}\nmany {{{$n} عضوًا · جديد}}\n* {{{$n} عضو · جديد}}", source: "0c82e8", state: machine}
+nav.open_community: {text: "فتح {$text}", source: "b6c68f", state: machine}
+nav.find_community: {text: "البحث عن مجتمع", source: "a7aec7", state: machine}
+nav.more_in_space_named: {text: "المزيد في «{$name}»", source: "482275", state: machine}
+nav.space_events: {text: "أحداث المساحة", source: "f79508", state: machine}
+nav.space_cards: {text: "بطاقات هذه المساحة", source: "138496", state: machine}
+nav.calls: {text: "المكالمات", source: "0a19b7", state: machine}
+nav.call_log_this_device: {text: "سجل المكالمات على هذا الجهاز", source: "d317a8", state: machine}
+nav.search_in_space: {text: "البحث في المساحة", source: "d5279c", state: machine}
+nav.activity_sync: {text: "النشاط والمزامنة", source: "4f65b9", state: machine}
+nav.conflicts_count: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} تعارض}}\none {{تعارض واحد}}\ntwo {{تعارضان}}\nfew {{{$n} تعارضات}}\nmany {{{$n} تعارضًا}}\n* {{{$n} تعارض}}", source: "11ff43", state: machine}
+nav.customize_menu: {text: "تخصيص القائمة", source: "6292ac", state: machine}
+nav.settings_and_apps: {text: "الإعدادات والتطبيقات", source: "6ae7bd", state: machine}
+nav.create_shared_space: {text: "إنشاء مساحة مشتركة", source: "3c21e6", state: machine}
+nav.join_space: {text: "الانضمام إلى مساحة", source: "a4d083", state: machine}
+nav.add_profile: {text: "إضافة ملف شخصي", source: "b8e7f0", state: machine}
+nav.create_community: {text: "إنشاء مجتمع", source: "a1970e", state: machine}
+nav.activity: {text: "النشاط", source: "81c0d9", state: machine}
+nav.what_happened: {text: "ما حدث في غيابك", source: "2e98ab", state: machine}
+nav.task_conflict: {text: "تعارض في مهمة", source: "ba9a36", state: machine}
+nav.two_statuses_item: {text: "{$text} · «{$name}» · حالتان", source: "7c6e41", state: machine}
+nav.sync_later_note: {text: "{$text} · ملاحظة «{$name}» · ستتم المزامنة لاحقًا", source: "b442e4", state: machine}
+nav.syncing: {text: "جارٍ المزامنة", source: "4ae6fa", state: machine}
+nav.file_progress_item: {text: "{$text} · {$file} · {$n}%", source: "f01389", state: machine}
+nav.message_in_chat_item: {text: "{$text} · رسالة في «{$name}»", source: "0cc62f", state: machine}
+nav.confirmed_other_device_item: {text: "{$text} · «{$name}» · تم التأكيد من جهاز آخر", source: "ce5f4e", state: machine}
+nav.task_move_no_permission_item: {text: "{$text} · نقل مهمة · بلا صلاحية", source: "d9df69", state: machine}
+nav.access_terminated: {text: "تم إنهاء الوصول", source: "4d4105", state: machine}
+nav.work_data_removed_item: {text: "عمل · {$text} · أُزيلت بيانات العمل", source: "1d7fb5", state: machine}
+nav.space_will_be_deleted: {text: "ستُحذف المساحة", source: "4e0671", state: machine}
+nav.space_deleted_event: {text: "{$text} · فريق «{$name}» · 8 يوليو", source: "780ffc", state: machine}
+nav.relay_opened: {text: "فُتح لك مُرحِّل", source: "a3c455", state: machine}
+nav.personal_user_unread: {text: "شخصي · {$text} · غير مقروء", source: "c4d8e5", state: machine}
+nav.task_assigned: {text: "أُسندت إليك مهمة", source: "a66663", state: machine}
+nav.unread_item: {text: "{$text} · غير مقروء", source: "b3964a", state: machine}
+nav.reply_in_topic: {text: "رد في موضوع", source: "b1ba6c", state: machine}
+nav.read_item: {text: "{$text} · مقروء", source: "9b3f9d", state: machine}
+nav.missed_call: {text: "مكالمة فائتة", source: "0200c2", state: machine}
+nav.personal_read: {text: "شخصي · مقروء", source: "0107f5", state: machine}
+nav.project_at_risk: {text: "المشروع: في خطر", source: "a7c633", state: machine}
+nav.all_spaces: {text: "في كل المساحات", source: "0191ae", state: machine}
+nav.search_local_only: {text: "البحث فقط في بيانات هذا الجهاز.", source: "406b3b", state: machine}
+nav.task_in_progress_item: {text: "{$text} · مهمة · قيد التنفيذ", source: "13a403", state: machine}
+nav.note_changed_yesterday_item: {text: "{$text} · ملاحظة · عُدّلت أمس", source: "e01c5f", state: machine}
+nav.file_not_downloaded_item: {text: "{$text} · ملف · غير منزَّل", source: "be4710", state: machine}
+nav.unsearched_content: {text: "لم يُجرَ بحث في المحتوى غير المنزَّل ولا في المساحات غير المتاحة.", source: "66833b", state: machine}
+nav.rights_need_check: {text: "يلزم التحقق من الصلاحيات", source: "e88155", state: machine}
+nav.check_access_online: {text: "يجب التحقق من الوصول إلى هذه المساحة. يلزم الاتصال بالشبكة.", source: "9a7ffd", state: machine}
+nav.open_my_drafts: {text: "فتح مسوداتي", source: "421ecc", state: machine}
+nav.to_personal_space: {text: "إلى المساحة الشخصية", source: "708f6e", state: machine}
+nav.new_draft: {text: "مسودة جديدة", source: "c5a608", state: machine}
+nav.space_locked: {text: "المساحة مقفلة حتى التحقق من الصلاحيات", source: "56a563", state: machine}
+nav.draft_saved_after_check: {text: "المحتوى القديم مغلق. تُحفظ المسودة هنا ولن تُرسل إلا بعد التحقق من الصلاحيات.", source: "6a9181", state: machine}
+nav.new_thought: {text: "فكرة جديدة…", source: "fc74ea", state: machine}
+nav.save_draft: {text: "حفظ المسودة", source: "4f2563", state: machine}
+nav.lose_device_lose_data: {text: "فقدان الجهاز يعني فقدان البيانات", source: "f20203", state: machine}
+nav.user_connected_you: {text: "تم ربطك بواسطة {$text}", source: "3d7325", state: machine}
+nav.days_gb_for_you: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} يوم · 1 غ.ب لك}}\none {{يوم واحد · 1 غ.ب لك}}\ntwo {{يومان · 1 غ.ب لك}}\nfew {{{$n} أيام · 1 غ.ب لك}}\nmany {{{$n} يومًا · 1 غ.ب لك}}\n* {{{$n} يوم · 1 غ.ب لك}}", source: "8703a6", state: machine}
+nav.what_it_gives: {text: "ما الذي يوفره هذا", source: "5ad1c0", state: machine}
+nav.relay_benefit: {text: "التوصيل والمزامنة عند عدم الاتصال في الوقت نفسه", source: "0ca45a", state: machine}
+nav.old_data_deleted: {text: "تُحذف البيانات القديمة التي تتجاوز الحد من المُرحِّل.", source: "7c9c12", state: machine}
+nav.setup_relay: {text: "إعداد المُرحِّل", source: "3037e6", state: machine}
+nav.tap_app_to_move: {text: "النقر على تطبيق لنقله.", source: "2a1994", state: machine}
+nav.bottom_panel: {text: "في اللوحة السفلية", source: "82adbb", state: machine}
+nav.in_more: {text: "في «المزيد»", source: "bb8daa", state: machine}
+nav.save_menu: {text: "حفظ القائمة", source: "d8cf5b", state: machine}
+nav.reset_space_order: {text: "استعادة ترتيب المساحة", source: "7520b2", state: machine}
+nav.move_up: {text: "النقل لأعلى", source: "b4f57c", state: machine}
+nav.move_down: {text: "النقل لأسفل", source: "260ff8", state: machine}
+nav.remove_from_menu: {text: "الإزالة من القائمة", source: "ea44a4", state: machine}
+nav.app_order: {text: "ترتيب التطبيقات", source: "ae71d0", state: machine}
+nav.menu_shared_note: {text: "هكذا يرى الأعضاء القائمة حتى يغيّروها لأنفسهم.", source: "45398a", state: machine}
+nav.not_performed: {text: "لم يتم التنفيذ", source: "0c6a89", state: machine}
+nav.note_for_task: {text: "ملاحظة لمهمة «{$name}»", source: "688336", state: machine}
+nav.rule_missing_in_new_version: {text: "{$text} · لا تحتوي النسخة الجديدة على هذه القاعدة", source: "4708ab", state: machine}
+nav.personal_space: {text: "المساحة الشخصية", source: "a17a0e", state: machine}
+nav.all_spaces_label: {text: "كل المساحات", source: "625ecd", state: machine}
+nav.in_space_named: {text: "في مساحة «{$name}»", source: "cc37f9", state: machine}
+nav.chat_sender: {text: "دردشة «{$name}» · {$text}", source: "0f2cb9", state: machine}
+nav.search_this_device_only: {text: "البحث على هذا الجهاز فقط", source: "f4b0ee", state: machine}
+nav.space_selected: {text: "المساحة: محددة", source: "dff723", state: machine}
+nav.more_in_personal: {text: "المزيد في «شخصي»", source: "8f5c52", state: machine}
+nav.add_modules: {text: "إضافة وحدات", source: "54d522", state: machine}
+nav.modules_list: {text: "المشاريع، التقويم، الملفات، جهات الاتصال", source: "b85cce", state: machine}
+nav.work_profile_header: {text: "{$text} · عمل", source: "c59c3d", state: machine}
+nav.only_project_named: {text: "مشروع «{$name}» فقط", source: "fb51aa", state: machine}
+nav.in_progress_today: {text: "قيد التنفيذ · اليوم", source: "b72b85", state: machine}
+nav.updated_yesterday: {text: "تم التحديث أمس", source: "5e9218", state: machine}
+nav.role_change_of: {text: "{$text} · تغيير دور «{$name}»", source: "01c09a", state: machine}
+nav.chat_author: {text: "محادثة «{$name}» · {$text}", source: "0f2cb9", state: machine}
+nav.relay_of: {text: "مُرحِّل «{$name}»", source: "ad08a4", state: machine}
+web.vida_in_browser: {text: "VIDA في المتصفح", source: "44a5e0", state: machine}
+web.code_loaded_from: {text: "تم تحميل الشيفرة من {$text}", source: "33c118", state: machine}
+web.check_address_trust: {text: "يلزم التحقق من العنوان: مصدر الشيفرة هو حدّ الثقة", source: "8339aa", state: machine}
+web.data_in_browser: {text: "تعيش البيانات في هذا المتصفح", source: "58cd97", state: machine}
+web.browser_data_not_backup: {text: "قد يؤدي المسح أو الإخلاء إلى حذفها. هذه ليست نسخة احتياطية.", source: "0c64bc", state: machine}
+web.open_invite_trusted: {text: "فتح الدعوة من جهاز موثوق", source: "0ffe08", state: machine}
+web.invite_options: {text: "رمز QR بالكاميرا أو صورة أو ملف أو نص", source: "490d4a", state: machine}
+web.open_invite: {text: "فتح الدعوة", source: "3c43c2", state: machine}
+web.activity: {text: "النشاط", source: "81c0d9", state: machine}
+web.device_online: {text: "الجهاز متصل", source: "5b9f7c", state: machine}
+web.verification_code: {text: "رمز التحقق", source: "ab44f8", state: machine}
+web.enter_code_trusted: {text: "يلزم إدخال الرمز على جهاز موثوق، وعدم إخبار أي شخص به.", source: "321d1f", state: machine}
+web.check_status: {text: "التحقق من الحالة", source: "07adf9", state: machine}
+web.new_connection_needed: {text: "يلزم اتصال جديد", source: "640c19", state: machine}
+web.browser_cleared: {text: "تم محو بيانات المتصفح. لا ينتقل الوصول القديم: يلزم فتح دعوة جديدة وسحب المتصفح القديم من جهاز موثوق.", source: "ecbc59", state: machine}
+web.restore_from_file: {text: "الاستعادة من ملف", source: "027982", state: machine}
+web.browser_may_erase: {text: "قد يمحو المتصفح البيانات", source: "cc0f7f", state: machine}
+web.no_persistent_storage: {text: "لم يُمنح تخزين دائم", source: "361dd0", state: machine}
+web.saving_works_but: {text: "الحفظ يعمل، لكن قد يحذف المتصفح البيانات. يلزم إنشاء نسخة.", source: "f7f043", state: machine}
+web.make_copy: {text: "إنشاء نسخة", source: "fdf343", state: machine}
+web.reload_page: {text: "تحديث الصفحة", source: "a38c5d", state: machine}
+web.mixed_versions: {text: "أجزاء التطبيق من إصدارات مختلفة", source: "1fe973", state: machine}
+web.no_writes_versions_mismatch: {text: "لا يُكتب أي شيء ما دامت الإصدارات غير متطابقة. المحفوظ باقٍ في مكانه.", source: "186d9c", state: machine}
+web.restart: {text: "إعادة التحميل", source: "cce715", state: machine}
+web.tor_unavailable: {text: "Tor غير متاح هنا", source: "8de2d3", state: machine}
+web.profile_requires_tor: {text: "الملف الشخصي يتطلب Tor", source: "36ea08", state: machine}
+web.client_no_tor_fallback: {text: "عميل الويب لا ينفّذ الإجراءات التي تتطلب Tor ولا ينتقل إلى اتصال مباشر.", source: "ace55e", state: machine}
+web.save_recovery_file: {text: "حفظ ملف الاسترداد", source: "85b9e7", state: machine}
+web.without_file_browser_wipe: {text: "بدونه، سيؤدي محو بيانات المتصفح إلى إتلاف الملف الشخصي. هذه الخطوة إلزامية.", source: "0a867c", state: machine}
+web.profile_created: {text: "تم إنشاء الملف الشخصي", source: "96c2ad", state: machine}
+web.recommend_second_device: {text: "نوصي بربط جهاز ثانٍ: عندها لن تعتمد البيانات على هذا المتصفح وحده.", source: "7902ec", state: machine}
+web.open_vida: {text: "فتح VIDA", source: "bc13fe", state: machine}
+web.link_second_device: {text: "ربط جهاز ثانٍ", source: "2df820", state: machine}
+web.public_count: {text: "عام · {$n}", source: "d86383", state: machine}
+web.news_upper: {text: "الأخبار", source: "9f621e", state: machine}
+web.new_count: {text: ".input {$n :integer}\n.match $n\nzero {{لا جديد}}\none {{رسالة جديدة}}\ntwo {{رسالتان جديدتان}}\nfew {{{$n} رسائل جديدة}}\nmany {{{$n} رسالة جديدة}}\n* {{{$n} رسالة جديدة}}", source: "012c79", state: machine}
+web.communication_upper: {text: "التواصل", source: "1dfa5f", state: machine}
+web.inside_count: {text: "{$n} بالداخل", source: "6ebdac", state: machine}
+web.development_upper: {text: "التطوير", source: "4bf9f8", state: machine}
+web.community_menu: {text: "قائمة المجتمع", source: "af3edc", state: machine}
+web.channel_general: {text: "# عام", source: "2eb070", state: machine}
+web.write_to_channel: {text: "الكتابة في «{$name}»", source: "bea411", state: machine}
+web.choose_invite_method: {text: "اختيار طريقة تمرير الدعوة.", source: "fbe03c", state: machine}
+web.scan_qr_camera: {text: "مسح رمز QR بالكاميرا", source: "d1c9c3", state: machine}
+win.activity: {text: "النشاط", source: "81c0d9", state: machine}
+win.device_online: {text: "الجهاز متصل", source: "5b9f7c", state: machine}
+win.preview_unread: {text: ".input {$n :integer}\n.match $n\nzero {{{$text} · لا جديد}}\none {{{$text} · رسالة جديدة}}\ntwo {{{$text} · رسالتان جديدتان}}\nfew {{{$text} · {$n} رسائل جديدة}}\nmany {{{$text} · {$n} رسالة جديدة}}\n* {{{$text} · {$n} رسالة جديدة}}", source: "1af68d", state: machine}
+win.preview_you_delivered: {text: "أنت: {$text} · تم التسليم", source: "289126", state: machine}
+win.members_chat_forum: {text: ".input {$n :integer}\n.match $n\nzero {{لا أعضاء · الدردشة | المنتدى}}\none {{عضو واحد · الدردشة | المنتدى}}\ntwo {{عضوان · الدردشة | المنتدى}}\nfew {{{$n} أعضاء · الدردشة | المنتدى}}\nmany {{{$n} عضوًا · الدردشة | المنتدى}}\n* {{{$n} عضو · الدردشة | المنتدى}}", source: "05b15b", state: machine}
+win.delivered_fraction: {text: "{$time} · سُلِّمت {$n}/5", source: "6b7d1b", state: machine}
+win.message_enter_send: {text: "رسالة · Enter — إرسال", source: "a35865", state: machine}
+win.context: {text: "السياق", source: "cc11b3", state: machine}
+win.task_in_progress: {text: "مهمة · قيد التنفيذ", source: "91010b", state: machine}
+win.size_kb: {text: "{$n} ك.ب", source: "1054af", state: machine}
+win.pinned: {text: "مثبّت", source: "f93121", state: machine}
+win.section_named: {text: "قسم «{$name}»", source: "236e38", state: machine}
+win.conflict: {text: "تعارض", source: "39f7b0", state: machine}
+win.editing_now: {text: "{$text} · تحرير جارٍ الآن", source: "f1113a", state: machine}
+win.links: {text: "الروابط", source: "014bcd", state: machine}
+win.board_view_hint: {text: "قائمة | لوحة · Ctrl+N — مهمة جديدة", source: "8f666f", state: machine}
+win.todo_column: {text: "للتنفيذ", source: "8665ae", state: machine}
+win.assignee_date: {text: "{$text} · {$n} يونيو", source: "cfd54b", state: machine}
+win.no_assignee: {text: "بدون مسؤول", source: "2ad6e4", state: machine}
+win.in_progress: {text: "قيد التنفيذ", source: "b6bd42", state: machine}
+win.status_in_progress_assignee: {text: "الحالة: قيد التنفيذ · {$text}", source: "0c5a07", state: machine}
+win.space_already_open: {text: "المساحة مفتوحة بالفعل", source: "93e774", state: machine}
+win.one_window_writes: {text: "نافذة واحدة فقط تكتب", source: "9f8ae6", state: machine}
+win.wait_only: {text: "لتفادي إتلاف البيانات، الانتظار فقط هنا.", source: "a0c890", state: machine}
+win.go_to_window: {text: "الانتقال إلى تلك النافذة", source: "1d6f27", state: machine}
+win.try_here: {text: "المحاولة هنا", source: "c92f5c", state: machine}
+win.tray_title: {text: "VIDA في علبة النظام", source: "c2be9c", state: machine}
+win.window_closed_app_running: {text: "النافذة مغلقة، والتطبيق يعمل", source: "7b9338", state: machine}
+win.open_vida: {text: "فتح VIDA", source: "bc13fe", state: machine}
+win.tray_shortcut: {text: "Ctrl+Shift+V", source: "a939f7", state: machine}
+win.actions_saved: {text: ".input {$n :integer}\n.match $n\nzero {{تم حفظ {$n} إجراء على هذا الجهاز}}\none {{تم حفظ إجراء واحد على هذا الجهاز}}\ntwo {{تم حفظ إجراءين على هذا الجهاز}}\nfew {{تم حفظ {$n} إجراءات على هذا الجهاز}}\nmany {{تم حفظ {$n} إجراءً على هذا الجهاز}}\n* {{تم حفظ {$n} إجراء على هذا الجهاز}}", source: "2959ab", state: machine}
+win.quit_vida: {text: "الخروج من VIDA", source: "e9bbda", state: machine}

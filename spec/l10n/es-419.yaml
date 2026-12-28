@@ -1562,3 +1562,245 @@ prf.link_from_my_device: {text: "Vincular desde mi dispositivo", source: "543ad7
 prf.only_for_you_other_person_device_account: {text: "Solo para ti. Otra persona necesita su propia cuenta de dispositivo.", source: "816270", state: machine}
 prf.flexible: {text: "Flexible", source: "8bb749", state: machine}
 prf.may_12: {text: "12 de mayo", source: "882ddb", state: machine}
+call.incoming_video_call: {text: "Videollamada entrante", source: "a8f54a", state: machine}
+call.for_profile: {text: "Para el perfil: {$text}", source: "689854", state: machine}
+call.chat_group_meta: {text: "Chat «{$name}» · grupal", source: "2e438a", state: machine}
+call.audio_only: {text: "Solo audio", source: "bdba76", state: machine}
+call.personal_call: {text: "Llamada personal", source: "0ad1cd", state: machine}
+call.calling: {text: "Llamando…", source: "acd4a6", state: machine}
+call.e2e_encryption: {text: "Cifrado de extremo a extremo", source: "c58c65", state: machine}
+call.e2e_encryption_time: {text: "Cifrado de extremo a extremo · {$time}", source: "d14710", state: machine}
+call.you: {text: "Tú", source: "905cb3", state: machine}
+call.in_progress: {text: "Llamada en curso", source: "f6e3ec", state: machine}
+call.answered_on: {text: "Respuesta en «{$name}»", source: "1155c5", state: machine}
+call.participant: {text: "Participante de la llamada", source: "fa9b7f", state: machine}
+call.missed_call: {text: "Llamada perdida", source: "0200c2", state: machine}
+call.audio_call: {text: "Llamada de audio", source: "fb04a1", state: machine}
+call.no_answer_short: {text: "Sin respuesta", source: "a9c16d", state: machine}
+call.call_back: {text: "Volver a llamar", source: "d5b475", state: machine}
+call.write_message: {text: "Escribir un mensaje", source: "46bfc6", state: machine}
+call.connecting: {text: "Conectando…", source: "fd3e79", state: machine}
+call.mic_not_sending: {text: "El micrófono aún no transmite", source: "6ee88e", state: machine}
+call.awaiting_confirmation: {text: "Se espera confirmación de que respondiste tú desde este dispositivo.", source: "5eefe5", state: machine}
+call.end_call: {text: "Finalizar", source: "a2bb9d", state: machine}
+call.e2e_encryption_count: {text: "Cifrado de extremo a extremo · {$n} de 8", source: "c99a7b", state: machine}
+call.attachments_paused: {text: "Los archivos adjuntos no se envían mientras la llamada está en curso.", source: "68679a", state: machine}
+call.muted_name: {text: "{$text} · sin sonido", source: "9a7937", state: machine}
+call.you_sharing_screen: {text: "Estás compartiendo tu pantalla", source: "0e8406", state: machine}
+call.stop_sharing: {text: "Dejar de compartir", source: "0e45ae", state: machine}
+call.network_changed: {text: "La red cambió. Reconectando con protección…", source: "5187c5", state: machine}
+call.you_are_out: {text: "Estás fuera de la llamada", source: "929ca2", state: machine}
+call.rights_changed: {text: "Los permisos cambiaron", source: "4008b4", state: machine}
+call.removed_from_call: {text: "Te sacaron de la conversación. No es posible volver a unirse y el nuevo audio y video no se descifran.", source: "e93bc9", state: machine}
+call.open_chats: {text: "Abrir chats", source: "a48503", state: machine}
+call.e2e_via_relay: {text: "Cifrado de extremo a extremo · a través del relé", source: "da0fed", state: machine}
+call.microphone: {text: "Micrófono", source: "242805", state: machine}
+call.no_mic_warning: {text: "Sin micrófono, no se te escuchará.", source: "187d99", state: machine}
+call.join_listen_only: {text: "Unirse y solo escuchar", source: "a8143d", state: machine}
+call.no_camera_warning: {text: "Sin cámara, no te verán.", source: "f4e497", state: machine}
+call.continue_audio_only: {text: "Continuar solo con audio", source: "b5c578", state: machine}
+call.no_answer: {text: "Sin respuesta", source: "a9c16d", state: machine}
+call.record_voice: {text: "Grabar mensaje de voz", source: "ccfd33", state: machine}
+call.busy: {text: "En otra llamada ahora mismo", source: "bfd7fe", state: machine}
+call.unreachable_no_network: {text: "No se pudo llamar · sin red", source: "a7b53f", state: machine}
+call.incoming_from: {text: "{$text} está llamando", source: "a71767", state: machine}
+call.end_and_answer: {text: "Finalizar y responder", source: "4139a3", state: machine}
+call.sharing_screen: {text: "{$text} está compartiendo su pantalla", source: "3aac2c", state: machine}
+call.incoming_call: {text: "Llamada entrante", source: "7af30b", state: machine}
+call.personal_chat_e2e: {text: "Chat directo · cifrado de extremo a extremo", source: "c44d06", state: machine}
+call.group_call_count: {text: "Llamada grupal · {$n} de 8", source: "d4c8ee", state: machine}
+call.no_free_slots: {text: "No hay lugares disponibles", source: "4bbe1a", state: machine}
+call.call_full: {text: ".input {$n :integer}\n.match $n\none {{La llamada ya tiene {$n} participante. Podrás unirte cuando alguien salga.}}\nmany {{La llamada ya tiene {$n} participantes. Podrás unirte cuando alguien salga.}}\n* {{La llamada ya tiene {$n} participantes. Podrás unirte cuando alguien salga.}}", source: "1bc5e6", state: machine}
+call.calls: {text: "Llamadas", source: "0a19b7", state: machine}
+call.this_device_only: {text: "Solo en este dispositivo", source: "dbcd4a", state: machine}
+call.today_upper: {text: "HOY", source: "7a4686", state: machine}
+call.missed_at: {text: "Perdida · {$time}", source: "69758d", state: machine}
+call.group_minutes: {text: ".input {$n :integer}\n.match $n\none {{Grupal · {$n} min · {$time}}}\nmany {{Grupal · {$n} min · {$time}}}\n* {{Grupal · {$n} min · {$time}}}", source: "57495a", state: machine}
+call.yesterday_upper: {text: "AYER", source: "a05fa5", state: machine}
+call.clear_log: {text: "Borrar el registro de llamadas", source: "634a37", state: machine}
+call.ended: {text: "Llamada finalizada", source: "9933a4", state: machine}
+call.reconnect_failed: {text: "No se pudo restablecer la conexión segura.", source: "6dcf58", state: machine}
+call.outgoing_call_log: {text: "Llamada saliente · {$n} min · {$time}", source: "8fd1d8", state: machine}
+nav.header_personal: {text: "{$text} · Personal", source: "daac81", state: machine}
+nav.no_notes: {text: "Aún no hay notas", source: "d2a1e7", state: machine}
+nav.projects_off: {text: "Los proyectos no están activados", source: "c5da94", state: machine}
+nav.enable_in_space: {text: "Activar en este espacio", source: "3ab95e", state: machine}
+nav.other_device: {text: "Otro dispositivo", source: "f7b753", state: machine}
+nav.link_by_invite: {text: "Vincular con una invitación", source: "bb350b", state: machine}
+nav.add_person: {text: "Añadir persona", source: "cdfcbc", state: machine}
+nav.team_space: {text: "Espacio de equipo", source: "cdf9c1", state: machine}
+nav.separate_from_personal: {text: "Aparte de lo personal", source: "10851c", state: machine}
+nav.profiles: {text: "Perfiles", source: "0c2a93", state: machine}
+nav.profile_and_devices: {text: "Perfil y dispositivos", source: "0164db", state: machine}
+nav.personal_devices_online: {text: ".input {$n :integer}\n.match $n\none {{Personal · {$n} dispositivo en línea}}\nmany {{Personal · {$n} dispositivos en línea}}\n* {{Personal · {$n} dispositivos en línea}}", source: "1322bf", state: machine}
+nav.work_profile_host: {text: "Trabajo · {$text}", source: "426d63", state: machine}
+nav.spaces: {text: "Espacios", source: "9b584b", state: machine}
+nav.space: {text: "Espacio", source: "6d8c9b", state: machine}
+nav.only_you_synced: {text: "Solo tú · sincronizado", source: "fb3971", state: machine}
+nav.members_new: {text: ".input {$n :integer}\n.match $n\none {{{$n} miembro · algo nuevo}}\nmany {{{$n} miembros · algo nuevo}}\n* {{{$n} miembros · algo nuevo}}", source: "0c82e8", state: machine}
+nav.open_community: {text: "Abrir {$text}", source: "b6c68f", state: machine}
+nav.find_community: {text: "Buscar una comunidad", source: "a7aec7", state: machine}
+nav.more_in_space_named: {text: "Más en «{$name}»", source: "482275", state: machine}
+nav.space_events: {text: "Eventos del espacio", source: "f79508", state: machine}
+nav.space_cards: {text: "Tarjetas de este espacio", source: "138496", state: machine}
+nav.calls: {text: "Llamadas", source: "0a19b7", state: machine}
+nav.call_log_this_device: {text: "Registro de llamadas en este dispositivo", source: "d317a8", state: machine}
+nav.search_in_space: {text: "Buscar en el espacio", source: "d5279c", state: machine}
+nav.activity_sync: {text: "Actividad y sincronización", source: "4f65b9", state: machine}
+nav.conflicts_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} conflicto}}\nmany {{{$n} conflictos}}\n* {{{$n} conflictos}}", source: "11ff43", state: machine}
+nav.customize_menu: {text: "Personalizar menú", source: "6292ac", state: machine}
+nav.settings_and_apps: {text: "Ajustes y aplicaciones", source: "6ae7bd", state: machine}
+nav.create_shared_space: {text: "Crear espacio compartido", source: "3c21e6", state: machine}
+nav.join_space: {text: "Unirse a un espacio", source: "a4d083", state: machine}
+nav.add_profile: {text: "Añadir perfil", source: "b8e7f0", state: machine}
+nav.create_community: {text: "Crear comunidad", source: "a1970e", state: machine}
+nav.activity: {text: "Actividad", source: "81c0d9", state: machine}
+nav.what_happened: {text: "Qué pasó sin ti", source: "2e98ab", state: machine}
+nav.task_conflict: {text: "Conflicto en una tarea", source: "ba9a36", state: machine}
+nav.two_statuses_item: {text: "{$text} · «{$name}» · dos estados", source: "7c6e41", state: machine}
+nav.sync_later_note: {text: "{$text} · Nota «{$name}» · se sincronizará más tarde", source: "b442e4", state: machine}
+nav.syncing: {text: "Sincronizando", source: "4ae6fa", state: machine}
+nav.file_progress_item: {text: "{$text} · {$file} · {$n}%", source: "f01389", state: machine}
+nav.message_in_chat_item: {text: "{$text} · Mensaje en «{$name}»", source: "0cc62f", state: machine}
+nav.confirmed_other_device_item: {text: "{$text} · «{$name}» · confirmado por otro dispositivo", source: "ce5f4e", state: machine}
+nav.task_move_no_permission_item: {text: "{$text} · Mover una tarea · sin permiso", source: "d9df69", state: machine}
+nav.access_terminated: {text: "Acceso finalizado", source: "4d4105", state: machine}
+nav.work_data_removed_item: {text: "Trabajo · {$text} · datos de trabajo eliminados", source: "1d7fb5", state: machine}
+nav.space_will_be_deleted: {text: "El espacio se eliminará", source: "4e0671", state: machine}
+nav.space_deleted_event: {text: "{$text} · Equipo «{$name}» · 8 de julio", source: "780ffc", state: machine}
+nav.relay_opened: {text: "Se abrió un relé para ti", source: "a3c455", state: machine}
+nav.personal_user_unread: {text: "Personal · {$text} · sin leer", source: "c4d8e5", state: machine}
+nav.task_assigned: {text: "Se te asignó una tarea", source: "a66663", state: machine}
+nav.unread_item: {text: "{$text} · Sin leer", source: "b3964a", state: machine}
+nav.reply_in_topic: {text: "Respuesta en un tema", source: "b1ba6c", state: machine}
+nav.read_item: {text: "{$text} · Leído", source: "9b3f9d", state: machine}
+nav.missed_call: {text: "Llamada perdida", source: "0200c2", state: machine}
+nav.personal_read: {text: "Personal · Leído", source: "0107f5", state: machine}
+nav.project_at_risk: {text: "Proyecto: en riesgo", source: "a7c633", state: machine}
+nav.all_spaces: {text: "En todos los espacios", source: "0191ae", state: machine}
+nav.search_local_only: {text: "Se busca solo en los datos de este dispositivo.", source: "406b3b", state: machine}
+nav.task_in_progress_item: {text: "{$text} · Tarea · en curso", source: "13a403", state: machine}
+nav.note_changed_yesterday_item: {text: "{$text} · Nota · cambiada ayer", source: "e01c5f", state: machine}
+nav.file_not_downloaded_item: {text: "{$text} · Archivo · sin descargar", source: "be4710", state: machine}
+nav.unsearched_content: {text: "No se buscó en el contenido sin descargar ni en los espacios no disponibles.", source: "66833b", state: machine}
+nav.rights_need_check: {text: "Hay que verificar los permisos", source: "e88155", state: machine}
+nav.check_access_online: {text: "Se debe verificar el acceso a este espacio. Conéctate a la red.", source: "9a7ffd", state: machine}
+nav.open_my_drafts: {text: "Abrir mis borradores", source: "421ecc", state: machine}
+nav.to_personal_space: {text: "Al espacio personal", source: "708f6e", state: machine}
+nav.new_draft: {text: "Borrador nuevo", source: "c5a608", state: machine}
+nav.space_locked: {text: "Espacio bloqueado hasta verificar los permisos", source: "56a563", state: machine}
+nav.draft_saved_after_check: {text: "El contenido anterior está cerrado. El borrador se guarda aquí y se enviará solo después de verificar los permisos.", source: "6a9181", state: machine}
+nav.new_thought: {text: "Nueva idea…", source: "fc74ea", state: machine}
+nav.save_draft: {text: "Guardar borrador", source: "4f2563", state: machine}
+nav.lose_device_lose_data: {text: "Si pierdes el dispositivo, pierdes los datos", source: "f20203", state: machine}
+nav.user_connected_you: {text: "{$text} te conectó", source: "3d7325", state: machine}
+nav.days_gb_for_you: {text: ".input {$n :integer}\n.match $n\none {{{$n} día · 1 GB para ti}}\nmany {{{$n} días · 1 GB para ti}}\n* {{{$n} días · 1 GB para ti}}", source: "8703a6", state: machine}
+nav.what_it_gives: {text: "Qué te aporta", source: "5ad1c0", state: machine}
+nav.relay_benefit: {text: "Entrega y sincronización cuando no coinciden en línea", source: "0ca45a", state: machine}
+nav.old_data_deleted: {text: "Los datos antiguos que superan el límite se eliminan del relé.", source: "7c9c12", state: machine}
+nav.setup_relay: {text: "Configurar relé", source: "3037e6", state: machine}
+nav.tap_app_to_move: {text: "Toca una aplicación para moverla.", source: "2a1994", state: machine}
+nav.bottom_panel: {text: "EN EL PANEL INFERIOR", source: "82adbb", state: machine}
+nav.in_more: {text: "EN «MÁS»", source: "bb8daa", state: machine}
+nav.save_menu: {text: "Guardar menú", source: "d8cf5b", state: machine}
+nav.reset_space_order: {text: "Restablecer orden del espacio", source: "7520b2", state: machine}
+nav.move_up: {text: "Mover arriba", source: "b4f57c", state: machine}
+nav.move_down: {text: "Mover abajo", source: "260ff8", state: machine}
+nav.remove_from_menu: {text: "Quitar del menú", source: "ea44a4", state: machine}
+nav.app_order: {text: "Orden de aplicaciones", source: "ae71d0", state: machine}
+nav.menu_shared_note: {text: "Así ven el menú los miembros hasta cambiarlo para sí mismos.", source: "45398a", state: machine}
+nav.not_performed: {text: "No se realizó", source: "0c6a89", state: machine}
+nav.note_for_task: {text: "Nota para la tarea «{$name}»", source: "688336", state: machine}
+nav.rule_missing_in_new_version: {text: "{$text} · La nueva versión no tiene esta regla", source: "4708ab", state: machine}
+nav.personal_space: {text: "Espacio personal", source: "a17a0e", state: machine}
+nav.all_spaces_label: {text: "Todos los espacios", source: "625ecd", state: machine}
+nav.in_space_named: {text: "En el espacio «{$name}»", source: "cc37f9", state: machine}
+nav.chat_sender: {text: "Chat «{$name}» · {$text}", source: "0f2cb9", state: machine}
+nav.search_this_device_only: {text: "Búsqueda solo en este dispositivo", source: "f4b0ee", state: machine}
+nav.space_selected: {text: "Espacio: seleccionado", source: "dff723", state: machine}
+nav.more_in_personal: {text: "Más en «Personal»", source: "8f5c52", state: machine}
+nav.add_modules: {text: "Añadir módulos", source: "54d522", state: machine}
+nav.modules_list: {text: "Proyectos, Calendario, Archivos, Contactos", source: "b85cce", state: machine}
+nav.work_profile_header: {text: "{$text} · Trabajo", source: "c59c3d", state: machine}
+nav.only_project_named: {text: "Solo el proyecto «{$name}»", source: "fb51aa", state: machine}
+nav.in_progress_today: {text: "En curso · hoy", source: "b72b85", state: machine}
+nav.updated_yesterday: {text: "Se actualizó ayer", source: "5e9218", state: machine}
+nav.role_change_of: {text: "{$text} · Cambio de rol de «{$name}»", source: "01c09a", state: machine}
+nav.chat_author: {text: "Chat «{$name}» · {$text}", source: "0f2cb9", state: machine}
+nav.relay_of: {text: "Relé «{$name}»", source: "ad08a4", state: machine}
+web.vida_in_browser: {text: "VIDA en el navegador", source: "44a5e0", state: machine}
+web.code_loaded_from: {text: "Código cargado desde {$text}", source: "33c118", state: machine}
+web.check_address_trust: {text: "Verifica la dirección: la fuente del código es la frontera de confianza", source: "8339aa", state: machine}
+web.data_in_browser: {text: "Los datos viven en este navegador", source: "58cd97", state: machine}
+web.browser_data_not_backup: {text: "La limpieza o el desalojo pueden eliminarlos. Esto no es una copia de seguridad.", source: "0c64bc", state: machine}
+web.open_invite_trusted: {text: "Abre la invitación desde un dispositivo de confianza", source: "0ffe08", state: machine}
+web.invite_options: {text: "QR con cámara, imagen, archivo o texto", source: "490d4a", state: machine}
+web.open_invite: {text: "Abrir invitación", source: "3c43c2", state: machine}
+web.activity: {text: "Actividad", source: "81c0d9", state: machine}
+web.device_online: {text: "Dispositivo en línea", source: "5b9f7c", state: machine}
+web.verification_code: {text: "Tu código de verificación", source: "ab44f8", state: machine}
+web.enter_code_trusted: {text: "Ingresa el código en un dispositivo de confianza. No se lo digas a nadie.", source: "321d1f", state: machine}
+web.check_status: {text: "Verificar estado", source: "07adf9", state: machine}
+web.new_connection_needed: {text: "Se necesita una nueva conexión", source: "640c19", state: machine}
+web.browser_cleared: {text: "Se borraron los datos del navegador. El acceso anterior no se transfiere: abre una nueva invitación y revoca el navegador anterior desde un dispositivo de confianza.", source: "ecbc59", state: machine}
+web.restore_from_file: {text: "Restaurar desde archivo", source: "027982", state: machine}
+web.browser_may_erase: {text: "El navegador puede borrar los datos", source: "cc0f7f", state: machine}
+web.no_persistent_storage: {text: "No se concedió almacenamiento persistente", source: "361dd0", state: machine}
+web.saving_works_but: {text: "El guardado funciona, pero el navegador puede eliminar los datos. Crea una copia.", source: "f7f043", state: machine}
+web.make_copy: {text: "Crear una copia", source: "fdf343", state: machine}
+web.reload_page: {text: "Actualiza la página", source: "a38c5d", state: machine}
+web.mixed_versions: {text: "Las partes de la aplicación son de versiones distintas", source: "1fe973", state: machine}
+web.no_writes_versions_mismatch: {text: "No se escribe nada mientras las versiones no coincidan. Lo guardado se mantiene.", source: "186d9c", state: machine}
+web.restart: {text: "Recargar", source: "cce715", state: machine}
+web.tor_unavailable: {text: "Tor no está disponible aquí", source: "8de2d3", state: machine}
+web.profile_requires_tor: {text: "El perfil requiere Tor", source: "36ea08", state: machine}
+web.client_no_tor_fallback: {text: "El cliente web no realiza acciones que requieran Tor ni recurre a una conexión directa.", source: "ace55e", state: machine}
+web.save_recovery_file: {text: "Guarda el archivo de recuperación", source: "85b9e7", state: machine}
+web.without_file_browser_wipe: {text: "Sin él, borrar los datos del navegador destruirá el perfil. Este paso es obligatorio.", source: "0a867c", state: machine}
+web.profile_created: {text: "Perfil creado", source: "96c2ad", state: machine}
+web.recommend_second_device: {text: "Recomendamos vincular un segundo dispositivo: así los datos no dependerán solo de este navegador.", source: "7902ec", state: machine}
+web.open_vida: {text: "Abrir VIDA", source: "bc13fe", state: machine}
+web.link_second_device: {text: "Vincular un segundo dispositivo", source: "2df820", state: machine}
+web.public_count: {text: "Pública · {$n}", source: "d86383", state: machine}
+web.news_upper: {text: "NOTICIAS", source: "9f621e", state: machine}
+web.new_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} nuevo}}\nmany {{{$n} nuevos}}\n* {{{$n} nuevos}}", source: "012c79", state: machine}
+web.communication_upper: {text: "COMUNICACIÓN", source: "1dfa5f", state: machine}
+web.inside_count: {text: "{$n} dentro", source: "6ebdac", state: machine}
+web.development_upper: {text: "DESARROLLO", source: "4bf9f8", state: machine}
+web.community_menu: {text: "Menú de la comunidad", source: "af3edc", state: machine}
+web.channel_general: {text: "# General", source: "2eb070", state: machine}
+web.write_to_channel: {text: "Escribir en «{$name}»", source: "bea411", state: machine}
+web.choose_invite_method: {text: "Elige cómo pasar la invitación.", source: "fbe03c", state: machine}
+web.scan_qr_camera: {text: "Escanear QR con la cámara", source: "d1c9c3", state: machine}
+win.activity: {text: "Actividad", source: "81c0d9", state: machine}
+win.device_online: {text: "Dispositivo en línea", source: "5b9f7c", state: machine}
+win.preview_unread: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} nuevo}}\nmany {{{$text} · {$n} nuevos}}\n* {{{$text} · {$n} nuevos}}", source: "1af68d", state: machine}
+win.preview_you_delivered: {text: "Tú: {$text} · entregado", source: "289126", state: machine}
+win.members_chat_forum: {text: ".input {$n :integer}\n.match $n\none {{{$n} miembro · Chat | Foro}}\nmany {{{$n} miembros · Chat | Foro}}\n* {{{$n} miembros · Chat | Foro}}", source: "05b15b", state: machine}
+win.delivered_fraction: {text: "{$time} · entregado {$n}/5", source: "6b7d1b", state: machine}
+win.message_enter_send: {text: "Mensaje · Enter — enviar", source: "a35865", state: machine}
+win.context: {text: "Contexto", source: "cc11b3", state: machine}
+win.task_in_progress: {text: "Tarea · en curso", source: "91010b", state: machine}
+win.size_kb: {text: "{$n} KB", source: "1054af", state: machine}
+win.pinned: {text: "Fijado", source: "f93121", state: machine}
+win.section_named: {text: "Sección «{$name}»", source: "236e38", state: machine}
+win.conflict: {text: "Conflicto", source: "39f7b0", state: machine}
+win.editing_now: {text: "{$text} · editando ahora", source: "f1113a", state: machine}
+win.links: {text: "Vínculos", source: "014bcd", state: machine}
+win.board_view_hint: {text: "Lista | Tablero · Ctrl+N — nueva tarea", source: "8f666f", state: machine}
+win.todo_column: {text: "Por hacer", source: "8665ae", state: machine}
+win.assignee_date: {text: "{$text} · {$n} de junio", source: "cfd54b", state: machine}
+win.no_assignee: {text: "Sin responsable", source: "2ad6e4", state: machine}
+win.in_progress: {text: "En curso", source: "b6bd42", state: machine}
+win.status_in_progress_assignee: {text: "Estado: En curso · {$text}", source: "0c5a07", state: machine}
+win.space_already_open: {text: "El espacio ya está abierto", source: "93e774", state: machine}
+win.one_window_writes: {text: "Solo una ventana escribe", source: "9f8ae6", state: machine}
+win.wait_only: {text: "Para no dañar los datos, aquí solo se espera.", source: "a0c890", state: machine}
+win.go_to_window: {text: "Ir a esa ventana", source: "1d6f27", state: machine}
+win.try_here: {text: "Probar aquí", source: "c92f5c", state: machine}
+win.tray_title: {text: "VIDA en la bandeja del sistema", source: "c2be9c", state: machine}
+win.window_closed_app_running: {text: "Ventana cerrada, la aplicación sigue funcionando", source: "7b9338", state: machine}
+win.open_vida: {text: "Abrir VIDA", source: "bc13fe", state: machine}
+win.tray_shortcut: {text: "Ctrl+Shift+V", source: "a939f7", state: machine}
+win.actions_saved: {text: ".input {$n :integer}\n.match $n\none {{{$n} acción guardada en este dispositivo}}\nmany {{{$n} acciones guardadas en este dispositivo}}\n* {{{$n} acciones guardadas en este dispositivo}}", source: "2959ab", state: machine}
+win.quit_vida: {text: "Salir de VIDA", source: "e9bbda", state: machine}

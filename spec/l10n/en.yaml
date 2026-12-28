@@ -1562,3 +1562,245 @@ prf.link_from_my_device: {text: "Link from my device"}
 prf.only_for_you_other_person_device_account: {text: "Only for you. Another person needs their own device account."}
 prf.flexible: {text: "Flexible"}
 prf.may_12: {text: "May 12"}
+call.incoming_video_call: {text: "Incoming video call"}
+call.for_profile: {text: "For profile: {$text}", screens: [CALL]}
+call.chat_group_meta: {text: "Chat “{$name}” · group"}
+call.audio_only: {text: "Audio only"}
+call.personal_call: {text: "Personal call"}
+call.calling: {text: "Calling…"}
+call.e2e_encryption: {text: "End-to-end encryption"}
+call.e2e_encryption_time: {text: "End-to-end encryption · {$time}"}
+call.you: {text: "You"}
+call.in_progress: {text: "Call in progress"}
+call.answered_on: {text: "Answered on “{$name}”"}
+call.participant: {text: "Call participant"}
+call.missed_call: {text: "Missed call"}
+call.audio_call: {text: "Audio call"}
+call.no_answer_short: {text: "No answer"}
+call.call_back: {text: "Call back"}
+call.write_message: {text: "Write a message"}
+call.connecting: {text: "Connecting…"}
+call.mic_not_sending: {text: "The microphone isn't sending yet"}
+call.awaiting_confirmation: {text: "Waiting for confirmation that it was you who answered on this device."}
+call.end_call: {text: "End"}
+call.e2e_encryption_count: {text: "End-to-end encryption · {$n} of 8"}
+call.attachments_paused: {text: "Attachments aren't sent while the call is in progress."}
+call.muted_name: {text: "{$text} · muted", screens: [CALL]}
+call.you_sharing_screen: {text: "You're sharing your screen"}
+call.stop_sharing: {text: "Stop sharing"}
+call.network_changed: {text: "The network changed. Reconnecting securely…"}
+call.you_are_out: {text: "You're not in the call"}
+call.rights_changed: {text: "Permissions changed"}
+call.removed_from_call: {text: "You were removed from the conversation. You can't rejoin, and new audio and video won't be decrypted."}
+call.open_chats: {text: "Open chats"}
+call.e2e_via_relay: {text: "End-to-end encryption · via relay"}
+call.microphone: {text: "Microphone"}
+call.no_mic_warning: {text: "Without a microphone, you won't be heard."}
+call.join_listen_only: {text: "Join and listen only"}
+call.no_camera_warning: {text: "Without the camera, others won't see you."}
+call.continue_audio_only: {text: "Continue with audio only"}
+call.no_answer: {text: "No answer"}
+call.record_voice: {text: "Record voice message"}
+call.busy: {text: "In another call right now"}
+call.unreachable_no_network: {text: "Couldn't reach them · no network"}
+call.incoming_from: {text: "{$text} is calling", screens: [CALL]}
+call.end_and_answer: {text: "End and answer"}
+call.sharing_screen: {text: "{$text} is sharing their screen", screens: [CALL]}
+call.incoming_call: {text: "Incoming call"}
+call.personal_chat_e2e: {text: "Direct chat · end-to-end encryption"}
+call.group_call_count: {text: "Group call · {$n} of 8"}
+call.no_free_slots: {text: "No free spots"}
+call.call_full: {text: ".input {$n :integer}\n.match $n\none {{The call already has {$n} participant. You can join when someone leaves.}}\n* {{The call already has {$n} participants. You can join when someone leaves.}}"}
+call.calls: {text: "Calls"}
+call.this_device_only: {text: "On this device only"}
+call.today_upper: {text: "TODAY"}
+call.missed_at: {text: "Missed · {$time}"}
+call.group_minutes: {text: ".input {$n :integer}\n.match $n\none {{Group · {$n} min · {$time}}}\n* {{Group · {$n} min · {$time}}}"}
+call.yesterday_upper: {text: "YESTERDAY"}
+call.clear_log: {text: "Clear call log"}
+call.ended: {text: "Call ended"}
+call.reconnect_failed: {text: "Couldn't restore the secure connection."}
+call.outgoing_call_log: {text: "Outgoing call · {$n} min · {$time}"}
+nav.header_personal: {text: "{$text} · Personal", screens: [NAV]}
+nav.no_notes: {text: "No notes yet"}
+nav.projects_off: {text: "Projects aren't enabled"}
+nav.enable_in_space: {text: "Enable in this space"}
+nav.other_device: {text: "Another device"}
+nav.link_by_invite: {text: "Link with an invitation"}
+nav.add_person: {text: "Add a person"}
+nav.team_space: {text: "Team space"}
+nav.separate_from_personal: {text: "Separate from personal"}
+nav.profiles: {text: "Profiles"}
+nav.profile_and_devices: {text: "Profile and devices"}
+nav.personal_devices_online: {text: ".input {$n :integer}\n.match $n\none {{Personal · {$n} device online}}\n* {{Personal · {$n} devices online}}"}
+nav.work_profile_host: {text: "Work · {$text}", screens: [NAV]}
+nav.spaces: {text: "Spaces"}
+nav.space: {text: "Space"}
+nav.only_you_synced: {text: "Only you · synced"}
+nav.members_new: {text: ".input {$n :integer}\n.match $n\none {{{$n} member · something new}}\n* {{{$n} members · something new}}"}
+nav.open_community: {text: "Open {$text}", screens: [NAV]}
+nav.find_community: {text: "Find a community"}
+nav.more_in_space_named: {text: "More in “{$name}”"}
+nav.space_events: {text: "Space events"}
+nav.space_cards: {text: "Cards in this space"}
+nav.calls: {text: "Calls"}
+nav.call_log_this_device: {text: "Call log on this device"}
+nav.search_in_space: {text: "Search in space"}
+nav.activity_sync: {text: "Activity and sync"}
+nav.conflicts_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} conflict}}\n* {{{$n} conflicts}}"}
+nav.customize_menu: {text: "Customize menu"}
+nav.settings_and_apps: {text: "Settings and apps"}
+nav.create_shared_space: {text: "Create shared space"}
+nav.join_space: {text: "Join a space"}
+nav.add_profile: {text: "Add profile"}
+nav.create_community: {text: "Create community"}
+nav.activity: {text: "Activity"}
+nav.what_happened: {text: "What happened without you"}
+nav.task_conflict: {text: "Task conflict"}
+nav.two_statuses_item: {text: "{$text} · “{$name}” · two statuses", screens: [NAV]}
+nav.sync_later_note: {text: "{$text} · Note “{$name}” · will sync later", screens: [NAV]}
+nav.syncing: {text: "Syncing"}
+nav.file_progress_item: {text: "{$text} · {$file} · {$n}%", screens: [NAV]}
+nav.message_in_chat_item: {text: "{$text} · Message in “{$name}”", screens: [NAV]}
+nav.confirmed_other_device_item: {text: "{$text} · “{$name}” · confirmed by another device", screens: [NAV]}
+nav.task_move_no_permission_item: {text: "{$text} · Moving a task · no permission", screens: [NAV]}
+nav.access_terminated: {text: "Access terminated"}
+nav.work_data_removed_item: {text: "Work · {$text} · work data removed", screens: [NAV]}
+nav.space_will_be_deleted: {text: "Space will be deleted"}
+nav.space_deleted_event: {text: "{$text} · Team “{$name}” · July 8", screens: [NAV]}
+nav.relay_opened: {text: "A relay was opened for you"}
+nav.personal_user_unread: {text: "Personal · {$text} · unread", screens: [NAV]}
+nav.task_assigned: {text: "You've been assigned a task"}
+nav.unread_item: {text: "{$text} · Unread", screens: [NAV]}
+nav.reply_in_topic: {text: "Reply in a topic"}
+nav.read_item: {text: "{$text} · Read", screens: [NAV]}
+nav.missed_call: {text: "Missed call"}
+nav.personal_read: {text: "Personal · Read"}
+nav.project_at_risk: {text: "Project: at risk"}
+nav.all_spaces: {text: "In all spaces"}
+nav.search_local_only: {text: "Searching only the data on this device."}
+nav.task_in_progress_item: {text: "{$text} · Task · in progress", screens: [NAV]}
+nav.note_changed_yesterday_item: {text: "{$text} · Note · changed yesterday", screens: [NAV]}
+nav.file_not_downloaded_item: {text: "{$text} · File · not downloaded", screens: [NAV]}
+nav.unsearched_content: {text: "Undownloaded content and unavailable spaces weren't searched."}
+nav.rights_need_check: {text: "Rights need to be checked"}
+nav.check_access_online: {text: "Access to this space needs to be checked. Connect to the network."}
+nav.open_my_drafts: {text: "Open my drafts"}
+nav.to_personal_space: {text: "To personal space"}
+nav.new_draft: {text: "New draft"}
+nav.space_locked: {text: "Space locked until permissions are checked"}
+nav.draft_saved_after_check: {text: "Old content is closed. The draft is saved here and will be sent only after permissions are checked."}
+nav.new_thought: {text: "New thought…"}
+nav.save_draft: {text: "Save draft"}
+nav.lose_device_lose_data: {text: "Lose the device — lose the data"}
+nav.user_connected_you: {text: "{$text} connected you", screens: [NAV]}
+nav.days_gb_for_you: {text: ".input {$n :integer}\n.match $n\none {{{$n} day · 1 GB for you}}\n* {{{$n} days · 1 GB for you}}"}
+nav.what_it_gives: {text: "What this gives you"}
+nav.relay_benefit: {text: "Delivery and sync when you aren't online at the same time"}
+nav.old_data_deleted: {text: "Old data beyond the limit is deleted from the relay."}
+nav.setup_relay: {text: "Set up relay"}
+nav.tap_app_to_move: {text: "Tap an app to move it."}
+nav.bottom_panel: {text: "IN THE BOTTOM PANEL"}
+nav.in_more: {text: "IN “MORE”"}
+nav.save_menu: {text: "Save menu"}
+nav.reset_space_order: {text: "Restore space order"}
+nav.move_up: {text: "Move up"}
+nav.move_down: {text: "Move down"}
+nav.remove_from_menu: {text: "Remove from menu"}
+nav.app_order: {text: "App order"}
+nav.menu_shared_note: {text: "This is how members see the menu until they change it for themselves."}
+nav.not_performed: {text: "Not performed"}
+nav.note_for_task: {text: "Note for task “{$name}”"}
+nav.rule_missing_in_new_version: {text: "{$text} · The new version doesn't have this rule", screens: [NAV]}
+nav.personal_space: {text: "Personal space"}
+nav.all_spaces_label: {text: "All spaces"}
+nav.in_space_named: {text: "In space “{$name}”"}
+nav.chat_sender: {text: "Chat “{$name}” · {$text}", screens: [NAV]}
+nav.search_this_device_only: {text: "Search on this device only"}
+nav.space_selected: {text: "Space: selected"}
+nav.more_in_personal: {text: "More in “Personal”"}
+nav.add_modules: {text: "Add modules"}
+nav.modules_list: {text: "Projects, Calendar, Files, Contacts"}
+nav.work_profile_header: {text: "{$text} · Work", screens: [NAV]}
+nav.only_project_named: {text: "Only project “{$name}”"}
+nav.in_progress_today: {text: "In progress · today"}
+nav.updated_yesterday: {text: "Updated yesterday"}
+nav.role_change_of: {text: "{$text} · Role change for “{$name}”", screens: [NAV]}
+nav.chat_author: {text: "Chat “{$name}” · {$text}", screens: [NAV]}
+nav.relay_of: {text: "Relay “{$name}”"}
+web.vida_in_browser: {text: "VIDA in the browser"}
+web.code_loaded_from: {text: "Code loaded from {$text}", screens: [WEB]}
+web.check_address_trust: {text: "Check the address: the code source is the trust boundary"}
+web.data_in_browser: {text: "Data lives in this browser"}
+web.browser_data_not_backup: {text: "Clearing or eviction may delete them. This is not a backup."}
+web.open_invite_trusted: {text: "Open the invitation from a trusted device"}
+web.invite_options: {text: "QR by camera, image, file or text"}
+web.open_invite: {text: "Open invitation"}
+web.activity: {text: "Activity"}
+web.device_online: {text: "Device online"}
+web.verification_code: {text: "Your verification code"}
+web.enter_code_trusted: {text: "Enter the code on a trusted device. Don't tell it to anyone."}
+web.check_status: {text: "Check status"}
+web.new_connection_needed: {text: "A new connection is needed"}
+web.browser_cleared: {text: "Browser data was cleared. Old access doesn't carry over: open a new invitation and revoke the old browser from a trusted device."}
+web.restore_from_file: {text: "Restore from file"}
+web.browser_may_erase: {text: "The browser may erase the data"}
+web.no_persistent_storage: {text: "Persistent storage wasn't granted"}
+web.saving_works_but: {text: "Saving works, but the browser may delete the data. Create a copy."}
+web.make_copy: {text: "Make a copy"}
+web.reload_page: {text: "Reload the page"}
+web.mixed_versions: {text: "Parts of the app are different versions"}
+web.no_writes_versions_mismatch: {text: "Nothing is written while the versions don't match. Saved data stays intact."}
+web.restart: {text: "Reload"}
+web.tor_unavailable: {text: "Tor isn't available here"}
+web.profile_requires_tor: {text: "Profile requires Tor"}
+web.client_no_tor_fallback: {text: "The web client doesn't perform actions that require Tor and doesn't fall back to a direct connection."}
+web.save_recovery_file: {text: "Save the recovery file"}
+web.without_file_browser_wipe: {text: "Without it, clearing browser data will destroy the profile. This step is required."}
+web.profile_created: {text: "Profile created"}
+web.recommend_second_device: {text: "We recommend linking a second device: then the data won't depend only on this browser."}
+web.open_vida: {text: "Open VIDA"}
+web.link_second_device: {text: "Link a second device"}
+web.public_count: {text: "Public · {$n}"}
+web.news_upper: {text: "NEWS"}
+web.new_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} new}}\n* {{{$n} new}}"}
+web.communication_upper: {text: "COMMUNICATION"}
+web.inside_count: {text: "{$n} inside"}
+web.development_upper: {text: "DEVELOPMENT"}
+web.community_menu: {text: "Community menu"}
+web.channel_general: {text: "# General"}
+web.write_to_channel: {text: "Write to “{$name}”"}
+web.choose_invite_method: {text: "Choose how to pass the invitation."}
+web.scan_qr_camera: {text: "Scan QR with camera"}
+win.activity: {text: "Activity"}
+win.device_online: {text: "Device online"}
+win.preview_unread: {text: ".input {$n :integer}\n.match $n\none {{{$text} · {$n} new}}\n* {{{$text} · {$n} new}}", screens: [WIN]}
+win.preview_you_delivered: {text: "You: {$text} · delivered", screens: [WIN]}
+win.members_chat_forum: {text: ".input {$n :integer}\n.match $n\none {{{$n} member · Chat | Forum}}\n* {{{$n} members · Chat | Forum}}"}
+win.delivered_fraction: {text: "{$time} · delivered {$n}/5"}
+win.message_enter_send: {text: "Message · Enter — send"}
+win.context: {text: "Context"}
+win.task_in_progress: {text: "Task · in progress"}
+win.size_kb: {text: "{$n} KB"}
+win.pinned: {text: "Pinned"}
+win.section_named: {text: "Section “{$name}”"}
+win.conflict: {text: "Conflict"}
+win.editing_now: {text: "{$text} · editing now", screens: [WIN]}
+win.links: {text: "Links"}
+win.board_view_hint: {text: "List | Board · Ctrl+N — new task"}
+win.todo_column: {text: "To do"}
+win.assignee_date: {text: "{$text} · Jun {$n}", screens: [WIN]}
+win.no_assignee: {text: "No assignee"}
+win.in_progress: {text: "In progress"}
+win.status_in_progress_assignee: {text: "Status: In progress · {$text}", screens: [WIN]}
+win.space_already_open: {text: "Space already open"}
+win.one_window_writes: {text: "Only one window writes"}
+win.wait_only: {text: "To avoid corrupting data, this window only waits."}
+win.go_to_window: {text: "Go to that window"}
+win.try_here: {text: "Try here"}
+win.tray_title: {text: "VIDA in the tray"}
+win.window_closed_app_running: {text: "Window closed, app still running"}
+win.open_vida: {text: "Open VIDA"}
+win.tray_shortcut: {text: "Ctrl+Shift+V"}
+win.actions_saved: {text: ".input {$n :integer}\n.match $n\none {{{$n} action saved on this device}}\n* {{{$n} actions saved on this device}}"}
+win.quit_vida: {text: "Quit VIDA"}
