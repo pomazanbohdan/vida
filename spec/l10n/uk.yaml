@@ -1003,3 +1003,298 @@ chn.search_result_today: {text: "{$text} · сьогодні, {$time}", source: 
 chn.search_result_yesterday: {text: "{$text} · вчора, {$time}", source: "632368", state: reviewed}
 chn.your_public_channel: {text: "Публічний канал · це ваш канал", source: "b12830", state: reviewed}
 chn.named_your_channel: {text: "Оголошення «{$name}» · ваш канал", source: "296008", state: reviewed}
+dev.open_on_new_device: {text: "Відкрийте це на новому пристрої", source: "7df5c8", state: reviewed}
+dev.one_time_valid_for: {text: "Одноразове · діє {$time}", source: "847db2", state: reviewed}
+dev.dont_share_invite: {text: "Не надсилайте запрошення іншим людям: за ним підʼєднують пристрій до вашого профілю.", source: "ea2dd1", state: reviewed}
+dev.enter_code: {text: "Ввести код", source: "ab45ae", state: reviewed}
+dev.save_invite_file: {text: "Зберегти файл запрошення", source: "542187", state: reviewed}
+dev.copy_invite: {text: "Копіювати запрошення", source: "18960e", state: reviewed}
+dev.link_device: {text: "Підʼєднати пристрій", source: "1ca532", state: reviewed}
+dev.qr_profile_link_path: {text: "QR: Профіль → Підʼєднати пристрій", source: "94b6af", state: reviewed}
+dev.open_invite_file: {text: "Відкрити файл запрошення", source: "b10623", state: reviewed}
+dev.paste_invite_text: {text: "Вставити текст запрошення", source: "f9b5c1", state: reviewed}
+dev.only_own_invite: {text: "Лише запрошення, яке створили самі.", source: "9e2941", state: reviewed}
+dev.invite_text: {text: "Текст запрошення", source: "4cb182", state: reviewed}
+dev.invitation: {text: "Запрошення", source: "6306ef", state: reviewed}
+dev.link: {text: "Підʼєднати", source: "d05170", state: reviewed}
+dev.your_code: {text: "Ваш код", source: "9d6e1c", state: reviewed}
+dev.enter_code_on_trusted: {text: "Введіть його на довіреному пристрої", source: "25ba46", state: reviewed}
+dev.waiting_confirmation: {text: "Чекаємо на підтвердження…", source: "ce4362", state: reviewed}
+dev.dont_share_code: {text: "Не називайте й не надсилайте цей код нікому.", source: "fb3f71", state: reviewed}
+dev.add_device_question: {text: "Додати пристрій?", source: "d8ba16", state: reviewed}
+dev.invite_opened_just_now_personal: {text: "Відкрив запрошення щойно · Особистий, «{$name}»", source: "326af7", state: reviewed}
+dev.code_from_new_device: {text: "Код із нового пристрою", source: "08dfe7", state: reviewed}
+dev.n_digits: {text: ".input {$n :integer}\n.match $n\none {{{$n} цифра}}\nfew {{{$n} цифри}}\nmany {{{$n} цифр}}\n* {{{$n} цифри}}", source: "0d3a51", state: reviewed}
+dev.device_in_your_hands: {text: "Пристрій у ваших руках? Якщо запрошення чи код вам надіслали — відхиліть.", source: "b600bf", state: reviewed}
+dev.add_device: {text: "Додати пристрій", source: "2d2367", state: reviewed}
+dev.code_not_valid: {text: "Код не підходить", source: "c7439f", state: reviewed}
+dev.invite_forwarded_personal: {text: "Запрошення переслане · Особистий, «{$name}»", source: "73ae1a", state: reviewed}
+dev.if_asked_to_share_decline: {text: "Якщо вас попросили надіслати запрошення або ввести чужий код, відхиліть. Так викрадають доступ.", source: "560dad", state: reviewed}
+dev.waiting_connection: {text: "Чекаємо на звʼязок", source: "44fabe", state: reviewed}
+dev.devices_not_seeing_each_other: {text: "Пристрої ще не бачать один одного", source: "36c1be", state: reviewed}
+dev.invite_valid_five_minutes: {text: "Запрошення діє 5 хвилин.", source: "ae4c8b", state: reviewed}
+dev.try_now: {text: "Спробувати зараз", source: "ae09ba", state: reviewed}
+dev.device_added: {text: "Додано пристрій", source: "0aa8de", state: reviewed}
+dev.notification_on_all_devices: {text: "Сповіщення на всіх пристроях", source: "ac2844", state: reviewed}
+dev.just_now_personal: {text: "Щойно · Особистий, «{$name}»", source: "2a2178", state: reviewed}
+dev.did_you_add_device: {text: "Це ви додали пристрій?", source: "cb58d2", state: reviewed}
+dev.yes_its_me: {text: "Так, це я", source: "437886", state: reviewed}
+dev.no_revoke: {text: "Ні, відкликати", source: "79067f", state: reviewed}
+dev.linked: {text: "Підʼєднано", source: "a089f6", state: reviewed}
+dev.device_added_to_profile: {text: "Пристрій додано до вашого профілю", source: "4ae260", state: reviewed}
+dev.access: {text: "Доступ", source: "2f81a2", state: reviewed}
+dev.personal_named: {text: "Особистий, «{$name}»", source: "6988c8", state: reviewed}
+dev.data_after_sync: {text: "Дані зʼявляться після синхронізації з довіреним пристроєм.", source: "1dd16e", state: reviewed}
+dev.open_space: {text: "Відкрити простір", source: "3cd954", state: reviewed}
+dev.access_not_granted: {text: "Доступ не надано", source: "eb15f0", state: reviewed}
+dev.code_mismatch_or_expired: {text: "Код не збігся або минуло 5 хвилин", source: "b1bbd4", state: reviewed}
+dev.invite_cancelled_new_device_nothing: {text: "Запрошення скасоване. Новий пристрій нічого не отримав.", source: "735d29", state: reviewed}
+dev.create_new_invite: {text: "Створити нове запрошення", source: "afb523", state: reviewed}
+dev.not_linked: {text: "Не підʼєднано", source: "0196fd", state: reviewed}
+dev.code_mismatch_invite_unusable: {text: "Код не збігся, запрошення вже використане, прострочене або його відхилили.", source: "11271f", state: reviewed}
+dev.open_another_invite: {text: "Відкрити інше запрошення", source: "87197c", state: reviewed}
+dev.revoke_named_device_question: {text: "Відкликати «{$name}»?", source: "d2e45e", state: reviewed}
+dev.profile_or_keys_lost: {text: "Профіль або ключі втрачено", source: "56a513", state: reviewed}
+dev.device_will_get_no_new_data: {text: "Пристрій не отримає нових даних. Те, що вже є на ньому офлайн, стерти не гарантовано.", source: "b432b6", state: reviewed}
+dev.last_seen_yesterday: {text: "Востаннє вчора", source: "f8bd64", state: reviewed}
+dev.erase_data_next_connection: {text: "Стерти дані при наступному зʼєднанні", source: "eba45c", state: reviewed}
+dev.no_guarantee_device_may_not_connect: {text: "Без гарантії: пристрій може не вийти на звʼязок", source: "1203ef", state: reviewed}
+dev.revoke_access: {text: "Відкликати доступ", source: "094386", state: reviewed}
+dev.no_camera_cant_scan_qr: {text: "Без камери QR не відсканувати.", source: "d83098", state: reviewed}
+dev.open_image_or_file: {text: "Відкрити картинку чи файл", source: "385381", state: reviewed}
+dev.paste_text: {text: "Вставити текст", source: "e6f861", state: reviewed}
+dev.revoke_all_other_devices_question: {text: "Відкликати всі інші пристрої?", source: "7a5711", state: reviewed}
+dev.only_this_device_remains: {text: "Залишиться лише цей пристрій. Інші не отримають нових даних; уже збережене на них стерти не гарантовано.", source: "ca443a", state: reviewed}
+dev.revoke_all: {text: "Відкликати всі", source: "04dca2", state: reviewed}
+data.portable_export: {text: "Переносний експорт", source: "1b8f68", state: reviewed}
+data.personal_space_contents: {text: "Нотатки, задачі, файли особистого простору", source: "3a0d08", state: reviewed}
+data.import_package: {text: "Імпорт пакета", source: "75bf87", state: reviewed}
+data.from_vida_file: {text: "З файлу .vida", source: "2c66bc", state: reviewed}
+data.remove_data_from_this_device: {text: "Прибрати дані з цього пристрою", source: "fedd44", state: reviewed}
+data.other_devices_unchanged: {text: "Інші пристрої не зміняться", source: "dbd75e", state: reviewed}
+data.delete_profile: {text: "Видалити профіль", source: "7035d2", state: reviewed}
+data.requires_confirmation: {text: "Потребує підтвердження", source: "708c92", state: reviewed}
+data.copies_cannot_be_deleted: {text: "Копії, вже отримані іншими людьми, видалити неможливо.", source: "294b42", state: reviewed}
+data.your_data_and_rights: {text: "Ваші дані та права", source: "3c197b", state: reviewed}
+data.encrypted_package: {text: "Зашифрований пакет", source: "8595a8", state: reviewed}
+data.notes_and_tasks: {text: "Нотатки й задачі", source: "9426b1", state: reviewed}
+data.selected: {text: "Вибрано", source: "9a976f", state: reviewed}
+data.selected_not_downloaded: {text: ".input {$n :integer}\n.match $n\none {{Вибрано · {$n} не завантажений}}\nfew {{Вибрано · {$n} не завантажені}}\nmany {{Вибрано · {$n} не завантажених}}\n* {{Вибрано · {$n} не завантаженого}}", source: "b98ad1", state: reviewed}
+data.create_package: {text: "Створити пакет", source: "bd5625", state: reviewed}
+data.package_complete: {text: "Пакет повний", source: "2b8140", state: reviewed}
+data.verified_after_write: {text: "Перевірено після запису", source: "2953ba", state: reviewed}
+data.encrypted: {text: "Зашифровано", source: "bde2fb", state: reviewed}
+data.package_not_created: {text: "Пакет не створено", source: "d2e4b2", state: reviewed}
+data.content_missing: {text: "Бракує вмісту", source: "fd1333", state: reviewed}
+data.one_file_is_only_description: {text: "Один файл є лише описом або запис перервано. Неповний пакет не видається за готовий.", source: "5105e2", state: reviewed}
+data.download_missing: {text: "Завантажити відсутнє", source: "b3cf9a", state: reviewed}
+data.export_without_it: {text: "Експортувати без нього", source: "ba06a0", state: reviewed}
+data.no_space: {text: "Немає місця", source: "13d0e5", state: reviewed}
+data.change_not_saved: {text: "Зміна не збережена", source: "f0be33", state: reviewed}
+data.last_action_not_written: {text: "Останню дію не записано. Раніше збережене на місці.", source: "60fbeb", state: reviewed}
+data.downloaded_files: {text: "Завантажені файли", source: "a9609f", state: reviewed}
+data.size_gb_decimal: {text: "{$size} ГБ", source: "e84db8", state: reviewed}
+data.remove_local_copies: {text: "Прибрати локальні копії", source: "0ff568", state: reviewed}
+data.restoring_view: {text: "Відновлюємо перегляд", source: "334f7c", state: reviewed}
+data.history_intact: {text: "Історія ціла", source: "c52946", state: reviewed}
+data.data_not_opened: {text: "Дані не відкрито", source: "9566e3", state: reviewed}
+data.key_mismatch_or_damage: {text: "Ключ не підходить або пошкодження", source: "1a33f3", state: reviewed}
+data.empty_storage_not_created: {text: "Порожнє сховище замість вашого не створюється. Файли не змінено.", source: "2568b8", state: reviewed}
+data.restore_from_copy: {text: "Відновити з копії", source: "06241a", state: reviewed}
+data.create_report: {text: "Створити звіт", source: "13565e", state: reviewed}
+data.relays_deliver_and_help_find_channels: {text: "Релеї доставляють і допомагають шукати канали", source: "c6c28f", state: reviewed}
+data.use_relays: {text: "Використовувати релеї", source: "2d6b43", state: reviewed}
+data.calls_always_via_relay: {text: "Дзвінки завжди через релей", source: "28675d", state: reviewed}
+data.other_party_cant_see_your_ip: {text: "Співрозмовник не бачить ваш IP", source: "36e4be", state: reviewed}
+data.heading_my_space: {text: "МІЙ ПРОСТІР", source: "112574", state: reviewed}
+data.relay_mine_shared_selected: {text: "Мій · спільний з обраними", source: "72cbf0", state: reviewed}
+data.relay_foreign_chats_notes: {text: "Чужий · чати й нотатки", source: "0ff84f", state: reviewed}
+data.disabled: {text: "Вимкнений", source: "f4f447", state: reviewed}
+data.tor_routing: {text: "Маршрутизація Tor", source: "6f41e3", state: reviewed}
+data.for_profile_named: {text: "Для профілю «{$name}»", source: "96f38a", state: reviewed}
+data.tor_for_my_network_actions: {text: "Tor для моїх мережевих дій", source: "a690eb", state: reviewed}
+data.tor_switch_correlation_warning: {text: "Зміна може дозволити повʼязати ваші дії до і після перемикання. Абсолютна анонімність не гарантується.", source: "ad9c91", state: reviewed}
+data.turn_on_tor: {text: "Увімкнути Tor", source: "40c20e", state: reviewed}
+data.tor_enabled: {text: "Tor увімкнено", source: "c08b9d", state: reviewed}
+data.tor_unavailable_data_waits: {text: "Tor недоступний. Дані чекають і не підуть прямим шляхом чи через relay.", source: "aed11e", state: reviewed}
+data.messages_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} повідомлення}}\nfew {{{$n} повідомлення}}\nmany {{{$n} повідомлень}}\n* {{{$n} повідомлення}}", source: "0ba44b", state: reviewed}
+data.on_device_waiting_for_tor: {text: "На пристрої · очікують Tor", source: "73f83c", state: reviewed}
+data.try_to_connect: {text: "Спробувати зʼєднатися", source: "e8c51c", state: reviewed}
+data.not_applied_everywhere: {text: "Застосовано не всюди", source: "50e0c2", state: reviewed}
+data.profile_named: {text: "Профіль «{$name}»", source: "c412e8", state: reviewed}
+data.via_tor: {text: "Через Tor", source: "93a300", state: reviewed}
+data.offline_still_direct: {text: "Офлайн · ще напряму", source: "edf31c", state: reviewed}
+data.protection_not_applied_unsynced: {text: "Захист не поширюється на пристрій, який ще не отримав налаштування.", source: "e74a0e", state: reviewed}
+data.enabled_or_disabled: {text: "Увімкнено чи вимкнено", source: "af52b0", state: reviewed}
+data.devices_chose_differently: {text: "Пристрої обрали по-різному", source: "90c119", state: reviewed}
+data.until_you_choose_stricter: {text: "Доки не оберете, діє суворіший вибір: Tor.", source: "0eeb5b", state: reviewed}
+data.keep_tor: {text: "Залишити Tor", source: "43202c", state: reviewed}
+data.turn_off_tor: {text: "Вимкнути Tor", source: "219bca", state: reviewed}
+data.only_via_tor: {text: "Лише через Tor", source: "6932c3", state: reviewed}
+data.for_this_space: {text: "Для цього простору", source: "68ad89", state: reviewed}
+data.require_tor: {text: "Вимагати Tor", source: "ea74cb", state: reviewed}
+data.both_sides_must_use_it: {text: "Обидві сторони мають його використовувати", source: "c5694b", state: reviewed}
+data.members_without_tor_warning: {text: "Учасники без Tor не отримають нових даних цього простору. Абсолютна анонімність не гарантується.", source: "8e88ab", state: reviewed}
+data.enable_requirement: {text: "Увімкнути вимогу", source: "57e1ad", state: reviewed}
+data.diagnostics_report: {text: "Звіт діагностики", source: "9969e9", state: reviewed}
+data.report_compiled_not_sent: {text: "Складено на пристрої, нічого ще не надіслано", source: "9e3cdc", state: reviewed}
+data.recipient: {text: "Отримувач", source: "903432", state: reviewed}
+data.determined_before_launch: {text: "Визначимо до запуску", source: "85af70", state: reviewed}
+data.device: {text: "Пристрій", source: "a5a74a", state: reviewed}
+data.event_log: {text: "Журнал подій", source: "572fd6", state: reviewed}
+data.entries_count_view: {text: ".input {$n :integer}\n.match $n\none {{{$n} запис · переглянути}}\nfew {{{$n} записи · переглянути}}\nmany {{{$n} записів · переглянути}}\n* {{{$n} запису · переглянути}}", source: "c73298", state: reviewed}
+data.hidden_fields_note: {text: "Приховано: повідомлення, ключі, назви ресурсів, ідентифікатори інших профілів.", source: "d2ded2", state: reviewed}
+data.your_description: {text: "Ваш опис", source: "768dd8", state: reviewed}
+data.share_report: {text: "Поділитися звітом", source: "682df0", state: reviewed}
+data.save_report: {text: "Зберегти звіт", source: "d54bdd", state: reviewed}
+data.unknown_if_sent: {text: "Невідомо, чи надіслано", source: "2f7114", state: reviewed}
+data.report_stayed_on_device: {text: "Звіт лишився на пристрої", source: "30ad82", state: reviewed}
+data.report_transfer_unknown_no_resend: {text: "Чи передано звіт, невідомо. Самі повторно не надсилаємо.", source: "9b57eb", state: reviewed}
+data.share_again: {text: "Поділитися ще раз", source: "99d55e", state: reviewed}
+data.my_relay_used_of_total: {text: "Мій релей · зайнято {$size} з {$n} ГБ", source: "d8bd88", state: reviewed}
+data.enabled: {text: "Увімкнений", source: "df174a", state: reviewed}
+data.who_uses: {text: "Хто користується", source: "54f8de", state: reviewed}
+data.selected_contacts_count: {text: ".input {$n :integer}\n.match $n\none {{Вибраний контакт · {$n}}}\nfew {{Вибрані контакти · {$n}}}\nmany {{Вибрані контакти · {$n}}}\n* {{Вибрані контакти · {$n}}}", source: "92c0a7", state: reviewed}
+data.what_goes_through_relay: {text: "Що йде через релей", source: "6df06b", state: reviewed}
+data.chats_notes: {text: "Чати, нотатки", source: "ad845a", state: reviewed}
+data.days_per_person_gb: {text: ".input {$n :integer}\n.match $n\none {{{$n} день · 1 ГБ на людину}}\nfew {{{$n} дні · 1 ГБ на людину}}\nmany {{{$n} днів · 1 ГБ на людину}}\n* {{{$n} дня · 1 ГБ на людину}}", source: "93fded", state: reviewed}
+data.users_and_quota: {text: "Користувачі й обсяг", source: "6add01", state: reviewed}
+data.contacts_count_usage: {text: ".input {$n :integer}\n.match $n\none {{{$n} контакт · 850 МБ}}\nfew {{{$n} контакти · 850 МБ}}\nmany {{{$n} контактів · 850 МБ}}\n* {{{$n} контакту · 850 МБ}}", source: "c8713a", state: reviewed}
+data.state: {text: "Стан", source: "bae7d5", state: reviewed}
+data.foreign_relay_my_usage: {text: "Чужий релей · моє: {$n} МБ", source: "743043", state: reviewed}
+data.days_gb_owner_sets: {text: ".input {$n :integer}\n.match $n\none {{{$n} день · 1 ГБ · задає власник}}\nfew {{{$n} дні · 1 ГБ · задає власник}}\nmany {{{$n} днів · 1 ГБ · задає власник}}\n* {{{$n} дня · 1 ГБ · задає власник}}", source: "6743e5", state: reviewed}
+data.only_me: {text: "Лише я", source: "7631b1", state: reviewed}
+data.all_added_contacts: {text: "Усі додані контакти", source: "bc7186", state: reviewed}
+data.used_size_of_total: {text: "Зайнято {$size} з {$n} ГБ", source: "630983", state: reviewed}
+data.quota_per_person: {text: "Обсяг на людину", source: "074ae2", state: reviewed}
+data.size_gb_integer: {text: "{$n} ГБ", source: "37728a", state: reviewed}
+data.individual_limits: {text: "Окремі ліміти", source: "7300fd", state: reviewed}
+data.contact_with_quota: {text: "{$text} · {$n} ГБ", source: "c3e548", state: reviewed}
+data.quota: {text: "Обсяг", source: "c6ecc2", state: reviewed}
+data.no_limit: {text: "Без ліміту", source: "10850b", state: reviewed}
+data.individual_limit_used_mb: {text: "Окремий ліміт · зайнято {$n} МБ", source: "c80bc7", state: reviewed}
+data.same_as_everyone: {text: "Як для всіх", source: "639692", state: reviewed}
+data.revoke_access: {text: "Відкликати доступ", source: "094386", state: reviewed}
+data.used_size_of_full_total: {text: "Зайнято {$n} з 10 ГБ", source: "3d06fd", state: reviewed}
+data.storage_full_oldest_deleted: {text: "Обсяг вичерпано: найстаріші дані на релеї видаляються. Копії на пристроях лишаються.", source: "d59fb5", state: reviewed}
+data.change_limit: {text: "Змінити ліміт", source: "d1aa98", state: reviewed}
+data.direct_only_note: {text: "Лише прямий звʼязок на цьому пристрої. Повідомлення чекають, доки обоє в мережі. Релеї простору не змінюються.", source: "01782c", state: reviewed}
+data.not_connected_yet: {text: "Ще не підключений", source: "d98c2e", state: reviewed}
+data.can_do: {text: "Уміє", source: "54c686", state: reviewed}
+data.relay_capabilities: {text: "Доставка, пошук каналів, дзвінки", source: "61577b", state: reviewed}
+data.limits: {text: "Ліміти", source: "61a0ae", state: reviewed}
+data.days_gb: {text: ".input {$n :integer}\n.match $n\none {{{$n} день · 1 ГБ}}\nfew {{{$n} дні · 1 ГБ}}\nmany {{{$n} днів · 1 ГБ}}\n* {{{$n} дня · 1 ГБ}}", source: "38fbfd", state: reviewed}
+data.what_owner_sees: {text: "Що бачить власник", source: "8561bc", state: reviewed}
+data.relay_sees_ip_time_size: {text: "IP, час і обсяг. Вміст зашифрований", source: "fb4011", state: reviewed}
+data.connect_relay: {text: "Підключити релей", source: "da228c", state: reviewed}
+data.relay_status: {text: "Стан релея", source: "9ce854", state: reviewed}
+data.synced_minutes_ago: {text: ".input {$n :integer}\n.match $n\none {{Синхронізовано {$n} хв тому}}\nfew {{Синхронізовано {$n} хв тому}}\nmany {{Синхронізовано {$n} хв тому}}\n* {{Синхронізовано {$n} хв тому}}", source: "abe41f", state: reviewed}
+data.backup_relay: {text: "Резервний", source: "dd9699", state: reviewed}
+data.relay_unavailable: {text: "Релей недоступний", source: "24d4fb", state: reviewed}
+data.backup_working: {text: "Працює резервний", source: "baf588", state: reviewed}
+data.relay_unavailable_since_time: {text: "Релей недоступний з {$time}. Працює резервний.", source: "63a9c5", state: reviewed}
+data.users: {text: "Користувачі", source: "57f2b1", state: reviewed}
+data.usage_mb_of_gb_5: {text: "{$n} МБ з 5 ГБ", source: "972da4", state: reviewed}
+data.usage_mb_of_gb_1: {text: "{$n} МБ з 1 ГБ", source: "6f6681", state: reviewed}
+data.entries_count_no_content: {text: ".input {$n :integer}\n.match $n\none {{{$n} запис · без змісту повідомлень}}\nfew {{{$n} записи · без змісту повідомлень}}\nmany {{{$n} записів · без змісту повідомлень}}\n* {{{$n} запису · без змісту повідомлень}}", source: "077949", state: reviewed}
+data.connection_restored: {text: "Звʼязок відновлено", source: "2f0c29", state: reviewed}
+data.log_time_network: {text: "{$time} · мережа", source: "84f877", state: reviewed}
+data.relay_no_response: {text: "Релей не відповів", source: "cc18fa", state: reviewed}
+data.log_time_attempt: {text: "{$time} · спроба {$n}", source: "2c90ed", state: reviewed}
+data.sync_completed: {text: "Синхронізацію завершено", source: "816239", state: reviewed}
+data.log_time_entries: {text: ".input {$n :integer}\n.match $n\none {{{$time} · {$n} запис}}\nfew {{{$time} · {$n} записи}}\nmany {{{$time} · {$n} записів}}\n* {{{$time} · {$n} запису}}", source: "387e8e", state: reviewed}
+data.app_launched: {text: "Застосунок запущено", source: "604516", state: reviewed}
+data.log_time_version: {text: "{$time} · версія 1.0", source: "a464db", state: reviewed}
+data.new_entries: {text: "Нових записів", source: "7c684d", state: reviewed}
+data.identical_entries: {text: "Однакових", source: "2e4a19", state: reviewed}
+data.count_will_be_skipped: {text: "{$n} · буде пропущено", source: "84ae5e", state: reviewed}
+data.changed_entries: {text: "Змінених", source: "cb5424", state: reviewed}
+data.heading_changed_entries: {text: "ЗМІНЕНІ ЗАПИСИ", source: "ab3133", state: reviewed}
+data.keep_both: {text: "Лишити обидва", source: "60c801", state: reviewed}
+data.nothing_lost: {text: "Нічого не втрачається", source: "736899", state: reviewed}
+data.replace_existing: {text: "Замінити наявні", source: "15a86f", state: reviewed}
+data.old_ones_remain_in_history: {text: "Старі лишаться в історії", source: "3c439c", state: reviewed}
+data.keep_existing: {text: "Лишити наявні", source: "5e8b2c", state: reviewed}
+data.changed_from_package_not_added: {text: "Змінені з пакета не додаються", source: "188624", state: reviewed}
+data.import: {text: "Імпортувати", source: "d6fbc9", state: reviewed}
+file.documents: {text: "Документи", source: "687c82", state: reviewed}
+file.media: {text: "Медіа", source: "0c77ae", state: reviewed}
+file.archives: {text: "Архіви", source: "a50710", state: reviewed}
+file.size_on_device_version: {text: "{$size} МБ · на пристрої · v{$n}", source: "8f2fdf", state: reviewed}
+file.size_on_device: {text: "{$size} МБ · на пристрої", source: "4fd66b", state: reviewed}
+file.size_kb_on_device: {text: "{$n} КБ · на пристрої", source: "31e243", state: reviewed}
+file.size_not_downloaded: {text: "{$n} МБ · не завантажено", source: "27b79d", state: reviewed}
+file.conflict_two_versions: {text: "Конфлікт · дві версії", source: "d0846e", state: reviewed}
+file.not_downloaded_no_space: {text: "Не завантажено · бракує місця", source: "98ae5a", state: reviewed}
+file.grid: {text: "Сітка", source: "701c48", state: reviewed}
+file.images: {text: "Зображення", source: "09e871", state: reviewed}
+file.by_modified_date: {text: "За датою зміни", source: "bf9596", state: reviewed}
+file.by_name: {text: "За назвою", source: "22bd89", state: reviewed}
+file.by_size: {text: "За розміром", source: "51e24b", state: reviewed}
+file.download_file: {text: "Завантажити файл", source: "774025", state: reviewed}
+file.file_team_named: {text: "Файл · Команда «{$name}»", source: "1d1f05", state: reviewed}
+file.size_synced: {text: "{$size} МБ · синхронізовано", source: "0fcfea", state: reviewed}
+file.open: {text: "Відкрити", source: "cf9b77", state: reviewed}
+file.heading_versions: {text: "ВЕРСІЇ", source: "9e8e5a", state: reviewed}
+file.version_current: {text: "v{$n} · поточна", source: "758500", state: reviewed}
+file.author_today: {text: "{$text} · сьогодні", source: "296312", state: reviewed}
+file.version_short: {text: "v{$n}", source: "1e4594", state: reviewed}
+file.author_yesterday: {text: "{$text} · вчора", source: "e83bec", state: reviewed}
+file.heading_used_in: {text: "ВИКОРИСТОВУЄТЬСЯ", source: "9f39e2", state: reviewed}
+file.chat_named: {text: "Чат «{$name}»", source: "c26852", state: reviewed}
+file.access: {text: "Доступ", source: "2f81a2", state: reviewed}
+file.you_and_others: {text: ".input {$n :integer}\n.match $n\none {{Ви та ще {$n}}}\nfew {{Ви та ще {$n}}}\nmany {{Ви та ще {$n}}}\n* {{Ви та ще {$n}}}", source: "e31900", state: reviewed}
+file.remove_link: {text: "Прибрати посилання", source: "8d48d1", state: reviewed}
+file.file_conflict: {text: "Файл · конфлікт", source: "7f56d9", state: reviewed}
+file.changes_differ_view_both: {text: "Зміни різняться. Перегляньте обидва варіанти.", source: "2d542a", state: reviewed}
+file.current: {text: "Поточна", source: "4fc0e2", state: reviewed}
+file.author_today_time: {text: "{$text} · сьогодні, {$time}", source: "448e6d", state: reviewed}
+file.accept_current: {text: "Прийняти поточне", source: "70e55e", state: reviewed}
+file.review: {text: "Переглянути", source: "69bd4e", state: reviewed}
+file.mine: {text: "Моя", source: "d42af7", state: reviewed}
+file.you_today_time_offline: {text: "Ви · сьогодні, {$time}, офлайн", source: "efc1be", state: reviewed}
+file.save_mine_as_revision: {text: "Зберегти мою як ревізію", source: "613bab", state: reviewed}
+file.view_mine: {text: "Переглянути мою", source: "a197ea", state: reviewed}
+file.both_variants_remain_in_history: {text: "Обидва варіанти залишаться в історії.", source: "3e5446", state: reviewed}
+file.create_separate_copy: {text: "Створити окрему копію", source: "9410c3", state: reviewed}
+file.downloading_title: {text: "Завантаження", source: "a479c9", state: reviewed}
+file.connection_lost_at_percent: {text: "Звʼязок зник на {$n}%", source: "c77f68", state: reviewed}
+file.verified_parts_saved_resume: {text: "Перевірені частини збережено, продовжимо з них.", source: "2de838", state: reviewed}
+file.large_file: {text: "Великий файл", source: "bc5df1", state: reviewed}
+file.not_downloaded: {text: "Не завантажено", source: "5fe04f", state: reviewed}
+file.on_device_only_description: {text: "На пристрої лише опис", source: "4b4edf", state: reviewed}
+file.download: {text: "Завантажити", source: "a479c9", state: reviewed}
+file.not_enough_space_on_device: {text: "Бракує місця на пристрої", source: "f0feb0", state: reviewed}
+file.shared_file_other_copies_unchanged: {text: "Спільний файл та інші копії не змінені.", source: "c5f60d", state: reviewed}
+file.resource_no_longer_opens: {text: "Ресурс більше не відкривається", source: "b900a1", state: reviewed}
+file.unavailable: {text: "Недоступний", source: "2c9c1f", state: reviewed}
+file.rights_changed_or_deleted_hidden: {text: "Права змінилися або запис видалено. Назву й зміст не показуємо.", source: "f5f20b", state: reviewed}
+file.back_to_list: {text: "До списку", source: "747f5b", state: reviewed}
+file.version_number: {text: "Версія {$n}", source: "e2668d", state: reviewed}
+file.file_author_yesterday: {text: "{$file} · {$text} · вчора", source: "8d0ecc", state: reviewed}
+file.restore_creates_new_version: {text: "Відновлення створить нову версію. Поточна залишиться в історії.", source: "c5072f", state: reviewed}
+file.restore_this_version: {text: "Відновити цю версію", source: "86a899", state: reviewed}
+file.download_copy: {text: "Завантажити копію", source: "f779a1", state: reviewed}
+file.size_mb: {text: "{$size} МБ", source: "ecdeec", state: reviewed}
+file.file_states: {text: "Стани файлу", source: "a853a4", state: reviewed}
+file.tap_to_download: {text: "Дотик — завантажити", source: "4527fa", state: reviewed}
+file.downloading_state: {text: "Завантажується", source: "9b4592", state: reviewed}
+file.can_cancel: {text: "Можна скасувати", source: "c535be", state: reviewed}
+file.opens_offline: {text: "Відкривається офлайн", source: "0cd9a1", state: reviewed}
+file.waiting_for_wifi: {text: "Чекає Wi-Fi", source: "819ba5", state: reviewed}
+file.can_send_now: {text: "Можна передати зараз", source: "47fad8", state: reviewed}
+file.not_enough_space: {text: "Бракує місця", source: "4785c5", state: reviewed}
+file.free_up_space: {text: "Звільніть місце", source: "14d6c5", state: reviewed}
+file.no_access_or_deleted: {text: "Немає доступу чи видалено", source: "410ddf", state: reviewed}
+file.project_file_read_only: {text: "Файл проєкту · лише читання", source: "45f28e", state: reviewed}
+file.file_author_today: {text: "{$file} · {$text} · сьогодні", source: "efbaca", state: reviewed}
+file.recipient: {text: "Отримувач", source: "903432", state: reviewed}
+file.name_existing_vida_profile: {text: "{$text} · наявний профіль VIDA", source: "94d9fb", state: reviewed}
+file.scope: {text: "Обсяг", source: "4651a3", state: reviewed}
+file.only_file_named: {text: "Лише файл «{$file}»", source: "937a35", state: reviewed}
+file.viewer_read: {text: "Глядач: читати", source: "37633a", state: reviewed}
+file.grant_access: {text: "Надати доступ", source: "6c7847", state: reviewed}
+file.share_file: {text: "Поділитися файлом", source: "e1822d", state: reviewed}
+file.folders_files: {text: "Папки: Файли", source: "41d11c", state: reviewed}
+file.my_version: {text: "Моя версія", source: "5096e5", state: reviewed}
+file.file_you_time: {text: "{$file} · Ви · {$time}", source: "2f9b62", state: reviewed}

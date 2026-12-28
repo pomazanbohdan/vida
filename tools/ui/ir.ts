@@ -90,7 +90,7 @@ export function lookup(messages: [key: string, text: string, screens?: string[]]
   // шаблон із {$text} чіпляє будь-який вміст, тож діє лише в названих розділах
   const scope = new Map(messages.map(([k, , s]) => [k, s ?? []]));
   // {$n} — число, {$size} — число з комою, {$time} — час, {$file} — назва файлу з розширенням, {$text} — вміст людини; інші аргументи лише в лапках «…», інакше шаблон ловив би будь-що
-  const ARG: Record<string, string> = { n: "(\\d+(?: \\d{3})*)", text: "(.+?)", size: "(\\d+(?:,\\d+)?)", time: "(\\d{1,2}:\\d\\d)", file: "([^\\s«»]+\\.[a-z0-9]{2,4})" };
+  const ARG: Record<string, string> = { n: "(\\d+(?: \\d{3})*)", text: "(.+?)", size: "(\\d+(?:,\\d+)?)", time: "(\\d{1,2}:\\d\\d(?::\\d\\d)?)", file: "([^\\s«»]+\\.[a-z0-9]{2,4})" };
   const patterns = messages
     // у множині кожен варіант — окремий шаблон
     .flatMap(([key, t]): [string, string][] => (t.startsWith(".") ? [...t.matchAll(/^\S+ \{\{(.*)\}\}$/gm)].map((m) => [key, m[1] ?? ""]) : [[key, t]]))

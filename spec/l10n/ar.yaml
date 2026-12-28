@@ -1003,3 +1003,298 @@ chn.search_result_today: {text: "{$text} · اليوم، {$time}", source: "448e
 chn.search_result_yesterday: {text: "{$text} · أمس، {$time}", source: "632368", state: machine}
 chn.your_public_channel: {text: "قناة عامة · قناتك", source: "b12830", state: machine}
 chn.named_your_channel: {text: "إعلانات «{$name}» · قناتك", source: "296008", state: machine}
+dev.open_on_new_device: {text: "فتح هذا على الجهاز الجديد", source: "7df5c8", state: machine}
+dev.one_time_valid_for: {text: "لمرة واحدة · صالحة لمدة {$time}", source: "847db2", state: machine}
+dev.dont_share_invite: {text: "عدم إرسال الدعوة إلى أشخاص آخرين: فهي تربط جهازًا بملفك الشخصي.", source: "ea2dd1", state: machine}
+dev.enter_code: {text: "إدخال الرمز", source: "ab45ae", state: machine}
+dev.save_invite_file: {text: "حفظ ملف الدعوة", source: "542187", state: machine}
+dev.copy_invite: {text: "نسخ الدعوة", source: "18960e", state: machine}
+dev.link_device: {text: "ربط الجهاز", source: "1ca532", state: machine}
+dev.qr_profile_link_path: {text: "رمز QR: الملف الشخصي ← ربط الجهاز", source: "94b6af", state: machine}
+dev.open_invite_file: {text: "فتح ملف الدعوة", source: "b10623", state: machine}
+dev.paste_invite_text: {text: "لصق نص الدعوة", source: "f9b5c1", state: machine}
+dev.only_own_invite: {text: "الدعوة التي أنشأتها بنفسك فقط.", source: "9e2941", state: machine}
+dev.invite_text: {text: "نص الدعوة", source: "4cb182", state: machine}
+dev.invitation: {text: "الدعوة", source: "6306ef", state: machine}
+dev.link: {text: "ربط", source: "d05170", state: machine}
+dev.your_code: {text: "رمزك", source: "9d6e1c", state: machine}
+dev.enter_code_on_trusted: {text: "إدخاله على جهاز موثوق", source: "25ba46", state: machine}
+dev.waiting_confirmation: {text: "بانتظار التأكيد…", source: "ce4362", state: machine}
+dev.dont_share_code: {text: "عدم إخبار أحد بهذا الرمز أو إرساله إليه.", source: "fb3f71", state: machine}
+dev.add_device_question: {text: "إضافة جهاز؟", source: "d8ba16", state: machine}
+dev.invite_opened_just_now_personal: {text: "فُتحت الدعوة للتو · شخصي، «{$name}»", source: "326af7", state: machine}
+dev.code_from_new_device: {text: "الرمز من الجهاز الجديد", source: "08dfe7", state: machine}
+dev.n_digits: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} رقم}}\none {{رقم واحد}}\ntwo {{رقمان}}\nfew {{{$n} أرقام}}\nmany {{{$n} رقمًا}}\n* {{{$n} رقم}}", source: "0d3a51", state: machine}
+dev.device_in_your_hands: {text: "هل الجهاز بين يديك؟ إذا أرسل لك شخص آخر الدعوة أو الرمز، فيُرفض.", source: "b600bf", state: machine}
+dev.add_device: {text: "إضافة جهاز", source: "2d2367", state: machine}
+dev.code_not_valid: {text: "الرمز غير مطابق", source: "c7439f", state: machine}
+dev.invite_forwarded_personal: {text: "أُعيد توجيه الدعوة · شخصي، «{$name}»", source: "73ae1a", state: machine}
+dev.if_asked_to_share_decline: {text: "إذا طُلب منك إرسال دعوة أو إدخال رمز شخص آخر، فيُرفض. بهذه الطريقة يُسرق الوصول.", source: "560dad", state: machine}
+dev.waiting_connection: {text: "بانتظار الاتصال", source: "44fabe", state: machine}
+dev.devices_not_seeing_each_other: {text: "الأجهزة لا ترى بعضها بعد", source: "36c1be", state: machine}
+dev.invite_valid_five_minutes: {text: "الدعوة صالحة لمدة 5 دقائق.", source: "ae4c8b", state: machine}
+dev.try_now: {text: "المحاولة الآن", source: "ae09ba", state: machine}
+dev.device_added: {text: "تمت إضافة الجهاز", source: "0aa8de", state: machine}
+dev.notification_on_all_devices: {text: "إشعار على جميع الأجهزة", source: "ac2844", state: machine}
+dev.just_now_personal: {text: "للتو · شخصي، «{$name}»", source: "2a2178", state: machine}
+dev.did_you_add_device: {text: "هل أضفت هذا الجهاز؟", source: "cb58d2", state: machine}
+dev.yes_its_me: {text: "نعم، أنا", source: "437886", state: machine}
+dev.no_revoke: {text: "لا، سحب", source: "79067f", state: machine}
+dev.linked: {text: "تم الربط", source: "a089f6", state: machine}
+dev.device_added_to_profile: {text: "تمت إضافة الجهاز إلى ملفك الشخصي", source: "4ae260", state: machine}
+dev.access: {text: "الوصول", source: "2f81a2", state: machine}
+dev.personal_named: {text: "شخصي، «{$name}»", source: "6988c8", state: machine}
+dev.data_after_sync: {text: "ستظهر البيانات بعد المزامنة مع جهاز موثوق.", source: "1dd16e", state: machine}
+dev.open_space: {text: "فتح المساحة", source: "3cd954", state: machine}
+dev.access_not_granted: {text: "لم يُمنح الوصول", source: "eb15f0", state: machine}
+dev.code_mismatch_or_expired: {text: "الرمز غير مطابق أو مضت 5 دقائق", source: "b1bbd4", state: machine}
+dev.invite_cancelled_new_device_nothing: {text: "أُلغيت الدعوة. لم يتلقَّ الجهاز الجديد أي شيء.", source: "735d29", state: machine}
+dev.create_new_invite: {text: "إنشاء دعوة جديدة", source: "afb523", state: machine}
+dev.not_linked: {text: "لم يتم الربط", source: "0196fd", state: machine}
+dev.code_mismatch_invite_unusable: {text: "الرمز غير مطابق، أو الدعوة مستخدمة مسبقًا أو منتهية أو تم رفضها.", source: "11271f", state: machine}
+dev.open_another_invite: {text: "فتح دعوة أخرى", source: "87197c", state: machine}
+dev.revoke_named_device_question: {text: "سحب «{$name}»؟", source: "d2e45e", state: machine}
+dev.profile_or_keys_lost: {text: "فُقد الملف الشخصي أو المفاتيح", source: "56a513", state: machine}
+dev.device_will_get_no_new_data: {text: "لن يتلقى الجهاز بيانات جديدة. لا يُضمن محو ما هو موجود عليه دون اتصال.", source: "b432b6", state: machine}
+dev.last_seen_yesterday: {text: "آخر ظهور أمس", source: "f8bd64", state: machine}
+dev.erase_data_next_connection: {text: "محو البيانات عند الاتصال التالي", source: "eba45c", state: machine}
+dev.no_guarantee_device_may_not_connect: {text: "بلا ضمان: قد لا يتصل الجهاز", source: "1203ef", state: machine}
+dev.revoke_access: {text: "سحب الوصول", source: "094386", state: machine}
+dev.no_camera_cant_scan_qr: {text: "بدون كاميرا لا يمكن مسح رمز QR.", source: "d83098", state: machine}
+dev.open_image_or_file: {text: "فتح صورة أو ملف", source: "385381", state: machine}
+dev.paste_text: {text: "لصق النص", source: "e6f861", state: machine}
+dev.revoke_all_other_devices_question: {text: "سحب جميع الأجهزة الأخرى؟", source: "7a5711", state: machine}
+dev.only_this_device_remains: {text: "لن يبقى سوى هذا الجهاز. لن تتلقى الأجهزة الأخرى بيانات جديدة، ولا يُضمن محو ما هو محفوظ عليها بالفعل.", source: "ca443a", state: machine}
+dev.revoke_all: {text: "سحب الكل", source: "04dca2", state: machine}
+data.portable_export: {text: "تصدير محمول", source: "1b8f68", state: machine}
+data.personal_space_contents: {text: "ملاحظات ومهام وملفات المساحة الشخصية", source: "3a0d08", state: machine}
+data.import_package: {text: "استيراد الحزمة", source: "75bf87", state: machine}
+data.from_vida_file: {text: "من ملف .vida", source: "2c66bc", state: machine}
+data.remove_data_from_this_device: {text: "إزالة البيانات من هذا الجهاز", source: "fedd44", state: machine}
+data.other_devices_unchanged: {text: "لن تتغير الأجهزة الأخرى", source: "dbd75e", state: machine}
+data.delete_profile: {text: "حذف الملف الشخصي", source: "7035d2", state: machine}
+data.requires_confirmation: {text: "يتطلب تأكيدًا", source: "708c92", state: machine}
+data.copies_cannot_be_deleted: {text: "لا يمكن حذف النسخ التي استلمها أشخاص آخرون بالفعل.", source: "294b42", state: machine}
+data.your_data_and_rights: {text: "بياناتك وحقوقك", source: "3c197b", state: machine}
+data.encrypted_package: {text: "حزمة مشفّرة", source: "8595a8", state: machine}
+data.notes_and_tasks: {text: "الملاحظات والمهام", source: "9426b1", state: machine}
+data.selected: {text: "محدد", source: "9a976f", state: machine}
+data.selected_not_downloaded: {text: ".input {$n :integer}\n.match $n\nzero {{محدد · {$n} ملف غير منزَّل}}\none {{محدد · ملف واحد غير منزَّل}}\ntwo {{محدد · ملفان غير منزَّلين}}\nfew {{محدد · {$n} ملفات غير منزَّلة}}\nmany {{محدد · {$n} ملفًا غير منزَّل}}\n* {{محدد · {$n} ملف غير منزَّل}}", source: "b98ad1", state: machine}
+data.create_package: {text: "إنشاء الحزمة", source: "bd5625", state: machine}
+data.package_complete: {text: "الحزمة مكتملة", source: "2b8140", state: machine}
+data.verified_after_write: {text: "تم التحقق بعد الكتابة", source: "2953ba", state: machine}
+data.encrypted: {text: "مشفّر", source: "bde2fb", state: machine}
+data.package_not_created: {text: "لم تُنشأ الحزمة", source: "d2e4b2", state: machine}
+data.content_missing: {text: "المحتوى ناقص", source: "fd1333", state: machine}
+data.one_file_is_only_description: {text: "ملف واحد مجرد وصف أو انقطع حفظ الملف. لا تُقدَّم الحزمة الناقصة على أنها مكتملة.", source: "5105e2", state: machine}
+data.download_missing: {text: "تنزيل الناقص", source: "b3cf9a", state: machine}
+data.export_without_it: {text: "تصدير بدون الملف الناقص", source: "ba06a0", state: machine}
+data.no_space: {text: "لا توجد مساحة", source: "13d0e5", state: machine}
+data.change_not_saved: {text: "لم يُحفظ التغيير", source: "f0be33", state: machine}
+data.last_action_not_written: {text: "لم تُسجَّل آخر عملية. البيانات المحفوظة سابقًا سليمة.", source: "60fbeb", state: machine}
+data.downloaded_files: {text: "الملفات المنزَّلة", source: "a9609f", state: machine}
+data.size_gb_decimal: {text: "{$size} غ.ب", source: "e84db8", state: machine}
+data.remove_local_copies: {text: "إزالة النسخ المحلية", source: "0ff568", state: machine}
+data.restoring_view: {text: "جارٍ استعادة العرض", source: "334f7c", state: machine}
+data.history_intact: {text: "السجل سليم", source: "c52946", state: machine}
+data.data_not_opened: {text: "لم تُفتح البيانات", source: "9566e3", state: machine}
+data.key_mismatch_or_damage: {text: "المفتاح غير مطابق أو هناك تلف", source: "1a33f3", state: machine}
+data.empty_storage_not_created: {text: "لا يُنشأ تخزين فارغ بدلًا من تخزينك. لم تُغيَّر الملفات.", source: "2568b8", state: machine}
+data.restore_from_copy: {text: "الاستعادة من نسخة", source: "06241a", state: machine}
+data.create_report: {text: "إنشاء تقرير", source: "13565e", state: machine}
+data.relays_deliver_and_help_find_channels: {text: "تُوصِّل المُرحِّلات وتساعد في العثور على القنوات", source: "c6c28f", state: machine}
+data.use_relays: {text: "استخدام المُرحِّلات", source: "2d6b43", state: machine}
+data.calls_always_via_relay: {text: "المكالمات دائمًا عبر المُرحِّل", source: "28675d", state: machine}
+data.other_party_cant_see_your_ip: {text: "الجهة الأخرى لا ترى عنوان IP الخاص بك", source: "36e4be", state: machine}
+data.heading_my_space: {text: "مساحتي", source: "112574", state: machine}
+data.relay_mine_shared_selected: {text: "لي · مشترك مع المحددين", source: "72cbf0", state: machine}
+data.relay_foreign_chats_notes: {text: "لشخص آخر · الدردشات والملاحظات", source: "0ff84f", state: machine}
+data.disabled: {text: "معطَّل", source: "f4f447", state: machine}
+data.tor_routing: {text: "توجيه Tor", source: "6f41e3", state: machine}
+data.for_profile_named: {text: "للملف الشخصي «{$name}»", source: "96f38a", state: machine}
+data.tor_for_my_network_actions: {text: "استخدام Tor لإجراءات الشبكة الخاصة بي", source: "a690eb", state: machine}
+data.tor_switch_correlation_warning: {text: "قد يسمح التبديل بربط إجراءاتك قبل التبديل وبعده. لا يُضمن إخفاء الهوية المطلق.", source: "ad9c91", state: machine}
+data.turn_on_tor: {text: "تشغيل Tor", source: "40c20e", state: machine}
+data.tor_enabled: {text: "Tor مُشغَّل", source: "c08b9d", state: machine}
+data.tor_unavailable_data_waits: {text: "Tor غير متاح. البيانات تنتظر ولن تُرسل مباشرة أو عبر المُرحِّل.", source: "aed11e", state: machine}
+data.messages_count: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} رسالة}}\none {{رسالة واحدة}}\ntwo {{رسالتان}}\nfew {{{$n} رسائل}}\nmany {{{$n} رسالةً}}\n* {{{$n} رسالة}}", source: "0ba44b", state: machine}
+data.on_device_waiting_for_tor: {text: "على الجهاز · بانتظار Tor", source: "73f83c", state: machine}
+data.try_to_connect: {text: "محاولة الاتصال", source: "e8c51c", state: machine}
+data.not_applied_everywhere: {text: "لم يُطبَّق في كل مكان", source: "50e0c2", state: machine}
+data.profile_named: {text: "الملف الشخصي «{$name}»", source: "c412e8", state: machine}
+data.via_tor: {text: "عبر Tor", source: "93a300", state: machine}
+data.offline_still_direct: {text: "غير متصل · لا يزال مباشرًا", source: "edf31c", state: machine}
+data.protection_not_applied_unsynced: {text: "لا تمتد الحماية إلى جهاز لم يتلقَّ الإعداد بعد.", source: "e74a0e", state: machine}
+data.enabled_or_disabled: {text: "مُشغَّل أم متوقف", source: "af52b0", state: machine}
+data.devices_chose_differently: {text: "اختارت الأجهزة خيارات مختلفة", source: "90c119", state: machine}
+data.until_you_choose_stricter: {text: "إلى أن تختار، يسري الخيار الأكثر صرامة: Tor.", source: "0eeb5b", state: machine}
+data.keep_tor: {text: "الإبقاء على Tor", source: "43202c", state: machine}
+data.turn_off_tor: {text: "إيقاف Tor", source: "219bca", state: machine}
+data.only_via_tor: {text: "عبر Tor فقط", source: "6932c3", state: machine}
+data.for_this_space: {text: "لهذه المساحة", source: "68ad89", state: machine}
+data.require_tor: {text: "اشتراط Tor", source: "ea74cb", state: machine}
+data.both_sides_must_use_it: {text: "يجب أن يستخدمه الطرفان", source: "c5694b", state: machine}
+data.members_without_tor_warning: {text: "لن يتلقى الأعضاء الذين لا يستخدمون Tor بيانات جديدة من هذه المساحة. لا يُضمن إخفاء الهوية المطلق.", source: "8e88ab", state: machine}
+data.enable_requirement: {text: "تفعيل الشرط", source: "57e1ad", state: machine}
+data.diagnostics_report: {text: "تقرير التشخيص", source: "9969e9", state: machine}
+data.report_compiled_not_sent: {text: "أُعدّ على الجهاز، ولم يُرسل شيء بعد", source: "9e3cdc", state: machine}
+data.recipient: {text: "الجهة المستلمة", source: "903432", state: machine}
+data.determined_before_launch: {text: "يُحدَّد قبل التشغيل", source: "85af70", state: machine}
+data.device: {text: "الجهاز", source: "a5a74a", state: machine}
+data.event_log: {text: "سجل الأحداث", source: "572fd6", state: machine}
+data.entries_count_view: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} سجل · عرض}}\none {{سجل واحد · عرض}}\ntwo {{سجلان · عرض}}\nfew {{{$n} سجلات · عرض}}\nmany {{{$n} سجلًا · عرض}}\n* {{{$n} سجل · عرض}}", source: "c73298", state: machine}
+data.hidden_fields_note: {text: "مخفي: الرسائل والمفاتيح وأسماء الموارد ومعرّفات الملفات الشخصية الأخرى.", source: "d2ded2", state: machine}
+data.your_description: {text: "وصفك", source: "768dd8", state: machine}
+data.share_report: {text: "مشاركة التقرير", source: "682df0", state: machine}
+data.save_report: {text: "حفظ التقرير", source: "d54bdd", state: machine}
+data.unknown_if_sent: {text: "غير معروف إن كان قد أُرسل", source: "2f7114", state: machine}
+data.report_stayed_on_device: {text: "بقي التقرير على الجهاز", source: "30ad82", state: machine}
+data.report_transfer_unknown_no_resend: {text: "غير معروف إن كان التقرير قد نُقل. لا نُعيد إرساله تلقائيًا.", source: "9b57eb", state: machine}
+data.share_again: {text: "المشاركة مرة أخرى", source: "99d55e", state: machine}
+data.my_relay_used_of_total: {text: "مُرحِّلي · المستخدم {$size} من {$n} غ.ب", source: "d8bd88", state: machine}
+data.enabled: {text: "مُشغَّل", source: "df174a", state: machine}
+data.who_uses: {text: "من يستخدمه", source: "54f8de", state: machine}
+data.selected_contacts_count: {text: ".input {$n :integer}\n.match $n\nzero {{جهات الاتصال المحددة · {$n}}}\none {{جهة اتصال محددة · {$n}}}\ntwo {{جهتا اتصال محددتان · {$n}}}\nfew {{جهات الاتصال المحددة · {$n}}}\nmany {{جهات الاتصال المحددة · {$n}}}\n* {{جهات الاتصال المحددة · {$n}}}", source: "92c0a7", state: machine}
+data.what_goes_through_relay: {text: "ما يمر عبر المُرحِّل", source: "6df06b", state: machine}
+data.chats_notes: {text: "الدردشات والملاحظات", source: "ad845a", state: machine}
+data.days_per_person_gb: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} يوم · 1 غ.ب لكل شخص}}\none {{يوم واحد · 1 غ.ب لكل شخص}}\ntwo {{يومان · 1 غ.ب لكل شخص}}\nfew {{{$n} أيام · 1 غ.ب لكل شخص}}\nmany {{{$n} يومًا · 1 غ.ب لكل شخص}}\n* {{{$n} يوم · 1 غ.ب لكل شخص}}", source: "93fded", state: machine}
+data.users_and_quota: {text: "المستخدمون والسعة", source: "6add01", state: machine}
+data.contacts_count_usage: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} جهة اتصال · 850 م.ب}}\none {{جهة اتصال واحدة · 850 م.ب}}\ntwo {{جهتا اتصال · 850 م.ب}}\nfew {{{$n} جهات اتصال · 850 م.ب}}\nmany {{{$n} جهة اتصال · 850 م.ب}}\n* {{{$n} جهة اتصال · 850 م.ب}}", source: "c8713a", state: machine}
+data.state: {text: "الحالة", source: "bae7d5", state: machine}
+data.foreign_relay_my_usage: {text: "مُرحِّل شخص آخر · استخدامي: {$n} م.ب", source: "743043", state: machine}
+data.days_gb_owner_sets: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} يوم · 1 غ.ب · تحدده الجهة المالكة}}\none {{يوم واحد · 1 غ.ب · تحدده الجهة المالكة}}\ntwo {{يومان · 1 غ.ب · تحدده الجهة المالكة}}\nfew {{{$n} أيام · 1 غ.ب · تحدده الجهة المالكة}}\nmany {{{$n} يومًا · 1 غ.ب · تحدده الجهة المالكة}}\n* {{{$n} يوم · 1 غ.ب · تحدده الجهة المالكة}}", source: "6743e5", state: machine}
+data.only_me: {text: "أنا فقط", source: "7631b1", state: machine}
+data.all_added_contacts: {text: "جميع جهات الاتصال المضافة", source: "bc7186", state: machine}
+data.used_size_of_total: {text: "المستخدم {$size} من {$n} غ.ب", source: "630983", state: machine}
+data.quota_per_person: {text: "السعة لكل شخص", source: "074ae2", state: machine}
+data.size_gb_integer: {text: "{$n} غ.ب", source: "37728a", state: machine}
+data.individual_limits: {text: "حدود فردية", source: "7300fd", state: machine}
+data.contact_with_quota: {text: "{$text} · {$n} غ.ب", source: "c3e548", state: machine}
+data.quota: {text: "السعة", source: "c6ecc2", state: machine}
+data.no_limit: {text: "بلا حد", source: "10850b", state: machine}
+data.individual_limit_used_mb: {text: "حد فردي · المستخدم {$n} م.ب", source: "c80bc7", state: machine}
+data.same_as_everyone: {text: "مثل الجميع", source: "639692", state: machine}
+data.revoke_access: {text: "سحب الوصول", source: "094386", state: machine}
+data.used_size_of_full_total: {text: "المستخدم {$n} من 10 غ.ب", source: "3d06fd", state: machine}
+data.storage_full_oldest_deleted: {text: "امتلأت السعة: تُحذف أقدم البيانات على المُرحِّل. تبقى النسخ على الأجهزة.", source: "d59fb5", state: machine}
+data.change_limit: {text: "تغيير الحد", source: "d1aa98", state: machine}
+data.direct_only_note: {text: "اتصال مباشر فقط على هذا الجهاز. تنتظر الرسائل حتى يكون الطرفان متصلين. لا تتغير مُرحِّلات المساحة.", source: "01782c", state: machine}
+data.not_connected_yet: {text: "لم يتم الاتصال بعد", source: "d98c2e", state: machine}
+data.can_do: {text: "ما يدعمه", source: "54c686", state: machine}
+data.relay_capabilities: {text: "التوصيل والبحث عن القنوات والمكالمات", source: "61577b", state: machine}
+data.limits: {text: "الحدود", source: "61a0ae", state: machine}
+data.days_gb: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} يوم · 1 غ.ب}}\none {{يوم واحد · 1 غ.ب}}\ntwo {{يومان · 1 غ.ب}}\nfew {{{$n} أيام · 1 غ.ب}}\nmany {{{$n} يومًا · 1 غ.ب}}\n* {{{$n} يوم · 1 غ.ب}}", source: "38fbfd", state: machine}
+data.what_owner_sees: {text: "ما تراه الجهة المالكة", source: "8561bc", state: machine}
+data.relay_sees_ip_time_size: {text: "IP والوقت والحجم. المحتوى مشفَّر", source: "fb4011", state: machine}
+data.connect_relay: {text: "ربط المُرحِّل", source: "da228c", state: machine}
+data.relay_status: {text: "حالة المُرحِّل", source: "9ce854", state: machine}
+data.synced_minutes_ago: {text: ".input {$n :integer}\n.match $n\nzero {{تمت المزامنة قبل {$n} دقيقة}}\none {{تمت المزامنة قبل دقيقة واحدة}}\ntwo {{تمت المزامنة قبل دقيقتين}}\nfew {{تمت المزامنة قبل {$n} دقائق}}\nmany {{تمت المزامنة قبل {$n} دقيقة}}\n* {{تمت المزامنة قبل {$n} دقيقة}}", source: "abe41f", state: machine}
+data.backup_relay: {text: "احتياطي", source: "dd9699", state: machine}
+data.relay_unavailable: {text: "المُرحِّل غير متاح", source: "24d4fb", state: machine}
+data.backup_working: {text: "الاحتياطي يعمل", source: "baf588", state: machine}
+data.relay_unavailable_since_time: {text: "المُرحِّل غير متاح منذ {$time}. الاحتياطي يعمل.", source: "63a9c5", state: machine}
+data.users: {text: "المستخدمون", source: "57f2b1", state: machine}
+data.usage_mb_of_gb_5: {text: "{$n} م.ب من 5 غ.ب", source: "972da4", state: machine}
+data.usage_mb_of_gb_1: {text: "{$n} م.ب من 1 غ.ب", source: "6f6681", state: machine}
+data.entries_count_no_content: {text: ".input {$n :integer}\n.match $n\nzero {{{$n} سجل · دون محتوى الرسائل}}\none {{سجل واحد · دون محتوى الرسائل}}\ntwo {{سجلان · دون محتوى الرسائل}}\nfew {{{$n} سجلات · دون محتوى الرسائل}}\nmany {{{$n} سجلًا · دون محتوى الرسائل}}\n* {{{$n} سجل · دون محتوى الرسائل}}", source: "077949", state: machine}
+data.connection_restored: {text: "تمت استعادة الاتصال", source: "2f0c29", state: machine}
+data.log_time_network: {text: "{$time} · الشبكة", source: "84f877", state: machine}
+data.relay_no_response: {text: "لم يستجب المُرحِّل", source: "cc18fa", state: machine}
+data.log_time_attempt: {text: "{$time} · المحاولة {$n}", source: "2c90ed", state: machine}
+data.sync_completed: {text: "اكتملت المزامنة", source: "816239", state: machine}
+data.log_time_entries: {text: ".input {$n :integer}\n.match $n\nzero {{{$time} · {$n} سجل}}\none {{{$time} · سجل واحد}}\ntwo {{{$time} · سجلان}}\nfew {{{$time} · {$n} سجلات}}\nmany {{{$time} · {$n} سجلًا}}\n* {{{$time} · {$n} سجل}}", source: "387e8e", state: machine}
+data.app_launched: {text: "تم تشغيل التطبيق", source: "604516", state: machine}
+data.log_time_version: {text: "{$time} · الإصدار 1.0", source: "a464db", state: machine}
+data.new_entries: {text: "سجلات جديدة", source: "7c684d", state: machine}
+data.identical_entries: {text: "متطابقة", source: "2e4a19", state: machine}
+data.count_will_be_skipped: {text: "{$n} · سيتم تخطيها", source: "84ae5e", state: machine}
+data.changed_entries: {text: "معدَّلة", source: "cb5424", state: machine}
+data.heading_changed_entries: {text: "السجلات المعدَّلة", source: "ab3133", state: machine}
+data.keep_both: {text: "الإبقاء على كليهما", source: "60c801", state: machine}
+data.nothing_lost: {text: "لا يُفقد أي شيء", source: "736899", state: machine}
+data.replace_existing: {text: "استبدال الموجود", source: "15a86f", state: machine}
+data.old_ones_remain_in_history: {text: "ستبقى القديمة في السجل", source: "3c439c", state: machine}
+data.keep_existing: {text: "الإبقاء على الموجود", source: "5e8b2c", state: machine}
+data.changed_from_package_not_added: {text: "لا تُضاف السجلات المعدَّلة من الحزمة", source: "188624", state: machine}
+data.import: {text: "استيراد", source: "d6fbc9", state: machine}
+file.documents: {text: "المستندات", source: "687c82", state: machine}
+file.media: {text: "الوسائط", source: "0c77ae", state: machine}
+file.archives: {text: "الأرشيفات", source: "a50710", state: machine}
+file.size_on_device_version: {text: "{$size} م.ب · على الجهاز · v{$n}", source: "8f2fdf", state: machine}
+file.size_on_device: {text: "{$size} م.ب · على الجهاز", source: "4fd66b", state: machine}
+file.size_kb_on_device: {text: "{$n} ك.ب · على الجهاز", source: "31e243", state: machine}
+file.size_not_downloaded: {text: "{$n} م.ب · غير منزَّل", source: "27b79d", state: machine}
+file.conflict_two_versions: {text: "تعارض · نسختان", source: "d0846e", state: machine}
+file.not_downloaded_no_space: {text: "غير منزَّل · المساحة غير كافية", source: "98ae5a", state: machine}
+file.grid: {text: "شبكة", source: "701c48", state: machine}
+file.images: {text: "الصور", source: "09e871", state: machine}
+file.by_modified_date: {text: "حسب تاريخ التعديل", source: "bf9596", state: machine}
+file.by_name: {text: "حسب الاسم", source: "22bd89", state: machine}
+file.by_size: {text: "حسب الحجم", source: "51e24b", state: machine}
+file.download_file: {text: "تنزيل ملف", source: "774025", state: machine}
+file.file_team_named: {text: "ملف · فريق «{$name}»", source: "1d1f05", state: machine}
+file.size_synced: {text: "{$size} م.ب · تمت المزامنة", source: "0fcfea", state: machine}
+file.open: {text: "فتح", source: "cf9b77", state: machine}
+file.heading_versions: {text: "النسخ", source: "9e8e5a", state: machine}
+file.version_current: {text: "v{$n} · الحالية", source: "758500", state: machine}
+file.author_today: {text: "{$text} · اليوم", source: "296312", state: machine}
+file.version_short: {text: "v{$n}", source: "1e4594", state: machine}
+file.author_yesterday: {text: "{$text} · أمس", source: "e83bec", state: machine}
+file.heading_used_in: {text: "مستخدم في", source: "9f39e2", state: machine}
+file.chat_named: {text: "الدردشة «{$name}»", source: "c26852", state: machine}
+file.access: {text: "الوصول", source: "2f81a2", state: machine}
+file.you_and_others: {text: ".input {$n :integer}\n.match $n\nzero {{أنت و{$n} شخص آخر}}\none {{أنت وشخص واحد آخر}}\ntwo {{أنت وشخصان آخران}}\nfew {{أنت و{$n} أشخاص آخرون}}\nmany {{أنت و{$n} شخصًا آخر}}\n* {{أنت و{$n} شخص آخر}}", source: "e31900", state: machine}
+file.remove_link: {text: "إزالة الرابط", source: "8d48d1", state: machine}
+file.file_conflict: {text: "ملف · تعارض", source: "7f56d9", state: machine}
+file.changes_differ_view_both: {text: "التغييرات مختلفة. يمكن مراجعة النسختين.", source: "2d542a", state: machine}
+file.current: {text: "الحالية", source: "4fc0e2", state: machine}
+file.author_today_time: {text: "{$text} · اليوم، {$time}", source: "448e6d", state: machine}
+file.accept_current: {text: "قبول الحالي", source: "70e55e", state: machine}
+file.review: {text: "عرض", source: "69bd4e", state: machine}
+file.mine: {text: "نسختي", source: "d42af7", state: machine}
+file.you_today_time_offline: {text: "أنت · اليوم، {$time}، غير متصل", source: "efc1be", state: machine}
+file.save_mine_as_revision: {text: "حفظ نسختي كمراجعة", source: "613bab", state: machine}
+file.view_mine: {text: "عرض نسختي", source: "a197ea", state: machine}
+file.both_variants_remain_in_history: {text: "ستبقى النسختان في السجل.", source: "3e5446", state: machine}
+file.create_separate_copy: {text: "إنشاء نسخة منفصلة", source: "9410c3", state: machine}
+file.downloading_title: {text: "التنزيل", source: "a479c9", state: machine}
+file.connection_lost_at_percent: {text: "انقطع الاتصال عند {$n}%", source: "c77f68", state: machine}
+file.verified_parts_saved_resume: {text: "حُفظت الأجزاء المتحقَّق منها، وسيُستأنف منها.", source: "2de838", state: machine}
+file.large_file: {text: "ملف كبير", source: "bc5df1", state: machine}
+file.not_downloaded: {text: "غير منزَّل", source: "5fe04f", state: machine}
+file.on_device_only_description: {text: "على الجهاز وصف فقط", source: "4b4edf", state: machine}
+file.download: {text: "تنزيل", source: "a479c9", state: machine}
+file.not_enough_space_on_device: {text: "المساحة على الجهاز غير كافية", source: "f0feb0", state: machine}
+file.shared_file_other_copies_unchanged: {text: "الملف المشترك والنسخ الأخرى لم تتغير.", source: "c5f60d", state: machine}
+file.resource_no_longer_opens: {text: "لم يعد المورد يُفتح", source: "b900a1", state: machine}
+file.unavailable: {text: "غير متاح", source: "2c9c1f", state: machine}
+file.rights_changed_or_deleted_hidden: {text: "تغيرت الصلاحيات أو حُذف السجل. لا نعرض الاسم أو المحتوى.", source: "f5f20b", state: machine}
+file.back_to_list: {text: "العودة إلى القائمة", source: "747f5b", state: machine}
+file.version_number: {text: "النسخة {$n}", source: "e2668d", state: machine}
+file.file_author_yesterday: {text: "{$file} · {$text} · أمس", source: "8d0ecc", state: machine}
+file.restore_creates_new_version: {text: "ستنشئ الاستعادة نسخة جديدة. ستبقى النسخة الحالية في السجل.", source: "c5072f", state: machine}
+file.restore_this_version: {text: "استعادة هذه النسخة", source: "86a899", state: machine}
+file.download_copy: {text: "تنزيل نسخة", source: "f779a1", state: machine}
+file.size_mb: {text: "{$size} م.ب", source: "ecdeec", state: machine}
+file.file_states: {text: "حالات الملف", source: "a853a4", state: machine}
+file.tap_to_download: {text: "اللمس — للتنزيل", source: "4527fa", state: machine}
+file.downloading_state: {text: "جارٍ التنزيل", source: "9b4592", state: machine}
+file.can_cancel: {text: "يمكن الإلغاء", source: "c535be", state: machine}
+file.opens_offline: {text: "يُفتح دون اتصال", source: "0cd9a1", state: machine}
+file.waiting_for_wifi: {text: "بانتظار Wi-Fi", source: "819ba5", state: machine}
+file.can_send_now: {text: "يمكن الإرسال الآن", source: "47fad8", state: machine}
+file.not_enough_space: {text: "المساحة غير كافية", source: "4785c5", state: machine}
+file.free_up_space: {text: "إخلاء مساحة", source: "14d6c5", state: machine}
+file.no_access_or_deleted: {text: "لا يوجد وصول أو تم الحذف", source: "410ddf", state: machine}
+file.project_file_read_only: {text: "ملف المشروع · للقراءة فقط", source: "45f28e", state: machine}
+file.file_author_today: {text: "{$file} · {$text} · اليوم", source: "efbaca", state: machine}
+file.recipient: {text: "الجهة المستلمة", source: "903432", state: machine}
+file.name_existing_vida_profile: {text: "{$text} · ملف VIDA موجود", source: "94d9fb", state: machine}
+file.scope: {text: "النطاق", source: "4651a3", state: machine}
+file.only_file_named: {text: "الملف «{$file}» فقط", source: "937a35", state: machine}
+file.viewer_read: {text: "دور المشاهدة: قراءة", source: "37633a", state: machine}
+file.grant_access: {text: "منح الوصول", source: "6c7847", state: machine}
+file.share_file: {text: "مشاركة الملف", source: "e1822d", state: machine}
+file.folders_files: {text: "المجلدات: الملفات", source: "41d11c", state: machine}
+file.my_version: {text: "نسختي", source: "5096e5", state: machine}
+file.file_you_time: {text: "{$file} · أنت · {$time}", source: "2f9b62", state: machine}

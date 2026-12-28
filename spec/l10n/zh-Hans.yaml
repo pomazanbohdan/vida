@@ -1003,3 +1003,298 @@ chn.search_result_today: {text: "{$text} · 今天 {$time}", source: "448e6d", s
 chn.search_result_yesterday: {text: "{$text} · 昨天 {$time}", source: "632368", state: machine}
 chn.your_public_channel: {text: "公开频道 · 你的频道", source: "b12830", state: machine}
 chn.named_your_channel: {text: "“{$name}”公告 · 你的频道", source: "296008", state: machine}
+dev.open_on_new_device: {text: "在新设备上打开此内容", source: "7df5c8", state: machine}
+dev.one_time_valid_for: {text: "一次性 · 有效期 {$time}", source: "847db2", state: machine}
+dev.dont_share_invite: {text: "请勿将邀请发送给其他人：邀请用于将设备关联到你的个人资料。", source: "ea2dd1", state: machine}
+dev.enter_code: {text: "输入代码", source: "ab45ae", state: machine}
+dev.save_invite_file: {text: "保存邀请文件", source: "542187", state: machine}
+dev.copy_invite: {text: "复制邀请", source: "18960e", state: machine}
+dev.link_device: {text: "关联设备", source: "1ca532", state: machine}
+dev.qr_profile_link_path: {text: "二维码：个人资料 → 关联设备", source: "94b6af", state: machine}
+dev.open_invite_file: {text: "打开邀请文件", source: "b10623", state: machine}
+dev.paste_invite_text: {text: "粘贴邀请文本", source: "f9b5c1", state: machine}
+dev.only_own_invite: {text: "仅限你自己创建的邀请。", source: "9e2941", state: machine}
+dev.invite_text: {text: "邀请文本", source: "4cb182", state: machine}
+dev.invitation: {text: "邀请", source: "6306ef", state: machine}
+dev.link: {text: "关联", source: "d05170", state: machine}
+dev.your_code: {text: "你的代码", source: "9d6e1c", state: machine}
+dev.enter_code_on_trusted: {text: "在受信任的设备上输入该代码", source: "25ba46", state: machine}
+dev.waiting_confirmation: {text: "等待确认…", source: "ce4362", state: machine}
+dev.dont_share_code: {text: "请勿向任何人透露或发送此代码。", source: "fb3f71", state: machine}
+dev.add_device_question: {text: "添加设备？", source: "d8ba16", state: machine}
+dev.invite_opened_just_now_personal: {text: "刚刚打开了邀请 · 个人，“{$name}”", source: "326af7", state: machine}
+dev.code_from_new_device: {text: "新设备上的代码", source: "08dfe7", state: machine}
+dev.n_digits: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 位数字}}", source: "0d3a51", state: machine}
+dev.device_in_your_hands: {text: "设备在你手上吗？如果邀请或代码是别人发给你的，请拒绝。", source: "b600bf", state: machine}
+dev.add_device: {text: "添加设备", source: "2d2367", state: machine}
+dev.code_not_valid: {text: "代码不匹配", source: "c7439f", state: machine}
+dev.invite_forwarded_personal: {text: "邀请已转发 · 个人，“{$name}”", source: "73ae1a", state: machine}
+dev.if_asked_to_share_decline: {text: "如果有人要求你发送邀请或输入他人的代码，请拒绝。这是窃取访问权限的手段。", source: "560dad", state: machine}
+dev.waiting_connection: {text: "正在等待连接", source: "44fabe", state: machine}
+dev.devices_not_seeing_each_other: {text: "设备尚未发现彼此", source: "36c1be", state: machine}
+dev.invite_valid_five_minutes: {text: "邀请有效期为 5 分钟。", source: "ae4c8b", state: machine}
+dev.try_now: {text: "现在尝试", source: "ae09ba", state: machine}
+dev.device_added: {text: "已添加设备", source: "0aa8de", state: machine}
+dev.notification_on_all_devices: {text: "所有设备上的通知", source: "ac2844", state: machine}
+dev.just_now_personal: {text: "刚刚 · 个人，“{$name}”", source: "2a2178", state: machine}
+dev.did_you_add_device: {text: "是你添加了该设备吗？", source: "cb58d2", state: machine}
+dev.yes_its_me: {text: "是的，是我", source: "437886", state: machine}
+dev.no_revoke: {text: "否，撤销", source: "79067f", state: machine}
+dev.linked: {text: "已关联", source: "a089f6", state: machine}
+dev.device_added_to_profile: {text: "设备已添加到你的个人资料", source: "4ae260", state: machine}
+dev.access: {text: "访问权限", source: "2f81a2", state: machine}
+dev.personal_named: {text: "个人，“{$name}”", source: "6988c8", state: machine}
+dev.data_after_sync: {text: "与受信任的设备同步后，数据会显示出来。", source: "1dd16e", state: machine}
+dev.open_space: {text: "打开空间", source: "3cd954", state: machine}
+dev.access_not_granted: {text: "未授予访问权限", source: "eb15f0", state: machine}
+dev.code_mismatch_or_expired: {text: "代码不匹配，或已超过 5 分钟", source: "b1bbd4", state: machine}
+dev.invite_cancelled_new_device_nothing: {text: "邀请已取消。新设备未收到任何内容。", source: "735d29", state: machine}
+dev.create_new_invite: {text: "创建新邀请", source: "afb523", state: machine}
+dev.not_linked: {text: "未关联", source: "0196fd", state: machine}
+dev.code_mismatch_invite_unusable: {text: "代码不匹配，邀请已被使用、已过期或被拒绝。", source: "11271f", state: machine}
+dev.open_another_invite: {text: "打开其他邀请", source: "87197c", state: machine}
+dev.revoke_named_device_question: {text: "撤销“{$name}”？", source: "d2e45e", state: machine}
+dev.profile_or_keys_lost: {text: "个人资料或密钥已丢失", source: "56a513", state: machine}
+dev.device_will_get_no_new_data: {text: "该设备不会收到新数据。设备上已离线保存的内容不保证能清除。", source: "b432b6", state: machine}
+dev.last_seen_yesterday: {text: "最后出现于昨天", source: "f8bd64", state: machine}
+dev.erase_data_next_connection: {text: "下次连接时清除数据", source: "eba45c", state: machine}
+dev.no_guarantee_device_may_not_connect: {text: "不保证：设备可能无法联网", source: "1203ef", state: machine}
+dev.revoke_access: {text: "撤销访问权限", source: "094386", state: machine}
+dev.no_camera_cant_scan_qr: {text: "没有摄像头就无法扫描二维码。", source: "d83098", state: machine}
+dev.open_image_or_file: {text: "打开图片或文件", source: "385381", state: machine}
+dev.paste_text: {text: "粘贴文本", source: "e6f861", state: machine}
+dev.revoke_all_other_devices_question: {text: "撤销所有其他设备？", source: "7a5711", state: machine}
+dev.only_this_device_remains: {text: "将仅保留此设备。其他设备不会收到新数据；不保证能清除它们上已保存的内容。", source: "ca443a", state: machine}
+dev.revoke_all: {text: "全部撤销", source: "04dca2", state: machine}
+data.portable_export: {text: "便携式导出", source: "1b8f68", state: machine}
+data.personal_space_contents: {text: "个人空间的笔记、任务、文件", source: "3a0d08", state: machine}
+data.import_package: {text: "导入包", source: "75bf87", state: machine}
+data.from_vida_file: {text: "从 .vida 文件", source: "2c66bc", state: machine}
+data.remove_data_from_this_device: {text: "从此设备移除数据", source: "fedd44", state: machine}
+data.other_devices_unchanged: {text: "其他设备不会改变", source: "dbd75e", state: machine}
+data.delete_profile: {text: "删除个人资料", source: "7035d2", state: machine}
+data.requires_confirmation: {text: "需要确认", source: "708c92", state: machine}
+data.copies_cannot_be_deleted: {text: "其他人已收到的副本无法删除。", source: "294b42", state: machine}
+data.your_data_and_rights: {text: "你的数据与权利", source: "3c197b", state: machine}
+data.encrypted_package: {text: "加密包", source: "8595a8", state: machine}
+data.notes_and_tasks: {text: "笔记与任务", source: "9426b1", state: machine}
+data.selected: {text: "已选择", source: "9a976f", state: machine}
+data.selected_not_downloaded: {text: ".input {$n :integer}\n.match $n\n* {{已选择 · {$n} 个未下载}}", source: "b98ad1", state: machine}
+data.create_package: {text: "创建包", source: "bd5625", state: machine}
+data.package_complete: {text: "包已完整", source: "2b8140", state: machine}
+data.verified_after_write: {text: "写入后已验证", source: "2953ba", state: machine}
+data.encrypted: {text: "已加密", source: "bde2fb", state: machine}
+data.package_not_created: {text: "未创建包", source: "d2e4b2", state: machine}
+data.content_missing: {text: "缺少内容", source: "fd1333", state: machine}
+data.one_file_is_only_description: {text: "某个文件只是说明，或写入被中断。不完整的包不会被当作已完成。", source: "5105e2", state: machine}
+data.download_missing: {text: "下载缺失内容", source: "b3cf9a", state: machine}
+data.export_without_it: {text: "导出不含该文件的内容", source: "ba06a0", state: machine}
+data.no_space: {text: "空间不足", source: "13d0e5", state: machine}
+data.change_not_saved: {text: "更改未保存", source: "f0be33", state: machine}
+data.last_action_not_written: {text: "上一步操作未保存。此前保存的内容完好。", source: "60fbeb", state: machine}
+data.downloaded_files: {text: "已下载的文件", source: "a9609f", state: machine}
+data.size_gb_decimal: {text: "{$size} GB", source: "e84db8", state: machine}
+data.remove_local_copies: {text: "移除本地副本", source: "0ff568", state: machine}
+data.restoring_view: {text: "正在恢复视图", source: "334f7c", state: machine}
+data.history_intact: {text: "历史记录完好", source: "c52946", state: machine}
+data.data_not_opened: {text: "数据未打开", source: "9566e3", state: machine}
+data.key_mismatch_or_damage: {text: "密钥不匹配或数据损坏", source: "1a33f3", state: machine}
+data.empty_storage_not_created: {text: "不会用空存储替换你的存储。文件未更改。", source: "2568b8", state: machine}
+data.restore_from_copy: {text: "从副本恢复", source: "06241a", state: machine}
+data.create_report: {text: "创建报告", source: "13565e", state: machine}
+data.relays_deliver_and_help_find_channels: {text: "中继负责传递并帮助查找频道", source: "c6c28f", state: machine}
+data.use_relays: {text: "使用中继", source: "2d6b43", state: machine}
+data.calls_always_via_relay: {text: "通话始终经由中继", source: "28675d", state: machine}
+data.other_party_cant_see_your_ip: {text: "对方看不到你的 IP", source: "36e4be", state: machine}
+data.heading_my_space: {text: "我的空间", source: "112574", state: machine}
+data.relay_mine_shared_selected: {text: "我的 · 与所选对象共享", source: "72cbf0", state: machine}
+data.relay_foreign_chats_notes: {text: "他人的 · 聊天与笔记", source: "0ff84f", state: machine}
+data.disabled: {text: "已关闭", source: "f4f447", state: machine}
+data.tor_routing: {text: "Tor 路由", source: "6f41e3", state: machine}
+data.for_profile_named: {text: "针对个人资料“{$name}”", source: "96f38a", state: machine}
+data.tor_for_my_network_actions: {text: "我的网络操作使用 Tor", source: "a690eb", state: machine}
+data.tor_switch_correlation_warning: {text: "切换可能会让你的前后操作被关联起来。不保证绝对匿名。", source: "ad9c91", state: machine}
+data.turn_on_tor: {text: "开启 Tor", source: "40c20e", state: machine}
+data.tor_enabled: {text: "Tor 已开启", source: "c08b9d", state: machine}
+data.tor_unavailable_data_waits: {text: "Tor 不可用。数据会等待，不会直接传输，也不会经过中继。", source: "aed11e", state: machine}
+data.messages_count: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 条消息}}", source: "0ba44b", state: machine}
+data.on_device_waiting_for_tor: {text: "在设备上 · 等待 Tor", source: "73f83c", state: machine}
+data.try_to_connect: {text: "尝试连接", source: "e8c51c", state: machine}
+data.not_applied_everywhere: {text: "未在所有设备上应用", source: "50e0c2", state: machine}
+data.profile_named: {text: "个人资料“{$name}”", source: "c412e8", state: machine}
+data.via_tor: {text: "通过 Tor", source: "93a300", state: machine}
+data.offline_still_direct: {text: "离线 · 仍为直连", source: "edf31c", state: machine}
+data.protection_not_applied_unsynced: {text: "保护不适用于尚未收到该设置的设备。", source: "e74a0e", state: machine}
+data.enabled_or_disabled: {text: "开启还是关闭", source: "af52b0", state: machine}
+data.devices_chose_differently: {text: "各设备的选择不同", source: "90c119", state: machine}
+data.until_you_choose_stricter: {text: "在你做出选择之前，适用更严格的选项：Tor。", source: "0eeb5b", state: machine}
+data.keep_tor: {text: "保留 Tor", source: "43202c", state: machine}
+data.turn_off_tor: {text: "关闭 Tor", source: "219bca", state: machine}
+data.only_via_tor: {text: "仅通过 Tor", source: "6932c3", state: machine}
+data.for_this_space: {text: "对此空间", source: "68ad89", state: machine}
+data.require_tor: {text: "要求使用 Tor", source: "ea74cb", state: machine}
+data.both_sides_must_use_it: {text: "双方都必须使用它", source: "c5694b", state: machine}
+data.members_without_tor_warning: {text: "未使用 Tor 的成员不会收到此空间的新数据。不保证绝对匿名。", source: "8e88ab", state: machine}
+data.enable_requirement: {text: "启用要求", source: "57e1ad", state: machine}
+data.diagnostics_report: {text: "诊断报告", source: "9969e9", state: machine}
+data.report_compiled_not_sent: {text: "已在设备上生成，尚未发送任何内容", source: "9e3cdc", state: machine}
+data.recipient: {text: "接收方", source: "903432", state: machine}
+data.determined_before_launch: {text: "在启动前确定", source: "85af70", state: machine}
+data.device: {text: "设备", source: "a5a74a", state: machine}
+data.event_log: {text: "事件日志", source: "572fd6", state: machine}
+data.entries_count_view: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 条记录 · 查看}}", source: "c73298", state: machine}
+data.hidden_fields_note: {text: "已隐藏：消息、密钥、资源名称、其他个人资料的标识符。", source: "d2ded2", state: machine}
+data.your_description: {text: "你的描述", source: "768dd8", state: machine}
+data.share_report: {text: "分享报告", source: "682df0", state: machine}
+data.save_report: {text: "保存报告", source: "d54bdd", state: machine}
+data.unknown_if_sent: {text: "不知道是否已发送", source: "2f7114", state: machine}
+data.report_stayed_on_device: {text: "报告留在了设备上", source: "30ad82", state: machine}
+data.report_transfer_unknown_no_resend: {text: "不确定报告是否已传送。我们不会自动重发。", source: "9b57eb", state: machine}
+data.share_again: {text: "再次分享", source: "99d55e", state: machine}
+data.my_relay_used_of_total: {text: "我的中继 · 已占用 {$size}/{$n} GB", source: "d8bd88", state: machine}
+data.enabled: {text: "已启用", source: "df174a", state: machine}
+data.who_uses: {text: "使用者", source: "54f8de", state: machine}
+data.selected_contacts_count: {text: ".input {$n :integer}\n.match $n\n* {{所选联系人 · {$n}}}", source: "92c0a7", state: machine}
+data.what_goes_through_relay: {text: "经由中继的内容", source: "6df06b", state: machine}
+data.chats_notes: {text: "聊天、笔记", source: "ad845a", state: machine}
+data.days_per_person_gb: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 天 · 每人 1 GB}}", source: "93fded", state: machine}
+data.users_and_quota: {text: "用户与容量", source: "6add01", state: machine}
+data.contacts_count_usage: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 位联系人 · 850 MB}}", source: "c8713a", state: machine}
+data.state: {text: "状态", source: "bae7d5", state: machine}
+data.foreign_relay_my_usage: {text: "他人的中继 · 我的用量：{$n} MB", source: "743043", state: machine}
+data.days_gb_owner_sets: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 天 · 1 GB · 由所有者设置}}", source: "6743e5", state: machine}
+data.only_me: {text: "仅我", source: "7631b1", state: machine}
+data.all_added_contacts: {text: "所有已添加的联系人", source: "bc7186", state: machine}
+data.used_size_of_total: {text: "已占用 {$size}/{$n} GB", source: "630983", state: machine}
+data.quota_per_person: {text: "每人容量", source: "074ae2", state: machine}
+data.size_gb_integer: {text: "{$n} GB", source: "37728a", state: machine}
+data.individual_limits: {text: "单独限额", source: "7300fd", state: machine}
+data.contact_with_quota: {text: "{$text} · {$n} GB", source: "c3e548", state: machine}
+data.quota: {text: "容量", source: "c6ecc2", state: machine}
+data.no_limit: {text: "不限制", source: "10850b", state: machine}
+data.individual_limit_used_mb: {text: "单独限额 · 已占用 {$n} MB", source: "c80bc7", state: machine}
+data.same_as_everyone: {text: "与所有人相同", source: "639692", state: machine}
+data.revoke_access: {text: "撤销访问权限", source: "094386", state: machine}
+data.used_size_of_full_total: {text: "已占用 {$n}/10 GB", source: "3d06fd", state: machine}
+data.storage_full_oldest_deleted: {text: "存储已满：中继上最早的数据会被删除。设备上的副本会保留。", source: "d59fb5", state: machine}
+data.change_limit: {text: "更改限额", source: "d1aa98", state: machine}
+data.direct_only_note: {text: "仅在此设备上直接连接。消息会等待直到双方都在线。空间的中继不会改变。", source: "01782c", state: machine}
+data.not_connected_yet: {text: "尚未连接", source: "d98c2e", state: machine}
+data.can_do: {text: "支持的功能", source: "54c686", state: machine}
+data.relay_capabilities: {text: "递送、频道搜索、通话", source: "61577b", state: machine}
+data.limits: {text: "限额", source: "61a0ae", state: machine}
+data.days_gb: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 天 · 1 GB}}", source: "38fbfd", state: machine}
+data.what_owner_sees: {text: "所有者能看到什么", source: "8561bc", state: machine}
+data.relay_sees_ip_time_size: {text: "IP、时间与用量。内容已加密", source: "fb4011", state: machine}
+data.connect_relay: {text: "连接中继", source: "da228c", state: machine}
+data.relay_status: {text: "中继状态", source: "9ce854", state: machine}
+data.synced_minutes_ago: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 分钟前已同步}}", source: "abe41f", state: machine}
+data.backup_relay: {text: "备用", source: "dd9699", state: machine}
+data.relay_unavailable: {text: "中继不可用", source: "24d4fb", state: machine}
+data.backup_working: {text: "备用中继正在工作", source: "baf588", state: machine}
+data.relay_unavailable_since_time: {text: "中继自 {$time} 起不可用。备用中继正在工作。", source: "63a9c5", state: machine}
+data.users: {text: "用户", source: "57f2b1", state: machine}
+data.usage_mb_of_gb_5: {text: "{$n} MB / 5 GB", source: "972da4", state: machine}
+data.usage_mb_of_gb_1: {text: "{$n} MB / 1 GB", source: "6f6681", state: machine}
+data.entries_count_no_content: {text: ".input {$n :integer}\n.match $n\n* {{{$n} 条记录 · 不含消息内容}}", source: "077949", state: machine}
+data.connection_restored: {text: "连接已恢复", source: "2f0c29", state: machine}
+data.log_time_network: {text: "{$time} · 网络", source: "84f877", state: machine}
+data.relay_no_response: {text: "中继未响应", source: "cc18fa", state: machine}
+data.log_time_attempt: {text: "{$time} · 第 {$n} 次尝试", source: "2c90ed", state: machine}
+data.sync_completed: {text: "同步已完成", source: "816239", state: machine}
+data.log_time_entries: {text: ".input {$n :integer}\n.match $n\n* {{{$time} · {$n} 条记录}}", source: "387e8e", state: machine}
+data.app_launched: {text: "应用已启动", source: "604516", state: machine}
+data.log_time_version: {text: "{$time} · 版本 1.0", source: "a464db", state: machine}
+data.new_entries: {text: "新记录", source: "7c684d", state: machine}
+data.identical_entries: {text: "相同", source: "2e4a19", state: machine}
+data.count_will_be_skipped: {text: "{$n} · 将被跳过", source: "84ae5e", state: machine}
+data.changed_entries: {text: "已更改", source: "cb5424", state: machine}
+data.heading_changed_entries: {text: "已更改的记录", source: "ab3133", state: machine}
+data.keep_both: {text: "保留两者", source: "60c801", state: machine}
+data.nothing_lost: {text: "不会丢失任何内容", source: "736899", state: machine}
+data.replace_existing: {text: "替换现有内容", source: "15a86f", state: machine}
+data.old_ones_remain_in_history: {text: "旧内容将保留在历史记录中", source: "3c439c", state: machine}
+data.keep_existing: {text: "保留现有内容", source: "5e8b2c", state: machine}
+data.changed_from_package_not_added: {text: "包中已更改的记录不会添加", source: "188624", state: machine}
+data.import: {text: "导入", source: "d6fbc9", state: machine}
+file.documents: {text: "文档", source: "687c82", state: machine}
+file.media: {text: "媒体", source: "0c77ae", state: machine}
+file.archives: {text: "压缩包", source: "a50710", state: machine}
+file.size_on_device_version: {text: "{$size} MB · 在本设备上 · v{$n}", source: "8f2fdf", state: machine}
+file.size_on_device: {text: "{$size} MB · 在本设备上", source: "4fd66b", state: machine}
+file.size_kb_on_device: {text: "{$n} KB · 在本设备上", source: "31e243", state: machine}
+file.size_not_downloaded: {text: "{$n} MB · 未下载", source: "27b79d", state: machine}
+file.conflict_two_versions: {text: "冲突 · 两个版本", source: "d0846e", state: machine}
+file.not_downloaded_no_space: {text: "未下载 · 空间不足", source: "98ae5a", state: machine}
+file.grid: {text: "网格", source: "701c48", state: machine}
+file.images: {text: "图片", source: "09e871", state: machine}
+file.by_modified_date: {text: "按修改日期", source: "bf9596", state: machine}
+file.by_name: {text: "按名称", source: "22bd89", state: machine}
+file.by_size: {text: "按大小", source: "51e24b", state: machine}
+file.download_file: {text: "下载文件", source: "774025", state: machine}
+file.file_team_named: {text: "文件 · 团队“{$name}”", source: "1d1f05", state: machine}
+file.size_synced: {text: "{$size} MB · 已同步", source: "0fcfea", state: machine}
+file.open: {text: "打开", source: "cf9b77", state: machine}
+file.heading_versions: {text: "版本", source: "9e8e5a", state: machine}
+file.version_current: {text: "v{$n} · 当前", source: "758500", state: machine}
+file.author_today: {text: "{$text} · 今天", source: "296312", state: machine}
+file.version_short: {text: "v{$n}", source: "1e4594", state: machine}
+file.author_yesterday: {text: "{$text} · 昨天", source: "e83bec", state: machine}
+file.heading_used_in: {text: "使用位置", source: "9f39e2", state: machine}
+file.chat_named: {text: "聊天“{$name}”", source: "c26852", state: machine}
+file.access: {text: "访问权限", source: "2f81a2", state: machine}
+file.you_and_others: {text: ".input {$n :integer}\n.match $n\n* {{你和其他 {$n} 人}}", source: "e31900", state: machine}
+file.remove_link: {text: "移除链接", source: "8d48d1", state: machine}
+file.file_conflict: {text: "文件 · 冲突", source: "7f56d9", state: machine}
+file.changes_differ_view_both: {text: "更改内容不同。请查看两个版本。", source: "2d542a", state: machine}
+file.current: {text: "当前", source: "4fc0e2", state: machine}
+file.author_today_time: {text: "{$text} · 今天 {$time}", source: "448e6d", state: machine}
+file.accept_current: {text: "采用当前版本", source: "70e55e", state: machine}
+file.review: {text: "查看", source: "69bd4e", state: machine}
+file.mine: {text: "我的", source: "d42af7", state: machine}
+file.you_today_time_offline: {text: "你 · 今天 {$time}，离线", source: "efc1be", state: machine}
+file.save_mine_as_revision: {text: "将我的版本保存为修订版", source: "613bab", state: machine}
+file.view_mine: {text: "查看我的", source: "a197ea", state: machine}
+file.both_variants_remain_in_history: {text: "两个版本都会保留在历史记录中。", source: "3e5446", state: machine}
+file.create_separate_copy: {text: "创建单独的副本", source: "9410c3", state: machine}
+file.downloading_title: {text: "下载", source: "a479c9", state: machine}
+file.connection_lost_at_percent: {text: "连接在 {$n}% 时中断", source: "c77f68", state: machine}
+file.verified_parts_saved_resume: {text: "已验证的部分已保存，将从那里继续。", source: "2de838", state: machine}
+file.large_file: {text: "大文件", source: "bc5df1", state: machine}
+file.not_downloaded: {text: "未下载", source: "5fe04f", state: machine}
+file.on_device_only_description: {text: "设备上只有说明", source: "4b4edf", state: machine}
+file.download: {text: "下载", source: "a479c9", state: machine}
+file.not_enough_space_on_device: {text: "设备空间不足", source: "f0feb0", state: machine}
+file.shared_file_other_copies_unchanged: {text: "共享文件和其他副本未更改。", source: "c5f60d", state: machine}
+file.resource_no_longer_opens: {text: "该资源无法再打开", source: "b900a1", state: machine}
+file.unavailable: {text: "不可用", source: "2c9c1f", state: machine}
+file.rights_changed_or_deleted_hidden: {text: "权限已更改或记录已删除。我们不显示名称和内容。", source: "f5f20b", state: machine}
+file.back_to_list: {text: "返回列表", source: "747f5b", state: machine}
+file.version_number: {text: "版本 {$n}", source: "e2668d", state: machine}
+file.file_author_yesterday: {text: "{$file} · {$text} · 昨天", source: "8d0ecc", state: machine}
+file.restore_creates_new_version: {text: "恢复会创建一个新版本。当前版本将保留在历史记录中。", source: "c5072f", state: machine}
+file.restore_this_version: {text: "恢复此版本", source: "86a899", state: machine}
+file.download_copy: {text: "下载副本", source: "f779a1", state: machine}
+file.size_mb: {text: "{$size} MB", source: "ecdeec", state: machine}
+file.file_states: {text: "文件状态", source: "a853a4", state: machine}
+file.tap_to_download: {text: "轻点 — 下载", source: "4527fa", state: machine}
+file.downloading_state: {text: "正在下载", source: "9b4592", state: machine}
+file.can_cancel: {text: "可取消", source: "c535be", state: machine}
+file.opens_offline: {text: "可离线打开", source: "0cd9a1", state: machine}
+file.waiting_for_wifi: {text: "等待 Wi-Fi", source: "819ba5", state: machine}
+file.can_send_now: {text: "现在可以发送", source: "47fad8", state: machine}
+file.not_enough_space: {text: "空间不足", source: "4785c5", state: machine}
+file.free_up_space: {text: "释放空间", source: "14d6c5", state: machine}
+file.no_access_or_deleted: {text: "无访问权限或已删除", source: "410ddf", state: machine}
+file.project_file_read_only: {text: "项目文件 · 只读", source: "45f28e", state: machine}
+file.file_author_today: {text: "{$file} · {$text} · 今天", source: "efbaca", state: machine}
+file.recipient: {text: "接收方", source: "903432", state: machine}
+file.name_existing_vida_profile: {text: "{$text} · 现有 VIDA 个人资料", source: "94d9fb", state: machine}
+file.scope: {text: "范围", source: "4651a3", state: machine}
+file.only_file_named: {text: "仅文件“{$file}”", source: "937a35", state: machine}
+file.viewer_read: {text: "查看者：只读", source: "37633a", state: machine}
+file.grant_access: {text: "授予访问权限", source: "6c7847", state: machine}
+file.share_file: {text: "分享文件", source: "e1822d", state: machine}
+file.folders_files: {text: "文件夹：文件", source: "41d11c", state: machine}
+file.my_version: {text: "我的版本", source: "5096e5", state: machine}
+file.file_you_time: {text: "{$file} · 你 · {$time}", source: "2f9b62", state: machine}

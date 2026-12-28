@@ -1003,3 +1003,298 @@ chn.search_result_today: {text: "{$text} · hoy, {$time}", source: "448e6d", sta
 chn.search_result_yesterday: {text: "{$text} · ayer, {$time}", source: "632368", state: machine}
 chn.your_public_channel: {text: "Canal público · tu canal", source: "b12830", state: machine}
 chn.named_your_channel: {text: "Anuncios «{$name}» · tu canal", source: "296008", state: machine}
+dev.open_on_new_device: {text: "Abre esto en el dispositivo nuevo", source: "7df5c8", state: machine}
+dev.one_time_valid_for: {text: "De un solo uso · válida por {$time}", source: "847db2", state: machine}
+dev.dont_share_invite: {text: "No envíes la invitación a otras personas: con ella se vincula un dispositivo a tu perfil.", source: "ea2dd1", state: machine}
+dev.enter_code: {text: "Ingresar código", source: "ab45ae", state: machine}
+dev.save_invite_file: {text: "Guardar archivo de invitación", source: "542187", state: machine}
+dev.copy_invite: {text: "Copiar invitación", source: "18960e", state: machine}
+dev.link_device: {text: "Vincular dispositivo", source: "1ca532", state: machine}
+dev.qr_profile_link_path: {text: "QR: Perfil → Vincular dispositivo", source: "94b6af", state: machine}
+dev.open_invite_file: {text: "Abrir archivo de invitación", source: "b10623", state: machine}
+dev.paste_invite_text: {text: "Pegar texto de la invitación", source: "f9b5c1", state: machine}
+dev.only_own_invite: {text: "Solo una invitación que creaste tú.", source: "9e2941", state: machine}
+dev.invite_text: {text: "Texto de la invitación", source: "4cb182", state: machine}
+dev.invitation: {text: "Invitación", source: "6306ef", state: machine}
+dev.link: {text: "Vincular", source: "d05170", state: machine}
+dev.your_code: {text: "Tu código", source: "9d6e1c", state: machine}
+dev.enter_code_on_trusted: {text: "Ingrésalo en un dispositivo de confianza", source: "25ba46", state: machine}
+dev.waiting_confirmation: {text: "Esperando confirmación…", source: "ce4362", state: machine}
+dev.dont_share_code: {text: "No le digas ni envíes este código a nadie.", source: "fb3f71", state: machine}
+dev.add_device_question: {text: "¿Añadir dispositivo?", source: "d8ba16", state: machine}
+dev.invite_opened_just_now_personal: {text: "Abrió la invitación hace un momento · Personal, «{$name}»", source: "326af7", state: machine}
+dev.code_from_new_device: {text: "Código del dispositivo nuevo", source: "08dfe7", state: machine}
+dev.n_digits: {text: ".input {$n :integer}\n.match $n\none {{{$n} dígito}}\nmany {{{$n} dígitos}}\n* {{{$n} dígitos}}", source: "0d3a51", state: machine}
+dev.device_in_your_hands: {text: "¿Tienes el dispositivo en tus manos? Si te enviaron la invitación o el código, rechaza.", source: "b600bf", state: machine}
+dev.add_device: {text: "Añadir dispositivo", source: "2d2367", state: machine}
+dev.code_not_valid: {text: "El código no coincide", source: "c7439f", state: machine}
+dev.invite_forwarded_personal: {text: "Invitación reenviada · Personal, «{$name}»", source: "73ae1a", state: machine}
+dev.if_asked_to_share_decline: {text: "Si alguien te pide enviar una invitación o ingresar el código de otra persona, rechaza. Así se roba el acceso.", source: "560dad", state: machine}
+dev.waiting_connection: {text: "Esperando conexión", source: "44fabe", state: machine}
+dev.devices_not_seeing_each_other: {text: "Los dispositivos aún no se ven entre sí", source: "36c1be", state: machine}
+dev.invite_valid_five_minutes: {text: "La invitación es válida por 5 minutos.", source: "ae4c8b", state: machine}
+dev.try_now: {text: "Probar ahora", source: "ae09ba", state: machine}
+dev.device_added: {text: "Dispositivo añadido", source: "0aa8de", state: machine}
+dev.notification_on_all_devices: {text: "Notificación en todos los dispositivos", source: "ac2844", state: machine}
+dev.just_now_personal: {text: "Hace un momento · Personal, «{$name}»", source: "2a2178", state: machine}
+dev.did_you_add_device: {text: "¿Tú añadiste este dispositivo?", source: "cb58d2", state: machine}
+dev.yes_its_me: {text: "Sí, soy yo", source: "437886", state: machine}
+dev.no_revoke: {text: "No, revocar", source: "79067f", state: machine}
+dev.linked: {text: "Vinculado", source: "a089f6", state: machine}
+dev.device_added_to_profile: {text: "Dispositivo añadido a tu perfil", source: "4ae260", state: machine}
+dev.access: {text: "Acceso", source: "2f81a2", state: machine}
+dev.personal_named: {text: "Personal, «{$name}»", source: "6988c8", state: machine}
+dev.data_after_sync: {text: "Los datos aparecerán después de sincronizar con un dispositivo de confianza.", source: "1dd16e", state: machine}
+dev.open_space: {text: "Abrir espacio", source: "3cd954", state: machine}
+dev.access_not_granted: {text: "Acceso no concedido", source: "eb15f0", state: machine}
+dev.code_mismatch_or_expired: {text: "El código no coincidió o pasaron 5 minutos", source: "b1bbd4", state: machine}
+dev.invite_cancelled_new_device_nothing: {text: "La invitación se canceló. El dispositivo nuevo no recibió nada.", source: "735d29", state: machine}
+dev.create_new_invite: {text: "Crear nueva invitación", source: "afb523", state: machine}
+dev.not_linked: {text: "No vinculado", source: "0196fd", state: machine}
+dev.code_mismatch_invite_unusable: {text: "El código no coincidió, la invitación ya se usó, venció o fue rechazada.", source: "11271f", state: machine}
+dev.open_another_invite: {text: "Abrir otra invitación", source: "87197c", state: machine}
+dev.revoke_named_device_question: {text: "¿Revocar «{$name}»?", source: "d2e45e", state: machine}
+dev.profile_or_keys_lost: {text: "Se perdieron el perfil o las claves", source: "56a513", state: machine}
+dev.device_will_get_no_new_data: {text: "El dispositivo no recibirá datos nuevos. No se garantiza borrar lo que ya tiene sin conexión.", source: "b432b6", state: machine}
+dev.last_seen_yesterday: {text: "Última vez ayer", source: "f8bd64", state: machine}
+dev.erase_data_next_connection: {text: "Borrar datos en la próxima conexión", source: "eba45c", state: machine}
+dev.no_guarantee_device_may_not_connect: {text: "Sin garantía: es posible que el dispositivo no se conecte", source: "1203ef", state: machine}
+dev.revoke_access: {text: "Revocar acceso", source: "094386", state: machine}
+dev.no_camera_cant_scan_qr: {text: "Sin cámara no se puede escanear un código QR.", source: "d83098", state: machine}
+dev.open_image_or_file: {text: "Abrir imagen o archivo", source: "385381", state: machine}
+dev.paste_text: {text: "Pegar texto", source: "e6f861", state: machine}
+dev.revoke_all_other_devices_question: {text: "¿Revocar todos los demás dispositivos?", source: "7a5711", state: machine}
+dev.only_this_device_remains: {text: "Solo quedará este dispositivo. Los demás no recibirán datos nuevos; no se garantiza borrar lo que ya está guardado en ellos.", source: "ca443a", state: machine}
+dev.revoke_all: {text: "Revocar todos", source: "04dca2", state: machine}
+data.portable_export: {text: "Exportación portátil", source: "1b8f68", state: machine}
+data.personal_space_contents: {text: "Notas, tareas, archivos del espacio personal", source: "3a0d08", state: machine}
+data.import_package: {text: "Importar paquete", source: "75bf87", state: machine}
+data.from_vida_file: {text: "Desde un archivo .vida", source: "2c66bc", state: machine}
+data.remove_data_from_this_device: {text: "Quitar datos de este dispositivo", source: "fedd44", state: machine}
+data.other_devices_unchanged: {text: "Los otros dispositivos no cambiarán", source: "dbd75e", state: machine}
+data.delete_profile: {text: "Eliminar perfil", source: "7035d2", state: machine}
+data.requires_confirmation: {text: "Requiere confirmación", source: "708c92", state: machine}
+data.copies_cannot_be_deleted: {text: "Las copias que otras personas ya recibieron no se pueden eliminar.", source: "294b42", state: machine}
+data.your_data_and_rights: {text: "Tus datos y derechos", source: "3c197b", state: machine}
+data.encrypted_package: {text: "Paquete cifrado", source: "8595a8", state: machine}
+data.notes_and_tasks: {text: "Notas y tareas", source: "9426b1", state: machine}
+data.selected: {text: "Seleccionado", source: "9a976f", state: machine}
+data.selected_not_downloaded: {text: ".input {$n :integer}\n.match $n\none {{Seleccionado · {$n} sin descargar}}\nmany {{Seleccionado · {$n} sin descargar}}\n* {{Seleccionado · {$n} sin descargar}}", source: "b98ad1", state: machine}
+data.create_package: {text: "Crear paquete", source: "bd5625", state: machine}
+data.package_complete: {text: "Paquete completo", source: "2b8140", state: machine}
+data.verified_after_write: {text: "Verificado después de escribir", source: "2953ba", state: machine}
+data.encrypted: {text: "Cifrado", source: "bde2fb", state: machine}
+data.package_not_created: {text: "Paquete no creado", source: "d2e4b2", state: machine}
+data.content_missing: {text: "Falta contenido", source: "fd1333", state: machine}
+data.one_file_is_only_description: {text: "Un archivo es solo una descripción o se interrumpió la escritura. Un paquete incompleto no se presenta como terminado.", source: "5105e2", state: machine}
+data.download_missing: {text: "Descargar lo que falta", source: "b3cf9a", state: machine}
+data.export_without_it: {text: "Exportar sin ese archivo", source: "ba06a0", state: machine}
+data.no_space: {text: "Sin espacio", source: "13d0e5", state: machine}
+data.change_not_saved: {text: "Cambio no guardado", source: "f0be33", state: machine}
+data.last_action_not_written: {text: "La última acción no se guardó. Lo guardado anteriormente está intacto.", source: "60fbeb", state: machine}
+data.downloaded_files: {text: "Archivos descargados", source: "a9609f", state: machine}
+data.size_gb_decimal: {text: "{$size} GB", source: "e84db8", state: machine}
+data.remove_local_copies: {text: "Quitar copias locales", source: "0ff568", state: machine}
+data.restoring_view: {text: "Restaurando la vista", source: "334f7c", state: machine}
+data.history_intact: {text: "Historial intacto", source: "c52946", state: machine}
+data.data_not_opened: {text: "Datos no abiertos", source: "9566e3", state: machine}
+data.key_mismatch_or_damage: {text: "La clave no coincide o hay daños", source: "1a33f3", state: machine}
+data.empty_storage_not_created: {text: "No se crea un almacenamiento vacío en lugar del tuyo. Los archivos no se modificaron.", source: "2568b8", state: machine}
+data.restore_from_copy: {text: "Restaurar desde copia", source: "06241a", state: machine}
+data.create_report: {text: "Crear informe", source: "13565e", state: machine}
+data.relays_deliver_and_help_find_channels: {text: "Los relés entregan y ayudan a encontrar canales", source: "c6c28f", state: machine}
+data.use_relays: {text: "Usar relés", source: "2d6b43", state: machine}
+data.calls_always_via_relay: {text: "Llamadas siempre a través del relé", source: "28675d", state: machine}
+data.other_party_cant_see_your_ip: {text: "La otra persona no ve tu IP", source: "36e4be", state: machine}
+data.heading_my_space: {text: "MI ESPACIO", source: "112574", state: machine}
+data.relay_mine_shared_selected: {text: "Mío · compartido con seleccionados", source: "72cbf0", state: machine}
+data.relay_foreign_chats_notes: {text: "Ajeno · chats y notas", source: "0ff84f", state: machine}
+data.disabled: {text: "Desactivado", source: "f4f447", state: machine}
+data.tor_routing: {text: "Enrutamiento por Tor", source: "6f41e3", state: machine}
+data.for_profile_named: {text: "Para el perfil «{$name}»", source: "96f38a", state: machine}
+data.tor_for_my_network_actions: {text: "Tor para mis acciones de red", source: "a690eb", state: machine}
+data.tor_switch_correlation_warning: {text: "El cambio puede permitir relacionar tus acciones antes y después. No se garantiza el anonimato absoluto.", source: "ad9c91", state: machine}
+data.turn_on_tor: {text: "Activar Tor", source: "40c20e", state: machine}
+data.tor_enabled: {text: "Tor activado", source: "c08b9d", state: machine}
+data.tor_unavailable_data_waits: {text: "Tor no está disponible. Los datos esperan y no saldrán directo ni por relé.", source: "aed11e", state: machine}
+data.messages_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} mensaje}}\nmany {{{$n} mensajes}}\n* {{{$n} mensajes}}", source: "0ba44b", state: machine}
+data.on_device_waiting_for_tor: {text: "En el dispositivo · esperando Tor", source: "73f83c", state: machine}
+data.try_to_connect: {text: "Intentar conectarse", source: "e8c51c", state: machine}
+data.not_applied_everywhere: {text: "No aplicado en todas partes", source: "50e0c2", state: machine}
+data.profile_named: {text: "Perfil «{$name}»", source: "c412e8", state: machine}
+data.via_tor: {text: "Mediante Tor", source: "93a300", state: machine}
+data.offline_still_direct: {text: "Sin conexión · aún directo", source: "edf31c", state: machine}
+data.protection_not_applied_unsynced: {text: "La protección no se aplica a un dispositivo que aún no recibió la configuración.", source: "e74a0e", state: machine}
+data.enabled_or_disabled: {text: "Activado o desactivado", source: "af52b0", state: machine}
+data.devices_chose_differently: {text: "Los dispositivos eligieron de forma distinta", source: "90c119", state: machine}
+data.until_you_choose_stricter: {text: "Hasta que elijas, se aplica la opción más estricta: Tor.", source: "0eeb5b", state: machine}
+data.keep_tor: {text: "Mantener Tor", source: "43202c", state: machine}
+data.turn_off_tor: {text: "Desactivar Tor", source: "219bca", state: machine}
+data.only_via_tor: {text: "Solo mediante Tor", source: "6932c3", state: machine}
+data.for_this_space: {text: "Para este espacio", source: "68ad89", state: machine}
+data.require_tor: {text: "Exigir Tor", source: "ea74cb", state: machine}
+data.both_sides_must_use_it: {text: "Ambas partes deben usarlo", source: "c5694b", state: machine}
+data.members_without_tor_warning: {text: "Los miembros sin Tor no recibirán datos nuevos de este espacio. No se garantiza el anonimato absoluto.", source: "8e88ab", state: machine}
+data.enable_requirement: {text: "Activar requisito", source: "57e1ad", state: machine}
+data.diagnostics_report: {text: "Informe de diagnóstico", source: "9969e9", state: machine}
+data.report_compiled_not_sent: {text: "Compilado en el dispositivo, aún no se envió nada", source: "9e3cdc", state: machine}
+data.recipient: {text: "Destinatario", source: "903432", state: machine}
+data.determined_before_launch: {text: "Se determinará antes del inicio", source: "85af70", state: machine}
+data.device: {text: "Dispositivo", source: "a5a74a", state: machine}
+data.event_log: {text: "Registro de eventos", source: "572fd6", state: machine}
+data.entries_count_view: {text: ".input {$n :integer}\n.match $n\none {{{$n} registro · ver}}\nmany {{{$n} registros · ver}}\n* {{{$n} registros · ver}}", source: "c73298", state: machine}
+data.hidden_fields_note: {text: "Oculto: mensajes, claves, nombres de recursos, identificadores de otros perfiles.", source: "d2ded2", state: machine}
+data.your_description: {text: "Tu descripción", source: "768dd8", state: machine}
+data.share_report: {text: "Compartir informe", source: "682df0", state: machine}
+data.save_report: {text: "Guardar informe", source: "d54bdd", state: machine}
+data.unknown_if_sent: {text: "Se desconoce si se envió", source: "2f7114", state: machine}
+data.report_stayed_on_device: {text: "El informe permaneció en el dispositivo", source: "30ad82", state: machine}
+data.report_transfer_unknown_no_resend: {text: "Se desconoce si el informe se transfirió. No lo reenviamos automáticamente.", source: "9b57eb", state: machine}
+data.share_again: {text: "Compartir de nuevo", source: "99d55e", state: machine}
+data.my_relay_used_of_total: {text: "Mi relé · {$size} de {$n} GB ocupados", source: "d8bd88", state: machine}
+data.enabled: {text: "Activado", source: "df174a", state: machine}
+data.who_uses: {text: "Quién lo usa", source: "54f8de", state: machine}
+data.selected_contacts_count: {text: ".input {$n :integer}\n.match $n\none {{Contacto seleccionado · {$n}}}\nmany {{Contactos seleccionados · {$n}}}\n* {{Contactos seleccionados · {$n}}}", source: "92c0a7", state: machine}
+data.what_goes_through_relay: {text: "Qué pasa por el relé", source: "6df06b", state: machine}
+data.chats_notes: {text: "Chats, notas", source: "ad845a", state: machine}
+data.days_per_person_gb: {text: ".input {$n :integer}\n.match $n\none {{{$n} día · 1 GB por persona}}\nmany {{{$n} días · 1 GB por persona}}\n* {{{$n} días · 1 GB por persona}}", source: "93fded", state: machine}
+data.users_and_quota: {text: "Usuarios y cuota", source: "6add01", state: machine}
+data.contacts_count_usage: {text: ".input {$n :integer}\n.match $n\none {{{$n} contacto · 850 MB}}\nmany {{{$n} contactos · 850 MB}}\n* {{{$n} contactos · 850 MB}}", source: "c8713a", state: machine}
+data.state: {text: "Estado", source: "bae7d5", state: machine}
+data.foreign_relay_my_usage: {text: "Relé ajeno · mi uso: {$n} MB", source: "743043", state: machine}
+data.days_gb_owner_sets: {text: ".input {$n :integer}\n.match $n\none {{{$n} día · 1 GB · lo define la parte propietaria}}\nmany {{{$n} días · 1 GB · lo define la parte propietaria}}\n* {{{$n} días · 1 GB · lo define la parte propietaria}}", source: "6743e5", state: machine}
+data.only_me: {text: "Solo yo", source: "7631b1", state: machine}
+data.all_added_contacts: {text: "Todos los contactos añadidos", source: "bc7186", state: machine}
+data.used_size_of_total: {text: "{$size} de {$n} GB ocupados", source: "630983", state: machine}
+data.quota_per_person: {text: "Cuota por persona", source: "074ae2", state: machine}
+data.size_gb_integer: {text: "{$n} GB", source: "37728a", state: machine}
+data.individual_limits: {text: "Límites individuales", source: "7300fd", state: machine}
+data.contact_with_quota: {text: "{$text} · {$n} GB", source: "c3e548", state: machine}
+data.quota: {text: "Cuota", source: "c6ecc2", state: machine}
+data.no_limit: {text: "Sin límite", source: "10850b", state: machine}
+data.individual_limit_used_mb: {text: "Límite individual · {$n} MB ocupados", source: "c80bc7", state: machine}
+data.same_as_everyone: {text: "Como para todos", source: "639692", state: machine}
+data.revoke_access: {text: "Revocar acceso", source: "094386", state: machine}
+data.used_size_of_full_total: {text: "{$n} de 10 GB ocupados", source: "3d06fd", state: machine}
+data.storage_full_oldest_deleted: {text: "El almacenamiento está lleno: se eliminan los datos más antiguos del relé. Las copias en los dispositivos permanecen.", source: "d59fb5", state: machine}
+data.change_limit: {text: "Cambiar límite", source: "d1aa98", state: machine}
+data.direct_only_note: {text: "Solo conexión directa en este dispositivo. Los mensajes esperan hasta que ambas partes estén en línea. Los relés del espacio no cambian.", source: "01782c", state: machine}
+data.not_connected_yet: {text: "Aún no conectado", source: "d98c2e", state: machine}
+data.can_do: {text: "Puede hacer", source: "54c686", state: machine}
+data.relay_capabilities: {text: "Entrega, búsqueda de canales, llamadas", source: "61577b", state: machine}
+data.limits: {text: "Límites", source: "61a0ae", state: machine}
+data.days_gb: {text: ".input {$n :integer}\n.match $n\none {{{$n} día · 1 GB}}\nmany {{{$n} días · 1 GB}}\n* {{{$n} días · 1 GB}}", source: "38fbfd", state: machine}
+data.what_owner_sees: {text: "Qué ve la parte propietaria", source: "8561bc", state: machine}
+data.relay_sees_ip_time_size: {text: "IP, hora y volumen. El contenido está cifrado", source: "fb4011", state: machine}
+data.connect_relay: {text: "Conectar relé", source: "da228c", state: machine}
+data.relay_status: {text: "Estado del relé", source: "9ce854", state: machine}
+data.synced_minutes_ago: {text: ".input {$n :integer}\n.match $n\none {{Sincronizado hace {$n} min}}\nmany {{Sincronizado hace {$n} min}}\n* {{Sincronizado hace {$n} min}}", source: "abe41f", state: machine}
+data.backup_relay: {text: "Respaldo", source: "dd9699", state: machine}
+data.relay_unavailable: {text: "Relé no disponible", source: "24d4fb", state: machine}
+data.backup_working: {text: "El respaldo funciona", source: "baf588", state: machine}
+data.relay_unavailable_since_time: {text: "Relé no disponible desde las {$time}. El respaldo funciona.", source: "63a9c5", state: machine}
+data.users: {text: "Usuarios", source: "57f2b1", state: machine}
+data.usage_mb_of_gb_5: {text: "{$n} MB de 5 GB", source: "972da4", state: machine}
+data.usage_mb_of_gb_1: {text: "{$n} MB de 1 GB", source: "6f6681", state: machine}
+data.entries_count_no_content: {text: ".input {$n :integer}\n.match $n\none {{{$n} registro · sin contenido de mensajes}}\nmany {{{$n} registros · sin contenido de mensajes}}\n* {{{$n} registros · sin contenido de mensajes}}", source: "077949", state: machine}
+data.connection_restored: {text: "Conexión restablecida", source: "2f0c29", state: machine}
+data.log_time_network: {text: "{$time} · red", source: "84f877", state: machine}
+data.relay_no_response: {text: "El relé no respondió", source: "cc18fa", state: machine}
+data.log_time_attempt: {text: "{$time} · intento {$n}", source: "2c90ed", state: machine}
+data.sync_completed: {text: "Sincronización completada", source: "816239", state: machine}
+data.log_time_entries: {text: ".input {$n :integer}\n.match $n\none {{{$time} · {$n} registro}}\nmany {{{$time} · {$n} registros}}\n* {{{$time} · {$n} registros}}", source: "387e8e", state: machine}
+data.app_launched: {text: "Aplicación iniciada", source: "604516", state: machine}
+data.log_time_version: {text: "{$time} · versión 1.0", source: "a464db", state: machine}
+data.new_entries: {text: "Registros nuevos", source: "7c684d", state: machine}
+data.identical_entries: {text: "Idénticos", source: "2e4a19", state: machine}
+data.count_will_be_skipped: {text: "{$n} · se omitirán", source: "84ae5e", state: machine}
+data.changed_entries: {text: "Modificados", source: "cb5424", state: machine}
+data.heading_changed_entries: {text: "REGISTROS MODIFICADOS", source: "ab3133", state: machine}
+data.keep_both: {text: "Conservar ambos", source: "60c801", state: machine}
+data.nothing_lost: {text: "No se pierde nada", source: "736899", state: machine}
+data.replace_existing: {text: "Reemplazar existentes", source: "15a86f", state: machine}
+data.old_ones_remain_in_history: {text: "Los antiguos permanecerán en el historial", source: "3c439c", state: machine}
+data.keep_existing: {text: "Conservar existentes", source: "5e8b2c", state: machine}
+data.changed_from_package_not_added: {text: "Los registros modificados del paquete no se añaden", source: "188624", state: machine}
+data.import: {text: "Importar", source: "d6fbc9", state: machine}
+file.documents: {text: "Documentos", source: "687c82", state: machine}
+file.media: {text: "Multimedia", source: "0c77ae", state: machine}
+file.archives: {text: "Archivos comprimidos", source: "a50710", state: machine}
+file.size_on_device_version: {text: "{$size} MB · en el dispositivo · v{$n}", source: "8f2fdf", state: machine}
+file.size_on_device: {text: "{$size} MB · en el dispositivo", source: "4fd66b", state: machine}
+file.size_kb_on_device: {text: "{$n} KB · en el dispositivo", source: "31e243", state: machine}
+file.size_not_downloaded: {text: "{$n} MB · sin descargar", source: "27b79d", state: machine}
+file.conflict_two_versions: {text: "Conflicto · dos versiones", source: "d0846e", state: machine}
+file.not_downloaded_no_space: {text: "Sin descargar · falta espacio", source: "98ae5a", state: machine}
+file.grid: {text: "Cuadrícula", source: "701c48", state: machine}
+file.images: {text: "Imágenes", source: "09e871", state: machine}
+file.by_modified_date: {text: "Por fecha de modificación", source: "bf9596", state: machine}
+file.by_name: {text: "Por nombre", source: "22bd89", state: machine}
+file.by_size: {text: "Por tamaño", source: "51e24b", state: machine}
+file.download_file: {text: "Descargar archivo", source: "774025", state: machine}
+file.file_team_named: {text: "Archivo · Equipo «{$name}»", source: "1d1f05", state: machine}
+file.size_synced: {text: "{$size} MB · sincronizado", source: "0fcfea", state: machine}
+file.open: {text: "Abrir", source: "cf9b77", state: machine}
+file.heading_versions: {text: "VERSIONES", source: "9e8e5a", state: machine}
+file.version_current: {text: "v{$n} · actual", source: "758500", state: machine}
+file.author_today: {text: "{$text} · hoy", source: "296312", state: machine}
+file.version_short: {text: "v{$n}", source: "1e4594", state: machine}
+file.author_yesterday: {text: "{$text} · ayer", source: "e83bec", state: machine}
+file.heading_used_in: {text: "USADO EN", source: "9f39e2", state: machine}
+file.chat_named: {text: "Chat «{$name}»", source: "c26852", state: machine}
+file.access: {text: "Acceso", source: "2f81a2", state: machine}
+file.you_and_others: {text: ".input {$n :integer}\n.match $n\none {{Tú y {$n} más}}\nmany {{Tú y {$n} más}}\n* {{Tú y {$n} más}}", source: "e31900", state: machine}
+file.remove_link: {text: "Quitar enlace", source: "8d48d1", state: machine}
+file.file_conflict: {text: "Archivo · conflicto", source: "7f56d9", state: machine}
+file.changes_differ_view_both: {text: "Los cambios difieren. Revisa ambas variantes.", source: "2d542a", state: machine}
+file.current: {text: "Actual", source: "4fc0e2", state: machine}
+file.author_today_time: {text: "{$text} · hoy, {$time}", source: "448e6d", state: machine}
+file.accept_current: {text: "Aceptar lo actual", source: "70e55e", state: machine}
+file.review: {text: "Ver", source: "69bd4e", state: machine}
+file.mine: {text: "Mía", source: "d42af7", state: machine}
+file.you_today_time_offline: {text: "Tú · hoy, {$time}, sin conexión", source: "efc1be", state: machine}
+file.save_mine_as_revision: {text: "Guardar la mía como revisión", source: "613bab", state: machine}
+file.view_mine: {text: "Ver la mía", source: "a197ea", state: machine}
+file.both_variants_remain_in_history: {text: "Ambas variantes permanecerán en el historial.", source: "3e5446", state: machine}
+file.create_separate_copy: {text: "Crear una copia separada", source: "9410c3", state: machine}
+file.downloading_title: {text: "Descarga", source: "a479c9", state: machine}
+file.connection_lost_at_percent: {text: "La conexión se perdió al {$n}%", source: "c77f68", state: machine}
+file.verified_parts_saved_resume: {text: "Las partes verificadas se guardaron; continuaremos desde ellas.", source: "2de838", state: machine}
+file.large_file: {text: "Archivo grande", source: "bc5df1", state: machine}
+file.not_downloaded: {text: "Sin descargar", source: "5fe04f", state: machine}
+file.on_device_only_description: {text: "En el dispositivo solo está la descripción", source: "4b4edf", state: machine}
+file.download: {text: "Descargar", source: "a479c9", state: machine}
+file.not_enough_space_on_device: {text: "No hay suficiente espacio en el dispositivo", source: "f0feb0", state: machine}
+file.shared_file_other_copies_unchanged: {text: "El archivo compartido y las otras copias no cambiaron.", source: "c5f60d", state: machine}
+file.resource_no_longer_opens: {text: "El recurso ya no se abre", source: "b900a1", state: machine}
+file.unavailable: {text: "No disponible", source: "2c9c1f", state: machine}
+file.rights_changed_or_deleted_hidden: {text: "Los permisos cambiaron o el registro se eliminó. No mostramos el nombre ni el contenido.", source: "f5f20b", state: machine}
+file.back_to_list: {text: "Volver a la lista", source: "747f5b", state: machine}
+file.version_number: {text: "Versión {$n}", source: "e2668d", state: machine}
+file.file_author_yesterday: {text: "{$file} · {$text} · ayer", source: "8d0ecc", state: machine}
+file.restore_creates_new_version: {text: "Restaurar creará una versión nueva. La actual permanecerá en el historial.", source: "c5072f", state: machine}
+file.restore_this_version: {text: "Restaurar esta versión", source: "86a899", state: machine}
+file.download_copy: {text: "Descargar copia", source: "f779a1", state: machine}
+file.size_mb: {text: "{$size} MB", source: "ecdeec", state: machine}
+file.file_states: {text: "Estados del archivo", source: "a853a4", state: machine}
+file.tap_to_download: {text: "Toca — descargar", source: "4527fa", state: machine}
+file.downloading_state: {text: "Descargando", source: "9b4592", state: machine}
+file.can_cancel: {text: "Se puede cancelar", source: "c535be", state: machine}
+file.opens_offline: {text: "Se abre sin conexión", source: "0cd9a1", state: machine}
+file.waiting_for_wifi: {text: "Esperando Wi-Fi", source: "819ba5", state: machine}
+file.can_send_now: {text: "Se puede enviar ahora", source: "47fad8", state: machine}
+file.not_enough_space: {text: "Falta espacio", source: "4785c5", state: machine}
+file.free_up_space: {text: "Liberar espacio", source: "14d6c5", state: machine}
+file.no_access_or_deleted: {text: "Sin acceso o eliminado", source: "410ddf", state: machine}
+file.project_file_read_only: {text: "Archivo del proyecto · solo lectura", source: "45f28e", state: machine}
+file.file_author_today: {text: "{$file} · {$text} · hoy", source: "efbaca", state: machine}
+file.recipient: {text: "Destinatario", source: "903432", state: machine}
+file.name_existing_vida_profile: {text: "{$text} · perfil de VIDA existente", source: "94d9fb", state: machine}
+file.scope: {text: "Alcance", source: "4651a3", state: machine}
+file.only_file_named: {text: "Solo el archivo «{$file}»", source: "937a35", state: machine}
+file.viewer_read: {text: "Rol de visualización: leer", source: "37633a", state: machine}
+file.grant_access: {text: "Conceder acceso", source: "6c7847", state: machine}
+file.share_file: {text: "Compartir archivo", source: "e1822d", state: machine}
+file.folders_files: {text: "Carpetas: Archivos", source: "41d11c", state: machine}
+file.my_version: {text: "Mi versión", source: "5096e5", state: machine}
+file.file_you_time: {text: "{$file} · Tú · {$time}", source: "2f9b62", state: machine}

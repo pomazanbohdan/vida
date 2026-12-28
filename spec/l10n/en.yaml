@@ -1003,3 +1003,298 @@ chn.search_result_today: {text: "{$text} · today, {$time}", screens: [CHN]}
 chn.search_result_yesterday: {text: "{$text} · yesterday, {$time}", screens: [CHN]}
 chn.your_public_channel: {text: "Public channel · your channel"}
 chn.named_your_channel: {text: "“{$name}” announcements · your channel"}
+dev.open_on_new_device: {text: "Open this on the new device"}
+dev.one_time_valid_for: {text: "One-time · valid for {$time}"}
+dev.dont_share_invite: {text: "Don't send the invitation to other people: it links a device to your profile."}
+dev.enter_code: {text: "Enter code"}
+dev.save_invite_file: {text: "Save invitation file"}
+dev.copy_invite: {text: "Copy invitation"}
+dev.link_device: {text: "Link device"}
+dev.qr_profile_link_path: {text: "QR: Profile → Link device"}
+dev.open_invite_file: {text: "Open invitation file"}
+dev.paste_invite_text: {text: "Paste invitation text"}
+dev.only_own_invite: {text: "Only an invitation you created yourself."}
+dev.invite_text: {text: "Invitation text"}
+dev.invitation: {text: "Invitation"}
+dev.link: {text: "Link"}
+dev.your_code: {text: "Your code"}
+dev.enter_code_on_trusted: {text: "Enter it on a trusted device"}
+dev.waiting_confirmation: {text: "Waiting for confirmation…"}
+dev.dont_share_code: {text: "Don't tell or send this code to anyone."}
+dev.add_device_question: {text: "Add device?"}
+dev.invite_opened_just_now_personal: {text: "Opened the invitation just now · Personal, “{$name}”"}
+dev.code_from_new_device: {text: "Code from the new device"}
+dev.n_digits: {text: ".input {$n :integer}\n.match $n\none {{{$n} digit}}\n* {{{$n} digits}}"}
+dev.device_in_your_hands: {text: "Is the device in your hands? If someone sent you the invitation or code, decline."}
+dev.add_device: {text: "Add device"}
+dev.code_not_valid: {text: "Code doesn't match"}
+dev.invite_forwarded_personal: {text: "Invitation forwarded · Personal, “{$name}”"}
+dev.if_asked_to_share_decline: {text: "If someone asks you to send an invitation or enter someone else's code, decline. That's how access is stolen."}
+dev.waiting_connection: {text: "Waiting for a connection"}
+dev.devices_not_seeing_each_other: {text: "The devices don't see each other yet"}
+dev.invite_valid_five_minutes: {text: "The invitation is valid for 5 minutes."}
+dev.try_now: {text: "Try now"}
+dev.device_added: {text: "Device added"}
+dev.notification_on_all_devices: {text: "Notification on all devices"}
+dev.just_now_personal: {text: "Just now · Personal, “{$name}”"}
+dev.did_you_add_device: {text: "Did you add this device?"}
+dev.yes_its_me: {text: "Yes, that's me"}
+dev.no_revoke: {text: "No, revoke"}
+dev.linked: {text: "Linked"}
+dev.device_added_to_profile: {text: "Device added to your profile"}
+dev.access: {text: "Access"}
+dev.personal_named: {text: "Personal, “{$name}”"}
+dev.data_after_sync: {text: "Data will appear after syncing with a trusted device."}
+dev.open_space: {text: "Open space"}
+dev.access_not_granted: {text: "Access not granted"}
+dev.code_mismatch_or_expired: {text: "The code didn't match or 5 minutes have passed"}
+dev.invite_cancelled_new_device_nothing: {text: "The invitation was canceled. The new device received nothing."}
+dev.create_new_invite: {text: "Create new invitation"}
+dev.not_linked: {text: "Not linked"}
+dev.code_mismatch_invite_unusable: {text: "The code didn't match, the invitation was already used, expired or declined."}
+dev.open_another_invite: {text: "Open another invitation"}
+dev.revoke_named_device_question: {text: "Revoke “{$name}”?"}
+dev.profile_or_keys_lost: {text: "Profile or keys lost"}
+dev.device_will_get_no_new_data: {text: "The device won't receive new data. What's already on it offline can't be guaranteed to be erased."}
+dev.last_seen_yesterday: {text: "Last seen yesterday"}
+dev.erase_data_next_connection: {text: "Erase data on next connection"}
+dev.no_guarantee_device_may_not_connect: {text: "No guarantee: the device may not come online"}
+dev.revoke_access: {text: "Revoke access"}
+dev.no_camera_cant_scan_qr: {text: "Without a camera, you can't scan a QR code."}
+dev.open_image_or_file: {text: "Open image or file"}
+dev.paste_text: {text: "Paste text"}
+dev.revoke_all_other_devices_question: {text: "Revoke all other devices?"}
+dev.only_this_device_remains: {text: "Only this device will remain. Others won't receive new data; what's already stored on them can't be guaranteed to be erased."}
+dev.revoke_all: {text: "Revoke all"}
+data.portable_export: {text: "Portable export"}
+data.personal_space_contents: {text: "Notes, tasks, files of the personal space"}
+data.import_package: {text: "Import package"}
+data.from_vida_file: {text: "From a .vida file"}
+data.remove_data_from_this_device: {text: "Remove data from this device"}
+data.other_devices_unchanged: {text: "Other devices won't change"}
+data.delete_profile: {text: "Delete profile"}
+data.requires_confirmation: {text: "Requires confirmation"}
+data.copies_cannot_be_deleted: {text: "Copies already received by other people can't be deleted."}
+data.your_data_and_rights: {text: "Your data and rights"}
+data.encrypted_package: {text: "Encrypted package"}
+data.notes_and_tasks: {text: "Notes and tasks"}
+data.selected: {text: "Selected"}
+data.selected_not_downloaded: {text: ".input {$n :integer}\n.match $n\none {{Selected · {$n} not downloaded}}\n* {{Selected · {$n} not downloaded}}"}
+data.create_package: {text: "Create package"}
+data.package_complete: {text: "Package complete"}
+data.verified_after_write: {text: "Verified after writing"}
+data.encrypted: {text: "Encrypted"}
+data.package_not_created: {text: "Package not created"}
+data.content_missing: {text: "Content missing"}
+data.one_file_is_only_description: {text: "One file is only a description or the write was interrupted. An incomplete package isn't presented as finished."}
+data.download_missing: {text: "Download what's missing"}
+data.export_without_it: {text: "Export without it"}
+data.no_space: {text: "No space"}
+data.change_not_saved: {text: "Change not saved"}
+data.last_action_not_written: {text: "The last action wasn't saved. Earlier saved data is intact."}
+data.downloaded_files: {text: "Downloaded files"}
+data.size_gb_decimal: {text: "{$size} GB"}
+data.remove_local_copies: {text: "Remove local copies"}
+data.restoring_view: {text: "Restoring view"}
+data.history_intact: {text: "History intact"}
+data.data_not_opened: {text: "Data not opened"}
+data.key_mismatch_or_damage: {text: "Key doesn't match or corruption"}
+data.empty_storage_not_created: {text: "An empty storage isn't created instead of yours. Files weren't changed."}
+data.restore_from_copy: {text: "Restore from copy"}
+data.create_report: {text: "Create report"}
+data.relays_deliver_and_help_find_channels: {text: "Relays deliver and help find channels"}
+data.use_relays: {text: "Use relays"}
+data.calls_always_via_relay: {text: "Calls always via relay"}
+data.other_party_cant_see_your_ip: {text: "The other person can't see your IP"}
+data.heading_my_space: {text: "MY SPACE"}
+data.relay_mine_shared_selected: {text: "Mine · shared with selected"}
+data.relay_foreign_chats_notes: {text: "Someone else's · chats and notes"}
+data.disabled: {text: "Disabled"}
+data.tor_routing: {text: "Tor routing"}
+data.for_profile_named: {text: "For profile “{$name}”"}
+data.tor_for_my_network_actions: {text: "Tor for my network actions"}
+data.tor_switch_correlation_warning: {text: "Switching may allow your actions before and after to be linked. Absolute anonymity isn't guaranteed."}
+data.turn_on_tor: {text: "Turn on Tor"}
+data.tor_enabled: {text: "Tor enabled"}
+data.tor_unavailable_data_waits: {text: "Tor is unavailable. Data waits and won't go directly or via relay."}
+data.messages_count: {text: ".input {$n :integer}\n.match $n\none {{{$n} message}}\n* {{{$n} messages}}"}
+data.on_device_waiting_for_tor: {text: "On device · waiting for Tor"}
+data.try_to_connect: {text: "Try to connect"}
+data.not_applied_everywhere: {text: "Not applied everywhere"}
+data.profile_named: {text: "Profile “{$name}”"}
+data.via_tor: {text: "Via Tor"}
+data.offline_still_direct: {text: "Offline · still direct"}
+data.protection_not_applied_unsynced: {text: "Protection doesn't extend to a device that hasn't received the setting yet."}
+data.enabled_or_disabled: {text: "Enabled or disabled"}
+data.devices_chose_differently: {text: "Devices chose differently"}
+data.until_you_choose_stricter: {text: "Until you choose, the stricter choice applies: Tor."}
+data.keep_tor: {text: "Keep Tor"}
+data.turn_off_tor: {text: "Turn off Tor"}
+data.only_via_tor: {text: "Only via Tor"}
+data.for_this_space: {text: "For this space"}
+data.require_tor: {text: "Require Tor"}
+data.both_sides_must_use_it: {text: "Both sides must use it"}
+data.members_without_tor_warning: {text: "Members without Tor won't receive new data from this space. Absolute anonymity isn't guaranteed."}
+data.enable_requirement: {text: "Enable requirement"}
+data.diagnostics_report: {text: "Diagnostics report"}
+data.report_compiled_not_sent: {text: "Compiled on the device, nothing has been sent yet"}
+data.recipient: {text: "Recipient"}
+data.determined_before_launch: {text: "We'll determine before launch"}
+data.device: {text: "Device"}
+data.event_log: {text: "Event log"}
+data.entries_count_view: {text: ".input {$n :integer}\n.match $n\none {{{$n} record · view}}\n* {{{$n} records · view}}"}
+data.hidden_fields_note: {text: "Hidden: messages, keys, resource names, IDs of other profiles."}
+data.your_description: {text: "Your description"}
+data.share_report: {text: "Share report"}
+data.save_report: {text: "Save report"}
+data.unknown_if_sent: {text: "Unknown whether it was sent"}
+data.report_stayed_on_device: {text: "The report stayed on the device"}
+data.report_transfer_unknown_no_resend: {text: "It's unknown whether the report was transferred. We don't resend it automatically."}
+data.share_again: {text: "Share again"}
+data.my_relay_used_of_total: {text: "My relay · {$size} of {$n} GB used"}
+data.enabled: {text: "Enabled"}
+data.who_uses: {text: "Who uses it"}
+data.selected_contacts_count: {text: ".input {$n :integer}\n.match $n\none {{Selected contact · {$n}}}\n* {{Selected contacts · {$n}}}"}
+data.what_goes_through_relay: {text: "What goes through the relay"}
+data.chats_notes: {text: "Chats, notes"}
+data.days_per_person_gb: {text: ".input {$n :integer}\n.match $n\none {{{$n} day · 1 GB per person}}\n* {{{$n} days · 1 GB per person}}"}
+data.users_and_quota: {text: "Users and quota"}
+data.contacts_count_usage: {text: ".input {$n :integer}\n.match $n\none {{{$n} contact · 850 MB}}\n* {{{$n} contacts · 850 MB}}"}
+data.state: {text: "Status"}
+data.foreign_relay_my_usage: {text: "Someone else's relay · my usage: {$n} MB"}
+data.days_gb_owner_sets: {text: ".input {$n :integer}\n.match $n\none {{{$n} day · 1 GB · set by the owner}}\n* {{{$n} days · 1 GB · set by the owner}}"}
+data.only_me: {text: "Only me"}
+data.all_added_contacts: {text: "All added contacts"}
+data.used_size_of_total: {text: "{$size} of {$n} GB used"}
+data.quota_per_person: {text: "Quota per person"}
+data.size_gb_integer: {text: "{$n} GB"}
+data.individual_limits: {text: "Individual limits"}
+data.contact_with_quota: {text: "{$text} · {$n} GB", screens: [DATA]}
+data.quota: {text: "Quota"}
+data.no_limit: {text: "No limit"}
+data.individual_limit_used_mb: {text: "Individual limit · {$n} MB used"}
+data.same_as_everyone: {text: "Same as everyone"}
+data.revoke_access: {text: "Revoke access"}
+data.used_size_of_full_total: {text: "{$n} of 10 GB used"}
+data.storage_full_oldest_deleted: {text: "Storage is full: the oldest data on the relay is deleted. Copies on devices remain."}
+data.change_limit: {text: "Change limit"}
+data.direct_only_note: {text: "Direct connection only on this device. Messages wait until both of you are online. Space relays don't change."}
+data.not_connected_yet: {text: "Not connected yet"}
+data.can_do: {text: "Can do"}
+data.relay_capabilities: {text: "Delivery, channel search, calls"}
+data.limits: {text: "Limits"}
+data.days_gb: {text: ".input {$n :integer}\n.match $n\none {{{$n} day · 1 GB}}\n* {{{$n} days · 1 GB}}"}
+data.what_owner_sees: {text: "What the owner sees"}
+data.relay_sees_ip_time_size: {text: "IP, time and volume. Content is encrypted"}
+data.connect_relay: {text: "Connect relay"}
+data.relay_status: {text: "Relay status"}
+data.synced_minutes_ago: {text: ".input {$n :integer}\n.match $n\none {{Synced {$n} min ago}}\n* {{Synced {$n} min ago}}"}
+data.backup_relay: {text: "Backup"}
+data.relay_unavailable: {text: "Relay unavailable"}
+data.backup_working: {text: "Backup is working"}
+data.relay_unavailable_since_time: {text: "Relay unavailable since {$time}. Backup is working."}
+data.users: {text: "Users"}
+data.usage_mb_of_gb_5: {text: "{$n} MB of 5 GB"}
+data.usage_mb_of_gb_1: {text: "{$n} MB of 1 GB"}
+data.entries_count_no_content: {text: ".input {$n :integer}\n.match $n\none {{{$n} entry · without message content}}\n* {{{$n} entries · without message content}}"}
+data.connection_restored: {text: "Connection restored"}
+data.log_time_network: {text: "{$time} · network"}
+data.relay_no_response: {text: "Relay didn't respond"}
+data.log_time_attempt: {text: "{$time} · attempt {$n}"}
+data.sync_completed: {text: "Sync completed"}
+data.log_time_entries: {text: ".input {$n :integer}\n.match $n\none {{{$time} · {$n} entry}}\n* {{{$time} · {$n} entries}}"}
+data.app_launched: {text: "App launched"}
+data.log_time_version: {text: "{$time} · version 1.0"}
+data.new_entries: {text: "New entries"}
+data.identical_entries: {text: "Identical"}
+data.count_will_be_skipped: {text: "{$n} · will be skipped"}
+data.changed_entries: {text: "Changed"}
+data.heading_changed_entries: {text: "CHANGED ENTRIES"}
+data.keep_both: {text: "Keep both"}
+data.nothing_lost: {text: "Nothing is lost"}
+data.replace_existing: {text: "Replace existing"}
+data.old_ones_remain_in_history: {text: "Old ones will remain in history"}
+data.keep_existing: {text: "Keep existing"}
+data.changed_from_package_not_added: {text: "Changed entries from the package aren't added"}
+data.import: {text: "Import"}
+file.documents: {text: "Documents"}
+file.media: {text: "Media"}
+file.archives: {text: "Archives"}
+file.size_on_device_version: {text: "{$size} MB · on device · v{$n}"}
+file.size_on_device: {text: "{$size} MB · on device"}
+file.size_kb_on_device: {text: "{$n} KB · on device"}
+file.size_not_downloaded: {text: "{$n} MB · not downloaded"}
+file.conflict_two_versions: {text: "Conflict · two versions"}
+file.not_downloaded_no_space: {text: "Not downloaded · not enough space"}
+file.grid: {text: "Grid"}
+file.images: {text: "Images"}
+file.by_modified_date: {text: "By modification date"}
+file.by_name: {text: "By name"}
+file.by_size: {text: "By size"}
+file.download_file: {text: "Download file"}
+file.file_team_named: {text: "File · Team “{$name}”"}
+file.size_synced: {text: "{$size} MB · synced"}
+file.open: {text: "Open"}
+file.heading_versions: {text: "VERSIONS"}
+file.version_current: {text: "v{$n} · current"}
+file.author_today: {text: "{$text} · today", screens: [FILE]}
+file.version_short: {text: "v{$n}"}
+file.author_yesterday: {text: "{$text} · yesterday", screens: [FILE]}
+file.heading_used_in: {text: "USED IN"}
+file.chat_named: {text: "Chat “{$name}”"}
+file.access: {text: "Access"}
+file.you_and_others: {text: ".input {$n :integer}\n.match $n\none {{You and {$n} other}}\n* {{You and {$n} others}}"}
+file.remove_link: {text: "Remove link"}
+file.file_conflict: {text: "File · conflict"}
+file.changes_differ_view_both: {text: "The changes differ. View both versions."}
+file.current: {text: "Current"}
+file.author_today_time: {text: "{$text} · today, {$time}", screens: [FILE]}
+file.accept_current: {text: "Accept current"}
+file.review: {text: "View"}
+file.mine: {text: "Mine"}
+file.you_today_time_offline: {text: "You · today, {$time}, offline"}
+file.save_mine_as_revision: {text: "Save mine as a revision"}
+file.view_mine: {text: "View mine"}
+file.both_variants_remain_in_history: {text: "Both variants will remain in history."}
+file.create_separate_copy: {text: "Create a separate copy"}
+file.downloading_title: {text: "Download"}
+file.connection_lost_at_percent: {text: "Connection lost at {$n}%"}
+file.verified_parts_saved_resume: {text: "Verified parts are saved; we'll resume from them."}
+file.large_file: {text: "Large file"}
+file.not_downloaded: {text: "Not downloaded"}
+file.on_device_only_description: {text: "Only the description is on the device"}
+file.download: {text: "Download"}
+file.not_enough_space_on_device: {text: "Not enough space on the device"}
+file.shared_file_other_copies_unchanged: {text: "The shared file and other copies are unchanged."}
+file.resource_no_longer_opens: {text: "The resource no longer opens"}
+file.unavailable: {text: "Unavailable"}
+file.rights_changed_or_deleted_hidden: {text: "Permissions changed or the record was deleted. We don't show the name or content."}
+file.back_to_list: {text: "Back to list"}
+file.version_number: {text: "Version {$n}"}
+file.file_author_yesterday: {text: "{$file} · {$text} · yesterday", screens: [FILE]}
+file.restore_creates_new_version: {text: "Restoring will create a new version. The current one will remain in history."}
+file.restore_this_version: {text: "Restore this version"}
+file.download_copy: {text: "Download copy"}
+file.size_mb: {text: "{$size} MB"}
+file.file_states: {text: "File states"}
+file.tap_to_download: {text: "Tap — download"}
+file.downloading_state: {text: "Downloading"}
+file.can_cancel: {text: "Can be canceled"}
+file.opens_offline: {text: "Opens offline"}
+file.waiting_for_wifi: {text: "Waiting for Wi-Fi"}
+file.can_send_now: {text: "Can send now"}
+file.not_enough_space: {text: "Not enough space"}
+file.free_up_space: {text: "Free up space"}
+file.no_access_or_deleted: {text: "No access or deleted"}
+file.project_file_read_only: {text: "Project file · read-only"}
+file.file_author_today: {text: "{$file} · {$text} · today", screens: [FILE]}
+file.recipient: {text: "Recipient"}
+file.name_existing_vida_profile: {text: "{$text} · existing VIDA profile", screens: [FILE]}
+file.scope: {text: "Scope"}
+file.only_file_named: {text: "Only the file “{$file}”"}
+file.viewer_read: {text: "Viewer: read"}
+file.grant_access: {text: "Grant access"}
+file.share_file: {text: "Share file"}
+file.folders_files: {text: "Folders: Files"}
+file.my_version: {text: "My version"}
+file.file_you_time: {text: "{$file} · You · {$time}"}
