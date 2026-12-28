@@ -13,6 +13,8 @@ superseded_by: []
 
 # ADR-0005: Iroh transport foundation and VIDA protocol boundary
 
+> [ADR-0022](ADR-0022-blood-native.md): власний код — Blood. Rust тут означає референсну бібліотеку або, для нашого ядра, ядро на Blood.
+
 ## Context
 
 VIDA потребує спільного transport substrate для mobile, desktop, nodes і сервісів. Iroh 1.2 стабілізує authenticated QUIC connectivity, NAT traversal, relays, Address Lookup і ALPN routing, але не визначає identity, authorization, durable history або offline mailbox.

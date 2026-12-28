@@ -24,7 +24,7 @@ source_refs:
 
 ## Scope і non-goals
 
-У scope: bundled і external packages зі схемами та керованою прикладною логікою; вбудований marketplace, зовнішні репозиторії та update discovery; підтримувані runtime capabilities; окремі AppInstances; однакові permission/domain outcomes; поділ host-binary і package update lifecycle. Поза scope: довільний код із прямим OS/core-доступом, вибір Rhai/Wasmtime, точні hook/repository/catalog формати й trust policy, остаточний manifest/signing/auto-update policy, migration ABI, конкретний Flutter/Tauri renderer або FFI.
+У scope: bundled і external packages зі схемами та керованою прикладною логікою; вбудований marketplace, зовнішні репозиторії та update discovery; підтримувані runtime capabilities; окремі AppInstances; однакові permission/domain outcomes; поділ host-binary і package update lifecycle. Поза scope: довільний код із прямим OS/core-доступом, вибір Rhai/Wasmtime, точні hook/repository/catalog формати й trust policy, остаточний manifest/signing/auto-update policy, migration ABI, конкретний renderer або FFI.
 
 ## Terminology
 
@@ -62,7 +62,7 @@ Source identity, package identity/version та `AppInstance` identity `MUST` б�
 
 Update lifecycle: discover signed metadata → перевірити publisher/channel/version/expiry/host compatibility/dependencies → отримати content-addressed artifacts → перевірити digest/signatures → виконати migration preflight на ізольованій копії/checkpoint → атомарно активувати package + current schema + converter set → синхронізувати activation operation. Failure **до** atomic commit залишає попередню активну версію без часткової міграції; це aborted activation, не rollback. Після успішної активації baseline не має downgrade/rollback чи runtime fallback flow. Post-activation defect вважається порушенням release gate; окрему recovery-поведінку користувач не затвердив. Це не скасовує TUF-style **anti-rollback** захист від старої/відкликаної версії, freeze чи mix-and-match metadata.
 
-Native host binary (`Flutter`/platform shell, Rust core/runtime, Windows shell) оновлюється окремим OS/store/desktop channel. Оновлення пакетів — **роллінг-реліз** (рішення власника 2026-12-26): підтримується лише актуальна версія, активний AppInstance оновлюється автоматично; вибору режиму, закріплення версії та downgrade/rollback немає; дефект виправляється наступною версією. Це стосується bundled і зовнішніх джерел. Нова mandatory capability, новий дозвіл, data scope чи dependency access чекають згоди Owner/Admin, а instance до того працює лише для читання. Breaking migration активується автоматично лише після успішного preflight. Package `MUST NOT` активувати capability, якої не підтримує host, а оновлення не обходить Space activation authority чи migration gate.
+Native host binary (UI/platform shell, core/runtime, Windows shell) оновлюється окремим OS/store/desktop channel. Оновлення пакетів — **роллінг-реліз** (рішення власника 2026-12-26): підтримується лише актуальна версія, активний AppInstance оновлюється автоматично; вибору режиму, закріплення версії та downgrade/rollback немає; дефект виправляється наступною версією. Це стосується bundled і зовнішніх джерел. Нова mandatory capability, новий дозвіл, data scope чи dependency access чекають згоди Owner/Admin, а instance до того працює лише для читання. Breaking migration активується автоматично лише після успішного preflight. Package `MUST NOT` активувати capability, якої не підтримує host, а оновлення не обходить Space activation authority чи migration gate.
 
 ## Security and privacy
 

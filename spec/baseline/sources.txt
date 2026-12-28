@@ -1,3 +1,4 @@
+docs/00-governance/blood-plan.md
 docs/00-governance/client-interoperability-review.md
 docs/00-governance/contour-status.md
 docs/00-governance/decision-batch-epics-1-2-2026-09-28.md
@@ -49,6 +50,7 @@ docs/03-architecture/decisions/ADR-0017-concurrent-status-file-conflict.md
 docs/03-architecture/decisions/ADR-0018-browser-local-and-hosted-modes.md
 docs/03-architecture/decisions/ADR-0020-flutter-windows-in-release-1.md
 docs/03-architecture/decisions/ADR-0021-static-web-client-in-release-1.md
+docs/03-architecture/decisions/ADR-0022-blood-native.md
 docs/03-architecture/decisions/README.md
 docs/03-architecture/stack-selection-brief.md
 docs/03-architecture/transport-sync-architecture.md

@@ -64,4 +64,4 @@ ALPN major selects breaking protocol version. Minor/optional features negotiate 
 
 ## Deferred
 
-Concrete Rust/FFI API, lookup provider, relay provider, endpoint-secret storage mechanism and background-runtime implementation.
+Concrete Blood/FFI API, lookup provider, relay provider, endpoint-secret storage mechanism and background-runtime implementation.

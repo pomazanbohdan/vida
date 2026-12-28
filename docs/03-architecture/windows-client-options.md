@@ -11,6 +11,8 @@ open_questions:
 
 # Windows-клієнт VIDA: WinUI 3, Flutter або Tauri
 
+> Історичне порівняння: чинний стек — Blood ([ADR-0022](decisions/ADR-0022-blood-native.md)). Бібліотеки й вимірювані критерії нижче — референси.
+
 `ADR-0020` обрав Flutter Windows для Release 1; WinUI 3 + C# лишається можливою окремою нативною реалізацією після Release 1. Прийняті інваріанти: встановлюваний повноцінний клієнт, без browser/WebView shell; Messenger, Notes/Knowledge і Projects/Tasks корисні офлайн; Rust core/runtime визначає домен, права, операції, синхронізацію та Iroh ([ADR-0014](decisions/ADR-0014-native-only-vida-clients.md), [ADR-0020](decisions/ADR-0020-flutter-windows-in-release-1.md)).
 
 ## Що дає WinUI 3

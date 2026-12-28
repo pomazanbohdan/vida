@@ -27,6 +27,7 @@ last_updated: 2026-12-23
 | [ADR-0017](ADR-0017-concurrent-status-file-conflict.md) | Явний multi-value conflict для конкурентних статусів задачі й замін файла | accepted |
 | [ADR-0018](ADR-0018-browser-local-and-hosted-modes.md) | Локальні дані Web та Hosted Space | accepted |
 | [ADR-0020](ADR-0020-flutter-windows-in-release-1.md) | Flutter Android/iOS/Windows у Release 1; WinUI 3 після | accepted |
-| [ADR-0021](ADR-0021-static-web-client-in-release-1.md) | Статичний синхронізований Flutter Web/Rust-Wasm у Release 1 | accepted |
+| [ADR-0021](ADR-0021-static-web-client-in-release-1.md) | Статичний синхронізований Web у Release 1 (стек — ADR-0022) | accepted |
+| [ADR-0022](ADR-0022-blood-native.md) | Розробка VIDA тільки на Blood | accepted |
 
 Нумерація послідовна: `ADR-0001-short-title.md`. Рішення не створюється як `accepted` без явного підтвердження користувача.

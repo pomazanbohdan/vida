@@ -39,7 +39,7 @@ This draft defines the same evidence for every Release-1 media candidate. It fix
 | REQ-CALL-014 | Release 1 `MUST` support group audio/video calls with up to 8 total participants, while interaction/layout `SHOULD` be optimized for 4–6. All 8 authorized participants `MUST` be able to publish audio/video subject to explicit device controls. Claims above 8 are post-Release-1 stretch scope and require a new measured decision. |
 | REQ-CALL-015 | Durable invite, accept, decline, cancel, transfer and terminal outcome `MUST` use `SPEC-OPERATION-FINALITY-001` evidence axes and survive crash/replay; transient ring/track/presence signals `MUST NOT` become durable acceptance. The UI `MUST` distinguish pending, ringing, accepted, connected, ended and missed from actual Core/application evidence. Exact expiry and state wire encoding remain OQ-0072. |
 | REQ-CALL-016 | OQ-0072 `MUST` define the logical authority and comparable order/proof for competing answers, partition behavior, token/key invalidation on loss, and replay after crash before a Release-1 call profile can be approved. No Device priority or SFU arrival order is an authority rule. |
-| REQ-CALL-017 | Static Flutter Web is a full Release-1 calling client. Its media profile `MUST` pass browser permission-denial, microphone/camera, E2EE/key custody, inactive-tab/suspend/reload/reconnect, mixed Web↔installed participants and browser accessibility fixtures. Browser transport relaying or a working native media SDK does not prove Web media conformance; failure blocks Release-1 Web acceptance. |
+| REQ-CALL-017 | Static Web is a full Release-1 calling client. Its media profile `MUST` pass browser permission-denial, microphone/camera, E2EE/key custody, inactive-tab/suspend/reload/reconnect, mixed Web↔installed participants and browser accessibility fixtures. Browser transport relaying or a working native media SDK does not prove Web media conformance; failure blocks Release-1 Web acceptance. |
 
 ## Candidate profiles
 
@@ -57,7 +57,7 @@ Versions and artifacts `MUST` be pinned. A skipped candidate/fixture requires an
 
 ## Weighted rubric
 
-`E2EE/key/identity 20 + platforms 16 + reachability/quality 15 + group scaling 12 + OS lifecycle 10 + Rust/Iroh boundary 9 + decentralization/privacy 8 + operations 5 + resources 3 + supply chain 2 = 100`.
+`E2EE/key/identity 20 + platforms 16 + reachability/quality 15 + group scaling 12 + OS lifecycle 10 + Core/Iroh boundary 9 + decentralization/privacy 8 + operations 5 + resources 3 + supply chain 2 = 100`.
 
 Passing score is `>=80` with no hard-gate failure. Lead `<8` remains inconclusive. Repeat on representative low/mid/high mobile device classes and Windows x64.
 

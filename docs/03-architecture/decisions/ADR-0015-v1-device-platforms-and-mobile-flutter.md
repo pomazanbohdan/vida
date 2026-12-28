@@ -9,10 +9,13 @@ decision_refs:
   - ADR-0005
   - ADR-0014
 supersedes: []
-superseded_by: []
+superseded_by:
+  - ADR-0022 (мова й UI-стек)
 ---
 
 # ADR-0015: Android, iOS і Windows у v1; Flutter для мобільного UI
+
+> **Стек замінено [ADR-0022](ADR-0022-blood-native.md) (2026-12-28):** реалізація — Blood. Flutter, Dart і Rust нижче читати як Blood; вимоги до платформ і поведінки чинні.
 
 ## Рішення
 

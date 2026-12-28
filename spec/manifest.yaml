@@ -20,6 +20,7 @@ rules:
   - {path: "materials/implementation-artifacts/**", fate: migrate, note: "відкрите → OQ"}
   - {path: "materials/**", fate: archive}
   - {path: "research/**", fate: archive}
+  - {path: "docs/research/**", fate: archive}
   - {path: "design/**", fate: keep}
   - {path: "spec/**", fate: keep}
   - {path: "tools/**", fate: keep}

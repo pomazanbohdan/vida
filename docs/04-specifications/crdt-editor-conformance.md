@@ -18,7 +18,7 @@ research_refs:
 
 ## Status and purpose
 
-Цей draft визначає однаковий доказ для CRDT engine та Flutter editor adapter. Він **не обирає** Loro, Automerge, Yrs або editor widget до виконання fixtures.
+Цей draft визначає однаковий доказ для CRDT engine та editor adapter на Blood. Він **не обирає** Loro, Automerge, Yrs або editor widget до виконання fixtures.
 
 ## Normative boundaries
 
@@ -26,7 +26,7 @@ research_refs:
 |---|---|
 | REQ-COLLAB-001 | Один Note resource `MUST` мати окремий collaborative document identity й authorization boundary; engine document ID не замінює VIDA Resource ID. Canonical `(SpaceId, ResourceId, DocumentId)` binding is immutable and signed; a same `DocumentId` in another Space never authorizes apply. |
 | REQ-COLLAB-002 | Canonical Note model `MUST` мати stable block IDs, ordered/movable block structure, rich-text content, embeds як Resource relations і stable range anchors для comments/selections. |
-| REQ-COLLAB-003 | Rust `CollaborativeDocumentPort` `MUST` бути єдиним canonical owner merge/history semantics. Flutter editor `MUST` надсилати versioned intents і застосовувати patches; повна canonical state заміна з Dart заборонена. |
+| REQ-COLLAB-003 | `CollaborativeDocumentPort` ядра `MUST` бути єдиним canonical owner merge/history semantics. Editor `MUST` надсилати versioned intents і застосовувати patches; повна canonical state заміна з UI заборонена. |
 | REQ-COLLAB-004 | Presence, cursor і selection `MUST` бути transient encrypted state з TTL, не входити до durable document/history/snapshot і не впливати на authority/finality. |
 | REQ-COLLAB-005 | CRDT update and transient presence `MUST` bind signed Space, Resource and Document IDs and pass signature, current ACL/control epoch, schema and document checks before visible apply. A relation or local document lookup never grants target read/write. Rejected bytes `MUST NOT` потрапити в visible history/search; sealed quarantine зберігається поза document state. |
 | REQ-COLLAB-006 | Engine sync/update bytes `MUST` транспортуватися через versioned VIDA/Iroh adapter і `MUST NOT` створювати `Synchronized`, Delivered або AuthorityOutcome без application receipts за `SPEC-OPERATION-FINALITY-001`. |
@@ -42,7 +42,7 @@ research_refs:
 [Pair matrix and adapter risks](../../research/collaborative-editing.md).
 
 - CRDT cores: Loro first-run candidate; Automerge mandatory control; Yrs ecosystem control.
-- Flutter editors: AppFlowy Editor, SuperEditor, Fleather і Flutter Quill як окремі comparable adapters; custom adapter only after documented failure of published candidates.
+- Референси редакторів (не стек, ADR-0022): AppFlowy Editor, SuperEditor, Fleather і Flutter Quill як окремі comparable adapters; custom adapter only after documented failure of published candidates.
 - Prototype `MUST` evaluate the declared CRDT×editor pair matrix. Every skipped pair requires recorded incompatibility evidence; candidate versions `MUST` be pinned in lockfiles and result records.
 
 ## Hard gates
@@ -51,7 +51,7 @@ research_refs:
 
 ## Weighted rubric
 
-`merge 22 + rich/block 14 + anchors/history 12 + persistence 12 + schema 10 + Rust↔Flutter 10 + IME/a11y 10 + Iroh 5 + security 5 = 100`. Each dimension receives `1.0` only with complete passing evidence, `0.5` for an explicitly safe limitation with all required evidence and no hard-gate failure, or `0` for failure/missing evidence; total is `sum(weight × value)`.
+`merge 22 + rich/block 14 + anchors/history 12 + persistence 12 + schema 10 + core↔UI 10 + IME/a11y 10 + Iroh 5 + security 5 = 100`. Each dimension receives `1.0` only with complete passing evidence, `0.5` for an explicitly safe limitation with all required evidence and no hard-gate failure, or `0` for failure/missing evidence; total is `sum(weight × value)`.
 
 Winner: `>=80`, no hard-gate fail. Lead `<=10` remains inconclusive until repeated on three representative device classes.
 
@@ -72,7 +72,7 @@ Machine-readable source: [crdt-editor-v1.yaml](fixtures/crdt-editor-v1.yaml).
 | F09 | Fifty deterministic kill/restart cut points across local commit/export/import/apply/compaction |
 | F10 | Compact snapshot plus stale replica reconnect has explicit safe path |
 | F11 | Supported old/new CRDT wire versions interoperate or fail explicitly |
-| F12 | 1,000 local edits plus remote patch burst crosses Rust↔Flutter without semantic loss and records raw frame/input/patch/memory data. Until OQ-4 sets numeric budgets, measurements are evidence-only and do not use an invented pass threshold. |
+| F12 | 1,000 local edits plus remote patch burst crosses core↔UI without semantic loss and records raw frame/input/patch/memory data. Until OQ-4 sets numeric budgets, measurements are evidence-only and do not use an invented pass threshold. |
 | F13 | Gboard, SwiftKey, iOS, Windows IME; emoji/CJK/RTL; TalkBack/VoiceOver/Narrator |
 | F14 | Same `DocumentId` in two Spaces, wrong Resource binding and cross-Space replay fail closed without leaking target metadata or altering history |
 

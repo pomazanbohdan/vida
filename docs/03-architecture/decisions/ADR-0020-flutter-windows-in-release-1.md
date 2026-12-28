@@ -13,6 +13,8 @@ decision_refs:
 
 # ADR-0020: Flutter Windows у Release 1; WinUI 3 після Release 1
 
+> **Стек замінено [ADR-0022](ADR-0022-blood-native.md) (2026-12-28):** реалізація — Blood. Flutter, Dart і Rust нижче читати як Blood; вимоги до платформ і поведінки чинні.
+
 ## Рішення
 
 - Public Release 1 `MUST` включати встановлювані Flutter clients для Android, iOS і Windows зі спільним Rust core.

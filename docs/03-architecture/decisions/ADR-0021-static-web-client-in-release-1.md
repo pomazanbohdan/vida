@@ -16,6 +16,8 @@ decision_refs:
 
 # ADR-0021: статичний Web-клієнт VIDA входить до Release 1
 
+> **Стек замінено [ADR-0022](ADR-0022-blood-native.md) (2026-12-28):** реалізація — Blood. Flutter, Dart і Rust нижче читати як Blood; вимоги до платформ і поведінки чинні.
+
 ## Рішення
 
 Public Release 1 `MUST` включати повноцінний статично розміщуваний Flutter Web-клієнт поряд із встановлюваними Flutter Android, iOS і Windows. Browser profile `MUST` використовувати спільну нормативну VIDA Core-семантику через перевірений Rust/Wasm boundary, а не окрему реалізацію прав, операцій чи merge. Web-клієнт `MUST` зберігати локальні дані у browser storage й, після явної авторизації як рівнозначного Device, синхронізувати дозволені Spaces з іншими VIDA Devices без платного Hosted Space. Статичний host не є бізнесовим власником Persona/Space, проте оператор або компрометація origin може підмінити JS/Wasm та прочитати plaintext запущеного клієнта; безпека Web залежить від довіри до доставки коду і не заявляється як zero-knowledge відносно host-а.

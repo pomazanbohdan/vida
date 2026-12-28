@@ -217,7 +217,7 @@ Direct path може перейти з `origin.committed` прямо до recipi
 15. late unknown branch і correction-needed effect;
 16. external API `effect.unknown` без lookup/idempotency.
 
-Rust Core, Flutter adapters та незалежна reference implementation `MUST` отримувати однакові canonical outcomes для тих самих vectors.
+Ядро на Blood, UI adapters та незалежна reference implementation `MUST` отримувати однакові canonical outcomes для тих самих vectors.
 
 ## Approved product decisions
 
@@ -232,4 +232,4 @@ Rust Core, Flutter adapters та незалежна reference implementation `MU
 
 - Зафіксувати canonical binary serialization/signature suite у protocol-major architecture contour.
 - Підтримувати й публікувати затверджені machine-readable semantic fixtures `fixtures/operation-finality-v1.yaml` разом зі змінами protocol-major.
-- Прогнати однакові vectors через Rust Core, Flutter adapters та незалежну reference implementation.
+- Прогнати однакові vectors через ядро на Blood, UI adapters та незалежну reference implementation.
