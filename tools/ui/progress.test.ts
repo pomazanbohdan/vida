@@ -1,3 +1,4 @@
+import { packets, validate } from "./classify.ts";
 import { expect, test } from "bun:test";
 import { measure } from "./progress.ts";
 import { screens } from "./ir.ts";
@@ -108,18 +109,70 @@ test("звіт за поточними макетами розподіляє в�
   const config = Bun.YAML.parse(await source.text()) as Parameters<
     typeof measure
   >[1];
-  const { summary, rows, unclassified, byState } = measure(
+  const { summary, rows, unclassified, separate, byState } = measure(
     all,
     config,
     scenarios,
   );
-  expect(new Set([...rows, ...unclassified].map((row) => row.id)).size).toBe(
-    all.length,
-  );
+  expect(
+    new Set([...rows, ...unclassified, ...separate].map((row) => row.id)).size,
+  ).toBe(all.length);
   expect(summary.registered).toBe(scenarios.flatMap((s) => s.anchors).length);
   expect(summary.remaining).toBe(rows.flatMap((row) => row.missing).length);
   expect(summary.remaining).toBe(
     Object.values(byState).flatMap((row) => row.missing).length,
   );
   expect(summary.required).toBe(summary.remaining + summary.covered);
+});
+
+test("окремий екран не збільшує покриття або кількість реалізованих екранів", () => {
+  const other = sample[1].id;
+  const cfg = { ...spec, standalone: [{ reason: "меню", screens: [other] }] };
+  expect(measure(sample, cfg, []).summary).toMatchObject({
+    classified: 2,
+    standalone: 1,
+    applicable: 1,
+    complete: 0,
+    required: 3,
+    covered: 0,
+    unclassified: 0,
+  });
+  for (const screens of [[id], [other, other], ["UNKNOWN"]])
+    expect(() =>
+      measure(
+        sample,
+        { ...spec, standalone: [{ reason: "меню", screens }] },
+        [],
+      ),
+    ).toThrow("standalone");
+});
+test("пакети зберігають розділи й не перетинаються", () => {
+  const parts = packets(all);
+  expect(parts).toHaveLength(3);
+  expect(
+    parts
+      .flat()
+      .map((s) => s.id)
+      .sort(),
+  ).toEqual(all.map((s) => s.id).sort());
+  const sections = parts.flatMap((p) => [
+    ...new Set(p.map((s) => s.id.split("-")[0])),
+  ]);
+  expect(new Set(sections).size).toBe(sections.length);
+  expect(packets([])).toEqual([]);
+});
+test("рішення агентів допускають кілька правил і відхиляють неповні або суперечливі відповіді", () => {
+  expect(validate([id], { list: [id], search: [id] })).toEqual([
+    { id, types: ["list", "search"] },
+  ]);
+  for (const data of [
+    {},
+    { list: ["UNKNOWN"] },
+    { list: [id, id] },
+    { list: [id], other: [id] },
+    { review: [id], form: [id] },
+    { missing: [id] },
+    { list: id },
+  ])
+    expect(() => validate([id], data)).toThrow();
 });

@@ -7,6 +7,7 @@ type Rules = {
   kinds: Record<string, unknown>;
   rules: Record<string, string[]>;
   scope: { types: string[]; screens: string[] }[];
+  standalone?: { reason: string; screens: string[] }[];
   exceptions: Record<string, unknown>;
 };
 type Binding = {
@@ -71,6 +72,17 @@ export function measure(
       actual.set(id, row);
       registered++;
     }
+  const standalone = new Map<string, string>();
+  for (const group of spec.standalone ?? []) {
+    if (!group.reason.trim() || !group.screens.length)
+      throw Error("Порожня група standalone");
+    for (const id of group.screens) {
+      if (!known.has(id) || types.has(id) || standalone.has(id))
+        throw Error("Невідомий або повторний екран standalone " + id);
+      standalone.set(id, group.reason);
+    }
+  }
+  const separate = [];
   const unclassified = [];
   const rows = [];
   const byState: Record<
@@ -82,6 +94,11 @@ export function measure(
     const rules = types.get(id);
     const modes = actual.get(id);
     const available = [...(modes?.keys() ?? [])];
+    const reason = standalone.get(id);
+    if (reason) {
+      separate.push({ id, title: screen.name, reason, available });
+      continue;
+    }
     if (!rules) {
       unclassified.push({
         id,
@@ -143,7 +160,9 @@ export function measure(
   const covered = Object.values(byState).reduce((sum, s) => sum + s.covered, 0);
   const summary = {
     screens: all.length,
-    classified: rows.length,
+    classified: rows.length + separate.length,
+    applicable: rows.length,
+    standalone: separate.length,
     unclassified: unclassified.length,
     complete: rows.filter((r) => !r.missing.length).length,
     required,
@@ -157,7 +176,7 @@ export function measure(
     registered,
     withScenarios: actual.size,
   };
-  return { summary, byState, rows, unclassified };
+  return { summary, byState, rows, unclassified, separate };
 }
 
 export async function progress(all: Screen[]) {
@@ -166,7 +185,7 @@ export async function progress(all: Screen[]) {
   ) as Rules;
   const report = measure(all, spec, scenarios);
   const { summary: s, byState, rows } = report;
-  const line = `Стани демо · ${s.covered}/${s.required} (${s.percent ?? "—"}%) · залишилось ${s.remaining}, з них частково ${s.incomplete} · визначено ${s.classified}/${s.screens} екранів · без класифікації ${s.unclassified}`;
+  const line = `Стани демо · ${s.covered}/${s.required} (${s.percent ?? "—"}%) · залишилось ${s.remaining}, з них частково ${s.incomplete} · визначено ${s.classified}/${s.screens} екранів (за правилами ${s.applicable}, окремо ${s.standalone}) · без класифікації ${s.unclassified}`;
   const md = [
     "# Покриття станів демо",
     "",
@@ -191,6 +210,10 @@ export async function progress(all: Screen[]) {
         (r) =>
           `- ${r.title} — ${r.missing.map((v) => (r.incomplete[v] ? v + " (" + r.incomplete[v] + ")" : v)).join(", ")}`,
       ),
+    "",
+    "## Екрани без загальних станів даних",
+    "",
+    ...report.separate.map((r) => "- " + r.title + " — " + r.reason),
     "",
     "## Потребують класифікації",
     "",
