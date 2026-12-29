@@ -1,4 +1,4 @@
-namespace vida.spec
+namespace vida.audit.spec
 
 fn record(id: str, mut issued: Map<str,u64>) -> bool {
     if !vida.ir.valid_id(id) { return false }

@@ -1,4 +1,4 @@
-namespace vida.access
+namespace vida.audit.access
 
 @derive(std.Json)
 struct Rooms {

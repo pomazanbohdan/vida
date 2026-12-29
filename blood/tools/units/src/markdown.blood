@@ -1,4 +1,4 @@
-namespace vida.units
+namespace vida.audit.units
 
 struct Patterns {
     heading: regex.Matcher,

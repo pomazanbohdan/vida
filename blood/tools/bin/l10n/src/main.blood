@@ -1,0 +1,5 @@
+namespace vida.l10n
+
+pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env } fails { std.sys.IoError, std.Malformed, yaml.Error, regex.Refused } {
+    vida.audit.l10n.run_cli()?
+}

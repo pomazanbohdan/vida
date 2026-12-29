@@ -1,4 +1,4 @@
-namespace vida.access
+namespace vida.audit.access
 
 struct Layout { space: str, gestures: Vec<str> }
 

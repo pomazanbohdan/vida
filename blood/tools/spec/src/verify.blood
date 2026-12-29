@@ -1,4 +1,4 @@
-namespace vida.spec
+namespace vida.audit.spec
 
 fn check_registry(doc: yaml.Doc, present: Set<str>, mut issues: Vec<str>) -> bool {
     let issued = Map.new<str,u64>()

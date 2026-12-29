@@ -1,0 +1,132 @@
+namespace vida.verify
+
+fn excerpt(s: str, limit: u64) -> str {
+    let b = std.text.Builder.new()
+    let n: u64 = 0
+    for c in std.text.chars(s) {
+        if n == limit { break }
+        b.push_char(c)
+        n += 1
+    }
+    b.finish()
+}
+
+fn bun(args: Vec<str>) -> std.sys.Command {
+    let cmd = std.sys.command("bun")
+    cmd.cwd = ".."
+    cmd.args = args.clone()
+    cmd
+}
+
+fn success(output: std.sys.Output) -> bool {
+    output.status == std.sys.Exit.Code { code: 0 }
+}
+
+fn prepare(mut issues: Vec<str>) needs { std.sys.Process } fails { std.sys.IoError, regex.Refused } {
+    let commands: Vec<std.sys.Command> = [bun(["check","tools"]),bun(["lint","--type-aware","tools"]),bun(["tools/design.ts","check"])]
+    let outputs = std.sys.run_batch(commands,3)?
+    let areas = ["типи","лінт","прототип"]
+    let clean = regex.Matcher.compile("unreachable \\[\\]\\s+dead ends \\[\\]",regex.CompileOptions {})?
+    for i in 0..areas.len() {
+        let r = outputs[i]
+        if !success(r) || (i == 2 && regex.find_all(clean,r.stdout).len() == 0) {
+            issues.push("${areas[i]}: ${excerpt("${r.stdout}${r.stderr}",800)}")
+        }
+    }
+}
+
+fn current_demo() -> bool needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let input = Vec.new<u8>()
+    for name in ["design/screens/vida.fig","spec/nav.yaml","tools/figma/extract.ts","tools/generate.ts"] {
+        input.append_copy(std.sys.Fs.read("../$name")?)
+    }
+    let hash = std.crypto.sha1(input[0..input.len()])
+    let expected = std.enc.hex_str(hash[0..8])
+    let index = std.sys.Fs.read_text("../test-app/src/generated/index.ts")?
+    for line in std.text.split(index,"\n") {
+        if !line.starts_with("export const meta = ") { continue }
+        let body = std.text.strip_prefix(std.text.trim_end(line),"export const meta = ") ?? ""
+        let doc = std.json.Doc.parse(std.text.strip_suffix(body,";") ?? body)?
+        let .Some(source) = doc.root().get("source") else { return false }
+        return (source.as_str() ?? "") == expected
+    }
+    false
+}
+
+@derive(std.Json)
+struct Shot {
+    key: str, name: str, page: str, w: f64, h: f64, tree: Vec<str>,
+    links: Vec<str>, states: Vec<str>, toggles: Vec<str>, png: str,
+}
+@derive(std.Json)
+struct Capture { screens: Vec<str>, library: Vec<str> }
+
+fn changes(a: Shot, b: Shot) -> Vec<str> {
+    let fields = Vec.new<str>()
+    if a.name != b.name { fields.push("name") }
+    if a.page != b.page { fields.push("page") }
+    if a.w != b.w { fields.push("w") }
+    if a.h != b.h { fields.push("h") }
+    if a.tree != b.tree { fields.push("tree") }
+    if a.links != b.links { fields.push("links") }
+    if a.states != b.states { fields.push("states") }
+    if a.toggles != b.toggles { fields.push("toggles") }
+    if a.png != b.png { fields.push("png") }
+    fields
+}
+
+fn compare(now: Capture, screens: str, library: str, mut issues: Vec<str>) fails { std.json.Bad } {
+    let saved = Map.new<str,Shot>()
+    for line in std.text.split(std.text.trim(screens),"\n") {
+        let shot = std.json.decode<Shot>(line)?
+        let key = shot.key.clone()
+        if saved.contains(key) { issues.push("еталон: повтор $key") }
+        saved.insert(move key,move shot)
+    }
+    for row in now.screens {
+        let screen = std.json.decode<Shot>(row)?
+        let key = screen.key
+        let .Some(old) = saved.remove(key) else {
+            issues.push("еталон: новий екран $key")
+            continue
+        }
+        let fields = changes(screen,old)
+        if !fields.is_empty() { issues.push("еталон: $key: змінились ${std.text.join(fields,", ")}") }
+    }
+    for key in saved.keys_view() { issues.push("еталон: зник екран $key") }
+    let before = Set.new<str>()
+    let after = Set.new<str>()
+    for item in now.library { let _ = after.insert(item.clone()) }
+    for line in std.text.split(std.text.trim(library),"\n") {
+        let item = std.text.strip_suffix(line,"\r") ?? line
+        if !after.contains(item) { issues.push("бібліотека: змінено чи зникло: ${excerpt(item,100)}") }
+        let _ = before.insert(item.clone())
+    }
+    for item in now.library {
+        if !before.contains(item) { issues.push("бібліотека: нове чи змінене: ${excerpt(item,100)}") }
+    }
+}
+
+fn baseline(mut issues: Vec<str>) needs { std.sys.Fs, std.sys.Process } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let r = std.sys.Process.run_status(bun(["tools/baseline.ts","--snapshot"]))?
+    if !success(r) {
+        issues.push("еталон: ${excerpt(r.stderr,800)}")
+        return
+    }
+    let now = std.json.decode<Capture>(r.stdout)?
+    compare(now,std.sys.Fs.read_text("../spec/baseline/screens.jsonl")?,std.sys.Fs.read_text("../spec/baseline/library.jsonl")?,mut issues)?
+}
+
+test "screen and library differences survive one comparison" {
+    let a = Shot { key: "A", name: "test", page: "one", w: 10.0, h: 20.0, tree: [], links: [], states: [], toggles: [], png: "a" }
+    let b = Shot { key: "A", name: "test", page: "one", w: 10.0, h: 20.0, tree: ["X"], links: ["Y"], states: ["Z"], toggles: ["T"], png: "b" }
+    let now = Capture { screens: [std.json.encode(b)], library: ["new"] }
+    let issues = Vec.new<str>()
+    compare(now,std.json.encode(a),"old\n",mut issues)?
+    assert issues.len() == 3
+    assert issues[0].contains("tree, links, states, toggles, png")
+    assert issues[1].contains("old") && issues[2].contains("new")
+    let clean = Vec.new<str>()
+    compare(now,std.json.encode(b),"new\r\n",mut clean)?
+    assert clean.is_empty()
+}

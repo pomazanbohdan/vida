@@ -1,4 +1,4 @@
-namespace vida.spec
+namespace vida.audit.spec
 
 test "find is Unicode case insensitive and restricts hits" {
     let doc = yaml.parse("id: demo\ntitle: Правила\nstatus: review\nrules:\n- {id: A, text: ФАЙЛ}\n- {id: B, text: Інше}\n")?

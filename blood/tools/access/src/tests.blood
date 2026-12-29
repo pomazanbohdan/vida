@@ -1,4 +1,4 @@
-namespace vida.access
+namespace vida.audit.access
 
 fn sample() -> Rooms {
     Rooms {

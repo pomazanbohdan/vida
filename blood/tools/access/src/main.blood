@@ -1,4 +1,4 @@
-namespace vida.access
+namespace vida.audit.access
 
 struct Findings { paid: Set<str>, issues: Vec<str> }
 struct Step { id: str, path: str, depth: u64, own: bool }
@@ -61,7 +61,7 @@ fn check(g: Graph, policy: Policy, rooms: Rooms) -> Vec<str> {
     move result.issues
 }
 
-pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
+pub fn run_cli() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
     let raw = std.os.args()
     let args = Vec.new<str>()
     let quiet = false

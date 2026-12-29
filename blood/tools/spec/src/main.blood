@@ -1,4 +1,4 @@
-namespace vida.spec
+namespace vida.audit.spec
 
 fn field(doc: yaml.Doc, node: yaml.NodeId, key: str) -> str {
     let .Some(id) = doc.get(node,key) else { return "" }
@@ -96,7 +96,7 @@ fn feature(doc: yaml.Doc, file: str, mode: str, q: str, limit: u64, mut shown: u
 
 struct Feature { id: str, file: str, doc: yaml.Doc }
 
-pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, yaml.Error, std.json.Bad } {
+pub fn run_cli() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, yaml.Error, std.json.Bad } {
     let raw = std.os.args()
     let args = Vec.new<str>()
     let quiet = false

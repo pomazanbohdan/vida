@@ -1,0 +1,5 @@
+namespace vida.units
+
+pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
+    vida.audit.units.run_cli()?
+}

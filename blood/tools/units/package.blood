@@ -1,1 +1,1 @@
-Package { name: "vida.units", entry: "vida.units.main", deps: [Dep { name: "vida.cli" }, Dep { name: "yaml", source: .Blood }, Dep { name: "regex", source: .Blood }] }
+Package { name: "vida.audit.units", deps: [Dep { name: "vida.cli" }, Dep { name: "yaml", source: .Blood }, Dep { name: "regex", source: .Blood }] }

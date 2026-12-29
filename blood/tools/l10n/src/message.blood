@@ -1,4 +1,4 @@
-namespace vida.l10n
+namespace vida.audit.l10n
 
 struct Patterns { arg: regex.Matcher, head: regex.Matcher, branch: regex.Matcher, number: regex.Matcher, month: regex.Matcher }
 fn pattern(s: str) -> regex.Matcher fails { regex.Refused } {

@@ -2,7 +2,7 @@ import { join } from "node:path";
 import { ROOT, pencil, prototype, screenKey } from "./lib.ts";
 
 /** Еталон: шари з виглядом, бібліотека, змінні, переходи, стани, перемикачі, хеші PNG. */
-export interface Shot {
+interface Shot {
   key: string;
   name: string;
   page: string;
@@ -14,51 +14,9 @@ export interface Shot {
   toggles: string[];
   png: string;
 }
-export interface Baseline {
-  screens: Shot[];
-  library: string[];
-  sources: string[];
-}
-
 const sha = (data: string | Uint8Array) =>
   new Bun.CryptoHasher("sha256").update(data).digest("hex").slice(0, 16);
-export const paths = {
-  screens: join(ROOT, "spec/baseline/screens.jsonl"),
-  library: join(ROOT, "spec/baseline/library.jsonl"),
-  sources: join(ROOT, "spec/baseline/sources.txt"),
-};
-
-export async function shots(): Promise<Shot[]> {
-  return (await Bun.file(paths.screens).text())
-    .trim()
-    .split("\n")
-    .map((l) => JSON.parse(l) as Shot);
-}
-
-export function strings(items: unknown): items is string[] {
-  return Array.isArray(items) && items.every((x) => typeof x === "string");
-}
-
-export async function inventory() {
-  const data: unknown = await Bun.$`blood run vida.repo.main -- --json`
-    .cwd(join(ROOT, "blood"))
-    .json();
-  if (
-    !data ||
-    typeof data !== "object" ||
-    !("sources" in data) ||
-    !strings(data.sources) ||
-    !("missing" in data) ||
-    !strings(data.missing)
-  )
-    throw new Error("Некоректний результат vida.repo");
-  return { sources: data.sources, missing: data.missing };
-}
-
-export async function capture(
-  pngDir = "build/baseline/png",
-  knownSources?: string[],
-): Promise<Baseline> {
+async function capture(pngDir: string) {
   const dumped = await pencil<{
     screens: Omit<Shot, "key" | "links" | "states" | "toggles" | "png">[];
     library: { name: string; tree: string[] }[];
@@ -116,26 +74,21 @@ export async function capture(
     ...dumped.variables.map((v) => JSON.stringify(v)),
     `palettes.json ${palettes}`,
   ];
-  const sources = knownSources ?? (await inventory()).sources;
-  return { screens, library, sources };
+  return { screens: screens.map((s) => JSON.stringify(s)), library };
 }
 
 if (import.meta.main) {
-  const b = await capture();
-  await Bun.write(
-    paths.screens,
-    b.screens.map((s) => JSON.stringify(s)).join("\n") + "\n",
+  const [mode, ...extra] = process.argv.slice(2);
+  if (mode === "--help" || mode === "-h") {
+    console.log(
+      "Вивести JSON знімка OpenPencil без зміни еталонів. --snapshot пише PNG у build/verify, --capture у build/baseline. Для оновлення еталонів виконайте bun run baseline.",
+    );
+    process.exit(0);
+  }
+  if (extra.length || (mode !== "--snapshot" && mode !== "--capture"))
+    process.exit(2);
+  const data = await capture(
+    mode === "--snapshot" ? "build/verify/png" : "build/baseline/png",
   );
-  await Bun.write(paths.library, b.library.join("\n") + "\n");
-  await Bun.write(paths.sources, b.sources.join("\n") + "\n");
-  console.log(
-    "screens",
-    b.screens.length,
-    "png",
-    b.screens.filter((s) => s.png).length,
-    "library",
-    b.library.length,
-    "sources",
-    b.sources.length,
-  );
+  await Bun.write(Bun.stdout, JSON.stringify(data));
 }

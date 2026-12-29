@@ -1,4 +1,4 @@
-namespace vida.spec
+namespace vida.audit.spec
 
 fn help() -> str {
     let out = std.text.Builder.new()

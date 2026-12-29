@@ -1,4 +1,4 @@
-namespace vida.l10n
+namespace vida.audit.l10n
 
 test "MF2 keeps multiline variants, deduplicates arguments and rejects bad headers" {
     let p = patterns()?

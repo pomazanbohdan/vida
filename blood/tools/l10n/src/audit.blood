@@ -1,4 +1,4 @@
-namespace vida.l10n
+namespace vida.audit.l10n
 
 struct Record { msg: Message, source: str }
 struct Catalog { keys: Vec<str>, entries: Map<str,Record> }

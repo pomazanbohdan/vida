@@ -1,0 +1,1 @@
+Package { name: "vida.l10n", entry: "vida.l10n.main", deps: [Dep { name: "vida.audit.l10n" }, Dep { name: "yaml", source: .Blood }, Dep { name: "regex", source: .Blood }] }

@@ -87,6 +87,10 @@ $env:VIDA_CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 
 ## Аудит специфікацій
 
-`bun run audit` перевіряє наявний прототип, маніфест, доступ, ID, правила, кейси, переклади та реєстр за один запуск Blood. Опції `-q`, `-n 5`, `--json` описано в `--help`. Для повторних запусків із каталогу blood виконайте `blood build vida.verify.main --release --frozen -o ../build/vida-verify.exe`, далі `../build/vida-verify.exe`. Після зміни коду перебудуйте бінарник.
+`bun run audit` перевіряє наявний прототип, маніфест, доступ, ID, правила, кейси, переклади, хеші поведінки, локальні й глобальні заглушки та реєстр за один запуск Blood. Опції `-q`, `-n 5`, `--json` описано в `--help`. Для повторних запусків із каталогу blood виконайте `blood build vida.verify.main --release --frozen -o ../build/vida-verify.exe`, далі `../build/vida-verify.exe`. Після зміни коду перебудуйте бінарник.
 
-`bun run verify --fast` також перезбирає прототип, перевіряє типи, лінт, поведінку, заглушки й актуальність демо. Повний `bun run verify` додає звірку з еталоном.
+`bun run verify --fast` також перезбирає прототип, перевіряє типи, лінт і актуальність демо. Повний `bun run verify` додає звірку з еталоном. Обидва режими підтримують `--json` або `-q` і `-n N`. З каталогу blood готовий бінарник запускається як `../build/vida-verify.exe verify --fast`. Команда `bun tools/baseline.ts --snapshot` лише формує знімок через OpenPencil, не змінюючи еталонів.
+
+`bun run baseline` оновлює три файли в `spec/baseline`. Запис кожного файла атомарний і лише за зміни вмісту. `--help` і `-q` доступні. Для порівняння без запису використовуйте `bun run verify`.
+
+Окремі точки входу `vida.{spec,repo,units,l10n,access}.main` у `tools/bin` викликають модулі `vida.audit.*` з `tools/`. У workspace Blood пакет із системними сервісами в `main` має залишатися кореневим. Додавайте спільний модуль до залежностей `verify`, а точку входу перевіряйте прямим запуском з `--help`.

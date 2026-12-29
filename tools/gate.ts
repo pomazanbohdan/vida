@@ -229,7 +229,7 @@ async function preCommit() {
     for (const result of checks)
       if (result.status === "rejected") throw result.reason;
     await step("C5 згенероване", s, ["bun", "run", "app:generate"]);
-    await step("C5/C6 verify --fast", s, ["bun", "tools/verify.ts", "--fast"]);
+    await step("C5/C6 verify --fast", s, ["bun", "run", "verify", "--fast"]);
     const ir = await step("C7 опис UI й переклади", s, ["bun", "tools/ui/ir.ts", "--compare-progress"]);
     const summary = ir.split("\n").find(line => line.startsWith("Стани демо ·"));
     if (summary) console.log(summary.trim());
@@ -266,7 +266,7 @@ async function prePush(remoteName = "origin") {
     await withSnapshot(oid, async (s) => {
       await ratchet(s, known ? remote : undefined);
       await testRules(s, known ? remote : undefined);
-      await step("P1 verify", s, ["bun", "tools/verify.ts"]);
+      await step("P1 verify", s, ["bun", "run", "verify"]);
       await step("P1 тести", s, ["bun", "test"]);
       await step("P1 Blood", { ...s, dir: join(s.dir, "blood") }, ["blood", "test", "--frozen"]);
       if (!changed || changed.some((p) => APP.test(p))) await step("P2 демо", s, ["bun", "run", "app:test"]);

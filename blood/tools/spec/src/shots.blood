@@ -1,4 +1,4 @@
-namespace vida.spec
+namespace vida.audit.spec
 
 fn rows(s: std.json.DocNode, key: str, sep: str) -> str {
     let .Some(items) = s.get(key) else { return "" }
