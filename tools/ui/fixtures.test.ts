@@ -101,7 +101,13 @@ test("демо перевіряє поля у порядку макета з о�
         (n) => n.l?.k === "button" && n.n === "Button " + form.submit,
       );
       expect(submit, id).toHaveLength(1);
-      expect(submit[0]?.l?.to, id).toMatch(/(?:^|>)[A-Z]+-\d+$/);
+      const to = submit[0]?.l?.to ?? "";
+      if (to === "back" || /^(done|undo):[^>]+$/.test(to)) {
+        expect(
+          all.some((s) => flatten(s).some((n) => n.l?.to === id)),
+          id,
+        ).toBe(true);
+      } else expect(to, id).toMatch(/(?:^|>)[A-Z]+-\d+$/);
       expect(scenariosFor(id)).toEqual(
         forms.filter((s) => s.value !== "invalid" || !!form.error),
       );

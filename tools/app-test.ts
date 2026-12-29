@@ -3,6 +3,8 @@
 // Запуск: bun run app:test [ID для знімків…]
 import { join, sep } from "node:path";
 import { ROOT, prototype } from "./lib.ts";
+import { screens } from "./ui/ir.ts";
+import type { Node } from "../test-app/src/types.ts";
 import { buildApp, DIST } from "./app.ts";
 import { fixture, lists } from "../test-app/src/fixtures.ts";
 import { textForms, editingForms, extraFields, fieldError, requestStates, scenarios, searchPages } from "../test-app/src/scenarios.ts";
@@ -32,6 +34,27 @@ const base = `http://127.0.0.1:${server.port}/`;
 const view = new Bun.WebView({ width: 390, height: 872 });
 await view.navigate(base);
 const proto = await prototype();
+const formTargets = new Map<string, string>();
+const formParents = new Map<string, string[]>();
+function formAction(n: Node, label: string): string | undefined {
+  if (n.l?.k === "button" && n.n === "Button " + label) return n.l.to;
+  for (const child of n.ch ?? []) {
+    const action = formAction(child, label);
+    if (action) return action;
+  }
+}
+for (const screen of await screens()) {
+  const form = textForms[screen.id];
+  if (!form) continue;
+  const action = formAction(screen, form.submit);
+  if (!action) throw Error("Немає кнопки " + screen.id);
+  formTargets.set(screen.id, action);
+  if (action === "back" || /^(done|undo):[^>]+$/.test(action)) {
+    const parents = Object.keys(proto).filter(key => proto[key].links.some(l => l.to === screen.id));
+    if (!parents.length) throw Error("Немає входу до " + screen.id);
+    formParents.set(screen.id, parents);
+  }
+}
 const problems: string[] = [];
 const shots = process.argv.slice(2);
 
@@ -134,11 +157,28 @@ const stateChecks = Promise.all(Array.from({length:Math.min(5,cores,cases.length
       if ((lists[id] || searchPages.includes(id)) && !item) throw new Error(`${id}: немає однозначного запису для пошуку`);
       // Інший query гарантує новий документ навіть для однакових режимів.
       await w.tab.evaluate("(()=>{localStorage.clear();sessionStorage.clear()})()");
-      await w.tab.navigate(`${w.at}?case=${++run}&states=${value}#${id}`);
+      const action = formTargets.get(id);
+      const parents = formParents.get(id);
+      const from = value === "offline" ? parents?.at(-1) : parents?.[0];
+      await w.tab.navigate(`${w.at}?case=${++run}&states=${from ? "" : value}#${from ?? id}`);
       await w.tab.evaluate(stateReady);
       if(scenario.resource==="name-form"){
         const form=textForms[id];
-        const target=proto[id]?.links.find(l=>l.k==="button" && l.to!=="back" && !l.to.startsWith("confirm:"))?.to.split(">").at(-1);
+        const target=from ?? (action ?? proto[id]?.links.find(l=>l.k==="button")?.to)?.split(">").at(-1);
+        if(from) await w.tab.evaluate(`(async()=>{
+          document.querySelector('main a[href="#${id}"]').click();
+          await ${stateReady};
+          if(location.hash!=='#${id}')throw Error('Не відкрито ${id} з ${from}');
+          if('${value}'==='invalid'){
+            const input=document.querySelector('main input');
+            Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,'');
+            input.dispatchEvent(new Event('input',{bubbles:true}));
+          }
+          const select=document.querySelector('main select');
+          select.value='${value}';
+          select.dispatchEvent(new Event('change',{bubbles:true}));
+          await ${stateReady};
+        })()`);
         if(!target || !proto[target])throw Error(`${id}: немає цілі форми`);
         const result=await w.tab.evaluate<string>(`(async()=>{
           const q=s=>document.querySelector(s), field=q('main input'), panel=q('[data-state="${value}"]');
@@ -150,6 +190,13 @@ const stateChecks = Promise.all(Array.from({length:Math.min(5,cores,cases.length
             input.dispatchEvent(new Event('input',{bubbles:true}));
             await paint();
           };
+          const saved=()=>{
+            if(location.hash!=='#${target}'||new URL(location.href).searchParams.get('states'))return 'не виконано дію форми '+location.hash;
+            const notice=${JSON.stringify(from && action!=="back" ? action?.split(":").slice(1).join(":") : "")};
+            if(notice && ![...document.querySelectorAll('[role=status]')].some(el=>el.innerText.includes(notice)))return 'немає повідомлення '+notice;
+            if(${action?.startsWith("undo:") ?? false} && !q('[role=status] button'))return 'немає скасування';
+            return '';
+          };
           if('${value}'==='save-error' && ${form?.editing ?? editingForms.includes(id)}){
             const original=${JSON.stringify(proto[id]?.links.filter(l=>l.k==="field").map(l=>"v" in l ? l.v : null))};
             const inputs=[...document.querySelectorAll('main input')];
@@ -159,7 +206,7 @@ const stateChecks = Promise.all(Array.from({length:Math.min(5,cores,cases.length
             if(inputs.some((el,i)=>i!==1 && el.value!==(${!!form && !form.error}?"":original[i])))return 'втрачено незмінені поля';
             panel.querySelector('button').click();
             await ${stateReady};
-            return location.hash==='#${target}'?'':'повтор редагування';
+            return saved();
           }
           if(${!!fieldError(id,0,'')}){
             await type('   ');
@@ -202,7 +249,7 @@ const stateChecks = Promise.all(Array.from({length:Math.min(5,cores,cases.length
           if([...document.querySelectorAll('main input')].slice(1).some((input,i)=>input.value!==draft[i]))return 'втрачено додаткові поля';
           ('${value}'==='save-error'?panel.querySelector('button'):submit).click();
           await ${stateReady};
-          return location.hash==='#${target}' && !new URL(location.href).searchParams.get('states')?'':'не виконано дію форми '+location.hash;
+          return saved();
         })()`);
         if(result) problems.push(`${id} ${value}: ${result}`);
         else stateCount++;
