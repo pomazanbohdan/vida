@@ -1,0 +1,133 @@
+namespace vida.states
+
+struct Binding { value: str, attachment: bool, create: str }
+struct Registry { rows: Map<str,Vec<Binding>>, registered: u64 }
+
+fn strings(node: std.json.DocNode) -> Option<Vec<str>> {
+    if !node.is_array() { return .None }
+    let ids = Vec.new<str>()
+    for i in 0..node.len() {
+        let .Some(n) = node.at(i) else { return .None }
+        let .Some(id) = n.as_str() else { return .None }
+        ids.push(move id)
+    }
+    .Some(move ids)
+}
+
+fn groups(data: std.json.DocNode, demo: yaml.Doc, scenarios: std.json.DocNode) -> Option<Map<str,Vec<str>>> {
+    let .Some(root) = demo.root_id() else { return .None }
+    let .Some(map) = demo.get(root,"lists") else { return .None }
+    if !(demo.kind(map) is .Map) { return .None }
+    let lists = Vec.new<str>()
+    let without = Vec.new<str>()
+    let collections = Set.new<str>()
+    for i in 0..scenarios.len() {
+        let .Some(row) = scenarios.at(i) else { return .None }
+        if row.get("create").is_none() { continue }
+        let .Some(anchors) = row.get("anchors") else { return .None }
+        let .Some(ids) = strings(anchors) else { return .None }
+        for id in ids { let _ = collections.insert(id.clone()) }
+    }
+    for i in 0..(demo.child_count(map)/2) {
+        let .Some(k) = demo.at(map,i*2) else { return .None }
+        let .Some(id) = demo.as_str(k) else { return .None }
+        if !collections.contains(id) { without.push(id.clone()) }
+        lists.push(move id)
+    }
+    let .Some(pages) = data.get("searchPages") else { return .None }
+    let .Some(search) = strings(pages) else { return .None }
+    let searchable = lists.clone()
+    for id in search { searchable.push(id.clone()) }
+    let .Some(detail) = data.get("details") else { return .None }
+    let .Some(details) = strings(detail) else { return .None }
+    let denied = Vec.new<str>()
+    for id in details {
+        if id != "FILE-05" { denied.push(id.clone()) }
+    }
+    let .Some(text) = data.get("textForms") else { return .None }
+    let .Some(extra) = data.get("extraFields") else { return .None }
+    if !text.is_object() || !extra.is_object() { return .None }
+    let forms = Vec.new<str>()
+    let fields = text.fields()
+    while fields.next(text) is .Some(f) {
+        if extra.get(f.key_str()).is_none() { forms.push(f.key_str()) }
+    }
+    let more = extra.fields()
+    while more.next(extra) is .Some(f) { forms.push(f.key_str()) }
+    for key in ["editingForms","additionalForms"] {
+        let .Some(items) = data.get(key) else { return .None }
+        let .Some(ids) = strings(items) else { return .None }
+        for id in ids {
+            if key != "editingForms" || extra.get(id).is_none() { forms.push(id.clone()) }
+        }
+    }
+    let invalid = Vec.new<str>()
+    for id in forms {
+        if text.get(id) is .Some(form) {
+            if vida.ir.text(form,"error").is_empty() { continue }
+        }
+        invalid.push(id.clone())
+    }
+    let out = Map.new<str,Vec<str>>()
+    out.insert("lists",move lists)
+    out.insert("searchPages",move search)
+    out.insert("searchable",move searchable)
+    out.insert("withoutCreate",move without)
+    out.insert("details",move details)
+    out.insert("denied",move denied)
+    out.insert("forms",move forms)
+    out.insert("invalid",move invalid)
+    .Some(move out)
+}
+
+fn register(ids: Vec<str>, row: std.json.DocNode, known: Set<str>, mut registry: Registry) -> str {
+    let value = vida.ir.text(row,"value")
+    if value.is_empty() { return "Сценарій без value" }
+    let attachment = false
+    if row.get("attachment") is .Some(flag) {
+        let .Some(b) = flag.as_bool() else { return "Некоректний attachment" }
+        attachment = b
+    }
+    let create = ""
+    if row.get("create") is .Some(action) {
+        let .Some(pair) = strings(action) else { return "Некоректна дія створення" }
+        if pair.len() != 2 { return "Некоректна дія створення" }
+        if !std.text.trim(pair[1]).is_empty() { create = pair[0].clone() }
+    }
+    for id in ids {
+        if !known.contains(id) { return "Невідомий екран сценарію $id" }
+        let entries = registry.rows.remove(id) ?? Vec.new<Binding>()
+        for entry in entries {
+            if entry.value == value { return "Повтор сценарію $id $value" }
+        }
+        entries.push(Binding { value: value.clone(), attachment: attachment, create: create.clone() })
+        registry.rows.insert(id.clone(),move entries)
+        registry.registered += 1
+    }
+    ""
+}
+
+fn bindings(data: std.json.DocNode, demo: yaml.Doc, known: Set<str>, mut registry: Registry) -> str {
+    let .Some(rows) = data.get("scenarios") else { return "Немає scenarios" }
+    let .Some(requests) = data.get("requestStates") else { return "Немає requestStates" }
+    if !rows.is_array() || !requests.is_array() { return "Некоректні сценарії" }
+    let .Some(index) = groups(data,demo,rows) else { return "Некоректні групи сценаріїв" }
+    for i in 0..rows.len() {
+        let .Some(row) = rows.at(i) else { return "Некоректний сценарій" }
+        let .Some(anchors) = row.get("anchors") else { return "Немає anchors" }
+        let key = anchors.as_str() ?? ""
+        let .Some(ids) = (if anchors.is_array() { strings(anchors) } else { index.lookup(key) }) else { return "Невідома група $key" }
+        let request = if row.get("request") is .Some(flag) { flag.as_bool() ?? false } else { false }
+        if request {
+            for j in 0..requests.len() {
+                let .Some(item) = requests.at(j) else { return "Некоректний requestStates" }
+                let problem = register(ids,item,known,mut registry)
+                if !problem.is_empty() { return problem }
+            }
+        } else {
+            let problem = register(ids,row,known,mut registry)
+            if !problem.is_empty() { return problem }
+        }
+    }
+    ""
+}

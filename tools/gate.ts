@@ -230,7 +230,7 @@ async function preCommit() {
       if (result.status === "rejected") throw result.reason;
     await step("C5 згенероване", s, ["bun", "run", "app:generate"]);
     await step("C5/C6 verify --fast", s, ["bun", "tools/verify.ts", "--fast"]);
-    const ir = await step("C7 опис UI й переклади", s, ["bun", "tools/ui/ir.ts"]);
+    const ir = await step("C7 опис UI й переклади", s, ["bun", "tools/ui/ir.ts", "--compare-progress"]);
     const summary = ir.split("\n").find(line => line.startsWith("Стани демо ·"));
     if (summary) console.log(summary.trim());
     const drift = await step("C5 згенероване", s, ["git", "status", "--porcelain", "--untracked-files=all"]);
@@ -289,7 +289,7 @@ async function ci(base?: string) {
   await ratchet(here, known);
   await testRules(here, known);
   await step("тести", here, ["bun", "test"]);
-  await step("опис UI й переклади", here, ["bun", "tools/ui/ir.ts"]);
+  await step("опис UI й переклади", here, ["bun", "tools/ui/ir.ts", "--ci"]);
   await step("збірка демо", here, ["bun", "run", "app:build"]);
 }
 

@@ -1,0 +1,74 @@
+namespace vida.states
+
+fn percent(covered: u64, required: u64) -> str {
+    if required == 0 { return "null" }
+    let tenths = (covered*1000 + required/2) / required
+    let whole = tenths/10
+    let digit = tenths%10
+    if digit == 0 { return "$whole" }
+    "$whole.$digit"
+}
+
+fn summary(r: Report, registry: Registry) -> str {
+    let applicable = r.rows.len()
+    let standalone = r.separate.len()
+    let classified = applicable+standalone
+    let pending = r.pending.len()
+    let n = classified+pending
+    let remaining = r.required-r.covered
+    let pct = percent(r.covered,r.required)
+    "{\"screens\":$n,\"classified\":$classified,\"applicable\":$applicable,\"standalone\":$standalone,\"unclassified\":$pending,\"complete\":${r.complete},\"required\":${r.required},\"covered\":${r.covered},\"remaining\":$remaining,\"incomplete\":${r.incomplete},\"percent\":$pct,\"registered\":${registry.registered},\"withScenarios\":${registry.rows.len()}}"
+}
+
+fn headline(r: Report) -> str {
+    let pct = if r.required == 0 { "—" } else { percent(r.covered,r.required) }
+    let classified = r.rows.len()+r.separate.len()
+    let n = classified+r.pending.len()
+    "Стани демо · ${r.covered}/${r.required} ($pct%) · залишилось ${r.required-r.covered}, з них частково ${r.incomplete} · визначено $classified/$n екранів (за правилами ${r.rows.len()}, окремо ${r.separate.len()}) · без класифікації ${r.pending.len()}"
+}
+
+fn json_report(r: Report, registry: Registry) -> str fails { std.json.Bad } {
+    let states = Vec.new<str>()
+    for key in r.order {
+        if r.states.get_view(key) is .Some(count) {
+            states.push("${std.json.encode(key)}:${std.json.encode(count)}")
+        }
+    }
+    let values = std.text.join(states,",")
+    let data = "{\"summary\":${summary(r,registry)},\"byState\":{$values},\"rows\":${std.json.encode(r.rows)},\"unclassified\":${std.json.encode(r.pending)},\"separate\":${std.json.encode(r.separate)}}"
+    std.json.format_pretty(data)?
+}
+
+fn markdown(r: Report, registry: Registry) -> str {
+    let out = std.text.Builder.new()
+    out.push_str("# Покриття станів демо\n\n${headline(r)}\n\n")
+    out.push_str("Усі обов’язкові стани є на ${r.complete} екранах. Загалом зареєстровано ${registry.registered} сценаріїв на ${registry.rows.len()} екранах.\n\n")
+    out.push_str("Кожна пара екрана і стану врахована один раз. Це реєстрація сценаріїв. Поведінку перевіряє bun run app:test.\n\n")
+    out.push_str("| Стан | Є | Потрібно | Залишилось |\n|---|---:|---:|---:|\n")
+    for key in r.order {
+        if r.states.get_view(key) is .Some(count) {
+            out.push_str("| $key | ${count.covered} | ${count.required} | ${count.missing.len()} |\n")
+        }
+    }
+    out.push_str("\n## Залишок за екранами\n\n")
+    for row in r.rows {
+        if row.missing.is_empty() { continue }
+        let labels = Vec.new<str>()
+        for value in row.missing {
+            if row.incomplete.get_view(value) is .Some(reason) { labels.push("$value ($reason)") }
+            else { labels.push(value.clone()) }
+        }
+        let line = std.text.join(labels,", ")
+        out.push_str("- ${row.title} — $line\n")
+    }
+    out.push_str("\n## Екрани без загальних станів даних\n\n")
+    for row in r.separate { out.push_str("- ${row.title} — ${row.reason}\n") }
+    out.push_str("\n## Потребують класифікації\n\nОзнаки з макетів не впливають на відсоток.\n")
+    for row in r.pending {
+        let hints = std.text.join(row.hints,", ")
+        let suffix = if hints.is_empty() { "" } else { " — $hints" }
+        out.push_str("\n- ${row.title}$suffix")
+    }
+    out.push_str("\n")
+    out.finish()
+}

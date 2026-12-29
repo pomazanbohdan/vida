@@ -1,8 +1,9 @@
 // Макет і переходи → проміжний опис UI (build/ui/ir.json) з перевіркою. Запуск: bun run ui:ir
+import { deepStrictEqual } from "node:assert";
 import { join } from "node:path";
 import { ROOT } from "../lib.ts";
 import { screenStates } from "./states.ts";
-import { progress } from "./progress.ts";
+import { measure } from "./progress.ts";
 import { bindList, lists } from "../../test-app/src/fixtures.ts";
 import { scenarios, searchPages } from "../../test-app/src/scenarios.ts";
 import { baked, catalogs, check, type Fixed } from "../l10n/check.ts";
@@ -301,7 +302,17 @@ if (import.meta.main) {
     process.exit(1);
   }
   const states = screenStates(ir);
-  await progress(all);
+  if (process.argv.includes("--ci")) {
+    // CI runs with Bun only until the Blood toolchain is provisioned there.
+    measure(all, await yaml<Parameters<typeof measure>[1]>("spec/ui/states.yaml"), scenarios);
+  } else {
+    const report = await Bun.$`blood run vida.states.main -- progress`.cwd(join(ROOT, "blood")).text();
+    if (process.argv.includes("--compare-progress")) {
+      const expected = measure(all, await yaml<Parameters<typeof measure>[1]>("spec/ui/states.yaml"), scenarios);
+      deepStrictEqual(await Bun.file(join(ROOT, "build/ui/progress.json")).json(), expected);
+    }
+    console.log(report.split("\n", 1)[0]);
+  }
   await Bun.write(join(ROOT, "build/ui/states.json"), JSON.stringify(states, null, 2));
   console.log(`Стани UI: ${states.matches.length} екранів, вирішити: ${states.review.length} → build/ui/states.json`);
   await Bun.write(join(ROOT, "build/ui/ir.json"), JSON.stringify(ir));

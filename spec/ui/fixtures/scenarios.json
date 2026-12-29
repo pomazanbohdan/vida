@@ -1,0 +1,687 @@
+{
+  "searchPages": [
+    "CAL-07",
+    "CHN-22",
+    "CON-06",
+    "INF-06",
+    "INF-43",
+    "NAV-08",
+    "SET-38"
+  ],
+  "details": [
+    "FILE-05",
+    "NOTE-11",
+    "NOTE-26",
+    "NOTE-27",
+    "TASK-09",
+    "TASK-42",
+    "CON-09",
+    "CAL-35"
+  ],
+  "extraFields": {
+    "CAL-20": [
+      "Повідомлення"
+    ],
+    "CON-13": [
+      "Телефон"
+    ],
+    "CON-27": [
+      "Телефон",
+      "E-mail",
+      "Нотатка"
+    ],
+    "CON-43": [
+      "Телефон",
+      "E-mail",
+      "Нотатка"
+    ],
+    "FRM-17": [
+      "Опис"
+    ],
+    "INF-16": [
+      "Опис"
+    ],
+    "SPC-05": [
+      "Опис"
+    ],
+    "TASK-52": [
+      "Дата"
+    ],
+    "TASK-66": [
+      "Адреса"
+    ]
+  },
+  "textForms": {
+    "CAL-25": {
+      "submit": "Зберегти опис",
+      "editing": true
+    },
+    "INF-08": {
+      "submit": "Зберегти",
+      "editing": true
+    },
+    "INF-16": {
+      "submit": "Зберегти",
+      "editing": true,
+      "error": "Введіть назву"
+    },
+    "INF-25": {
+      "submit": "Зберегти",
+      "editing": true
+    },
+    "NOTE-38": {
+      "submit": "Створити папку",
+      "error": "Введіть назву папки"
+    },
+    "NOTE-43": {
+      "submit": "Створити",
+      "error": "Введіть назву"
+    },
+    "PRF-03": {
+      "submit": "Зберегти",
+      "editing": true,
+      "error": "Введіть імʼя"
+    },
+    "PRF-04": {
+      "submit": "Зберегти",
+      "editing": true
+    },
+    "PRF-05": {
+      "submit": "Зберегти",
+      "editing": true,
+      "error": "Введіть статус"
+    },
+    "PRF-07": {
+      "submit": "Зберегти",
+      "editing": true,
+      "error": "Введіть імʼя"
+    },
+    "PRF-09": {
+      "submit": "Зберегти",
+      "editing": true,
+      "error": "Введіть назву поля"
+    },
+    "SPC-58": {
+      "submit": "Створити категорію",
+      "error": "Введіть назву категорії"
+    },
+    "TASK-13": {
+      "submit": "Зберегти підзадачі"
+    },
+    "TASK-29": {
+      "submit": "Додати",
+      "error": "Введіть назву задачі"
+    },
+    "TASK-32": {
+      "submit": "Зберегти"
+    },
+    "CON-13": {
+      "submit": "Зберегти",
+      "error": "Введіть імʼя"
+    },
+    "FRM-19": {
+      "submit": "Зберегти",
+      "editing": true
+    },
+    "INF-20": {
+      "submit": "Створити",
+      "error": "Введіть назву"
+    },
+    "INF-45": {
+      "submit": "Зберегти",
+      "editing": true
+    },
+    "INF-47": {
+      "submit": "Зберегти",
+      "editing": true
+    },
+    "PRF-14": {
+      "submit": "Зберегти",
+      "editing": true
+    },
+    "PRF-15": {
+      "submit": "Зберегти",
+      "editing": true
+    },
+    "PRF-16": {
+      "submit": "Зберегти",
+      "editing": true,
+      "error": "Введіть назву поля"
+    },
+    "PRF-17": {
+      "submit": "Зберегти",
+      "editing": true,
+      "error": "Введіть назву поля"
+    },
+    "PRF-18": {
+      "submit": "Зберегти",
+      "editing": true,
+      "error": "Введіть назву поля"
+    },
+    "PRF-19": {
+      "submit": "Зберегти",
+      "editing": true,
+      "error": "Введіть назву поля"
+    },
+    "PRF-20": {
+      "submit": "Зберегти",
+      "editing": true,
+      "error": "Введіть назву поля"
+    },
+    "PRF-21": {
+      "submit": "Зберегти",
+      "editing": true
+    },
+    "SET-40": {
+      "submit": "Надіслати",
+      "error": "Введіть повідомлення"
+    },
+    "SPC-54": {
+      "submit": "Зберегти вступ",
+      "editing": true
+    },
+    "TASK-16": {
+      "submit": "Зберегти",
+      "error": "Вкажіть бюджетну статтю"
+    },
+    "TASK-54": {
+      "submit": "Опублікувати"
+    },
+    "TASK-60": {
+      "submit": "Створити запитання",
+      "error": "Введіть запитання"
+    },
+    "TASK-72": {
+      "submit": "Надіслати",
+      "error": "Введіть відповідь"
+    }
+  },
+  "editingForms": [
+    "CAL-36",
+    "CHL-11",
+    "CON-03",
+    "CON-27",
+    "CON-43",
+    "FILE-03",
+    "FRM-17",
+    "FRM-21",
+    "NOTE-41",
+    "NOTE-64",
+    "NOTE-66",
+    "SPC-05",
+    "SPC-55",
+    "SPC-56",
+    "TASK-03"
+  ],
+  "additionalForms": [
+    "CAL-09",
+    "CAL-19",
+    "CAL-21",
+    "CHL-21",
+    "CHL-22",
+    "CHL-30",
+    "CON-39",
+    "FILE-20",
+    "TASK-04",
+    "TASK-40",
+    "TASK-74",
+    "TASK-100"
+  ],
+  "requestStates": [
+    {
+      "value": "loading",
+      "label": "Завантаження…",
+      "icon": "refresh-cw",
+      "action": "Скасувати"
+    },
+    {
+      "value": "error",
+      "label": "Не вдалося завантажити",
+      "icon": "triangle-alert",
+      "action": "Спробувати ще раз"
+    }
+  ],
+  "scenarios": [
+    {
+      "layer": "connection",
+      "resource": "chat-search",
+      "value": "offline",
+      "anchors": [
+        "CHL-07"
+      ],
+      "target": "CHL-08",
+      "label": "Офлайн"
+    },
+    {
+      "layer": "content",
+      "resource": "chat-search",
+      "value": "no-results",
+      "anchors": [
+        "CHL-07"
+      ],
+      "target": "CHL-09",
+      "label": "Нічого не знайдено"
+    },
+    {
+      "layer": "resource",
+      "resource": "task",
+      "value": "conflict",
+      "anchors": [
+        "TASK-09"
+      ],
+      "target": "TASK-18",
+      "label": "Конфлікт статусу"
+    },
+    {
+      "layer": "resource",
+      "resource": "contact",
+      "value": "conflict",
+      "anchors": [
+        "CON-20"
+      ],
+      "target": "CON-22",
+      "label": "Розбіжність у картці"
+    },
+    {
+      "layer": "access",
+      "resource": "file",
+      "value": "no-access",
+      "anchors": [
+        "FILE-05"
+      ],
+      "target": "FILE-10",
+      "label": "Немає доступу"
+    },
+    {
+      "layer": "resource",
+      "resource": "file",
+      "value": "interrupted",
+      "anchors": [
+        "FILE-08"
+      ],
+      "target": "FILE-07",
+      "label": "Передавання перервано"
+    },
+    {
+      "layer": "resource",
+      "resource": "file",
+      "value": "no-space",
+      "anchors": [
+        "FILE-08"
+      ],
+      "target": "FILE-09",
+      "label": "Бракує місця"
+    },
+    {
+      "layer": "access",
+      "resource": "file",
+      "value": "no-access",
+      "anchors": [
+        "NOTE-11"
+      ],
+      "attachment": true,
+      "target": "NOTE-51",
+      "label": "Файл без доступу"
+    },
+    {
+      "layer": "access",
+      "resource": "file",
+      "value": "no-access",
+      "anchors": [
+        "TASK-09"
+      ],
+      "attachment": true,
+      "target": "TASK-89",
+      "label": "Файл без доступу"
+    },
+    {
+      "layer": "resource",
+      "resource": "project",
+      "value": "pending-sync",
+      "anchors": [
+        "TASK-42"
+      ],
+      "target": "TASK-79",
+      "label": "Офлайн · зміни чекають"
+    },
+    {
+      "layer": "resource",
+      "resource": "note",
+      "value": "synced",
+      "anchors": [
+        "NOTE-26"
+      ],
+      "target": "NOTE-27",
+      "label": "Синхронізовано"
+    },
+    {
+      "layer": "connection",
+      "resource": "note",
+      "value": "device-only",
+      "anchors": [
+        "NOTE-26"
+      ],
+      "target": "NOTE-28",
+      "label": "Лише на пристрої"
+    },
+    {
+      "layer": "connection",
+      "resource": "note",
+      "value": "peers-offline",
+      "anchors": [
+        "NOTE-26"
+      ],
+      "target": "NOTE-29",
+      "label": "Інші пристрої не в мережі"
+    },
+    {
+      "layer": "connection",
+      "resource": "network",
+      "value": "offline",
+      "anchors": "details",
+      "label": "Офлайн"
+    },
+    {
+      "layer": "access",
+      "resource": "detail",
+      "value": "resource-denied",
+      "anchors": "denied",
+      "label": "Немає доступу до запису"
+    },
+    {
+      "layer": "resource",
+      "resource": "note",
+      "value": "conflict",
+      "anchors": [
+        "NOTE-25"
+      ],
+      "label": "Конфлікт нотатки"
+    },
+    {
+      "layer": "resource",
+      "resource": "file",
+      "value": "conflict",
+      "anchors": [
+        "FILE-06"
+      ],
+      "label": "Конфлікт файла"
+    },
+    {
+      "layer": "action",
+      "resource": "name-form",
+      "value": "invalid",
+      "anchors": "invalid",
+      "label": "Введіть назву"
+    },
+    {
+      "layer": "action",
+      "resource": "name-form",
+      "value": "save-error",
+      "anchors": "forms",
+      "label": "Не вдалося зберегти зміни"
+    },
+    {
+      "layer": "connection",
+      "resource": "name-form",
+      "value": "offline",
+      "anchors": "forms",
+      "label": "Офлайн · Чернетка на пристрої"
+    },
+    {
+      "layer": "resource",
+      "resource": "note",
+      "value": "sync-error",
+      "anchors": [
+        "NOTE-27"
+      ],
+      "label": "Не вдалося синхронізувати"
+    },
+    {
+      "layer": "resource",
+      "resource": "task",
+      "value": "sync-error",
+      "anchors": [
+        "TASK-09"
+      ],
+      "label": "Не вдалося синхронізувати"
+    },
+    {
+      "resource": "project-notes",
+      "anchors": [
+        "TASK-47"
+      ],
+      "create": [
+        "NOTE-11",
+        "Створити нотатку"
+      ],
+      "layer": "content",
+      "value": "empty",
+      "label": "Тут поки порожньо"
+    },
+    {
+      "resource": "project-files",
+      "anchors": [
+        "TASK-48"
+      ],
+      "create": [
+        "TASK-87",
+        "Додати файл"
+      ],
+      "layer": "content",
+      "value": "empty",
+      "label": "Тут поки порожньо"
+    },
+    {
+      "resource": "note-list",
+      "anchors": [
+        "NOTE-01",
+        "NOTE-02"
+      ],
+      "create": [
+        "NOTE-21",
+        "Створити нотатку"
+      ],
+      "layer": "content",
+      "value": "empty",
+      "label": "Тут поки порожньо"
+    },
+    {
+      "resource": "file-list",
+      "anchors": [
+        "FILE-01"
+      ],
+      "create": [
+        "FILE-20",
+        "Створити папку"
+      ],
+      "layer": "content",
+      "value": "empty",
+      "label": "Тут поки порожньо"
+    },
+    {
+      "resource": "chat-list",
+      "anchors": [
+        "CHL-01",
+        "CHL-02",
+        "CHL-03",
+        "CHL-05",
+        "CHL-26"
+      ],
+      "create": [
+        "CHL-19",
+        "Нова розмова"
+      ],
+      "layer": "content",
+      "value": "empty",
+      "label": "Тут поки порожньо"
+    },
+    {
+      "resource": "channels",
+      "anchors": [
+        "CHL-04"
+      ],
+      "create": [
+        "CHL-22",
+        "Новий канал"
+      ],
+      "layer": "content",
+      "value": "empty",
+      "label": "Тут поки порожньо"
+    },
+    {
+      "resource": "personal-chats",
+      "anchors": [
+        "CHL-28"
+      ],
+      "create": [
+        "CHL-29",
+        "Нова розмова"
+      ],
+      "layer": "content",
+      "value": "empty",
+      "label": "Тут поки порожньо"
+    },
+    {
+      "resource": "personal-notes",
+      "anchors": [
+        "NOTE-54"
+      ],
+      "create": [
+        "NOTE-55",
+        "Створити нотатку"
+      ],
+      "layer": "content",
+      "value": "empty",
+      "label": "Тут поки порожньо"
+    },
+    {
+      "resource": "projects",
+      "anchors": [
+        "TASK-01"
+      ],
+      "create": [
+        "TASK-04",
+        "Новий проєкт"
+      ],
+      "layer": "content",
+      "value": "empty",
+      "label": "Тут поки порожньо"
+    },
+    {
+      "resource": "project-tasks",
+      "anchors": [
+        "TASK-06"
+      ],
+      "create": [
+        "TASK-10",
+        "Нова задача"
+      ],
+      "layer": "content",
+      "value": "empty",
+      "label": "Тут поки порожньо"
+    },
+    {
+      "resource": "tasks",
+      "anchors": [
+        "TASK-22",
+        "TASK-23",
+        "TASK-24"
+      ],
+      "create": [
+        "TASK-29",
+        "Додати задачу"
+      ],
+      "layer": "content",
+      "value": "empty",
+      "label": "Тут поки порожньо"
+    },
+    {
+      "resource": "contacts",
+      "anchors": [
+        "CON-01"
+      ],
+      "create": [
+        "CON-05",
+        "Додати контакт"
+      ],
+      "layer": "content",
+      "value": "empty",
+      "label": "Тут поки порожньо"
+    },
+    {
+      "resource": "agenda",
+      "anchors": [
+        "CAL-05"
+      ],
+      "create": [
+        "CAL-08",
+        "Створити в календарі"
+      ],
+      "layer": "content",
+      "value": "empty",
+      "label": "Тут поки порожньо"
+    },
+    {
+      "layer": "content",
+      "resource": "list",
+      "value": "empty",
+      "anchors": "withoutCreate",
+      "label": "Тут поки порожньо"
+    },
+    {
+      "layer": "connection",
+      "resource": "network",
+      "value": "offline",
+      "anchors": "searchable",
+      "label": "Офлайн"
+    },
+    {
+      "layer": "content",
+      "resource": "search",
+      "value": "no-results",
+      "anchors": "searchable",
+      "label": "Нічого не знайдено"
+    },
+    {
+      "resource": "list",
+      "anchors": "lists",
+      "request": true
+    },
+    {
+      "resource": "search",
+      "anchors": "searchPages",
+      "request": true
+    },
+    {
+      "resource": "chat-search",
+      "anchors": [
+        "CHL-07"
+      ],
+      "request": true
+    },
+    {
+      "resource": "detail",
+      "anchors": "details",
+      "request": true
+    },
+    {
+      "layer": "resource",
+      "resource": "delivery",
+      "value": "not-sent",
+      "anchors": [
+        "MSG-01",
+        "MSG-02"
+      ],
+      "label": "Не надіслано"
+    },
+    {
+      "layer": "access",
+      "resource": "space",
+      "value": "revoked",
+      "anchors": [
+        "NAV-10"
+      ],
+      "label": "Доступ відкликано"
+    }
+  ]
+}

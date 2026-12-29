@@ -1,6 +1,3 @@
-import { join } from "node:path";
-import { ROOT } from "../lib.ts";
-import { scenarios } from "../../test-app/src/scenarios.ts";
 import type { Node, Screen } from "../../test-app/src/types.ts";
 
 type Rules = {
@@ -177,71 +174,4 @@ export function measure(
     withScenarios: actual.size,
   };
   return { summary, byState, rows, unclassified, separate };
-}
-
-export async function progress(all: Screen[]) {
-  const spec = Bun.YAML.parse(
-    await Bun.file(join(ROOT, "spec/ui/states.yaml")).text(),
-  ) as Rules;
-  const report = measure(all, spec, scenarios);
-  const { summary: s, byState, rows } = report;
-  const line = `Стани демо · ${s.covered}/${s.required} (${s.percent ?? "—"}%) · залишилось ${s.remaining}, з них частково ${s.incomplete} · визначено ${s.classified}/${s.screens} екранів (за правилами ${s.applicable}, окремо ${s.standalone}) · без класифікації ${s.unclassified}`;
-  const md = [
-    "# Покриття станів демо",
-    "",
-    line,
-    "",
-    `Усі обов’язкові стани є на ${s.complete} екранах. Загалом зареєстровано ${s.registered} сценаріїв на ${s.withScenarios} екранах.`,
-    "",
-    "Кожна пара екрана і стану врахована один раз. Це реєстрація сценаріїв. Поведінку перевіряє bun run app:test.",
-    "",
-    "| Стан | Є | Потрібно | Залишилось |",
-    "|---|---:|---:|---:|",
-    ...Object.entries(byState).map(
-      ([key, r]) =>
-        `| ${key} | ${r.covered} | ${r.required} | ${r.missing.length} |`,
-    ),
-    "",
-    "## Залишок за екранами",
-    "",
-    ...rows
-      .filter((r) => r.missing.length)
-      .map(
-        (r) =>
-          `- ${r.title} — ${r.missing.map((v) => (r.incomplete[v] ? v + " (" + r.incomplete[v] + ")" : v)).join(", ")}`,
-      ),
-    "",
-    "## Екрани без загальних станів даних",
-    "",
-    ...report.separate.map((r) => "- " + r.title + " — " + r.reason),
-    "",
-    "## Потребують класифікації",
-    "",
-    "Ознаки з макетів не впливають на відсоток.",
-    "",
-    ...report.unclassified.map(
-      (r) => `- ${r.title}${r.hints.length ? " — " + r.hints.join(", ") : ""}`,
-    ),
-    "",
-  ];
-  await Bun.write(
-    join(ROOT, "build/ui/progress.json"),
-    JSON.stringify(report, null, 2),
-  );
-  await Bun.write(join(ROOT, "build/ui/progress.md"), md.join("\n"));
-  console.log(line);
-  return report;
-}
-
-if (import.meta.main) {
-  const { screens } = await import("./ir.ts");
-  const report = await progress(await screens());
-  for (const [kind, row] of Object.entries(report.byState))
-    if (row.missing.length)
-      console.log(
-        kind,
-        row.missing.length,
-        process.argv.includes("--all") ? row.missing.join(", ") : "",
-      );
-  console.log("build/ui/progress.md · build/ui/progress.json");
 }

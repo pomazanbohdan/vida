@@ -1,0 +1,109 @@
+namespace vida.states
+
+struct Screen { id: str, title: str, hints: Vec<str> }
+
+@derive(std.Json)
+struct Row {
+    id: str, title: str, types: Vec<str>, available: Vec<str>,
+    covered: Map<str,str>, incomplete: Map<str,str>, missing: Vec<str>,
+}
+
+@derive(std.Json)
+struct Separate { id: str, title: str, reason: str, available: Vec<str> }
+@derive(std.Json)
+struct Pending { id: str, title: str, hints: Vec<str>, available: Vec<str> }
+@derive(std.Json)
+struct Count { required: u64, covered: u64, missing: Vec<str> }
+
+struct Report {
+    rows: Vec<Row>, separate: Vec<Separate>, pending: Vec<Pending>,
+    order: Vec<str>, states: Map<str,Count>,
+    complete: u64, required: u64, covered: u64, incomplete: u64,
+}
+
+fn screen(node: std.json.DocNode, id: str, cfg: Scope) -> Screen {
+    let hints = Vec.new<str>()
+    if !cfg.types.contains(id) && !cfg.separate.contains(id) {
+        let data = Details { words: Vec.new<str>(), counts: Map.new<str,u64>() }
+        visit(node,mut data)
+        if data.counts.contains("field") || data.counts.contains("area") { hints.push("поле") }
+        if (data.counts.get("row") ?? 0) + (data.counts.get("card") ?? 0) >= 2 { hints.push("кілька рядків") }
+    }
+    Screen { id: id.clone(), title: vida.ir.text(node,"name"), hints: move hints }
+}
+
+fn matched(types: Vec<str>, available: Vec<Binding>, value: str) -> Option<Binding> {
+    if value == "no-access" && types.contains("detail") {
+        for item in available {
+            if item.value == "resource-denied" { return .Some(item.clone()) }
+        }
+    }
+    for item in available {
+        if item.value == value { return .Some(item.clone()) }
+    }
+    if value == "error" && types.contains("form") {
+        for item in available {
+            if item.value == "save-error" { return .Some(item.clone()) }
+        }
+    }
+    .None
+}
+
+fn assess(id: str, value: str, entries: Vec<Binding>, known: Set<str>, mut row: Row, mut report: Report) {
+    if !report.states.contains(value) { report.order.push(value.clone()) }
+    let count = report.states.remove(value) ?? Count { required: 0, covered: 0, missing: Vec.new<str>() }
+    report.required += 1
+    count.required += 1
+    if matched(row.types,entries,value) is .Some(item) {
+        if value == "empty" && !known.contains(item.create) {
+            row.incomplete.insert(value.clone(),"Немає дії створення")
+        } else if item.attachment {
+            row.incomplete.insert(value.clone(),"Заблоковано лише вкладення")
+        } else {
+            row.covered.insert(value.clone(),item.value.clone())
+            count.covered += 1
+            report.covered += 1
+        }
+    }
+    if !row.covered.contains(value) {
+        count.missing.push(id.clone())
+        row.missing.push(value.clone())
+    }
+    report.states.insert(value.clone(),move count)
+}
+
+fn measure(screens: Vec<Screen>, known: Set<str>, cfg: Scope, registry: Registry) -> Report {
+    let report = Report {
+        rows: Vec.new<Row>(), separate: Vec.new<Separate>(), pending: Vec.new<Pending>(),
+        order: Vec.new<str>(), states: Map.new<str,Count>(),
+        complete: 0, required: 0, covered: 0, incomplete: 0,
+    }
+    for s in screens {
+        let entries = registry.rows.get(s.id) ?? Vec.new<Binding>()
+        let available = Vec.new<str>()
+        for item in entries { available.push(item.value.clone()) }
+        if cfg.separate.lookup(s.id) is .Some(reason) {
+            report.separate.push(Separate { id: s.id.clone(), title: s.title.clone(), reason: move reason, available: move available })
+            continue
+        }
+        let .Some(types) = cfg.types.lookup(s.id) else {
+            report.pending.push(Pending { id: s.id.clone(), title: s.title.clone(), hints: s.hints.clone(), available: move available })
+            continue
+        }
+        let row = Row {
+            id: s.id.clone(), title: s.title.clone(), types: types.clone(), available: move available,
+            covered: Map.new<str,str>(), incomplete: Map.new<str,str>(), missing: Vec.new<str>(),
+        }
+        let seen = Set.new<str>()
+        for kind in types {
+            let values = cfg.rules.get(kind) ?? Vec.new<str>()
+            for value in values {
+                if seen.insert(value.clone()) { assess(s.id,value,entries,known,mut row,mut report) }
+            }
+        }
+        if row.missing.is_empty() { report.complete += 1 }
+        report.incomplete += row.incomplete.len()
+        report.rows.push(move row)
+    }
+    report
+}

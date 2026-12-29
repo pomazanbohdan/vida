@@ -1,0 +1,47 @@
+namespace vida.states
+
+fn progress_help() -> str {
+    "bun run ui:progress [--all | -n N | --summary | --json | -q]\nЗвіряє всі стани й сценарії. Типово оновлює build/ui/progress.json та progress.md і показує залишок за станами.\n--all  Усі відсутні ID за станами.\n-n, --limit N  До N ID на стан без скорочення файлів.\n--summary  Лише підсумок без запису файлів.\n--json  Підсумок JSON без запису файлів.\n-q, --quiet  Оновити обидва файли без звіту про успіх.\n"
+}
+
+fn progress(screens: Vec<Screen>, known: Set<str>, cfg: Scope, option: str, limit: u64, quiet: bool) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let source = std.sys.Fs.read_text("../spec/ui/fixtures/scenarios.json")?
+    let data = std.json.Doc.parse(source)?
+    let demo = yaml.parse(std.sys.Fs.read_text("../spec/ui/fixtures/demo.yaml")?) catch {
+        yaml.Error { line, .. } => return error("Некоректний demo.yaml, рядок $line")?,
+        _ => ?,
+    }
+    let registry = Registry { rows: Map.new<str,Vec<Binding>>(), registered: 0 }
+    let issue = bindings(data.root(),demo,known,mut registry)
+    if !issue.is_empty() { return error(issue)? }
+    let r = measure(screens,known,cfg,registry)
+    if option == "--json" {
+        std.sys.Stdio.write_out("${summary(r,registry)}\n")?
+        return 0
+    }
+    if option == "--summary" {
+        std.sys.Stdio.write_out("${headline(r)}\n")?
+        return 0
+    }
+    let json = json_report(r,registry)?
+    let md = markdown(r,registry)
+    std.sys.Fs.make_dir_all("../build/ui")?
+    if (std.sys.Fs.read_text("../build/ui/progress.json") ?? "") != json {
+        std.sys.Fs.write_atomic("../build/ui/progress.json",std.bytes.of_str(json))?
+    }
+    if (std.sys.Fs.read_text("../build/ui/progress.md") ?? "") != md {
+        std.sys.Fs.write_atomic("../build/ui/progress.md",std.bytes.of_str(md))?
+    }
+    if quiet { return 0 }
+    std.sys.Stdio.write_out("${headline(r)}\n")?
+    for key in r.order {
+        let .Some(count) = r.states.get_view(key) else { continue }
+        let n = count.missing.len()
+        if n == 0 { continue }
+        let end = if option == "--all" || limit > n { n } else { limit }
+        let ids = std.text.join(count.missing.slice(0,end),", ")
+        std.sys.Stdio.write_out("$key $n $ids\n")?
+    }
+    std.sys.Stdio.write_out("build/ui/progress.md · build/ui/progress.json\n")?
+    0
+}

@@ -17,7 +17,7 @@
     "app:test": "bun tools/app-test.ts",
     "ui:states": "bun tools/ui/preview-states.ts",
     "ui:classify": "cd blood && blood run vida.states.main --",
-    "ui:progress": "bun tools/ui/progress.ts",
+    "ui:progress": "cd blood && blood run vida.states.main -- progress",
     "ui:states:watch": "bun --hot tools/ui/preview-states.ts",
     "ui:ir": "bun tools/ui/ir.ts",
     "l10n": "cd blood && blood run vida.l10n.main --"

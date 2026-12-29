@@ -2,8 +2,11 @@
 
 Пілот навігації Blood WebAssembly з українським каталогом. Поточна PWA залишається еталоном поведінки.
 
+[Виміри швидкості, розміру коду й запуск готового бінарника](../spec/verify/blood-performance.md)
+
 ## Короткі запити з кореня
 
+- `bun run ui:progress --summary` дає підсумок без запису, `--json` повертає ті самі лічильники для автоматизації. Без опцій команда оновлює повні progress.json і progress.md. `-n 3` обмежує вивід трьома ID на стан, `--all` показує всі. Локальна ui:ir викликає той самий звіт. CI з Bun перевіряє пари через measure без публікації звітів.
 - `bun run ui:classify status -n 5` показує розміри пакетів і до п’яти ID без запису. `prepare` зберігає до трьох пакетів, `check` перевіряє відповіді перед атомарним оновленням proposals.json. Нові імена містять 24 шістнадцяткові символи SHA-256. Для старого пакета Bun потрібен повний збіг тексту. Порожня черга зберігає попередні пропозиції.
 
 - `bun run l10n uk ar -n 3` перевіряє дві мови та базу en за один виклик. Без переліку мов перевіряються всі каталоги stage. `--json` повертає всі помилки для verify.
@@ -63,7 +66,7 @@ $env:VIDA_CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 | Пакет | Відповідальність |
 |---|---|
 | tools/access | Зони лише для читання, простори, стани й жести демо |
-| tools/states | Правила станів та пакети класифікації Muse |
+| tools/states | Покриття сценаріїв, правила станів та пакети класифікації Muse |
 | tools/l10n | Каталоги MF2, аргументи, форми множини та дані макета |
 | tools/units | Розбір Markdown та перевірка реєстрів джерел за один виклик |
 | tools/repo | Зіставлення шляхів Git з manifest.yaml. verify повторно використовує результат під час capture |
@@ -77,7 +80,7 @@ $env:VIDA_CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 
 - packages/runtime отримає решту дій, ролі, жести та сценарії з test-app/src. packages/ports і packages/mock ізолюють демонстраційні дані.
 - packages/ui, packages/tokens і packages/l10n відповідають за компоненти, стилі й повідомлення. packages/screens збирає екрани за розділами. apps/web/host зберігає платформну інтеграцію.
-- tools/export переносить figma, generate та ui/ir. tools/states переносить правила, progress, classify і preview-states. tools/verify переносить перевірки й гейти. Кожен CLI має тонкий src/main.blood, логіка для повторного використання переходить до packages.
+- tools/export переносить figma, generate та ui/ir. tools/states ще має перенести state-rules і preview-states. tools/verify переносить перевірки й гейти. Кожен CLI має тонкий src/main.blood, логіка для повторного використання переходить до packages.
 - tests/web отримує сценарії app:test. До перевірки всіх поведінок, станів, офлайн-режиму й історії залишаються обов'язковими чинні тести Bun.
 
 Форми множини у tools/l10n відповідають категоріям Intl.PluralRules для шести мов stage. Додаючи мову, оновіть categories та перевірте її проти Bun. До міграції ui:ir його бібліотека TS і тести CI також перевіряють каталоги.

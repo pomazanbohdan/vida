@@ -1,0 +1,47 @@
+namespace vida.states
+
+test "coverage deduplicates types and counts a partial empty list only once" {
+    let cfg = config()
+    cfg.types.insert("AAA-01",["list","form"])
+    cfg.rules.insert("list",["empty","error"])
+    cfg.rules.insert("form",["error"])
+    cfg.separate.insert("AAA-02","menu")
+    let known = Set.new<str>()
+    let screens = Vec.new<Screen>()
+    for id in ["AAA-01","AAA-02","AAA-03"] {
+        let _ = known.insert(id.clone())
+        screens.push(Screen { id: id.clone(), title: id.clone(), hints: Vec.new<str>() })
+    }
+    let registry = Registry { rows: Map.new<str,Vec<Binding>>(), registered: 0 }
+    let empty = std.json.Doc.parse("{\"value\":\"empty\",\"create\":[\"XXX-99\",\"Create\"]}")?
+    let save = std.json.Doc.parse("{\"value\":\"save-error\"}")?
+    assert register(["AAA-01"],empty.root(),known,mut registry).is_empty()
+    assert register(["AAA-01"],save.root(),known,mut registry).is_empty()
+    let r = measure(screens,known,cfg,registry)
+    assert r.required == 2 && r.covered == 1 && r.incomplete == 1 && r.complete == 0
+    assert r.pending.len() == 1 && r.separate.len() == 1
+    assert (r.rows[0].covered.get("error") ?? "") == "save-error"
+    assert r.rows[0].missing[0] == "empty"
+    assert register(["XXX-99"],save.root(),known,mut registry).contains("Невідомий")
+    assert register(["AAA-01"],save.root(),known,mut registry).contains("Повтор")
+}
+
+test "a resource denial takes priority over an attachment and counts use decimal rounding" {
+    let entries = Vec.new<Binding>()
+    entries.push(Binding { value: "no-access", attachment: true, create: "" })
+    entries.push(Binding { value: "resource-denied", attachment: false, create: "" })
+    let .Some(full) = matched(["detail"],entries,"no-access") else {
+        assert false
+        return
+    }
+    assert !full.attachment && full.value == "resource-denied"
+    let .Some(partial) = matched(["list"],entries,"no-access") else {
+        assert false
+        return
+    }
+    assert partial.attachment
+    assert percent(0,0) == "null"
+    assert percent(1,1) == "100"
+    assert percent(1,16) == "6.3"
+    assert percent(360,1428) == "25.2"
+}
