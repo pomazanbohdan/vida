@@ -27,7 +27,7 @@ interface Case {
   plant: () => Promise<unknown>;
 }
 
-const TEST = "tools/access.test.ts";
+const TEST = "tools/ui/ir.test.ts";
 const cases: Case[] = [
   { name: "чистий стан", expect: "✓", plant: async () => {} },
   {
@@ -55,8 +55,8 @@ const cases: Case[] = [
   },
   {
     name: "вимкнена перевірка доступу",
-    expect: "C4 тести",
-    plant: () => replace("tools/access.ts", /(export function check\([\s\S]*?\{\r?\n)/, "$1  if (Date.now() > 0) return [];\n"),
+    expect: "C4 Blood",
+    plant: () => replace("blood/tools/access/src/main.blood", "move result.issues", "Vec.new<str>()"),
   },
   {
     name: "маршрут без кнопки",

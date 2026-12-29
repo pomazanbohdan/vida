@@ -1,0 +1,52 @@
+namespace vida.audit.access
+
+fn targets(id: str, kind: str, mine: bool, rooms: Rooms) -> Vec<str> {
+    let links = Vec.new<str>()
+    gesture(id,kind,mine,rooms,mut links)
+    move links
+}
+
+test "direct and team messages use distinct reply and hold actions" {
+    provide { std.sys.Host } {
+        let rooms = read_rooms()?
+        let here = "toast:Відкриється в цій розмові"
+        assert std.text.join(targets("MSG-02","msg",true,rooms),"|") == "$here|MSG-45"
+        assert std.text.join(targets("MSG-02","msg",false,rooms),"|") == "$here|MSG-48"
+        assert std.text.join(targets("MSG-01","msg",false,rooms),"|") == "ACT-04|ACT-02"
+        assert std.text.join(targets("MSG-01","msg",true,rooms),"|") == "ACT-04|ACT-01"
+    }
+}
+
+test "preview and community actions cannot open a team menu" {
+    provide { std.sys.Host } {
+        let rooms = read_rooms()?
+        let here = "toast:Відкриється в цій розмові"
+        assert targets("MSG-55","msg",false,rooms).is_empty()
+        assert targets("INF-11","msg",true,rooms).is_empty()
+        assert std.text.join(targets("CHN-03","msg",true,rooms),"|") == "$here|$here"
+        for id in ["MSG-55","MSG-02","CHN-03"] {
+            assert std.text.join(targets(id,"input",false,rooms),"|") == here
+        }
+        assert std.text.join(targets("MSG-01","input",false,rooms),"|") == "MSG-05"
+    }
+}
+
+fn home(path: Vec<str>, target: str, rooms: Rooms) -> str {
+    let own = ""
+    for id in path { own = own_room(id,own,rooms) }
+    redirect(own,target,rooms) ?? target.clone()
+}
+
+test "nested sheets return to the last own room only for team targets" {
+    provide { std.sys.Host } {
+        let rooms = read_rooms()?
+        assert home(["CHL-28","MSG-02","MSG-11","MSG-12"],"MSG-13",rooms) == "MSG-02"
+        assert home(["CHL-01","MSG-01","MSG-11","MSG-12"],"MSG-13",rooms) == "MSG-13"
+        assert home(["CHL-18"],"FILE-01",rooms) == "FILE-01"
+        assert home(["MSG-02","CHN-03","MSG-11"],"MSG-13",rooms) == "CHN-03"
+        assert home(["FRM-22","MSG-11"],"MSG-13",rooms) == "FRM-22"
+        for reset in ["NAV-03","TASK-01","MSG-01"] {
+            assert home(["MSG-02",reset.clone(),"MSG-11"],"MSG-13",rooms) == "MSG-13"
+        }
+    }
+}

@@ -1,7 +1,6 @@
 {
  "test-app/src/tasks.ts | @typescript-eslint/no-unnecessary-type-assertion | const sample = rows(kids[first]!)[0]!;": 2,
  "test-app/src/tasks.ts | @typescript-eslint/no-unnecessary-type-assertion | meta: DATA.add[to]!,": 1,
- "tools/access.ts | @typescript-eslint/no-unnecessary-type-assertion | return found.size === 1 ? [...found][0]! : \"\";": 1,
  "tools/baseline.ts | @typescript-eslint/no-explicit-any | (l: any) =>": 1,
  "tools/baseline.ts | @typescript-eslint/no-unsafe-call | `${l.k} [${l.r.join(\",\")}] ${l.a ? `${l.a} = ` : \"\"}${l.to}${l.v === undefined ? \"\" : ` v=${JSON.stringify(l.v)}`}${l.t === undefined ? \"\" : ` t=${l.t}`}`,": 1,
  "tools/baseline.ts | @typescript-eslint/no-unsafe-member-access | `${l.k} [${l.r.join(\",\")}] ${l.a ? `${l.a} = ` : \"\"}${l.to}${l.v === undefined ? \"\" : ` v=${JSON.stringify(l.v)}`}${l.t === undefined ? \"\" : ` t=${l.t}`}`,": 9,

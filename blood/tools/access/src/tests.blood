@@ -36,9 +36,9 @@ test "space depends on unambiguous text above the header boundary" {
 
 test "team redirects, nested confirmations and switches" {
     let rooms = sample()
-    assert own_room("MSG-11",own_room("MSG-02",false,rooms),rooms)
-    assert !own_room("NAV-03",true,rooms)
-    assert !own_room("MSG-01",true,rooms)
+    assert own_room("MSG-11",own_room("MSG-02","",rooms),rooms) == "MSG-02"
+    assert own_room("NAV-03","MSG-02",rooms).is_empty()
+    assert own_room("MSG-01","MSG-02",rooms).is_empty()
     assert destination("confirm:Title|OK>ABC-123") == "ABC-123"
     assert destination("done:OK|FILE-01") == "FILE-01"
     let rule = glob("{CHL-*,NAV-*}>{MSG-02,CHL-18}")?

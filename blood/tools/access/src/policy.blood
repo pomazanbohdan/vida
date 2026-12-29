@@ -8,9 +8,19 @@ struct Rooms {
     reply: str, schedule: str,
 }
 
-fn own_room(id: str, previous: bool, rooms: Rooms) -> bool {
-    if id.starts_with("NAV-") || id.starts_with("TASK-") || rooms.team.contains(id) { return false }
-    previous || rooms.direct.contains(id) || rooms.community.contains(id) || rooms.extra.contains(id)
+fn read_rooms() -> Rooms needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    std.json.decode<Rooms>(std.sys.Fs.read_text("../spec/ui/rooms.json")?)?
+}
+
+fn own_room(id: str, previous: str, rooms: Rooms) -> str {
+    if id.starts_with("NAV-") || id.starts_with("TASK-") || rooms.team.contains(id) { return "" }
+    if rooms.direct.contains(id) || rooms.community.contains(id) || rooms.extra.contains(id) { return id.clone() }
+    previous.clone()
+}
+
+fn redirect(own: str, target: str, rooms: Rooms) -> Option<str> {
+    if !own.is_empty() && rooms.team.contains(target) { return .Some(own.clone()) }
+    .None
 }
 
 fn gesture(id: str, kind: str, mine: bool, rooms: Rooms, mut links: Vec<str>) {

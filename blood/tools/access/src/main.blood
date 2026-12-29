@@ -1,7 +1,7 @@
 namespace vida.audit.access
 
 struct Findings { paid: Set<str>, issues: Vec<str> }
-struct Step { id: str, path: str, depth: u64, own: bool }
+struct Step { id: str, path: str, depth: u64, own: str }
 
 fn report(edge: str, message: str, policy: Policy, mut result: Findings) {
     let known = matches(policy.debt,edge)
@@ -35,14 +35,14 @@ fn check(g: Graph, policy: Policy, rooms: Rooms) -> Vec<str> {
         let seen = Set.new<str>()
         let _ = seen.insert(id.clone())
         let todo = Vec.new<Step>()
-        todo.push(Step { id: id.clone(), path: id.clone(), depth: 1, own: own_room(id,false,rooms) })
+        todo.push(Step { id: id.clone(), path: id.clone(), depth: 1, own: own_room(id,"",rooms) })
         let i: u64 = 0
         while i < todo.len() {
             let step = todo.get(i) catch { std.NotFound { .. } => break, }
             i += 1
             let .Some(node) = g.nodes.get_view(step.id) else { continue }
             for edge in node.edges {
-                if edge.switched || (step.own && rooms.team.contains(edge.target)) { continue }
+                if edge.switched || redirect(step.own,edge.target,rooms).is_some() { continue }
                 if !seen.insert(edge.target.clone()) { continue }
                 let .Some(next) = g.nodes.get_view(edge.target) else { continue }
                 if !next.space.is_empty() {
@@ -109,7 +109,7 @@ pub fn run_cli() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio } fails { 
 
 struct Audit { g: Graph, policy: Policy, rooms: Rooms }
 fn load() -> Option<Audit> needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
-    let rooms = std.json.decode<Rooms>(std.sys.Fs.read_text("../spec/ui/rooms.json")?)?
+    let rooms = read_rooms()?
     let doc = yaml.parse(std.sys.Fs.read_text("../spec/access.yaml")?)?
     let .Some(policy) = parse(doc)? else {
         std.sys.Stdio.write_err_bytes(std.bytes.of_str("Некоректний spec/access.yaml\n"))?
