@@ -25,7 +25,6 @@ rules:
   - {path: "design/**", fate: keep}
   - {path: "spec/**", fate: keep}
   - {path: "blood/**", fate: keep}
-  - {path: "tools/**", fate: keep}
   - {path: "test-app/**", fate: keep}
   - {path: ".github/**", fate: keep}
   - {path: ".githooks/**", fate: keep}

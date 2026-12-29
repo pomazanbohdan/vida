@@ -2,7 +2,7 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ["blood/**", "design/screens/**", "design/prototypes/screens.json", "test-app/**", "tools/**", "spec/**", ".github/actions/blood/**", "package.json", "bun.lock", ".github/workflows/pages.yml"]
+    paths: ["blood/**", "design/screens/**", "design/prototypes/screens.json", "test-app/**", "spec/**", ".github/actions/blood/**", "package.json", "bun.lock", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,7 +28,7 @@ jobs:
       # CI не читає .fig: test-app/src/generated закомічено
       - run: bun install --frozen-lockfile
       # Гейт збирає модуль Blood та дані екранів
-      - run: bun tools/gate.ts ci "$BASE"
+      - run: bun run gate ci "$BASE"
         env:
           BASE: ${{ github.event.before }}
       - uses: actions/upload-pages-artifact@v3

@@ -1,0 +1,33 @@
+namespace vida.tools.gate
+
+fn pre_commit(tree: Tree) needs { std.sys.Fs, std.sys.Stdio, std.sys.Process, std.sys.Clock, std.sys.Env } fails { std.sys.IoError, Rejected, regex.Refused, std.Malformed, std.json.Bad } {
+    let paths = git(tree,["diff","--cached","--name-only","--diff-filter=ACMR","-z"])?
+    forbid(paths,git(tree,["diff","--cached","-U0","--no-color"])?)?
+    let _ = git(tree,["diff","--cached","--check"])?
+    snapshot(tree,"",if known(tree,"HEAD")? { "HEAD" } else { "" })?
+}
+
+fn pre_push(tree: Tree, remote: str) needs { std.sys.Fs, std.sys.Stdio, std.sys.Process, std.sys.Clock, std.sys.Env } fails { std.sys.IoError, Rejected, regex.Refused, std.Malformed, std.json.Bad } {
+    let input = std.sys.Stdio.read_all_bytes(std.u64.MAX)?
+    let hash = matcher("^[0-9a-fA-F]{40}([0-9a-fA-F]{24})?$")?
+    let seen = Set.new<str>()
+    for row in std.text.split(input.to_str()?,"\n") {
+        let line = std.text.trim(row)
+        if line.is_empty() { continue }
+        let parts = std.text.split(line," ")
+        if parts.len() != 4 || !regex.is_match(hash,parts[1]) || !regex.is_match(hash,parts[3]) {
+            fail Rejected { message: "pre-push: некоректний запис Git" }
+        }
+        let oid = parts[1]
+        let old = parts[3]
+        if zeros(oid) || !seen.insert("$oid/$old") { continue }
+        let base = if known(tree,old)? { old.clone() } else { "" }
+        let names: Vec<str> = ["log","-m","--no-renames","--name-only","-z","--format=","--diff-filter=AM",oid.clone(),"--not"]
+        let log: Vec<str> = ["log","-m","-p","-U0","--no-color","--format=commit %H",oid.clone(),"--not"]
+        if !base.is_empty() { names.push(base.clone()); log.push(base.clone()) }
+        names.push("--remotes=$remote")
+        log.push("--remotes=$remote")
+        forbid(git(tree,names)?,git(tree,log)?)?
+        snapshot(tree,oid,base)?
+    }
+}

@@ -12,6 +12,7 @@
     "baseline": "cd blood && blood run vida.verify.main -- baseline",
     "audit": "cd blood && blood run vida.verify.main -- audit",
     "verify": "cd blood && blood run vida.verify.main -- verify",
+    "gate": "cd blood && blood run --slot gate --frozen vida.gate.main --",
     "graph": "cd blood && blood run --slot graph --frozen vida.graph.main --",
     "design": "cd blood && blood run --slot design --frozen vida.design_cli.main --",
     "ui:generate": "cd blood && blood run --slot ui-generate --frozen vida.generate.main --",

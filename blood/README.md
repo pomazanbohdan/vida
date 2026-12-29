@@ -4,6 +4,8 @@ Web-версія VIDA використовує спільне ядро наві�
 
 [Виміри швидкості, розміру коду й запуск готового бінарника](../spec/verify/blood-performance.md)
 
+[Git-гейти та підсумок міграції скриптів](../spec/verify/blood-gate.md)
+
 ## Збірка з кореня репозиторію
 
 - `bun run tools:build` збирає всі CLI в `build/bin/`. Для вибраних команд виконайте `bun run tools:build spec verify --release`. Доступні назви показує `bun run tools:build --help`. Опція `-q` приховує звіт про успіх.
@@ -62,6 +64,7 @@ GitHub Pages публікує лише `build/apps/web`. Стала оболон
 | Пакет | Відповідальність |
 |---|---|
 | tools/design | Робота з OpenPencil, маршрутами та PNG |
+| tools/gate | Git-хуки, CI, базова лінія lint і самоперевірка у тимчасовому клоні |
 | tools/graph | Граф переходів і покажчик екранів |
 | tools/build | Пакетна збірка CLI, до трьох процесів паралельно |
 | tools/blood-index | Оновлення та пошук у локальному каталозі awesome-blood |

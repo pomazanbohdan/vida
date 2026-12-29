@@ -1,4 +1,4 @@
-import { empty, project } from "../../test-app/src/tasks.ts";
+import { empty, project } from "../src/tasks.ts";
 import {
   deniedFileView,
   drawn,
@@ -12,8 +12,8 @@ import {
   scenariosFor,
   searchPages,
   withoutInvite,
-} from "../../test-app/src/scenarios.ts";
-import type { Node, Screen } from "../../test-app/src/types.ts";
+} from "../src/scenarios.ts";
+import type { Node, Screen } from "../src/types.ts";
 import { expect, test } from "bun:test";
 import {
   bindList,
@@ -21,12 +21,12 @@ import {
   lists,
   searchContent,
   searchRows,
-} from "../../test-app/src/fixtures.ts";
-import { prune } from "../../test-app/src/state.ts";
-import index from "../../test-app/src/generated/index.json";
+} from "../src/fixtures.ts";
+import { prune } from "../src/state.ts";
+import index from "../src/generated/index.json";
 
 const all = (await Promise.all(index.sections.map(async section => {
-  const file = new URL(`../../test-app/src/generated/screens/s-${section}.json`, import.meta.url);
+  const file = new URL(`../src/generated/screens/s-${section}.json`, import.meta.url);
   return Object.values(await Bun.file(file).json() as Record<string, Screen>);
 }))).flat();
 function getScreen(id: string) {

@@ -1,0 +1,60 @@
+namespace vida.tools.gate
+
+fn edges(source: str) -> Map<str,u64> fails { std.json.Bad, Rejected } {
+    let doc = std.json.Doc.parse(source)?
+    let root = doc.root()
+    if !root.is_object() { fail Rejected { message: "C5 очікується мапа екранів" } }
+    let totals = Map.new<str,u64>()
+    let fields = root.fields()
+    while fields.next(root) is .Some(f) {
+        let .Some(links) = f.value.get("links") else { fail Rejected { message: "C5 відсутні переходи ${f.key_str()}" } }
+        if !links.is_array() { fail Rejected { message: "C5 некоректні переходи ${f.key_str()}" } }
+        let it = links.elems()
+        while it.next(links) is .Some(link) {
+            let key = "${f.key_str()}>${text(link,"to")}"
+            let count = totals.get(key) ?? 0
+            totals.insert(move key,count+1)
+        }
+    }
+    move totals
+}
+
+fn removed(tree: Tree) needs { std.sys.Fs, std.sys.Env, std.sys.Process } fails { std.sys.IoError, std.Malformed, Rejected, std.json.Bad } {
+    let path = "design/prototypes/screens.json"
+    let source = if at(tree,"HEAD",path)? is .Some(s) { s.clone() } else {
+        let legacy = at(tree,"HEAD","design/prototypes/index.html")? ?? return
+        let start = std.text.split_once(legacy,"const SCREENS=") catch { std.NotFound { .. } => fail Rejected { message: "C5 немає SCREENS" }, }
+        let end = std.text.split_once(start.after,"};\n") catch { std.NotFound { .. } => fail Rejected { message: "C5 неповний SCREENS" }, }
+        "${end.before}}"
+    }
+    let old = edges(source)?
+    let current = edges(std.sys.Fs.read_text(join(tree.root,path))?)?
+    let gone = Vec.new<str>()
+    for key in old.keys() {
+        if (current.get(key) ?? 0) < (old.get(key) ?? 0) { gone.push(key.clone()) }
+    }
+    if !gone.is_empty() && !enabled("VIDA_REMOVED_OK") {
+        fail Rejected { message: "C5 зникли переходи: ${std.text.join(gone,"\n")}" }
+    }
+}
+
+fn generated(tree: Tree) needs { std.sys.Fs, std.sys.Process, std.sys.Env, std.sys.Stdio } fails { std.sys.IoError, Rejected, std.Malformed, std.json.Bad } {
+    let _ = run("C5 застаріле згенероване",command(tree,"bun",["run","ui:generate","--check"]))?
+    let _ = run("C5/C6 verify --fast",command(tree,"bun",["run","verify","--fast"]))?
+    let ir = run("C7 опис UI й переклади",command(tree,"bun",["run","ui:ir"]))?
+    let progress = false
+    for line in std.text.split(ir,"\n") {
+        if line.starts_with("Стани демо ·") { progress = true; std.sys.Stdio.write_out("${std.text.trim(line)}\n")?; break }
+    }
+    if !progress { fail Rejected { message: "C7 немає підсумку станів" } }
+    let drift = git(tree,["status","--porcelain","--untracked-files=all","--",".",":(exclude)node_modules",":(exclude)build"])?
+    for line in std.text.split(drift,"\n") {
+        if line.len() >= 2 && line.byte(1) != 32 { fail Rejected { message: "C5 застаріле згенероване: $line" } }
+    }
+    removed(tree)?
+}
+
+test "C5 repeated destinations retain multiplicity" {
+    let totals = edges("{\"ONB-01\":{\"links\":[{\"to\":\"back\"},{\"to\":\"back\"}]}}")?
+    assert totals.get("ONB-01>back")? == 2
+}

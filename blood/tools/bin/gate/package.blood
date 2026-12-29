@@ -1,0 +1,1 @@
+Package { name: "vida.gate", entry: "vida.gate.main", deps: [Dep { name: "vida.tools.gate" }] }

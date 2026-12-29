@@ -1,0 +1,51 @@
+namespace vida.tools.gate
+
+fn matcher(pattern: str) -> regex.Matcher fails { regex.Refused } {
+    regex.Matcher.compile(pattern,regex.CompileOptions {})?
+}
+
+fn forbid(names: str, diff: str) fails { regex.Refused, Rejected } {
+    let forbidden = matcher("^(\\.claude/|\\.tmp-openpencil/|build/|test-app/dist/)|(^|/)\\.env(\\.|$)|\\.(pem|key|p12|keystore)$")?
+    for path in std.text.split(names,"\0") {
+        if regex.is_match(forbidden,std.text.trim_start(path)) {
+            fail Rejected { message: "C0 заборонені шляхи: $path" }
+        }
+    }
+    let secret = matcher("-----BEGIN [A-Z ]*PRIVATE KEY-----|\\bgh[pousr]_[A-Za-z0-9]{30,}|\\bgithub_pat_\\w{40,}|\\bsk-[A-Za-z0-9_-]{32,}|\\bAKIA[0-9A-Z]{16}\\b|\\bAIza[0-9A-Za-z_-]{35}\\b")?
+    for line in std.text.split(diff,"\n") {
+        if line.starts_with("+") && regex.is_match(secret,line) {
+            fail Rejected { message: "C0 секрет у доданому рядку" }
+        }
+    }
+}
+
+fn zeros(value: str) -> bool {
+    if value.is_empty() { return false }
+    for b in std.bytes.of_str(value) { if b != 48 { return false } }
+    true
+}
+
+fn known(tree: Tree, rev: str) -> bool needs { std.sys.Process } fails { std.sys.IoError } {
+    if zeros(rev) || rev.is_empty() || rev.starts_with("-") { return false }
+    ok(std.sys.Process.run_status(command(tree,"git",["cat-file","-e","$rev^{commit}"]))?)
+}
+
+fn signed_history(tree: Tree, base: str) needs { std.sys.Process } fails { std.sys.IoError, Rejected } {
+    if base.is_empty() { return }
+    let log = git(tree,["log","--no-merges","--format=%h%x09%(trailers:key=Signed-off-by,separator=%x2C)%x00","$base..HEAD"])?
+    for record in std.text.split(log,"\0") {
+        let value = std.text.trim(record)
+        if !value.is_empty() && !value.contains("\t") { fail Rejected { message: "CI Signed-off-by: $value" } }
+    }
+}
+
+test "C0 rejects forbidden paths and new secrets without quoting the secret" {
+    for path in [".env","foo/.env.dev","test-app/dist/main.js","test.key","build/out",".claude/file"] {
+        let refused = try { forbid(path,"")?; false } catch { Rejected { .. } => true, e => fail e, }
+        assert refused
+    }
+    let token = "ghp_${std.text.repeat("ab",18)}"
+    forbid("tools/lib.ts\0spec/nav.yaml","-$token")?
+    let issue = try { forbid("probe","+key=$token")?; "" } catch { Rejected { message } => message.clone(), e => fail e, }
+    assert issue.contains("C0") && !issue.contains(token)
+}

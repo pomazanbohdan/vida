@@ -6,11 +6,13 @@ last_updated: 2026-12-29
 
 # Гейти перед комітом і пушем
 
-Реалізовано в [`tools/gate.ts`](../../tools/gate.ts) і `.githooks/`. Увімкнути: `git config core.hooksPath .githooks`. Приймання: `bun tools/gate-selftest.ts` — кожен навмисний дефект мусить зупинити коміт.
+[Реалізація на Blood](../../blood/tools/gate/src) і `.githooks/`. Для активації виконайте `git config core.hooksPath .githooks`. Довідка доступна через `bun run gate --help`.
+
+Команда `bun run gate selftest` перевіряє гейти в тимчасовому клоні HEAD. Для окремого сценарію виконайте, наприклад, `bun run gate selftest --case partial`. На Windows знімок використовує junction через Windows PowerShell, на інших системах — символічні посилання.
 
 Перевіряється **знімок того, що піде на коміт чи пуш**, а не робоча копія; вона не змінюється. Гейт нічого не виправляє.
 
-Для pre-commit, verify і pre-push потрібен Blood 0.0.26 у PATH. Залежності готує `blood pkg fetch --frozen` у каталозі blood. Для швидкої перевірки покриття маніфесту достатньо `bun run repo`. [Опис режимів](../../blood/README.md).
+Для всіх хуків, CI і verify потрібен Blood 0.0.26 у PATH. Залежності готує `blood pkg fetch --frozen` у каталозі blood. Для швидкої перевірки покриття маніфесту достатньо `bun run repo`. [Опис режимів](../../blood/README.md).
 
 ## `pre-commit`
 
@@ -20,14 +22,14 @@ last_updated: 2026-12-29
 |---|---|---|
 | C0 | заборонені шляхи, секрети, `git diff --check` | витік, сміття |
 | C1 | `bun check` | помилка типів |
-| C2 | `bun lint --type-aware` для `tools/`, `test-app/src` із храповиком (`spec/lint-baseline.json`) | нове зауваження, зокрема `any`; `test.only` |
+| C2 | `bun lint --type-aware` для `test-app/tests`, `test-app/src` із храповиком (`spec/lint-baseline.json`) | нове зауваження, зокрема `any`; `test.only` |
 | C3 | правила `bun:test` (кожен тест має `expect` із матчером, без фокусу й пропусків), без пауз, без @skip у Blood, загальна кількість тестів Bun і Blood не зменшується | тест, що нічого не доводить, чи тихо видалений |
 | C4 | `bun test` і `blood test --frozen` у каталозі blood | регресія доступу й одиниць |
 | C5 | `ui:generate --check` порівнює дані з індексом без перезапису; жоден перехід не зник | застаріле чи пошкоджене згенероване, кнопка без маршруту |
 | C6 | `verify --fast` | маршрут без кнопки, доступ, правила, реєстри, файл без долі |
 | C7 | `bun run ui:ir` (Blood): каталоги MF2, повнота написів закритих розділів та звірка ID, кількості сценаріїв і пар екран–стан в обох індексах progress.json Blood | розбіжність покриття, пропущений чи застарілий переклад, напис без ключа |
 
-Навмисно прибраний перехід: `VIDA_REMOVED_OK=1 git commit …`. Храповик і лічильник тестів звіряються з попередньою ревізією; погоджений виняток — `VIDA_BASELINE_OK=1` (разом із `bun tools/gate.ts baseline`) або `VIDA_TESTS_OK=1`. Якщо макет змінено, перше читання `.fig` без кешу триває довше за бюджет.
+Навмисно прибраний перехід: `VIDA_REMOVED_OK=1 git commit …`. Храповик і лічильник тестів звіряються з попередньою ревізією; погоджений виняток — `VIDA_BASELINE_OK=1` (разом із `bun run gate baseline`) або `VIDA_TESTS_OK=1`. Якщо макет змінено, перше читання `.fig` без кешу триває довше за бюджет.
 
 `commit-msg` вимагає `Signed-off-by` (`git commit -s`).
 

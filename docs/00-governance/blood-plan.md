@@ -57,11 +57,11 @@
 spec/l10n/          каталоги повідомлень
 spec/ui/fixtures/   мок-дані
 spec/ui/            components.yaml, actions.yaml, roles.yaml, platforms.yaml, gaps.yaml
-tools/ui/           експорт IR, генератор Blood, звірка (перехід з TypeScript і Bun на Blood)
 blood/
   workspace.blood    спільний маніфест
   packages/ir/       перевірка версіонованого IR
-  tools/             CLI експорту, класифікації та перевірок
+  tools/             реалізації CLI, перевірки й Git-гейти
+  tools/bin/         точки входу CLI
   packages/tokens/        згенеровані палітри, типографіка, відступи
   packages/ui/           наші компоненти (пишемо руками)
   packages/l10n/             каталоги (згенеровані), множина, запасний ланцюг

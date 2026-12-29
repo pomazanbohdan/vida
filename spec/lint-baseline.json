@@ -1,9 +1,4 @@
 {
  "test-app/src/tasks.ts | @typescript-eslint/no-unnecessary-type-assertion | const sample = rows(kids[first]!)[0]!;": 2,
- "test-app/src/tasks.ts | @typescript-eslint/no-unnecessary-type-assertion | meta: DATA.add[to]!,": 1,
- "tools/gate.ts | @typescript-eslint/no-unnecessary-type-assertion | \"commit-msg\": () => commitMsg(arg!),": 1,
- "tools/gate.ts | @typescript-eslint/no-unnecessary-type-assertion | await run!();": 1,
- "tools/units.ts | @typescript-eslint/no-unnecessary-type-assertion | } else if (level && heading[1]!.length <= level) level = 0;": 1,
- "tools/units.ts | @typescript-eslint/no-unnecessary-type-assertion | level = heading[1]!.length;": 1,
- "tools/units.ts | prefer-const | let body = (await Bun.file(join(ROOT, file)).text())": 1
+ "test-app/src/tasks.ts | @typescript-eslint/no-unnecessary-type-assertion | meta: DATA.add[to]!,": 1
 }

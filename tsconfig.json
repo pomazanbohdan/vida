@@ -19,7 +19,6 @@
     ]
   },
   "include": [
-    "tools/**/*.ts",
     "test-app/src/**/*.ts",
     "test-app/tests/**/*.ts"
   ]

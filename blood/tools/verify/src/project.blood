@@ -26,7 +26,7 @@ fn prepare(mut issues: Vec<str>) needs { std.sys.Process, std.sys.Env, std.sys.F
     vida.tools.graph.verify(mut issues)?
     let diff = std.sys.command("git")
     diff.args = ["-C","..","diff","--check"]
-    let commands: Vec<std.sys.Command> = [bun(["check","tools"]),bun(["lint","--type-aware","tools"]),move diff]
+    let commands: Vec<std.sys.Command> = [bun(["check"]),bun(["lint","--type-aware","test-app"]),move diff]
     let outputs = std.sys.run_batch(commands,3)?
     let areas = ["типи","лінт","git diff"]
     for i in 0..areas.len() {

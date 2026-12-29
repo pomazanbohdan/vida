@@ -1,0 +1,89 @@
+namespace vida.tools.gate
+
+// Ignore quoted text and comments without joining the tokens on either side.
+fn strip_literals(source: str) -> str fails { std.Malformed } {
+    let data = std.bytes.of_str(source)
+    let pos: u64 = 0
+    let last: u64 = 0
+    let out = std.text.Builder.new()
+    while pos < data.len() {
+        let b = data[pos]
+        let next = if pos+1 < data.len() { data[pos+1] } else { 0 }
+        let comment = b == 47 && (next == 47 || next == 42)
+        if !comment && b != 34 && b != 39 && b != 96 { pos += 1; continue }
+        out.push_str(data[last..pos].to_str()?)
+        out.push_str("\"\"")
+        pos += 1
+        if comment { pos += 1 }
+        while pos < data.len() {
+            let c = data[pos]
+            if comment && next == 47 && c == 10 { break }
+            pos += 1
+            if comment {
+                if next == 42 && c == 42 && pos < data.len() && data[pos] == 47 { pos += 1; break }
+            } else if c == b || (c == 10 && b != 96) { break }
+            else if c == 92 && pos < data.len() { pos += 1 }
+        }
+        last = pos
+    }
+    out.push_str(data[last..data.len()].to_str()?)
+    out.finish()
+}
+
+fn count_cases(source: str, pattern: regex.Matcher) -> u64 {
+    let spans = regex.find_all(pattern,source)
+    let n: u64 = 0
+    for i in 0..spans.len() {
+        let span = spans.get(i)
+        if span.lo == 0 || source.byte(span.lo-1) != 46 { n += 1 }
+    }
+    n
+}
+
+fn test_path(path: str) -> bool {
+    (path.starts_with("tools/") || path.starts_with("test-app/")) && (path.ends_with(".test.ts") || path.ends_with(".test.tsx"))
+}
+
+fn blood_tests(tree: Tree, base: str) -> u64 needs { std.sys.Process } fails { std.sys.IoError, Rejected, regex.Refused } {
+    let args: Vec<str> = ["grep","-E","^[[:space:]]*(test[[:space:]]+\"|@skip)"]
+    if !base.is_empty() { args.push(base.clone()) }
+    args.push("--")
+    args.push("blood/*.blood")
+    let output = std.sys.Process.run_status(command(tree,"git",args))?
+    if output.status == (std.sys.Exit.Code { code: 1 }) { return 0 }
+    let declarations = checked("C3 Blood",output)?
+    let skip = matcher(":\\s*@skip")?
+    let test_line = matcher(":\\s*test\\s+\"")?
+    let n: u64 = 0
+    for line in std.text.split(declarations,"\n") {
+        if base.is_empty() && regex.is_match(skip,line) { fail Rejected { message: "C3 тести: $line" } }
+        if regex.is_match(test_line,line) { n += 1 }
+    }
+    n
+}
+
+fn test_rules(tree: Tree, base: str) needs { std.sys.Process, std.sys.Env, std.sys.Fs } fails { std.sys.IoError, Rejected, regex.Refused, std.Malformed } {
+    let bad = matcher("\\b(test|it|describe)\\.(skip|todo)\\b|\\b(Bun\\.sleep|setTimeout)\\s*\\(")?
+    let calls = matcher("\\b(test|it)(\\.each)?\\(")?
+    let current = blood_tests(tree,"")?
+    for path in std.text.split(git(tree,["ls-files","-z"])?,"\0") {
+        if !test_path(path) { continue }
+        let code = strip_literals(std.sys.Fs.read_text(join(tree.root,path))?)?
+        if regex.is_match(bad,code) { fail Rejected { message: "C3 тести: $path містить пропуск або паузу" } }
+        current += count_cases(code,calls)
+    }
+    if base.is_empty() || enabled("VIDA_TESTS_OK") { return }
+    let before = blood_tests(tree,base)?
+    for path in std.text.split(git(tree,["ls-tree","-r","-z","--name-only",base.clone()])?,"\0") {
+        if !test_path(path) { continue }
+        let code = strip_literals(git(tree,["show","$base:$path"])?)?
+        before += count_cases(code,calls)
+    }
+    if current < before { fail Rejected { message: "C3 тести: тестів стало менше $before → $current" } }
+}
+
+test "C3 ignores comments, quoted calls and methods" {
+    let code = strip_literals("test('a',()=>{}) // test.skip()\n/* it() */ obj.test(); it.each([1]); \"test()\"")?
+    assert !code.contains("skip")
+    assert count_cases(code,matcher("\\b(test|it)(\\.each)?\\(")?) == 2
+}

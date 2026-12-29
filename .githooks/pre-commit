@@ -1,2 +1,3 @@
 #!/bin/sh
-exec bun "$(git rev-parse --show-toplevel)/tools/gate.ts" pre-commit "$@"
+cd "$(git rev-parse --show-toplevel)/blood" || exit 1
+exec blood run --slot git-gate --frozen vida.gate.main -- pre-commit "$@"

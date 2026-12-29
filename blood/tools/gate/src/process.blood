@@ -1,0 +1,66 @@
+namespace vida.tools.gate
+
+struct Rejected { message: str }
+struct Tree { root: str, env: Option<Vec<str>> }
+
+fn join(base: str, file: str) -> str {
+    std.path.join_in(std.path.host_flavor(),base,file)
+}
+
+fn enabled(name: str) -> bool needs { std.sys.Env } {
+    !(std.os.env(name) ?? "").is_empty()
+}
+
+fn command(tree: Tree, program: str, args: Vec<str>) -> std.sys.Command {
+    let cmd = std.sys.command(program)
+    cmd.cwd = tree.root.clone()
+    cmd.env = tree.env.clone()
+    cmd.args = args.clone()
+    cmd
+}
+
+fn ok(output: std.sys.Output) -> bool {
+    output.status == std.sys.Exit.Code { code: 0 }
+}
+
+fn checked(label: str, output: std.sys.Output) -> str fails { Rejected } {
+    if !ok(output) {
+        let text = std.text.trim("${output.stdout}${output.stderr}")
+        let data = std.bytes.of_str(text)
+        let start = if data.len() > 3000 { data.len()-3000 } else { 0 }
+        while start < data.len() && data[start] >= 128 && data[start] < 192 { start += 1 }
+        let reason = data[start..data.len()].to_str() ?? ""
+        fail Rejected { message: "$label: $reason" }
+    }
+    output.stdout.clone()
+}
+
+fn run(label: str, cmd: std.sys.Command) -> str needs { std.sys.Process } fails { std.sys.IoError, Rejected } {
+    checked(label,std.sys.Process.run_status(cmd)?)?
+}
+
+fn git(tree: Tree, args: Vec<str>) -> str needs { std.sys.Process } fails { std.sys.IoError, Rejected } {
+    run("git",command(tree,"git",args))?
+}
+
+fn here() -> Tree needs { std.sys.Process } fails { std.sys.IoError, Rejected } {
+    let tree = Tree { root: "..", env: .None }
+    let root = std.text.trim_end(git(tree,["rev-parse","--show-toplevel"])?)
+    Tree { root: move root, env: .None }
+}
+
+fn at(tree: Tree, rev: str, path: str) -> Option<str> needs { std.sys.Process } fails { std.sys.IoError } {
+    if rev.is_empty() { return .None }
+    let res = std.sys.Process.run_status(command(tree,"git",["show","$rev:$path"]))?
+    if ok(res) { return .Some(res.stdout.clone()) }
+    .None
+}
+
+fn signoff(tree: Tree, path: str) needs { std.sys.Process } fails { std.sys.IoError, Rejected, regex.Refused } {
+    let trailers = git(tree,["interpret-trailers","--parse","--",path.clone()])?
+    let pattern = regex.Matcher.compile("^Signed-off-by: .+ <.+>$",regex.CompileOptions {})?
+    for line in std.text.split(trailers,"\n") {
+        if regex.is_match(pattern,std.text.trim_end(line)) { return }
+    }
+    fail Rejected { message: "commit-msg: немає Signed-off-by. Використайте git commit -s" }
+}
