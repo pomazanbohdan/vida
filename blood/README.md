@@ -94,3 +94,9 @@ $env:VIDA_CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 `bun run baseline` оновлює три файли в `spec/baseline`. Запис кожного файла атомарний і лише за зміни вмісту. `--help` і `-q` доступні. Для порівняння без запису використовуйте `bun run verify`.
 
 Окремі точки входу `vida.{spec,repo,units,l10n,access}.main` у `tools/bin` викликають модулі `vida.audit.*` з `tools/`. У workspace Blood пакет із системними сервісами в `main` має залишатися кореневим. Додавайте спільний модуль до залежностей `verify`, а точку входу перевіряйте прямим запуском з `--help`.
+
+## Збірка демонстраційної PWA
+
+`bun run app:build` запускає `vida.pwa.main`. Опція `-q` приховує повідомлення про успіх, `--help` описує команду. Для серії збірок із каталогу blood виконайте `blood build vida.pwa.main --release --frozen -o ../build/vida-pwa.exe`, потім `../build/vida-pwa.exe`. Після редагування коду Blood потрібно перебудувати бінарник.
+
+Адаптер tools/app.ts збирає HTML, React та Tailwind через Bun і обслуговує локальний перегляд. Blood формує PNG, додає SVG, маніфест і сторінку 404, обчислює версію кешу за шляхами й вмістом файлів та додає service worker. Шаблони лежать у blood/tools/pwa/assets. У CI та Pages використовується закріплена Linux-збірка Blood із перевіркою SHA-256.

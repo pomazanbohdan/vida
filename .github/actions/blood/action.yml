@@ -1,0 +1,16 @@
+name: Blood for Linux x86-64
+description: Install the pinned compiler for the VIDA workspace
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        set -euo pipefail
+        dir=$(mktemp -d "$RUNNER_TEMP/vida-blood.XXXXXXXX")
+        cd "$dir"
+        curl -fsSL --retry 3 https://github.com/anomalyco/blood/releases/download/v0.0.26/blood-0.0.26-linux-x86_64.tar.gz -o blood.tar.gz
+        echo '48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6  blood.tar.gz' | sha256sum -c -
+        tar -xzf blood.tar.gz
+        ./blood --version
+        clang --version
+        echo "$dir" >> "$GITHUB_PATH"

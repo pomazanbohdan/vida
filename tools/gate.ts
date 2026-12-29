@@ -248,7 +248,7 @@ async function commitMsg(file: string) {
     fail("commit-msg", "немає Signed-off-by: комітьте з git commit -s");
 }
 
-const APP = /^(test-app\/|tools\/|spec\/ui\/(fixtures\/|rooms\.json$)|spec\/data\/tasks\.yaml$|spec\/(nav|behaviour|stubs)\.yaml$|design\/(screens|prototypes)\/|package\.json$|bun\.lock$)/;
+const APP = /^(blood\/tools\/pwa\/|test-app\/|tools\/|spec\/ui\/(fixtures\/|rooms\.json$)|spec\/data\/tasks\.yaml$|spec\/(nav|behaviour|stubs)\.yaml$|design\/(screens|prototypes)\/|package\.json$|bun\.lock$)/;
 
 async function prePush(remoteName = "origin") {
   const lines = (await Bun.stdin.text()).split("\n").filter(Boolean);

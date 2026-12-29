@@ -2,7 +2,7 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ["test-app/**", "spec/ui/rooms.json", "spec/ui/fixtures/**", "tools/app.ts", "tools/lib.ts", "design/prototypes/fonts/**", "package.json", "bun.lock", ".github/workflows/pages.yml"]
+    paths: ["test-app/**", "blood/**", ".github/actions/blood/**", "spec/ui/rooms.json", "spec/ui/fixtures/**", "tools/app.ts", "tools/lib.ts", "design/prototypes/fonts/**", "package.json", "bun.lock", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,6 +21,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - uses: ./.github/actions/blood
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: "1.5.0"
