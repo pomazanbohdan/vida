@@ -1,0 +1,114 @@
+namespace vida.tools.exporter
+
+test "layout collects published IDs and list fields" {
+    provide { std.sys.Host } {
+        let cfg = layout()?
+        assert cfg.is_some()
+        if cfg is .Some(c) {
+            assert c.routes.known.contains("MSG-01") && !c.routes.known.contains("DEV-03")
+            assert c.values.contains("chats.saved.title")
+            assert c.values.contains("tasks.print-call.meta")
+            assert c.components.fig.contains("Header")
+            assert (c.scale.get("size") ?? []).contains("14")
+        }
+    }
+}
+
+test "sheet, confirmation and unknown destinations" {
+    let routes = Routes { known: Set.new<str>(), sheets: Set.new<str>() }
+    let _ = routes.known.insert("AAA-01")
+    let _ = routes.known.insert("AAA-02")
+    let _ = routes.sheets.insert("AAA-02")
+    let issue = ""
+    assert action("AAA-02",routes,mut issue) == "{\"type\":\"sheet\",\"to\":\"AAA-02\"}"
+    let nested = action("confirm:Видалити?|Видалити|done:Видалено>AAA-01",routes,mut issue)
+    assert nested == "{\"type\":\"confirm\",\"title\":\"Видалити?\",\"button\":\"Видалити\",\"then\":{\"type\":\"done\",\"text\":\"Видалено\",\"to\":\"AAA-01\"}}"
+    assert issue.is_empty()
+    let _ = action("AAA-09",routes,mut issue)
+    assert issue.contains("немає екрана")
+    let _ = action("fly:away",routes,mut issue)
+    assert issue.contains("невідома дія")
+}
+
+fn sample(key: str, text: str) -> vida.audit.l10n.UiMessage {
+    vida.audit.l10n.UiMessage { key: key.clone(), text: text.clone(), screens: ["CHL"] }
+}
+
+test "message scope, capture types, variant bodies and specificity" {
+    let catalog = vida.audit.l10n.empty_ui()
+    catalog.entries = [
+        sample("onb.step","КРОК {$$n} З 5"), sample("b.save","Зберегти"),
+        sample("s","ПРОСТІР «{$$name}»"), sample("g","Привіт, {$$name}"),
+        sample("y","Ви: {$$text}"), sample("d","Ви: {$$text} · доставлено"),
+        sample("p",".input {$$n :integer}\n.match $$n\none {{{$$n} чат}}\n* {{{$$n} чатів}}"),
+        sample("day","{$$date}"), sample("month","{$$month}"),
+    ]
+    let table = lookup(catalog)?
+    assert resolve(table,"КРОК 3 З 5","") == .Some("{\"key\":\"onb.step\",\"args\":{\"n\":\"3\"}}")
+    assert resolve(table,"КРОК три З 5","").is_none()
+    assert resolve(table,"ПРОСТІР «МАЯК»","") == .Some("{\"key\":\"s\",\"args\":{\"name\":\"МАЯК\"}}")
+    assert resolve(table,"Привіт, світе","").is_none()
+    assert resolve(table,"Ви: дякую · доставлено","CHL") == .Some("{\"key\":\"d\",\"args\":{\"text\":\"дякую\"}}")
+    assert resolve(table,"Ви: схему додано · пн","FRM").is_none()
+    assert resolve(table,"Ви: дякую","CHL") == .Some("{\"key\":\"y\",\"args\":{\"text\":\"дякую\"}}")
+    assert resolve(table,"5 чатів","") == .Some("{\"key\":\"p\",\"args\":{\"n\":\"5\"}}")
+    assert resolve(table,"3–5 червня","") == .Some("{\"key\":\"day\",\"args\":{\"date\":\"--06-03/--06-05\"}}")
+    assert resolve(table,"ЧЕРВЕНЬ 2026","") == .Some("{\"key\":\"month\",\"args\":{\"month\":\"2026-06\"}}")
+}
+
+test "stable sibling IDs, switch, reactions and absolute rect" {
+    provide { std.sys.Host } {
+        let cfg = layout()?
+        assert cfg.is_some()
+        if cfg is .Some(c) {
+            let catalog = vida.audit.l10n.empty_ui()
+            catalog.done = ["AAA"]
+            catalog.literals = ["Дані"]
+            let table = lookup(catalog)?
+            let counts = stats()
+            let issue = ""
+            let doc = std.json.Doc.parse("{\"n\":\"Frame\",\"ch\":[{\"n\":\"Frame\",\"role\":\"switch\",\"checked\":true},{\"n\":\"Frame\",\"l\":{\"to\":\"back\",\"k\":\"button\",\"a\":\"👍\"}},{\"n\":\"Frame\",\"l\":{\"to\":\"back\",\"k\":\"button\",\"a\":\"❤️\"}},{\"n\":\"Frame\",\"abs\":true,\"r\":[0,0,1,1]},{\"t\":\"Нове\"},{\"t\":\"Дані\"},{\"t\":\"•\"}]}")?
+            let body = render(doc.root(),"AAA-01",c,table,mut counts,mut issue)
+            assert issue.is_empty()
+            assert body.contains("\"id\":\"AAA-01/Frame\"") && body.contains("\"id\":\"AAA-01/Frame[1]\"")
+            assert body.contains("\"role\":\"switch\",\"checked\":true")
+            assert body.contains("\"arg\":\"👍\"") && body.contains("\"arg\":\"❤️\"")
+            assert body.contains("\"rect\":[0,0,1,1]")
+            assert std.text.join(counts.lost,",") == "AAA-01: «Нове»"
+            let invalid = std.json.Doc.parse("{\"set\":\"Нове\"}")?
+            let _ = render(invalid.root(),"AAA-01",c,table,mut counts,mut issue)
+            assert issue.contains("не описаний")
+        }
+    }
+}
+
+test "metadata paths keep the exceptions in demo lists" {
+    let parent = Parent { path: "tasks.print-call.title", name: "Text", absolute: false, skip: false }
+    assert detail("TASK-22","Коли · список",parent) == "tasks.print-call.meta"
+    assert detail("TASK-24","Коли · список",parent).is_empty()
+    parent.path = "contacts.petro.name"
+    assert detail("CON-01","Subtitle",parent) == "contacts.petro.company"
+    assert detail("CON-35","Subtitle",parent).is_empty()
+    parent.path = "events.meeting.title"
+    assert detail("CAL-05","Time",parent) == "events.meeting.time"
+    parent.path = "events.meeting.caption"
+    assert detail("CAL-05","Time",parent) == "events.meeting.caption"
+    parent.path = "notes.plan.title"
+    assert detail("NOTE-02","Body",parent) == "notes.plan.body"
+    parent.name = "Meta"
+    parent.path = "chats.andrii.title"
+    assert detail("CHL-01","Time",parent) == "chats.andrii.time"
+}
+
+test "literal text is allowed outside completed sections and on sample screens" {
+    let catalog = vida.audit.l10n.empty_ui()
+    catalog.done = ["CHL"]
+    catalog.screens = ["CHL-01"]
+    let table = lookup(catalog)?
+    let counts = stats()
+    let _ = label("Нове","CHL-01",table,mut counts)
+    let _ = label("Нове","MSG-01",table,mut counts)
+    assert counts.raw == 2 && counts.lost.is_empty()
+    let _ = label("Нове","CHL-02",table,mut counts)
+    assert counts.lost.len() == 1
+}

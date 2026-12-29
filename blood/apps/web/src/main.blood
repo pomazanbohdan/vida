@@ -38,7 +38,7 @@ fn package_web(root: std.json.DocNode, dir: str) -> u64 needs { std.sys.Fs } fai
     screens.len()
 }
 
-pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env, std.sys.Process } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env, std.sys.Process } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
     let args = std.os.args()
     if args.contains("--help") || args.contains("-h") {
         std.sys.Stdio.write_out("bun run web:build [-q]\nПеревірити дані UI, зібрати Blood WASM і підготувати build/apps/web для Pages.\n-q, --quiet  Лише помилки.\n")?
@@ -48,7 +48,7 @@ pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env, std.sys.Proc
     if args.len() > 1 || (!args.is_empty() && !quiet) { return 2 }
     let dir = "../build/apps/web"
     std.sys.Fs.make_dir_all(dir)?
-    if !run("bun",["../tools/ui/ir.ts","-q"],quiet)? { return 1 }
+    if vida.tools.exporter.generate(true)? != 0 { return 1 }
     let doc = std.json.Doc.parse(std.sys.Fs.read_text("../build/ui/vida-v1.json")?)?
     let issue = vida.ir.validate(doc.root())
     if !issue.is_empty() {

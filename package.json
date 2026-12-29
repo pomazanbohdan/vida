@@ -17,7 +17,7 @@
     "ui:classify": "cd blood && blood run vida.states.main --",
     "ui:progress": "cd blood && blood run vida.states.main -- progress",
     "ui:states:watch": "cd blood && blood run --slot ui-states --frozen vida.states.main -- preview --watch",
-    "ui:ir": "bun tools/ui/ir.ts",
+    "ui:ir": "cd blood && blood run --slot ui-export --frozen vida.export.main --",
     "l10n": "cd blood && blood run vida.l10n.main --",
     "tools:build": "cd blood && blood run vida.build.main --",
     "web:build": "cd blood && blood run vida.web.main --"

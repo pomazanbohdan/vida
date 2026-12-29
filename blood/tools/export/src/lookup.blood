@@ -1,0 +1,132 @@
+namespace vida.tools.exporter
+
+struct Template {
+    key: str, names: Vec<str>, sections: Vec<str>, free: u64,
+    fixed: u64, prefix: str, suffix: str, pattern: regex.Pike,
+}
+
+struct Lookup {
+    exact: Map<str,str>, patterns: Vec<Template>, date: regex.Matcher, letters: regex.Matcher,
+    done: Set<str>, literals: Set<str>, samples: Set<str>, messages: str,
+}
+
+fn argument(name: str) -> str {
+    let counts: Vec<str> = ["n","total","used","posts","topics","views","joined","mine","conflicts","notes","guests","done","parts","pending","expired","prev","num","count","h","m","yh","ym","day","gb","mb","relays","more"]
+    if counts.contains(name) { return "[0-9]+(?: [0-9]{3})*" }
+    if name == "text" { return ".+?" }
+    if name == "size" { return "[0-9]+(?:,[0-9]+)?" }
+    if name == "version" { return "[0-9]+(?:\\.[0-9]+)+" }
+    if name == "time" { return "[0-9]{1,2}:[0-9]{2}(?::[0-9]{2})?" }
+    if name == "until" { return "[0-9]{1,2}:[0-9]{2}" }
+    if name == "file" { return "[^\\s«»]+\\.[a-z0-9]{2,4}" }
+    if name == "date" { return "(?:(?:СБ|сб), )?[0-9]{1,2}(?:–[0-9]{1,2})? (?:січня|лютого|березня|квітня|травня|червня|липня|серпня|вересня|жовтня|листопада|грудня|СІЧНЯ|ЛЮТОГО|БЕРЕЗНЯ|КВІТНЯ|ТРАВНЯ|ЧЕРВНЯ|ЛИПНЯ|СЕРПНЯ|ВЕРЕСНЯ|ЖОВТНЯ|ЛИСТОПАДА|ГРУДНЯ|черв\\.)(?: [0-9]{4})?" }
+    if name == "month" { return "(?:Січень|Лютий|Березень|Квітень|Травень|Червень|Липень|Серпень|Вересень|Жовтень|Листопад|Грудень|ЧЕРВЕНЬ)(?: [0-9]{4})?" }
+    ""
+}
+
+fn padded(value: str) -> str { if value.len() == 1 { "0$value" } else { value.clone() } }
+
+fn iso_date(input: str) -> str {
+    let lowered = std.text.lower(input)
+    let value = std.text.strip_prefix(lowered,"сб, ") ?? lowered.clone()
+    let months: Vec<str> = ["січ","лют","бер","квіт","трав","черв","лип","серп","вер","жовт","лист","груд"]
+    let month = ""
+    for i in 0..months.len() {
+        if value.contains(months[i]) { month = padded("${i+1}"); break }
+    }
+    let parts = std.text.split(value," ")
+    let last = parts[parts.len()-1]
+    let year = if last.len() == 4 && last.byte(0) >= 48 && last.byte(0) <= 57 { last.clone() } else { "-" }
+    if value.byte(0) < 48 || value.byte(0) > 57 { return "$year-$month" }
+    let out = Vec.new<str>()
+    for day in std.text.split(parts[0],"–") { out.push("$year-$month-${padded(day)}") }
+    std.text.join(out,"/")
+}
+
+fn literal(value: str, mut b: std.text.Builder, mut fixed: u64) {
+    for c in value.chars() {
+        if c == 92 || c == 94 || c == 36 || c == 46 || c == 124 || c == 63 || c == 42 || c == 43 || c == 40 || c == 41 || c == 91 || c == 93 || c == 123 || c == 125 { b.push_str("\\") }
+        let _ = b.push_scalar(c)
+        fixed += if c > 65535 { 2 } else { 1 }
+    }
+}
+
+fn template(row: vida.audit.l10n.UiMessage, body: str, mut patterns: Vec<Template>) fails { regex.Refused } {
+    if !body.contains("{$") { return }
+    let parts = std.text.split(body,"{$")
+    let b = std.text.Builder.new()
+    b.push_str("^")
+    let fixed: u64 = 0
+    let free: u64 = 0
+    let names = Vec.new<str>()
+    let suffix = parts[0].clone()
+    literal(suffix,mut b,mut fixed)
+    for i in 1..parts.len() {
+        let field = std.text.split_once(parts[i],"}") catch { std.NotFound { .. } => return, }
+        let name = field.before
+        let source = argument(name)
+        if source.is_empty() {
+            if !suffix.ends_with("«") { return }
+            source = "[^«»]+"
+        }
+        if name == "text" { free += 1 }
+        names.push(name.clone())
+        b.push_str("($source)")
+        suffix = field.after.clone()
+        literal(suffix,mut b,mut fixed)
+    }
+    b.push_str("$")
+    let pattern = regex.pike_unicode(b.finish())?
+    patterns.push(Template { key: row.key.clone(), names: move names, sections: row.screens.clone(), free: free,
+        fixed: fixed, prefix: parts[0].clone(), suffix: move suffix, pattern: move pattern })
+}
+
+fn as_set(items: Vec<str>) -> Set<str> {
+    let result = Set.new<str>()
+    for item in items { let _ = result.insert(item.clone()) }
+    move result
+}
+
+fn lookup(catalog: vida.audit.l10n.UiCatalog) -> Lookup fails { regex.Refused } {
+    let exact = Map.new<str,str>()
+    let patterns = Vec.new<Template>()
+    let messages = Vec.new<str>()
+    for row in catalog.entries {
+        exact.insert(row.text.clone(),"{\"key\":${quote(row.key)}}")
+        messages.push("${quote(row.key)}:${quote(row.text)}")
+        if !row.text.starts_with(".") { template(row,row.text,mut patterns)?; continue }
+        let variants = std.text.split(row.text,"}}\n")
+        for branch in variants {
+            let split = std.text.split_once(branch," {{") catch { std.NotFound { .. } => continue, }
+            let body = std.text.strip_suffix(split.after,"}}") ?? split.after.clone()
+            template(row,body,mut patterns)?
+        }
+    }
+    // Stable passes keep catalog order for equally specific variants.
+    patterns.sort_by_key(|p| p.free)
+    patterns.sort_by_key(|p| std.u64.MAX-p.fixed)
+    Lookup { exact: move exact, patterns: move patterns, messages: "{${std.text.join(messages,",")}}",
+        date: regex.Matcher.compile("^${argument("date")}$",regex.CompileOptions {})?,
+        letters: regex.Matcher.compile("\\p{L}",regex.CompileOptions {})?,
+        done: as_set(catalog.done), samples: as_set(catalog.screens), literals: as_set(catalog.literals) }
+}
+
+fn resolve(table: Lookup, text: str, section: str) -> Option<str> {
+    if table.exact.lookup(text) is .Some(key) { return .Some(key.clone()) }
+    for p in table.patterns {
+        if !text.starts_with(p.prefix) || !text.ends_with(p.suffix) || (p.free > 0 && !p.sections.contains(section)) { continue }
+        let work = p.pattern.work()
+        let .Some(hit) = regex.captures(p.pattern,mut work,text) else { continue }
+        let args = Vec.new<str>()
+        for i in 0..p.names.len() {
+            let name = p.names[i]
+            let value = hit.text(text,i+1) ?? ""
+            if name == "text" && regex.is_match(table.date,value) { break }
+            if name == "date" || name == "month" { value = iso_date(value) }
+            args.push("${quote(name)}:${quote(value)}")
+        } else {
+            return .Some("{\"key\":${quote(p.key)},\"args\":{${std.text.join(args,",")}}}")
+        }
+    }
+    .None
+}

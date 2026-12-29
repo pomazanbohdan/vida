@@ -39,6 +39,17 @@ pub fn run_cli() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env } fails { 
 }
 
 pub fn audit(args: Vec<str>, mut issues: Vec<str>, mut count: u64, mut keys: u64) -> u8 needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error, regex.Refused } {
+    let catalog = empty_ui()
+    let code = audit_for_ui(args,mut issues,mut count,mut keys,mut catalog)?
+    if code == 0 && args.contains("--ui") && issues.is_empty() {
+        std.sys.Stdio.write_out("${std.json.encode(catalog)}\n")?
+    }
+    code
+}
+
+pub fn empty_ui() -> UiCatalog { UiCatalog { entries: [], done: [], literals: [], screens: [] } }
+
+pub fn audit_for_ui(args: Vec<str>, mut issues: Vec<str>, mut count: u64, mut keys: u64, mut result: UiCatalog) -> u8 needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error, regex.Refused } {
     let doc = load("locales")?
     let .Some(root) = doc.root_id() else { return invalid("locales.yaml")? }
     let .Some(base) = field(doc,root,"base") else { return invalid("locales.yaml base")? }
@@ -80,7 +91,7 @@ pub fn audit(args: Vec<str>, mut issues: Vec<str>, mut count: u64, mut keys: u64
     }
     if ui && issues.is_empty() {
         let .Some(output) = ui_catalog(doc,load("data")?,entries) else { return invalid("locales.yaml done або data.yaml")? }
-        std.sys.Stdio.write_out("${std.json.encode(output)}\n")?
+        result = move output
     }
     0
 }

@@ -1,0 +1,117 @@
+namespace vida.tools.exporter
+
+struct Components { fig: Map<str,str>, frames: Map<str,str>, kits: Vec<str> }
+struct Layout { routes: Routes, active: Vec<str>, components: Components, lists: Map<str,Map<str,str>>, values: Set<str>, scale: Map<str,Vec<str>> }
+
+fn load(path: str) -> yaml.Doc needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error } {
+    yaml.parse(std.sys.Fs.read_text("../spec/$path.yaml")?)?
+}
+
+fn scalar(doc: yaml.Doc, node: yaml.NodeId, field: str) -> str {
+    let .Some(id) = doc.get(node,field) else { return "" }
+    doc.as_str(id) ?? ""
+}
+
+fn sequence(doc: yaml.Doc, name: str) -> Vec<str> {
+    let out = Vec.new<str>()
+    let .Some(root) = doc.root_id() else { return out }
+    let .Some(seq) = doc.get(root,name) else { return out }
+    for i in 0..doc.child_count(seq) {
+        if doc.at(seq,i) is .Some(id) { out.push(doc.as_str(id) ?? "") }
+    }
+    move out
+}
+
+fn components(doc: yaml.Doc, group: str, mut kits: Vec<str>) -> Map<str,str> {
+    let out = Map.new<str,str>()
+    let .Some(root) = doc.root_id() else { return out }
+    let .Some(map) = doc.get(root,group) else { return out }
+    for i in 0..(doc.child_count(map)/2) {
+        let .Some(key) = doc.at(map,2*i) else { continue }
+        let .Some(id) = doc.at(map,2*i+1) else { continue }
+        let kit = scalar(doc,id,"kit")
+        if !kits.contains(kit) { kits.push(kit.clone()) }
+        let props = Vec.new<str>()
+        for k in ["kit","variant","state"] {
+            let value = scalar(doc,id,k)
+            if !value.is_empty() { props.push("\"$k\":${quote(value)}") }
+        }
+        out.insert(doc.as_str(key) ?? "",std.text.join(props,","))
+    }
+    move out
+}
+
+fn data_paths(doc: yaml.Doc, node: yaml.NodeId, path: str, mut values: Set<str>) {
+    if doc.kind(node) is .Map {
+        for i in 0..(doc.child_count(node)/2) {
+            let .Some(k) = doc.at(node,2*i) else { continue }
+            let .Some(v) = doc.at(node,2*i+1) else { continue }
+            let key = doc.as_str(k) ?? ""
+            if path.is_empty() && key == "lists" { continue }
+            let full = if path.is_empty() { key.clone() } else { "$path.$key" }
+            data_paths(doc,v,full,mut values)
+        }
+    } else if doc.as_str(node) is .Some(value) {
+        if !std.text.trim(value).is_empty() { let _ = values.insert(path.clone()) }
+    }
+}
+
+fn layout() -> Option<Layout> needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error } {
+    let ids = load("screens")?
+    let .Some(root) = ids.root_id() else { return .None }
+    let .Some(map) = ids.get(root,"issued") else { return .None }
+    let retired = sequence(ids,"retired")
+    let active = Vec.new<str>()
+    let routes = Routes { known: Set.new<str>(), sheets: Set.new<str>() }
+    for i in 0..(ids.child_count(map)/2) {
+        let .Some(k) = ids.at(map,i*2) else { return .None }
+        let .Some(v) = ids.at(map,i*2+1) else { return .None }
+        let .Some(prefix) = ids.as_str(k) else { return .None }
+        let .Some(count) = ids.as_u64(v) else { return .None }
+        if count > 999 { return .None }
+        for n in 1..(count+1) {
+            let id = if n < 10 { "$prefix-0$n" } else { "$prefix-$n" }
+            if retired.contains(id) { continue }
+            if !routes.known.insert(id.clone()) { return .None }
+            active.push(move id)
+        }
+    }
+    for id in sequence(load("nav")?,"sheets") { let _ = routes.sheets.insert(id.clone()) }
+    let doc = load("ui/components")?
+    let kits: Vec<str> = ["box","text","icon"]
+    let fig = components(doc,"fig",mut kits)
+    let frames = components(doc,"frames",mut kits)
+    kits.sort()
+    if fig.is_empty() || kits.contains("") || routes.sheets.is_empty() { return .None }
+    let registry = Components { fig: move fig, frames: move frames, kits: move kits }
+    let scale = Map.new<str,Vec<str>>()
+    let tokens = load("ui/tokens")?
+    for name in ["size","space","radius"] { scale.insert(name.clone(),sequence(tokens,name)) }
+    let demo = load("ui/fixtures/demo")?
+    let .Some(start) = demo.root_id() else { return .None }
+    let .Some(rows) = demo.get(start,"lists") else { return .None }
+    let lists = Map.new<str,Map<str,str>>()
+    for i in 0..(demo.child_count(rows)/2) {
+        let .Some(k) = demo.at(rows,i*2) else { return .None }
+        let .Some(v) = demo.at(rows,i*2+1) else { return .None }
+        let id = demo.as_str(k) ?? ""
+        if !routes.known.contains(id) || demo.child_count(v) == 0 { return .None }
+        let entries = Map.new<str,str>()
+        for j in 0..(demo.child_count(v)/2) {
+            let .Some(name) = demo.at(v,j*2) else { return .None }
+            let .Some(path) = demo.at(v,j*2+1) else { return .None }
+            entries.insert(demo.as_str(name) ?? "",demo.as_str(path) ?? "")
+        }
+        lists.insert(move id,move entries)
+    }
+    let values = Set.new<str>()
+    data_paths(demo,start,"",mut values)
+    let tasks = load("data/tasks")?
+    let .Some(base) = tasks.root_id() else { return .None }
+    let .Some(seq) = tasks.get(base,"tasks") else { return .None }
+    for i in 0..tasks.child_count(seq) {
+        let .Some(t) = tasks.at(seq,i) else { return .None }
+        data_paths(tasks,t,"tasks.${scalar(tasks,t,"id")}",mut values)
+    }
+    .Some(Layout { routes: move routes, active: move active, components: move registry, lists: move lists, values: move values, scale: move scale })
+}

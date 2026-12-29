@@ -1,0 +1,120 @@
+namespace vida.tools.exporter
+
+struct Stats { keyed: u64, raw: u64, lost: Vec<str>, off: Map<str,u64>, order: Vec<str> }
+fn stats() -> Stats { Stats { keyed: 0, raw: 0, lost: [], off: Map.new<str,u64>(), order: [] } }
+
+fn token(value: std.json.DocNode, name: str, scale: Map<str,Vec<str>>, mut counts: Stats) {
+    if !value.is_number() { return }
+    let key = if name == "rad" { "radius" } else if name == "fs" { "size" } else { "space" }
+    let number = value.encode()
+    let .Some(allowed) = scale.get_view(key) else { return }
+    if allowed.contains(number) { return }
+    let label = "$name $number"
+    let n = counts.off.get(label) ?? 0
+    if n == 0 { counts.order.push(label.clone()) }
+    counts.off.insert(move label,n+1)
+}
+
+fn style(node: std.json.DocNode, scale: Map<str,Vec<str>>, mut counts: Stats) -> str {
+    let fields = Vec.new<str>()
+    for k in ["sh","sv","d","g","p","jc","ai","abs","o","bg","c","bd","rad","round","fs","fw","ta"] {
+        let .Some(value) = node.get(k) else { continue }
+        fields.push("\"$k\":${value.encode()}")
+        if k == "fs" || k == "g" { token(value,k,scale,mut counts) }
+        if k == "rad" {
+            if value.at(0) is .Some(radius) { token(radius,k,scale,mut counts) }
+        }
+    }
+    if fields.is_empty() { return "" }
+    ",\"style\":{${std.text.join(fields,",")}}"
+}
+
+fn label(text: str, screen: str, table: Lookup, mut counts: Stats) -> str {
+    let section = std.text.split(screen,"-")[0].clone()
+    if resolve(table,text,section) is .Some(message) {
+        counts.keyed += 1
+        return move message
+    }
+    counts.raw += 1
+    if (table.done.contains(section) || table.done.contains(screen)) && !table.samples.contains(screen) && !table.literals.contains(text) && regex.is_match(table.letters,text) {
+        counts.lost.push("$screen: «$text»")
+    }
+    "{\"raw\":${quote(text)}}"
+}
+
+fn visit(n: std.json.DocNode, id: str, screen: str, parent: Parent, cfg: Layout, table: Lookup,
+    mut rows: Rows, mut counts: Stats, mut issue: str, mut out: std.text.Builder) {
+    let name = vida.ir.text(n,"n")
+    let component = vida.ir.text(n,"set")
+    let icon = vida.ir.text(n,"i")
+    let entry = if component.is_empty() { cfg.components.frames.get(name) ?? "" } else { cfg.components.fig.get(component) ?? "" }
+    if entry.is_empty() {
+        if !component.is_empty() { issue = "$screen — компонент «$component» не описаний у spec/ui/components.yaml"; return }
+        let kind = if !icon.is_empty() { "icon" } else if n.get("t").is_some() { "text" } else { "box" }
+        entry = "\"kit\":\"$kind\""
+    }
+    out.push_str("{\"id\":${quote(id)},$entry")
+    if !icon.is_empty() { out.push_str(",\"icon\":${quote(icon)}") }
+    let title = vida.ir.text(n,"label")
+    if !title.is_empty() { out.push_str(",\"label\":${quote(title)}") }
+    let role = vida.ir.text(n,"role")
+    if !role.is_empty() {
+        let checked = if n.get("checked") is .Some(v) { v.as_bool() ?? false } else { false }
+        out.push_str(",\"role\":${quote(role)},\"checked\":$checked")
+    }
+    let abs = if n.get("abs") is .Some(a) { a.as_bool() ?? false } else { false }
+    if abs || parent.absolute {
+        if n.get("r") is .Some(rect) { out.push_str(",\"rect\":${rect.encode()}") }
+    }
+    out.push_str(style(n,cfg.scale,mut counts))
+    let skip = parent.skip || vida.ir.text(n,"task").starts_with("new-")
+    let path = parent.path.clone()
+    if !skip && rows.paths.contains(name) {
+        if !rows.seen.insert(name.clone()) { issue = "$screen — повтор вузла $name"; return }
+        path = rows.paths.get(name) ?? ""
+    }
+    if n.get("t") is .Some(t) {
+        let .Some(text) = t.as_str() else { issue = "$id — некоректний текст"; return }
+        if !skip {
+            let key = binding(screen,name,parent,mut rows,mut issue)
+            if !key.is_empty() {
+                if !cfg.values.contains(key) { issue = "$screen — немає даних $key"; return }
+                out.push_str(",\"binding\":${quote(key)}")
+            }
+        }
+        out.push_str(",\"text\":${label(text,screen,table,mut counts)}")
+    }
+    if n.get("l") is .Some(link) { out.push_str(",${link_fields(link,cfg.routes,mut issue)}") }
+    if n.get("ch") is .Some(children) {
+        let ctx = Parent { path: move path, name: move name, absolute: vida.ir.text(n,"d").is_empty(), skip: skip }
+        let seen = Map.new<str,u64>()
+        out.push_str(",\"children\":[")
+        let items = children.elems()
+        let first = true
+        while items.next(children) is .Some(child) {
+            if !first { out.push_str(",") }
+            first = false
+            let part = if child.get("t").is_some() { "text" } else { vida.ir.text(child,"n") }
+            let index = seen.get(part) ?? 0
+            seen.insert(part.clone(),index+1)
+            let next = if index == 0 { "$id/$part" } else { "$id/$part[$index]" }
+            visit(child,next,screen,ctx,cfg,table,mut rows,mut counts,mut issue,mut out)
+            if !issue.is_empty() { return }
+        }
+        out.push_str("]")
+    }
+    out.push_str("}")
+}
+
+fn render(node: std.json.DocNode, screen: str, cfg: Layout, table: Lookup, mut counts: Stats, mut issue: str) -> str {
+    let rows = Rows { paths: cfg.lists.get(screen) ?? Map.new<str,str>(), seen: Set.new<str>(), titles: Set.new<str>() }
+    let root = Parent { name: "", path: "", skip: false, absolute: false }
+    let out = std.text.Builder.new()
+    visit(node,screen,screen,root,cfg,table,mut rows,mut counts,mut issue,mut out)
+    if !issue.is_empty() { return "" }
+    if rows.seen.len() != rows.paths.len() || rows.titles.len() != rows.seen.len() {
+        issue = "$screen — перевірте прив’язки рядків у demo.yaml"
+        return ""
+    }
+    out.finish()
+}

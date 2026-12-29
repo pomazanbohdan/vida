@@ -98,7 +98,8 @@ pub fn run_cli() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio, std.sys.C
         let problem = examples_for(known,mut registry,mut examples)?
         if !problem.is_empty() { return error(problem)? }
         if mode == "scan" {
-            let code = capture(known,examples,quiet)?
+            let source = std.sys.Stdio.read_all_bytes(std.u64.MAX)?.to_str()?
+            let code = capture(source,known,examples,quiet)?
             if code != 0 { return code }
         }
         screens.sort_by_key(|s| s.id.clone())

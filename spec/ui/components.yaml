@@ -1,5 +1,5 @@
 # Реєстр компонентів: назва в .fig → компонент blood/ui/kit. Єдине джерело для генератора.
-# Невідома назва в макеті зупиняє `bun tools/ui/ir.ts`. ready: false — компонент ще не оформлений у .fig.
+# Невідома назва в макеті зупиняє `bun run ui:ir`. ready: false — компонент ще не оформлений у .fig.
 fig:
   Header: {kit: header}
   "Sheet title": {kit: sheet-title, ref: shadcn_ui ShadSheet}

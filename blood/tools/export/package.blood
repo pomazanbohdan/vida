@@ -1,0 +1,1 @@
+Package { name: "vida.tools.exporter", deps: [Dep { name: "vida.ir" }, Dep { name: "vida.audit.l10n" }, Dep { name: "vida.audit.states" }, Dep { name: "yaml", source: .Blood }, Dep { name: "regex", source: .Blood }] }

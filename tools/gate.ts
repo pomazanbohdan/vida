@@ -245,7 +245,7 @@ async function preCommit() {
       if (result.status === "rejected") throw result.reason;
     await step("C5 згенероване", s, ["bun", "run", "ui:generate"]);
     await step("C5/C6 verify --fast", s, ["bun", "run", "verify", "--fast"]);
-    const ir = await step("C7 опис UI й переклади", s, ["bun", "tools/ui/ir.ts"]);
+    const ir = await step("C7 опис UI й переклади", s, ["bun", "run", "ui:ir"]);
     const summary = ir.split("\n").find(line => line.startsWith("Стани демо ·"));
     if (summary) console.log(summary.trim());
     const drift = await step("C5 згенероване", s, ["git", "status", "--porcelain", "--untracked-files=all"]);

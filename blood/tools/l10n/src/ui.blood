@@ -1,11 +1,11 @@
 namespace vida.audit.l10n
 
 @derive(std.Json)
-struct UiMessage { key: str, text: str, screens: Vec<str> }
+pub struct UiMessage { pub key: str, pub text: str, pub screens: Vec<str> }
 
 @derive(std.Json)
-struct UiCatalog {
-    entries: Vec<UiMessage>, done: Vec<str>, literals: Vec<str>, screens: Vec<str>,
+pub struct UiCatalog {
+    pub entries: Vec<UiMessage>, pub done: Vec<str>, pub literals: Vec<str>, pub screens: Vec<str>,
 }
 
 // Order determines priority when several templates match the same text.

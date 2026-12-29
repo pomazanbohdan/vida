@@ -1,0 +1,60 @@
+namespace vida.tools.exporter
+
+struct Routes { known: Set<str>, sheets: Set<str> }
+
+fn quote(s: str) -> str { std.json.encode(s) }
+
+fn action(to: str, routes: Routes, mut issue: str) -> str {
+    if vida.ir.valid_id(to) {
+        if !routes.known.contains(to) { issue = "немає екрана $to"; return "" }
+        let kind = if routes.sheets.contains(to) { "sheet" } else { "navigate" }
+        return "{\"type\":\"$kind\",\"to\":\"$to\"}"
+    }
+    if to == "back" || to == "toggle" { return "{\"type\":\"$to\"}" }
+    if to == "" { return "{\"type\":\"none\"}" }
+    if to == "msg" { return "{\"type\":\"message-gestures\"}" }
+    if to == "more" { return "{\"type\":\"row-menu\"}" }
+    let pair = std.text.split_once(to,":") catch {
+        std.NotFound { .. } => { issue = "невідома дія «$to»"; return "" },
+    }
+    let kind = pair.before
+    let value = pair.after
+    if kind == "toast" || kind == "theme" || kind == "palette" || kind == "sheet" {
+        let name = if kind == "sheet" { "create-menu" } else { kind.clone() }
+        return "{\"type\":\"$name\",\"value\":${quote(value)}}"
+    }
+    if kind == "set" || kind == "mark" || kind == "unmark" {
+        let enabled = kind != "unmark"
+        return "{\"type\":\"set\",\"flag\":${quote(value)},\"value\":$enabled}"
+    }
+    if kind == "done" || kind == "undo" {
+        let parts = std.text.split(value,">")
+        let target = parts.get(1) ?? ""
+        let suffix = ""
+        if !target.is_empty() {
+            if !routes.known.contains(target) { issue = "немає екрана $target"; return "" }
+            suffix = ",\"to\":${quote(target)}"
+        }
+        return "{\"type\":\"$kind\",\"text\":${quote(parts[0])}$suffix}"
+    }
+    if kind == "confirm" {
+        let parts = std.text.split(value,"|")
+        let title = quote(parts.get(0) ?? "")
+        let button = quote(parts.get(1) ?? "")
+        let rest = if parts.len() > 2 { std.text.join(parts.slice(2,parts.len()),"|") } else { "" }
+        let next = action(rest,routes,mut issue)
+        return "{\"type\":\"confirm\",\"title\":$title,\"button\":$button,\"then\":$next}"
+    }
+    issue = "невідома дія «$to»"
+    ""
+}
+
+fn link_fields(link: std.json.DocNode, routes: Routes, mut issue: str) -> str {
+    let act = action(vida.ir.text(link,"to"),routes,mut issue)
+    let src = Vec.new<str>()
+    src.push("\"kind\":${quote(vida.ir.text(link,"k"))}")
+    if link.get("a") is .Some(v) { src.push("\"arg\":${v.encode()}") }
+    if link.get("v") is .Some(v) { src.push("\"value\":${v.encode()}") }
+    if link.get("t") is .Some(v) { src.push("\"toggle\":${v.encode()}") }
+    "\"action\":$act,\"source\":{${std.text.join(src,",")}}"
+}

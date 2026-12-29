@@ -16,6 +16,10 @@ fn progress_help() -> str {
 
 fn progress(screens: Vec<Screen>, known: Set<str>, cfg: Scope, option: str, limit: u64, quiet: bool, registry: Registry) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.json.Bad } {
     let r = measure(screens,known,cfg,registry)
+    emit_progress(r,registry,option,limit,quiet)?
+}
+
+fn emit_progress(r: Report, registry: Registry, option: str, limit: u64, quiet: bool) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.json.Bad } {
     if option == "--json" {
         std.sys.Stdio.write_out("${summary(r,registry)}\n")?
         return 0

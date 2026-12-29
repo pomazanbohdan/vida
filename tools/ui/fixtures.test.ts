@@ -13,7 +13,7 @@ import {
   searchPages,
   withoutInvite,
 } from "../../test-app/src/scenarios.ts";
-import type { Node } from "../../test-app/src/types.ts";
+import type { Node, Screen } from "../../test-app/src/types.ts";
 import { expect, test } from "bun:test";
 import {
   bindList,
@@ -23,9 +23,11 @@ import {
   searchRows,
 } from "../../test-app/src/fixtures.ts";
 import { prune } from "../../test-app/src/state.ts";
-import { screens } from "./ir.ts";
+import { load } from "../../test-app/src/generated/index.ts";
 
-const all = await screens();
+const all = (await Promise.all(Object.values(load).map(async read =>
+  Object.values(((await read()) as { default: Record<string, Screen> }).default),
+))).flat();
 function getScreen(id: string) {
   const found = all.find((s) => s.id === id);
   if (!found) throw Error(id);

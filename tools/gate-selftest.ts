@@ -27,7 +27,7 @@ interface Case {
   plant: () => Promise<unknown>;
 }
 
-const TEST = "tools/ui/ir.test.ts";
+const TEST = "tools/ui/fixtures.test.ts";
 const cases: Case[] = [
   { name: "чистий стан", expect: "✓", plant: async () => {} },
   {

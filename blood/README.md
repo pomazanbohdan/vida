@@ -27,7 +27,7 @@ Web-версія VIDA використовує спільне ядро наві�
 
 ## Публікація WebAssembly
 
-З кореня виконайте `bun install --frozen-lockfile`, потім `bun run web:build`. Потрібні Bun 1.5, Blood 0.0.26, Clang і wasm-ld. Опція `-q` прибирає звіт про успіх. Довідка доступна з `--help`.
+З каталогу `blood/` виконайте `blood run --frozen vida.web.main`. Потрібні Blood 0.0.26, Clang і wasm-ld. Для запуску з кореня через Bun 1.5 є `bun run web:build`. Опція `-q` прибирає звіт про успіх. Довідка доступна з `--help`.
 
 GitHub Pages публікує лише `build/apps/web`. Стала оболонка завантажує `vida-runtime.wasm` і `screens.json` відносно свого каталогу. Сторінку відкривати через HTTP. [Головний екран](https://pomazanbohdan.github.io/vida/) та [приклад прямого переходу](https://pomazanbohdan.github.io/vida/#FILE-01). Скрипт sw.js знімає реєстрацію попереднього воркера. Нові клієнти воркер не встановлюють.
 
@@ -63,6 +63,7 @@ GitHub Pages публікує лише `build/apps/web`. Стала оболон
 |---|---|
 | tools/build | Пакетна збірка CLI, до трьох процесів паралельно |
 | tools/blood-index | Оновлення та пошук у локальному каталозі awesome-blood |
+| tools/export | Генерація дерева UI, прив’язки до даних і Web-контракт |
 | tools/verify | Аудит, перевірки та запис еталонів |
 | tools/access | Зони лише для читання, простори, стани й жести демо |
 | tools/states | Покриття сценаріїв, правила станів та пакети класифікації Muse |
@@ -78,9 +79,9 @@ GitHub Pages публікує лише `build/apps/web`. Стала оболон
 
 - packages/runtime отримає решту дій, ролі, жести та сценарії з test-app/src. packages/ports і packages/mock ізолюють демонстраційні дані.
 - packages/ui, packages/tokens і packages/l10n відповідають за компоненти, стилі й повідомлення. packages/screens збирає екрани за розділами. apps/web/host зберігає платформну інтеграцію.
-- tools/export переносить figma, generate та ui/ir. tools/verify переносить перевірки й гейти. Кожен CLI має тонкий src/main.blood, логіка для повторного використання переходить до packages.
+- tools/export будує IR. Читання .fig і генерація проміжних файлів залишаються у tools/. tools/verify переносить перевірки й гейти. Кожен CLI має тонкий src/main.blood, логіка для повторного використання переходить до packages.
 
-Форми множини у tools/l10n відповідають категоріям Intl.PluralRules для шести мов stage. Додаючи мову, оновіть categories та перевірте її проти Bun. `bun run l10n --ui` перевіряє всю групу stage, повертає JSON з текстами у порядку мови макета, розділами бази та винятками. `ui:ir` запускає його паралельно зі звітом про стани.
+Форми множини у tools/l10n відповідають категоріям Intl.PluralRules для шести мов stage. Додаючи мову, оновіть categories та перевірте її проти Bun. `bun run l10n --ui` перевіряє всю групу stage, повертає JSON з текстами у порядку мови макета, розділами бази та винятками. `ui:ir` отримує ці дані в пам’яті з бібліотеки l10n.
 
 ## Аудит специфікацій
 
@@ -94,6 +95,6 @@ GitHub Pages публікує лише `build/apps/web`. Стала оболон
 
 ## Стани екранів
 
-- `bun run ui:ir` передає IR у Blood через stdin. Команда `scan` записує IR, стани та прогрес у `build/ui/`.
+- `bun run ui:ir` будує IR, Web-контракт, стани та прогрес у `build/ui/` за один запуск Blood. Для повторних запусків зберіть `bun run tools:build export` і викликайте `../build/bin/vida-export -q` з каталогу `blood/`. Web викликає генератор напряму.
 - `bun run ui:states --watch -n 5` відстежує зміни й показує до п’яти ID. Зміни у `spec/ui/state-rules.json` перераховують лише відповідні розділи. Результат у `build/ui/states.preview.json`.
 - Для запуску без компілятора виконайте `bun run tools:build states`, а потім з `blood/` викликайте `../build/bin/vida-states preview --help`. Після зміни коду перебудуйте CLI.
