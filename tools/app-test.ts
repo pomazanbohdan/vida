@@ -4,7 +4,7 @@ import { join, sep } from "node:path";
 import { ROOT, prototype } from "./lib.ts";
 import { buildApp, DIST } from "./app.ts";
 import { fixture, lists } from "../test-app/src/fixtures.ts";
-import { extraFields, fieldError, requestStates, scenarios } from "../test-app/src/scenarios.ts";
+import { editingForms, extraFields, fieldError, requestStates, scenarios, searchPages } from "../test-app/src/scenarios.ts";
 
 await buildApp();
 const serve = () => Bun.serve({
@@ -89,19 +89,42 @@ const screensRun = Promise.all(Array.from({ length: Math.min(6, cores) }, async 
 // замість пауз: екран зʼявився й сторінка стихла (100 мс без змін, не довше 2 с)
 const settled = `new Promise(done=>{let t;const end=()=>{if((!document.querySelector('main[data-screen]')||'busy' in document.documentElement.dataset||'moving' in document.documentElement.dataset)&&Date.now()-t0<5000){t=setTimeout(end,50);return}o.disconnect();removeEventListener('hashchange',poke);done()};const poke=()=>{clearTimeout(t);t=setTimeout(end,Date.now()-t0<2000?150:0)};const t0=Date.now(),o=new MutationObserver(poke);o.observe(document.documentElement,{subtree:true,childList:true,attributes:true,characterData:true});addEventListener('hashchange',poke);poke()})`;
 const cases = scenarios.flatMap(s => s.anchors.map(id => ({ id, scenario: s })));
+const searchSamples:Record<string,string> = {
+  "CAL-07":"14 червня", "CHN-22":"Розклад на суботу", "CON-06":"Софія Мельник",
+  "INF-06":"Оновив макет", "INF-43":"Ось адреса залу", "NAV-08":"Макет запрошення", "SET-38":"Не турбувати",
+};
 // Завантаження й помилка не змінюють даних. Перевіряємо обидва в одному вікні.
 const checks = cases.filter(c => c.scenario.value !== "error");
 let stateCount = 0;
-const stateChecks = Promise.all(Array.from({length:Math.min(3,cores)}, async () => {
-  for(let check=checks.shift();check;check=checks.shift()){
-    const {id,scenario}=check;
-    const {value,label}=scenario;
-    const names=Object.values(lists[id]??{}).map(path=>fixture(path));
-    const item=names.find(name=>names.filter(other=>other.toLowerCase().includes(name.toLowerCase())).length===1);
-    if (lists[id] && !item) throw new Error(`${id}: немає однозначного запису для пошуку`);
-    const w = await open(`?states=${value}#${id}`);
-    try {
-      await w.tab.evaluate(settled);
+// Чекаємо два кадри без змін DOM після завантаження екрана й переходу історії.
+const stateReady = `new Promise((resolve,reject)=>{
+  let quiet=0, frame;
+  const root=document.documentElement;
+  const observer=new MutationObserver(()=>{quiet=0});
+  observer.observe(root,{subtree:true,childList:true,attributes:true,characterData:true});
+  const stop=()=>{observer.disconnect();cancelAnimationFrame(frame);clearTimeout(timeout)};
+  const timeout=setTimeout(()=>{stop();reject(new Error("Не завершився перехід "+location.hash))},5000);
+  function check(){
+    if(!document.querySelector('main[data-screen]') || 'busy' in root.dataset || 'moving' in root.dataset)quiet=0;
+    else if(++quiet===2){stop();resolve();return}
+    frame=requestAnimationFrame(check);
+  }
+  frame=requestAnimationFrame(check);
+})`;
+const stateChecks = Promise.all(Array.from({length:Math.min(5,cores)}, async () => {
+  const w = await open();
+  let run = 0;
+  try {
+    for(let check=checks.shift();check;check=checks.shift()){
+      const {id,scenario}=check;
+      const {value,label}=scenario;
+      const names=Object.values(lists[id]??{}).map(path=>fixture(path));
+      const item=searchSamples[id]??names.find(name=>names.filter(other=>other.toLowerCase().includes(name.toLowerCase())).length===1);
+      if ((lists[id] || searchPages.includes(id)) && !item) throw new Error(`${id}: немає однозначного запису для пошуку`);
+      // Інший query гарантує новий документ навіть для однакових режимів.
+      await w.tab.evaluate("(()=>{localStorage.clear();sessionStorage.clear()})()");
+      await w.tab.navigate(`${w.at}?case=${++run}&states=${value}#${id}`);
+      await w.tab.evaluate(stateReady);
       if(scenario.resource==="name-form"){
         const target=proto[id]?.links.find(l=>l.k==="button")?.to.split(">").at(-1);
         if(!target || !proto[target])throw Error(`${id}: немає цілі форми`);
@@ -115,15 +138,15 @@ const stateChecks = Promise.all(Array.from({length:Math.min(3,cores)}, async () 
             input.dispatchEvent(new Event('input',{bubbles:true}));
             await paint();
           };
-          if('${value}'==='save-error' && ['CON-27','CON-43','FRM-17','SPC-05'].includes('${id}')){
+          if('${value}'==='save-error' && ${editingForms.includes(id)}){
             const original=${JSON.stringify(proto[id]?.links.filter(l=>l.k==="field").map(l=>"v" in l ? l.v : null))};
             const inputs=[...document.querySelectorAll('main input')];
             if(inputs.length!==original.length||inputs.some((el,i)=>el.value!==original[i]))return 'порожні поля редагування';
-            await type('${id}'.startsWith('CON')?'+380 00 000 00 03':'Новий опис',inputs[1]);
+            if(inputs.length>1)await type('${id}'.startsWith('CON')?'+380 00 000 00 03':'Новий опис',inputs[1]);
             if(inputs.some((el,i)=>i!==1 && el.value!==original[i]))return 'втрачено незмінені поля';
             panel.querySelector('button').click();
-            await ${settled};
-            return location.hash==='#${target}'?'':'зміна лише другого поля';
+            await ${stateReady};
+            return location.hash==='#${target}'?'':'повтор редагування';
           }
           await type('   ');
           submit.click();
@@ -163,7 +186,7 @@ const stateChecks = Promise.all(Array.from({length:Math.min(3,cores)}, async () 
           }
           if([...document.querySelectorAll('main input')].slice(1).some((input,i)=>input.value!==draft[i]))return 'втрачено додаткові поля';
           ('${value}'==='save-error'?panel.querySelector('button'):submit).click();
-          await ${settled};
+          await ${stateReady};
           return location.hash==='#${target}' && !new URL(location.href).searchParams.get('states')?'':'не виконано дію форми '+location.hash;
         })()`);
         if(result) problems.push(`${id} ${value}: ${result}`);
@@ -228,15 +251,15 @@ const stateChecks = Promise.all(Array.from({length:Math.min(3,cores)}, async () 
             const button=[...document.querySelectorAll('main a')].find(a=>a.innerText.trim()===action);
             if(!button)return 'немає вибору '+action;
             button.click();
-            await ${settled};
+            await ${stateReady};
             if(location.hash!=='#'+target||!q('[data-decision]')?.innerText.includes(expected)||q('main').innerText.includes('Конфлікт · дві версії'))return 'наслідок '+action;
             q('[data-decision] button').click();
-            await ${settled};
+            await ${stateReady};
             if(location.hash!=='#${id}'||!q('main').innerText.includes(note?'8 000 грн':'48 КБ')||!q('main').innerText.includes(note?'2 500 грн':'51 КБ'))return 'втрачено версію';
           }
           for(const list of note?['NOTE-01','NOTE-02','NOTE-59','NOTE-60','NOTE-61']:['FILE-01','FILE-17']){
             location.hash=list;
-            await ${settled};
+            await ${stateReady};
             const row=[...document.querySelectorAll('main a')].find(a=>a.innerText.includes(note?'Бюджет':'print.xlsx'));
             if(!row?.innerText.includes('Вирішено')||row.innerText.includes('Конфлікт'))return 'позначка у '+list;
           }
@@ -250,7 +273,7 @@ const stateChecks = Promise.all(Array.from({length:Math.min(3,cores)}, async () 
             const retry=[...panel.querySelectorAll('a')].find(a=>a.innerText.includes('Спробувати ще раз'));
             if(!retry)return 'немає повтору';
             retry.click();
-            await ${settled};
+            await ${stateReady};
             return q('[data-state]') || !q('main').innerText.includes('Двір бібліотеки') ? 'не відновлено пошук' : '';
           }
           if(layout==='CHL-09' && (!panel.innerText.includes('Нічого не знайдено') || panel.innerText.includes('Двір бібліотеки')))return 'видача не порожня';
@@ -260,13 +283,13 @@ const stateChecks = Promise.all(Array.from({length:Math.min(3,cores)}, async () 
               const button=[...document.querySelectorAll('main a')].find(a=>a.innerText.includes(action));
               if(!button)return 'немає вибору '+action;
               button.click();
-              await ${settled};
+              await ${stateReady};
               if(!q('main').dataset.screen.startsWith('${id} ')||q('[data-state]')||!q('main').innerText.includes(outcome))return 'невірний результат '+action;
               if(action==='Прийняти поточне'||action==='Лишити у VIDA'){
                 const next=q('main select');
                 next.value='conflict';
                 next.dispatchEvent(new Event('change',{bubbles:true}));
-                await ${settled};
+                await ${stateReady};
               }
             }
             return '';
@@ -277,18 +300,18 @@ const stateChecks = Promise.all(Array.from({length:Math.min(3,cores)}, async () 
             const button=[...panel.querySelectorAll('a')].find(a=>a.innerText.includes(action));
             if(!button)return 'немає дії '+action;
             button.click();
-            await ${settled};
+            await ${stateReady};
             if(layout==='FILE-07')return q('main').dataset.screen.startsWith('FILE-08 ') && !q('[data-state]') ? '' : 'передавання не відновилось';
             if(!q('main').dataset.screen.startsWith('FILE-01 ') || q('main').innerText.includes('invite-v3.png') || !q('main').innerText.includes('plan-yard.pdf'))return 'список після відмови';
             const input=q('input[type=search]');
             Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,'invite');
             input.dispatchEvent(new Event('input',{bubbles:true}));
-            await ${settled};
+            await ${stateReady};
             return q('[data-results]') || q('main').innerText.includes('invite-v3.png') ? 'закритий файл знайдено' : '';
           }
           select.value='';
           select.dispatchEvent(new Event('change',{bubbles:true}));
-          await ${settled};
+          await ${stateReady};
           return q('[data-state]') || !q('main').dataset.screen.startsWith('${id} ') ? 'макет не відновився' : '';
         }
         if('${value}'==='sync-error'){
@@ -303,30 +326,32 @@ const stateChecks = Promise.all(Array.from({length:Math.min(3,cores)}, async () 
           const title=({'CAL-35':'Огляд залу','CON-09':'Ірина Гнатюк','FILE-05':'invite-v3.png','NOTE-11':'План фестивалю','NOTE-26':'Тексти запрошення','NOTE-27':'Тексти запрошення','TASK-09':'Макет запрошення','TASK-42':'Літній фестиваль'})['${id}'];
           if(!title || q('main').innerText.includes('Онлайн') || !q('main').innerText.includes(title))return 'деталі офлайн';
           panel.querySelector('button').click();
-          await ${settled};
+          await ${stateReady};
           return q('[data-state]') || !q('main').innerText.includes(title) || !q('main').dataset.screen.startsWith('${id} ') ? 'втрачено деталі' : '';
         }
         if('${value}'==='offline'){
           if(q('main').innerText.includes('Онлайн') || !q('main').innerText.includes(item))return 'помилка локальної копії';
+          if('${id}'==='CON-06' && /Софія Литвин|РЕЛЕЇ|relay[.]vida/.test(q('main').innerText))return 'видно результат з релея';
           const input=q('input[type=search]');
           Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,item.toUpperCase());
           input.dispatchEvent(new Event('input',{bubbles:true}));
-          await ${settled};
+          await ${stateReady};
           if(!q('[data-results="1"]')?.innerText.includes(item)||!q('[data-state=offline]'))return 'пошук офлайн';
         }
         if('${value}'==='not-sent' && !q('main').innerText.includes('Спробувати ще раз'))return 'немає повтору';
         panel.querySelector('button').click();
-        await ${settled};
+        await ${stateReady};
         const target=${JSON.stringify("create" in scenario ? scenario.create[0] : value === "revoked" || value === "resource-denied" ? "NAV-01" : id)};
         if('${value}'==='empty' && target==='${id}' && !q('main').innerText.includes(item))return 'не відновився макет списку';
         if(['offline','no-results'].includes('${value}') && !q('main').innerText.includes(item))return 'список не відновився';
+        if('${id}'==='CON-06' && '${value}'==='no-results' && !q('main').innerText.includes('Софія Литвин'))return 'не відновлено релеї';
         return q('[data-state]') || !q('main')?.dataset.screen.startsWith(target+' ') ? 'дія не спрацювала' : '';
       })()`);
       if (result) problems.push(`${id} ${value}: ${result}`);
       else stateCount++;
-    } finally {
-      await w.close();
     }
+  } finally {
+    await w.close();
   }
 }));
 const probe = async (from: string, script: string) => {

@@ -2,8 +2,14 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { FormValidation } from "./fields.tsx";
 import { Icon, View, type Ctx } from "./render.tsx";
 import type { Screen, Node } from "./types.ts";
-import { drawnFor, fieldError, scenariosFor } from "./scenarios.ts";
-import { bindList, lists, searchRows } from "./fixtures.ts";
+import {
+  drawnFor,
+  editingForms,
+  fieldError,
+  scenariosFor,
+  searchPages,
+} from "./scenarios.ts";
+import { bindList, lists, searchRows, searchContent } from "./fixtures.ts";
 
 function disconnected(n: Node): Node {
   if (n.i === "wifi") return { ...n, i: "wifi-off" };
@@ -100,7 +106,7 @@ function NameForm({
         ids,
         required,
         invalid: error?.index ?? -1,
-        editing: ["CON-27", "CON-43", "FRM-17", "SPC-05"].includes(screen.id),
+        editing: editingForms.includes(screen.id),
       }}
     >
       <div
@@ -298,15 +304,20 @@ export function StateView({
           }}
         />
       );
-    if (!bindings) return <View n={n} parent={parent} ctx={ctx} />;
-    const { node } = bindList(screen.id, n, "visible");
-    const rows = query.trim() ? searchRows(node, bindings, query) : null;
+    const page = searchPages.includes(screen.id)
+      ? searchContent(screen.id, n, query, value === "offline")
+      : null;
+    if (!bindings && !page) return <View n={n} parent={parent} ctx={ctx} />;
+    const node = page?.node ?? bindList(screen.id, n, "visible").node;
+    const rows =
+      bindings && query.trim() ? searchRows(node, bindings, query) : null;
+    const prompt = page ? "Пошук у результатах" : "Пошук за назвою";
     return (
       <>
         <input
           type="search"
-          aria-label="Пошук за назвою"
-          placeholder="Пошук за назвою"
+          aria-label={prompt}
+          placeholder={prompt}
           className="mx-4 my-2 min-h-11 rounded-xl border border-(--border) px-3"
           value={query}
           onChange={(e) => {
@@ -314,9 +325,13 @@ export function StateView({
             setQuery(e.target.value);
           }}
         />
-        {!rows ? (
+        {page?.count ? (
+          <div className="contents" data-results={page.count}>
+            <View n={node} parent={parent} ctx={ctx} />
+          </div>
+        ) : !page && !rows ? (
           <View n={node} parent={parent} ctx={ctx} />
-        ) : rows.length ? (
+        ) : rows?.length ? (
           <div
             className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-4"
             data-results={rows.length}

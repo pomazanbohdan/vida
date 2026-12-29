@@ -59,6 +59,49 @@ function detailPath(
   return undefined;
 }
 
+// Шукаємо лише в тексті видимих результатів. Назви шарів можуть містити застарілі дані.
+export function searchContent(
+  id: string,
+  content: Node,
+  query: string,
+  offline: boolean,
+) {
+  const term = query.trim().toLocaleLowerCase("uk");
+  const matches = (n: Node): boolean =>
+    !!n.t?.toLocaleLowerCase("uk").includes(term) || !!n.ch?.some(matches);
+  const children: Node[] = [];
+  let count = 0;
+  let heading: Node | undefined;
+  for (const child of content.ch ?? []) {
+    if (
+      child.n === "Field" ||
+      (id === "NAV-08" && child.n === "Row запрошення")
+    )
+      continue;
+    if (child.t) {
+      heading = child;
+      continue;
+    }
+    if (child.n === "Group" || child.l?.k === "row") {
+      const local =
+        id !== "CON-06" || !offline || heading?.n === "ЧЕРЕЗ МОЇ КОНТАКТИ";
+      const group = child.n === "Group";
+      const rows = local
+        ? (group ? (child.ch ?? []) : [child]).filter(
+            (row) => row.l?.k === "row" && (!term || matches(row)),
+          )
+        : [];
+      if (rows.length) {
+        if (heading) children.push(heading);
+        count += rows.length;
+        children.push(group ? { ...child, ch: rows } : child);
+      }
+      heading = undefined;
+    } else children.push(child);
+  }
+  return { node: { ...content, ch: children }, count };
+}
+
 // Зберігаємо геометрію, дії й стабільні назви вузлів з макета.
 export function bindList(
   screen: string,

@@ -88,6 +88,15 @@ const collections = [
 ] as const;
 
 const searchable = Object.keys(lists);
+export const searchPages = [
+  "CAL-07",
+  "CHN-22",
+  "CON-06",
+  "INF-06",
+  "INF-43",
+  "NAV-08",
+  "SET-38",
+];
 const details = [
   "FILE-05",
   "NOTE-11",
@@ -100,6 +109,7 @@ const details = [
 ];
 const requests = [
   { resource: "list", anchors: searchable },
+  { resource: "search", anchors: searchPages },
   { resource: "chat-search", anchors: ["CHL-07"] },
   { resource: "detail", anchors: details },
 ] as const;
@@ -130,7 +140,7 @@ export const extraFields: Record<string, string[]> = {
 export function fieldError(id: string, index: number, value: string) {
   const text = value.trim();
   if (index === 0 && !text)
-    return id.startsWith("CON-") && extraFields[id]
+    return id === "CAL-19" || (id.startsWith("CON-") && extraFields[id])
       ? "Введіть імʼя"
       : "Введіть назву";
   const label = extraFields[id]?.[index - 1];
@@ -144,17 +154,36 @@ export function fieldError(id: string, index: number, value: string) {
   return "";
 }
 
-const nameForms = [
-  ...Object.keys(extraFields),
-  "CAL-09",
-  "CHL-21",
-  "CHL-22",
-  "CON-39",
-  "FILE-20",
+export const editingForms = [
+  "CAL-36",
+  "CHL-11",
+  "CON-03",
+  "CON-27",
+  "CON-43",
+  "FILE-03",
+  "FRM-17",
+  "FRM-21",
   "NOTE-41",
   "NOTE-64",
   "NOTE-66",
+  "SPC-05",
+  "SPC-55",
+  "SPC-56",
+  "TASK-03",
+];
+const nameForms = [
+  ...Object.keys(extraFields),
+  ...editingForms.filter((id) => !extraFields[id]),
+  "CAL-09",
+  "CAL-19",
+  "CAL-21",
+  "CHL-21",
+  "CHL-22",
+  "CHL-30",
+  "CON-39",
+  "FILE-20",
   "TASK-04",
+  "TASK-40",
   "TASK-74",
   "TASK-100",
 ];
@@ -374,14 +403,14 @@ export const scenarios = [
     layer: "connection",
     resource: "network",
     value: "offline",
-    anchors: searchable,
+    anchors: [...searchable, ...searchPages],
     label: "Офлайн",
   },
   {
     layer: "content",
     resource: "search",
     value: "no-results",
-    anchors: searchable,
+    anchors: [...searchable, ...searchPages],
     label: "Нічого не знайдено",
   },
   ...requests.flatMap((group) =>

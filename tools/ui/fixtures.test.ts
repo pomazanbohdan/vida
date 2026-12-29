@@ -9,6 +9,7 @@ import {
   requestStates,
   scenarios,
   scenariosFor,
+  searchPages,
   withoutInvite,
 } from "../../test-app/src/scenarios.ts";
 import type { Node } from "../../test-app/src/types.ts";
@@ -17,6 +18,7 @@ import {
   bindList,
   fixture,
   lists,
+  searchContent,
   searchRows,
 } from "../../test-app/src/fixtures.ts";
 import { prune } from "../../test-app/src/state.ts";
@@ -104,7 +106,49 @@ test("демо перевіряє поля у порядку макета з о�
   }
 });
 
+test("пошук зберігає переходи й відкидає невидимі рядки та службові назви", () => {
+  const content = (id: string) => {
+    const body = getScreen(id).ch?.find((n) => n.n === "Content");
+    if (!body) throw Error(id);
+    return body;
+  };
+  const links = (n: Node): string[] =>
+    n.l?.k === "row" ? [n.l.to] : (n.ch?.flatMap(links) ?? []);
+  for (const id of searchPages) {
+    const original = content(id);
+    const result = searchContent(id, original, "", false);
+    expect(links(result.node), id).toEqual(links(original));
+    expect(result.count, id).toBeGreaterThan(0);
+    expect(searchContent(id, original, "Невідомий запис", false).count).toBe(0);
+    expect(
+      scenariosFor(id)
+        .map((s) => s.value)
+        .sort(),
+    ).toEqual(["error", "loading", "no-results", "offline"]);
+  }
+  expect(
+    searchContent("CAL-07", content("CAL-07"), "  ПЛАНІРКА ", true).count,
+  ).toBe(2);
+  expect(
+    searchContent("CHN-22", content("CHN-22"), "Оновив макет", false).count,
+  ).toBe(0);
+  expect(searchContent("CON-06", content("CON-06"), "Софія", true).count).toBe(
+    1,
+  );
+  expect(searchContent("CON-06", content("CON-06"), "Литвин", true).count).toBe(
+    0,
+  );
+  expect(
+    searchContent("CON-06", content("CON-06"), "Литвин", false).count,
+  ).toBe(1);
+  expect(
+    searchContent("NAV-08", withoutInvite(content("NAV-08")), "invite", false)
+      .count,
+  ).toBe(0);
+});
+
 test("валідація розрізняє адресу посилання, пошту й опис", () => {
+  expect(fieldError("CAL-19", 0, "")).toBe("Введіть імʼя");
   expect(fieldError("CON-27", 0, "  ")).toBe("Введіть імʼя");
   expect(fieldError("CON-43", 2, "")).toBe("");
   expect(fieldError("CON-43", 2, "a@")).not.toBe("");
