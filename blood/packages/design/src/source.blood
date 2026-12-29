@@ -12,7 +12,7 @@ pub fn hash_file(path: str) -> str needs { std.sys.Fs } fails { std.sys.IoError 
 
 pub fn extraction_key() -> str needs { std.sys.Fs } fails { std.sys.IoError } {
     let hashes = Vec.new<str>()
-    for path in ["../design/screens/vida.fig","../bun.lock","packages/design/src/reader.blood","tools/generate/read.js"] {
+    for path in ["../design/screens/vida.fig","packages/design/openpencil.version","packages/design/src/reader.blood","tools/generate/read.js"] {
         hashes.push(hash_file(path)?)
     }
     digest(std.bytes.of_str(std.text.join(hashes,"")))

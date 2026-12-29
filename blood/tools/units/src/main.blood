@@ -1,13 +1,12 @@
 namespace vida.audit.units
 
-pub fn run_cli() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
-    let raw = std.os.args()
+pub fn run_cli(input: Vec<str>) -> u8 needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
     let args = Vec.new<str>()
     let quiet = false
     let limit: u64 = 0
-    if !vida.cli.parse(raw,mut args,mut quiet,mut limit) { return 2 }
-    if raw.is_empty() || args.contains("--help") || args.contains("-h") {
-        std.sys.Stdio.write_out("bun run units <файл> [розділ] [--count | -n N]\n--count  Лише кількість одиниць.\n-n, --limit N  Перші N одиниць.\n  Розбиває Markdown на одиниці з ID. Для розділу вкажіть заголовок із #.\n--all    Усі одиниці spec/ledger у форматі JSON Lines.\n--check  Звіряє долі й цілі. Очікує JSON з масивами rules, cases, screens на stdin. Повертає JSON помилок, код 1 за наявності проблем.\n")?
+    if !vida.cli.parse(input,mut args,mut quiet,mut limit) { return 2 }
+    if input.is_empty() || args.contains("--help") || args.contains("-h") {
+        std.sys.Stdio.write_out("vd units <файл> [розділ] [--count | -n N]\n--count  Лише кількість одиниць.\n-n, --limit N  Перші N одиниць.\n  Розбиває Markdown на одиниці з ID. Для розділу вкажіть заголовок із #.\n--all    Усі одиниці spec/ledger у форматі JSON Lines.\n--check  Звіряє долі й цілі. Очікує JSON з масивами rules, cases, screens на stdin. Повертає JSON помилок, код 1 за наявності проблем.\n")?
         return 0
     }
     if args.is_empty() { return 2 }

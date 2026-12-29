@@ -1,13 +1,5 @@
 namespace vida.tools.design
 
-fn script(path: str) -> Option<str> needs { std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
-    let source = std.sys.Fs.read_text(relative(path))?
-    if !path.ends_with(".ts") { return .Some(move source) }
-    let cmd = std.sys.command("bun")
-    cmd.args = ["-e","process.stdout.write(new Bun.Transpiler({loader:'ts'}).transformSync(await Bun.stdin.text()))"]
-    pipe(cmd,source)?
-}
-
 fn mirror_path() -> str needs { std.sys.Env } {
     let custom = std.os.env("VIDA_FIG_MIRROR") ?? ""
     if !custom.is_empty() { return relative(custom) }
@@ -67,7 +59,8 @@ fn edit(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Process, 
         if arg == "--dry" && !dry { dry = true; continue }
         if arg == "--force" && !force { force = true; continue }
         if arg.starts_with("-") { return 2 }
-        let body = script(arg)? ?? return 1
+        if arg.ends_with(".ts") { return err("OpenPencil приймає JavaScript. Передайте файл .js")? }
+        let body = std.sys.Fs.read_text(relative(arg))?
         let name = std.path.file_name_in(std.path.host_flavor(),arg) ?? return 2
         steps.push("try { __results.push(await (async()=>{\n$body\n})() ?? null) } catch (err) { throw new Error(${std.json.encode(name)} + ': ' + String(err)) }")
     }

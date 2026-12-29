@@ -18,7 +18,7 @@ fn snapshot_env(root: Tree, dir: str, index: str) -> Vec<str> needs { std.sys.Pr
 // Fs.symlink is unavailable on Windows. Use junctions without requiring developer mode.
 fn junctions(root: Tree, tree: Tree, attach: bool) needs { std.sys.Process } fails { std.sys.IoError, Rejected } {
     let script = Vec.new<str>()
-    for name in ["node_modules","build/cache"] {
+    for name in ["build/cache"] {
         if attach {
             let target = std.text.replace(join(root.root,name),"'","''")
             script.push("New-Item -ItemType Junction -Path '$name' -Target '$target' -ErrorAction Stop | Out-Null")
@@ -31,7 +31,7 @@ fn junctions(root: Tree, tree: Tree, attach: bool) needs { std.sys.Process } fai
 
 fn shared(root: Tree, tree: Tree, attach: bool) needs { std.sys.Fs, std.sys.Process } fails { std.sys.IoError, Rejected } {
     if std.os.windows() { junctions(root,tree,attach)?; return }
-    for name in ["node_modules","build/cache"] {
+    for name in ["build/cache"] {
         let link = join(tree.root,name)
         if attach { std.sys.Fs.symlink(join(root.root,name),link)? }
         else if std.sys.Fs.exists(link)? { std.sys.Fs.remove(link)? }

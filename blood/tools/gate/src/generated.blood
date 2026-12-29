@@ -1,5 +1,10 @@
 namespace vida.tools.gate
 
+fn text(n: std.json.DocNode, key: str) -> str {
+    let v = n.get(key) ?? return ""
+    v.as_str() ?? ""
+}
+
 fn edges(source: str) -> Map<str,u64> fails { std.json.Bad, Rejected } {
     let doc = std.json.Doc.parse(source)?
     let root = doc.root()
@@ -39,15 +44,15 @@ fn removed(tree: Tree) needs { std.sys.Fs, std.sys.Env, std.sys.Process } fails 
 }
 
 fn generated(tree: Tree) needs { std.sys.Fs, std.sys.Process, std.sys.Env, std.sys.Stdio } fails { std.sys.IoError, Rejected, std.Malformed, std.json.Bad } {
-    let _ = run("C5 застаріле згенероване",command(tree,"bun",["run","ui:generate","--check"]))?
-    let _ = run("C5/C6 verify --fast",command(tree,"bun",["run","verify","--fast"]))?
-    let ir = run("C7 опис UI й переклади",command(tree,"bun",["run","ui:ir"]))?
+    let _ = run("C5 застаріле згенероване",tool(tree,"generate",["--check"]))?
+    let _ = run("C5/C6 verify --fast",tool(tree,"verify",["verify","--fast"]))?
+    let ir = run("C7 опис UI й переклади",tool(tree,"export",[]))?
     let progress = false
     for line in std.text.split(ir,"\n") {
         if line.starts_with("Стани демо ·") { progress = true; std.sys.Stdio.write_out("${std.text.trim(line)}\n")?; break }
     }
     if !progress { fail Rejected { message: "C7 немає підсумку станів" } }
-    let drift = git(tree,["status","--porcelain","--untracked-files=all","--",".",":(exclude)node_modules",":(exclude)build"])?
+    let drift = git(tree,["status","--porcelain","--untracked-files=all","--",".",":(exclude)build"])?
     for line in std.text.split(drift,"\n") {
         if line.len() >= 2 && line.byte(1) != 32 { fail Rejected { message: "C5 застаріле згенероване: $line" } }
     }

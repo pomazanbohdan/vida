@@ -79,14 +79,14 @@ fn sync_ids() -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError,
     for line in std.text.split(source,"\n") {
         if line.starts_with("const ISSUED=") {
             matches += 1
-            lines.push("const ISSUED=$data // пише `bun run spec ids`")
+            lines.push("const ISSUED=$data // пише `vd spec ids`")
         } else { lines.push(line.clone()) }
     }
     if matches != 1 {
         std.sys.Stdio.write_out("Очікується один рядок ISSUED у design/tools/lib.js\n")?
         return 1
     }
-    let text = "# Видані ID екранів. Пише `bun run spec ids`; номер не використовується вдруге.\nissued: $data\nretired: ${std.json.encode(retired)}\n"
+    let text = "# Видані ID екранів. Пише `vd spec ids`; номер не використовується вдруге.\nissued: $data\nretired: ${std.json.encode(retired)}\n"
     let lib = std.text.join(lines,"\n")
     if previous != text { std.sys.Fs.write_atomic(registry,std.bytes.of_str(text))? }
     if source != lib { std.sys.Fs.write_atomic(library,std.bytes.of_str(lib))? }

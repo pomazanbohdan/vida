@@ -1,0 +1,19 @@
+Package { name: "vida.vd", entry: "vida.vd.main", deps: [
+    Dep { name: "yaml", source: .Blood },
+    Dep { name: "regex", source: .Blood },
+    Dep { name: "vida.audit.access" },
+    Dep { name: "vida.catalog" },
+    Dep { name: "vida.tools.build" },
+    Dep { name: "vida.tools.design" },
+    Dep { name: "vida.tools.exporter" },
+    Dep { name: "vida.tools.gate" },
+    Dep { name: "vida.tools.generate" },
+    Dep { name: "vida.tools.graph" },
+    Dep { name: "vida.audit.l10n" },
+    Dep { name: "vida.audit.repo" },
+    Dep { name: "vida.audit.spec" },
+    Dep { name: "vida.audit.states" },
+    Dep { name: "vida.audit.units" },
+    Dep { name: "vida.audit.verify" },
+    Dep { name: "vida.tools.web" }
+] }

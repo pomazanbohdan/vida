@@ -1,0 +1,199 @@
+namespace vida.tools.exporter
+
+fn lookup_rows(node: std.json.DocNode, paths: Map<str,str>, term: str, hidden: str, mut hits: Vec<str>) {
+    let name = vida.ir.text(node,"n")
+    if paths.contains(name) {
+        let path = paths.get(name) ?? ""
+        if !hidden.is_empty() && path.starts_with(hidden) { return }
+        let title = task_text(node,"n","Title")
+        let text = if title.is_empty() { task_text(node,"n","Назва") } else { title.clone() }
+        if !text.is_empty() && std.text.lower(text).contains(term) {
+            if node.get("l") is .Some(link) { hits.push(vida.ir.text(link,"to")) }
+        }
+    }
+    if node.get("ch") is .Some(children) {
+        for i in 0..children.len() {
+            if children.at(i) is .Some(child) { lookup_rows(child,paths,term,hidden,mut hits) }
+        }
+    }
+}
+
+fn search_demo(cfg: Layout, id: str, term: str, hidden: str) -> Vec<str> needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.json.Bad, std.NotFound } {
+    let section = std.text.split_once(id,"-")?.before
+    let doc = std.json.Doc.parse(std.sys.Fs.read_text("../test-app/src/generated/screens/s-$section.json")?)?
+    let hits = Vec.new<str>()
+    let .Some(screen) = doc.root().get(id) else { return [] }
+    lookup_rows(screen,cfg.lists.get(id)?,std.text.lower(std.text.trim(term)),hidden,mut hits)
+    move hits
+}
+
+test "NOTE-01 search preserves the published action" {
+    provide { std.sys.Host } {
+        let .Some(cfg) = layout()? else { assert false; return }
+        assert search_demo(cfg,"NOTE-01"," ПЛАН ","")? == ["NOTE-11"]
+        assert search_demo(cfg,"NOTE-01","Невідомий запис","")?.is_empty()
+    }
+}
+
+test "NOTE-02 search preserves the published action" {
+    provide { std.sys.Host } {
+        let .Some(cfg) = layout()? else { assert false; return }
+        assert search_demo(cfg,"NOTE-02","бюджет","")? == ["NOTE-25"]
+        assert search_demo(cfg,"NOTE-02","Невідомий запис","")?.is_empty()
+    }
+}
+
+test "FILE-01 search preserves the published action" {
+    provide { std.sys.Host } {
+        let .Some(cfg) = layout()? else { assert false; return }
+        assert search_demo(cfg,"FILE-01","PRINT.XLSX","")? == ["FILE-06"]
+        assert search_demo(cfg,"FILE-01","Невідомий запис","")?.is_empty()
+    }
+}
+
+test "CHL-01 search preserves the published action" {
+    provide { std.sys.Host } {
+        let .Some(cfg) = layout()? else { assert false; return }
+        assert search_demo(cfg,"CHL-01","бондар","")? == ["MSG-02"]
+        assert search_demo(cfg,"CHL-01","Невідомий запис","")?.is_empty()
+    }
+}
+
+test "CHL-28 search preserves the published action" {
+    provide { std.sys.Host } {
+        let .Some(cfg) = layout()? else { assert false; return }
+        assert search_demo(cfg,"CHL-28","rust","")? == ["CHN-20"]
+        assert search_demo(cfg,"CHL-28","Невідомий запис","")?.is_empty()
+    }
+}
+
+test "FILE-12 search preserves the published action" {
+    provide { std.sys.Host } {
+        let .Some(cfg) = layout()? else { assert false; return }
+        assert search_demo(cfg,"FILE-12","video","")? == ["FILE-08"]
+        assert search_demo(cfg,"FILE-12","Невідомий запис","")?.is_empty()
+    }
+}
+
+test "TASK-95 search preserves the published action" {
+    provide { std.sys.Host } {
+        let .Some(cfg) = layout()? else { assert false; return }
+        assert search_demo(cfg,"TASK-95","афіша","")? == ["FILE-14"]
+        assert search_demo(cfg,"TASK-95","Невідомий запис","")?.is_empty()
+    }
+}
+
+test "NOTE-54 search preserves the published action" {
+    provide { std.sys.Host } {
+        let .Some(cfg) = layout()? else { assert false; return }
+        assert search_demo(cfg,"NOTE-54","книжки","")? == ["toast:Відкриється в особистому просторі"]
+        assert search_demo(cfg,"NOTE-54","Невідомий запис","")?.is_empty()
+    }
+}
+
+test "CON-01 search preserves the published action" {
+    provide { std.sys.Host } {
+        let .Some(cfg) = layout()? else { assert false; return }
+        assert search_demo(cfg,"CON-01","ірина","")? == ["CON-09"]
+        assert search_demo(cfg,"CON-01","Невідомий запис","")?.is_empty()
+    }
+}
+
+test "CON-35 search preserves the published action" {
+    provide { std.sys.Host } {
+        let .Some(cfg) = layout()? else { assert false; return }
+        assert search_demo(cfg,"CON-35","Ірина","")? == ["CON-38"]
+        assert search_demo(cfg,"CON-35","Невідомий запис","")?.is_empty()
+    }
+}
+
+test "CAL-05 search preserves the published action" {
+    provide { std.sys.Host } {
+        let .Some(cfg) = layout()? else { assert false; return }
+        assert search_demo(cfg,"CAL-05","огляд","")? == ["CAL-35"]
+        assert search_demo(cfg,"CAL-05","Невідомий запис","")?.is_empty()
+    }
+}
+
+test "TASK-01 search preserves the published action" {
+    provide { std.sys.Host } {
+        let .Some(cfg) = layout()? else { assert false; return }
+        assert search_demo(cfg,"TASK-01","фестиваль","")? == ["TASK-42"]
+        assert search_demo(cfg,"TASK-01","Невідомий запис","")?.is_empty()
+    }
+}
+
+test "TASK-06 search preserves the published action" {
+    provide { std.sys.Host } {
+        let .Some(cfg) = layout()? else { assert false; return }
+        assert search_demo(cfg,"TASK-06","макет","")? == ["TASK-09"]
+        assert search_demo(cfg,"TASK-06","Невідомий запис","")?.is_empty()
+    }
+}
+
+test "removed chat stays out of search" {
+    provide { std.sys.Host } {
+        let .Some(cfg) = layout()? else { assert false; return }
+        assert search_demo(cfg,"CHL-01","бондар","chats.andrii.")?.is_empty()
+        assert search_demo(cfg,"CHL-01","","chats.andrii.")?.len() == 5
+    }
+}
+
+test "private file is hidden without removing other attachments" {
+    provide { std.sys.Host } {
+        let .Some(cfg) = layout()? else { assert false; return }
+        assert search_demo(cfg,"FILE-01","invite","")?.len() == 1
+        assert search_demo(cfg,"FILE-01","invite","files.invite.")?.is_empty()
+        assert search_demo(cfg,"FILE-01","print","files.invite.")? == ["FILE-06"]
+    }
+}
+
+test "loading and error actions match UI kinds and Ukrainian messages" {
+    provide { std.sys.Host } {
+        let spec = load("ui/states")?
+        let uk = load("l10n/uk")?
+        let data = std.json.Doc.parse(std.sys.Fs.read_text("../spec/ui/fixtures/scenarios.json")?)?
+        let .Some(root) = spec.root_id() else { assert false; return }
+        let .Some(kinds) = spec.get(root,"kinds") else { assert false; return }
+        let .Some(locale) = uk.root_id() else { assert false; return }
+        let .Some(states) = data.root().get("requestStates") else { assert false; return }
+        let seen = Set.new<str>()
+        for i in 0..states.len() {
+            let .Some(item) = states.at(i) else { assert false; return }
+            let key = vida.ir.text(item,"value")
+            assert seen.insert(key.clone())
+            let .Some(kind) = spec.get(kinds,key) else { assert false; return }
+            assert scalar(spec,kind,"icon") == vida.ir.text(item,"icon")
+            let .Some(title) = uk.get(locale,scalar(spec,kind,"title")) else { assert false; return }
+            assert scalar(uk,title,"text") == vida.ir.text(item,"label")
+            let action = if key == "loading" { "button.cancel" } else { scalar(spec,kind,"action") }
+            let .Some(button) = uk.get(locale,action) else { assert false; return }
+            assert scalar(uk,button,"text") == vida.ir.text(item,"action")
+        }
+        assert seen.contains("loading") && seen.contains("error")
+    }
+}
+
+test "name form includes all validation and saving failures once" {
+    provide { std.sys.Host } {
+        let doc = std.json.Doc.parse(std.sys.Fs.read_text("../spec/ui/fixtures/scenarios.json")?)?
+        let .Some(items) = doc.root().get("scenarios") else { assert false; return }
+        let modes = Vec.new<str>()
+        for i in 0..items.len() {
+            let .Some(row) = items.at(i) else { assert false; return }
+            if vida.ir.text(row,"resource") == "name-form" { modes.push(vida.ir.text(row,"value")) }
+        }
+        modes.sort()
+        assert modes == ["invalid","offline","save-error"]
+    }
+}
+
+test "duplicate fixture titles cannot silently replace a row" {
+    let parent = Parent { path: "notes.plan.title", name: "Text", absolute: false, skip: false }
+    let rows = Rows { paths: Map.new<str,str>(), seen: Set.new<str>(), titles: Set.new<str>() }
+    let issue = ""
+    let _ = binding("NOTE-01","Title",parent,mut rows,mut issue)
+    assert issue.is_empty()
+    let _ = binding("NOTE-01","Title",parent,mut rows,mut issue)
+    assert issue.contains("повтор")
+}

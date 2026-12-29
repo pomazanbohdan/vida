@@ -18,6 +18,7 @@ Workspace { members: [
     "tools/bin/spec",
     "tools/bin/states",
     "tools/bin/units",
+    "tools/bin/vd",
     "tools/bin/verify",
     "tools/blood-index",
     "tools/build",
@@ -31,5 +32,6 @@ Workspace { members: [
     "tools/spec",
     "tools/states",
     "tools/units",
-    "tools/verify"
+    "tools/verify",
+    "tools/web"
 ] }

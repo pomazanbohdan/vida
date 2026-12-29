@@ -1,4 +1,4 @@
-namespace vida.web
+namespace vida.tools.web
 
 fn icon(name: str) -> str {
     if name == "arrow-left" { return "←" }

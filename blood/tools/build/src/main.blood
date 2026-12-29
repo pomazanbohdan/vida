@@ -1,7 +1,7 @@
 namespace vida.tools.build
 
 fn output(name: str, windows: bool) -> str {
-    let stem = if name == "blood-index" { name.clone() } else { "vida-$name" }
+    let stem = if name == "blood-index" || name == "vd" { name.clone() } else { "vida-$name" }
     let suffix = if windows { ".exe" } else { "" }
     "../build/bin/$stem$suffix"
 }
@@ -11,8 +11,7 @@ fn entry(name: str) -> str {
     if name == "blood-index" { "blood_index.main" } else { "vida.$name.main" }
 }
 
-pub fn run_cli() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
-    let args = std.os.args()
+pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
     let names = Vec.new<str>()
     for dir in std.sys.Fs.list("tools/bin")? {
         let name = dir.name
@@ -21,7 +20,7 @@ pub fn run_cli() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys
     names.sort()
     let list = std.text.join(names," ")
     if args.contains("--help") || args.contains("-h") {
-        std.sys.Stdio.write_out("bun run tools:build [CLI…] [--release] [-q]\nЗібрати вибрані CLI або всі в build/bin.\nДоступні: $list\n--release  Оптимізована збірка.\n-q, --quiet  Лише помилки.\n")?
+        std.sys.Stdio.write_out("vd build [CLI…] [--release] [-q]\nЗібрати вибрані CLI або всі в build/bin.\nДоступні: $list\n--release  Оптимізована збірка.\n-q, --quiet  Лише помилки.\n")?
         return 0
     }
     let quiet = false

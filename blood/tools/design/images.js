@@ -8,7 +8,9 @@ if (single) {
   sheet.resize(width, Math.ceil(all.length/cols)*(h+12)-12)
   sheet.fills=[{type:'SOLID',color:{r:.53,g:.53,b:.53}}]
   all.forEach((s,i)=>{const c=s.clone(); sheet.appendChild(c); c.x=places[i].x; c.y=places[i].y})
-  return {png:b64(await sheet.exportAsync({format:'PNG'})),width:sheet.width}
+  const opts={format:'PNG'}
+  if(ids.length>3) opts.constraint={type:'WIDTH',value:Math.min(2400,Math.round(sheet.width*.6))}
+  return {png:b64(await sheet.exportAsync(opts)),width:sheet.width}
 }
 const want=ids, out=[]
 for(const p of figma.root.children){

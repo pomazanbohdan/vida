@@ -7,18 +7,6 @@ fn save_png(path: str, encoded: str) -> Option<str> needs { std.sys.Fs } fails {
     .Some(vida.design.digest(bytes[0..bytes.len()]))
 }
 
-fn encode_shot(doc: std.json.DocNode, count: u64) -> Option<str> needs { std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
-    let size = ""
-    if count > 3 {
-        let width = (doc.get("width") ?? return .None).as_u64() ?? return .None
-        let target = (width*3+2)/5
-        size = ".resize(${if target > 2400 { 2400 } else { target }})"
-    }
-    let cmd = std.sys.command("bun")
-    cmd.args = ["-e","const src=Buffer.from(await Bun.stdin.text(),'base64');const img=new Bun.Image(src)$size;process.stdout.write(Buffer.from(await img.png().bytes()).toString('base64'))"]
-    pipe(cmd,vida.ir.text(doc,"png"))?
-}
-
 fn images(single: bool, args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Process, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
     let ids = Vec.new<str>()
     let path = ""
@@ -58,7 +46,7 @@ fn images(single: bool, args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Proce
             std.sys.Stdio.write_out("$path\n")?
             return 0
         }
-        let encoded = encode_shot(doc.root(),ids.len())? ?? return 1
+        let encoded = vida.ir.text(doc.root(),"png")
         let parent = std.path.parent_in(std.path.host_flavor(),dest) ?? return 2
         std.sys.Fs.make_dir_all(parent)?
         let .Some(hash) = save_png(dest,encoded)? else { return err("Некоректний PNG")? }

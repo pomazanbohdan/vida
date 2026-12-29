@@ -40,7 +40,7 @@ pub fn generate(quiet: bool) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { s
     let catalog = vida.audit.l10n.empty_ui()
     let code = vida.audit.l10n.audit_for_ui(["--ui"],mut issues,mut count,mut keys,mut catalog)?
     if code != 0 { return code }
-    if !issues.is_empty() { return reject("${issues[0]} (усього ${issues.len()}, докладно — bun run l10n)")? }
+    if !issues.is_empty() { return reject("${issues[0]} (усього ${issues.len()}, докладно — vd l10n)")? }
     let table = lookup(catalog)?
     let counts = stats()
     let dir = "../test-app/src/generated/screens"
@@ -83,15 +83,14 @@ pub fn generate(quiet: bool) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { s
     0
 }
 
-pub fn run_cli() -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Env } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
-    let args = std.os.args()
+pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
     if args.contains("-h") || args.contains("--help") {
-        std.sys.Stdio.write_out("bun run ui:ir [-q]\nПеревірити екрани, переклади та сценарії. Записати ir.json, vida-v1.json, стани й прогрес у build/ui/.\n-q, --quiet  Лише помилки.\n")?
+        std.sys.Stdio.write_out("vd ir [-q]\nПеревірити екрани, переклади та сценарії. Записати ir.json, vida-v1.json, стани й прогрес у build/ui/.\n-q, --quiet  Лише помилки.\n")?
         return 0
     }
     let quiet = args.contains("-q") || args.contains("--quiet")
     if args.len() > 1 || (!args.is_empty() && !quiet) {
-        std.sys.Stdio.write_err_bytes(std.bytes.of_str("bun run ui:ir --help\n"))?
+        std.sys.Stdio.write_err_bytes(std.bytes.of_str("vd ir --help\n"))?
         return 2
     }
     generate(quiet)?

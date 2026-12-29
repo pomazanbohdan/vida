@@ -1,10 +1,9 @@
 namespace vida.tools.gate
 
-pub fn run_cli() -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Env, std.sys.Clock, std.sys.Process } fails { std.sys.IoError } {
-    let args = std.os.args()
+pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Env, std.sys.Clock, std.sys.Process } fails { std.sys.IoError } {
     let name = args.get(0) ?? "--help"
     if name == "--help" || name == "-h" || (name == "selftest" && args.contains("--help")) {
-        std.sys.Stdio.write_out("bun run gate КОМАНДА\npre-commit  Перевірити індекс Git, тести й дані UI.\ncommit-msg ФАЙЛ  Перевірити підпис коміту.\npre-push [REMOTE]  Перевірити вихідні коміти зі stdin та їхні знімки.\nci [BASE]  Перевірити підписи, типи, lint, тести й зібрати WASM.\nselftest [--case ID]  Перевірити гейти в ізольованому клоні HEAD. Сценарії: ${std.text.join(cases()," ")}.\nbaseline  Оновити spec/lint-baseline.json.\n")?
+        std.sys.Stdio.write_out("vd gate КОМАНДА\npre-commit  Перевірити індекс Git, тести й дані UI.\ncommit-msg ФАЙЛ  Перевірити підпис коміту.\npre-push [REMOTE]  Перевірити вихідні коміти зі stdin та їхні знімки.\nci [BASE]  Перевірити підписи, типи, lint, тести й зібрати WASM.\nselftest [--case ID]  Перевірити гейти в ізольованому клоні HEAD. Сценарії: ${std.text.join(cases()," ")}.\n")?
         return 0
     }
     let start = std.sys.Clock.now()
@@ -26,14 +25,13 @@ fn dispatch(name: str, args: Vec<str>) needs { std.sys.Process, std.sys.Env, std
     if name == "pre-commit" && args.len() == 1 { pre_commit(root)?; return }
     if name == "pre-push" && args.len() <= 2 { pre_push(root,args.get(1) ?? "origin")?; return }
     if name == "selftest" && (args.len() == 1 || (args.len() == 3 && args[1] == "--case")) { selftest(root,args.get(2) ?? "")?; return }
-    if name == "baseline" && args.len() == 1 { baseline(root)?; return }
     if name == "ci" && args.len() <= 2 {
         let rev = args.get(1) ?? ""
         let base = if known(root,rev)? { rev.clone() } else { "" }
         signed_history(root,base)?
         checks(root,base,false)?
-        let _ = run("Blood WASM",command(root,"bun",["run","web:build"]))?
+        let _ = run("Blood WASM",tool(root,"web",[]))?
         return
     }
-    fail Rejected { message: "bun run gate --help" }
+    fail Rejected { message: "vd gate --help" }
 }

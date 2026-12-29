@@ -11,29 +11,20 @@ fn change(tree: Tree, path: str, before: str, after: str) needs { std.sys.Fs } f
     std.sys.Fs.write_atomic(file,std.bytes.of_str(next))?
 }
 
-fn plant(tree: Tree, name: str) needs { std.sys.Fs, std.sys.Process } fails { std.sys.IoError, std.Malformed, Rejected, std.json.Bad } {
-    let test_file = "test-app/tests/tasks.test.ts"
-    let tests = join(tree.root,test_file)
+fn plant(tree: Tree, name: str) needs { std.sys.Fs, std.sys.Process } fails { std.sys.IoError, std.Malformed, Rejected } {
     let progress = "blood/tools/states/src/progress_tests.blood"
-    let probe = join(tree.root,"test-app/src/probe.ts")
+    let probe = join(tree.root,"blood/tools/gate/src/probe.blood")
     let nav = "spec/nav.yaml"
     if name == "clean" { return }
     if name == "secret" {
-        std.sys.Fs.write_atomic(probe,std.bytes.of_str("export const k = \"ghp_${std.text.repeat("a1",18)}\";\n"))?
+        std.sys.Fs.write_atomic(probe,std.bytes.of_str("// test secret \"ghp_${std.text.repeat("a1",18)}\";\n"))?
     } else if name == "path" { std.sys.Fs.write_atomic(join(tree.root,".env"),std.bytes.of_str("A=1\n"))? }
-    else if name == "type" { std.sys.Fs.write_atomic(probe,std.bytes.of_str("export const n: number = \"x\";\n"))? }
-    else if name == "lint" || name == "baseline" {
-        std.sys.Fs.write_atomic(probe,std.bytes.of_str("export const probe: any = 1;\n"))?
-        if name == "baseline" { baseline(tree)? }
-    } else if name == "focus" { change(tree,test_file,"\n  test(","\n  test.only(")? }
-    else if name == "empty" || name == "matcher" || name == "comment" {
-        let body = if name == "comment" { "// test.skip( у коментарі" }
-            else if name == "empty" { "test(\"порожній\", () => {});" }
-            else { "test(\"x\", () => { expect(1); });" }
-        let content = "${std.sys.Fs.read_text(tests)?}\n$body\n"
-        std.sys.Fs.write_atomic(tests,std.bytes.of_str(content))?
-    } else if name == "delete-ts" { std.sys.Fs.remove(tests)? }
-    else if name == "delete-blood" { std.sys.Fs.remove(join(tree.root,progress))? }
+    else if name == "type" || name == "lint" || name == "comment" {
+        let body = if name == "type" { "fn invalid() -> u64 { false }" }
+            else if name == "lint" { "fn probe() { try { let _ = std.text.split_once(\"a\",\"b\")? } catch { _ => {}, } }" }
+            else { "// @skip in a comment" }
+        std.sys.Fs.write_atomic(probe,std.bytes.of_str("namespace vida.tools.gate\n$body\n"))?
+    } else if name == "delete-blood" { std.sys.Fs.remove(join(tree.root,progress))? }
     else if name == "skip" { change(tree,progress,"\ntest ","\n@skip(\"probe\")\ntest ")? }
     else if name == "access" { change(tree,"blood/tools/access/src/main.blood","move result.issues","Vec.new<str>()")? }
     else if name == "route" || name == "partial" {
@@ -46,8 +37,8 @@ fn plant(tree: Tree, name: str) needs { std.sys.Fs, std.sys.Process } fails { st
         }
     } else if name == "edge" {
         change(tree,nav,"  SPC-69: {\"Зберегти\":\"done:Роль збережено\"}","  SPC-69: {}")?
-        let _ = run("підготовка графа",command(tree,"bun",["run","graph"]))?
-        let _ = run("підготовка UI",command(tree,"bun",["run","ui:generate"]))?
+        let _ = run("підготовка графа",tool(tree,"graph",[]))?
+        let _ = run("підготовка UI",tool(tree,"generate",[]))?
     } else if name == "generated" {
         std.sys.Fs.write_atomic(join(tree.root,"test-app/src/generated/icons.json"),std.bytes.of_str("{}"))?
     } else if name == "translation" {

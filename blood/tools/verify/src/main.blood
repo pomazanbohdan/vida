@@ -35,8 +35,7 @@ test "case IDs have ASCII word boundaries" {
     assert cases.len() == 2 && cases.contains("AB-F10") && cases.contains("C-F5")
 }
 
-pub fn run_cli() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio, std.sys.Process } fails { std.sys.IoError, std.sys.Nonzero, std.Malformed, yaml.Error, std.json.Bad } {
-    let raw = std.os.args()
+pub fn run_cli(raw: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio, std.sys.Process } fails { std.sys.IoError, std.sys.Nonzero, std.Malformed, yaml.Error, std.json.Bad } {
     if (raw.get(0) ?? "") == "snapshot" { return snapshot_cli(raw.slice(1,raw.len()))? }
     if (raw.get(0) ?? "") == "baseline" { return save(raw.slice(1,raw.len()))? }
     let args = Vec.new<str>()
@@ -44,7 +43,7 @@ pub fn run_cli() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio, std.sys.P
     let limit: u64 = 0
     if !vida.cli.parse(raw,mut args,mut quiet,mut limit) { return 2 }
     if args.contains("--help") || args.contains("-h") {
-        std.sys.Stdio.write_out("bun run verify [--fast] [-q] [-n N] [--json]\nПерезбирає прототип, перевіряє типи, лінт, специфікації, дані UI й еталон.\n--fast  Пропустити еталон у verify.\nbun run audit [-q] [-n N] | --json\nПеревіряє маніфест, доступ, ID, правила, кейси, переклади, поведінку, заглушки й реєстр за наявним прототипом.\n-q, --quiet  Приховати успіх.\n-n, --limit N  Показати перші N проблем.\n--json  Усі проблеми, лічильники й джерела. Без -q та -n.\nbun run verify  Перезібрати прототип і виконати повну перевірку.\n")?
+        std.sys.Stdio.write_out("vd verify [--fast] [-q] [-n N] [--json]\nПерезбирає прототип, перевіряє специфікації, дані UI й еталон.\n--fast  Пропустити еталон у verify.\nvd audit [-q] [-n N] | --json\nПеревіряє маніфест, доступ, ID, правила, кейси, переклади, поведінку, заглушки й реєстр за наявним прототипом.\n-q, --quiet  Приховати успіх.\n-n, --limit N  Показати перші N проблем.\n--json  Усі проблеми, лічильники й джерела. Без -q та -n.\nvd verify  Перезібрати прототип і виконати повну перевірку.\n")?
         return 0
     }
     let json = args.contains("--json")
@@ -66,7 +65,7 @@ pub fn run_cli() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio, std.sys.P
             yaml.Error { .. } => issues.push("граф: некоректний spec/nav.yaml"),
             regex.Refused { .. } => issues.push("збірка: помилка регулярного виразу"),
         }
-        if !(current_export() ?? false) { issues.push("експорт: test-app/src/generated застарів: bun run ui:generate") }
+        if !(current_export() ?? false) { issues.push("експорт: test-app/src/generated застарів: vd generate") }
     }
     try {
         let inventory = vida.audit.repo.inventory(mut sources,mut missing)?

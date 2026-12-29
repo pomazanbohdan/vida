@@ -19,7 +19,7 @@ last_updated: 2026-12-28
 | напис | `spec/l10n/` |
 | розміри, шрифт | `spec/ui/tokens.yaml`; кольори — `design/system/palettes.json` |
 | дані демо, стани | `spec/ui/fixtures/`, `spec/ui/states.yaml` |
-| опис екрана | `bun run ui:ir` → `build/ui/ir.json` |
+| опис екрана | `vd ir` → `build/ui/ir.json` |
 
 ## Правила
 
@@ -33,4 +33,4 @@ last_updated: 2026-12-28
 
 ## Крок закрито
 
-`bun run verify`, `bun test`, гейти коміту й пушу, незалежний сліпий агент зі звітом у `spec/verify/`.
+`vd verify`, `blood test --frozen`, гейти коміту й пушу, незалежний сліпий агент зі звітом у `spec/verify/`.

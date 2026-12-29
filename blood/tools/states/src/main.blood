@@ -11,7 +11,7 @@ fn stem(number: u64, source: str) -> str needs { std.sys.Fs } fails { std.sys.Io
     let key = std.enc.hex_str(digest[0..12])
     let path = "../build/ui/$prefix$key"
     if std.sys.Fs.exists("$path.txt")? { return path }
-    // Reuse in-flight Bun batches only on an exact content match.
+    // Reuse in-flight batches only on an exact content match.
     for file in std.sys.Fs.list("../build/ui")? {
         let name = file.name
         if !name.starts_with(prefix) || !name.ends_with(".txt") { continue }
@@ -49,8 +49,7 @@ fn collect_screens(mode: str, cfg: Scope, mut known: Set<str>, mut screens: Vec<
     ""
 }
 
-pub fn run_cli() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio, std.sys.Clock } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
-    let raw = std.os.args()
+pub fn run_cli(raw: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Clock } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
     if raw.contains("--help") || raw.contains("-h") || raw.is_empty() {
         if (raw.get(0) ?? "") == "preview" || (raw.get(0) ?? "") == "scan" {
             std.sys.Stdio.write_out(scan_help())?
@@ -60,7 +59,7 @@ pub fn run_cli() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio, std.sys.C
             std.sys.Stdio.write_out(progress_help())?
             return 0
         }
-        std.sys.Stdio.write_out("bun run ui:classify [status | prepare | check] [-q] [-n N]\nstatus   Кількість нерозібраних екранів і розміри пакетів без запису.\nprepare  До трьох пакетів build/ui/muse-*.txt за розділами. Відповідь агента — поруч у .json.\ncheck    Звіряє всі відповіді та оновлює build/ui/proposals.json лише після повної перевірки.\n-q, --quiet  Без повідомлень про успіх.\n-n, --limit N  Для status додати до N ID. На склад пакетів не впливає.\n")?
+        std.sys.Stdio.write_out("vd classify [status | prepare | check] [-q] [-n N]\nstatus   Кількість нерозібраних екранів і розміри пакетів без запису.\nprepare  До трьох пакетів build/ui/muse-*.txt за розділами. Відповідь агента — поруч у .json.\ncheck    Звіряє всі відповіді та оновлює build/ui/proposals.json лише після повної перевірки.\n-q, --quiet  Без повідомлень про успіх.\n-n, --limit N  Для status додати до N ID. На склад пакетів не впливає.\n")?
         return 0
     }
     let args = Vec.new<str>()

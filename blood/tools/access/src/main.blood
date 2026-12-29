@@ -61,14 +61,13 @@ fn check(g: Graph, policy: Policy, rooms: Rooms) -> Vec<str> {
     move result.issues
 }
 
-pub fn run_cli() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
-    let raw = std.os.args()
+pub fn run_cli(raw: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
     let args = Vec.new<str>()
     let quiet = false
     let limit: u64 = 0
     if !vida.cli.parse(raw,mut args,mut quiet,mut limit) { return 2 }
     if args.contains("--help") || args.contains("-h") {
-        std.sys.Stdio.write_out("bun run access [--json | --graph [ID…]]\n-q, --quiet  Без звіту про успіх. Лише для аудиту без експорту.\n-n, --limit N  Перші N проблем або рядків графа.\nПеревіряє переходи між просторами, зони лише для читання й записи debt у spec/access.yaml.\n--json   Без -n та -q. Список проблем для verify.\n--graph  Екрани, простори і переходи у JSON Lines для звірки.\n")?
+        std.sys.Stdio.write_out("vd access [--json | --graph [ID…]]\n-q, --quiet  Без звіту про успіх. Лише для аудиту без експорту.\n-n, --limit N  Перші N проблем або рядків графа.\nПеревіряє переходи між просторами, зони лише для читання й записи debt у spec/access.yaml.\n--json   Без -n та -q. Список проблем для verify.\n--graph  Екрани, простори і переходи у JSON Lines для звірки.\n")?
         return 0
     }
     let mode = args.get(0) ?? ""

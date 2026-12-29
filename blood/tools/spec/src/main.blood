@@ -96,8 +96,7 @@ fn feature(doc: yaml.Doc, file: str, mode: str, q: str, limit: u64, mut shown: u
 
 struct Feature { id: str, file: str, doc: yaml.Doc }
 
-pub fn run_cli() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, yaml.Error, std.json.Bad } {
-    let raw = std.os.args()
+pub fn run_cli(raw: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, yaml.Error, std.json.Bad } {
     let args = Vec.new<str>()
     let quiet = false
     let limit: u64 = 0
@@ -112,7 +111,7 @@ pub fn run_cli() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio } fails { 
     if quiet || (limit > 0 && mode != "find") { return 2 }
     let full = mode == "find" || mode == "screen" || mode == "show"
     if (mode == "ids" && args.len() != 1) || (full && (args.len() != 2 || arg.is_empty())) {
-        std.sys.Stdio.write_out("Перевірте аргументи — bun run spec --help\n")?
+        std.sys.Stdio.write_out("Перевірте аргументи — vd spec --help\n")?
         return 2
     }
     if mode == "ids" { return sync_ids()? }

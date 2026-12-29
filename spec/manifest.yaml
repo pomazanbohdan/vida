@@ -1,4 +1,4 @@
-# Доля кожного файла репозиторію. Перше правило, що збіглося, перемагає. Перевіряє `bun run verify`.
+# Доля кожного файла репозиторію. Перше правило, що збіглося, перемагає. Перевіряє `vd verify`.
 # norm — лишається нормою; migrate — правила переносяться в spec/, потім архів;
 # archive — доказ, не норма; keep — інструменти, дизайн, службове.
 rules:
@@ -29,5 +29,5 @@ rules:
   - {path: ".github/**", fate: keep}
   - {path: ".githooks/**", fate: keep}
   - {path: ".agents/**", fate: keep}
-  - {path: "{AGENTS.md,README.md,LICENSE,CONTRIBUTING.md,work.md,package.json,bun.lock,tsconfig.json,.gitignore,.gitattributes,skills-lock.json}", fate: keep}
+  - {path: "{AGENTS.md,README.md,LICENSE,CONTRIBUTING.md,work.md,vd,vd.cmd,.gitignore,.gitattributes,skills-lock.json}", fate: keep}
   - {path: "LICENSES/**", fate: keep}

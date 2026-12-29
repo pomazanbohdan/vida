@@ -30,7 +30,7 @@ fn generate(options: Options, mut issues: Vec<str>) -> Option<Summary> needs { s
     let custom = std.os.env("OPENPENCIL") ?? ""
     let cacheable = custom.is_empty() && (std.os.env("VIDA_NOCACHE") ?? "").is_empty()
     let hashes: Vec<str> = [vida.design.digest(std.bytes.of_str(code))]
-    for path in ["../design/screens/vida.fig","../bun.lock","packages/design/src/reader.blood"] {
+    for path in ["../design/screens/vida.fig","packages/design/openpencil.version","packages/design/src/reader.blood"] {
         hashes.push(vida.design.hash_file(path)?)
     }
     let key = vida.design.digest(std.bytes.of_str(std.text.join(hashes,"")))

@@ -1,5 +1,5 @@
 namespace vida.design_cli
 
 pub fn main() -> u8 needs { std.sys.Clock, std.sys.Fs, std.sys.Stdio, std.sys.Env, std.sys.Process } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
-    vida.tools.design.run_cli()?
+    vida.tools.design.run_cli(std.os.args())?
 }

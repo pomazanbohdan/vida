@@ -30,7 +30,7 @@ fn coverage(text: str, ids: Set<str>) -> Map<str,Vec<str>> fails { std.Malformed
 }
 
 fn table(screens: std.json.DocNode, index: Map<str,Vec<str>>) -> str {
-    let rows: Vec<str> = ["# Покажчик екранів","","Генерує `bun run design check`; руками не правити. Перехід у Web: `#<ID>`. Специфікації — `materials/specs/spec-vida-<назва>`.","","| ID | Назва | Сторінка `vida.fig` | Специфікації |","|---|---|---|---|"]
+    let rows: Vec<str> = ["# Покажчик екранів","","Генерує `vd design check`; руками не правити. Перехід у Web: `#<ID>`. Специфікації — `materials/specs/spec-vida-<назва>`.","","| ID | Назва | Сторінка `vida.fig` | Специфікації |","|---|---|---|---|"]
     let it = screens.elems()
     while it.next(screens) is .Some(s) {
         let id = vida.ir.text(s,"id")

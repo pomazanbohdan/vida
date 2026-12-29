@@ -1,0 +1,87 @@
+namespace vida.vd
+
+fn route(raw: Vec<str>) -> Vec<str> {
+    let name = raw.get(0) ?? "--help"
+    let sub = raw.get(1) ?? ""
+    let out = Vec.new<str>()
+    let start: u64 = 1
+    if name == "web" && sub == "build" { out.push("web"); start = 2 }
+    else if name == "test" && sub == "gates" { out.push("gate"); out.push("selftest"); start = 2 }
+    else if name == "verify" || name == "snapshot" || name == "baseline" { out.push("verify"); out.push(name.clone()) }
+    else if name == "audit" { out.push("verify") }
+    else if name == "classify" { out.push("states") }
+    else if name == "progress" || name == "preview" { out.push("states"); out.push(name.clone()) }
+    else if name == "ir" { out.push("export") }
+    else { out.push(name.clone()) }
+    while start < raw.len() { out.push(raw[start].clone()); start += 1 }
+    move out
+}
+
+fn forward(raw: Vec<str>, local: bool, mode: str) -> u8 needs { std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let cmd = std.sys.command(std.sys.Process.self_path()?)
+    if !local {
+        let git = std.sys.command("git")
+        git.args = ["rev-parse","--show-toplevel"]
+        let root = std.sys.Process.run_status(git)?
+        let dir = "${std.text.trim_end(root.stdout)}/blood"
+        if root.status != (std.sys.Exit.Code { code: 0 }) || !std.sys.Fs.exists("$dir/tools/bin/vd/package.blood")? || !std.sys.Fs.exists("$dir/workspace.blood")? {
+            std.sys.Stdio.write_err_bytes(std.bytes.of_str("Запустіть vd у репозиторії VIDA\n"))?
+            return 2
+        }
+        cmd.cwd = dir.clone()
+    }
+    let capture = !mode.is_empty()
+    cmd.args = if capture { raw.slice(1,raw.len()) } else { raw.clone() }
+    let child = std.sys.spawn_io(cmd,std.sys.SpawnOptions { stdin: .Inherit, stdout: if capture { .Capture } else { .Inherit }, stderr: .Inherit, own_group: false, reset_sigpipe: false })?
+    let data = std.bytes.Bytes.new()
+    if capture {
+        try { while child.read_stdout_some(mut data)? > 0 {} }
+        catch { e => { child.abort(); fail e }, }
+    }
+    let status = child.wait()?
+    let result = if status is .Code { code } { code } else { 1u8 }
+    if mode == "--json" {
+        let output = data.to_str()?
+        std.sys.Stdio.write_out("{\"code\":$result,\"stdout\":${std.json.encode(output)}}\n")?
+    } else if capture && result != 0 { std.sys.Stdio.write_out(data.to_str()?)? }
+    result
+}
+
+pub fn main() -> u8 needs { std.sys.Clock, std.sys.Fs, std.sys.Stdio, std.sys.Env, std.sys.Process } fails { std.sys.IoError, std.sys.Nonzero, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
+    let raw = std.os.args()
+    let first = raw.get(0) ?? ""
+    let local = std.sys.Fs.exists("tools/bin/vd/package.blood")? && std.sys.Fs.exists("workspace.blood")?
+    let mode = if first == "--json" || first == "--quiet" || first == "-q" { first.clone() } else { "" }
+    if !local || !mode.is_empty() { return forward(raw,local,mode)? }
+    let parts = route(raw)
+    let name = parts[0]
+    let args = parts.slice(1,parts.len())
+    if name == "--help" || name == "-h" || name == "help" {
+        std.sys.Stdio.write_out("vd [--quiet | --json] КОМАНДА [опції] · vd КОМАНДА --help\n--quiet  Лише помилки. --json  Код завершення та stdout у JSON.\nverify · audit · baseline · snapshot   Перевірки та еталони\nspec · units · repo · access · l10n    Пошук і правила\ndesign · graph · generate · ir         Макет і дані UI\nclassify · progress · preview [--watch] Стани екранів\nweb build   Зібрати WASM для Pages\nbuild       Зібрати CLI в build/bin\ngate        Перевірки Git і CI\ntest gates [--case ID]   Самоперевірка\nblood-index   Каталог пакетів\n")?
+        return 0
+    }
+    if name == "access" { return vida.audit.access.run_cli(args)? }
+    if name == "blood-index" { return vida.catalog.run_cli(args)? }
+    if name == "build" { return vida.tools.build.run_cli(args)? }
+    if name == "design" { return vida.tools.design.run_cli(args)? }
+    if name == "export" { return vida.tools.exporter.run_cli(args)? }
+    if name == "gate" { return vida.tools.gate.run_cli(args)? }
+    if name == "generate" { return vida.tools.generate.run_cli(args)? }
+    if name == "graph" { return vida.tools.graph.run_cli(args)? }
+    if name == "l10n" { return vida.audit.l10n.run_cli(args)? }
+    if name == "repo" { return vida.audit.repo.run_cli(args)? }
+    if name == "spec" { return vida.audit.spec.run_cli(args)? }
+    if name == "states" { return vida.audit.states.run_cli(args)? }
+    if name == "units" { return vida.audit.units.run_cli(args)? }
+    if name == "verify" { return vida.audit.verify.run_cli(args)? }
+    if name == "web" { return vida.tools.web.run_cli(args)? }
+    std.sys.Stdio.write_err_bytes(std.bytes.of_str("Невідома команда $name. vd --help\n"))?
+    2
+}
+
+test "vd preserves flags and subcommands" {
+    assert route(["test","gates","--case","partial"]) == ["gate","selftest","--case","partial"]
+    assert route(["verify","--fast"]) == ["verify","verify","--fast"]
+    assert route(["web","build","-q"]) == ["web","-q"]
+    assert route(["classify","status"]) == ["states","status"]
+}

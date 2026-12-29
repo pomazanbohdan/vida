@@ -1,4 +1,0 @@
-{
- "test-app/src/tasks.ts | @typescript-eslint/no-unnecessary-type-assertion | const sample = rows(kids[first]!)[0]!;": 2,
- "test-app/src/tasks.ts | @typescript-eslint/no-unnecessary-type-assertion | meta: DATA.add[to]!,": 1
-}

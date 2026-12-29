@@ -1,5 +1,5 @@
 namespace vida.verify
 
 pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio, std.sys.Process } fails { std.sys.IoError, std.sys.Nonzero, std.Malformed, yaml.Error, std.json.Bad } {
-    vida.audit.verify.run_cli()?
+    vida.audit.verify.run_cli(std.os.args())?
 }

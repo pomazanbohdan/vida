@@ -9,10 +9,9 @@ fn load(tag: str) -> yaml.Doc needs { std.sys.Fs } fails { std.sys.IoError, std.
     yaml.parse(std.sys.Fs.read_text("../spec/l10n/$tag.yaml")?)?
 }
 
-pub fn run_cli() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env } fails { std.sys.IoError, std.Malformed, yaml.Error, regex.Refused } {
-    let raw = std.os.args()
+pub fn run_cli(raw: Vec<str>) -> u8 needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error, regex.Refused } {
     if raw.contains("--help") || raw.contains("-h") {
-        std.sys.Stdio.write_out("bun run l10n [МОВА…] [-q] [-n N] | --json | --ui\nПеревіряє ключі, MF2, форми множини, актуальність і дані макета. Типово всі мови stage.\nМОВА…  Наприклад uk ar. Базова мова перевіряється завжди.\n-q, --quiet  Без звіту про успіх.\n-n, --limit N  Перші N помилок після повної перевірки.\n--json  Повний масив помилок без -q та -n.\n--ui  Перевірити всі мови й повернути JSON для UI з текстами мови макета та розділами бази. Без інших опцій.\nКоди 0 — успіх, 1 — дефекти, 2 — аргументи або конфігурація.\n")?
+        std.sys.Stdio.write_out("vd l10n [МОВА…] [-q] [-n N] | --json | --ui\nПеревіряє ключі, MF2, форми множини, актуальність і дані макета. Типово всі мови stage.\nМОВА…  Наприклад uk ar. Базова мова перевіряється завжди.\n-q, --quiet  Без звіту про успіх.\n-n, --limit N  Перші N помилок після повної перевірки.\n--json  Повний масив помилок без -q та -n.\n--ui  Перевірити всі мови й повернути JSON для UI з текстами мови макета та розділами бази. Без інших опцій.\nКоди 0 — успіх, 1 — дефекти, 2 — аргументи або конфігурація.\n")?
         return 0
     }
     let args = Vec.new<str>()
@@ -30,7 +29,7 @@ pub fn run_cli() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env } fails { 
     if code != 0 { return code }
     if json { std.sys.Stdio.write_out("${std.json.encode(issues)}\n")? }
     else if ui && !issues.is_empty() {
-        std.sys.Stdio.write_err_bytes(std.bytes.of_str("${issues[0]} (усього ${issues.len()}, докладно: bun run l10n)\n"))?
+        std.sys.Stdio.write_err_bytes(std.bytes.of_str("${issues[0]} (усього ${issues.len()}, докладно: vd l10n)\n"))?
     }
     else if !issues.is_empty() { vida.cli.diagnostics(issues,"",limit)? }
     else if !quiet && !ui { std.sys.Stdio.write_out("OK: мов $count, ключів $keys\n")? }

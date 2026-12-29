@@ -1,0 +1,175 @@
+namespace vida.tools.exporter
+
+// Exercise task rules on the same rows that feed the IR export.
+struct TaskRows { titles: Map<str,str>, lists: Map<str,Vec<str>>, done: Set<str>, later: Set<str> }
+
+fn task_text(node: std.json.DocNode, key: str, value: str) -> str {
+    if vida.ir.text(node,key) == value { return if key == "i" { value.clone() } else { vida.ir.text(node,"t") } }
+    if node.get("ch") is .Some(children) {
+        for i in 0..children.len() {
+            let .Some(child) = children.at(i) else { continue }
+            let found = task_text(child,key,value)
+            if !found.is_empty() { return found }
+        }
+    }
+    ""
+}
+
+fn read_rows(n: std.json.DocNode, by_title: Map<str,str>, done: Set<str>, mut ids: Vec<str>) -> bool {
+    if vida.ir.text(n,"set") == "Task row" {
+        let id = by_title.get(task_text(n,"n","Назва")) ?? return false
+        if done.contains(id) != !task_text(n,"i","circle-check").is_empty() || ids.contains(id) { return false }
+        ids.push(id.clone())
+    } else if n.get("ch") is .Some(children) {
+        for i in 0..children.len() {
+            let .Some(child) = children.at(i) else { return false }
+            if !read_rows(child,by_title,done,mut ids) { return false }
+        }
+    }
+    true
+}
+
+fn task_rows(data: yaml.Doc, screens: std.json.DocNode) -> Option<TaskRows> {
+    let root = data.root_id() ?? return .None
+    let seeds = data.get(root,"tasks") ?? return .None
+    let state = TaskRows { titles: Map.new<str,str>(), lists: Map.new<str,Vec<str>>(), done: Set.new<str>(), later: Set.new<str>() }
+    let lookup = Map.new<str,str>()
+    for i in 0..data.child_count(seeds) {
+        let item = data.at(seeds,i) ?? return .None
+        let id = scalar(data,item,"id")
+        let title = scalar(data,item,"title")
+        if id.is_empty() || title.is_empty() || lookup.contains(title) || state.titles.contains(id) { return .None }
+        lookup.insert(title.clone(),id.clone())
+        state.titles.insert(id.clone(),title.clone())
+        if data.get(item,"done") is .Some(flag) {
+            if data.as_bool(flag) ?? false { let _ = state.done.insert(id.clone()) }
+        }
+    }
+    let seen = Set.new<str>()
+    for list in sequence(data,"screens") {
+        let ids = Vec.new<str>()
+        let node = screens.get(list) ?? return .None
+        if !read_rows(node,lookup,state.done,mut ids) || ids.is_empty() { return .None }
+        for id in ids { let _ = seen.insert(id.clone()) }
+        state.lists.insert(list.clone(),move ids)
+    }
+    if seen.len() != state.titles.len() { return .None }
+    .Some(move state)
+}
+
+fn tasks_fixture() -> Option<TaskRows> needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error } {
+    let doc = std.json.Doc.parse(std.sys.Fs.read_text("../test-app/src/generated/screens/s-TASK.json")?)?
+    task_rows(load("data/tasks")?,doc.root())
+}
+
+fn visible_tasks(state: TaskRows, list: str, completed: bool, query: str) -> Vec<str> {
+    let out = Vec.new<str>()
+    let term = std.text.lower(std.text.trim(query))
+    for id in state.lists.get(list) ?? Vec.new<str>() {
+        if state.later.contains(id) || state.done.contains(id) != completed { continue }
+        if std.text.lower(state.titles.get(id) ?? "").contains(term) { out.push(id.clone()) }
+    }
+    move out
+}
+
+fn append_task(mut state: TaskRows, list: str, title: str) -> bool {
+    let value = std.text.trim(title)
+    if value.is_empty() { return false }
+    let ids = state.lists.get(list) ?? return false
+    let id = "new-${state.titles.len()+1}"
+    state.titles.insert(id.clone(),value.clone())
+    ids.push(move id)
+    state.lists.insert(list.clone(),move ids)
+    true
+}
+
+test "task seed IDs, labels and checkmarks match every published task row" {
+    provide { std.sys.Host } { assert tasks_fixture()?.is_some() }
+}
+
+test "task list follows the original order" {
+    provide { std.sys.Host } {
+        let .Some(state) = tasks_fixture()? else { assert false; return }
+        assert visible_tasks(state,"TASK-22",false,"") == ["print-pay","print-call","ribbons","flowers"]
+        assert visible_tasks(state,"TASK-22",true,"") == ["stage-book"]
+    }
+}
+
+test "completion updates both sections" {
+    provide { std.sys.Host } {
+        let .Some(state) = tasks_fixture()? else { assert false; return }
+        let _ = state.done.insert("stage-order")
+        let active = visible_tasks(state,"TASK-06",false,"")
+        assert active.len() == 3 && !active.contains("stage-order")
+        assert visible_tasks(state,"TASK-06",true,"") == ["stage-order","permit"]
+    }
+}
+
+test "reopening the last done task removes its section" {
+    provide { std.sys.Host } {
+        let .Some(state) = tasks_fixture()? else { assert false; return }
+        let _ = state.done.remove("stage-book")
+        assert visible_tasks(state,"TASK-22",false,"").contains("stage-book")
+        assert visible_tasks(state,"TASK-22",true,"").is_empty()
+    }
+}
+
+test "first completed task creates a section" {
+    provide { std.sys.Host } {
+        let .Some(state) = tasks_fixture()? else { assert false; return }
+        assert visible_tasks(state,"TASK-23",true,"").is_empty()
+        let _ = state.done.insert("poster-idea")
+        assert visible_tasks(state,"TASK-23",true,"") == ["poster-idea"]
+    }
+}
+
+test "shared tasks change in all lists" {
+    provide { std.sys.Host } {
+        let .Some(state) = tasks_fixture()? else { assert false; return }
+        let _ = state.done.insert("print-call")
+        for list in ["TASK-22","TASK-24"] { assert visible_tasks(state,list,true,"").contains("print-call") }
+    }
+}
+
+test "postponed tasks stay out of search until restored" {
+    provide { std.sys.Host } {
+        let .Some(state) = tasks_fixture()? else { assert false; return }
+        let _ = state.later.insert("flowers")
+        assert visible_tasks(state,"TASK-22",false,"квіти").is_empty()
+        let _ = state.later.remove("flowers")
+        assert visible_tasks(state,"TASK-22",false,"квіти") == ["flowers"]
+    }
+}
+
+test "new task rejects blanks and stays in its own list" {
+    provide { std.sys.Host } {
+        let .Some(state) = tasks_fixture()? else { assert false; return }
+        assert !append_task(mut state,"TASK-23","   ")
+        assert append_task(mut state,"TASK-23"," Купити воду ")
+        assert visible_tasks(state,"TASK-23",false,"воду").len() == 1
+        assert visible_tasks(state,"TASK-22",false,"воду").is_empty()
+    }
+}
+
+test "local additions preserve original IDs and unique row keys" {
+    provide { std.sys.Host } {
+        let .Some(state) = tasks_fixture()? else { assert false; return }
+        let before = state.lists.get("TASK-22")?
+        assert append_task(mut state,"TASK-22","Купити воду")
+        assert append_task(mut state,"TASK-22","Купити воду")
+        let after = state.lists.get("TASK-22")?
+        assert after.slice(0,before.len()) == before
+        assert after[before.len()] != after[before.len()+1]
+    }
+}
+
+test "task search hides postponed rows without dropping local rows" {
+    provide { std.sys.Host } {
+        let .Some(state) = tasks_fixture()? else { assert false; return }
+        let _ = state.later.insert("print-pay")
+        assert append_task(mut state,"TASK-22","Передати лист")
+        assert visible_tasks(state,"TASK-22",false,"оплатити").is_empty()
+        assert visible_tasks(state,"TASK-22",false,"передати").len() == 1
+        assert visible_tasks(state,"TASK-22",false,"стрічки") == ["ribbons"]
+    }
+}

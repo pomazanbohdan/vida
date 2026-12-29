@@ -1,5 +1,5 @@
 namespace vida.states
 
 pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio, std.sys.Clock } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
-    vida.audit.states.run_cli()?
+    vida.audit.states.run_cli(std.os.args())?
 }

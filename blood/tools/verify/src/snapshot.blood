@@ -46,7 +46,7 @@ fn project_snapshot(root: std.json.DocNode, dir: str) -> Option<Capture> needs {
 
 fn snapshot_key() -> str needs { std.sys.Fs } fails { std.sys.IoError } {
     let parts = Vec.new<str>()
-    for file in ["../design/screens/vida.fig","../bun.lock","packages/design/src/reader.blood","tools/verify/snapshot.js"] {
+    for file in ["../design/screens/vida.fig","packages/design/openpencil.version","packages/design/src/reader.blood","tools/verify/snapshot.js"] {
         parts.push(vida.design.hash_file(file)?)
     }
     vida.design.digest(std.bytes.of_str(std.text.join(parts,"")))
@@ -114,7 +114,7 @@ fn snapshot(dir: str, refresh: bool) -> Option<Capture> needs { std.sys.Env, std
 
 fn snapshot_cli(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
     if args.contains("-h") || args.contains("--help") {
-        std.sys.Stdio.write_out("bun run snapshot [--capture] [--refresh] [--json | -q]\nЗняти шари, переходи, бібліотеку та PNG без оновлення spec/baseline.\n--capture  PNG у build/baseline/png замість build/verify/png.\n--refresh  Перечитати .fig через OpenPencil й оновити кеш.\n--json  Вивести всі дані знімка.\n-q, --quiet  Лише помилки.\n")?
+        std.sys.Stdio.write_out("vd snapshot [--capture] [--refresh] [--json | -q]\nЗняти шари, переходи, бібліотеку та PNG без оновлення spec/baseline.\n--capture  PNG у build/baseline/png замість build/verify/png.\n--refresh  Перечитати .fig через OpenPencil й оновити кеш.\n--json  Вивести всі дані знімка.\n-q, --quiet  Лише помилки.\n")?
         return 0
     }
     let quiet = args.contains("-q") || args.contains("--quiet")
@@ -125,7 +125,7 @@ fn snapshot_cli(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.P
     if quiet || json { count += 1 }
     if refresh { count += 1 }
     if capture { count += 1 }
-    if count != args.len() { std.sys.Stdio.write_err_bytes(std.bytes.of_str("bun run snapshot --help\n"))?; return 2 }
+    if count != args.len() { std.sys.Stdio.write_err_bytes(std.bytes.of_str("vd snapshot --help\n"))?; return 2 }
     let dir = if capture { "../build/baseline/png" } else { "../build/verify/png" }
     let .Some(now) = snapshot(dir,refresh)? else {
         std.sys.Stdio.write_err_bytes(std.bytes.of_str("Некоректний знімок OpenPencil\n"))?

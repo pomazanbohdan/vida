@@ -81,8 +81,7 @@ fn error(message: str) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
     1
 }
 
-pub fn run_cli() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
-    let args = std.os.args()
+pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
     if args.is_empty() || args.contains("--help") || args.contains("-h") {
         usage()?
         return 0

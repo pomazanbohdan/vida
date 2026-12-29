@@ -3,14 +3,14 @@ namespace vida.audit.spec
 fn help() -> str {
     let out = std.text.Builder.new()
     out.push_str("VIDA · специфікації\n")
-    out.push_str("bun run spec <ID> [ID…]   Коротко про екрани за один прохід. Повтори ігноруються.\n")
-    out.push_str("bun run spec find <текст> Пошук у правилах і шарах без урахування регістру. Типово до 30 назв екранів. -n, --limit N обмежує правила й назви окремо.\n")
-    out.push_str("bun run spec show <ID>    Функція з кейсами та рішеннями або конкретне правило.\n")
-    out.push_str("bun run spec screen <ID>  Повне дерево, переходи й правила екрана. Підтримує dark-ID.\n")
-    out.push_str("bun run spec ids          Синхронізує spec/screens.yaml і design/tools/lib.js із design/prototypes/screens.json. Вилучені ID не перевидає.\n")
-    out.push_str("bun run spec -h, --help   Ця довідка.\n\n")
-    out.push_str("Приклади\n  bun run spec FILE-01 FILE-05\n  bun run spec find \"права доступу\"\n  bun run spec show access\n  bun run spec show REQ-OWN-001\n  bun run spec screen FILE-01\n")
-    out.push_str("Без Bun з каталогу blood виконайте blood run vida.spec.main -- FILE-01\n")
+    out.push_str("vd spec <ID> [ID…]   Коротко про екрани за один прохід. Повтори ігноруються.\n")
+    out.push_str("vd spec find <текст> Пошук у правилах і шарах без урахування регістру. Типово до 30 назв екранів. -n, --limit N обмежує правила й назви окремо.\n")
+    out.push_str("vd spec show <ID>    Функція з кейсами та рішеннями або конкретне правило.\n")
+    out.push_str("vd spec screen <ID>  Повне дерево, переходи й правила екрана. Підтримує dark-ID.\n")
+    out.push_str("vd spec ids          Синхронізує spec/screens.yaml і design/tools/lib.js із design/prototypes/screens.json. Вилучені ID не перевидає.\n")
+    out.push_str("vd spec -h, --help   Ця довідка.\n\n")
+    out.push_str("Приклади\n  vd spec FILE-01 FILE-05\n  vd spec find \"права доступу\"\n  vd spec show access\n  vd spec show REQ-OWN-001\n  vd spec screen FILE-01\n")
+    out.push_str("З каталогу blood виконайте blood run vida.spec.main -- FILE-01\n")
     out.finish()
 }
 
@@ -38,7 +38,7 @@ fn brief(args: Vec<str>, features: Vec<Feature>) -> u8 needs { std.sys.Fs, std.s
     for arg in args {
         let id = std.text.upper(arg)
         if !vida.ir.valid_id(id) {
-            std.sys.Stdio.write_out("Очікується ID екрана, отримано $arg. Довідка — bun run spec --help\n")?
+            std.sys.Stdio.write_out("Очікується ID екрана, отримано $arg. Довідка — vd spec --help\n")?
             return 2
         }
         if seen.insert(id.clone()) { wanted.push(move id) }

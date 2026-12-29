@@ -11,13 +11,6 @@ fn excerpt(s: str, limit: u64) -> str {
     b.finish()
 }
 
-fn bun(args: Vec<str>) -> std.sys.Command {
-    let cmd = std.sys.command("bun")
-    cmd.cwd = ".."
-    cmd.args = args.clone()
-    cmd
-}
-
 fn success(output: std.sys.Output) -> bool {
     output.status == std.sys.Exit.Code { code: 0 }
 }
@@ -26,15 +19,8 @@ fn prepare(mut issues: Vec<str>) needs { std.sys.Process, std.sys.Env, std.sys.F
     vida.tools.graph.verify(mut issues)?
     let diff = std.sys.command("git")
     diff.args = ["-C","..","diff","--check"]
-    let commands: Vec<std.sys.Command> = [bun(["check"]),bun(["lint","--type-aware","test-app"]),move diff]
-    let outputs = std.sys.run_batch(commands,3)?
-    let areas = ["типи","лінт","git diff"]
-    for i in 0..areas.len() {
-        let r = outputs[i]
-        if !success(r) {
-            issues.push("${areas[i]}: ${excerpt("${r.stdout}${r.stderr}",800)}")
-        }
-    }
+    let r = std.sys.Process.run_status(diff)?
+    if !success(r) { issues.push("git diff: ${excerpt("${r.stdout}${r.stderr}",800)}") }
 }
 
 fn current_export() -> bool needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.json.Bad } {

@@ -21,7 +21,7 @@ blood-index search --all "command line"
 ## Збірка з кореня VIDA
 
 ```powershell
-bun run tools:build blood-index
+vd build blood-index
 .\build\bin\blood-index.exe --help
 ```
 

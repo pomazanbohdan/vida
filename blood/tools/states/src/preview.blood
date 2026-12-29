@@ -1,7 +1,7 @@
 namespace vida.audit.states
 
 fn scan_help() -> str {
-    "bun run ui:states [--watch] [-n N | -q]\nПорівняти збіги з build/ui/states.json за наявним ir.json. Оновити states.preview.json.\n--watch  Стежити за IR, правилами, сценаріями й еталоном до Ctrl+C.\n-n, --limit N  Показати до N змінених ID (типово 20).\n-q, --quiet  Лише помилки.\nblood run vida.states.main -- scan [-q]  Прочитати зовнішній IR зі stdin, записати IR, стани і прогрес.\n"
+    "vd preview [--watch] [-n N | -q]\nПорівняти збіги з build/ui/states.json за наявним ir.json. Оновити states.preview.json.\n--watch  Стежити за IR, правилами, сценаріями й еталоном до Ctrl+C.\n-n, --limit N  Показати до N змінених ID (типово 20).\n-q, --quiet  Лише помилки.\nblood run vida.states.main -- scan [-q]  Прочитати зовнішній IR зі stdin, записати IR, стани і прогрес.\n"
 }
 
 fn parse_ir(source: str, known: Set<str>) -> Option<Snapshot> fails { std.json.Bad } {
@@ -60,7 +60,7 @@ priv fn refresh(mut state: Preview, reload: bool, known: Set<str>, limit: u64, q
         let digest = std.crypto.sha256(std.bytes.of_str(source))
         let hash = std.enc.hex_str(digest[0..8])
         if hash != state.hash {
-            let .Some(ir) = parse_ir(source,known)? else { return error("Застарілий IR, виконайте bun run ui:ir")? }
+            let .Some(ir) = parse_ir(source,known)? else { return error("Застарілий IR, виконайте vd ir")? }
             state.ir = move ir
             state.hash = move hash
             state.cache = Map.new<str,Cached>()
@@ -89,7 +89,7 @@ priv fn refresh(mut state: Preview, reload: bool, known: Set<str>, limit: u64, q
 
 fn preview(known: Set<str>, option: str, limit: u64, quiet: bool) -> u8 needs { std.sys.Fs, std.sys.Clock, std.sys.Stdio } fails { std.sys.IoError } {
     let files = ["../build/ui/ir.json","../build/ui/states.json","../spec/ui/state-rules.json","../spec/ui/fixtures/scenarios.json","../spec/ui/fixtures/demo.yaml"]
-    if !std.sys.Fs.exists(files[0])? || !std.sys.Fs.exists(files[1])? { return error("Спочатку виконайте bun run ui:ir")? }
+    if !std.sys.Fs.exists(files[0])? || !std.sys.Fs.exists(files[1])? { return error("Спочатку виконайте vd ir")? }
     let state = Preview { ir: snapshot(), cache: Map.new<str,Cached>(), hash: "" }
     let stamps = Map.new<str,std.sys.Stat>()
     loop {

@@ -12,10 +12,9 @@ fn save(path: str, content: str, check: bool) -> bool needs { std.sys.Fs } fails
     true
 }
 
-pub fn run_cli() -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Env, std.sys.Process } fails { std.sys.IoError, std.Malformed, std.json.Bad, regex.Refused } {
-    let args = std.os.args()
+pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Env, std.sys.Process } fails { std.sys.IoError, std.Malformed, std.json.Bad, regex.Refused } {
     if args.contains("--help") || args.contains("-h") {
-        std.sys.Stdio.write_out("bun run ui:generate [--check] [--refresh] [-q]\nЗібрати екрани з vida.fig і переходів прототипу через OpenPencil.\n--check  Звірити всі файли без зміни test-app/src/generated.\n--refresh  Прочитати .fig заново й оновити кеш.\n-q, --quiet  Лише помилки.\n")?
+        std.sys.Stdio.write_out("vd generate [--check] [--refresh] [-q]\nЗібрати екрани з vida.fig і переходів прототипу через OpenPencil.\n--check  Звірити всі файли без зміни test-app/src/generated.\n--refresh  Прочитати .fig заново й оновити кеш.\n-q, --quiet  Лише помилки.\n")?
         return 0
     }
     let quiet = args.contains("-q") || args.contains("--quiet")
@@ -25,7 +24,7 @@ pub fn run_cli() -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Env, std.sys.P
     if quiet { expected += 1 }
     if check { expected += 1 }
     if refresh { expected += 1 }
-    if expected != args.len() { std.sys.Stdio.write_err_bytes(std.bytes.of_str("bun run ui:generate --help\n"))?; return 2 }
+    if expected != args.len() { std.sys.Stdio.write_err_bytes(std.bytes.of_str("vd generate --help\n"))?; return 2 }
     let custom = std.os.env("OPENPENCIL") ?? ""
     let cacheable = custom.is_empty() && (std.os.env("VIDA_NOCACHE") ?? "").is_empty()
     let hash = vida.design.extraction_key()?

@@ -1,5 +1,5 @@
 namespace blood_index
 
 pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
-    vida.catalog.run_cli()?
+    vida.catalog.run_cli(std.os.args())?
 }

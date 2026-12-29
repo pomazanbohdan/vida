@@ -1,7 +1,7 @@
 namespace vida.tools.gate
 
 fn cases() -> Vec<str> {
-    ["clean","secret","path","type","lint","focus","empty","matcher","delete-ts","delete-blood","skip","comment","baseline","access","route","edge","generated","translation","date","label","partial","signature"]
+    ["clean","secret","path","type","lint","delete-blood","skip","comment","access","route","edge","generated","translation","date","label","partial","signature"]
 }
 
 fn signatures(tree: Tree) needs { std.sys.Process, std.sys.Fs } fails { std.sys.IoError, Rejected, regex.Refused } {
@@ -21,7 +21,7 @@ fn signatures(tree: Tree) needs { std.sys.Process, std.sys.Fs } fails { std.sys.
 
 fn suite(tree: Tree, selected: str) needs { std.sys.Fs, std.sys.Stdio, std.sys.Process, std.sys.Clock, std.sys.Env } fails { std.sys.IoError, Rejected, regex.Refused, std.Malformed, std.json.Bad } {
     let names = cases()
-    let expected: Vec<str> = ["","C0 секрет","C0 заборонені","C1 типи","C2","no-focused-tests","expect-expect","valid-expect","C3 тести","C3 тести","C3 тести","","C2 нові","C4 Blood","C5","C5 зникли","C5 застаріле","C5/C6 verify","C5/C6 verify","C7","C5",""]
+    let expected: Vec<str> = ["","C0 секрет","C0 заборонені","C1 типи","C2","C3 тести","C3 тести","","C4 Blood","C5","C5 зникли","C5 застаріле","C5/C6 verify","C5/C6 verify","C7","C5",""]
     let failed: u64 = 0
     for i in 0..names.len() {
         let name = names[i]
@@ -32,7 +32,7 @@ fn suite(tree: Tree, selected: str) needs { std.sys.Fs, std.sys.Stdio, std.sys.P
             continue
         }
         let _ = git(tree,["restore","--source=HEAD","--staged","--worktree","--","."])?
-        if std.sys.Fs.exists(join(tree.root,"test-app/src/probe.ts"))? || std.sys.Fs.exists(join(tree.root,".env"))? {
+        if std.sys.Fs.exists(join(tree.root,"blood/tools/gate/src/probe.blood"))? || std.sys.Fs.exists(join(tree.root,".env"))? {
             fail Rejected { message: "Залишок тестових файлів перед $name" }
         }
         plant(tree,name)?

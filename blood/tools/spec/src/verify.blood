@@ -8,7 +8,7 @@ fn check_registry(doc: yaml.Doc, present: Set<str>, mut issues: Vec<str>) -> boo
         if !vida.ir.valid_id(id) { issues.push("ID: некоректний $id"); continue }
         let parts = std.text.split_once(id,"-") catch { std.NotFound { .. } => { issues.push("ID: немає дефіса в $id"); continue }, }
         let n = std.num.parse_u64(parts.after) ?? 0
-        if n > (issued.get(parts.before) ?? 0) { issues.push("ID: $id не в реєстрі: bun run spec ids") }
+        if n > (issued.get(parts.before) ?? 0) { issues.push("ID: $id не в реєстрі: vd spec ids") }
         if retired.contains(id) { issues.push("ID: $id був вилучений і виданий знову") }
     }
     true

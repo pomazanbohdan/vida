@@ -11,7 +11,7 @@ fn examples_for(known: Set<str>, mut registry: Registry, mut examples: Vec<Examp
 }
 
 fn progress_help() -> str {
-    "bun run ui:progress [--all | -n N | --brief | --summary | --json | -q]\nЗвіряє всі стани й сценарії. Типово оновлює build/ui/progress.json та progress.md і показує залишок за станами.\n--all  Усі відсутні ID за станами.\n-n, --limit N  До N ID на стан без скорочення файлів.\n--brief  Оновити обидва файли й показати один рядок.\n--summary  Лише підсумок без запису файлів.\n--json  Підсумок JSON без запису файлів.\n-q, --quiet  Оновити обидва файли без звіту про успіх.\n"
+    "vd progress [--all | -n N | --brief | --summary | --json | -q]\nЗвіряє всі стани й сценарії. Типово оновлює build/ui/progress.json та progress.md і показує залишок за станами.\n--all  Усі відсутні ID за станами.\n-n, --limit N  До N ID на стан без скорочення файлів.\n--brief  Оновити обидва файли й показати один рядок.\n--summary  Лише підсумок без запису файлів.\n--json  Підсумок JSON без запису файлів.\n-q, --quiet  Оновити обидва файли без звіту про успіх.\n"
 }
 
 fn progress(screens: Vec<Screen>, known: Set<str>, cfg: Scope, option: str, limit: u64, quiet: bool, registry: Registry) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.json.Bad } {

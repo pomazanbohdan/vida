@@ -62,15 +62,12 @@ fn blood_tests(tree: Tree, base: str) -> u64 needs { std.sys.Process } fails { s
     n
 }
 
-fn test_rules(tree: Tree, base: str) needs { std.sys.Process, std.sys.Env, std.sys.Fs } fails { std.sys.IoError, Rejected, regex.Refused, std.Malformed } {
-    let bad = matcher("\\b(test|it|describe)\\.(skip|todo)\\b|\\b(Bun\\.sleep|setTimeout)\\s*\\(")?
+fn test_rules(tree: Tree, base: str) needs { std.sys.Process, std.sys.Env } fails { std.sys.IoError, Rejected, regex.Refused, std.Malformed } {
     let calls = matcher("\\b(test|it)(\\.each)?\\(")?
     let current = blood_tests(tree,"")?
     for path in std.text.split(git(tree,["ls-files","-z"])?,"\0") {
         if !test_path(path) { continue }
-        let code = strip_literals(std.sys.Fs.read_text(join(tree.root,path))?)?
-        if regex.is_match(bad,code) { fail Rejected { message: "C3 тести: $path містить пропуск або паузу" } }
-        current += count_cases(code,calls)
+        fail Rejected { message: "C3 тести: замініть $path тестом Blood" }
     }
     if base.is_empty() || enabled("VIDA_TESTS_OK") { return }
     let before = blood_tests(tree,base)?

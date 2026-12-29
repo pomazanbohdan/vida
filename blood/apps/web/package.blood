@@ -1,1 +1,1 @@
-Package { name: "vida.web", entry: "vida.web.main", deps: [Dep { name: "vida.tools.exporter" }, Dep { name: "yaml", source: .Blood }, Dep { name: "regex", source: .Blood }, Dep { name: "vida.ir" }, Dep { name: "vida.runtime", allow_ffi: true }] }
+Package { name: "vida.web", entry: "vida.web.main", deps: [Dep { name: "vida.tools.web" }, Dep { name: "yaml", source: .Blood }, Dep { name: "regex", source: .Blood }] }
