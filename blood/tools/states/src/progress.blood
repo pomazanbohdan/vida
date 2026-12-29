@@ -1,19 +1,20 @@
 namespace vida.audit.states
 
+fn examples_for(known: Set<str>, mut registry: Registry, mut examples: Vec<Example>) -> str needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let source = std.sys.Fs.read_text("../spec/ui/fixtures/scenarios.json")?
+    let data = std.json.Doc.parse(source)?
+    let demo = yaml.parse(std.sys.Fs.read_text("../spec/ui/fixtures/demo.yaml")?) catch {
+        yaml.Error { line, .. } => return "Некоректний demo.yaml, рядок $line",
+        _ => ?,
+    }
+    bindings(data.root(),demo,known,mut registry,mut examples)
+}
+
 fn progress_help() -> str {
     "bun run ui:progress [--all | -n N | --brief | --summary | --json | -q]\nЗвіряє всі стани й сценарії. Типово оновлює build/ui/progress.json та progress.md і показує залишок за станами.\n--all  Усі відсутні ID за станами.\n-n, --limit N  До N ID на стан без скорочення файлів.\n--brief  Оновити обидва файли й показати один рядок.\n--summary  Лише підсумок без запису файлів.\n--json  Підсумок JSON без запису файлів.\n-q, --quiet  Оновити обидва файли без звіту про успіх.\n"
 }
 
-fn progress(screens: Vec<Screen>, known: Set<str>, cfg: Scope, option: str, limit: u64, quiet: bool) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
-    let source = std.sys.Fs.read_text("../spec/ui/fixtures/scenarios.json")?
-    let data = std.json.Doc.parse(source)?
-    let demo = yaml.parse(std.sys.Fs.read_text("../spec/ui/fixtures/demo.yaml")?) catch {
-        yaml.Error { line, .. } => return error("Некоректний demo.yaml, рядок $line")?,
-        _ => ?,
-    }
-    let registry = Registry { rows: Map.new<str,Vec<Binding>>(), registered: 0 }
-    let issue = bindings(data.root(),demo,known,mut registry)
-    if !issue.is_empty() { return error(issue)? }
+fn progress(screens: Vec<Screen>, known: Set<str>, cfg: Scope, option: str, limit: u64, quiet: bool, registry: Registry) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.json.Bad } {
     let r = measure(screens,known,cfg,registry)
     if option == "--json" {
         std.sys.Stdio.write_out("${summary(r,registry)}\n")?

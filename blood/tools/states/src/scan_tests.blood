@@ -1,0 +1,206 @@
+namespace vida.audit.states
+
+fn fixture(mut ir: Snapshot, id: str, labels: Vec<str>, variants: Vec<str>) {
+    let keys = Map.new<str,Vec<str>>()
+    for label in labels { append_key(mut keys,label,label) }
+    let _ = add_page(mut ir,id,variants,keys)
+}
+
+fn evaluate(ir: Snapshot) -> Scan needs { std.sys.Fs } fails { std.json.Bad, std.sys.IoError, std.Malformed } {
+    let ids = Set.new<str>()
+    let screens = Vec.new<Screen>()
+    let desc = Map.new<str,str>()
+    let issue = collect_screens("status",config(),mut ids,mut screens,mut desc)?
+    let examples = Vec.new<Example>()
+    let registry = Registry { rows: Map.new<str,Vec<Binding>>(), registered: 0 }
+    let err = examples_for(ids,mut registry,mut examples)?
+    if !issue.is_empty() || !err.is_empty() { examples = Vec.new<Example>() }
+    let cache = Map.new<str,Cached>()
+    let changed = Vec.new<str>()
+    scan(ir,rules_file()?,examples,mut cache,mut changed)
+}
+
+fn values(row: MatchRow) -> str {
+    let result = Vec.new<str>()
+    for f in row.facts { result.push(f.value.clone()) }
+    std.text.join(result,",")
+}
+
+fn pending_values(out: Scan) -> str {
+    let result = Vec.new<str>()
+    for r in out.review { result.push(r.value.clone()) }
+    std.text.join(result,",")
+}
+
+test "partial relay failure keeps local results distinct from offline" {
+    provide { std.sys.Host } {
+        let ir = snapshot()
+        fixture(mut ir,"CHL-08",["chat.chl08.relays_unavailable_searching_this_device","chat.chl07.my_chats_and_channels"],[])
+        fixture(mut ir,"CHL-09",["state.no_results","field.search"],[])
+        fixture(mut ir,"CHL-07",["chat.chl07.public_channels_relays"],["CHL-08","CHL-09"])
+        let out = evaluate(ir)?
+        assert std.text.join(out.matches[0].variantOf,",") == "CHL-07"
+        assert values(out.matches[0]) == "partial,unavailable"
+        assert values(out.matches[1]) == "no-results"
+        assert pending_values(out) == "offline,loading,error"
+    }
+}
+
+test "number conflicts need both resolutions" {
+    provide { std.sys.Host } {
+        let ir = snapshot()
+        fixture(mut ir,"CON-20",[],["CON-22"])
+        fixture(mut ir,"CON-22",["con.number_changed_here_and_phone","con.keep_in_vida"],[])
+        assert pending_values(evaluate(ir)?) == "conflict"
+        append_key(mut ir.pages[1].keys,"con.take_from_phone","third")
+        assert evaluate(ir)?.review.is_empty()
+    }
+}
+
+test "delivery and file access can vary independently" {
+    provide { std.sys.Host } {
+        let ir = snapshot()
+        fixture(mut ir,"MSG-29",["msg.file_no_access","msg.delivered_of","field.message"],[])
+        let out = evaluate(ir)?
+        assert values(out.matches[0]) == "group-count,no-access"
+        assert out.matches[0].facts[0].resource == "delivery" && out.matches[0].facts[1].resource == "file"
+    }
+}
+
+test "network, rights and quarantined drafts are independent" {
+    provide { std.sys.Host } {
+        let ir = snapshot()
+        fixture(mut ir,"NAV-10",["status.offline","nav.rights_need_check"],[])
+        fixture(mut ir,"NAV-11",["status.online","nav.space_locked","nav.draft_saved_after_check"],[])
+        let out = evaluate(ir)?
+        assert values(out.matches[0]) == "offline,check-required"
+        assert values(out.matches[1]) == "locked,quarantined"
+    }
+}
+
+test "only linked variants can cover a missing delivery scenario" {
+    provide { std.sys.Host } {
+        let ir = snapshot()
+        fixture(mut ir,"MSG-01",["status.waiting"],["MSG-45","ACT-02"])
+        fixture(mut ir,"MSG-45",[],[])
+        fixture(mut ir,"MSG-53",["msg.status_help","msg.status.failed"],[])
+        fixture(mut ir,"ACT-02",[],[])
+        let out = evaluate(ir)?
+        assert out.scanned == 4 && pending_values(out) == "not-sent"
+        assert std.text.join(out.unclassifiedVariants,",") == "MSG-45,ACT-02"
+        fixture(mut ir,"MSG-99",["field.message","msg.status.failed"],[])
+        assert pending_values(evaluate(ir)?) == "not-sent"
+        append_key(mut ir.parents,"MSG-99","MSG-01")
+        assert evaluate(ir)?.review.is_empty()
+    }
+}
+
+test "empty notes do not cover empty chat lists" {
+    provide { std.sys.Host } {
+        let ir = snapshot()
+        fixture(mut ir,"CHL-01",["tab.all","chat.space_chat","chat.saved_messages","chat.preview.you"],[])
+        fixture(mut ir,"NAV-28",["nav.no_notes","action.create_note"],[])
+        fixture(mut ir,"CHL-18",["chat.saved_messages","field.message"],[])
+        let out = evaluate(ir)?
+        assert out.matches.len() == 2 && out.matches[0].facts.len() == 1 && out.matches[1].facts.len() == 1
+        let missing = Vec.new<str>()
+        for item in out.review { missing.push(item.value.clone()) }
+        missing.sort()
+        assert std.text.join(missing,",") == "empty,error,loading,no-results,offline"
+    }
+}
+
+test "each delivery indicator retains its own source" {
+    provide { std.sys.Host } {
+        let ir = snapshot()
+        fixture(mut ir,"MSG-52",["msg.synced","msg.sending"],[])
+        let out = evaluate(ir)?
+        assert out.matches[0].facts.len() == 2
+        assert std.text.join(out.matches[0].facts[0].nodes,",") == "msg.sending"
+        assert std.text.join(out.matches[0].facts[1].nodes,",") == "msg.synced"
+    }
+}
+
+test "requesting access does not grant it" {
+    provide { std.sys.Host } {
+        let ir = snapshot()
+        fixture(mut ir,"MSG-31",["msg.request_sent"],[])
+        assert values(evaluate(ir)?.matches[0]) == "no-access,request-sent"
+    }
+}
+
+test "review retains only the missing anchors" {
+    provide { std.sys.Host } {
+        let ir = snapshot()
+        fixture(mut ir,"CHL-01",["tab.all"],[])
+        fixture(mut ir,"CHL-07",["field.search","tab.all","state.empty"],[])
+        let out = evaluate(ir)?
+        let ids = Vec.new<str>()
+        for r in out.review {
+            if r.value == "empty" || r.value == "loading" { ids.push(std.text.join(r.anchors,"+")) }
+        }
+        assert std.text.join(ids,",") == "CHL-01,CHL-01,CHL-07"
+        let group = snapshot()
+        fixture(mut group,"MSG-01",["field.message","msg.status.failed"],[])
+        fixture(mut group,"MSG-02",[],[])
+        assert std.text.join(evaluate(group)?.review[0].anchors,",") == "MSG-02"
+    }
+}
+
+test "help, matches and unclassified screens are disjoint" {
+    provide { std.sys.Host } {
+        let ir = snapshot()
+        fixture(mut ir,"FILE-13",["file.not_downloaded"],[])
+        fixture(mut ir,"SPC-78",["status.offline"],[])
+        fixture(mut ir,"FILE-08",["file.not_downloaded"],[])
+        fixture(mut ir,"NOTE-01",[],[])
+        let out = evaluate(ir)?
+        assert std.text.join(out.reference,",") == "FILE-13,SPC-78"
+        assert out.matches.len() == 1 && out.matches[0].screen == "FILE-08"
+        assert std.text.join(out.unclassified,",") == "NOTE-01"
+    }
+}
+
+test "incremental scans agree with full scans and invalidate only changed rules" {
+    provide { std.sys.Host } {
+        let ir = snapshot()
+        fixture(mut ir,"NOTE-26",["status.offline"],[])
+        fixture(mut ir,"SPC-81",["spc.access_revoked"],[])
+        fixture(mut ir,"MSG-52",["msg.sending"],[])
+        let rules = rules_file()?
+        let cache = Map.new<str,Cached>()
+        let changed = Vec.new<str>()
+        let first = scan(ir,rules,[],mut cache,mut changed)
+        changed = Vec.new<str>()
+        assert std.json.encode(scan(ir,rules,[],mut cache,mut changed)) == std.json.encode(first)
+        assert changed.is_empty()
+        rules.sections.insert("MSG",[])
+        let after = scan(ir,rules,[],mut cache,mut changed)
+        assert std.text.join(changed,",") == "MSG"
+        let fresh = Map.new<str,Cached>()
+        assert std.json.encode(scan(ir,rules,[],mut fresh,mut changed)) == std.json.encode(after)
+        assert after.matches.len() == 2 && after.matches[0].screen == "NOTE-26" && after.matches[1].screen == "SPC-81"
+        assert std.text.join(differences(first,after),",") == "MSG-52"
+    }
+}
+
+test "IR preserves repeated raw evidence in tree order and rejects duplicate screens" {
+    let page = "{\"screen\":\"MSG-01\",\"states\":[],\"root\":{\"children\":[{\"id\":\"a\",\"text\":{\"raw\":\"ok\"}},{\"id\":\"b\",\"text\":{\"raw\":\"ok\"}}]}}"
+    let known = Set.new<str>()
+    let _ = known.insert("MSG-01")
+    assert parse_ir("[$page,$page]",known)?.is_none()
+    let parsed = parse_ir("[$page]",known)?
+    assert !parsed.is_none()
+    if parsed is .Some(ir) {
+        let facts = Vec.new<Fact>()
+        let row: Vec<str> = ["resource","delivery","ok","raw:ok"]
+        inspect(ir.pages[0],[row.clone(),row],mut facts)
+        assert facts.len() == 1 && std.text.join(facts[0].nodes,",") == "a,b"
+    }
+}
+
+test "a rule must identify the layer and include concrete evidence" {
+    assert !valid_rules([["resource","delivery","ok"]])
+    assert !valid_rules([["unknown","delivery","ok","key"]])
+    assert !valid_rules([["resource","delivery","ok",""]])
+}

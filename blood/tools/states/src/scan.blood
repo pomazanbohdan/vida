@@ -1,0 +1,175 @@
+namespace vida.audit.states
+
+@derive(std.Json)
+struct Rules { reference: Vec<str>, common: Vec<Vec<str>>, sections: Map<str,Vec<Vec<str>>> }
+@derive(std.Json)
+struct Fact { layer: str, resource: str, value: str, evidence: Vec<str>, nodes: Vec<str> }
+@derive(std.Json)
+struct MatchRow { screen: str, facts: Vec<Fact>, variantOf: Vec<str> }
+@derive(std.Json)
+struct Example { layer: str, resource: str, value: str, anchors: Vec<str> }
+@derive(std.Json)
+struct Dynamic { screen: str, value: str }
+@derive(std.Json)
+struct Scan {
+    scanned: u64, matches: Vec<MatchRow>, reference: Vec<str>, review: Vec<Example>,
+    dynamic: Vec<Dynamic>, unclassifiedVariants: Vec<str>, unclassified: Vec<str>,
+}
+
+struct Page { id: str, keys: Map<str,Vec<str>> }
+struct Snapshot {
+    pages: Vec<Page>, ids: Set<str>, parents: Map<str,Vec<str>>,
+    order: Vec<str>, groups: Map<str,Vec<u64>>,
+}
+struct Cached { signature: str, rows: Vec<MatchRow> }
+
+fn append_key(mut keys: Map<str,Vec<str>>, key: str, id: str) {
+    let ids = keys.remove(key) ?? Vec.new<str>()
+    ids.push(id.clone())
+    keys.insert(key.clone(),move ids)
+}
+
+fn index_node(node: std.json.DocNode, mut keys: Map<str,Vec<str>>) -> bool {
+    if !node.is_object() { return false }
+    if node.get("text") is .Some(text) {
+        let id = vida.ir.text(node,"id")
+        if id.is_empty() { return false }
+        let key = vida.ir.text(text,"key")
+        if key.is_empty() {
+            let .Some(raw) = text.get("raw") else { return false }
+            let .Some(value) = raw.as_str() else { return false }
+            append_key(mut keys,"raw:$value",id)
+        } else { append_key(mut keys,key,id) }
+    }
+    if node.get("children") is .Some(children) {
+        if !children.is_array() { return false }
+        let items = children.elems()
+        while items.next(children) is .Some(child) {
+            if !index_node(child,mut keys) { return false }
+        }
+    }
+    true
+}
+
+fn snapshot() -> Snapshot {
+    Snapshot { pages: [], ids: Set.new<str>(), parents: Map.new<str,Vec<str>>(), order: [], groups: Map.new<str,Vec<u64>>() }
+}
+
+fn add_page(mut ir: Snapshot, id: str, states: Vec<str>, keys: Map<str,Vec<str>>) -> bool {
+    if !vida.ir.valid_id(id) || !ir.ids.insert(id.clone()) { return false }
+    for child in states { append_key(mut ir.parents,child,id) }
+    let section = std.text.split(id,"-")[0].clone()
+    if !ir.groups.contains(section) { ir.order.push(section.clone()) }
+    let group = ir.groups.remove(section) ?? Vec.new<u64>()
+    group.push(ir.pages.len())
+    ir.groups.insert(move section,move group)
+    ir.pages.push(Page { id: id.clone(), keys: keys.clone() })
+    true
+}
+
+fn index_ir(root: std.json.DocNode) -> Option<Snapshot> {
+    if !root.is_array() || root.len() == 0 { return .None }
+    let ir = snapshot()
+    let list = root.elems()
+    while list.next(root) is .Some(s) {
+        let .Some(node) = s.get("root") else { return .None }
+        let .Some(items) = s.get("states") else { return .None }
+        let .Some(states) = strings(items) else { return .None }
+        let keys = Map.new<str,Vec<str>>()
+        if !index_node(node,mut keys) || !add_page(mut ir,vida.ir.text(s,"screen"),states,keys) { return .None }
+    }
+    .Some(move ir)
+}
+
+fn valid_rules(rows: Vec<Vec<str>>) -> bool {
+    let layers: Vec<str> = ["access","content","action","connection","resource"]
+    for row in rows {
+        if row.len() < 4 || !layers.contains(row[0]) || row.contains("") { return false }
+    }
+    true
+}
+
+fn valid_patterns(rules: Rules) -> bool {
+    if !valid_rules(rules.common) { return false }
+    for key in rules.sections.keys_view() {
+        let .Some(rows) = rules.sections.get_view(key) else { return false }
+        if !valid_rules(rows) { return false }
+    }
+    true
+}
+
+fn duplicate(facts: Vec<Fact>, row: Vec<str>) -> bool {
+    for f in facts {
+        if f.layer == row[0] && f.resource == row[1] && f.value == row[2] { return true }
+    }
+    false
+}
+
+fn inspect(page: Page, patterns: Vec<Vec<str>>, mut facts: Vec<Fact>) {
+    for row in patterns {
+        if duplicate(facts,row) { continue }
+        let nodes = Vec.new<str>()
+        for i in 3..row.len() {
+            let .Some(ids) = page.keys.get_view(row[i]) else { break }
+            for id in ids { nodes.push(id.clone()) }
+        } else {
+            facts.push(Fact { layer: row[0].clone(), resource: row[1].clone(), value: row[2].clone(),
+                evidence: row.slice(3,row.len()), nodes: move nodes })
+        }
+    }
+}
+
+fn observed(rows: Vec<MatchRow>, id: str, example: Example) -> bool {
+    for row in rows {
+        if row.screen != id && !row.variantOf.contains(id) { continue }
+        for f in row.facts {
+            if example.layer == f.layer && example.resource == f.resource && example.value == f.value { return true }
+        }
+    }
+    false
+}
+
+// A cache belongs to one immutable IR. Always join parents and scenarios across sections.
+fn scan(ir: Snapshot, rules: Rules, scenarios: Vec<Example>, mut cache: Map<str,Cached>, mut changed: Vec<str>) -> Scan {
+    let out = Scan { scanned: ir.ids.len(), matches: [], reference: [], review: [], dynamic: [], unclassifiedVariants: [], unclassified: [] }
+    for page in ir.pages {
+        if rules.reference.contains(page.id) { out.reference.push(page.id.clone()) }
+    }
+    let shared = std.json.encode(rules.common)
+    for section in ir.order {
+        let local = rules.sections.get(section) ?? Vec.new<Vec<str>>()
+        let signature = "$shared${std.json.encode(local)}"
+        let block = cache.remove(section) ?? Cached { signature: "", rows: [] }
+        if block.signature != signature {
+            changed.push(section.clone())
+            block = Cached { signature: move signature, rows: [] }
+            let positions = ir.groups.get(section) ?? Vec.new<u64>()
+            for i in positions {
+                let page = ir.pages[i]
+                let facts = Vec.new<Fact>()
+                inspect(page,rules.common,mut facts)
+                inspect(page,local,mut facts)
+                block.rows.push(MatchRow { screen: page.id.clone(), facts: move facts, variantOf: ir.parents.get(page.id) ?? Vec.new<str>() })
+            }
+        }
+        for row in block.rows {
+            if rules.reference.contains(row.screen) { continue }
+            if !row.facts.is_empty() { out.matches.push(row.clone()) }
+            else if !row.variantOf.is_empty() { out.unclassifiedVariants.push(row.screen.clone()) }
+            else { out.unclassified.push(row.screen.clone()) }
+        }
+        cache.insert(section.clone(),move block)
+    }
+    for example in scenarios {
+        let missing = Vec.new<str>()
+        for id in example.anchors {
+            if !ir.ids.contains(id) { continue }
+            out.dynamic.push(Dynamic { screen: id.clone(), value: example.value.clone() })
+            if !observed(out.matches,id,example) { missing.push(id.clone()) }
+        }
+        if !missing.is_empty() {
+            out.review.push(Example { layer: example.layer.clone(), resource: example.resource.clone(), value: example.value.clone(), anchors: move missing })
+        }
+    }
+    move out
+}

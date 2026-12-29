@@ -2,7 +2,6 @@
 import { deepStrictEqual } from "node:assert";
 import { join } from "node:path";
 import { ROOT } from "../lib.ts";
-import { screenStates } from "./states.ts";
 import { bindList, lists } from "../../test-app/src/fixtures.ts";
 import { scenarios, searchPages } from "../../test-app/src/scenarios.ts";
 import type { Link, Node, Screen } from "../../test-app/src/types.ts";
@@ -257,10 +256,13 @@ if (import.meta.main) {
   }
   const yaml = async <T>(f: string) => Bun.YAML.parse(await Bun.file(join(ROOT, f)).text()) as T;
   const cwd = join(ROOT, "blood");
-  // Separate slots prevent the two Blood entry points from evicting each other.
-  const [catalog, progress, registry, nav, all, ids] = await Promise.all([
+  // Start both Blood slots together. The scanner waits for the validated IR on stdin.
+  const scanner = Bun.spawn(["blood", "run", "--slot", "ui-states", "--frozen", "vida.states.main", "--", "scan"], {
+    cwd, stdin: "pipe", stdout: "pipe", stderr: "pipe",
+  });
+  const result = Promise.all([scanner.exited, new Response(scanner.stdout).text(), new Response(scanner.stderr).text()]);
+  const [catalog, registry, nav, all, ids] = await Promise.all([
     Bun.$`blood run --slot ui-l10n --frozen vida.l10n.main -- --ui`.cwd(cwd).quiet().nothrow(),
-    Bun.$`blood run --slot ui-states --frozen vida.states.main -- progress --brief`.cwd(cwd).quiet().nothrow(),
     yaml<Registry>("spec/ui/components.yaml"),
     yaml<{ sheets: string[] }>("spec/nav.yaml"),
     screens(),
@@ -283,11 +285,9 @@ if (import.meta.main) {
   }
   const sheets = new Set(nav.sheets);
   // текст інтерфейсу отримує ключ за точним рядком мови макета
-  for (const result of [catalog, progress]) {
-    if (result.exitCode) {
-      console.error((result.stderr.toString() || result.text()).trimEnd());
-      process.exit(result.exitCode);
-    }
+  if (catalog.exitCode) {
+    console.error((catalog.stderr.toString() || catalog.text()).trimEnd());
+    process.exit(catalog.exitCode);
   }
   const { entries, done, literals, screens: samples } = catalog.json() as {
     entries: { key: string; text: string; screens: string[] }[];
@@ -317,7 +317,24 @@ if (import.meta.main) {
     console.log(`написи без ключа в закритих розділах:\n${lost.join("\n")}`);
     process.exit(1);
   }
-  const states = screenStates(ir);
+  const input = JSON.stringify(ir);
+  try {
+    await scanner.stdin.write(input);
+    await scanner.stdin.end();
+  } catch (err) {
+    if (scanner.exitCode === null) scanner.kill();
+    const [code, , message] = await result;
+    if (code && message.trim()) {
+      console.error(message.trimEnd());
+      process.exit(code > 0 ? code : 1);
+    }
+    throw err;
+  }
+  const [exit, progress, diagnostic] = await result;
+  if (exit) {
+    console.error((diagnostic || progress).trimEnd());
+    process.exit(exit);
+  }
   type Row = { id: string; missing: string[] };
   const { summary, rows, unclassified, separate, byState } = await Bun.file(join(ROOT, "build/ui/progress.json")).json() as {
     summary: { registered: number; remaining: number; covered: number; required: number };
@@ -330,10 +347,7 @@ if (import.meta.main) {
   deepStrictEqual(pairs.sort(), Object.entries(byState).flatMap(([state, r]) => r.missing.map(id => [id, state])).sort());
   deepStrictEqual(summary.remaining, pairs.length);
   deepStrictEqual(summary.required, summary.remaining + summary.covered);
-  if (!quiet) console.log(progress.text().trimEnd());
-  await Bun.write(join(ROOT, "build/ui/states.json"), JSON.stringify(states, null, 2));
-  if (!quiet) console.log(`Стани UI: ${states.matches.length} екранів, вирішити: ${states.review.length} → build/ui/states.json`);
-  await Bun.write(join(ROOT, "build/ui/ir.json"), JSON.stringify(ir));
+  if (!quiet) console.log(progress.trimEnd());
   const kits = ["box", "text", "icon", ...Object.values(registry.fig).map(c => c.kit),
     ...Object.values(registry.frames ?? {}).map(c => c.kit)];
   const messages = Object.fromEntries(entries.map(m => [m.key, m.text]));

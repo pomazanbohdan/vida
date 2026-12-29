@@ -107,7 +107,7 @@ fn register(ids: Vec<str>, row: std.json.DocNode, known: Set<str>, mut registry:
     ""
 }
 
-fn bindings(data: std.json.DocNode, demo: yaml.Doc, known: Set<str>, mut registry: Registry) -> str {
+fn bindings(data: std.json.DocNode, demo: yaml.Doc, known: Set<str>, mut registry: Registry, mut examples: Vec<Example>) -> str {
     let .Some(rows) = data.get("scenarios") else { return "Немає scenarios" }
     let .Some(requests) = data.get("requestStates") else { return "Немає requestStates" }
     if !rows.is_array() || !requests.is_array() { return "Некоректні сценарії" }
@@ -117,14 +117,20 @@ fn bindings(data: std.json.DocNode, demo: yaml.Doc, known: Set<str>, mut registr
         let .Some(anchors) = row.get("anchors") else { return "Немає anchors" }
         let key = anchors.as_str() ?? ""
         let .Some(ids) = (if anchors.is_array() { strings(anchors) } else { index.lookup(key) }) else { return "Невідома група $key" }
+        let resource = vida.ir.text(row,"resource")
+        if resource.is_empty() { return "Немає resource" }
         let request = if row.get("request") is .Some(flag) { flag.as_bool() ?? false } else { false }
         if request {
             for j in 0..requests.len() {
                 let .Some(item) = requests.at(j) else { return "Некоректний requestStates" }
+                examples.push(Example { layer: "content", resource: resource.clone(), value: vida.ir.text(item,"value"), anchors: ids.clone() })
                 let problem = register(ids,item,known,mut registry)
                 if !problem.is_empty() { return problem }
             }
         } else {
+            let layer = vida.ir.text(row,"layer")
+            if layer.is_empty() { return "Немає layer" }
+            examples.push(Example { layer: move layer, resource: move resource, value: vida.ir.text(row,"value"), anchors: ids.clone() })
             let problem = register(ids,row,known,mut registry)
             if !problem.is_empty() { return problem }
         }

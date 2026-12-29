@@ -1,0 +1,116 @@
+namespace vida.audit.states
+
+fn scan_help() -> str {
+    "bun run ui:states [--watch] [-n N | -q]\nПорівняти збіги з build/ui/states.json за наявним ir.json. Оновити states.preview.json.\n--watch  Стежити за IR, правилами, сценаріями й еталоном до Ctrl+C.\n-n, --limit N  Показати до N змінених ID (типово 20).\n-q, --quiet  Лише помилки.\nblood run vida.states.main -- scan [-q]  Прочитати IR зі stdin, записати IR, стани і прогрес для ui:ir.\n"
+}
+
+fn parse_ir(source: str, known: Set<str>) -> Option<Snapshot> fails { std.json.Bad } {
+    let doc = std.json.Doc.parse(source)?
+    let .Some(ir) = index_ir(doc.root()) else { return .None }
+    if ir.ids.len() != known.len() { return .None }
+    for id in ir.ids.items_view() {
+        if !known.contains(id) { return .None }
+    }
+    .Some(move ir)
+}
+
+fn rules_file() -> Rules needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    std.json.decode<Rules>(std.sys.Fs.read_text("../spec/ui/state-rules.json")?)?
+}
+
+fn save_scan(file: str, out: Scan) needs { std.sys.Fs } fails { std.sys.IoError, std.json.Bad } {
+    let json = std.json.format_pretty(std.json.encode(out))?
+    if (std.sys.Fs.read_text(file) ?? "") != json { std.sys.Fs.write_atomic(file,std.bytes.of_str(json))? }
+}
+
+fn capture(known: Set<str>, examples: Vec<Example>, quiet: bool) -> u8 needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let source = std.sys.Stdio.read_all_bytes(std.u64.MAX)?.to_str()?
+    let .Some(ir) = parse_ir(source,known)? else { return error("Перевірте структуру й ID екранів IR")? }
+    let rules = rules_file()?
+    if !valid_patterns(rules) { return error("Перевірте spec/ui/state-rules.json")? }
+    let cache = Map.new<str,Cached>()
+    let changed = Vec.new<str>()
+    let out = scan(ir,rules,examples,mut cache,mut changed)
+    std.sys.Fs.make_dir_all("../build/ui")?
+    std.sys.Fs.write_atomic("../build/ui/ir.json",std.bytes.of_str(source))?
+    save_scan("../build/ui/states.json",out)?
+    if !quiet { std.sys.Stdio.write_out("Стани UI: ${out.matches.len()} екранів, вирішити: ${out.review.len()} → build/ui/states.json\n")? }
+    0
+}
+
+fn differences(before: Scan, after: Scan) -> Vec<str> {
+    let old = Map.new<str,str>()
+    for row in before.matches { old.insert(row.screen.clone(),std.json.encode(row)) }
+    let delta = Vec.new<str>()
+    for row in after.matches {
+        if (old.remove(row.screen) ?? "") != std.json.encode(row) { delta.push(row.screen.clone()) }
+    }
+    for row in before.matches {
+        if old.contains(row.screen) { delta.push(row.screen.clone()) }
+    }
+    move delta
+}
+
+struct Preview { ir: Snapshot, cache: Map<str,Cached>, hash: str }
+
+priv fn refresh(mut state: Preview, reload: bool, known: Set<str>, limit: u64, quiet: bool) -> u8 needs { std.sys.Fs, std.sys.Clock, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let start = std.sys.Clock.now()
+    if reload || state.hash.is_empty() {
+        let source = std.sys.Fs.read_text("../build/ui/ir.json")?
+        let digest = std.crypto.sha256(std.bytes.of_str(source))
+        let hash = std.enc.hex_str(digest[0..8])
+        if hash != state.hash {
+            let .Some(ir) = parse_ir(source,known)? else { return error("Застарілий IR, виконайте bun run ui:ir")? }
+            state.ir = move ir
+            state.hash = move hash
+            state.cache = Map.new<str,Cached>()
+        }
+    }
+    let rules = rules_file()?
+    if !valid_patterns(rules) { return error("Перевірте spec/ui/state-rules.json")? }
+    let registry = Registry { rows: Map.new<str,Vec<Binding>>(), registered: 0 }
+    let examples = Vec.new<Example>()
+    let issue = examples_for(known,mut registry,mut examples)?
+    if !issue.is_empty() { return error(issue)? }
+    let original = std.json.decode<Scan>(std.sys.Fs.read_text("../build/ui/states.json")?)?
+    let changed = Vec.new<str>()
+    let result = scan(state.ir,rules,examples,mut state.cache,mut changed)
+    let delta = differences(original,result)
+    save_scan("../build/ui/states.preview.json",result)?
+    if quiet { return 0 }
+    let max = if limit == 0 { 20 } else { limit }
+    let end = if delta.len() < max { delta.len() } else { max }
+    let ids = std.text.join(delta.slice(0,end),", ")
+    let sections = if changed.is_empty() { "0" } else { std.text.join(changed,", ") }
+    let ms = (std.sys.Clock.now()-start)/1000000
+    std.sys.Stdio.write_out("IR ${state.hash} · перераховано $sections · зміни проти ui:ir (${delta.len()}) $ids · $ms мс\n")?
+    0
+}
+
+fn preview(known: Set<str>, option: str, limit: u64, quiet: bool) -> u8 needs { std.sys.Fs, std.sys.Clock, std.sys.Stdio } fails { std.sys.IoError } {
+    let files = ["../build/ui/ir.json","../build/ui/states.json","../spec/ui/state-rules.json","../spec/ui/fixtures/scenarios.json","../spec/ui/fixtures/demo.yaml"]
+    if !std.sys.Fs.exists(files[0])? || !std.sys.Fs.exists(files[1])? { return error("Спочатку виконайте bun run ui:ir")? }
+    let state = Preview { ir: snapshot(), cache: Map.new<str,Cached>(), hash: "" }
+    let stamps = Map.new<str,std.sys.Stat>()
+    loop {
+        let dirty = false
+        let reload = false
+        for path in files {
+            let meta = std.sys.Fs.stat(path)?
+            if stamps.lookup(path) != .Some(meta) {
+                dirty = true
+                if path == files[0] { reload = true }
+                stamps.insert(path.clone(),meta)
+            }
+        }
+        if dirty {
+            let code = refresh(mut state,reload,known,limit,quiet) catch {
+                std.json.Bad { .. } => error("Некоректний JSON правил, IR або станів")?,
+                std.Malformed { .. } => error("Некоректний UTF-8")?,
+                std.sys.IoError { .. } => error("Помилка читання або запису станів")?,
+            }
+            if option != "--watch" { return code }
+        }
+        std.sys.Clock.sleep(std.time.millis(350))
+    }
+}

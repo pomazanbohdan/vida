@@ -78,7 +78,7 @@ GitHub Pages публікує лише `build/apps/web`. Стала оболон
 
 - packages/runtime отримає решту дій, ролі, жести та сценарії з test-app/src. packages/ports і packages/mock ізолюють демонстраційні дані.
 - packages/ui, packages/tokens і packages/l10n відповідають за компоненти, стилі й повідомлення. packages/screens збирає екрани за розділами. apps/web/host зберігає платформну інтеграцію.
-- tools/export переносить figma, generate та ui/ir. tools/states ще має перенести state-rules і preview-states. tools/verify переносить перевірки й гейти. Кожен CLI має тонкий src/main.blood, логіка для повторного використання переходить до packages.
+- tools/export переносить figma, generate та ui/ir. tools/verify переносить перевірки й гейти. Кожен CLI має тонкий src/main.blood, логіка для повторного використання переходить до packages.
 
 Форми множини у tools/l10n відповідають категоріям Intl.PluralRules для шести мов stage. Додаючи мову, оновіть categories та перевірте її проти Bun. `bun run l10n --ui` перевіряє всю групу stage, повертає JSON з текстами у порядку мови макета, розділами бази та винятками. `ui:ir` запускає його паралельно зі звітом про стани.
 
@@ -91,3 +91,9 @@ GitHub Pages публікує лише `build/apps/web`. Стала оболон
 `bun run baseline` оновлює три файли в `spec/baseline`. Запис кожного файла атомарний і лише за зміни вмісту. `--help` і `-q` доступні. Для порівняння без запису використовуйте `bun run verify`.
 
 Окремі точки входу `vida.{spec,repo,units,l10n,access}.main` у `tools/bin` викликають модулі `vida.audit.*` з `tools/`. У workspace Blood пакет із системними сервісами в `main` має залишатися кореневим. Додавайте спільний модуль до залежностей `verify`, а точку входу перевіряйте прямим запуском з `--help`.
+
+## Стани екранів
+
+- `bun run ui:ir` передає IR у Blood через stdin. Команда `scan` записує IR, стани та прогрес у `build/ui/`.
+- `bun run ui:states --watch -n 5` відстежує зміни й показує до п’яти ID. Зміни у `spec/ui/state-rules.json` перераховують лише відповідні розділи. Результат у `build/ui/states.preview.json`.
+- Для запуску без компілятора виконайте `bun run tools:build states`, а потім з `blood/` викликайте `../build/bin/vida-states preview --help`. Після зміни коду перебудуйте CLI.
