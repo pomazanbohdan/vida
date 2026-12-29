@@ -1,0 +1,71 @@
+namespace vida.tools.native
+
+fn exec_at(dir: str, tool: str, argv: [str]) -> bool needs { std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
+    let cmd = std.sys.command(tool)
+    cmd.cwd = dir.clone()
+    for arg in argv { std.sys.arg(mut cmd,arg) }
+    cmd.stdout = .Inherit
+    cmd.stderr = .Inherit
+    let res = std.sys.Process.run_status(cmd)?
+    if res.status is .Code { code: 0 } { return true }
+    std.sys.Stdio.write_err_bytes(std.bytes.of_str("$tool failed in $dir\n"))?
+    false
+}
+
+fn put_file(path: str, data: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Fs.write(path,std.bytes.of_str(data))?
+}
+
+fn stage_dep(dir: str, repo: str, rev: str, paths: [str]) -> bool needs { std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
+    let marker = "$dir/ready-$rev"
+    if std.sys.Fs.exists(marker)? { return true }
+    if !exec_at(dir,"git",["init","-q","--bare","upstream.git"])? { return false }
+    if !exec_at(dir,"git",["--git-dir=upstream.git","fetch","-q","--depth=1","https://github.com/$repo.git",rev.clone()])? { return false }
+    let args: Vec<str> = ["--git-dir=upstream.git","archive","--output=source.tar",rev.clone()]
+    for path in paths { args.push(path.clone()) }
+    if !exec_at(dir,"git",args)? || !exec_at(dir,"tar",["-xf","source.tar"])? { return false }
+    put_file(marker,rev)?
+    true
+}
+
+fn stage_app(dir: str, src: str, code: str, files: [str]) needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Fs.make_dir_all("$dir/app")?
+    std.sys.Fs.make_dir_all("$dir/kit")?
+    for file in files { std.sys.Fs.copy_file("$src/$file","$dir/app/$file")? }
+    for file in ["package.blood","welcome.blood"] { std.sys.Fs.copy_file("packages/ui/$file","$dir/kit/$file")? }
+    put_file("$dir/kit/generated.blood",code)?
+}
+
+fn desktop(code: str) -> bool needs { std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let dir = "../build/native/windows"
+    stage_app(dir,"apps/desktop/windows",code,["package.blood","main.blood","main_tests.blood"])?
+    if !stage_dep(dir,"mysbryce/oxy","99cca4ea03a394a5c1cd25d42b9535db0156aeac",["pkg/oxy","LICENSE-MIT"])? { return false }
+    // Oxy 0.7.16 targets Blood 0.0.25. Only adapt the extracted copy.
+    let host = "$dir/pkg/oxy/native/native.blood"
+    let old = std.sys.Fs.read_text(host)?
+    if old.contains("ui.app.Size") { put_file(host,std.text.replace(old,"ui.app.Size","ui.Size"))? }
+    put_file("$dir/workspace.blood",r#"Workspace { members: ["app","kit","pkg/oxy","pkg/oxy/style","pkg/oxy/native"] }"#)?
+    std.sys.Fs.make_dir_all("../build/apps/windows")?
+    std.sys.Fs.copy_file("$dir/LICENSE-MIT","../build/apps/windows/LICENSE-Oxy")?
+    exec_at(dir,"blood",["pkg","lock"])? && exec_at(dir,"blood",["test","vida.ui","vida.desktop","--engine","native","-k","welcome"])? &&
+        exec_at(dir,"blood",["build","vida.desktop.main","--target","windows-x64","-o","../../apps/windows/VIDA.exe"])?
+}
+
+pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
+    let target = args.get(0) ?? "all"
+    if target == "--help" || target == "-h" {
+        std.sys.Stdio.write_out("vd native [windows|android|all]\nONB-01 з UI IR → build/apps/windows/VIDA.exe та build/apps/android/VIDA-debug.apk. Типово обидва. Перший запуск завантажує фіксовані ревізії з GitHub.\n")?
+        return 0
+    }
+    if args.len() > 1 || (target != "windows" && target != "android" && target != "all") { return 2 }
+    if vida.tools.exporter.generate(true)? != 0 { return 1 }
+    let doc = std.json.Doc.parse(std.sys.Fs.read_text("../build/ui/vida-v1.json")?)?
+    let palette = std.json.Doc.parse(std.sys.Fs.read_text("../design/system/palettes.json")?)?
+    let welcome = welcome_source(doc.root())
+    let colors = palette_source(palette.root())
+    if welcome.is_empty() || colors.is_empty() { std.sys.Stdio.write_out("ONB-01: unsupported IR, palette, routes or messages\n")?; return 1 }
+    let code = "$welcome$colors"
+    if target != "android" && !desktop(code)? { return 1 }
+    if target != "windows" && !android(code)? { return 1 }
+    0
+}

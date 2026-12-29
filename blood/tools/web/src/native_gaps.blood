@@ -1,0 +1,54 @@
+namespace vida.tools.web
+
+struct NativeHost {
+    name: str, path: str, source: str, pages: Vec<str>, symbols: Map<str,str>
+}
+
+fn native_hosts(doc: yaml.Doc) -> Vec<NativeHost> needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    let hosts = Vec.new<NativeHost>()
+    let root = doc.root_id() ?? return hosts
+    let native = doc.get(root,"native") ?? return hosts
+    for name in ["windows","android"] {
+        let .Some(host) = doc.get(native,name) else { continue }
+        let .Some(file) = doc.get(host,"file") else { continue }
+        let path = doc.as_str(file) ?? ""
+        if !path.starts_with("apps/") || path.contains("..") || !path.ends_with(".blood") { continue }
+        let source = if std.sys.Fs.exists(path)? { std.sys.Fs.read_text(path)? } else { "" }
+        let .Some(ids) = doc.get(host,"pages") else { continue }
+        let .Some(map) = doc.get(host,"symbols") else { continue }
+        let pages: Vec<str> = []
+        let symbols = Map.new<str,str>()
+        for i in 0..doc.child_count(ids) {
+            if doc.at(ids,i) is .Some(id) { pages.push(doc.as_str(id) ?? "") }
+        }
+        for i in 0..(doc.child_count(map)/2) {
+            let .Some(k) = doc.at(map,2*i) else { continue }
+            let .Some(v) = doc.at(map,2*i+1) else { continue }
+            symbols.insert(doc.as_str(k) ?? "",doc.as_str(v) ?? "")
+        }
+        hosts.push(NativeHost { name: name.clone(), path, source, pages, symbols })
+    }
+    move hosts
+}
+
+fn native_gaps(host: NativeHost,mut row: Review) {
+    let name = host.name
+    if !host.pages.contains(row.id) { finding(mut row,host.path,"page",name) }
+    let kits = row.kits.clone()
+    for kit in kits {
+        let symbol = host.symbols.get(kit) ?? ""
+        if symbol.is_empty() { finding(mut row,"$name/${host.path}","component",kit) }
+        else if !host.source.contains(symbol) { finding(mut row,"$name/${host.path}","source",kit) }
+    }
+}
+
+test "native coverage separates absent screens, mappings and implementation markers" {
+    let doc = std.json.Doc.parse(r#"{"screen":"AAA-01","root":{"kit":"text","children":[{"kit":"input"}]}}"#)?
+    let row = inspect_page(doc.root(),Map.new<str,Vec<str>>(),[])
+    let symbols = Map.new<str,str>()
+    symbols.insert("text","v.text(")
+    native_gaps(NativeHost { name: "android", path: "app", source: "", pages: [], symbols },mut row)
+    assert matches_gap(row,"page:android")
+    assert matches_gap(row,"source:text")
+    assert matches_gap(row,"component:input")
+}

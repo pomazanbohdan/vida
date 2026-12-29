@@ -1,4 +1,5 @@
 Package { name: "vida.vd", entry: "vida.vd.main", deps: [
+    Dep { name: "vida.tools.native" },
     Dep { name: "yaml", source: .Blood },
     Dep { name: "regex", source: .Blood },
     Dep { name: "vida.audit.access" },

@@ -21,6 +21,16 @@
 | Android arm64, API 28+ | `android-arm64` | `cdylib` → APK | машина з NDK | фізичному пристрої або arm64-образі |
 | iOS 17.4+ | `ios-arm64`, `ios-sim-arm64` | `staticlib` → застосунок Xcode | macOS | симуляторі, потім iPhone |
 
+## Платформні оболонки
+
+Спільний сценарій перевірки — ONB-01 → наступний екран → українське введення → назад. Для кожної цілі окремо фіксуємо збірку, запуск, кадр, введення та доступність. [Ревізії й результати](../research/blood-ui-platforms.md).
+
+- **Windows** — зібрати приклад Oxy Native на Blood 0.0.26, перевірити залежності та ліцензії, потім підключити VIDA UI. Перевірити DPI, Tab, NVDA і відсутність WebView після відкриття діалогів. Збірка без Oxy слугує контролем.
+- **Android** — `ui.android` + NativeActivity, NDK і Android SDK Build Tools на Windows. [Sample](https://github.com/Werner1201/Sample/blob/c41031015643e47152f44e2f785ff4731a7294d4/README.md) демонструє шлях до APK. Перевірити підпис, встановлення, клавіатуру, відновлення та TalkBack на ARM64.
+- **iOS** — `ui.ios` + UIKit, XcodeGen для генерації проєкту за потреби, Xcode для збірки й підпису. Перевірити VoiceOver на пристрої.
+- **Web** — зберегти `vd web build` та GitHub Pages. Перевірити `ui.web` з VIDA UI, історію та семантику елементів. Поточний WASM реалізує навігацію.
+- **Linux і macOS** — за потреби перевірити Oxy Native на Linux з Vulkan, на Mac — Blood UI з Metal. Для AppImage і .app кандидат — [bloody-apps](https://github.com/lucasew/bloody-apps/blob/ccee093315577ec77b19c3d61d10fdd5da846c6e/README.md). Перевірити, чи пакує саме нашу оболонку без заміни рендерера. Для APK і IPA додатково перевірити мобільні експорти, ліцензію, підпис та встановлення до прийняття залежності.
+
 ## Джерела
 
 | Що | Звідки |
@@ -63,7 +73,7 @@ blood/
   tools/             реалізації CLI, перевірки й Git-гейти
   tools/bin/         точки входу CLI
   packages/tokens/        згенеровані палітри, типографіка, відступи
-  packages/ui/           наші компоненти (пишемо руками)
+  packages/ui/           VIDA UI поверх Blood UI (пишемо руками)
   packages/l10n/             каталоги (згенеровані), множина, запасний ланцюг
   packages/runtime/          навігація, стан демо, видимість за роллю
   packages/screens/          згенеровані екрани (руками не правити)

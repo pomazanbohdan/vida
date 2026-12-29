@@ -1,6 +1,7 @@
 namespace vida.tools.web
 
 fn icon(name: str) -> str {
+    if name == "user-plus" || name == "key-round" || name == "monitor-smartphone" { return name.clone() }
     if name == "arrow-left" { return "←" }
     if name == "chevron-right" { return "›" }
     if name == "plus" { return "+" }
@@ -24,7 +25,8 @@ fn styles(n: std.json.DocNode) -> str {
     let font = number(s,"fs",15)
     let weight = number(s,"fw",400)
     let align = if vida.ir.text(s,"ai") == "CENTER" { "center" } else { "stretch" }
-    let justify = if vida.ir.text(s,"jc") == "CENTER" { "center" } else { "flex-start" }
+    let jc = vida.ir.text(s,"jc")
+    let justify = if jc == "CENTER" { "center" } else if jc == "MAX" { "flex-end" } else if jc == "SPACE_BETWEEN" { "space-between" } else { "flex-start" }
     let css = "flex-direction:$dir;gap:${gap}px;font-size:${font}px;font-weight:$weight;align-items:$align;justify-content:$justify;"
     if s.get("p") is .Some(p) {
         css = "${css}padding:"
@@ -33,7 +35,22 @@ fn styles(n: std.json.DocNode) -> str {
         }
         css = "${css};"
     }
-    if vida.ir.text(s,"sh") == "FILL" { css = "${css}flex-grow:1;" }
+    for key in ["bg","c"] {
+        let value = vida.ir.text(s,key)
+        let prop = if key == "bg" { "background" } else { "color" }
+        if value.starts_with("var(--") && value.ends_with(")") && !value.contains(";") {
+            css = "${css}$prop:$value;"
+        }
+    }
+    if s.get("rad") is .Some(rad) {
+        css = "${css}border-radius:"
+        for i in 0..4 {
+            if rad.at(i) is .Some(r) { css = "${css} ${r.as_u64() ?? 0}px" }
+        }
+        css = "${css};"
+    }
+    if vida.ir.text(s,"sh") == "FILL" { css = "${css}--fill-x:1;" }
+    if vida.ir.text(s,"sv") == "FILL" { css = "${css}--fill-y:1;" }
     css
 }
 
@@ -42,10 +59,17 @@ struct Page { id: str, title: str, sheet: bool, groups: u32, role: u32, nodes: V
 
 @derive(std.Json)
 struct Element {
-    kit: str, label: str, target: str, back: bool, css: str, text: str, glyph: str, children: u64,
+    kit: str, label: str, target: str, back: bool, css: str, text: str, glyph: str, children: u64, row: bool,
 }
 
 fn opens_screen(k: str) -> bool { k == "navigate" || k == "sheet" }
+
+test "IR keeps palette, radii and vertical fill" {
+    let doc = std.json.Doc.parse(r#"{"style":{"bg":"var(--accent)","rad":[22,22,6,6],"sv":"FILL"}}"#)?
+    let css = styles(doc.root())
+    assert css.contains("background:var(--accent)") && css.contains("border-radius: 22px 22px 6px 6px")
+    assert css.contains("--fill-y:1") && !css.contains("--fill-x:1")
+}
 
 fn link_label(label: str, target: str) -> str {
     if target.is_empty() { return label.clone() }
@@ -70,6 +94,7 @@ fn flatten(n: std.json.DocNode, messages: std.json.DocNode, mut nodes: Vec<Eleme
     nodes.push(Element {
         kit: move kit, label: link_label(vida.ir.text(n,"label"),target), target: move target, back: back,
         css: styles(n), text: move text, glyph: move glyph, children: count,
+        row: if n.get("style") is .Some(style) { vida.ir.text(style,"d") == "row" } else { false },
     })
     if n.get("children") is .Some(children) {
         for i in 0..count {

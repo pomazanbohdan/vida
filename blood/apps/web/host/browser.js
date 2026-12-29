@@ -1,4 +1,9 @@
 const view = document.querySelector("#view");
+const icons = new Map([
+  ["user-plus", "M15 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M12.5 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M19 7v6m-3-3h6"],
+  ["key-round", "M12 11a6 6 0 1 1 4 3L8 22H2v-5z M17 7h.1"],
+  ["monitor-smartphone", "M10 16H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1 M8 16v4m-3 0h6 M15 9h6a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1 M18 18h.1"],
+]);
 
 // Only refresh an existing VIDA registration. New visitors need no worker.
 async function retireWorker() {
@@ -23,6 +28,7 @@ function render(page) {
     const node = page.nodes[cursor++];
     const box = document.createElement("div");
     box.dataset.kit = node.kit;
+    if (node.row) box.dataset.row = "";
     box.style.cssText = node.css;
     if (node.target) {
       const link = document.createElement("a");
@@ -42,7 +48,14 @@ function render(page) {
     if (node.glyph) {
       const icon = document.createElement("span");
       icon.title = node.label;
-      icon.textContent = node.glyph;
+      if (icons.has(node.glyph)) {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        const path = document.createElementNS(svg.namespaceURI, "path");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        path.setAttribute("d", icons.get(node.glyph));
+        svg.append(path);
+        icon.append(svg);
+      } else icon.textContent = node.glyph;
       box.append(icon);
     }
     for (let i = 0; i < node.children; i++) box.append(visit());
@@ -56,10 +69,13 @@ function render(page) {
 }
 
 async function boot() {
-  const [{ instance }, screens] = await Promise.all([
+  const [{ instance }, screens, theme] = await Promise.all([
     WebAssembly.instantiateStreaming(load("vida-runtime.wasm")),
     load("screens.json").then(r => r.json()),
+    load("palettes.json").then(r => r.json()),
   ]);
+  const colors = theme.palettes[theme.default].light;
+  theme.tokens.forEach((key, i) => document.documentElement.style.setProperty("--" + key, colors[i]));
   const api = instance.exports;
   api.__wasm_call_ctors?.();
   const pages = new Map(screens.map((page, i) => [page.id, { ...page, slot: i + 1 }]));

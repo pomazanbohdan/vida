@@ -28,6 +28,7 @@ Workspace { members: [
     "tools/generate",
     "tools/graph",
     "tools/l10n",
+    "tools/native",
     "tools/repo",
     "tools/spec",
     "tools/states",

@@ -60,6 +60,10 @@ pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.
         std.sys.Stdio.write_err_bytes(std.bytes.of_str("Немає екранів або ONB-01\n"))?
         return 1
     }
+    std.sys.Fs.copy_file("../design/system/palettes.json","$dir/palettes.json")?
+    for font in ["geist-latin-wght-normal.woff2","geist-cyrillic-wght-normal.woff2","LICENSE"] {
+        std.sys.Fs.copy_file("../design/prototypes/fonts/$font","$dir/$font")?
+    }
     for file in ["browser.js","style.css","sw.js","index.html"] {
         let data = std.sys.Fs.read("apps/web/host/$file")?
         std.sys.Fs.write_atomic("$dir/$file",data[0..data.len()])?

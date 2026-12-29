@@ -1,4 +1,14 @@
-# VIDA Web на Blood
+# VIDA на Blood
+
+Після `vd web build` локальний перегляд запускає стандартна утиліта `python -m http.server 8765 --bind 127.0.0.1 --directory build/apps/web`. Відкрийте http://127.0.0.1:8765/. Сервер віддає лише зібраний каталог. Повторна збірка оновлює файли без перезапуску.
+
+Перевірки реалізації — `vd gaps --find page:android`, `vd gaps --find component:input`, `vd gaps --find source`. [Межі аналізу й результати](../spec/verify/ui-conversion.md).
+
+## Перше нативне вікно
+
+На Windows запустіть `.\vd.cmd native` для обох цілей або додайте `windows` чи `android`. Потрібні Blood 0.0.26, Git, tar, Clang і Windows SDK. Для Android використано JDK 21, ANDROID_HOME, SDK 35, Build Tools 35.0.0 і NDK 28.2.13676358. Перший запуск отримує фіксовані ревізії Oxy та Blood з GitHub. Робочі копії й локальний тестовий ключ залишаються у `build/native/`.
+
+Результати — `build/apps/windows/VIDA.exe` та `build/apps/android/VIDA-debug.apk`. Окремо `vd web build` збирає WASM. [Структура, перевірки й обмеження](../spec/verify/native-onb.md).
 
 `vd trace ONB-01` знаходить правила й контракти функцій. `vd trace REQ-ID-001` показує пов’язані екрани. [Оновлення й перевірка матриці](../spec/verify/trace.md).
 

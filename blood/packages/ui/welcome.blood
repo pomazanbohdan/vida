@@ -1,0 +1,39 @@
+namespace vida.ui
+
+@derive(Copy, Eq, std.Json)
+pub enum Msg { Create, Restore, Link, Continue, Language, Back }
+
+@derive(Copy, Eq)
+pub struct State { page: Msg = .Back }
+
+// Native glyphs until the design icon paths are exported.
+pub fn leading(msg: Msg) -> str {
+    match msg { .Create => "👤⁺", .Restore => "🔑", .Link => "📲", _ => "" }
+}
+pub const TRAILING: str = "›"
+
+pub fn update(mut state: State, move msg: Msg) {
+    state.page = if msg == .Continue { .Create } else { msg }
+}
+
+pub fn heading(state: State) -> str {
+    match state.page {
+        .Create => CREATE_TITLE
+        .Continue => CREATE_TITLE
+        .Restore => RESTORE_TITLE
+        .Link => LINK_TITLE
+        .Language => LANGUAGE_TITLE
+        .Back => TAGLINE
+    }
+}
+
+test "welcome navigation and back" {
+    let s = State {}
+    for action in [Msg.Create, Msg.Restore, Msg.Link, Msg.Continue, Msg.Language] {
+        update(mut s, action)
+        assert heading(s) != TAGLINE && !heading(s).is_empty()
+        if action == .Continue { assert s.page == .Create }
+        update(mut s, .Back)
+        assert heading(s) == TAGLINE
+    }
+}

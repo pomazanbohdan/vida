@@ -1,0 +1,43 @@
+namespace vida.tools.native
+
+fn android(code: str) -> bool needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
+    let dir = "../build/native/android"
+    let src = "apps/mobile/android"
+    let sdk = std.sys.Env.var("ANDROID_HOME") ?? std.sys.Env.var("ANDROID_SDK_ROOT") ?? ""
+    if sdk.is_empty() { std.sys.Stdio.write_out("Set ANDROID_HOME (SDK 35, Build Tools 35.0.0, NDK r28c)\n")?; return false }
+    let tools = "$sdk/build-tools/35.0.0"
+    let signer = "$tools/lib/apksigner.jar"
+    let output = "../../apps/android/VIDA-debug.apk"
+    stage_app(dir,src,code,["package.blood","surface.blood","view.blood","AndroidManifest.xml"])?
+    if !stage_dep(dir,"anomalyco/blood","5e39bf1df33b6f948a10ad29dc8060682bf0233d",["pkg/ui","LICENSE","THIRD-PARTY-NOTICES.md","UNICODE-LICENSE.txt"])? { return false }
+    for path in ["app/android/host","app/mac","files/assets/licenses","files/lib/arm64-v8a","../../apps/android"] {
+        std.sys.Fs.make_dir_all("$dir/$path")?
+    }
+    for file in ["LICENSE","THIRD-PARTY-NOTICES.md","UNICODE-LICENSE.txt"] {
+        std.sys.Fs.copy_file("$dir/$file","$dir/files/assets/licenses/$file")?
+    }
+    std.sys.Fs.copy_file("$src/LICENSE-Sample","$dir/files/assets/licenses/LICENSE-Sample")?
+    let upstream = "$dir/pkg/ui"
+    for path in ["mac/ui_types.h","android/AndroidApp.h"] {
+        std.sys.Fs.copy_file("$upstream/$path","$dir/app/$path")?
+    }
+    for entry in std.sys.Fs.list(upstream)? {
+        if entry.name.ends_with(".h") { std.sys.Fs.copy_file("$upstream/${entry.name}","$dir/app/${entry.name}")? }
+    }
+    for entry in std.sys.Fs.list("$upstream/android/host")? {
+        if entry.kind is .File && !entry.name.ends_with(".java") {
+            std.sys.Fs.copy_file("$upstream/android/host/${entry.name}","$dir/app/android/host/${entry.name}")?
+        }
+    }
+    put_file("$dir/workspace.blood",r#"Workspace { members: ["app","kit"] }"#)?
+    if !exec_at(dir,"blood",["pkg","lock"])? ||
+       !exec_at(dir,"blood",["build","vida.android","--target","android-arm64","--emit","cdylib","-o","files/lib/arm64-v8a/libvida.so"])? { return false }
+    if !exec_at(dir,"$tools/aapt.exe",["package","-f","-M","app/AndroidManifest.xml","-I","$sdk/platforms/android-35/android.jar","-F","unsigned.apk"])? ||
+       !exec_at(dir,"jar",["u0f","unsigned.apk","-C","files","lib","-C","files","assets"])? ||
+       !exec_at(dir,"$tools/zipalign.exe",["-f","-P","16","4","unsigned.apk","aligned.apk"])? { return false }
+    if !std.sys.Fs.exists("$dir/debug.keystore")? &&
+       !exec_at(dir,"keytool",["-genkeypair","-keystore","debug.keystore","-storepass","android","-keypass","android","-alias","androiddebugkey","-dname","CN=VIDA Debug","-keyalg","RSA","-validity","10000"])? { return false }
+    exec_at(dir,"java",["-jar",signer.clone(),"sign","--ks","debug.keystore","--ks-pass","pass:android","--key-pass","pass:android","--out",output.clone(),"aligned.apk"])? &&
+    exec_at(dir,"java",["-jar",signer,"verify",output.clone()])? &&
+    exec_at(dir,"$tools/zipalign.exe",["-c","-P","16","4",output])?
+}

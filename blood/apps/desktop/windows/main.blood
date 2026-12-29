@@ -1,0 +1,40 @@
+namespace vida.desktop
+
+const WINDOW: oxy.Window = oxy.Window { id: "vida-preview", title: "VIDA", width: 440.0, height: 760.0 }
+fn style() -> oxy.style.Sheet {
+    let brand = ".brand { color: ${vida.ui.PRIMARY_CSS}; font-size: 13px }"
+    let heading = "h1 { color: ${vida.ui.FG_CSS}; font-size: 26px }"
+    let hint = ".hint { font-size: 14px; color: ${vida.ui.MUTED_CSS} }"
+    let tile_style = ".tile { height: 76px; gap: 10px; background: ${vida.ui.CARD_CSS}; color: ${vida.ui.FG_CSS}; border-radius: 16px } .create { background: ${vida.ui.ACCENT_CSS} } .copy { flex-direction: column; gap: 2px }"
+    let next = ".next { background: ${vida.ui.PRIMARY_CSS}; color: ${vida.ui.ON_PRIMARY_CSS}; border-radius: 24px }"
+    let lang = ".language { background: ${vida.ui.BG_CSS}; color: ${vida.ui.PRIMARY_CSS} }"
+    oxy.style.sheet("$brand $heading $hint $tile_style $next $lang")
+}
+
+fn tile(o: oxy.native.Build<vida.ui.Msg>, title: str, hint: str, msg: vida.ui.Msg) -> oxy.native.Element<vida.ui.Msg> {
+    let classes = if msg == .Create { "tile create" } else { "tile" }
+    o.button("", .{ ariaLabel: title.clone(), className: classes })
+        .child(o.span(vida.ui.leading(msg)))
+        .child(o.div(.{ className: "copy" }, [o.span(title), o.span(hint).className("hint")]))
+        .child(o.span(vida.ui.TRAILING)).onClick(msg)
+}
+
+fn view(s: vida.ui.State, o: oxy.native.Build<vida.ui.Msg>) -> oxy.native.Element<vida.ui.Msg> {
+    if s.page != .Back {
+        return o.div(.{}, [o.h1(vida.ui.heading(s)), o.button(vida.ui.BACK).onClick(.Back)])
+    }
+    o.div(.{}, [
+        o.p(vida.ui.BRAND).className("brand"),
+        o.h1(vida.ui.TAGLINE),
+        o.p(vida.ui.INTRO).className("hint"),
+        tile(o, vida.ui.CREATE, vida.ui.CREATE_HINT, .Create),
+        tile(o, vida.ui.RESTORE, vida.ui.RESTORE_HINT, .Restore),
+        tile(o, vida.ui.LINK, vida.ui.LINK_HINT, .Link),
+        o.button(vida.ui.NEXT).className("next").onClick(.Continue),
+        o.button(vida.ui.LANGUAGE).className("language").onClick(.Language),
+    ])
+}
+
+pub fn main() fails { oxy.Error } {
+    provide { oxy.native.Host } { oxy.native.run(WINDOW, vida.ui.State {}, vida.ui.update, view, style())? }
+}

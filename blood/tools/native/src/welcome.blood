@@ -1,0 +1,82 @@
+namespace vida.tools.native
+
+// The first supported IR shape. Reject drift instead of binding a label to a different action.
+fn visit_welcome(n: std.json.DocNode, messages: std.json.DocNode, mut labels: Vec<str>, mut routes: Vec<str>) -> bool {
+    let kit = vida.ir.text(n,"kit")
+    if kit == "button" || kit == "list-tile" {
+        let .Some(a) = n.get("action") else { return false }
+        if vida.ir.text(a,"type") != "navigate" { return false }
+        routes.push(vida.ir.text(a,"to"))
+    } else if (kit != "box" && kit != "action-bar" && kit != "icon" && kit != "text") || n.get("action").is_some() { return false }
+    if kit == "text" {
+        let .Some(t) = n.get("text") else { return false }
+        let keys: Vec<str> = ["","onb.onb01.tagline","onb.onb01.intro","onb.onb01.create","onb.onb01.create_hint","onb.onb01.restore","onb.onb01.restore_hint","onb.onb01.link","onb.onb01.link_hint","button.continue","onb.onb01.language"]
+        if labels.len() >= keys.len() || vida.ir.text(t,"key") != keys[labels.len()] { return false }
+        let .Some(value) = vida.ir.message(t,messages) else { return false }
+        labels.push(value.clone())
+    }
+    if n.get("children") is .Some(children) {
+        for i in 0..children.len() {
+            let .Some(child) = children.at(i) else { return false }
+            if !visit_welcome(child,messages,mut labels,mut routes) { return false }
+        }
+    }
+    true
+}
+
+fn welcome_source(root: std.json.DocNode) -> str {
+    let .Some(pages) = root.get("screens") else { return "" }
+    let .Some(messages) = root.get("messages") else { return "" }
+    let labels: Vec<str> = []
+    let routes: Vec<str> = []
+    for i in 0..pages.len() {
+        let .Some(p) = pages.at(i) else { return "" }
+        if vida.ir.text(p,"screen") != "ONB-01" { continue }
+        let .Some(n) = p.get("root") else { return "" }
+        if !visit_welcome(n,messages,mut labels,mut routes) { return "" }
+    }
+    if routes != ["ONB-02","RCV-15","DEV-02","ONB-02","SET-03"] || labels.len() != 11 { return "" }
+    let .Some(back) = messages.get("button.back") else { return "" }
+    labels.push(back.as_str() ?? "")
+    for idx in [0u64,1u64,2u64,4u64] {
+        for j in 0..pages.len() {
+            let .Some(p) = pages.at(j) else { return "" }
+            if vida.ir.text(p,"screen") == routes[idx] { labels.push(vida.ir.text(p,"title")) }
+        }
+    }
+    let names: Vec<str> = ["BRAND","TAGLINE","INTRO","CREATE","CREATE_HINT","RESTORE","RESTORE_HINT","LINK","LINK_HINT","NEXT","LANGUAGE","BACK","CREATE_TITLE","RESTORE_TITLE","LINK_TITLE","LANGUAGE_TITLE"]
+    if labels.len() != names.len() { return "" }
+    let code = std.text.Builder.new()
+    code.push_str("namespace vida.ui\n")
+    for i in 0..names.len() {
+        let label = labels[i]
+        if label.is_empty() || label.contains("$") { return "" }
+        code.push_str("pub const ${names[i]}: str = ${std.json.encode(label)}\n")
+    }
+    code.finish()
+}
+
+fn palette_source(root: std.json.DocNode) -> str {
+    let .Some(tokens) = root.get("tokens") else { return "" }
+    let .Some(all) = root.get("palettes") else { return "" }
+    let .Some(palette) = all.get(vida.ir.text(root,"default")) else { return "" }
+    let .Some(colors) = palette.get("light") else { return "" }
+    let names: Vec<str> = ["background","foreground","primary","accent","primaryForeground","mutedForeground","card"]
+    let ids: Vec<str> = ["BG","FG","PRIMARY","ACCENT","ON_PRIMARY","MUTED","CARD"]
+    let code = std.text.Builder.new()
+    for i in 0..names.len() {
+        let hex = ""
+        for j in 0..tokens.len() {
+            let .Some(token) = tokens.at(j) else { return "" }
+            if (token.as_str() ?? "") != names[i] { continue }
+            let .Some(value) = colors.at(j) else { return "" }
+            hex = std.text.strip_prefix(value.as_str() ?? "", "#") ?? ""
+        }
+        if hex.len() != 6 { return "" }
+        for c in std.bytes.of_str(hex) {
+            if !(c >= 48 && c <= 57 || c >= 97 && c <= 102 || c >= 65 && c <= 70) { return "" }
+        }
+        code.push_str("pub const ${ids[i]}: u32 = 0x$hex\npub const ${ids[i]}_CSS: str = \"#$hex\"\n")
+    }
+    code.finish()
+}

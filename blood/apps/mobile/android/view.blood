@@ -1,0 +1,54 @@
+namespace vida.android
+
+fn caption(mut v: ui.View<vida.ui.Msg>, key: str, text: str, size: f32) {
+    let rgb = if key == "heading" { vida.ui.FG } else if key == "brand" { vida.ui.PRIMARY } else { vida.ui.MUTED }
+    let style = v.style(ui.Style { color: .Some(ui.Color.from_rgb(rgb, 1.0)), font: ui.Font.sized(size, ui.FACE_SEMIBOLD) })
+    v.text_box(key, text, .Fill, .Hug, style)
+}
+
+fn button(mut v: ui.View<vida.ui.Msg>, key: str, title: str, msg: vida.ui.Msg) {
+    let bg = if msg == .Continue { vida.ui.PRIMARY } else if msg == .Language { vida.ui.BG } else { vida.ui.ACCENT }
+    let fg = if msg == .Continue { vida.ui.ON_PRIMARY } else if msg == .Language { vida.ui.PRIMARY } else { vida.ui.FG }
+    let style = v.style(ui.Style {
+        color: .Some(ui.Color.from_rgb(fg, 1.0)), bg: .Some(ui.Color.from_rgb(bg, 1.0)),
+        radius: if msg == .Continue { 24.0 } else { 16.0 }, font: ui.Font.sized(15.0, ui.FACE_SEMIBOLD)
+    })
+    v.button_box(key, title, .Fill, .Fixed { pt: 48.0 }, style, msg)
+}
+
+fn tile(mut v: ui.View<vida.ui.Msg>, key: str, title: str, hint: str, msg: vida.ui.Msg) {
+    let bg = if msg == .Create { vida.ui.ACCENT } else { vida.ui.CARD }
+    v.stack(key, ui.Box { w: .Fill, h: .Fixed { pt: 84.0 } }) { mut v =>
+        let fill = v.style(ui.Style { bg: .Some(ui.Color.from_rgb(bg, 1.0)), radius: 16.0 })
+        v.button_box("action", "", .Fill, .Fill, fill, msg)
+        v.describe_label("$title. $hint")
+        let pad = v.style(ui.Style { pad: ui.Insets.all(12.0) })
+        v.row("face", ui.Box { w: .Fill, h: .Fill, style: pad, gap: 10.0, align: .Center }) { mut v =>
+            v.decorative()
+            v.text("lead", vida.ui.leading(msg), ui.StyleId.none())
+            v.col("copy", ui.Box { w: .Fill, gap: 2.0 }) { mut v =>
+                caption(mut v, "heading", title, 15.0)
+                caption(mut v, "hint", hint, 13.0)
+            }
+            v.text("arrow", vida.ui.TRAILING, ui.StyleId.none())
+        }
+    }
+}
+
+fn draw(s: vida.ui.State, mut v: ui.View<vida.ui.Msg>) {
+    let style = v.style(ui.Style { bg: .Some(ui.Color.from_rgb(vida.ui.BG, 1.0)), pad: ui.Insets.all(16.0) })
+    v.scroll("welcome", ui.Box { w: .Fill, h: .Fill, gap: 12.0, style }) { mut v =>
+        caption(mut v, "brand", vida.ui.BRAND, 13.0)
+        caption(mut v, "heading", vida.ui.heading(s), 26.0)
+        if s.page == .Back {
+            caption(mut v, "intro", vida.ui.INTRO, 14.0)
+            tile(mut v, "create", vida.ui.CREATE, vida.ui.CREATE_HINT, .Create)
+            tile(mut v, "restore", vida.ui.RESTORE, vida.ui.RESTORE_HINT, .Restore)
+            tile(mut v, "link", vida.ui.LINK, vida.ui.LINK_HINT, .Link)
+            button(mut v, "next", vida.ui.NEXT, .Continue)
+            button(mut v, "language", vida.ui.LANGUAGE, .Language)
+        } else {
+            button(mut v, "back", vida.ui.BACK, .Back)
+        }
+    }
+}

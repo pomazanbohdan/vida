@@ -1,5 +1,15 @@
 # Реєстр компонентів: назва в .fig → компонент blood/ui/kit. Єдине джерело для генератора.
 # Невідома назва в макеті зупиняє `vd ir`. ready: false — компонент ще не оформлений у .fig.
+# Шляхи від blood/. Позначаємо тільки реалізовані нативні екрани й компоненти.
+native:
+  windows:
+    pages: [ONB-01]
+    file: apps/desktop/windows/main.blood
+    symbols: {box: "o.div(", text: "o.p(", icon: "vida.ui.leading(", list-tile: "fn tile(", button: "o.button(", action-bar: "vida.ui.NEXT"}
+  android:
+    pages: [ONB-01]
+    file: apps/mobile/android/view.blood
+    symbols: {box: "v.col(", text: "v.text_box(", icon: "vida.ui.leading(", list-tile: "fn tile(", button: "fn button(", action-bar: "vida.ui.NEXT"}
 fig:
   Header: {kit: header}
   "Sheet title": {kit: sheet-title, ref: shadcn_ui ShadSheet}

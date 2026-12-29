@@ -1,15 +1,22 @@
 *{box-sizing:border-box}
-body{margin:0;background:#edf2f6;color:#162235;font:15px system-ui}
-main{max-width:430px;min-height:100vh;margin:auto;background:white}
+@font-face{font-family:Geist;src:url(geist-latin-wght-normal.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Geist;src:url(geist-cyrillic-wght-normal.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0400-045F,U+0490-0491}
+body{margin:0;background:var(--muted);color:var(--foreground);font:15px Geist,system-ui}
+main{max-width:430px;margin:auto;background:var(--background)}
+#view>main>div{min-height:100dvh}
+div[data-row]>div{flex-grow:var(--fill-x)}
+div:not([data-row])>div{flex-grow:var(--fill-y)}
+div{--fill-x:0;--fill-y:0}
+span svg{display:block;width:22px;height:22px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+[data-kit=list-tile]>div:first-of-type:has(svg){width:40px;height:40px;flex-shrink:0}
 div{display:flex;position:relative;min-width:0;overflow-wrap:anywhere}
 div>a{position:absolute;inset:0;z-index:1;border-radius:12px}
 :is(a,button):focus-visible{outline:3px solid #175495;outline-offset:-3px;box-shadow:inset 0 0 0 5px white;z-index:2}
 div>a:hover{background:#186cb914}
 main>a{display:block;padding:12px;color:#175495}
 span{min-width:20px;text-align:center}
-[data-kit=header]{background:#eef5fa}
-[data-kit=button]{background:#225697;color:white;border-radius:14px;min-height:44px}
-[data-kit=list-tile]{border-bottom:1px solid #e6edf3;min-height:44px}
+[data-kit=button],[data-kit=list-tile]{min-height:44px}
+[data-kit=button]{color:var(--primary)}
 [data-kit=text]{white-space:pre-wrap}
 dialog{position:fixed;inset:auto 0 0;margin:0 auto;padding:0;border:none;border-radius:24px 24px 0 0;width:min(100%,430px)}
 dialog::backdrop{background:#14203370}

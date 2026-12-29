@@ -1,0 +1,13 @@
+namespace vida.desktop
+
+test "native welcome routes" {
+    provide { oxy.native.Host } {
+        oxy.native.check(WINDOW, vida.ui.State {}, vida.ui.update, view, [
+            .See(vida.ui.TAGLINE), .Click(vida.ui.CREATE), .See(vida.ui.CREATE_TITLE), .Click(vida.ui.BACK),
+            .Click(vida.ui.RESTORE), .See(vida.ui.RESTORE_TITLE), .Click(vida.ui.BACK),
+            .Click(vida.ui.LINK), .See(vida.ui.LINK_TITLE), .Click(vida.ui.BACK),
+            .Click(vida.ui.NEXT), .See(vida.ui.CREATE_TITLE), .Click(vida.ui.BACK),
+            .Click(vida.ui.LANGUAGE), .See(vida.ui.LANGUAGE_TITLE), .Click(vida.ui.BACK), .See(vida.ui.TAGLINE)
+        ], style())?
+    }
+}

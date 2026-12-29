@@ -1,0 +1,68 @@
+// Adapted from Werner1201/Sample c410310, MIT. See LICENSE-Sample.
+namespace vida.android
+
+priv struct Session {
+    surface: ui.android.Surface<vida.ui.Msg>
+    state: vida.ui.State
+}
+
+priv fn on(mut state: vida.ui.State, move msg: vida.ui.Msg, move cmds: ui.Cmds<vida.ui.Msg>) -> ui.Cmds<vida.ui.Msg> {
+    vida.ui.update(mut state, move msg)
+    move cmds
+}
+
+@export("blood_android_open")
+pub fn open_surface(snapshot: [u8]) -> u64 {
+    let initial = vida.ui.State {}
+    if snapshot.len() == 1 {
+        initial.page = match snapshot[0] { 1 => .Create, 2 => .Restore, 3 => .Link, 4 => .Language, _ => .Back }
+    }
+    let session = Session {
+        surface: ui.android.Surface.new<vida.ui.Msg>(128u64, .Light),
+        state: initial
+    }
+    match std.hot.try_box_new(move session) {
+        .Ok(handle) => handle
+        .Err(_) => 0u64
+    }
+}
+
+@export("blood_android_close")
+pub fn close_surface(handle: u64) -> bool {
+    std.hot.try_box_drop<Session>(handle)
+}
+
+@export("blood_android_event")
+pub fn event(handle: u64, kind: u32, mods: u32, a: i32, b: i32, now: u64, reduce_motion: bool, text: [u8]) -> u32 {
+    let _ = reduce_motion
+    let _ = text
+    let session = match std.hot.try_box_take<Session>(handle) {
+        .Some(value) => move value
+        .None => { return 0u32 }
+    }
+    let before = session.state
+    let ev = ui.engine.HostEvent { kind, mods, a, b, t_ns: now }
+    let back = kind == 7 && a == 27 && before.page != .Back
+    if back { session.state.page = .Back }
+    ui.android.route_with(mut session.surface.inner.window, mut session.state, ev, draw, on)
+    provide { ui.WindowHost } {
+        session.surface.frame_with(session.state, handle, draw)
+    }
+    let flags = session.surface.requests(0u32, before != session.state)
+    std.hot.box_put(handle, move session)
+    if back { flags | ui.android.REQ_HANDLED } else { flags }
+}
+
+@export("blood_android_snapshot")
+pub fn snapshot_surface(handle: u64, mut out: [u8]) -> u64 {
+    let session = match std.hot.try_box_take<Session>(handle) {
+        .Some(value) => move value
+        .None => { return 0u64 }
+    }
+    let size = if out.len() > 0 {
+        out[0] = match session.state.page { .Create => 1, .Continue => 1, .Restore => 2, .Link => 3, .Language => 4, .Back => 0 }
+        1u64
+    } else { 0u64 }
+    std.hot.box_put(handle, move session)
+    size
+}
