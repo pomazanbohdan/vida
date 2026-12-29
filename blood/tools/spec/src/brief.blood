@@ -1,0 +1,109 @@
+namespace vida.spec
+
+fn help() -> str {
+    let out = std.text.Builder.new()
+    out.push_str("VIDA · специфікації\n")
+    out.push_str("bun run spec <ID> [ID…]   Коротко про екрани за один прохід. Повтори ігноруються.\n")
+    out.push_str("bun run spec find <текст> Пошук у правилах і шарах без урахування регістру. До 30 назв екранів.\n")
+    out.push_str("bun run spec show <ID>    Функція з кейсами та рішеннями або конкретне правило.\n")
+    out.push_str("bun run spec screen <ID>  Повне дерево, переходи й правила екрана. Підтримує dark-ID.\n")
+    out.push_str("bun run spec ids          Синхронізує spec/screens.yaml і design/tools/lib.js із design/prototypes/index.html. Вилучені ID не перевидає.\n")
+    out.push_str("bun run spec -h, --help   Ця довідка.\n\n")
+    out.push_str("Приклади\n  bun run spec FILE-01 FILE-05\n  bun run spec find \"права доступу\"\n  bun run spec show access\n  bun run spec show REQ-OWN-001\n  bun run spec screen FILE-01\n")
+    out.push_str("Без Bun з каталогу blood виконайте blood run vida.spec.main -- FILE-01\n")
+    out.finish()
+}
+
+fn summary(s: std.json.DocNode) -> str {
+    let .Some(title) = s.get("name") else { return "" }
+    let name = title.as_str() ?? ""
+    let targets = Vec.new<str>()
+    if s.get("links") is .Some(links) {
+        for i in 0..links.len() {
+            let .Some(link) = links.at(i) else { continue }
+            let parts = std.text.split_once(link.as_str() ?? "","] ") catch { std.NotFound { .. } => continue, }
+            if vida.ir.valid_id(parts.after) && !targets.contains(parts.after) {
+                targets.push(parts.after.clone())
+            }
+        }
+    }
+    if targets.is_empty() { return name }
+    let names = std.text.join(targets," ")
+    "$name → $names"
+}
+
+fn brief(args: Vec<str>, features: Vec<Feature>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let wanted = Vec.new<str>()
+    let seen = Set.new<str>()
+    for arg in args {
+        let id = std.text.upper(arg)
+        if !vida.ir.valid_id(id) {
+            std.sys.Stdio.write_out("Очікується ID екрана, отримано $arg. Довідка — bun run spec --help\n")?
+            return 2
+        }
+        if seen.insert(id.clone()) { wanted.push(move id) }
+    }
+    let found = Map.new<str,str>()
+    let data = std.sys.Fs.read_text("../spec/baseline/screens.jsonl")?
+    for line in std.text.split(std.text.trim(data),"\n") {
+        let doc = std.json.Doc.parse(line)?
+        let .Some(k) = doc.root().get("key") else { continue }
+        let id = k.as_str() ?? ""
+        if seen.contains(id) { found.insert(move id,summary(doc.root())) }
+        if found.len() == wanted.len() { break }
+    }
+    let index = references(features)
+    let code: u8 = 0
+    for id in wanted {
+        if !found.contains(id) {
+            std.sys.Stdio.write_out("$id — немає в еталоні\n")?
+            code = 1
+            continue
+        }
+        let line = found.get(id) ?? ""
+        std.sys.Stdio.write_out("$line\n")?
+        let refs = index.get(id) ?? ""
+        std.sys.Stdio.write_out(refs)?
+    }
+    code
+}
+
+test "compact screen keeps only distinct direct routes" {
+    let s = std.json.Doc.parse("{\"name\":\"ABC-01 Проєкти\",\"links\":[\"row [1] ABC-02\",\"nav [2] ABC-02\",\"icon [3] back\",\"row [1] toast:ok\"]}")?
+    assert summary(s.root()) == "ABC-01 Проєкти → ABC-02"
+}
+fn add_refs(doc: yaml.Doc, seq: yaml.NodeId, key: str, mut refs: Map<str,str>) {
+    for id in list(doc,seq) {
+        let prev = refs.get(id) ?? ""
+        if key.is_empty() { refs.insert(id.clone(),move prev) }
+        else if prev.is_empty() { refs.insert(id.clone()," · $key") }
+        else { refs.insert(id.clone(),"$prev $key") }
+    }
+}
+
+fn references(features: Vec<Feature>) -> Map<str,str> {
+    let out = Map.new<str,str>()
+    for f in features {
+        let .Some(root) = f.doc.root_id() else { continue }
+        let refs = Map.new<str,str>()
+        if f.doc.get(root,"screens") is .Some(map) {
+            for i in 0..(f.doc.child_count(map)/2) {
+                if f.doc.at(map,i*2+1) is .Some(seq) { add_refs(f.doc,seq,"",mut refs) }
+            }
+        }
+        if f.doc.get(root,"rules") is .Some(rules) {
+            for i in 0..f.doc.child_count(rules) {
+                let .Some(rule) = f.doc.at(rules,i) else { continue }
+                if f.doc.get(rule,"screens") is .Some(seq) {
+                    add_refs(f.doc,seq,field(f.doc,rule,"id"),mut refs)
+                }
+            }
+        }
+        for id in refs.keys() {
+            let prev = out.get(id) ?? ""
+            let suffix = refs.get(id) ?? ""
+            out.insert(id.clone(),"$prev  ${f.id}$suffix\n")
+        }
+    }
+    move out
+}

@@ -2,6 +2,10 @@ namespace vida.web
 
 pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
     let args = std.os.args()
+    if args.contains("--help") || args.contains("-h") {
+        std.sys.Stdio.write_out("vida-web [IR] [КАТАЛОГ] [WASM]\nГенерує demo.html, індекс і статичні сторінки. Запускайте з blood/.\nТипово читає ../build/ui/vida-v1.json та ../build/vida-runtime.wasm, пише у ../build/web.\nПовторний запуск перезаписує згенеровані сторінки.\n")?
+        return 0
+    }
     let path = args.get(0) ?? "../build/ui/vida-v1.json"
     let out = args.get(1) ?? "../build/web"
     let doc = std.json.Doc.parse(std.sys.Fs.read_text(path)?)?

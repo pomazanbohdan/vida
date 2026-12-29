@@ -4,7 +4,7 @@
   "type": "module",
   "packageManager": "bun@1.5.0",
   "scripts": {
-    "spec": "bun tools/spec.ts",
+    "spec": "cd blood && blood run vida.spec.main --",
     "baseline": "bun tools/baseline.ts",
     "verify": "bun tools/verify.ts",
     "design": "bun tools/design.ts",

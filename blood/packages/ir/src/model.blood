@@ -65,7 +65,7 @@ fn collect(arr: std.json.DocNode, mut values: Set<str>) -> bool {
     true
 }
 
-fn valid_id(id: str) -> bool {
+pub fn valid_id(id: str) -> bool {
     let dash: u64 = 0
     for i in 0..id.len() {
         let b = id.byte(i)

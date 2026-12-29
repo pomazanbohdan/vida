@@ -9,4 +9,4 @@
 - Демо: `bun run app:generate` після зміни `.fig` чи `spec/nav.yaml`, далі `bun run app:test`.
 - Крок закрито, коли пройшли `bun run verify` і незалежний сліпий агент; звіт — у `spec/verify/`.
 - Гейти коміту й пушу: `git config core.hooksPath .githooks`; не обходити (`--no-verify`) без дозволу власника ([опис](docs/00-governance/precommit-gates.md)).
-- Пошук по специфікаціях: `bun run spec find|show|screen|ids`.
+- Для короткого контексту екранів виконуй `bun run spec FILE-01 FILE-05` одним запуском. Повні команди Blood та опис змін реєстру — `bun run spec --help`.

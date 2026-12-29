@@ -38,8 +38,18 @@ fn browser_check(browser: str, dir: str, id: str) -> bool needs { std.sys.Fs, st
 
 pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env, std.sys.Process } fails { std.sys.IoError, std.Malformed, std.json.Bad, std.sys.Nonzero } {
     let args = std.os.args()
-    let path = args.get(0) ?? "../build/ui/vida-v1.json"
-    let dir = args.get(1) ?? "../build/web"
+    if args.contains("--help") || args.contains("-h") {
+        std.sys.Stdio.write_out("vida-web-test [IR] [КАТАЛОГ] [--static]\nЗвіряє сторінки та переходи з IR. Chromium перевіряє шаблони й історію FILE, CON і SPC.\nVIDA_CHROME задає шлях до браузера. --static пропускає браузер.\nТипово читає ../build/ui/vida-v1.json та ../build/web з каталогу blood/.\n")?
+        return 0
+    }
+    let flags = args.contains("--static")
+    let paths = Vec.new<str>()
+    for arg in args {
+        if arg != "--static" { paths.push(arg.clone()) }
+    }
+    if paths.len() > 2 { return 2 }
+    let path = paths.get(0) ?? "../build/ui/vida-v1.json"
+    let dir = paths.get(1) ?? "../build/web"
     let doc = std.json.Doc.parse(std.sys.Fs.read_text(path)?)?
     let issue = vida.ir.validate(doc.root())
     if !issue.is_empty() {
@@ -63,7 +73,7 @@ pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env, std.sys.Proc
         count += page_count
     }
     std.sys.Stdio.write_out("Static: ${screens.len()} screens, $count links\n")?
-    if (args.get(2) ?? "") == "--static" { return 0 }
+    if flags { return 0 }
     if std.sys.Env.var_non_empty("VIDA_CHROME") is .Some(browser) {
         if !navigation(browser,dir,screens.len(),count)? { return 1 }
         for id in ["FILE-01","FILE-03","FILE-05","FILE-10","FILE-19"] {

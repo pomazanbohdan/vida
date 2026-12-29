@@ -1,0 +1,124 @@
+namespace vida.spec
+
+fn field(doc: yaml.Doc, node: yaml.NodeId, key: str) -> str {
+    let .Some(id) = doc.get(node,key) else { return "" }
+    doc.as_str(id) ?? ""
+}
+
+fn list(doc: yaml.Doc, node: yaml.NodeId) -> Vec<str> {
+    let items = Vec.new<str>()
+    for i in 0..doc.child_count(node) {
+        if doc.at(node,i) is .Some(item) { items.push(doc.as_str(item) ?? "") }
+    }
+    items
+}
+
+fn joined(doc: yaml.Doc, root: yaml.NodeId, key: str, sep: str) -> str {
+    let .Some(id) = doc.get(root,key) else { return "—" }
+    std.text.join(list(doc,id),sep)
+}
+
+fn groups(doc: yaml.Doc, root: yaml.NodeId, target: str, mut linked: bool) -> str {
+    let parts = Vec.new<str>()
+    if doc.get(root,"screens") is .Some(map) {
+        for i in 0..(doc.child_count(map) / 2) {
+            let .Some(k) = doc.at(map,i*2) else { continue }
+            let .Some(v) = doc.at(map,i*2 + 1) else { continue }
+            let ids = list(doc,v)
+            if ids.contains(target) { linked = true }
+            let key = std.json.encode(doc.as_str(k) ?? "")
+            let value = std.json.encode(ids)
+            parts.push("$key:$value")
+        }
+    }
+    let body = std.text.join(parts,",")
+    "{$body}"
+}
+
+fn feature(doc: yaml.Doc, file: str, mode: str, q: str) -> str {
+    let .Some(root) = doc.root_id() else { return "" }
+    let id = field(doc,root,"id")
+    let title = field(doc,root,"title")
+    let status = field(doc,root,"status")
+    let linked = false
+    let screens = if mode == "find" { "" } else { groups(doc,root,q,mut linked) }
+    let header = "\n$id — $title [$status] $file\n"
+    let all = std.text.Builder.new()
+    let hits = std.text.Builder.new()
+    let .Some(rules) = doc.get(root,"rules") else { return "" }
+    for i in 0..doc.child_count(rules) {
+        let .Some(rule) = doc.at(rules,i) else { continue }
+        let key = field(doc,rule,"id")
+
+        let suffix = ""
+        let relevant = true
+        if doc.get(rule,"screens") is .Some(refs) {
+            let ids = list(doc,refs)
+            relevant = ids.contains(q)
+            if relevant { linked = true }
+            let names = std.text.join(ids,", ")
+            suffix = "  ← $names"
+        }
+        let text = field(doc,rule,"text")
+        let line = "  $key: $text$suffix\n"
+        all.push_str(line)
+        if (mode == "show" && key == q) || (mode == "screen" && relevant) || (mode == "find" && std.text.lower("$key $text").contains(q)) {
+            hits.push_str(line)
+        }
+    }
+    let selected = hits.finish()
+    if mode == "screen" {
+        if linked { return "$header$selected" }
+        return ""
+    }
+    if mode == "show" && id == q {
+        let cases = joined(doc,root,"cases",", ")
+        let decisions = joined(doc,root,"decisions",", ")
+        let issues = joined(doc,root,"open","; ")
+        let lines = all.finish()
+        return "$header$lines  екрани: $screens \n  кейси: $cases \n  рішення: $decisions \n  відкрите: $issues\n"
+    }
+    if !selected.is_empty() { return "$header$selected" }
+    if mode == "find" && std.text.lower("$id $title").contains(q) {
+        let lines = all.finish()
+        return "$header$lines"
+    }
+    ""
+}
+
+struct Feature { id: str, file: str, doc: yaml.Doc }
+
+pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, yaml.Error, std.json.Bad } {
+    let args = std.os.args()
+    let mode = args.get(0) ?? ""
+    let arg = args.get(1) ?? ""
+    if args.is_empty() || args.contains("--help") || args.contains("-h") {
+        std.sys.Stdio.write_out(help())?
+        return 0
+    }
+    let full = mode == "find" || mode == "screen" || mode == "show"
+    if (mode == "ids" && args.len() != 1) || (full && (args.len() != 2 || arg.is_empty())) {
+        std.sys.Stdio.write_out("Перевірте аргументи — bun run spec --help\n")?
+        return 2
+    }
+    if mode == "ids" { return sync_ids()? }
+    let q = if mode == "screen" { std.text.upper(arg) } else if mode == "find" { std.text.lower(arg) } else { arg.clone() }
+    let features = Vec.new<Feature>()
+    for e in std.sys.Fs.list("../spec/features")? {
+        if !e.name.ends_with(".yaml") { continue }
+        let file = "spec/features/${e.name}"
+        let doc = yaml.parse(std.sys.Fs.read_text("../$file")?)?
+        let .Some(root) = doc.root_id() else { return 1 }
+        let id = field(doc,root,"id")
+        if id.is_empty() || doc.get(root,"rules").is_none() { return 1 }
+        features.push(Feature { id: move id, file: move file, doc: move doc })
+    }
+    features.sort_by_key(|f| f.id.clone())
+    if !full { return brief(args,features)? }
+    if mode == "screen" { shots(mode,arg,q)? }
+    for f in features {
+        std.sys.Stdio.write_out(feature(f.doc,f.file,mode,q))?
+    }
+    if mode == "find" { shots(mode,arg,q)? }
+    0
+}

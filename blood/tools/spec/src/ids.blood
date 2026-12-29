@@ -1,0 +1,98 @@
+namespace vida.spec
+
+fn record(id: str, mut issued: Map<str,u64>) -> bool {
+    if !vida.ir.valid_id(id) { return false }
+    let parts = std.text.split_once(id,"-") catch { std.NotFound { .. } => return false, }
+    let n = std.num.parse_u64(parts.after) ?? 0
+    if n == 0 || (n < 100 && parts.after.len() == 3) { return false }
+    if (issued.get(parts.before) ?? 0) < n { issued.insert(parts.before.clone(),n) }
+    true
+}
+
+fn load_registry(doc: yaml.Doc, mut issued: Map<str,u64>, mut retired: Vec<str>) -> bool {
+    let .Some(root) = doc.root_id() else { return false }
+    let .Some(prefixes) = doc.get(root,"issued") else { return false }
+    let .Some(gone) = doc.get(root,"retired") else { return false }
+    if !(doc.kind(prefixes) is .Map) || !(doc.kind(gone) is .Seq) { return false }
+    for i in 0..(doc.child_count(prefixes)/2) {
+        let .Some(k) = doc.at(prefixes,i*2) else { return false }
+        let .Some(v) = doc.at(prefixes,i*2+1) else { return false }
+        let .Some(prefix) = doc.as_str(k) else { return false }
+        let .Some(n) = doc.as_u64(v) else { return false }
+        if n > 999 || !vida.ir.valid_id("$prefix-01") || issued.contains(prefix) { return false }
+        issued.insert(move prefix,n)
+    }
+    for id in list(doc,gone) {
+        if !vida.ir.valid_id(id) || retired.contains(id) { return false }
+        retired.push(id.clone())
+    }
+    true
+}
+
+fn update(screens: std.json.DocNode, mut issued: Map<str,u64>, mut retired: Vec<str>) -> Option<str> {
+    if !screens.is_object() || screens.len() == 0 { return .None }
+    let present = Set.new<str>()
+    let fields = screens.fields()
+    while fields.next(screens) is .Some(entry) {
+        let id = entry.key_str()
+        if !record(id,mut issued) || present.contains(id) { return .None }
+        let _ = present.insert(move id)
+    }
+    let prefixes = issued.keys()
+    prefixes.sort()
+    let entries = Vec.new<str>()
+    for prefix in prefixes {
+        let n = issued.get(prefix) ?? 0
+        entries.push("\"$prefix\":$n")
+        for i in 1..(n+1) {
+            let id = if i < 10 { "$prefix-0$i" } else { "$prefix-$i" }
+            if !present.contains(id) && !retired.contains(id) { retired.push(move id) }
+        }
+    }
+    retired.sort()
+    let body = std.text.join(entries,",")
+    .Some("{$body}")
+}
+
+fn sync_ids() -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, yaml.Error, std.json.Bad } {
+    let registry = "../spec/screens.yaml"
+    let library = "../design/tools/lib.js"
+    let issued = Map.new<str,u64>()
+    let retired = Vec.new<str>()
+    let exists = std.sys.Fs.exists(registry)?
+    let previous = if exists { std.sys.Fs.read_text(registry)? } else { "" }
+    if exists {
+        let doc = yaml.parse(previous)?
+        if !load_registry(doc,mut issued,mut retired) {
+            std.sys.Stdio.write_out("Некоректний реєстр екранів\n")?
+            return 1
+        }
+    }
+    let html = std.sys.Fs.read_text("../design/prototypes/index.html")?
+    let block = std.text.split_once(html,"const SCREENS=") catch { std.NotFound { .. } => return 1, }
+    let json = std.text.split_once(block.after,"};\n") catch { std.NotFound { .. } => return 1, }
+    let screens = std.json.Doc.parse("${json.before}}")?
+    let .Some(data) = update(screens.root(),mut issued,mut retired) else {
+        std.sys.Stdio.write_out("Некоректні ID прототипу\n")?
+        return 1
+    }
+    let source = std.sys.Fs.read_text(library)?
+    let lines = Vec.new<str>()
+    let matches: u64 = 0
+    for line in std.text.split(source,"\n") {
+        if line.starts_with("const ISSUED=") {
+            matches += 1
+            lines.push("const ISSUED=$data // пише `bun run spec ids`")
+        } else { lines.push(line.clone()) }
+    }
+    if matches != 1 {
+        std.sys.Stdio.write_out("Очікується один рядок ISSUED у design/tools/lib.js\n")?
+        return 1
+    }
+    let text = "# Видані ID екранів. Пише `bun run spec ids`; номер не використовується вдруге.\nissued: $data\nretired: ${std.json.encode(retired)}\n"
+    let lib = std.text.join(lines,"\n")
+    if previous != text { std.sys.Fs.write_atomic(registry,std.bytes.of_str(text))? }
+    if source != lib { std.sys.Fs.write_atomic(library,std.bytes.of_str(lib))? }
+    std.sys.Stdio.write_out("префіксів ${issued.len()} вилучених ${retired.len()}\n")?
+    0
+}
