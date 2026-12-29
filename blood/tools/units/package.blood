@@ -1,0 +1,1 @@
+Package { name: "vida.units", entry: "vida.units.main", deps: [Dep { name: "yaml", source: .Blood }, Dep { name: "regex", source: .Blood }] }

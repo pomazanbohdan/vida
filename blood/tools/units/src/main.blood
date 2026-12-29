@@ -1,0 +1,37 @@
+namespace vida.units
+
+pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
+    let args = std.os.args()
+    if args.is_empty() || args.contains("--help") || args.contains("-h") {
+        std.sys.Stdio.write_out("bun run units <файл> [розділ]  Розбиває Markdown на одиниці з ID. Для розділу вкажіть заголовок із #.\n--all    Усі одиниці spec/ledger у форматі JSON Lines.\n--check  Звіряє долі й цілі. Очікує JSON з масивами rules, cases, screens на stdin. Повертає JSON помилок, код 1 за наявності проблем.\n")?
+        return 0
+    }
+    let p = patterns()?
+    let file = args.get(0) ?? ""
+    if file == "--check" || file == "--all" {
+        if args.len() != 1 { return 2 }
+        let dump = file == "--all"
+        let raw = if dump { "{\"rules\":[],\"cases\":[],\"screens\":[]}" } else { std.sys.Stdio.read_all_bytes(16777216)?.to_str()? }
+        let doc = std.json.Doc.parse(raw)?
+        let .Some(rules) = read_set(doc.root(),"rules") else { return 2 }
+        let .Some(cases) = read_set(doc.root(),"cases") else { return 2 }
+        let .Some(screens) = read_set(doc.root(),"screens") else { return 2 }
+        let ids = Targets { rules: move rules, cases: move cases, screens: move screens }
+        return audit(p,ids,dump)?
+    }
+    if args.len() > 2 || file.starts_with("-") { return 2 }
+    let section = args.get(1) ?? ""
+    let source = std.sys.Fs.read_text("../$file") catch {
+        std.sys.IoError { .. } => {
+            std.sys.Stdio.write_out("Не вдалося прочитати $file\n")?
+            return 1
+        },
+        _ => ?,
+    }
+    let .Some(lines) = extract(source,section,p)? else {
+        std.sys.Stdio.write_out("немає розділу «$section» у $file\n")?
+        return 1
+    }
+    for text in lines { report(file,text,unit_id(file,text))? }
+    0
+}

@@ -1,0 +1,100 @@
+namespace vida.units
+
+struct Patterns {
+    heading: regex.Matcher,
+    identifier: regex.Matcher,
+    separator: regex.Matcher,
+    item: regex.Matcher,
+    sentence: regex.Matcher,
+}
+
+fn matcher(pattern: str) -> regex.Matcher fails { regex.Refused } {
+    regex.Matcher.compile(pattern,regex.CompileOptions {})?
+}
+
+fn patterns() -> Patterns fails { regex.Refused } {
+    Patterns {
+        heading: matcher("^#{1,6} ")?,
+        identifier: matcher("(^|[^a-zA-Z0-9_])[A-Z]+(-[A-Z]+)*-?[0-9]+([^a-zA-Z0-9_]|$)")?,
+        separator: matcher("^\\|[\\s:|-]+\\|$")?,
+        item: matcher("^([-*]|[0-9]+\\.)\\s|^\\|")?,
+        sentence: matcher("[.!?]\\s+[A-ZА-ЯІЇЄҐ`\\[*]")?,
+    }
+}
+
+fn unit_id(file: str, text: str) -> str {
+    let hash = std.crypto.sha1(std.bytes.of_str("$file\n$text"))
+    std.enc.hex_str(hash[0..5])
+}
+
+fn paragraph(input: str, p: Patterns, mut result: Vec<str>) fails { std.Malformed } {
+    let line = if input.starts_with(">") { std.text.trim_start(std.text.strip_prefix(input,">") ?? "") } else { input.clone() }
+    let buf = std.bytes.Bytes.new()
+    buf.push_str(line)
+    let start: u64 = 0
+    let spans = regex.find_all(p.sentence,line)
+    for i in 0..spans.len() {
+        let span = spans.get(i)
+        result.push(buf.to_str_range(start,span.lo+1)?)
+        start = span.hi - 1
+        while start > 0 && !line.is_char_boundary(start) { start -= 1 }
+    }
+    result.push(buf.to_str_range(start,line.len())?)
+}
+
+fn extract(markdown: str, section: str, p: Patterns) -> Option<Vec<str>> fails { std.Malformed } {
+    let body = std.text.replace(markdown,"\r","")
+    if body.starts_with("---\n") {
+        let rest = std.text.strip_prefix(body,"---\n") ?? ""
+        if rest.contains("\n---\n") {
+            let parts = std.text.splitn(rest,"\n---\n",2)
+            body = parts.get(1) ?? ""
+        }
+    }
+    let rows = std.text.split(body,"\n")
+    let result = Vec.new<str>()
+    let code = false
+    let level: u64 = 0
+    let found = section.is_empty()
+    for i in 0..rows.len() {
+        let line = std.text.trim(rows.get(i) ?? "")
+        if line.starts_with("```") { code = !code; continue }
+        if line.is_empty() { continue }
+        if !code {
+            if regex.find(p.heading,line) is .Some(h) {
+                if line == section {
+                    found = true
+                    level = h.hi - 1
+                } else if h.hi - 1 <= level { level = 0 }
+                if (section.is_empty() || level > 0) && regex.is_match(p.identifier,line) {
+                    result.push(move line)
+                }
+                continue
+            }
+        }
+        if !section.is_empty() && level == 0 { continue }
+        if line.starts_with("|") {
+            if regex.is_match(p.separator,line) || regex.is_match(p.separator,std.text.trim(rows.get(i+1) ?? "")) { continue }
+        }
+        if code || regex.is_match(p.item,line) { result.push(move line) }
+        else { paragraph(line,p,mut result)? }
+    }
+    if !found { return .None }
+    .Some(move result)
+}
+
+test "stable ledger ID and Unicode sentence boundaries" {
+    let p = patterns()?
+    let units = extract("---\r\nx: y\r\n---\r\n### REQ-ACL-001 — Права за контекстом\n> Перше. Їх два! Так? є продовження.\n- Раз. Два.", "",p)? ?? Vec.new<str>()
+    assert units.len() == 5
+    assert unit_id("docs/02-requirements/access-control-requirements.md",units.get(0) ?? "") == "8240a91e61"
+    assert (units.get(2) ?? "") == "Їх два!"
+}
+
+test "tables, fenced examples and heading depth" {
+    let p = patterns()?
+    let input = "# A\n## Test\n| a | b |\n| --- | :--: |\n| 1 | 2 |\n```md\n## Code. More.\n```\n### Sub\n1. One. Two.\n## End\nStop."
+    let result = extract(input,"## Test",p)? ?? Vec.new<str>()
+    assert std.text.join(result,";") == "| 1 | 2 |;## Code. More.;1. One. Two."
+    assert extract(input,"## Missing",p)?.is_none()
+}

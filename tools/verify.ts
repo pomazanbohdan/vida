@@ -5,8 +5,6 @@ import { capture, inventory, paths } from "./baseline.ts";
 import { navPath, type Nav } from "./build.ts";
 import { sourceHash } from "./generate.ts";
 import { features, registry, screensOf, shots } from "./spec.ts";
-import { existsSync } from "node:fs";
-import { units } from "./units.ts";
 
 const problems: string[] = [];
 const fail = (area: string, text: string) => problems.push(`${area}: ${text}`);
@@ -104,49 +102,24 @@ for (const f of all) {
     if (!cases.has(c)) fail("правила", `${f.id}: немає кейса ${c}`);
 }
 
-const covered = new Set<string>();
-/** Реєстр: кожна одиниця кожного джерела має долю, а посилання долі існують. */
-interface Ledger {
-  sources: { file: string; section?: string }[];
-  entries: Record<string, string>;
+const targets = Buffer.from(JSON.stringify({
+  rules: [...ruleIds.keys()],
+  screens: [...present],
+  cases: [...cases],
+}));
+const ledger = await Bun.$`blood run vida.units.main -- --check < ${targets}`
+  .cwd(join(ROOT, "blood"))
+  .nothrow()
+  .quiet();
+if (ledger.exitCode > 1 || !ledger.stdout.length)
+  fail("реєстр", ledger.stderr.toString() || "vida.units не повернув результат");
+else {
+  const issues: unknown = JSON.parse(ledger.stdout.toString());
+  if (!Array.isArray(issues) || !issues.every((s) => typeof s === "string") ||
+      ledger.exitCode !== (issues.length ? 1 : 0))
+    fail("реєстр", "Некоректний результат vida.units");
+  else for (const issue of issues) fail("реєстр", issue);
 }
-for await (const path of new Bun.Glob("spec/ledger/*.yaml").scan(ROOT)) {
-  const ledger = Bun.YAML.parse(
-    await Bun.file(join(ROOT, path)).text(),
-  ) as Ledger;
-  const seen = new Set<string>();
-  for (const { file } of ledger.sources) covered.add(file);
-  for (const { file, section } of ledger.sources)
-    for (const { u, text } of await units(file, section)) {
-      seen.add(u);
-      if (!ledger.entries[u])
-        fail("реєстр", `${path}: без долі ${u} ${file}: ${text.slice(0, 90)}`);
-    }
-  for (const [u, to] of Object.entries(ledger.entries)) {
-    if (!seen.has(u))
-      fail("реєстр", `${path}: запис ${u} не відповідає жодній одиниці`);
-    for (const target of to.split(/;\s*/)) {
-      const [kind, value = ""] = target.split(/:\s*(.*)/);
-      if (kind === "rule" && !ruleIds.has(value))
-        fail("реєстр", `${u}: немає правила ${value}`);
-      else if (kind === "screen" && !present.has(value))
-        fail("реєстр", `${u}: немає екрана ${value}`);
-      else if (kind === "case" && !cases.has(value))
-        fail("реєстр", `${u}: немає кейса ${value}`);
-      else if (kind === "norm" && !(await Bun.file(join(ROOT, value)).exists()))
-        fail("реєстр", `${u}: немає файла ${value}`);
-      else if (
-        !["rule", "screen", "case", "norm", "oq", "drop"].includes(kind ?? "")
-      )
-        fail("реєстр", `${u}: невідома доля ${target}`);
-    }
-  }
-}
-
-// джерело, яке зникло, мусить бути перенесене реєстром
-for (const file of (await Bun.file(paths.sources).text()).split("\n"))
-  if (file && !existsSync(join(ROOT, file)) && !covered.has(file))
-    fail("джерела", `зник ${file} без реєстру`);
 
 // --fast пропускає порівняння з еталоном; крок без нього не закривається
 if (!process.argv.includes("--fast")) {

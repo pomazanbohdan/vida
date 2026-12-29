@@ -31,7 +31,11 @@ $env:VIDA_CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 
 `bun run repo` перевіряє відстежувані й нові файли Git та друкує один рядок або список пропусків. Параметр `--sources` залишає тільки шляхи norm і migrate. Обидва режими повертають 1 за наявності пропусків. Для автоматизації `--json` повертає sources і missing з кодом 0 після успішного обходу, тож споживач перевіряє missing. Довідка — `bun run repo --help`. Запуск без Bun із каталогу blood — `blood run vida.repo.main`.
 
-Маніфест підтримує точний шлях, піддерево з кінцевим /** та перелік шляхів у фігурних дужках. Непідтримувані шаблони зупиняють перевірку. Для verify, baseline і повного pre-push тепер потрібні Blood у PATH і пакет yaml з package.lock. Команда `blood pkg fetch --frozen` з каталогу blood готує залежності заздалегідь.
+Маніфест підтримує точний шлях, піддерево з кінцевим /** та перелік шляхів у фігурних дужках. Непідтримувані шаблони зупиняють перевірку. Для verify, baseline і повного pre-push тепер потрібні Blood у PATH і пакети yaml та regex з package.lock. Команда `blood pkg fetch --frozen` з каталогу blood готує залежності заздалегідь.
+
+## Одиниці реєстру
+
+`bun run units docs/02-requirements/access-control-requirements.md` друкує JSON Lines з ID і текстами. Другим аргументом можна передати точний заголовок розділу з символами #. Використовуйте шлях від кореня з прямими рисками, бо шлях входить в ID. Режим `--all` експортує всі джерела реєстрів. Під час verify команда `--check` отримує масиви rules, cases і screens через stdin і повертає лише помилки. Опції описано у `bun run units --help`.
 
 ## Межі пакетів
 
@@ -39,6 +43,7 @@ $env:VIDA_CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 
 | Пакет | Відповідальність |
 |---|---|
+| tools/units | Розбір Markdown та перевірка реєстрів джерел за один виклик |
 | tools/repo | Зіставлення шляхів Git з manifest.yaml. verify повторно використовує результат під час capture |
 | tools/spec | Короткий пошук, find, show, screen та ids. YAML зафіксовано у package.lock |
 | packages/ir | Читає структуру версії 1, перевіряє ID, компоненти, тексти, переходи й стани без доступу до файлів |
@@ -50,5 +55,5 @@ $env:VIDA_CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 
 - packages/runtime отримає решту дій, ролі, жести та сценарії з test-app/src. packages/ports і packages/mock ізолюють демонстраційні дані.
 - packages/ui, packages/tokens і packages/l10n відповідають за компоненти, стилі й повідомлення. packages/screens збирає екрани за розділами. apps/web/host зберігає платформну інтеграцію.
-- tools/export переносить figma, generate та ui/ir. tools/states переносить правила, progress, classify і preview-states. До tools/spec додаємо units та access. tools/verify переносить перевірки й гейти. Кожен CLI має тонкий src/main.blood, логіка для повторного використання переходить до packages.
+- tools/export переносить figma, generate та ui/ir. tools/states переносить правила, progress, classify і preview-states. Далі переносимо access. tools/verify переносить перевірки й гейти. Кожен CLI має тонкий src/main.blood, логіка для повторного використання переходить до packages.
 - tests/web отримує сценарії app:test. До перевірки всіх поведінок, станів, офлайн-режиму й історії залишаються обов'язковими чинні тести Bun.
