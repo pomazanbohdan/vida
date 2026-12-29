@@ -35,7 +35,7 @@ fn groups(doc: yaml.Doc, root: yaml.NodeId, target: str, mut linked: bool) -> st
     "{$body}"
 }
 
-fn feature(doc: yaml.Doc, file: str, mode: str, q: str) -> str {
+fn feature(doc: yaml.Doc, file: str, mode: str, q: str, limit: u64, mut shown: u64) -> str {
     let .Some(root) = doc.root_id() else { return "" }
     let id = field(doc,root,"id")
     let title = field(doc,root,"title")
@@ -43,6 +43,8 @@ fn feature(doc: yaml.Doc, file: str, mode: str, q: str) -> str {
     let linked = false
     let screens = if mode == "find" { "" } else { groups(doc,root,q,mut linked) }
     let header = "\n$id — $title [$status] $file\n"
+    let fallback = mode == "find" && std.text.lower("$id $title").contains(q)
+    let buffered: u64 = 0
     let all = std.text.Builder.new()
     let hits = std.text.Builder.new()
     let .Some(rules) = doc.get(root,"rules") else { return "" }
@@ -61,9 +63,14 @@ fn feature(doc: yaml.Doc, file: str, mode: str, q: str) -> str {
         }
         let text = field(doc,rule,"text")
         let line = "  $key: $text$suffix\n"
-        all.push_str(line)
+        if (mode == "show" && id == q) || (fallback && (limit == 0 || shown + buffered < limit)) {
+            all.push_str(line)
+            buffered += 1
+        }
         if (mode == "show" && key == q) || (mode == "screen" && relevant) || (mode == "find" && std.text.lower("$key $text").contains(q)) {
             hits.push_str(line)
+            shown += 1
+            if limit > 0 && shown >= limit { break }
         }
     }
     let selected = hits.finish()
@@ -79,7 +86,8 @@ fn feature(doc: yaml.Doc, file: str, mode: str, q: str) -> str {
         return "$header$lines  екрани: $screens \n  кейси: $cases \n  рішення: $decisions \n  відкрите: $issues\n"
     }
     if !selected.is_empty() { return "$header$selected" }
-    if mode == "find" && std.text.lower("$id $title").contains(q) {
+    if fallback {
+        shown += buffered
         let lines = all.finish()
         return "$header$lines"
     }
@@ -89,13 +97,19 @@ fn feature(doc: yaml.Doc, file: str, mode: str, q: str) -> str {
 struct Feature { id: str, file: str, doc: yaml.Doc }
 
 pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, yaml.Error, std.json.Bad } {
-    let args = std.os.args()
+    let raw = std.os.args()
+    let args = Vec.new<str>()
+    let quiet = false
+    let limit: u64 = 0
+    if !vida.cli.parse(raw,mut args,mut quiet,mut limit) { return 2 }
     let mode = args.get(0) ?? ""
     let arg = args.get(1) ?? ""
-    if args.is_empty() || args.contains("--help") || args.contains("-h") {
+    if raw.is_empty() || args.contains("--help") || args.contains("-h") {
         std.sys.Stdio.write_out(help())?
         return 0
     }
+    if args.is_empty() { return 2 }
+    if quiet || (limit > 0 && mode != "find") { return 2 }
     let full = mode == "find" || mode == "screen" || mode == "show"
     if (mode == "ids" && args.len() != 1) || (full && (args.len() != 2 || arg.is_empty())) {
         std.sys.Stdio.write_out("Перевірте аргументи — bun run spec --help\n")?
@@ -115,10 +129,12 @@ pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio } fails { std
     }
     features.sort_by_key(|f| f.id.clone())
     if !full { return brief(args,features)? }
-    if mode == "screen" { shots(mode,arg,q)? }
+    if mode == "screen" { shots(mode,arg,q,limit)? }
+    let shown: u64 = 0
     for f in features {
-        std.sys.Stdio.write_out(feature(f.doc,f.file,mode,q))?
+        std.sys.Stdio.write_out(feature(f.doc,f.file,mode,q,limit,mut shown))?
+        if limit > 0 && shown >= limit { break }
     }
-    if mode == "find" { shots(mode,arg,q)? }
+    if mode == "find" { shots(mode,arg,q,limit)? }
     0
 }

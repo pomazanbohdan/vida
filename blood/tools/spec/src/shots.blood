@@ -9,7 +9,7 @@ fn rows(s: std.json.DocNode, key: str, sep: str) -> str {
     std.text.join(values,sep)
 }
 
-fn shots(mode: str, arg: str, q: str) needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+fn shots(mode: str, arg: str, q: str, limit: u64) needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
     let data = std.sys.Fs.read_text("../spec/baseline/screens.jsonl")?
     let count: u64 = 0
     let found = Vec.new<str>()
@@ -31,7 +31,7 @@ fn shots(mode: str, arg: str, q: str) needs { std.sys.Fs, std.sys.Stdio } fails 
             let tree = rows(s,"tree"," ")
             if std.text.lower("$name$tree").contains(q) {
                 count += 1
-                if count <= 30 { found.push(move name) }
+                if (limit == 0 && count <= 30) || count <= limit { found.push(move name) }
             }
         }
     }

@@ -37,10 +37,9 @@ fn matches(text: str, terms: Vec<str>) -> bool {
     true
 }
 
-fn search(doc: yaml.Doc, items: yaml.NodeId, terms: Vec<str>, all: bool) needs { std.sys.Stdio } fails { std.sys.IoError } {
+fn search(doc: yaml.Doc, items: yaml.NodeId, terms: Vec<str>, limit: u64, brief: bool) needs { std.sys.Stdio } fails { std.sys.IoError } {
     let found: u64 = 0
     let shown: u64 = 0
-    let limit: u64 = if all { std.u64.MAX } else { 20 }
     // Exact names come first even when descriptions of earlier packages mention them.
     for pass in 0..2 {
         for i in 0..doc.child_count(items) {
@@ -58,6 +57,10 @@ fn search(doc: yaml.Doc, items: yaml.NodeId, terms: Vec<str>, all: bool) needs {
             if shown >= limit { continue }
             shown += 1
             let flag = if field(doc, row, "verified") == "false" { " [unverified]" } else { "" }
+            if brief {
+                std.sys.Stdio.write_out("${std.text.escape_term_hazards(name)}$flag\n")?
+                continue
+            }
             let install = field(doc, row, "install")
             let line = std.text.escape_term_hazards("$name [$category]$flag $desc")
             std.sys.Stdio.write_out("$line\n  ${std.text.escape_term_hazards(repo)}\n")?
@@ -70,7 +73,7 @@ fn search(doc: yaml.Doc, items: yaml.NodeId, terms: Vec<str>, all: bool) needs {
 }
 
 fn usage() needs { std.sys.Stdio } fails { std.sys.IoError } {
-    std.sys.Stdio.write_out("blood-index update\nblood-index search [--all] TERM...\nOffline search shows 20 matches by default. BLOOD_INDEX_DIR overrides the cache directory.\n")?
+    std.sys.Stdio.write_out("blood-index update [-q | --quiet]  Refresh cache, optionally suppress success.\nblood-index search [--all | -n N | --limit N] [--names] TERM...\n--names shows only package names and trust flags. --all removes the result cap.\nOffline search shows 20 matches by default. BLOOD_INDEX_DIR overrides the cache directory.\n")?
 }
 
 fn error(message: str) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
@@ -80,24 +83,41 @@ fn error(message: str) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
 
 pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
     let args = std.os.args()
-    if args.is_empty() || args[0] == "--help" || args[0] == "-h" {
+    if args.is_empty() || args.contains("--help") || args.contains("-h") {
         usage()?
         return 0
     }
     let update = args[0] == "update"
-    let all = args.len() > 1 && args[1] == "--all"
-    let first: u64 = if all { 2 } else { 1 }
+    let quiet = args.contains("-q") || args.contains("--quiet")
+    let brief = args.contains("--names")
     let terms = Vec.new<str>()
-    if args[0] == "search" && args.len() > first {
-        for i in first..args.len() {
-            let term = std.text.lower(std.text.trim(args[i]))
+    let limit: u64 = 0
+    let pending = false
+    for i in 1..args.len() {
+        let arg = args[i]
+        if pending {
+            limit = std.num.parse_u64(arg) ?? 0
+            if limit == 0 {
+                usage()?
+                return 2
+            }
+            pending = false
+        } else if update {
+            if arg != "-q" && arg != "--quiet" { return 2 }
+        } else if arg == "--all" || arg == "-n" || arg == "--limit" {
+            if limit != 0 { return 2 }
+            if arg == "--all" { limit = std.u64.MAX } else { pending = true }
+        } else if arg != "--names" {
+            if arg.starts_with("-") { return 2 }
+            let term = std.text.lower(std.text.trim(arg))
             if !term.is_empty() { terms.push(move term) }
         }
     }
-    if (update && args.len() != 1) || (!update && terms.is_empty()) {
+    if !update && (args[0] != "search" || terms.is_empty() || pending) {
         usage()?
         return 2
     }
+    if limit == 0 { limit = 20 }
     let home = std.sys.Env.var_non_empty("HOME") ?? "."
     let base = std.sys.Env.var_non_empty("LOCALAPPDATA") ?? std.sys.Env.var_non_empty("XDG_CACHE_HOME") ?? "$home/.cache"
     let dir = std.sys.Env.var_non_empty("BLOOD_INDEX_DIR") ?? "$base/awesome-blood"
@@ -116,9 +136,9 @@ pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.St
     if update {
         std.sys.Fs.make_dir_all(dir)?
         std.sys.Fs.write_atomic(path, std.bytes.of_str(data))?
-        std.sys.Stdio.write_out("${doc.child_count(items)} packages: $path\n")?
+        if !quiet { std.sys.Stdio.write_out("${doc.child_count(items)} packages: $path\n")? }
     } else {
-        search(doc, items, terms, all) catch {
+        search(doc, items, terms, limit, brief) catch {
             std.sys.IoError { kind: .BrokenPipe, .. } => return 0,
             e => fail e,
         }

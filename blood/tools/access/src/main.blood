@@ -62,13 +62,17 @@ fn check(g: Graph, policy: Policy, rooms: Rooms) -> Vec<str> {
 }
 
 pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
-    let args = std.os.args()
+    let raw = std.os.args()
+    let args = Vec.new<str>()
+    let quiet = false
+    let limit: u64 = 0
+    if !vida.cli.parse(raw,mut args,mut quiet,mut limit) { return 2 }
     if args.contains("--help") || args.contains("-h") {
-        std.sys.Stdio.write_out("bun run access [--json | --graph]\nПеревіряє переходи між просторами, зони лише для читання й записи debt у spec/access.yaml.\n--json   Список проблем для verify.\n--graph  Екрани, простори і переходи у JSON Lines для звірки.\n")?
+        std.sys.Stdio.write_out("bun run access [--json | --graph [ID…]]\n-q, --quiet  Без звіту про успіх. Лише для аудиту без експорту.\n-n, --limit N  Перші N проблем або рядків графа.\nПеревіряє переходи між просторами, зони лише для читання й записи debt у spec/access.yaml.\n--json   Без -n та -q. Список проблем для verify.\n--graph  Екрани, простори і переходи у JSON Lines для звірки.\n")?
         return 0
     }
     let mode = args.get(0) ?? ""
-    if args.len() > 1 || (mode != "" && mode != "--json" && mode != "--graph") { return 2 }
+    if (mode != "--graph" && args.len() > 1) || (mode == "--json" && (quiet || limit > 0)) || (mode == "--graph" && quiet) || (mode != "" && mode != "--json" && mode != "--graph") { return 2 }
     let rooms = std.json.decode<Rooms>(std.sys.Fs.read_text("../spec/ui/rooms.json")?)?
     let doc = yaml.parse(std.sys.Fs.read_text("../spec/access.yaml")?)?
     let .Some(policy) = parse(doc)? else {
@@ -88,7 +92,20 @@ pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio } fails { std
         return 2
     }
     if mode == "--graph" {
+        let selected = Set.new<str>()
+        for i in 1..args.len() {
+            let key = std.text.upper(args[i])
+            if !g.nodes.contains(key) {
+                std.sys.Stdio.write_err_bytes(std.bytes.of_str("Невідомий ID $key\n"))?
+                return 2
+            }
+            let _ = selected.insert(move key)
+        }
+        let shown: u64 = 0
         for id in g.order {
+            if !selected.is_empty() && !selected.contains(id) { continue }
+            if limit > 0 && shown >= limit { break }
+            shown += 1
             let .Some(node) = g.nodes.get_view(id) else { return 2 }
             let targets = Vec.new<str>()
             for edge in node.edges { targets.push(edge.target.clone()) }
@@ -98,8 +115,11 @@ pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio } fails { std
     }
     let issues = check(g,policy,rooms)
     if mode == "--json" { std.sys.Stdio.write_out("${std.json.encode(issues)}\n")? }
-    else if issues.is_empty() { std.sys.Stdio.write_out("Екранів ${g.order.len()} · зон ${policy.zones.len()} · проблем 0\n")? }
-    else { for issue in issues { std.sys.Stdio.write_out("$issue\n")? } }
+    else if issues.is_empty() {
+        if quiet { return 0 }
+        std.sys.Stdio.write_out("Екранів ${g.order.len()} · зон ${policy.zones.len()} · проблем 0\n")?
+    }
+    else { vida.cli.diagnostics(issues,"",limit)? }
     if issues.is_empty() { return 0 }
     1
 }

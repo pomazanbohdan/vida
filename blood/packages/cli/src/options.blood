@@ -1,0 +1,42 @@
+namespace vida.cli
+
+pub fn parse(raw: Vec<str>, mut args: Vec<str>, mut quiet: bool, mut limit: u64) -> bool {
+    let pending = false
+    for arg in raw {
+        if pending {
+            limit = std.num.parse_u64(arg) ?? 0
+            if limit == 0 { return false }
+            pending = false
+        } else if arg == "--limit" || arg == "-n" {
+            if limit != 0 { return false }
+            pending = true
+        } else if arg == "--quiet" || arg == "-q" {
+            quiet = true
+        } else {
+            args.push(arg.clone())
+        }
+    }
+    !pending
+}
+
+test "limit is positive, unique and requires a value" {
+    let args = Vec.new<str>()
+    let quiet = false
+    let limit: u64 = 0
+    assert !parse(["--limit"],mut args,mut quiet,mut limit)
+    assert !parse(["-n","0"],mut args,mut quiet,mut limit)
+    assert !parse(["-n","x"],mut args,mut quiet,mut limit)
+    assert parse(["--graph","-q","-n","3","MSG-01"],mut args,mut quiet,mut limit)
+    assert quiet && limit == 3 && args.len() == 2
+    assert !parse(["--limit","4"],mut args,mut quiet,mut limit)
+}
+
+pub fn diagnostics(items: Vec<str>, prefix: str, limit: u64) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    for i in 0..items.len() {
+        if limit > 0 && i >= limit {
+            std.sys.Stdio.write_out("Показано $limit із ${items.len()}\n")?
+            break
+        }
+        std.sys.Stdio.write_out("$prefix${items[i]}\n")?
+    }
+}

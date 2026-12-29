@@ -1,1 +1,1 @@
-Package { name: "vida.web_test", entry: "vida.web_test.main", deps: [Dep { name: "vida.ir" }] }
+Package { name: "vida.web_test", entry: "vida.web_test.main", deps: [Dep { name: "vida.cli" }, Dep { name: "vida.ir" }] }

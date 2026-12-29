@@ -40,13 +40,17 @@ fn fate_of(rules: Vec<Rule>, file: str) -> str {
 }
 
 pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio, std.sys.Process } fails { std.sys.IoError, std.sys.Nonzero, std.Malformed, yaml.Error } {
-    let args = std.os.args()
+    let raw = std.os.args()
+    let args = Vec.new<str>()
+    let quiet = false
+    let limit: u64 = 0
+    if !vida.cli.parse(raw,mut args,mut quiet,mut limit) { return 2 }
     if args.contains("--help") || args.contains("-h") {
-        std.sys.Stdio.write_out("vida-repo [--sources | --json]\nПеревіряє долю файлів Git за spec/manifest.yaml. Перше правило перемагає.\n--sources  Виводить відсортовані джерела norm і migrate.\n--json     Повертає sources та missing для перевірок.\nПідтримує точні шляхи, каталог/** і {один,два}.\n")?
+        std.sys.Stdio.write_out("vida-repo [--sources | --json]\n-q, --quiet  Без звіту про успіх. Лише для аудиту без експорту.\n-n, --limit N  Перші N шляхів або помилок.\nПеревіряє долю файлів Git за spec/manifest.yaml. Перше правило перемагає.\n--sources  Виводить відсортовані джерела norm і migrate.\n--json   Без -n та -q.   Повертає sources та missing для перевірок.\nПідтримує точні шляхи, каталог/** і {один,два}.\n")?
         return 0
     }
     let mode = args.get(0) ?? ""
-    if args.len() > 1 || (mode != "" && mode != "--json" && mode != "--sources") { return 2 }
+    if (mode == "--json" && limit > 0) || (mode != "" && quiet) || args.len() > 1 || (mode != "" && mode != "--json" && mode != "--sources") { return 2 }
     let doc = yaml.parse(std.sys.Fs.read_text("../spec/manifest.yaml")?)?
     let .Some(rules) = parse(doc) else {
         std.sys.Stdio.write_out("Непідтримане правило spec/manifest.yaml\n")?
@@ -72,12 +76,15 @@ pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio, std.sys.Proc
         return 0
     }
     if !missing.is_empty() {
-        for path in missing { std.sys.Stdio.write_out("Немає долі: $path\n")? }
+        vida.cli.diagnostics(missing,"Немає долі: ",limit)?
         return 1
     }
     if mode == "--sources" {
-        for path in sources { std.sys.Stdio.write_out("$path\n")? }
-    } else {
+        for i in 0..sources.len() {
+            if limit > 0 && i >= limit { break }
+            std.sys.Stdio.write_out("${sources[i]}\n")?
+        }
+    } else if !quiet {
         std.sys.Stdio.write_out("Файлів $count · джерел ${sources.len()} · без правила 0\n")?
     }
     0

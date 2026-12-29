@@ -1,11 +1,17 @@
 namespace vida.web
 
 pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
-    let args = std.os.args()
+    let raw = std.os.args()
+    let args = Vec.new<str>()
+    let quiet = false
+    let limit: u64 = 0
+    if !vida.cli.parse(raw,mut args,mut quiet,mut limit) { return 2 }
     if args.contains("--help") || args.contains("-h") {
-        std.sys.Stdio.write_out("vida-web [IR] [КАТАЛОГ] [WASM]\nГенерує demo.html, індекс і статичні сторінки. Запускайте з blood/.\nТипово читає ../build/ui/vida-v1.json та ../build/vida-runtime.wasm, пише у ../build/web.\nПовторний запуск перезаписує згенеровані сторінки.\n")?
+        std.sys.Stdio.write_out("vida-web [IR] [КАТАЛОГ] [WASM] [-q]\n-q, --quiet  Без звіту про успіх.\nГенерує demo.html, індекс і статичні сторінки. Запускайте з blood/.\nТипово читає ../build/ui/vida-v1.json та ../build/vida-runtime.wasm, пише у ../build/web.\nПовторний запуск перезаписує згенеровані сторінки.\n")?
         return 0
     }
+    if limit > 0 || args.len() > 3 { return 2 }
+    for arg in args { if arg.starts_with("-") { return 2 } }
     let path = args.get(0) ?? "../build/ui/vida-v1.json"
     let out = args.get(1) ?? "../build/web"
     let doc = std.json.Doc.parse(std.sys.Fs.read_text(path)?)?
@@ -56,6 +62,6 @@ pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env } fails { std
     std.sys.Fs.write_atomic("$out/demo.html",demo.view_of())?
     index.push_str("</main></body></html>")
     std.sys.Fs.write_atomic("$out/index.html",index.view_of())?
-    std.sys.Stdio.write_out("Generated ${screens.len()} screens in $out\n")?
+    if !quiet { std.sys.Stdio.write_out("Generated ${screens.len()} screens in $out\n")? }
     0
 }

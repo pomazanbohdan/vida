@@ -2,19 +2,23 @@ namespace vida.spec
 
 test "find is Unicode case insensitive and restricts hits" {
     let doc = yaml.parse("id: demo\ntitle: Правила\nstatus: review\nrules:\n- {id: A, text: ФАЙЛ}\n- {id: B, text: Інше}\n")?
-    let result = feature(doc,"fixture","find","файл")
+    let shown: u64 = 0
+    let capped = feature(doc,"fixture","find","правила",1,mut shown)
+    assert shown == 1 && capped.contains("A: ФАЙЛ") && !capped.contains("B:")
+    let result = feature(doc,"fixture","find","файл",0,mut shown)
     assert result.contains("A: ФАЙЛ") && !result.contains("B:")
-    assert feature(doc,"fixture","find","правила").contains("B: Інше")
-    assert feature(doc,"fixture","show","B").contains("B: Інше")
-    assert feature(doc,"fixture","show","missing").is_empty()
+    assert feature(doc,"fixture","find","правила",0,mut shown).contains("B: Інше")
+    assert feature(doc,"fixture","show","B",0,mut shown).contains("B: Інше")
+    assert feature(doc,"fixture","show","missing",0,mut shown).is_empty()
 }
 
 test "screen combines group and rule references, retaining general rules" {
     let doc = yaml.parse("id: demo\nscreens: {group: [ABC-01]}\nrules:\n- {id: A, text: all}\n- {id: B, text: one, screens: [ABC-02]}\n")?
-    let first = feature(doc,"fixture","screen","ABC-01")
+    let shown: u64 = 0
+    let first = feature(doc,"fixture","screen","ABC-01",0,mut shown)
     assert first.contains("A: all") && !first.contains("B: one")
-    assert feature(doc,"fixture","screen","ABC-02").contains("B: one  ← ABC-02")
-    assert feature(doc,"fixture","screen","ABC-03").is_empty()
+    assert feature(doc,"fixture","screen","ABC-02",0,mut shown).contains("B: one  ← ABC-02")
+    assert feature(doc,"fixture","screen","ABC-03",0,mut shown).is_empty()
 }
 
 test "registry retains high water marks and records gaps once" {

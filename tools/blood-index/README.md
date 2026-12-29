@@ -7,6 +7,7 @@ CLI на Blood 0.0.26 для локального пошуку в розділі
 ```powershell
 blood-index update
 blood-index search ui.android
+blood-index search --names -n 3 yaml
 blood-index search android host
 blood-index search --all "command line"
 ```
