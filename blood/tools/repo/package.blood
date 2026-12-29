@@ -1,0 +1,1 @@
+Package { name: "vida.repo", entry: "vida.repo.main", deps: [Dep { name: "yaml", source: .Blood }] }

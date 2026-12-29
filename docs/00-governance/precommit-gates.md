@@ -1,7 +1,7 @@
 ---
 id: GOV-PRECOMMIT-001
 status: active
-last_updated: 2026-12-28
+last_updated: 2026-12-29
 ---
 
 # Гейти перед комітом і пушем
@@ -9,6 +9,8 @@ last_updated: 2026-12-28
 Реалізовано в [`tools/gate.ts`](../../tools/gate.ts) і `.githooks/`. Увімкнути: `git config core.hooksPath .githooks`. Приймання: `bun tools/gate-selftest.ts` — кожен навмисний дефект мусить зупинити коміт.
 
 Перевіряється **знімок того, що піде на коміт чи пуш**, а не робоча копія; вона не змінюється. Гейт нічого не виправляє.
+
+Для повного verify і pre-push потрібен Blood 0.0.26 у PATH. Залежності готує `blood pkg fetch --frozen` у каталозі blood. Для швидкої перевірки покриття маніфесту достатньо `bun run repo`. [Опис режимів](../../blood/README.md).
 
 ## `pre-commit` — близько 4 с
 

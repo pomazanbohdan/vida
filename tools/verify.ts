@@ -1,10 +1,9 @@
 import { join } from "node:path";
 import { access } from "./access.ts";
 import { ROOT, prototype } from "./lib.ts";
-import { capture, paths } from "./baseline.ts";
+import { capture, inventory, paths } from "./baseline.ts";
 import { navPath, type Nav } from "./build.ts";
 import { sourceHash } from "./generate.ts";
-import { fateOf, files, manifest } from "./repo.ts";
 import { features, registry, screensOf, shots } from "./spec.ts";
 import { existsSync } from "node:fs";
 import { units } from "./units.ts";
@@ -12,7 +11,7 @@ import { units } from "./units.ts";
 const problems: string[] = [];
 const fail = (area: string, text: string) => problems.push(`${area}: ${text}`);
 
-await Promise.all(
+const checks = Promise.all(
   (
     [
       ["типи", Bun.$`bun check tools`],
@@ -24,10 +23,9 @@ await Promise.all(
       fail(area, (r.stdout.toString() + r.stderr.toString()).slice(0, 800));
   }),
 );
+const [repo] = await Promise.all([inventory(), checks]);
 
-const rules = await manifest();
-for (const f of await files())
-  if (!fateOf(rules, f)) fail("маніфест", `немає долі: ${f}`);
+for (const f of repo.missing) fail("маніфест", `немає долі: ${f}`);
 
 // прототип перезбирається, щоб переходи не були застарілими
 const build = await Bun.$`bun tools/design.ts check`
@@ -152,7 +150,7 @@ for (const file of (await Bun.file(paths.sources).text()).split("\n"))
 
 // --fast пропускає порівняння з еталоном; крок без нього не закривається
 if (!process.argv.includes("--fast")) {
-  const now = await capture("build/verify/png");
+  const now = await capture("build/verify/png", repo.sources);
   const saved = new Map((await shots()).map((s) => [s.key, s]));
   for (const screen of now.screens) {
     const old = saved.get(screen.key);

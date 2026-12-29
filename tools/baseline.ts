@@ -1,6 +1,5 @@
 import { join } from "node:path";
 import { ROOT, pencil, prototype, screenKey } from "./lib.ts";
-import { fateOf, files, manifest } from "./repo.ts";
 
 /** Еталон: шари з виглядом, бібліотека, змінні, переходи, стани, перемикачі, хеші PNG. */
 export interface Shot {
@@ -29,8 +28,25 @@ export const paths = {
   sources: join(ROOT, "spec/baseline/sources.txt"),
 };
 
+function strings(items: unknown): items is string[] {
+  return Array.isArray(items) && items.every((x) => typeof x === "string");
+}
+
+export async function inventory() {
+  const data: unknown = await Bun.$`blood run vida.repo.main -- --json`
+    .cwd(join(ROOT, "blood"))
+    .json();
+  if (
+    !data || typeof data !== "object" ||
+    !("sources" in data) || !strings(data.sources) ||
+    !("missing" in data) || !strings(data.missing)
+  ) throw new Error("Некоректний результат vida.repo");
+  return { sources: data.sources, missing: data.missing };
+}
+
 export async function capture(
   pngDir = "build/baseline/png",
+  knownSources?: string[],
 ): Promise<Baseline> {
   const dumped = await pencil<{
     screens: Omit<Shot, "key" | "links" | "states" | "toggles" | "png">[];
@@ -89,10 +105,7 @@ export async function capture(
     ...dumped.variables.map((v) => JSON.stringify(v)),
     `palettes.json ${palettes}`,
   ];
-  const rules = await manifest();
-  const sources = (await files())
-    .filter((f) => ["norm", "migrate"].includes(fateOf(rules, f) ?? ""))
-    .sort();
+  const sources = knownSources ?? (await inventory()).sources;
   return { screens, library, sources };
 }
 

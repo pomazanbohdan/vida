@@ -1,0 +1,94 @@
+namespace vida.repo
+
+struct Rule { pattern: str, fate: str, prefix: bool }
+
+fn add(path: str, fate: str, mut rules: Vec<Rule>) -> bool {
+    let prefix = path.ends_with("/**")
+    let name = if prefix { std.text.strip_suffix(path,"**") ?? "" } else { path.clone() }
+    if name.is_empty() || name.contains("*") || name.contains("?") || name.contains("[") || name.contains("{") || name.contains("}") || name.contains("\\") { return false }
+    rules.push(Rule { pattern: move name, fate: fate.clone(), prefix: prefix })
+    true
+}
+
+fn parse(doc: yaml.Doc) -> Option<Vec<Rule>> {
+    let .Some(root) = doc.root_id() else { return .None }
+    let .Some(items) = doc.get(root,"rules") else { return .None }
+    if !(doc.kind(items) is .Seq) || doc.child_count(items) == 0 { return .None }
+    let rules = Vec.new<Rule>()
+    for i in 0..doc.child_count(items) {
+        let .Some(row) = doc.at(items,i) else { return .None }
+        let .Some(key) = doc.get(row,"path") else { return .None }
+        let .Some(path) = doc.as_str(key) else { return .None }
+        let .Some(value) = doc.get(row,"fate") else { return .None }
+        let .Some(fate) = doc.as_str(value) else { return .None }
+        if fate != "norm" && fate != "migrate" && fate != "keep" && fate != "archive" { return .None }
+        if path.starts_with("{") && path.ends_with("}") {
+            let body = std.text.strip_suffix(std.text.strip_prefix(path,"{") ?? "","}") ?? ""
+            for part in std.text.split(body,",") {
+                if !add(part,fate,mut rules) { return .None }
+            }
+        } else if !add(path,fate,mut rules) { return .None }
+    }
+    .Some(move rules)
+}
+
+fn fate_of(rules: Vec<Rule>, file: str) -> str {
+    for rule in rules {
+        if (rule.prefix && file.starts_with(rule.pattern)) || (!rule.prefix && file == rule.pattern) { return rule.fate.clone() }
+    }
+    ""
+}
+
+pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio, std.sys.Process } fails { std.sys.IoError, std.sys.Nonzero, std.Malformed, yaml.Error } {
+    let args = std.os.args()
+    if args.contains("--help") || args.contains("-h") {
+        std.sys.Stdio.write_out("vida-repo [--sources | --json]\nПеревіряє долю файлів Git за spec/manifest.yaml. Перше правило перемагає.\n--sources  Виводить відсортовані джерела norm і migrate.\n--json     Повертає sources та missing для перевірок.\nПідтримує точні шляхи, каталог/** і {один,два}.\n")?
+        return 0
+    }
+    let mode = args.get(0) ?? ""
+    if args.len() > 1 || (mode != "" && mode != "--json" && mode != "--sources") { return 2 }
+    let doc = yaml.parse(std.sys.Fs.read_text("../spec/manifest.yaml")?)?
+    let .Some(rules) = parse(doc) else {
+        std.sys.Stdio.write_out("Непідтримане правило spec/manifest.yaml\n")?
+        return 1
+    }
+    let cmd = std.sys.command("git")
+    cmd.args = ["-C","..","ls-files","-z","--cached","--others","--exclude-standard"]
+    let output = std.sys.Process.run(cmd)?
+    let sources = Vec.new<str>()
+    let missing = Vec.new<str>()
+    let count: u64 = 0
+    for file in std.text.split(output.stdout,"\0") {
+        if file.is_empty() || file.starts_with(".claude/") { continue }
+        count += 1
+        let fate = fate_of(rules,file)
+        if fate.is_empty() { missing.push(file.clone()) }
+        if fate == "norm" || fate == "migrate" { sources.push(file.clone()) }
+    }
+    if count == 0 { return 1 }
+    sources.sort()
+    if mode == "--json" {
+        std.sys.Stdio.write_out("{\"sources\":${std.json.encode(sources)},\"missing\":${std.json.encode(missing)}}\n")?
+        return 0
+    }
+    if !missing.is_empty() {
+        for path in missing { std.sys.Stdio.write_out("Немає долі: $path\n")? }
+        return 1
+    }
+    if mode == "--sources" {
+        for path in sources { std.sys.Stdio.write_out("$path\n")? }
+    } else {
+        std.sys.Stdio.write_out("Файлів $count · джерел ${sources.len()} · без правила 0\n")?
+    }
+    0
+}
+
+test "first match, boundaries, alternatives and unknown syntax" {
+    let doc = yaml.parse("rules:\n- {path: docs/x, fate: archive}\n- {path: docs/**, fate: norm}\n- {path: '{a,b}', fate: keep}")?
+    let rules = parse(doc) ?? Vec.new<Rule>()
+    assert fate_of(rules,"docs/x") == "archive"
+    assert fate_of(rules,"docs/a/b") == "norm"
+    assert fate_of(rules,"docs2/b") == ""
+    assert fate_of(rules,"b") == "keep"
+    assert parse(yaml.parse("rules: [{path: 'a/*.ts', fate: norm}]")?).is_none()
+}
