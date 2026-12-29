@@ -93,7 +93,11 @@ test("порожні нотатки не закривають прогалину
     sample("CHL-18", "chat.saved_messages", "field.message"),
   ]);
   expect(result.matches.map((m) => m.facts.length)).toEqual([1, 1]);
-  expect(result.review.map((r) => r.value)).toEqual(["empty"]);
+  expect(result.review.map((r) => r.value).sort()).toEqual([
+    "empty",
+    "no-results",
+    "offline",
+  ]);
 });
 
 test("два індикатори доставки мають окремі джерела в макеті", () => {
@@ -117,10 +121,11 @@ test("запит доступу ще не відкриває файл", () => {
 test("прогалина належить конкретному екрану, навіть коли в розділі є збіг", () => {
   const list = sample("CHL-01", "tab.all");
   const search = sample("CHL-07", "field.search", "tab.all", "state.empty");
-  expect(screenStates([list, search]).review.map((r) => r.anchors)).toEqual([
-    ["CHL-01"],
-    ["CHL-07"],
-  ]);
+  expect(
+    screenStates([list, search])
+      .review.filter((r) => r.value === "empty" || r.value === "loading")
+      .map((r) => r.anchors),
+  ).toEqual([["CHL-01"], ["CHL-07"]]);
   const group = sample("MSG-01", "field.message", "msg.status.failed");
   expect(screenStates([group, sample("MSG-02")]).review[0]?.anchors).toEqual([
     "MSG-02",

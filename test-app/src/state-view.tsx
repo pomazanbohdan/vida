@@ -1,35 +1,62 @@
 import { useState } from "react";
 import { View, type Ctx } from "./render.tsx";
-import type { Screen } from "./types.ts";
-import { scenarioFor } from "./scenarios.ts";
+import type { Screen, Node } from "./types.ts";
+import { scenariosFor } from "./scenarios.ts";
+import { bindList, lists, searchRows } from "./fixtures.ts";
+
+function disconnected(n: Node): Node {
+  if (n.i === "wifi") return { ...n, i: "wifi-off" };
+  if (n.t === "Онлайн") return { ...n, t: "Офлайн" };
+  return n.ch ? { ...n, ch: n.ch.map(disconnected) } : n;
+}
+
+const action =
+  "min-h-11 rounded-full bg-(--primary) px-5 font-semibold text-(--primaryForeground)";
+const absent = "Невідомий запис";
 
 export function StateView({ screen, ctx }: { screen: Screen; ctx: Ctx }) {
-  const scenario = scenarioFor(screen.id);
-  const [active, setActive] = useState(
-    () =>
-      new URLSearchParams(location.search).get("states") === scenario?.value,
+  const options = scenariosFor(screen.id);
+  const [mode, setMode] = useState(
+    () => new URLSearchParams(location.search).get("states") ?? "",
   );
-  if (!scenario) return null;
-  const { label, value } = scenario;
-  const action =
-    "min-h-11 rounded-full bg-(--primary) px-5 font-semibold text-(--primaryForeground)";
+  const [query, setQuery] = useState(() =>
+    mode === "no-results" ? absent : "",
+  );
+  const scenario = options.find((s) => s.value === mode);
+  const value = scenario?.value;
+  const bindings = lists[screen.id];
+  const parent = { ...screen, d: "column" as const };
+  const change = (next: string) => {
+    setMode(next);
+    setQuery(next === "no-results" ? absent : "");
+  };
+  const clear = () => change("");
+  const create =
+    screen.id === "CHL-01"
+      ? ["CHL-19", "Нова розмова"]
+      : screen.id === "FILE-01"
+        ? ["FILE-20", "Створити папку"]
+        : ["NOTE-21", "Створити нотатку"];
   const panel = (
     <section
       data-state={value}
       className="flex flex-1 flex-col items-center justify-center gap-4 p-6 text-center"
     >
       <h2 role="status" className="text-lg font-semibold">
-        {label}
+        {scenario?.label}
       </h2>
       {value === "empty" && (
-        <button className={action} onClick={() => ctx.go("CHL-19")}>
-          Нова розмова
+        <button className={action} onClick={() => ctx.go(create[0])}>
+          {create[1]}
         </button>
       )}
       {value === "loading" && (
         <>
-          <progress aria-label={label} className="w-32 accent-(--primary)" />
-          <button className={action} onClick={() => setActive(false)}>
+          <progress
+            aria-label={scenario?.label}
+            className="w-32 accent-(--primary)"
+          />
+          <button className={action} onClick={clear}>
             Скасувати
           </button>
         </>
@@ -41,59 +68,130 @@ export function StateView({ screen, ctx }: { screen: Screen; ctx: Ctx }) {
       )}
     </section>
   );
+  function content(n: Node) {
+    if (value === "empty" || value === "loading") return panel;
+    if (value === "not-sent") {
+      const last = n.ch?.findLastIndex((c) => c.set === "Message status") ?? -1;
+      return (
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+          <View
+            n={{ ...n, ch: n.ch?.filter((_, j) => j !== last) }}
+            parent={parent}
+            ctx={ctx}
+          />
+          <div
+            data-state={value}
+            className="flex shrink-0 items-center justify-end gap-3 px-4 text-sm text-(--destructive)"
+          >
+            <span role="alert">⚠ {scenario?.label}</span>
+            <button
+              className="min-h-11 font-semibold underline"
+              onClick={clear}
+            >
+              Спробувати ще раз
+            </button>
+          </div>
+        </div>
+      );
+    }
+    if (!bindings) return <View n={n} parent={parent} ctx={ctx} />;
+    const { node } = bindList(screen.id, n, "visible");
+    const rows = query.trim() ? searchRows(node, bindings, query) : null;
+    return (
+      <>
+        {value === "offline" && (
+          <div
+            data-state="offline"
+            className="flex items-center justify-between gap-2 bg-(--muted) px-4 text-sm"
+          >
+            <span role="status">Офлайн · Дані на пристрої</span>
+            <button
+              className="min-h-11 font-semibold text-(--primary)"
+              onClick={clear}
+            >
+              Відновити звʼязок
+            </button>
+          </div>
+        )}
+        <input
+          type="search"
+          aria-label="Пошук за назвою"
+          placeholder="Пошук за назвою"
+          className="mx-4 my-2 min-h-11 rounded-xl border border-(--border) px-3"
+          value={query}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            if (value === "no-results") setMode("");
+          }}
+        />
+        {!rows ? (
+          <View n={node} parent={parent} ctx={ctx} />
+        ) : rows.length ? (
+          <div
+            className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-4"
+            data-results={rows.length}
+          >
+            {rows.map((row) => (
+              <View key={row.n} n={row} parent={parent} ctx={ctx} />
+            ))}
+          </div>
+        ) : (
+          <section
+            data-state="no-results"
+            className="flex flex-1 flex-col items-center justify-center gap-4 p-6"
+          >
+            <h2 role="status" className="text-lg font-semibold">
+              Нічого не знайдено
+            </h2>
+            <button
+              className={action}
+              onClick={() => {
+                setQuery("");
+                if (value === "no-results") clear();
+              }}
+            >
+              Очистити пошук
+            </button>
+          </section>
+        )}
+      </>
+    );
+  }
   return (
     <>
       <label className="flex min-h-11 shrink-0 items-center justify-between gap-2 border-b border-(--border) px-4 text-sm">
         Стан демо
         <select
           className="min-h-11 bg-(--background)"
-          value={active ? value : "default"}
-          onChange={(e) => setActive(e.target.value === value)}
+          value={value ?? ""}
+          onChange={(e) => change(e.target.value)}
         >
-          <option value="default">Як у макеті</option>
-          <option value={value}>{label}</option>
+          <option value="">Як у макеті</option>
+          {options.map((s) => (
+            <option key={s.value} value={s.value}>
+              {s.label}
+            </option>
+          ))}
         </select>
       </label>
-      {active && value === "revoked"
+      {value === "revoked"
         ? panel
-        : screen.ch?.map((n, i) => {
-            const parent = { ...screen, d: "column" as const };
-            if (active && n.n === "Content") {
-              if (value !== "not-sent")
-                return (
-                  <div key={i} className="flex flex-1">
-                    {panel}
-                  </div>
-                );
-              const last =
-                n.ch?.findLastIndex((c) => c.set === "Message status") ?? -1;
-              return (
-                <div
-                  key={i}
-                  className="flex min-h-0 flex-1 flex-col overflow-y-auto"
-                >
-                  <View
-                    n={{ ...n, ch: n.ch?.filter((_, j) => j !== last) }}
-                    parent={parent}
-                    ctx={ctx}
-                  />
-                  <div
-                    data-state={value}
-                    className="flex shrink-0 items-center justify-end gap-3 px-4 text-sm text-(--destructive)"
-                  >
-                    <span role="alert">⚠ {label}</span>
-                    <button
-                      className="min-h-11 font-semibold underline"
-                      onClick={() => setActive(false)}
-                    >
-                      Спробувати ще раз
-                    </button>
-                  </div>
-                </div>
-              );
-            }
-            return <View key={i} n={n} parent={parent} ctx={ctx} />;
-          })}
+        : screen.ch?.map((n, i) =>
+            n.n === "Content" ? (
+              <div key={i} className="flex min-h-0 flex-1 flex-col">
+                {content(n)}
+              </div>
+            ) : (
+              <View
+                key={i}
+                n={
+                  value === "offline" && n.n === "Header" ? disconnected(n) : n
+                }
+                parent={parent}
+                ctx={ctx}
+              />
+            ),
+          )}
     </>
   );
 }

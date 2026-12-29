@@ -5,7 +5,7 @@ import { load, type Screens } from "./generated/index.ts";
 import palettes from "./generated/palettes.json";
 import { rowMenu, View, type Ctx } from "./render.tsx";
 import { StateView } from "./state-view.tsx";
-import { scenarioFor } from "./scenarios.ts";
+import { scenariosFor } from "./scenarios.ts";
 import type { Action } from "./behaviour.ts";
 import { home, ownRoom } from "./moves.ts";
 import { START, back, push, screenOf, settle, trail } from "./history.ts";
@@ -502,7 +502,7 @@ function App() {
           <button type="button" aria-label="Закрити" className="absolute inset-0 bg-black/60" onClick={() => back()} />
         )}
         <div role={sheet ? "dialog" : undefined} aria-label={sheet ? screen.name.slice(screen.id.length + 1) : undefined} className={`relative flex h-full flex-col overflow-y-auto ${sheet ? "sheet-in pointer-events-none justify-end *:pointer-events-auto" : ""}`} style={{ padding: screen.p?.map((v) => `${v}px`).join(" ") }}>
-          {new URLSearchParams(location.search).has("states") && scenarioFor(screen.id) ? (
+          {new URLSearchParams(location.search).has("states") && scenariosFor(screen.id).length > 0 ? (
             <StateView key={screen.id} screen={screen} ctx={ctx} />
           ) : screen.ch?.map((n, i) => (
             <View key={i} n={n} parent={{ ...screen, d: "column" }} ctx={ctx} />

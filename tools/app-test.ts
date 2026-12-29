@@ -96,11 +96,21 @@ const stateChecks = (async () => {
         const q=s=>document.querySelector(s), panel=q('[data-state="${value}"]');
         if(!panel?.innerText.includes(${JSON.stringify(label)}) || !q('main select'))return 'немає стану';
         if('${value}'==='revoked' && q('main a'))return 'видно вміст';
-        if('${value}'==='empty' && q('a[href="#MSG-01"]'))return 'видно чати';
+        const item=${JSON.stringify(id === "FILE-01" ? "print.xlsx" : id.startsWith("NOTE-") ? "План фестивалю" : "Андрій Бондар")};
+        if(['empty','no-results'].includes('${value}') && q('main').innerText.includes(item))return 'видно записи';
+        if('${value}'==='offline'){
+          if(q('main').innerText.includes('Онлайн') || !q('main').innerText.includes(item))return 'помилка локальної копії';
+          const input=q('input[type=search]');
+          Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,item.toUpperCase());
+          input.dispatchEvent(new Event('input',{bubbles:true}));
+          await ${settled};
+          if(!q('[data-results="1"]')?.innerText.includes(item)||!q('[data-state=offline]'))return 'пошук офлайн';
+        }
         if('${value}'==='not-sent' && !q('main').innerText.includes('Спробувати ще раз'))return 'немає повтору';
         panel.querySelector('button').click();
         await ${settled};
-        const target=${JSON.stringify(value === "empty" ? "CHL-19" : value === "revoked" ? "NAV-01" : id)};
+        const target=${JSON.stringify(value === "empty" ? (id==="FILE-01"?"FILE-20":id==="CHL-01"?"CHL-19":"NOTE-21") : value === "revoked" ? "NAV-01" : id)};
+        if(['offline','no-results'].includes('${value}') && !q('main').innerText.includes(item))return 'список не відновився';
         return q('[data-state]') || !q('main')?.dataset.screen.startsWith(target+' ') ? 'дія не спрацювала' : '';
       })()`);
       if (result) problems.push(`${id} ${value}: ${result}`);

@@ -2,6 +2,8 @@
 import { join } from "node:path";
 import { ROOT } from "../lib.ts";
 import { screenStates } from "./states.ts";
+import { bindList, lists } from "../../test-app/src/fixtures.ts";
+import { scenarios } from "../../test-app/src/scenarios.ts";
 import { baked, catalogs, check, type Fixed } from "../l10n/check.ts";
 import type { Link, Node, Screen } from "../../test-app/src/types.ts";
 
@@ -14,6 +16,7 @@ export type Action =
   | { type: "confirm"; title: string; button: string; then: Action };
 
 export interface IrNode {
+  binding?: string;
   /** стабільний: шлях назв у межах екрана */
   id: string;
   kit: string;
@@ -170,6 +173,7 @@ export function screenIr(
   known: Set<string>,
   key: (text: string, section?: string) => Message | undefined = () => undefined,
 ): IrNode {
+  const titles = lists[screen.id] ? bindList(screen.id, screen, "layout").titles : undefined;
   const visit = (n: Node, id: string, parent?: Node): IrNode => {
     const entry = n.set ? registry.fig[n.set] : registry.frames?.[n.n];
     if (n.set && !entry) throw new Error(`${screen.id}: компонент «${n.set}» не описаний у spec/ui/components.yaml`);
@@ -186,6 +190,8 @@ export function screenIr(
       ...(Object.keys(style).length ? { style } : {}),
     };
     if (n.t !== undefined) {
+      const binding = titles?.get(n);
+      if (binding) out.binding = binding;
       const found = key(n.t, screen.id.split("-")[0]);
       out.text = found ?? { raw: n.t };
     }
@@ -244,6 +250,11 @@ if (import.meta.main) {
   const nav = await yaml<{ sheets: string[] }>("spec/nav.yaml");
   const all = await screens();
   const known = new Set(all.map((s) => s.id));
+  for (const id of Object.keys(lists)) if (!known.has(id)) throw new Error(`demo.yaml: немає екрана ${id}`);
+  for (const scenario of scenarios) for (const id of scenario.anchors) {
+    if (!known.has(id)) throw new Error(`Сценарій ${scenario.value}: немає екрана ${id}`);
+    if (scenario.value === "no-results" && !lists[id]) throw new Error(`demo.yaml: немає списку ${id}`);
+  }
   const sheets = new Set(nav.sheets);
   // текст інтерфейсу отримує ключ за точним рядком мови макета
   const { base, source, all: lang } = await catalogs();

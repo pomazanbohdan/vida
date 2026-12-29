@@ -21,5 +21,40 @@ relays:
   own: {host: relay.vida.example, state: works}
   foreign: {host: relay.example.net, state: works}
 files:
-  - {name: print.xlsx, size: 48 КБ}
-  - {name: plan-yard.pdf, size: 1,2 МБ}
+  print: {name: print.xlsx, size: 48 КБ}
+  yard: {name: plan-yard.pdf, size: "1,2 МБ"}
+  invite: {name: invite-v3.png, size: "2,4 МБ"}
+  video: {name: zal-video.mp4, size: 480 МБ}
+  photo: {name: foto.zip}
+notes:
+  plan: {title: План фестивалю}
+  checklist: {title: Купити на ярмарок}
+  invite: {title: Тексти запрошення}
+  archive: {title: Ретроспективи}
+  budget: {title: Бюджет}
+  ideas: {title: Ідеї для стендів}
+lists:
+  CHL-01:
+    Row Збережене: chats.saved.title
+    Row Дизайн: chats.design.title
+    Row Оргкомітет: chats.design-chat.title
+    Row Андрій Бондар: chats.andrii.title
+    Row Оголошення «Маяк»: chats.news.title
+    Row Софія Мельник: chats.sofiia.title
+  FILE-01:
+    Row invite-v3.png: files.invite.name
+    Row plan-yard.pdf: files.yard.name
+    Row zal-video.mp4: files.video.name
+    Row print.xlsx: files.print.name
+    Row foto.zip: files.photo.name
+  NOTE-01:
+    Card План фестивалю: notes.plan.title
+    Card Купити на ярмарок: notes.checklist.title
+    Card Тексти запрошення: notes.invite.title
+    Card Ретроспективи: notes.archive.title
+    Card Бюджет: notes.budget.title
+    Card Ідеї для стендів: notes.ideas.title
+  NOTE-02:
+    Card План фестивалю: notes.plan.title
+    Card Купити на ярмарок: notes.checklist.title
+    Card Бюджет: notes.budget.title
