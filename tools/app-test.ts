@@ -1,10 +1,21 @@
 // Відкриває кожен екран зібраного демо в headless-браузері: рендер, переходи, знімки.
+// Вибірково: bun run app:test --states PRF-16 TASK-16
 // Запуск: bun run app:test [ID для знімків…]
 import { join, sep } from "node:path";
 import { ROOT, prototype } from "./lib.ts";
 import { buildApp, DIST } from "./app.ts";
 import { fixture, lists } from "../test-app/src/fixtures.ts";
-import { editingForms, extraFields, fieldError, requestStates, scenarios, searchPages } from "../test-app/src/scenarios.ts";
+import { textForms, editingForms, extraFields, fieldError, requestStates, scenarios, searchPages } from "../test-app/src/scenarios.ts";
+
+const statesOnly = process.argv[2] === "--states";
+const selected = new Set(process.argv.slice(3));
+const cases = scenarios.flatMap(s => s.anchors.map(id => ({ id, scenario: s })))
+  .filter(c => !statesOnly || selected.has(c.id));
+if (statesOnly) {
+  if (!selected.size) throw Error("Вкажіть ID екранів після --states");
+  for (const id of selected)
+    if (!cases.some(c => c.id === id)) throw Error("Немає сценаріїв для " + id);
+}
 
 await buildApp();
 const serve = () => Bun.serve({
@@ -80,7 +91,7 @@ const check = async (tab: Bun.WebView, at: string, id: string) => {
 };
 const ids = Object.keys(proto);
 const cores = navigator.hardwareConcurrency;
-const screensRun = Promise.all(Array.from({ length: Math.min(6, cores) }, async () => {
+const screensRun = Promise.all(Array.from({ length: statesOnly ? 0 : Math.min(6, cores) }, async () => {
   const w = await open();
   for (let id = ids.shift(); id; id = ids.shift()) await check(w.tab, w.at, id);
   await w.close();
@@ -88,7 +99,7 @@ const screensRun = Promise.all(Array.from({ length: Math.min(6, cores) }, async 
 // поведінка: фокус на «Скасувати», «Назад» за прямим посиланням, повернення після done: без цілі
 // замість пауз: екран зʼявився й сторінка стихла (100 мс без змін, не довше 2 с)
 const settled = `new Promise(done=>{let t;const end=()=>{if((!document.querySelector('main[data-screen]')||'busy' in document.documentElement.dataset||'moving' in document.documentElement.dataset)&&Date.now()-t0<5000){t=setTimeout(end,50);return}o.disconnect();removeEventListener('hashchange',poke);done()};const poke=()=>{clearTimeout(t);t=setTimeout(end,Date.now()-t0<2000?150:0)};const t0=Date.now(),o=new MutationObserver(poke);o.observe(document.documentElement,{subtree:true,childList:true,attributes:true,characterData:true});addEventListener('hashchange',poke);poke()})`;
-const cases = scenarios.flatMap(s => s.anchors.map(id => ({ id, scenario: s })));
+
 const searchSamples:Record<string,string> = {
   "CAL-07":"14 червня", "CHN-22":"Розклад на суботу", "CON-06":"Софія Мельник",
   "INF-06":"Оновив макет", "INF-43":"Ось адреса залу", "NAV-08":"Макет запрошення", "SET-38":"Не турбувати",
@@ -111,7 +122,7 @@ const stateReady = `new Promise((resolve,reject)=>{
   }
   frame=requestAnimationFrame(check);
 })`;
-const stateChecks = Promise.all(Array.from({length:Math.min(5,cores)}, async () => {
+const stateChecks = Promise.all(Array.from({length:Math.min(5,cores,cases.length)}, async () => {
   const w = await open();
   let run = 0;
   try {
@@ -126,11 +137,12 @@ const stateChecks = Promise.all(Array.from({length:Math.min(5,cores)}, async () 
       await w.tab.navigate(`${w.at}?case=${++run}&states=${value}#${id}`);
       await w.tab.evaluate(stateReady);
       if(scenario.resource==="name-form"){
-        const target=proto[id]?.links.find(l=>l.k==="button")?.to.split(">").at(-1);
+        const form=textForms[id];
+        const target=proto[id]?.links.find(l=>l.k==="button" && l.to!=="back" && !l.to.startsWith("confirm:"))?.to.split(">").at(-1);
         if(!target || !proto[target])throw Error(`${id}: немає цілі форми`);
         const result=await w.tab.evaluate<string>(`(async()=>{
           const q=s=>document.querySelector(s), field=q('main input'), panel=q('[data-state="${value}"]');
-          const submit=[...document.querySelectorAll('main a')].find(a=>/^(Створити|Зберегти|Надіслати|Закріпити)/.test(a.innerText.trim()));
+          const submit=[...document.querySelectorAll('main a')].find(a=>${form ? "a.innerText.trim()==="+JSON.stringify(form.submit) : "/^(Створити|Зберегти|Надіслати|Закріпити)/.test(a.innerText.trim())"});
           if(!field||!submit||!panel?.innerText.includes(${JSON.stringify(value==="invalid"?fieldError(id,0,""):label)}))return 'немає форми або повідомлення';
           const paint=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
           const type=async (v,input=field)=>{
@@ -138,20 +150,23 @@ const stateChecks = Promise.all(Array.from({length:Math.min(5,cores)}, async () 
             input.dispatchEvent(new Event('input',{bubbles:true}));
             await paint();
           };
-          if('${value}'==='save-error' && ${editingForms.includes(id)}){
+          if('${value}'==='save-error' && ${form?.editing ?? editingForms.includes(id)}){
             const original=${JSON.stringify(proto[id]?.links.filter(l=>l.k==="field").map(l=>"v" in l ? l.v : null))};
             const inputs=[...document.querySelectorAll('main input')];
             if(inputs.length!==original.length||inputs.some((el,i)=>el.value!==original[i]))return 'порожні поля редагування';
+            if(${!!form && !form.error})await type('');
             if(inputs.length>1)await type('${id}'.startsWith('CON')?'+380 00 000 00 03':'Новий опис',inputs[1]);
-            if(inputs.some((el,i)=>i!==1 && el.value!==original[i]))return 'втрачено незмінені поля';
+            if(inputs.some((el,i)=>i!==1 && el.value!==(${!!form && !form.error}?"":original[i])))return 'втрачено незмінені поля';
             panel.querySelector('button').click();
             await ${stateReady};
             return location.hash==='#${target}'?'':'повтор редагування';
           }
-          await type('   ');
-          submit.click();
-          await paint();
-          if(location.hash!=='#${id}'||document.activeElement!==field||field.getAttribute('aria-invalid')!=='true'||!q('#name-error'))return 'порожня назва';
+          if(${!!fieldError(id,0,'')}){
+            await type('   ');
+            submit.click();
+            await paint();
+            if(location.hash!=='#${id}'||document.activeElement!==field||field.getAttribute('aria-invalid')!=='true'||!q('#name-error'))return 'порожня назва';
+          } else if(field.getAttribute('aria-required')==='true')return 'необовʼязкове поле';
           await type('Ранкова зустріч');
           if(q('#name-error')||field.getAttribute('aria-invalid')==='true')return 'помилка після виправлення';
           const others=[...document.querySelectorAll('main input')].slice(1);
@@ -354,6 +369,14 @@ const stateChecks = Promise.all(Array.from({length:Math.min(5,cores)}, async () 
     await w.close();
   }
 }));
+if (statesOnly) {
+  await stateChecks;
+  view.close();
+  await server.stop(true);
+  console.log("Вибіркові перевірки станів", stateCount, "з", cases.length, "проблем", problems.length);
+  for (const problem of problems) console.error(problem);
+  process.exit(problems.length || stateCount !== cases.length ? 1 : 0);
+}
 const probe = async (from: string, script: string) => {
   await settle(from);
   await Bun.sleep(150);
@@ -390,6 +413,7 @@ let behaviours = 0;
 const act = (screen: string, name: string, script: string, want: RegExp) => actIn(view, base, screen, name, script, want);
 const row = `q('main a[data-press=swipe]')`;
 const firstActs = (async () => {
+await act("PRF-16", "видалення поля потребує підтвердження", `all('main a').find(a=>a.innerText.trim()==='Видалити поле').click();await settled();return location.hash+'|'+q('[role=alertdialog]')?.innerText`, /^#PRF-16\|[\s\S]*Видалити поле «Відділ»/);
 await act("CHL-01", "повний свайп праворуч", `await swipe(${row},320);return status()`, /Закріплено/);
 await act("CHL-01", "частковий свайп відкриває кнопки", `await swipe(${row},-100);return all('button').map(b=>b.textContent).join()`, /Без звуку.*Архів/);
 await act("FILE-07", "пряме посилання відновлює передачу", `all('main a').find(a=>a.innerText.includes('Продовжити')).click();await settled();return location.hash`, /^#FILE-08$/);
@@ -426,6 +450,7 @@ await act2("MSG-01", "кнопка емодзі стоїть біля повід
 const walks: [string, string[], string, RegExp][] = [];
 const walk = (...w: [string, string[], string, RegExp]) => void walks.push(w);
 const script = (steps: string[]) => `const find=s=>s[0]==='#'?q('main a[href="'+s+'"]'):[...all('[data-modal] button'),...all('main a,main button')].find(e=>(e.getAttribute('aria-label')||e.innerText).trim().startsWith(s))??[...all('[data-modal] button'),...all('main a,main button')].find(e=>e.innerText.includes(s));const tap=async s=>{if(s[0]==='@')location.hash=s.slice(1);else if(s==='<')history.back();else if(s==='^')dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));else{let e=find(s);for(let i=0;!e&&i<20;i++){await wait(50);e=find(s)}if(!e)throw new Error('немає '+s+' на '+location.hash);e.click()}await settled()};for(const s of ${JSON.stringify(steps)})await tap(s);return location.hash+'|'+q('main').innerText+'|'+status()`;
+walk("CON-05", ["#CON-13", "Скасувати"], "скасування без заповнення контакту", /^#CON-05\|/);
 walk("CHL-28", ["#MSG-02", "#MSG-11", "#MSG-12", "Надіслати опитування"], "опитування з особистої розмови лишається в ній", /^#MSG-02\|/);
 walk("CHL-28", ["#CHL-18", "#MSG-11", "#MSG-32", "З пристрою"], "файл зі «Збереженого» лишається в ньому", /^#CHL-18\|/);
 walk("CHL-28", ["#MSG-02", "#MSG-11", "#MSG-15", "Поточне місце"], "місце з особистої розмови лишається в ній", /^#MSG-02\|/);

@@ -129,6 +129,7 @@ export const requestStates = [
 ] as const;
 export const extraFields: Record<string, string[]> = {
   "CAL-20": ["Повідомлення"],
+  "CON-13": ["Телефон"],
   "CON-27": ["Телефон", "E-mail", "Нотатка"],
   "CON-43": ["Телефон", "E-mail", "Нотатка"],
   "FRM-17": ["Опис"],
@@ -137,8 +138,36 @@ export const extraFields: Record<string, string[]> = {
   "TASK-66": ["Адреса"],
 };
 
+// Додаткові текстові форми. Без повідомлення поле можна залишити порожнім.
+export const textForms: Record<
+  string,
+  { submit: string; editing?: boolean; error?: string }
+> = {
+  "CON-13": { submit: "Зберегти", error: "Введіть імʼя" },
+  "FRM-19": { submit: "Зберегти", editing: true },
+  "INF-20": { submit: "Створити", error: "Введіть назву" },
+  "INF-45": { submit: "Зберегти", editing: true },
+  "INF-47": { submit: "Зберегти", editing: true },
+  "PRF-14": { submit: "Зберегти", editing: true },
+  "PRF-15": { submit: "Зберегти", editing: true },
+  "PRF-16": { submit: "Зберегти", editing: true, error: "Введіть назву поля" },
+  "PRF-17": { submit: "Зберегти", editing: true, error: "Введіть назву поля" },
+  "PRF-18": { submit: "Зберегти", editing: true, error: "Введіть назву поля" },
+  "PRF-19": { submit: "Зберегти", editing: true, error: "Введіть назву поля" },
+  "PRF-20": { submit: "Зберегти", editing: true, error: "Введіть назву поля" },
+  "PRF-21": { submit: "Зберегти", editing: true },
+  "SET-40": { submit: "Надіслати", error: "Введіть повідомлення" },
+  "SPC-54": { submit: "Зберегти вступ", editing: true },
+  "TASK-16": { submit: "Зберегти", error: "Вкажіть бюджетну статтю" },
+  "TASK-54": { submit: "Опублікувати" },
+  "TASK-60": { submit: "Створити запитання", error: "Введіть запитання" },
+  "TASK-72": { submit: "Надіслати", error: "Введіть відповідь" },
+};
+
 export function fieldError(id: string, index: number, value: string) {
   const text = value.trim();
+  if (textForms[id])
+    return !text && index === 0 ? (textForms[id].error ?? "") : "";
   if (index === 0 && !text)
     return id === "CAL-19" || (id.startsWith("CON-") && extraFields[id])
       ? "Введіть імʼя"
@@ -172,6 +201,7 @@ export const editingForms = [
   "TASK-03",
 ];
 const nameForms = [
+  ...Object.keys(textForms).filter((id) => !extraFields[id]),
   ...Object.keys(extraFields),
   ...editingForms.filter((id) => !extraFields[id]),
   "CAL-09",
@@ -347,7 +377,7 @@ export const scenarios = [
     layer: "action",
     resource: "name-form",
     value: "invalid",
-    anchors: nameForms,
+    anchors: nameForms.filter((id) => fieldError(id, 0, "")),
     label: "Введіть назву",
   },
   {

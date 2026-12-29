@@ -3,6 +3,7 @@ import {
   deniedFileView,
   drawn,
   drawnFor,
+  textForms,
   extraFields,
   fieldError,
   resolutions,
@@ -82,7 +83,7 @@ test("демо перевіряє поля у порядку макета з о�
     node,
     ...(node.ch ?? []).flatMap(flatten),
   ];
-  for (const id of forms[0]?.anchors ?? []) {
+  for (const id of forms.find((s) => s.value === "offline")!.anchors) {
     const nodes = flatten(getScreen(id));
     const fields = nodes.filter((n) => n.l?.k === "field");
     const extra = extraFields[id] ?? [];
@@ -93,6 +94,19 @@ test("демо перевіряє поля у порядку макета з о�
         nodes.findIndex((n) => n === fields[i + 1]),
       );
       expect(before.findLast((n) => n.t)?.t, id).toBe(label);
+    }
+    const form = textForms[id];
+    if (form) {
+      const submit = nodes.filter(
+        (n) => n.l?.k === "button" && n.n === "Button " + form.submit,
+      );
+      expect(submit, id).toHaveLength(1);
+      expect(submit[0]?.l?.to, id).toMatch(/(?:^|>)[A-Z]+-\d+$/);
+      expect(scenariosFor(id)).toEqual(
+        forms.filter((s) => s.value !== "invalid" || !!form.error),
+      );
+      expect(fieldError(id, 0, "  ")).toBe(form.error ?? "");
+      continue;
     }
     expect(
       nodes.filter((n) => n.l?.k === "button"),

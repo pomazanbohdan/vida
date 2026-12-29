@@ -5,6 +5,7 @@ import type { Screen, Node } from "./types.ts";
 import {
   drawnFor,
   editingForms,
+  textForms,
   fieldError,
   scenariosFor,
   searchPages,
@@ -79,7 +80,10 @@ function NameForm({
   const required = ids
     .map((_, i) => i)
     .filter((i) => fieldError(screen.id, i, ""));
-  const submit = nodes.find((n) => n.l?.k === "button")?.l;
+  const action = textForms[screen.id]?.submit;
+  const submit = nodes.find(
+    (n) => n.l?.k === "button" && (!action || n.n === "Button " + action),
+  )?.l;
   function save() {
     const fields = root.current?.querySelectorAll("input");
     if (!fields || fields.length !== ids.length) return;
@@ -106,7 +110,8 @@ function NameForm({
         ids,
         required,
         invalid: error?.index ?? -1,
-        editing: editingForms.includes(screen.id),
+        editing:
+          textForms[screen.id]?.editing ?? editingForms.includes(screen.id),
       }}
     >
       <div
