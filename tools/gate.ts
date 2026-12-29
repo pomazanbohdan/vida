@@ -222,7 +222,9 @@ async function preCommit() {
     await step("C4 тести", s, ["bun", "test"]);
     await step("C5 згенероване", s, ["bun", "run", "app:generate"]);
     await step("C5/C6 verify --fast", s, ["bun", "tools/verify.ts", "--fast"]);
-    await step("C7 опис UI й переклади", s, ["bun", "tools/ui/ir.ts"]);
+    const ir = await step("C7 опис UI й переклади", s, ["bun", "tools/ui/ir.ts"]);
+    const summary = ir.split("\n").find(line => line.startsWith("Стани демо ·"));
+    if (summary) console.log(summary.trim());
     const drift = await step("C5 згенероване", s, ["git", "status", "--porcelain", "--untracked-files=all"]);
     // лише відмінність знімка від його індексу; відмінність індексу від HEAD — це сам коміт
     const changed = drift.split("\n").filter((l) => l && l[1] !== " " && !/node_modules|build\//.test(l));

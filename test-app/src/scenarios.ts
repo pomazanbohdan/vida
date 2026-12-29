@@ -21,6 +21,16 @@ export function deniedFileView(screen: Screen) {
 
 const collections = [
   {
+    resource: "project-notes",
+    anchors: ["TASK-47"],
+    create: ["NOTE-11", "Створити нотатку"],
+  },
+  {
+    resource: "project-files",
+    anchors: ["TASK-48"],
+    create: ["TASK-87", "Додати файл"],
+  },
+  {
     resource: "note-list",
     anchors: ["NOTE-01", "NOTE-02"],
     create: ["NOTE-21", "Створити нотатку"],
@@ -78,22 +88,20 @@ const collections = [
 ] as const;
 
 const searchable = Object.keys(lists);
+const details = [
+  "FILE-05",
+  "NOTE-11",
+  "NOTE-26",
+  "NOTE-27",
+  "TASK-09",
+  "TASK-42",
+  "CON-09",
+  "CAL-35",
+];
 const requests = [
   { resource: "list", anchors: searchable },
   { resource: "chat-search", anchors: ["CHL-07"] },
-  {
-    resource: "detail",
-    anchors: [
-      "FILE-05",
-      "NOTE-11",
-      "NOTE-26",
-      "NOTE-27",
-      "TASK-09",
-      "TASK-42",
-      "CON-09",
-      "CAL-35",
-    ],
-  },
+  { resource: "detail", anchors: details },
 ] as const;
 export const requestStates = [
   {
@@ -164,6 +172,22 @@ export const resolutions: Record<string, Record<string, string>> = {
 };
 export const drawn = [
   {
+    layer: "connection",
+    resource: "chat-search",
+    value: "offline",
+    anchors: ["CHL-07"],
+    target: "CHL-08",
+    label: "Офлайн",
+  },
+  {
+    layer: "content",
+    resource: "chat-search",
+    value: "no-results",
+    anchors: ["CHL-07"],
+    target: "CHL-09",
+    label: "Нічого не знайдено",
+  },
+  {
     layer: "resource",
     resource: "task",
     value: "conflict",
@@ -208,6 +232,7 @@ export const drawn = [
     resource: "file",
     value: "no-access",
     anchors: ["NOTE-11"],
+    attachment: true,
     target: "NOTE-51",
     label: "Файл без доступу",
   },
@@ -216,6 +241,7 @@ export const drawn = [
     resource: "file",
     value: "no-access",
     anchors: ["TASK-09"],
+    attachment: true,
     target: "TASK-89",
     label: "Файл без доступу",
   },
@@ -260,6 +286,20 @@ export function drawnFor(id: string, mode: string | null) {
 }
 export const scenarios = [
   ...drawn,
+  {
+    layer: "connection",
+    resource: "network",
+    value: "offline",
+    anchors: details,
+    label: "Офлайн",
+  },
+  {
+    layer: "access",
+    resource: "detail",
+    value: "resource-denied",
+    anchors: details.filter((id) => id !== "FILE-05"),
+    label: "Немає доступу до запису",
+  },
   {
     layer: "resource",
     resource: "note",
@@ -318,6 +358,18 @@ export const scenarios = [
         label: "Тут поки порожньо",
       }) as const,
   ),
+  {
+    layer: "content",
+    resource: "list",
+    value: "empty",
+    anchors: searchable.filter(
+      (id) =>
+        !collections.some((group) =>
+          group.anchors.some((anchor) => anchor === id),
+        ),
+    ),
+    label: "Тут поки порожньо",
+  },
   {
     layer: "connection",
     resource: "network",

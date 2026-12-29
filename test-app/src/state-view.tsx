@@ -227,7 +227,7 @@ export function StateView({
       >
         {scenario?.label}
       </h2>
-      {scenario?.value === "empty" && (
+      {scenario?.value === "empty" && "create" in scenario && (
         <button
           className={action}
           onClick={() => {
@@ -236,6 +236,11 @@ export function StateView({
           }}
         >
           {scenario.create[1]}
+        </button>
+      )}
+      {scenario?.value === "empty" && !("create" in scenario) && (
+        <button className={action} onClick={clear}>
+          До макета
         </button>
       )}
       {value === "loading" && (
@@ -249,7 +254,7 @@ export function StateView({
           {scenario.action}
         </button>
       )}
-      {value === "revoked" && (
+      {(value === "revoked" || value === "resource-denied") && (
         <button className={action} onClick={() => ctx.go("NAV-01")}>
           До особистого простору
         </button>
@@ -282,25 +287,22 @@ export function StateView({
         </div>
       );
     }
+    if (source === "CHL-07" && screen.id === "CHL-08")
+      return (
+        <View
+          n={n}
+          parent={parent}
+          ctx={{
+            ...ctx,
+            follow: (l) => (l.to === source ? clear() : ctx.follow(l)),
+          }}
+        />
+      );
     if (!bindings) return <View n={n} parent={parent} ctx={ctx} />;
     const { node } = bindList(screen.id, n, "visible");
     const rows = query.trim() ? searchRows(node, bindings, query) : null;
     return (
       <>
-        {value === "offline" && (
-          <div
-            data-state="offline"
-            className="flex items-center justify-between gap-2 bg-(--muted) px-4 text-sm"
-          >
-            <span role="status">Офлайн · Дані на пристрої</span>
-            <button
-              className="min-h-11 font-semibold text-(--primary)"
-              onClick={clear}
-            >
-              Відновити звʼязок
-            </button>
-          </div>
-        )}
         <input
           type="search"
           aria-label="Пошук за назвою"
@@ -394,7 +396,10 @@ export function StateView({
       )}
       {options.some((s) => s.resource === "name-form") ? (
         <NameForm screen={screen} ctx={ctx} mode={value ?? ""} clear={clear} />
-      ) : value === "revoked" || value === "loading" || value === "error" ? (
+      ) : value === "revoked" ||
+        value === "resource-denied" ||
+        value === "loading" ||
+        value === "error" ? (
         panel
       ) : (
         <div
@@ -407,6 +412,22 @@ export function StateView({
             (n, i) =>
               n.n === "Content" ? (
                 <div key={i} className="flex min-h-0 flex-1 flex-col">
+                  {value === "offline" && source === screen.id && (
+                    <div
+                      data-state="offline"
+                      className="flex shrink-0 items-center justify-between gap-2 bg-(--muted) px-4 text-sm"
+                    >
+                      <span role="status">Офлайн · Дані на пристрої</span>
+                      <button
+                        className="min-h-11 font-semibold text-(--primary)"
+                        onClick={clear}
+                      >
+                        {screen.id === "NOTE-26"
+                          ? "До макета"
+                          : "Відновити звʼязок"}
+                      </button>
+                    </div>
+                  )}
                   {content(n)}
                 </div>
               ) : (

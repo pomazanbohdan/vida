@@ -2,6 +2,7 @@
 import { join } from "node:path";
 import { ROOT } from "../lib.ts";
 import { screenStates } from "./states.ts";
+import { progress } from "./progress.ts";
 import { bindList, lists } from "../../test-app/src/fixtures.ts";
 import { scenarios } from "../../test-app/src/scenarios.ts";
 import { baked, catalogs, check, type Fixed } from "../l10n/check.ts";
@@ -255,8 +256,8 @@ if (import.meta.main) {
     if (!known.has(id)) throw new Error(`Сценарій ${scenario.value}: немає екрана ${id}`);
     if ("target" in scenario && !all.find(s => s.id === id)?.states.some(([key]) => key === scenario.target))
       throw new Error(`${id}: немає варіанта ${scenario.target}`);
-    if (scenario.value === "empty" && !known.has(scenario.create[0])) throw new Error(`${id}: немає цілі створення ${scenario.create[0]}`);
-    if (scenario.value === "no-results" && !lists[id]) throw new Error(`demo.yaml: немає списку ${id}`);
+    if ("create" in scenario && !known.has(scenario.create[0])) throw new Error(`${id}: немає цілі створення ${scenario.create[0]}`);
+    if (scenario.value === "no-results" && !("target" in scenario) && !lists[id]) throw new Error(`demo.yaml: немає списку ${id}`);
   }
   const sheets = new Set(nav.sheets);
   // текст інтерфейсу отримує ключ за точним рядком мови макета
@@ -293,6 +294,7 @@ if (import.meta.main) {
     process.exit(1);
   }
   const states = screenStates(ir);
+  await progress(all);
   await Bun.write(join(ROOT, "build/ui/states.json"), JSON.stringify(states, null, 2));
   console.log(`Стани UI: ${states.matches.length} екранів, вирішити: ${states.review.length} → build/ui/states.json`);
   await Bun.write(join(ROOT, "build/ui/ir.json"), JSON.stringify(ir));

@@ -32,7 +32,11 @@ test("недоступний релей не ховає локальні рез�
     "unavailable",
   ]);
   expect(result.matches[1]?.facts.map((f) => f.value)).toEqual(["no-results"]);
-  expect(result.review.map((r) => r.value)).toEqual(["loading", "error"]);
+  expect(result.review.map((r) => r.value)).toEqual([
+    "offline",
+    "loading",
+    "error",
+  ]);
 });
 
 test("розбіжність номера потребує обох способів вирішення", () => {

@@ -98,7 +98,7 @@ const stateChecks = Promise.all(Array.from({length:Math.min(3,cores)}, async () 
     const {value,label}=scenario;
     const names=Object.values(lists[id]??{}).map(path=>fixture(path));
     const item=names.find(name=>names.filter(other=>other.toLowerCase().includes(name.toLowerCase())).length===1);
-    if (scenario.resource !== "name-form" && (value === "empty" || value === "offline" || value === "no-results") && !item) throw new Error(`${id}: немає однозначного запису для пошуку`);
+    if (lists[id] && !item) throw new Error(`${id}: немає однозначного запису для пошуку`);
     const w = await open(`?states=${value}#${id}`);
     try {
       await w.tab.evaluate(settled);
@@ -245,6 +245,15 @@ const stateChecks = Promise.all(Array.from({length:Math.min(3,cores)}, async () 
         if(layout){
           const select=q('main select');
           if(!panel || !select || !q('main').dataset.screen.startsWith(layout+' '))return 'інший макет';
+          if(layout==='CHL-08'){
+            if(panel.innerText.includes('Онлайн') || panel.innerText.includes('Двір бібліотеки') || !panel.innerText.includes('Оголошення «Маяк»'))return 'пошук поза пристроєм';
+            const retry=[...panel.querySelectorAll('a')].find(a=>a.innerText.includes('Спробувати ще раз'));
+            if(!retry)return 'немає повтору';
+            retry.click();
+            await ${settled};
+            return q('[data-state]') || !q('main').innerText.includes('Двір бібліотеки') ? 'не відновлено пошук' : '';
+          }
+          if(layout==='CHL-09' && (!panel.innerText.includes('Нічого не знайдено') || panel.innerText.includes('Двір бібліотеки')))return 'видача не порожня';
           if('${value}'==='conflict'){
             const task=layout==='TASK-18';
             for(const [action,outcome] of task ? [['Прийняти поточне','Статус: Готово'],['Застосувати моє','Статус: Заблоковано']] : [['Лишити у VIDA','Андрій · +380 00 000 00 01'],['Взяти з телефона','Андрій · +380 00 000 00 02']]){
@@ -287,9 +296,16 @@ const stateChecks = Promise.all(Array.from({length:Math.min(3,cores)}, async () 
           if(/Синхронізовано|Копія є на пристрої/.test(text) || !text.includes('На пристрої') || !text.includes('${id}'==='NOTE-27'?'Запрошуємо':'Макет A5'))return 'помилка локальних даних';
         }
         if(!panel?.innerText.includes(${JSON.stringify(label)}) || !q('main select'))return 'немає стану';
-        if('${value}'==='revoked' && q('main a'))return 'видно вміст';
+        if(['revoked','resource-denied'].includes('${value}') && (q('main a,main input,main textarea') || q('main').querySelectorAll('button').length!==1 || q('main').innerText.replace(q('main label').innerText,'').trim()!==panel.innerText.trim()))return 'видно вміст';
         const item=${JSON.stringify(item)};
         if(['empty','no-results'].includes('${value}') && q('main').innerText.includes(item))return 'видно записи';
+        if('${value}'==='offline' && !item){
+          const title=({'CAL-35':'Огляд залу','CON-09':'Ірина Гнатюк','FILE-05':'invite-v3.png','NOTE-11':'План фестивалю','NOTE-26':'Тексти запрошення','NOTE-27':'Тексти запрошення','TASK-09':'Макет запрошення','TASK-42':'Літній фестиваль'})['${id}'];
+          if(!title || q('main').innerText.includes('Онлайн') || !q('main').innerText.includes(title))return 'деталі офлайн';
+          panel.querySelector('button').click();
+          await ${settled};
+          return q('[data-state]') || !q('main').innerText.includes(title) || !q('main').dataset.screen.startsWith('${id} ') ? 'втрачено деталі' : '';
+        }
         if('${value}'==='offline'){
           if(q('main').innerText.includes('Онлайн') || !q('main').innerText.includes(item))return 'помилка локальної копії';
           const input=q('input[type=search]');
@@ -301,7 +317,8 @@ const stateChecks = Promise.all(Array.from({length:Math.min(3,cores)}, async () 
         if('${value}'==='not-sent' && !q('main').innerText.includes('Спробувати ще раз'))return 'немає повтору';
         panel.querySelector('button').click();
         await ${settled};
-        const target=${JSON.stringify(scenario.value === "empty" ? scenario.create[0] : value === "revoked" ? "NAV-01" : id)};
+        const target=${JSON.stringify("create" in scenario ? scenario.create[0] : value === "revoked" || value === "resource-denied" ? "NAV-01" : id)};
+        if('${value}'==='empty' && target==='${id}' && !q('main').innerText.includes(item))return 'не відновився макет списку';
         if(['offline','no-results'].includes('${value}') && !q('main').innerText.includes(item))return 'список не відновився';
         return q('[data-state]') || !q('main')?.dataset.screen.startsWith(target+' ') ? 'дія не спрацювала' : '';
       })()`);

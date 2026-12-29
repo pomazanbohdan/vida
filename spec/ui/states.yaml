@@ -14,3 +14,28 @@ rules:
   detail: [loading, error, offline, no-access]
   form: [error, offline]
 exceptions: {}
+# Типи екранів демо для підрахунку. Перелік незалежний від реалізації.
+# На одному екрані може діяти кілька правил. Однакові стани враховуємо один раз.
+scope:
+  - types: [list, search]
+    screens: [
+      CAL-05, CHL-01, CHL-02, CHL-03, CHL-04, CHL-05, CHL-17, CHL-26, CHL-28,
+      CON-01, CON-35, FILE-01, FILE-12, FILE-17, FILE-18,
+      NOTE-01, NOTE-02, NOTE-06, NOTE-08, NOTE-09, NOTE-45, NOTE-54, NOTE-59, NOTE-60, NOTE-61, NOTE-62,
+      TASK-01, TASK-06, TASK-22, TASK-23, TASK-24, TASK-47, TASK-48, TASK-76, TASK-83, TASK-94, TASK-95
+    ]
+  - types: [search]
+    screens: [CHL-07, CAL-07, CHN-22, CON-06, INF-06, INF-43, NAV-08, SET-38]
+  - types: [detail]
+    screens: [FILE-05, NOTE-11, NOTE-26, NOTE-27, TASK-09, TASK-42, CON-09, CAL-35]
+  - types: [form]
+    screens: [
+      CAL-09, CAL-20, CHL-21, CHL-22, CON-27, CON-39, CON-43, FILE-20, FRM-17,
+      NOTE-41, NOTE-64, NOTE-66, SPC-05, TASK-04, TASK-52, TASK-66, TASK-74, TASK-100,
+      APP-08, BKP-16, BKP-26, BKP-29, CAL-12, CAL-14, CAL-19, CAL-21, CAL-25, CAL-33, CAL-34, CAL-36,
+      CHL-11, CHL-30, CHN-10, CON-03, CON-13, FILE-03, FRM-06, FRM-07, FRM-19, FRM-21, FRM-23,
+      INF-08, INF-16, INF-20, INF-25, INF-45, INF-47, MSG-12, NOTE-38, NOTE-43,
+      PRF-03, PRF-04, PRF-05, PRF-07, PRF-09, PRF-14, PRF-15, PRF-16, PRF-17, PRF-18, PRF-19, PRF-20, PRF-21,
+      SET-37, SET-40, SPC-35, SPC-52, SPC-54, SPC-55, SPC-56, SPC-58,
+      TASK-03, TASK-13, TASK-14, TASK-16, TASK-29, TASK-32, TASK-40, TASK-44, TASK-54, TASK-60, TASK-67, TASK-70, TASK-71, TASK-72
+    ]

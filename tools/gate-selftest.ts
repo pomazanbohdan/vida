@@ -115,7 +115,8 @@ try {
     if (!c.name.startsWith("частковий")) await $`git add -A -f -- . :!node_modules :!build`.cwd(repo).quiet();
     const r = await $`bun tools/gate.ts pre-commit`.cwd(repo).nothrow().quiet();
     const out = r.stdout.toString() + r.stderr.toString();
-    const ok = out.includes(c.expect) && (c.expect === "✓") === (r.exitCode === 0);
+    const ok = out.includes(c.expect) && (c.expect === "✓") === (r.exitCode === 0)
+      && (r.exitCode !== 0 || out.includes("Стани демо ·"));
     if (!ok) failed++;
     console.log(`${ok ? "ok  " : "FAIL"} ${c.name}${ok ? "" : `\n${out.slice(-700)}`}`);
   }
