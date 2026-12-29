@@ -12,6 +12,8 @@
     "app:dev": "bun tools/app.ts serve",
     "app:build": "bun tools/app.ts build",
     "app:test": "bun tools/app-test.ts",
+    "ui:states": "bun tools/ui/preview-states.ts",
+    "ui:states:watch": "bun --hot tools/ui/preview-states.ts",
     "ui:ir": "bun tools/ui/ir.ts",
     "l10n": "bun tools/l10n/check.ts"
   },

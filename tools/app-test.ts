@@ -3,6 +3,7 @@
 import { join, sep } from "node:path";
 import { ROOT, prototype } from "./lib.ts";
 import { buildApp, DIST } from "./app.ts";
+import { scenarios } from "../test-app/src/scenarios.ts";
 
 await buildApp();
 const serve = () => Bun.serve({
@@ -23,11 +24,11 @@ const problems: string[] = [];
 const shots = process.argv.slice(2);
 
 // вікно з власним портом має власний localStorage, тож прогони не заважають один одному
-const open = async () => {
+const open = async (suffix = "") => {
   const own = serve();
   const at = `http://127.0.0.1:${own.port}/`;
   const tab = new Bun.WebView({ width: 390, height: 872 });
-  await tab.navigate(at);
+  await tab.navigate(at + suffix);
   return { tab, at, close: async () => (tab.close(), await own.stop(true)) };
 };
 
@@ -86,6 +87,28 @@ const screensRun = Promise.all(Array.from({ length: Math.min(6, cores) }, async 
 // поведінка: фокус на «Скасувати», «Назад» за прямим посиланням, повернення після done: без цілі
 // замість пауз: екран зʼявився й сторінка стихла (100 мс без змін, не довше 2 с)
 const settled = `new Promise(done=>{let t;const end=()=>{if((!document.querySelector('main[data-screen]')||'busy' in document.documentElement.dataset||'moving' in document.documentElement.dataset)&&Date.now()-t0<5000){t=setTimeout(end,50);return}o.disconnect();removeEventListener('hashchange',poke);done()};const poke=()=>{clearTimeout(t);t=setTimeout(end,Date.now()-t0<2000?150:0)};const t0=Date.now(),o=new MutationObserver(poke);o.observe(document.documentElement,{subtree:true,childList:true,attributes:true,characterData:true});addEventListener('hashchange',poke);poke()})`;
+const stateChecks = (async () => {
+  for (const { anchors, value, label } of scenarios) for (const id of anchors) {
+    const w = await open(`?states=${value}#${id}`);
+    try {
+      await w.tab.evaluate(settled);
+      const result = await w.tab.evaluate<string>(`(async()=>{
+        const q=s=>document.querySelector(s), panel=q('[data-state="${value}"]');
+        if(!panel?.innerText.includes(${JSON.stringify(label)}) || !q('main select'))return 'немає стану';
+        if('${value}'==='revoked' && q('main a'))return 'видно вміст';
+        if('${value}'==='empty' && q('a[href="#MSG-01"]'))return 'видно чати';
+        if('${value}'==='not-sent' && !q('main').innerText.includes('Спробувати ще раз'))return 'немає повтору';
+        panel.querySelector('button').click();
+        await ${settled};
+        const target=${JSON.stringify(value === "empty" ? "CHL-19" : value === "revoked" ? "NAV-01" : id)};
+        return q('[data-state]') || !q('main')?.dataset.screen.startsWith(target+' ') ? 'дія не спрацювала' : '';
+      })()`);
+      if (result) problems.push(`${id} ${value}: ${result}`);
+    } finally {
+      await w.close();
+    }
+  }
+})();
 const probe = async (from: string, script: string) => {
   await settle(from);
   await Bun.sleep(150);
@@ -274,7 +297,7 @@ await Promise.all(Array.from({ length: Math.min(10, cores) }, async () => {
   tab.close();
   await own.stop(true);
 }));
-await Promise.all([screensRun, firstActs]);
+await Promise.all([screensRun, firstActs, stateChecks]);
 await second.close();
 for (const id of shots) {
   // десктопні знімаються у вікні ноутбука

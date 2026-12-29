@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
-import { chatStates } from "./states.ts";
+import { patterns } from "./state-rules.ts";
+import { screenStates, type StateCache } from "./states.ts";
 
 function sample(screen: string, ...keys: string[]) {
   return {
@@ -16,7 +17,7 @@ function sample(screen: string, ...keys: string[]) {
 test("недоступний релей не ховає локальні результати й не означає офлайн", () => {
   const base = sample("CHL-07", "chat.chl07.public_channels_relays");
   base.states.push("CHL-08", "CHL-09");
-  const result = chatStates([
+  const result = screenStates([
     sample(
       "CHL-08",
       "chat.chl08.relays_unavailable_searching_this_device",
@@ -35,7 +36,7 @@ test("недоступний релей не ховає локальні рез�
 });
 
 test("доступ до файлу і доставка повідомлення незалежні", () => {
-  const { matches } = chatStates([
+  const { matches } = screenStates([
     sample("MSG-29", "msg.file_no_access", "msg.delivered_of", "field.message"),
   ]);
   expect(matches[0]?.facts.map((f) => [f.resource, f.value])).toEqual([
@@ -45,7 +46,7 @@ test("доступ до файлу і доставка повідомлення 
 });
 
 test("перевірка прав і карантин чернетки не залежать від індикатора мережі", () => {
-  const { matches } = chatStates([
+  const { matches } = screenStates([
     sample("NAV-10", "status.offline", "nav.rights_need_check"),
     sample(
       "NAV-11",
@@ -69,20 +70,18 @@ test("довідка та меню не є станом доставки, нев
     sample("MSG-53", "msg.status_help", "msg.status.failed"),
     sample("ACT-02"),
   ];
-  const result = chatStates(screens);
-  expect(result.scanned).toBe(3);
+  const result = screenStates(screens);
+  expect(result.scanned).toBe(4);
   expect(result.review.map((r) => r.value)).toEqual(["not-sent"]);
-  expect(result.unclassifiedVariants).toEqual(["MSG-45"]);
-  expect(
-    chatStates([
-      ...screens,
-      sample("MSG-99", "field.message", "msg.status.failed"),
-    ]).review,
-  ).toEqual([]);
+  expect(result.unclassifiedVariants).toEqual(["MSG-45", "ACT-02"]);
+  const failed = sample("MSG-99", "field.message", "msg.status.failed");
+  expect(screenStates([...screens, failed]).review).toEqual(result.review);
+  base.states.push("MSG-99");
+  expect(screenStates([...screens, failed]).review).toEqual([]);
 });
 
 test("порожні нотатки не закривають прогалину списку чатів", () => {
-  const result = chatStates([
+  const result = screenStates([
     sample(
       "CHL-01",
       "tab.all",
@@ -98,7 +97,7 @@ test("порожні нотатки не закривають прогалину
 });
 
 test("два індикатори доставки мають окремі джерела в макеті", () => {
-  const { matches } = chatStates([
+  const { matches } = screenStates([
     sample("MSG-52", "msg.synced", "msg.sending"),
   ]);
   expect(matches[0]?.facts.map((f) => f.nodes)).toEqual([
@@ -108,9 +107,57 @@ test("два індикатори доставки мають окремі дж�
 });
 
 test("запит доступу ще не відкриває файл", () => {
-  const { matches } = chatStates([sample("MSG-31", "msg.request_sent")]);
+  const { matches } = screenStates([sample("MSG-31", "msg.request_sent")]);
   expect(matches[0]?.facts.map((f) => f.value)).toEqual([
     "no-access",
     "request-sent",
   ]);
+});
+
+test("прогалина належить конкретному екрану, навіть коли в розділі є збіг", () => {
+  const list = sample("CHL-01", "tab.all");
+  const search = sample("CHL-07", "field.search", "tab.all", "state.empty");
+  expect(screenStates([list, search]).review.map((r) => r.anchors)).toEqual([
+    ["CHL-01"],
+    ["CHL-07"],
+  ]);
+  const group = sample("MSG-01", "field.message", "msg.status.failed");
+  expect(screenStates([group, sample("MSG-02")]).review[0]?.anchors).toEqual([
+    "MSG-02",
+  ]);
+});
+
+test("довідки, факти та екрани без збігів утворюють неперетинні групи", () => {
+  const out = screenStates([
+    sample("FILE-13", "file.not_downloaded"),
+    sample("SPC-78", "status.offline"),
+    sample("FILE-08", "file.not_downloaded"),
+    sample("NOTE-01"),
+  ]);
+  expect(out.reference).toEqual(["FILE-13", "SPC-78"]);
+  expect(out.matches.map((m) => m.screen)).toEqual(["FILE-08"]);
+  expect(out.unclassified).toEqual(["NOTE-01"]);
+});
+
+test("зміна правила зачіпає один розділ, повний і швидкий результат збігаються", () => {
+  const ir = [
+    sample("NOTE-26", "status.offline"),
+    sample("SPC-81", "spc.access_revoked"),
+    sample("MSG-52", "msg.sending"),
+  ];
+  const cache: StateCache = new Map();
+  const first = screenStates(ir, cache);
+  const changed: string[] = [];
+  expect(screenStates(ir, cache, changed)).toEqual(first);
+  expect(changed).toEqual([]);
+  const saved = patterns.MSG;
+  try {
+    patterns.MSG = [];
+    const after = screenStates(ir, cache, changed);
+    expect(changed).toEqual(["MSG"]);
+    expect(after).toEqual(screenStates(ir));
+    expect(after.matches.map((m) => m.screen)).toEqual(["NOTE-26", "SPC-81"]);
+  } finally {
+    patterns.MSG = saved;
+  }
 });

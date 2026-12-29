@@ -1,7 +1,7 @@
 // Макет і переходи → проміжний опис UI (build/ui/ir.json) з перевіркою. Запуск: bun run ui:ir
 import { join } from "node:path";
 import { ROOT } from "../lib.ts";
-import { chatStates } from "./states.ts";
+import { screenStates } from "./states.ts";
 import { baked, catalogs, check, type Fixed } from "../l10n/check.ts";
 import type { Link, Node, Screen } from "../../test-app/src/types.ts";
 
@@ -278,9 +278,9 @@ if (import.meta.main) {
     console.log(`написи без ключа в закритих розділах:\n${lost.join("\n")}`);
     process.exit(1);
   }
-  const states = chatStates(ir);
+  const states = screenStates(ir);
   await Bun.write(join(ROOT, "build/ui/states.json"), JSON.stringify(states, null, 2));
-  console.log(`Стани чатів: ${states.matches.length} екранів, вирішити: ${states.review.length} → build/ui/states.json`);
+  console.log(`Стани UI: ${states.matches.length} екранів, вирішити: ${states.review.length} → build/ui/states.json`);
   await Bun.write(join(ROOT, "build/ui/ir.json"), JSON.stringify(ir));
   const tokens = await yaml<Scale>("spec/ui/tokens.yaml");
   const off = offscale(ir.map((s) => s.root), tokens);
