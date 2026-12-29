@@ -8,6 +8,7 @@
     "units": "cd blood && blood run vida.units.main --",
     "repo": "cd blood && blood run vida.repo.main --",
     "spec": "cd blood && blood run vida.spec.main --",
+    "snapshot": "cd blood && blood run --slot snapshot --frozen vida.verify.main -- snapshot",
     "baseline": "cd blood && blood run vida.verify.main -- baseline",
     "audit": "cd blood && blood run vida.verify.main -- audit",
     "verify": "cd blood && blood run vida.verify.main -- verify",

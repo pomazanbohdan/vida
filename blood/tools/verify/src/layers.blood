@@ -1,0 +1,77 @@
+namespace vida.audit.verify
+
+fn nearest(n: std.json.DocNode) -> i64 {
+    std.f64.to_i64(std.f64.floor((n.as_f64() ?? 0.0)+0.5))
+}
+
+fn geometry(rect: std.json.DocNode) -> str {
+    let parts = Vec.new<str>()
+    let items = rect.elems()
+    while items.next(rect) is .Some(n) { parts.push("${nearest(n)}") }
+    std.text.join(parts,",")
+}
+
+fn opacity(value: std.json.DocNode, prefix: str) -> str {
+    let alpha = value.as_f64() ?? 1.0
+    if alpha >= 1.0 { return "" }
+    let n = std.f64.to_u64(std.f64.floor(alpha*100.0+0.5))
+    "$prefix${n/100}.${(n/10)%10}${n%10}"
+}
+
+fn paints(node: std.json.DocNode) -> str {
+    if !node.is_array() { return "mixed" }
+    let values = Vec.new<str>()
+    let items = node.elems()
+    while items.next(node) is .Some(value) {
+        if value.as_str() is .Some(name) { values.push(move name); continue }
+        if !value.is_array() { values.push(""); continue }
+        let rgb = Vec.new<u8>()
+        for i in 0..3 {
+            let .Some(channel) = value.at(i) else { continue }
+            let scaled = std.f64.floor((channel.as_f64() ?? 0.0)*255.0+0.5)
+            rgb.push(std.u64.to_u8(std.f64.to_u64(scaled)))
+        }
+        let suffix = if value.at(3) is .Some(a) { opacity(a,"@") } else { "" }
+        values.push("#${std.enc.hex_str(rgb[0..rgb.len()])}$suffix")
+    }
+    std.text.join(values,"+")
+}
+
+fn layer(n: std.json.DocNode) -> str {
+    let depth = if n.get("depth") is .Some(d) { d.as_u64() ?? 0 } else { 0 }
+    let visible = if n.get("visible") is .Some(v) { v.as_bool() ?? false } else { false }
+    let mark = if visible { "" } else { "~" }
+    let kind = vida.ir.text(n,"type")
+    let head = vida.ir.text(n,"name")
+    if kind == "TEXT" { head = std.json.encode(vida.ir.text(n,"chars")) }
+    if kind == "INSTANCE" { head = "$head <${vida.ir.text(n,"component")}>" }
+    let style = Vec.new<str>()
+    if n.get("rect") is .Some(rect) { style.push(geometry(rect)) }
+    if n.get("fill") is .Some(fill) {
+        let p = paints(fill)
+        if !p.is_empty() { style.push(move p) }
+    }
+    if n.get("stroke") is .Some(stroke) { style.push("s:${paints(stroke)}") }
+    if n.get("radius") is .Some(radius) {
+        if (radius.as_f64() ?? 0.0) != 0.0 { style.push("r:${radius.encode()}") }
+    }
+    if kind == "TEXT" { style.push("${vida.ir.text(n,"size")} ${vida.ir.text(n,"style")}") }
+    if n.get("opacity") is .Some(alpha) {
+        let suffix = opacity(alpha,"o:")
+        if !suffix.is_empty() { style.push(move suffix) }
+    }
+    "${std.text.repeat("  ",depth)}$mark$head | ${std.text.join(style," ")}"
+}
+
+fn layers(n: std.json.DocNode) -> Vec<str> {
+    let rows = Vec.new<str>()
+    let .Some(items) = n.get("layers") else { return rows }
+    let nodes = items.elems()
+    while nodes.next(items) is .Some(item) { rows.push(layer(item)) }
+    move rows
+}
+
+test "unresolved colour retains its position in a paint list" {
+    let doc = std.json.Doc.parse("[null,\"card\"]")?
+    assert paints(doc.root()) == "+card"
+}

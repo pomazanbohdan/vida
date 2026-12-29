@@ -1,0 +1,137 @@
+namespace vida.audit.verify
+
+fn png_signature(bytes: [u8]) -> bool {
+    bytes.len() >= 8 && bytes[0] == 137 && bytes[1] == 80 && bytes[2] == 78 && bytes[3] == 71 &&
+        bytes[4] == 13 && bytes[5] == 10 && bytes[6] == 26 && bytes[7] == 10
+}
+
+fn write_png(dir: str, key: str, data: str) -> str needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    let bytes = std.enc.base64_decode_vec(std.bytes.of_str(data),.Standard)?
+    if !png_signature(bytes[0..bytes.len()]) { return "" }
+    let file = "$dir/$key.png"
+    if (std.sys.Fs.read(file) ?? Vec.new<u8>()) != bytes {
+        std.sys.Fs.write_atomic(file,bytes[0..bytes.len()])?
+    }
+    short_hash(bytes[0..bytes.len()])
+}
+
+fn project_snapshot(root: std.json.DocNode, dir: str) -> Option<Capture> needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let proto = std.json.Doc.parse(std.sys.Fs.read_text("../design/prototypes/screens.json")?)?
+    let library = library_rows(root,std.sys.Fs.read_text("../design/system/palettes.json")?)
+    let .Some(screens) = root.get("screens") else { return .None }
+    if !screens.is_array() || screens.len() == 0 || library.len() < 2 || !proto.root().is_object() { return .None }
+    let entries = Map.new<str,str>()
+    let keys = Vec.new<str>()
+    let frames = screens.elems()
+    std.sys.Fs.make_dir_all(dir)?
+    while frames.next(screens) is .Some(frame) {
+        let key = screen_key(vida.ir.text(frame,"name"),vida.ir.text(frame,"page"))
+        if key.is_empty() || entries.contains(key) { return .None }
+        let .Some(tree) = frame.get("layers") else { return .None }
+        if !tree.is_array() || tree.len() == 0 { return .None }
+        let hash = write_png(dir,key,vida.ir.text(frame,"png"))?
+        if hash.is_empty() { return .None }
+        let line = shot_row(frame,key,hash,proto.root())
+        keys.push(key.clone())
+        entries.insert(move key,move line)
+    }
+    keys.sort_by_key(|key| std.text.lower(key))
+    let rows = Vec.new<str>()
+    for key in keys {
+        let .Some(row) = entries.remove(key) else { return .None }
+        rows.push(move row)
+    }
+    .Some(Capture { screens: move rows, library: move library })
+}
+
+fn snapshot_key() -> str needs { std.sys.Fs } fails { std.sys.IoError } {
+    let parts = Vec.new<str>()
+    for file in ["../design/screens/vida.fig","../bun.lock","packages/design/src/reader.blood","tools/verify/snapshot.js"] {
+        parts.push(vida.design.hash_file(file)?)
+    }
+    vida.design.digest(std.bytes.of_str(std.text.join(parts,"")))
+}
+
+fn projection_key(key: str) -> str needs { std.sys.Fs } fails { std.sys.IoError } {
+    let parts: Vec<str> = [key.clone()]
+    for file in ["../design/prototypes/screens.json","../design/system/palettes.json","tools/verify/src/projection.blood","tools/verify/src/layers.blood","tools/verify/src/snapshot.blood","package.lock"] {
+        parts.push(vida.design.hash_file(file)?)
+    }
+    for file in std.sys.Fs.list("packages/ir/src")? {
+        if file.name.ends_with(".blood") { parts.push(vida.design.hash_file("packages/ir/src/${file.name}")?) }
+    }
+    parts.sort()
+    vida.design.digest(std.bytes.of_str(std.text.join(parts,"")))
+}
+
+fn projected(dir: str, key: str) -> Option<Capture> needs { std.sys.Fs } {
+    let stamp = std.sys.Fs.read_text("../build/cache/vida-projection.sha256") ?? ""
+    if !stamp.starts_with(key) { return .None }
+    let data = std.sys.Fs.read_text("../build/cache/vida-projection.json") ?? ""
+    if stamp != "$key${vida.design.digest(std.bytes.of_str(data))}" { return .None }
+    let now = std.json.decode<Capture>(data) ?? return .None
+    if now.screens.is_empty() || now.library.is_empty() { return .None }
+    for row in now.screens {
+        let shot = std.json.decode<Shot>(row) ?? return .None
+        if shot.key.is_empty() || shot.key != screen_key(shot.name,shot.page) || shot.png.len() != 16 { return .None }
+        let hash = vida.design.hash_file("$dir/${shot.key}.png") ?? ""
+        if !hash.starts_with(shot.png) { return .None }
+    }
+    .Some(move now)
+}
+
+fn snapshot(dir: str, refresh: bool) -> Option<Capture> needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let custom = std.os.env("OPENPENCIL") ?? ""
+    let cacheable = custom.is_empty() && (std.os.env("VIDA_NOCACHE") ?? "").is_empty()
+    let key = snapshot_key()?
+    let version = projection_key(key)?
+    if cacheable && !refresh {
+        if projected(dir,version) is .Some(now) { return .Some(move now) }
+    }
+    let cache = "../build/cache/vida-snapshot.json"
+    let stamp = "../build/cache/vida-snapshot.sha256"
+    let saved = if cacheable && !refresh { std.sys.Fs.read_text(stamp) ?? "" } else { "" }
+    let input = if saved.starts_with(key) { std.sys.Fs.read_text(cache) ?? "" } else { "" }
+    let cached = !input.is_empty() && saved == "$key${vida.design.digest(std.bytes.of_str(input))}"
+    if !cached { input = vida.design.read_fig("tools/verify/snapshot.js",custom)? }
+    if input.is_empty() { return .None }
+    let doc = std.json.Doc.parse(input)?
+    let capture = project_snapshot(doc.root(),dir)?
+    if cacheable && !cached && capture.is_some() {
+        std.sys.Fs.make_dir_all("../build/cache")?
+        std.sys.Fs.write_atomic(cache,std.bytes.of_str(input))?
+        let value = "$key${vida.design.digest(std.bytes.of_str(input))}"
+        std.sys.Fs.write_atomic(stamp,std.bytes.of_str(value))?
+    }
+    if cacheable && capture is .Some(now) {
+        let data = std.json.encode(now)
+        let value = "$version${vida.design.digest(std.bytes.of_str(data))}"
+        std.sys.Fs.write_atomic("../build/cache/vida-projection.json",std.bytes.of_str(data))?
+        std.sys.Fs.write_atomic("../build/cache/vida-projection.sha256",std.bytes.of_str(value))?
+    }
+    move capture
+}
+
+fn snapshot_cli(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    if args.contains("-h") || args.contains("--help") {
+        std.sys.Stdio.write_out("bun run snapshot [--capture] [--refresh] [--json | -q]\nЗняти шари, переходи, бібліотеку та PNG без оновлення spec/baseline.\n--capture  PNG у build/baseline/png замість build/verify/png.\n--refresh  Перечитати .fig через OpenPencil й оновити кеш.\n--json  Вивести всі дані знімка.\n-q, --quiet  Лише помилки.\n")?
+        return 0
+    }
+    let quiet = args.contains("-q") || args.contains("--quiet")
+    let json = args.contains("--json")
+    let refresh = args.contains("--refresh")
+    let capture = args.contains("--capture")
+    let count: u64 = 0
+    if quiet || json { count += 1 }
+    if refresh { count += 1 }
+    if capture { count += 1 }
+    if count != args.len() { std.sys.Stdio.write_err_bytes(std.bytes.of_str("bun run snapshot --help\n"))?; return 2 }
+    let dir = if capture { "../build/baseline/png" } else { "../build/verify/png" }
+    let .Some(now) = snapshot(dir,refresh)? else {
+        std.sys.Stdio.write_err_bytes(std.bytes.of_str("Некоректний знімок OpenPencil\n"))?
+        return 1
+    }
+    if json { std.sys.Stdio.write_out(std.json.encode(now))? }
+    else if !quiet { std.sys.Stdio.write_out("Знімок · ${now.screens.len()} екранів · ${now.library.len()} записів бібліотеки · $dir\n")? }
+    0
+}

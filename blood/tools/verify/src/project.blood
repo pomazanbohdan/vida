@@ -94,13 +94,11 @@ fn compare(now: Capture, screens: str, library: str, mut issues: Vec<str>) fails
     }
 }
 
-fn baseline(mut issues: Vec<str>) needs { std.sys.Fs, std.sys.Process } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
-    let r = std.sys.Process.run_status(bun(["tools/baseline.ts","--snapshot"]))?
-    if !success(r) {
-        issues.push("еталон: ${excerpt(r.stderr,800)}")
+fn baseline(mut issues: Vec<str>) needs { std.sys.Fs, std.sys.Process, std.sys.Stdio, std.sys.Env } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let .Some(now) = snapshot("../build/verify/png",false)? else {
+        issues.push("еталон: некоректний знімок OpenPencil")
         return
     }
-    let now = std.json.decode<Capture>(r.stdout)?
     compare(now,std.sys.Fs.read_text("../spec/baseline/screens.jsonl")?,std.sys.Fs.read_text("../spec/baseline/library.jsonl")?,mut issues)?
 }
 

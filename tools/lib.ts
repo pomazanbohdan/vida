@@ -73,33 +73,3 @@ async function run<T>(code: string, out?: string): Promise<T> {
 
 export const transpile = (source: string) =>
   new Bun.Transpiler({ loader: "ts" }).transformSync(source);
-
-/** Виконує TS-скрипт із `tools/figma`: файл оголошує `main`, результат — JSON. */
-export async function pencil<T>(script: string): Promise<T> {
-  const source = await Bun.file(join(ROOT, "tools/figma", script)).text();
-  return evaluate<T>(`${transpile(source)}\nreturn await main()`);
-}
-
-export interface Link {
-  r: number[];
-  to: string;
-  k: string;
-  a?: string;
-  t?: number;
-}
-export interface ProtoScreen {
-  name: string;
-  page: string;
-  w: number;
-  h: number;
-  links: Link[];
-  states: string[];
-}
-
-/** Екрани зібраного прототипу: переходи й стани вже розгорнуті. */
-export async function prototype(): Promise<Record<string, ProtoScreen>> {
-  return Bun.file(join(ROOT, "design/prototypes/screens.json")).json() as Promise<Record<string, ProtoScreen>>;
-}
-
-export const screenKey = (name: string, page: string) =>
-  (page.includes("Темна") ? "dark-" : "") + name.split(" ")[0];

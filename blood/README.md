@@ -89,7 +89,9 @@ GitHub Pages публікує лише `build/apps/web`. Стала оболон
 
 `bun run audit` перевіряє наявний прототип, маніфест, доступ, ID, правила, кейси, переклади, хеші поведінки, локальні й глобальні заглушки та реєстр за один запуск Blood. Опції `-q`, `-n 5`, `--json` описано в `--help`. Для повторних запусків із каталогу blood виконайте `blood build vida.verify.main --release --frozen -o ../build/bin/vida-verify.exe`, далі `../build/bin/vida-verify.exe`. Після зміни коду перебудуйте бінарник.
 
-`bun run verify --fast` також перезбирає прототип, перевіряє типи, лінт і актуальність даних UI. Повний `bun run verify` додає звірку з еталоном. Обидва режими підтримують `--json` або `-q` і `-n N`. З каталогу blood готовий бінарник запускається як `../build/bin/vida-verify.exe verify --fast`. Команда `bun tools/baseline.ts --snapshot` лише формує знімок через OpenPencil, не змінюючи еталонів.
+`bun run verify --fast` також перезбирає прототип, перевіряє типи, лінт і актуальність даних UI. Повний `bun run verify` додає звірку з еталоном. Обидва режими підтримують `--json` або `-q` і `-n N`. З каталогу blood готовий бінарник запускається як `../build/bin/vida-verify.exe verify --fast`.
+
+Команда `bun run snapshot` читає шари, бібліотеку й PNG за один виклик OpenPencil, без запису в spec/baseline. Типово виводить підсумок і зберігає PNG у build/verify/png. Опція --capture змінює каталог на build/baseline/png, --json виводить повний знімок, -q залишає тільки помилки, --refresh оновлює кеш із макета. Для повторних запусків Blood перевіряє контрольні суми джерел, JSON і кожного PNG. OPENPENCIL і VIDA_NOCACHE вимикають кеш.
 
 `bun run baseline` оновлює три файли в `spec/baseline`. Запис кожного файла атомарний і лише за зміни вмісту. `--help` і `-q` доступні. Для порівняння без запису використовуйте `bun run verify`.
 

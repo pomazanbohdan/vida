@@ -1,0 +1,99 @@
+namespace vida.audit.verify
+
+fn short_hash(bytes: [u8]) -> str {
+    let digest = std.crypto.sha256(bytes)
+    std.enc.hex_str(digest[0..8])
+}
+
+fn screen_key(name: str, page: str) -> str {
+    let id = std.text.split(name," ")[0].clone()
+    if !vida.ir.valid_id(id) { return "" }
+    if page.contains("Темна") { "dark-$id" } else { id.clone() }
+}
+
+fn link_label(link: std.json.DocNode) -> str {
+    let kind = if link.get("k").is_some() { vida.ir.text(link,"k") } else { "undefined" }
+    let area = if link.get("r") is .Some(r) { r.encode() } else { "[]" }
+    let arg = vida.ir.text(link,"a")
+    let label = if arg.is_empty() { "" } else { "$arg = " }
+    let value = if link.get("v") is .Some(v) { " v=${v.encode()}" } else { "" }
+    let toggle = if link.get("t") is .Some(t) { " t=${t.encode()}" } else { "" }
+    "$kind $area $label${vida.ir.text(link,"to")}$value$toggle"
+}
+
+// OpenPencil prefixes SVG identifiers with a per-export counter.
+fn svg_hash(svg: str) -> str {
+    let bytes = std.bytes.of_str(svg)
+    let result = Vec.new<u8>()
+    let i: u64 = 0
+    while i < bytes.len() {
+        if bytes[i] == 116 {
+            let end = i+1
+            while end < bytes.len() && bytes[end] >= 48 && bytes[end] <= 57 { end += 1 }
+            if end > i+1 && end < bytes.len() && bytes[end] == 45 { i = end+1; continue }
+        }
+        result.push(bytes[i])
+        i += 1
+    }
+    short_hash(result[0..result.len()])
+}
+
+fn toggle_label(g: std.json.DocNode) -> str {
+    let area = if g.get("r") is .Some(r) { geometry(r) } else { "" }
+    let on = if g.get("on") is .Some(v) { v.as_bool() ?? false } else { false }
+    let status = if on { "on" } else { "off" }
+    "${vida.ir.text(g,"kind")} $status [$area] ${vida.ir.text(g,"l")} ${svg_hash(vida.ir.text(g,"svg"))}"
+}
+
+fn shot_row(n: std.json.DocNode, key: str, png: str, proto: std.json.DocNode) -> str {
+    let links = Vec.new<str>()
+    let toggles = Vec.new<str>()
+    let states = "[]"
+    if proto.get(key) is .Some(p) {
+        if p.get("links") is .Some(items) {
+            let list = items.elems()
+            while list.next(items) is .Some(link) { links.push(link_label(link)) }
+        }
+        if p.get("tg") is .Some(items) {
+            let list = items.elems()
+            while list.next(items) is .Some(g) { toggles.push(toggle_label(g)) }
+        }
+        if p.get("states") is .Some(items) { states = items.encode() }
+    }
+    let name = std.json.encode(vida.ir.text(n,"name"))
+    let page = std.json.encode(vida.ir.text(n,"page"))
+    let w = if n.get("w") is .Some(v) { nearest(v) } else { 0 }
+    let h = if n.get("h") is .Some(v) { nearest(v) } else { 0 }
+    let tree = std.json.encode(layers(n))
+    "{\"key\":\"$key\",\"name\":$name,\"page\":$page,\"w\":$w,\"h\":$h,\"tree\":$tree,\"links\":${std.json.encode(links)},\"states\":$states,\"toggles\":${std.json.encode(toggles)},\"png\":\"$png\"}"
+}
+
+fn library_rows(root: std.json.DocNode, palette: str) -> Vec<str> {
+    let rows = Vec.new<str>()
+    let .Some(components) = root.get("library") else { return rows }
+    let .Some(variables) = root.get("variables") else { return rows }
+    if !components.is_array() || !variables.is_array() || components.len() == 0 { return rows }
+    let items = components.elems()
+    while items.next(components) is .Some(c) {
+        let name = std.json.encode(vida.ir.text(c,"name"))
+        rows.push("{\"name\":$name,\"tree\":${std.json.encode(layers(c))}}")
+    }
+    rows.sort()
+    let vars = variables.elems()
+    while vars.next(variables) is .Some(v) { rows.push(v.encode()) }
+    let normalized = std.text.replace(palette,"\r","")
+    rows.push("palettes.json ${short_hash(std.bytes.of_str(normalized))}")
+    move rows
+}
+
+test "snapshot paths and volatile SVG ids" {
+    assert screen_key("ONB-01 Welcome","Темна") == "dark-ONB-01"
+    assert screen_key("../outside","page").is_empty()
+    assert svg_hash("t13-clip") == svg_hash("t2-clip")
+    assert svg_hash("t-clip") != svg_hash("clip")
+}
+
+test "snapshot uses JS rounding, hidden layers and opacity" {
+    let doc = std.json.Doc.parse("{\"depth\":1,\"visible\":false,\"name\":\"Box\",\"rect\":[-1.5,0,1.5,20],\"fill\":[[1,0,0,0.4]],\"opacity\":0.45}")?
+    assert layer(doc.root()) == "  ~Box | -1,0,2,20 #ff0000@0.40 o:0.45"
+}

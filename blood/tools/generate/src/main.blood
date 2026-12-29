@@ -5,23 +5,6 @@ fn reject(message: str) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } 
     1
 }
 
-fn extract(custom: str) -> str needs { std.sys.Process, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
-    let local = if std.os.windows() { "../node_modules/.bin/openpencil.exe" } else { "../node_modules/.bin/openpencil" }
-    let program = if !custom.is_empty() { custom.clone() } else if std.sys.Fs.exists(local)? { local.clone() } else { "openpencil" }
-    let cmd = std.sys.command(program)
-    let adapter = std.sys.Fs.read_text("tools/generate/read.js")?
-    cmd.args = ["eval","../design/screens/vida.fig","-c",move adapter,"--json"]
-    let result = std.sys.Process.run_status(cmd)?
-    if result.status != (std.sys.Exit.Code { code: 0 }) {
-        std.sys.Stdio.write_err_bytes(std.bytes.of_str(result.stderr))?
-        return ""
-    }
-    // The CLI can append notices after the JSON document.
-    let first = std.text.split_once(result.stdout,"{") catch { std.NotFound { .. } => return "", }
-    let last = std.text.rsplit_once(first.after,"}") catch { std.NotFound { .. } => return "", }
-    "{${last.before}}"
-}
-
 fn save(path: str, content: str, check: bool) -> bool needs { std.sys.Fs } fails { std.sys.IoError } {
     if (std.sys.Fs.read_text(path) ?? "") == content { return true }
     if check { return false }
@@ -58,7 +41,7 @@ pub fn run_cli() -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Env, std.sys.P
     let saved = if cacheable && !refresh { std.sys.Fs.read_text(stamp) ?? "" } else { "" }
     let data = if saved.starts_with(hash) { std.sys.Fs.read_text(cache) ?? "" } else { "" }
     let cached = !data.is_empty() && saved == "$hash${vida.design.digest(std.bytes.of_str(data))}"
-    if !cached { data = extract(custom)? }
+    if !cached { data = vida.design.read_fig("tools/generate/read.js",custom)? }
     if data.is_empty() { return reject("OpenPencil не повернув екрани")? }
     let raw = std.json.Doc.parse(data)?
     let proto = std.json.Doc.parse(std.sys.Fs.read_text("../design/prototypes/screens.json")?)?
