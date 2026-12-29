@@ -23,7 +23,7 @@ scope:
       CON-01, CON-35, FILE-01, FILE-12, FILE-17, FILE-18,
       NOTE-01, NOTE-02, NOTE-06, NOTE-08, NOTE-09, NOTE-45, NOTE-54, NOTE-59, NOTE-60, NOTE-61, NOTE-62,
       TASK-01, TASK-06, TASK-22, TASK-23, TASK-24, TASK-47, TASK-48, TASK-76, TASK-83, TASK-94, TASK-95
-    ]
+      ]
   - types: [search]
     screens: [CHL-07, CAL-07, CHN-22, CON-06, INF-06, INF-43, NAV-08, SET-38]
   - types: [detail]
@@ -38,12 +38,12 @@ scope:
       PRF-03, PRF-04, PRF-05, PRF-07, PRF-09, PRF-14, PRF-15, PRF-16, PRF-17, PRF-18, PRF-19, PRF-20, PRF-21,
       SET-37, SET-40, SPC-35, SPC-52, SPC-54, SPC-55, SPC-56, SPC-58,
       TASK-03, TASK-13, TASK-14, TASK-16, TASK-29, TASK-32, TASK-40, TASK-44, TASK-54, TASK-60, TASK-67, TASK-70, TASK-71, TASK-72
-    ]
+      ]
   # Наступна група після звірки макетів і переходів.
   - types: [list, search]
     screens: [
       ACT-07, CHL-12, CHN-16, CON-18, MSG-16, TASK-46
-    ]
+      ]
   - types: [form]
     screens: [
       ACT-08, ACT-09, APP-24, BKP-07, BKP-18, BKP-19, BKP-20, CAL-10,
@@ -55,7 +55,7 @@ scope:
       ONB-02, ONB-04, PRF-12, PRF-13, RCV-01, RCV-15, RCV-16, SPC-01,
       SPC-17, SPC-36, SPC-40, SPC-43, SPC-50, SPC-68, SPC-69, SPC-92,
       SPC-93, TASK-10, TASK-101, TASK-61, WEB-08, WEB-09, WIN-02
-    ]
+      ]
   - types: [list]
     screens: [
       APP-01, APP-02, APP-04, APP-07, APP-14, APP-22, BKP-25, CAL-01,
@@ -73,7 +73,7 @@ scope:
       TASK-25, TASK-26, TASK-28, TASK-36, TASK-37, TASK-39, TASK-50, TASK-51,
       TASK-55, TASK-56, TASK-57, TASK-59, TASK-63, TASK-73, TASK-81, TASK-82,
       TASK-87, TASK-92, TASK-96, WIN-03
-    ]
+      ]
   - types: [detail]
     screens: [
       APP-05, APP-06, APP-09, APP-13, APP-17, APP-23, APP-25, APR-01,
@@ -87,23 +87,23 @@ scope:
       SPC-09, SPC-11, SPC-15, SPC-32, SPC-37, SPC-38, SPC-42, SPC-45,
       SPC-49, SPC-60, SPC-62, TASK-34, TASK-41, TASK-43, TASK-49, TASK-53,
       TASK-75
-    ]
+      ]
   - types: [form, list, search]
     screens: [
       CHL-20
-    ]
+      ]
   - types: [form, list]
     screens: [
       DATA-20, FRM-18
-    ]
+      ]
   - types: [search]
     screens: [
       INF-39, INF-40, MSG-14, NAV-21, NAV-22, NAV-23, SET-03, SPC-51
-    ]
+      ]
   - types: [detail, form]
     screens: [
       NOTE-13
-    ]
+      ]
 # Службові екрани та варіанти мають власну поведінку без додаткових пар загальних станів.
 standalone:
   - reason: Меню, налаштування або окрема дія
@@ -118,7 +118,7 @@ standalone:
       RCV-10, SET-01, SET-04, SET-10, SPC-04, SPC-07, SPC-08, SPC-22,
       SPC-44, SPC-48, SPC-57, SPC-88, TASK-07, TASK-27, TASK-35, TASK-45,
       TASK-62, TASK-65
-    ]
+      ]
   - reason: Крок сценарію або вже намальований стан
     screens: [
       ACT-03, ACT-04, ACT-05, BKP-01, BKP-02, BKP-03, BKP-04, BKP-05,
@@ -134,7 +134,7 @@ standalone:
       RCV-08, RCV-09, RCV-11, RCV-12, RCV-13, RCV-14, RCV-17, WEB-01,
       WEB-03, WEB-04, WEB-05, WEB-06, WEB-07, WEB-10, WEB-12, WEB-13,
       WEB-14
-    ]
+      ]
   - reason: Службовий екран або варіант наявного екрана
     screens: [
       APP-10, APP-11, APP-12, APP-15, APP-16, APP-19, APP-20, APP-21,
@@ -164,16 +164,16 @@ standalone:
       TASK-18, TASK-19, TASK-20, TASK-21, TASK-30, TASK-31, TASK-33, TASK-38,
       TASK-58, TASK-64, TASK-68, TASK-69, TASK-77, TASK-78, TASK-79, TASK-80,
       TASK-88, TASK-89, TASK-90, TASK-91, TASK-93, TASK-97, TASK-98, TASK-99
-    ]
+      ]
   - reason: Окремий стан дзвінка
     screens: [
       CALL-01, CALL-02, CALL-03, CALL-04, CALL-05, CALL-06, CALL-07, CALL-08,
       CALL-09, CALL-10, CALL-11, CALL-12, CALL-13, CALL-14, CALL-15, CALL-16,
       CALL-17, CALL-18, CALL-22, CALL-23, CALL-24, CALL-26, CALL-27
-    ]
+      ]
   - reason: Варіант мови або компонування
     screens: [
       CALL-19, CALL-20, CALL-21, NOTE-46, NOTE-47, NOTE-48, SET-22, SET-23,
       SET-24, TASK-84, TASK-85, TASK-86, WEB-02, WEB-11, WIN-01, WIN-04,
       WIN-05
-    ]
+      ]

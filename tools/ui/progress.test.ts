@@ -1,4 +1,3 @@
-import { packets, validate } from "./classify.ts";
 import { expect, test } from "bun:test";
 import { measure } from "./progress.ts";
 import { screens } from "./ir.ts";
@@ -146,33 +145,15 @@ test("окремий екран не збільшує покриття або к
       ),
     ).toThrow("standalone");
 });
-test("пакети зберігають розділи й не перетинаються", () => {
-  const parts = packets(all);
-  expect(parts).toHaveLength(3);
-  expect(
-    parts
-      .flat()
-      .map((s) => s.id)
-      .sort(),
-  ).toEqual(all.map((s) => s.id).sort());
-  const sections = parts.flatMap((p) => [
-    ...new Set(p.map((s) => s.id.split("-")[0])),
-  ]);
-  expect(new Set(sections).size).toBe(sections.length);
-  expect(packets([])).toEqual([]);
+
+test("черга класифікації не залежить від наявності сценаріїв", () => {
+  const other = sample[1].id;
+  const queue = measure(sample, spec, [{ ...binding("offline"), anchors: [other] }]);
+  expect(queue.unclassified.map((row) => row.id)).toEqual([other]);
+  expect(queue.unclassified[0]?.available).toEqual(["offline"]);
 });
-test("рішення агентів допускають кілька правил і відхиляють неповні або суперечливі відповіді", () => {
-  expect(validate([id], { list: [id], search: [id] })).toEqual([
-    { id, types: ["list", "search"] },
-  ]);
-  for (const data of [
-    {},
-    { list: ["UNKNOWN"] },
-    { list: [id, id] },
-    { list: [id], other: [id] },
-    { review: [id], form: [id] },
-    { missing: [id] },
-    { list: id },
-  ])
-    expect(() => validate([id], data)).toThrow();
+
+test("винятки й невідомі стани блокують підрахунок", () => {
+  expect(() => measure(sample, { ...spec, exceptions: { [id]: {} } }, [])).toThrow("винятків");
+  expect(() => measure(sample, { ...spec, kinds: {} }, [])).toThrow("Невідомий стан");
 });

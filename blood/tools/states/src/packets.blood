@@ -1,0 +1,107 @@
+namespace vida.states
+
+struct Batch { ids: Vec<str>, rank: u64 }
+
+fn packets(ids: Vec<str>) -> Vec<Batch> {
+    let groups = Map.new<str,Vec<str>>()
+    let order = Vec.new<str>()
+    for id in ids {
+        let section = std.text.split(id,"-")
+        let prefix = section.get(0) ?? ""
+        if !groups.contains(prefix) { order.push(prefix.clone()) }
+        let group = groups.remove(prefix) ?? Vec.new<str>()
+        group.push(id.clone())
+        groups.insert(move prefix,move group)
+    }
+    let sorted = Vec.new<Batch>()
+    for i in 0..order.len() {
+        let members = groups.remove(order[i]) ?? Vec.new<str>()
+        let weight = (ids.len()-members.len()) * (order.len()+1) + i
+        sorted.push(Batch { ids: move members, rank: weight })
+    }
+    sorted.sort_by_key(|g| g.rank)
+    let parts = Vec.new<Batch>()
+    for i in 0..3 { parts.push(Batch { ids: Vec.new<str>(), rank: i }) }
+    for group in sorted {
+        // Preserve tie order across successive stable sorts, including the last assignment.
+        for i in 0..parts.len() { parts[i].rank = parts[i].ids.len()*3 + i }
+        parts.sort_by_key(|b| b.rank)
+        for id in group.ids { parts[0].ids.push(id.clone()) }
+    }
+    let active = Vec.new<Batch>()
+    for part in parts {
+        if !part.ids.is_empty() { active.push(part.clone()) }
+    }
+    active
+}
+
+struct Details { words: Vec<str>, counts: Map<str,u64> }
+fn visit(node: std.json.DocNode, mut data: Details) {
+    let word = vida.ir.text(node,"t")
+    if !word.is_empty() && word != "Онлайн" { data.words.push(move word) }
+    if node.get("l") is .Some(link) {
+        let key = vida.ir.text(link,"k")
+        let count = data.counts.get(key) ?? 0
+        data.counts.insert(move key,count+1)
+    }
+    if node.get("ch") is .Some(children) {
+        for i in 0..children.len() {
+            if children.at(i) is .Some(child) { visit(child,mut data) }
+        }
+    }
+}
+
+fn excerpt(text: str) -> str {
+    let units: u64 = 0
+    let end: u64 = 0
+    for c in text.chars() {
+        units += if c > 65535 { 2 } else { 1 }
+        if units > 85 { break }
+        end += if c < 128 { 1 } else if c < 2048 { 2 } else if c < 65536 { 3 } else { 4 }
+    }
+    text[0..end].clone()
+}
+
+fn describe(node: std.json.DocNode) -> str {
+    let data = Details { words: Vec.new<str>(), counts: Map.new<str,u64>() }
+    visit(node,mut data)
+    let counts = Vec.new<str>()
+    for key in data.counts.keys_view() {
+        let n = data.counts.get(key) ?? 0
+        counts.push("$key$n")
+    }
+    let name = vida.ir.text(node,"name")
+    let links = std.text.join(counts," ")
+    let body = if data.words.len() < 2 { "" } else { excerpt(std.text.join(data.words.slice(1,data.words.len()),"·")) }
+    std.text.replace(std.text.replace("$name | $links | $body","\n"," "),"\r"," ")
+}
+
+fn validate(ids: Vec<str>, root: std.json.DocNode, mut result: Vec<str>, mut review: u64) -> str {
+    if !root.is_object() { return "Очікується об’єкт" }
+    let choices = Map.new<str,Vec<str>>()
+    for id in ids { choices.insert(id.clone(),Vec.new<str>()) }
+    let fields = root.fields()
+    let allowed: Vec<str> = ["list","form","detail","search","other","review"]
+    while fields.next(root) is .Some(f) {
+        let kind = f.key_str()
+        if !allowed.contains(kind) || !f.value.is_array() { return "Невідомий тип або формат $kind" }
+        for i in 0..f.value.len() {
+            let .Some(v) = f.value.at(i) else { return "Некоректний ID" }
+            let id = v.as_str() ?? ""
+            if id.is_empty() { return "Некоректний ID" }
+            let .Some(types) = choices.remove(id) else { return "Чужий ID $id" }
+            if types.contains(kind) { return "Повтор $id $kind" }
+            types.push(kind.clone())
+            choices.insert(move id,move types)
+        }
+    }
+    for id in ids {
+        let types = choices.remove(id) ?? Vec.new<str>()
+        if types.is_empty() { return "Пропуск $id" }
+        if types.len() > 1 && (types.contains("review") || types.contains("other")) { return "Суперечність $id" }
+        if types.contains("review") { review += 1 }
+        types.sort()
+        result.push("{\"id\":${std.json.encode(id)},\"types\":${std.json.encode(types)}}")
+    }
+    ""
+}

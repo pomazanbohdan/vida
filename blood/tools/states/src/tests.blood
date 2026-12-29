@@ -1,0 +1,36 @@
+namespace vida.states
+
+test "stable balancing keeps whole sections and the order of equal batches" {
+    let parts = packets(["AAA-01","AAA-02","BBB-01","CCC-01","DDD-01","EEE-01"])
+    assert parts.len() == 3
+    assert std.text.join(parts[0].ids,",") == "BBB-01,EEE-01"
+    assert std.text.join(parts[1].ids,",") == "CCC-01,DDD-01"
+    assert std.text.join(parts[2].ids,",") == "AAA-01,AAA-02"
+    assert packets([]).is_empty()
+    assert packets(["AAA-01"]).len() == 1
+}
+
+test "answers allow combined rules and reject foreign, missing, repeated or incompatible choices" {
+    let rows = Vec.new<str>()
+    let review: u64 = 0
+    let doc = std.json.Doc.parse("{\"search\":[\"A\"],\"list\":[\"A\"],\"review\":[\"B\"]}")?
+    assert validate(["A","B"],doc.root(),mut rows,mut review).is_empty()
+    assert review == 1 && rows.len() == 2
+    assert rows[0] == "{\"id\":\"A\",\"types\":[\"list\",\"search\"]}"
+    for bad in ["[]","{}","{\"list\":[1]}","{\"list\":[\"UNKNOWN\"]}","{\"list\":[\"A\",\"A\"]}","{\"list\":[\"A\"],\"other\":[\"A\"]}","{\"review\":[\"A\"],\"form\":[\"A\"]}","{\"missing\":[\"A\"]}","{\"list\":\"A\"}"] {
+        let invalid = std.json.Doc.parse(bad)?
+        assert !validate(["A"],invalid.root(),mut rows,mut review).is_empty()
+    }
+}
+
+test "scope merges different rules and rejects repeated or ambiguous entries" {
+    let header = "kinds: {empty: {}}\nrules: {list: [empty], search: [empty]}\nexceptions: {}\nscope:\n"
+    let cfg = config()
+    let row = "  - {types: [list, search], screens: [AAA-01]}\n"
+    assert read_scope(yaml.parse("$header$row")?,mut cfg).is_empty()
+    assert std.text.join(cfg.types.get("AAA-01") ?? Vec.new<str>(),",") == "list,search"
+    for bad in ["$row$row","${row}standalone: [{reason: other, screens: [AAA-01]}]","  - {types: [unknown], screens: [AAA-01]}","  - {types: [], screens: [AAA-01]}"] {
+        let fresh = config()
+        assert !read_scope(yaml.parse("$header$bad")?,mut fresh).is_empty()
+    }
+}

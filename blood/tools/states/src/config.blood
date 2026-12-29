@@ -1,0 +1,74 @@
+namespace vida.states
+
+struct Scope {
+    types: Map<str,Vec<str>>,
+    rules: Map<str,Vec<str>>,
+    separate: Map<str,str>,
+}
+
+fn names(doc: yaml.Doc, group: yaml.NodeId, field: str) -> Vec<str> {
+    let out = Vec.new<str>()
+    let .Some(seq) = doc.get(group,field) else { return out }
+    if !(doc.kind(seq) is .Seq) { return out }
+    for i in 0..doc.child_count(seq) {
+        let .Some(node) = doc.at(seq,i) else { return Vec.new<str>() }
+        let .Some(name) = doc.as_str(node) else { return Vec.new<str>() }
+        if name.is_empty() { return Vec.new<str>() }
+        out.push(move name)
+    }
+    out
+}
+
+fn read_scope(doc: yaml.Doc, mut cfg: Scope) -> str {
+    let .Some(root) = doc.root_id() else { return "Немає states.yaml" }
+    let .Some(ex) = doc.get(root,"exceptions") else { return "Немає exceptions" }
+    if !(doc.kind(ex) is .Map) || doc.child_count(ex) > 0 { return "Визначте вплив винятків states.yaml на покриття" }
+    let .Some(kinds) = doc.get(root,"kinds") else { return "Немає kinds" }
+    let .Some(rules) = doc.get(root,"rules") else { return "Немає rules" }
+    if !(doc.kind(kinds) is .Map) || !(doc.kind(rules) is .Map) { return "Некоректні kinds або rules" }
+    let .Some(groups) = doc.get(root,"scope") else { return "Немає scope" }
+    if !(doc.kind(groups) is .Seq) { return "Некоректний scope" }
+    for i in 0..doc.child_count(groups) {
+        let .Some(g) = doc.at(groups,i) else { return "Некоректна група" }
+        let types = names(doc,g,"types")
+        let ids = names(doc,g,"screens")
+        if types.is_empty() || ids.is_empty() { return "Порожня група states.yaml" }
+        for kind in types {
+            if !cfg.rules.contains(kind) {
+                let states = names(doc,rules,kind)
+                if states.is_empty() { return "Невідоме правило $kind" }
+                for value in states {
+                    if doc.get(kinds,value).is_none() { return "Невідомий стан $value" }
+                }
+                cfg.rules.insert(kind.clone(),move states)
+            }
+            for id in ids {
+                let assigned = cfg.types.remove(id) ?? Vec.new<str>()
+                if assigned.contains(kind) { return "Повтор типу $id $kind" }
+                assigned.push(kind.clone())
+                cfg.types.insert(id.clone(),move assigned)
+            }
+        }
+    }
+    if doc.get(root,"standalone") is .Some(other) {
+        if !(doc.kind(other) is .Seq) { return "Некоректний standalone" }
+        for i in 0..doc.child_count(other) {
+            let .Some(g) = doc.at(other,i) else { return "Некоректна група standalone" }
+            let .Some(r) = doc.get(g,"reason") else { return "Немає reason" }
+            let reason = doc.as_str(r) ?? ""
+            let ids = names(doc,g,"screens")
+            if std.text.trim(reason).is_empty() || ids.is_empty() { return "Порожня група standalone" }
+            for id in ids {
+                if cfg.types.contains(id) || cfg.separate.contains(id) {
+                    return "Невідомий або повторний екран standalone $id"
+                }
+                cfg.separate.insert(id.clone(),reason.clone())
+            }
+        }
+    }
+    ""
+}
+
+fn config() -> Scope {
+    Scope { types: Map.new<str,Vec<str>>(), rules: Map.new<str,Vec<str>>(), separate: Map.new<str,str>() }
+}
