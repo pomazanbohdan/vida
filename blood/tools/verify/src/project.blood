@@ -1,4 +1,4 @@
-namespace vida.verify
+namespace vida.audit.verify
 
 fn excerpt(s: str, limit: u64) -> str {
     let b = std.text.Builder.new()

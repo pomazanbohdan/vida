@@ -1,0 +1,67 @@
+namespace vida.tools.build
+
+fn output(name: str, windows: bool) -> str {
+    let stem = if name == "blood-index" { name.clone() } else { "vida-$name" }
+    let suffix = if windows { ".exe" } else { "" }
+    "../build/bin/$stem$suffix"
+}
+
+fn entry(name: str) -> str {
+    if name == "blood-index" { "blood_index.main" } else { "vida.$name.main" }
+}
+
+pub fn run_cli() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
+    let args = std.os.args()
+    let names = Vec.new<str>()
+    for dir in std.sys.Fs.list("tools/bin")? {
+        let name = dir.name
+        if std.sys.Fs.exists("tools/bin/$name/package.blood")? { names.push(name.clone()) }
+    }
+    names.sort()
+    let list = std.text.join(names," ")
+    if args.contains("--help") || args.contains("-h") {
+        std.sys.Stdio.write_out("bun run tools:build [CLI…] [--release] [-q]\nЗібрати вибрані CLI або всі в build/bin.\nДоступні: $list\n--release  Оптимізована збірка.\n-q, --quiet  Лише помилки.\n")?
+        return 0
+    }
+    let quiet = false
+    let release = false
+    let selected = Vec.new<str>()
+    for arg in args {
+        if arg == "--release" { release = true }
+        else if arg == "-q" || arg == "--quiet" { quiet = true }
+        else if !names.contains(arg) {
+            std.sys.Stdio.write_err_bytes(std.bytes.of_str("Невідомий CLI $arg. Доступні: $list\n"))?
+            return 2
+        } else if !selected.contains(arg) { selected.push(arg.clone()) }
+    }
+    if selected.is_empty() { selected = move names }
+    if selected.is_empty() { return 1 }
+    std.sys.Fs.make_dir_all("../build/bin")?
+    let commands = Vec.new<std.sys.Command>()
+    for name in selected {
+        let cmd = std.sys.command("blood")
+        let flags: Vec<str> = ["build",entry(name),"--slot","bin-$name","--frozen","-o",output(name,std.os.windows())]
+        if release { flags.push("--release") }
+        cmd.args = move flags
+        commands.push(move cmd)
+    }
+    let outputs = std.sys.run_batch(commands,3)?
+    for i in 0..selected.len() {
+        let name = selected[i]
+        let res = outputs[i]
+        if !(res.status == std.sys.Exit.Code { code: 0 }) {
+            std.sys.Stdio.write_err_bytes(std.bytes.of_str("$name\n${res.stdout}${res.stderr}"))?
+            return 1
+        }
+    }
+    if !quiet { std.sys.Stdio.write_out("build/bin · ${selected.len()} · ${std.text.join(selected," ")}\n")? }
+    0
+}
+
+test "CLI names map to platform binaries and keep the public index name" {
+    assert output("access",true) == "../build/bin/vida-access.exe"
+    assert output("verify",false) == "../build/bin/vida-verify"
+    assert output("blood-index",true) == "../build/bin/blood-index.exe"
+    assert entry("blood-index") == "blood_index.main"
+    assert entry("spec") == "vida.spec.main"
+}

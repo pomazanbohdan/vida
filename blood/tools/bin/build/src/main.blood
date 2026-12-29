@@ -1,0 +1,5 @@
+namespace vida.build
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
+    vida.tools.build.run_cli()?
+}

@@ -1,1 +1,1 @@
-Package { name: "vida.states", entry: "vida.states.main", deps: [Dep { name: "vida.cli" }, Dep { name: "vida.ir" }, Dep { name: "yaml", source: .Blood }] }
+Package { name: "vida.audit.states", deps: [Dep { name: "vida.cli" }, Dep { name: "vida.ir" }, Dep { name: "yaml", source: .Blood }] }

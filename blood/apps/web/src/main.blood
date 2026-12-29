@@ -41,12 +41,12 @@ fn package_web(root: std.json.DocNode, dir: str) -> u64 needs { std.sys.Fs } fai
 pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env, std.sys.Process } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
     let args = std.os.args()
     if args.contains("--help") || args.contains("-h") {
-        std.sys.Stdio.write_out("bun run web:build [-q]\nПеревірити дані UI, зібрати Blood WASM і підготувати build/wasm для Pages.\n-q, --quiet  Лише помилки.\n")?
+        std.sys.Stdio.write_out("bun run web:build [-q]\nПеревірити дані UI, зібрати Blood WASM і підготувати build/apps/web для Pages.\n-q, --quiet  Лише помилки.\n")?
         return 0
     }
     let quiet = args.contains("-q") || args.contains("--quiet")
     if args.len() > 1 || (!args.is_empty() && !quiet) { return 2 }
-    let dir = "../build/wasm"
+    let dir = "../build/apps/web"
     std.sys.Fs.make_dir_all(dir)?
     if !run("bun",["../tools/ui/ir.ts","-q"],quiet)? { return 1 }
     let doc = std.json.Doc.parse(std.sys.Fs.read_text("../build/ui/vida-v1.json")?)?
@@ -65,6 +65,6 @@ pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env, std.sys.Proc
         let data = std.sys.Fs.read("apps/web/host/$file")?
         std.sys.Fs.write_atomic("$dir/$file",data[0..data.len()])?
     }
-    if !quiet { std.sys.Stdio.write_out("Blood WASM · $count екранів → build/wasm\n")? }
+    if !quiet { std.sys.Stdio.write_out("Blood WASM · $count екранів → build/apps/web\n")? }
     0
 }

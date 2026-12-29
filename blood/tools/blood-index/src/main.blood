@@ -1,4 +1,4 @@
-namespace blood_index
+namespace vida.catalog
 
 fn field(doc: yaml.Doc, row: yaml.NodeId, key: str) -> str {
     let .Some(id) = doc.get(row, key) else { return "" }
@@ -81,7 +81,7 @@ fn error(message: str) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
     1
 }
 
-pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
+pub fn run_cli() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
     let args = std.os.args()
     if args.is_empty() || args.contains("--help") || args.contains("-h") {
         usage()?

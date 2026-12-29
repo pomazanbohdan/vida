@@ -1,4 +1,4 @@
-namespace vida.states
+namespace vida.audit.states
 
 struct Binding { value: str, attachment: bool, create: str }
 struct Registry { rows: Map<str,Vec<Binding>>, registered: u64 }

@@ -18,14 +18,11 @@ blood-index search --all "command line"
 
 Кеш на Windows зберігається у `%LOCALAPPDATA%/awesome-blood/index.yaml`. Змінна `BLOOD_INDEX_DIR` задає іншу теку. Код виходу 0 означає успіх, зокрема порожню вибірку, 1 — помилку даних або завантаження, 2 — неправильні аргументи.
 
-## Збірка з теки tools/blood-index
+## Збірка з кореня VIDA
 
 ```powershell
-blood check
-blood test
-blood lint
-blood build -o blood-index.exe
-.\blood-index.exe --help
+bun run tools:build blood-index
+.\build\bin\blood-index.exe --help
 ```
 
-Версію офіційної бібліотеки зафіксовано у `package.lock`. Для глобального запуску помістіть виконуваний файл у теку з PATH.
+Версію yaml зафіксовано у спільному `blood/package.lock`. CLI працює з будь-якої теки. Локальна збірка не змінює глобальну інсталяцію.

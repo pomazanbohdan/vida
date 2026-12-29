@@ -1,4 +1,4 @@
-namespace vida.states
+namespace vida.audit.states
 
 struct Screen { id: str, title: str, hints: Vec<str> }
 

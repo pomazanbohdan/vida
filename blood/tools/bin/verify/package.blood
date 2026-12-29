@@ -1,0 +1,1 @@
+Package { name: "vida.verify", entry: "vida.verify.main", deps: [Dep { name: "vida.audit.verify" }, Dep { name: "yaml", source: .Blood }] }

@@ -1,4 +1,4 @@
-namespace vida.states
+namespace vida.audit.states
 
 fn sample_scope() -> Scope {
     let cfg = config()

@@ -1,6 +1,5 @@
 Package {
-    name: "blood_index"
+    name: "vida.catalog"
     version: "0.1.0"
-    entry: "blood_index.main"
     deps: [Dep { name: "yaml", source: .Blood }]
 }

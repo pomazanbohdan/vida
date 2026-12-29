@@ -1,4 +1,4 @@
-namespace vida.states
+namespace vida.audit.states
 
 struct Batch { ids: Vec<str>, rank: u64 }
 

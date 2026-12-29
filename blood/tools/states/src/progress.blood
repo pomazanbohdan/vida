@@ -1,4 +1,4 @@
-namespace vida.states
+namespace vida.audit.states
 
 fn progress_help() -> str {
     "bun run ui:progress [--all | -n N | --brief | --summary | --json | -q]\nЗвіряє всі стани й сценарії. Типово оновлює build/ui/progress.json та progress.md і показує залишок за станами.\n--all  Усі відсутні ID за станами.\n-n, --limit N  До N ID на стан без скорочення файлів.\n--brief  Оновити обидва файли й показати один рядок.\n--summary  Лише підсумок без запису файлів.\n--json  Підсумок JSON без запису файлів.\n-q, --quiet  Оновити обидва файли без звіту про успіх.\n"

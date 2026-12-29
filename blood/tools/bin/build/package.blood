@@ -1,0 +1,1 @@
+Package { name: "vida.build", entry: "vida.build.main", deps: [Dep { name: "vida.tools.build" }] }

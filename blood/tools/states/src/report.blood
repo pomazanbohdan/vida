@@ -1,4 +1,4 @@
-namespace vida.states
+namespace vida.audit.states
 
 fn percent(covered: u64, required: u64) -> str {
     if required == 0 { return "null" }

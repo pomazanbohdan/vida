@@ -1,4 +1,4 @@
-namespace vida.states
+namespace vida.audit.states
 
 test "stable balancing keeps whole sections and the order of equal batches" {
     let parts = packets(["AAA-01","AAA-02","BBB-01","CCC-01","DDD-01","EEE-01"])

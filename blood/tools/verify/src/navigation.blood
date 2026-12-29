@@ -1,4 +1,4 @@
-namespace vida.verify
+namespace vida.audit.verify
 
 fn digest(text: str) -> str {
     let hash = std.crypto.sha1(std.bytes.of_str(std.text.replace(text,"\r","")))

@@ -1,1 +1,24 @@
-Workspace { members: ["apps/web", "packages/ir", "packages/cli", "packages/runtime", "tools/spec", "tools/bin/spec", "tools/repo", "tools/bin/repo", "tools/units", "tools/bin/units", "tools/access", "tools/bin/access", "tools/l10n", "tools/bin/l10n", "tools/states", "tools/verify"] }
+Workspace { members: [
+    "apps/web",
+    "packages/cli",
+    "packages/ir",
+    "packages/runtime",
+    "tools/access",
+    "tools/bin/access",
+    "tools/bin/blood-index",
+    "tools/bin/build",
+    "tools/bin/l10n",
+    "tools/bin/repo",
+    "tools/bin/spec",
+    "tools/bin/states",
+    "tools/bin/units",
+    "tools/bin/verify",
+    "tools/blood-index",
+    "tools/build",
+    "tools/l10n",
+    "tools/repo",
+    "tools/spec",
+    "tools/states",
+    "tools/units",
+    "tools/verify"
+] }

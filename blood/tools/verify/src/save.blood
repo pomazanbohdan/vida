@@ -1,4 +1,4 @@
-namespace vida.verify
+namespace vida.audit.verify
 
 fn update(name: str, rows: Vec<str>) needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
     let path = "../spec/baseline/$name"

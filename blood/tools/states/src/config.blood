@@ -1,4 +1,4 @@
-namespace vida.states
+namespace vida.audit.states
 
 struct Scope {
     types: Map<str,Vec<str>>,

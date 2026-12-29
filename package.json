@@ -19,6 +19,7 @@
     "ui:states:watch": "bun --hot tools/ui/preview-states.ts",
     "ui:ir": "bun tools/ui/ir.ts",
     "l10n": "cd blood && blood run vida.l10n.main --",
+    "tools:build": "cd blood && blood run vida.build.main --",
     "web:build": "cd blood && blood run vida.web.main --"
   },
   "devDependencies": {
