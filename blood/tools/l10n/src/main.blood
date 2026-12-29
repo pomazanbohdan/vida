@@ -21,6 +21,19 @@ pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env } fails { std
     if !vida.cli.parse(raw,mut args,mut quiet,mut limit) { return invalid("Перевірте --limit")? }
     let json = args.contains("--json")
     if json && (quiet || limit > 0) { return invalid("--json потребує повного виводу")? }
+    let issues = Vec.new<str>()
+    let count: u64 = 0
+    let keys: u64 = 0
+    let code = audit(args,mut issues,mut count,mut keys)?
+    if code != 0 { return code }
+    if json { std.sys.Stdio.write_out("${std.json.encode(issues)}\n")? }
+    else if !issues.is_empty() { vida.cli.diagnostics(issues,"",limit)? }
+    else if !quiet { std.sys.Stdio.write_out("OK: мов $count, ключів $keys\n")? }
+    if issues.is_empty() { return 0 }
+    1
+}
+
+pub fn audit(args: Vec<str>, mut issues: Vec<str>, mut count: u64, mut keys: u64) -> u8 needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error, regex.Refused } {
     let doc = load("locales")?
     let .Some(root) = doc.root_id() else { return invalid("locales.yaml")? }
     let .Some(base) = field(doc,root,"base") else { return invalid("locales.yaml base")? }
@@ -37,9 +50,8 @@ pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env } fails { std
     let .Some(cfg) = fixed(load("fixed")?) else { return invalid("fixed.yaml")? }
     let .Some(original) = catalog(load(base)?,true,p)? else { return invalid("$base.yaml")? }
     if original.keys.is_empty() { return invalid("Порожня база $base")? }
-    let issues = Vec.new<str>()
     let demo = Vec.new<str>()
-    let count: u64 = 0
+    keys = original.keys.len()
     for tag in tags {
         if tag != base && !selected.is_empty() && !selected.contains(tag) { continue }
         let .Some(forms) = categories(tag) else { return invalid("Невідомі форми множини $tag")? }
@@ -55,9 +67,5 @@ pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env } fails { std
     for issue in demo {
         if seen.insert(issue.clone()) { issues.push(issue.clone()) }
     }
-    if json { std.sys.Stdio.write_out("${std.json.encode(issues)}\n")? }
-    else if !issues.is_empty() { vida.cli.diagnostics(issues,"",limit)? }
-    else if !quiet { std.sys.Stdio.write_out("OK: мов $count, ключів ${original.keys.len()}\n")? }
-    if issues.is_empty() { return 0 }
-    1
+    0
 }

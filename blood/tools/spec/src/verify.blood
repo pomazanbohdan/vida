@@ -1,0 +1,98 @@
+namespace vida.spec
+
+fn check_registry(doc: yaml.Doc, present: Set<str>, mut issues: Vec<str>) -> bool {
+    let issued = Map.new<str,u64>()
+    let retired = Vec.new<str>()
+    if !load_registry(doc,mut issued,mut retired) { return false }
+    for id in present.items_view() {
+        if !vida.ir.valid_id(id) { issues.push("ID: некоректний $id"); continue }
+        let parts = std.text.split_once(id,"-") catch { std.NotFound { .. } => { issues.push("ID: немає дефіса в $id"); continue }, }
+        let n = std.num.parse_u64(parts.after) ?? 0
+        if n > (issued.get(parts.before) ?? 0) { issues.push("ID: $id не в реєстрі: bun run spec ids") }
+        if retired.contains(id) { issues.push("ID: $id був вилучений і виданий знову") }
+    }
+    true
+}
+
+fn include_ids(doc: yaml.Doc, seq: yaml.NodeId, mut ids: Set<str>) -> bool {
+    if !(doc.kind(seq) is .Seq) { return false }
+    let cursor = doc.first_child(seq)
+    while cursor is .Some(item) {
+        let .Some(id) = doc.as_str(item) else { return false }
+        let _ = ids.insert(move id)
+        cursor = doc.next_child(seq,item)
+    }
+    true
+}
+
+fn check_feature(f: Feature, screens: Set<str>, cases: Set<str>, mut owners: Map<str,str>, mut issues: Vec<str>) -> bool {
+    let .Some(root) = f.doc.root_id() else { return false }
+    let refs = Set.new<str>()
+    if f.doc.get(root,"screens") is .Some(groups) {
+        if !(f.doc.kind(groups) is .Map) { return false }
+        let cursor = f.doc.first_child(groups)
+        while cursor is .Some(k) {
+            let .Some(v) = f.doc.next_child(groups,k) else { return false }
+            if !include_ids(f.doc,v,mut refs) { return false }
+            cursor = f.doc.next_child(groups,v)
+        }
+    }
+    let .Some(rules) = f.doc.get(root,"rules") else { return false }
+    if !(f.doc.kind(rules) is .Seq) { return false }
+    let cursor = f.doc.first_child(rules)
+    while cursor is .Some(rule) {
+        let key = field(f.doc,rule,"id")
+        if key.is_empty() { return false }
+        if owners.get_view(key) is .Some(old) {
+            issues.push("правила: $key повторюється: $old і ${f.file}")
+        }
+        owners.insert(move key,f.file.clone())
+        if f.doc.get(rule,"screens") is .Some(seq) {
+            if !include_ids(f.doc,seq,mut refs) { return false }
+        }
+        cursor = f.doc.next_child(rules,rule)
+    }
+    for id in refs.items_view() {
+        if !screens.is_empty() && !screens.contains(id) { issues.push("правила: ${f.id}: немає екрана $id") }
+    }
+    if f.doc.get(root,"cases") is .Some(seq) {
+        if !(f.doc.kind(seq) is .Seq) { return false }
+        for id in list(f.doc,seq) {
+            if !cases.contains(id) { issues.push("правила: ${f.id}: немає кейса $id") }
+        }
+    }
+    true
+}
+
+pub fn verify(screens: Set<str>, cases: Set<str>, mut rules: Set<str>, mut issues: Vec<str>) -> u64 needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error } {
+    let ok = try { check_registry(yaml.parse(std.sys.Fs.read_text("../spec/screens.yaml")?)?,screens,mut issues) } catch { _ => false, }
+    if !ok { issues.push("ID: некоректний spec/screens.yaml (issued, retired)") }
+    let .Some(features) = read_features()? else { return 0 }
+    let owners = Map.new<str,str>()
+    for f in features {
+        if !check_feature(f,screens,cases,mut owners,mut issues) {
+            issues.push("правила: некоректний файл ${f.file}")
+        }
+    }
+    for key in owners.keys_view() { let _ = rules.insert(key.clone()) }
+    features.len()
+}
+
+test "retired and unissued IDs fail independently" {
+    let present = Set.new<str>()
+    let _ = present.insert("ABC-01")
+    let _ = present.insert("ABC-02")
+    let issues = Vec.new<str>()
+    assert check_registry(yaml.parse("issued: {ABC: 1}\nretired: [ABC-01]\n")?,present,mut issues)
+    assert issues.len() == 2
+}
+
+test "rule duplicates and missing links are all reported once" {
+    let f = Feature { id: "A", file: "a.yaml", doc: yaml.parse("screens: {base: [ABC-01]}\ncases: [A-F1]\nrules: [{id: R}, {id: R, screens: [ABC-01]}]\n")? }
+    let owners = Map.new<str,str>()
+    let issues = Vec.new<str>()
+    let screens = Set.new<str>()
+    let _ = screens.insert("ABC-02")
+    assert check_feature(f,screens,Set.new<str>(),mut owners,mut issues)
+    assert issues.len() == 3 && owners.len() == 1
+}

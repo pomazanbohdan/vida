@@ -63,10 +63,11 @@ fn catalog(doc: yaml.Doc, base: bool, p: Patterns) -> Option<Catalog> fails { st
     if !(doc.kind(root) is .Map) { return .None }
     let keys = Vec.new<str>()
     let entries = Map.new<str,Record>()
-    for i in 0..(doc.child_count(root)/2) {
-        let .Some(k) = doc.at(root,i*2) else { return .None }
+    let cursor = doc.first_child(root)
+    while cursor is .Some(k) {
         let .Some(key) = doc.as_str(k) else { return .None }
-        let .Some(v) = doc.at(root,i*2+1) else { return .None }
+        let .Some(v) = doc.next_child(root,k) else { return .None }
+        cursor = doc.next_child(root,v)
         let .Some(text) = field(doc,v,"text") else { return .None }
         if entries.contains(key) { return .None }
         let msg = message(text,p)?

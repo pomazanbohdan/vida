@@ -1,0 +1,86 @@
+namespace vida.verify
+
+fn word(c: u8) -> bool {
+    (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || (c >= 48 && c <= 57) || c == 95
+}
+
+fn collect(text: str, pattern: regex.Matcher, mut cases: Set<str>) fails { std.Malformed } {
+    let bytes = std.bytes.of_str(text)
+    let spans = regex.find_all(pattern,text)
+    for i in 0..spans.len() {
+        let s = spans.get(i)
+        if (s.lo > 0 && word(bytes[s.lo-1])) || (s.hi < bytes.len() && word(bytes[s.hi])) { continue }
+        let _ = cases.insert(bytes[s.lo..s.hi].to_str()?)
+    }
+}
+
+fn read_cases() -> Set<str> needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, regex.Refused } {
+    let cases = Set.new<str>()
+    let pattern = regex.Matcher.compile("[A-Z]+-F[0-9]+",regex.CompileOptions {})?
+    for folder in std.sys.Fs.list("../materials/specs")? {
+        if !(folder.kind is .Dir) || folder.name.starts_with(".") { continue }
+        let path = "../materials/specs/${folder.name}"
+        for f in std.sys.Fs.list(path)? {
+            if f.name.ends_with(".md") && !f.name.starts_with(".") && !(f.kind is .Dir) {
+                collect(std.sys.Fs.read_text("$path/${f.name}")?,pattern,mut cases)?
+            }
+        }
+    }
+    cases
+}
+
+test "case IDs have ASCII word boundaries" {
+    let cases = Set.new<str>()
+    collect("xA-F1 _A-F2 A-F3x A-F4_ (AB-F10),ЯC-F5",regex.Matcher.compile("[A-Z]+-F[0-9]+",regex.CompileOptions {})?,mut cases)?
+    assert cases.len() == 2 && cases.contains("AB-F10") && cases.contains("C-F5")
+}
+
+pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio, std.sys.Process } fails { std.sys.IoError, std.sys.Nonzero, std.Malformed, yaml.Error, std.json.Bad, regex.Refused } {
+    let args = Vec.new<str>()
+    let quiet = false
+    let limit: u64 = 0
+    if !vida.cli.parse(std.os.args(),mut args,mut quiet,mut limit) { return 2 }
+    if args.contains("--help") || args.contains("-h") {
+        std.sys.Stdio.write_out("bun run audit [-q] [-n N] | --json\nПеревіряє маніфест, доступ, ID, правила, кейси, переклади й реєстр за наявним прототипом.\n-q, --quiet  Приховати успіх.\n-n, --limit N  Показати перші N проблем.\n--json  Усі проблеми, лічильники й джерела. Без -q та -n.\nbun run verify  Перезібрати прототип і виконати повну перевірку.\n")?
+        return 0
+    }
+    let json = args.contains("--json")
+    if (json && (args.len() != 1 || quiet || limit > 0)) || (!json && !args.is_empty()) { return 2 }
+    let sources = Vec.new<str>()
+    let missing = Vec.new<str>()
+    let issues = Vec.new<str>()
+    try {
+        let inventory = vida.repo.inventory(mut sources,mut missing)?
+        if inventory.is_none() { issues.push("маніфест: непідтримане правило spec/manifest.yaml") }
+        else if (inventory ?? 0) == 0 { issues.push("маніфест: порожній репозиторій") }
+    } catch { _ => issues.push("маніфест: помилка читання spec/manifest.yaml або Git"), }
+    for file in missing { issues.push("маніфест: немає долі: $file") }
+    let screens = Set.new<str>()
+    let access = vida.access.verify(mut screens) ?? .None
+    if access is .Some(items) {
+        for item in items { issues.push("доступ: $item") }
+    } else { issues.push("доступ: перевірте spec/access.yaml, прототип і згенеровані екрани") }
+    let cases = read_cases() catch {
+        _ => { issues.push("кейси: помилка читання materials/specs"); Set.new<str>() },
+    }
+    let rules = Set.new<str>()
+    let features = vida.spec.verify(screens,cases,mut rules,mut issues) ?? 0
+    if features == 0 || rules.is_empty() { issues.push("правила: перевірте id і rules у spec/features") }
+    if screens.is_empty() { issues.push("ID: немає екранів прототипу") }
+    let translations = Vec.new<str>()
+    let count: u64 = 0
+    let keys: u64 = 0
+    if (vida.l10n.audit([],mut translations,mut count,mut keys) ?? 2) != 0 { issues.push("переклади: некоректні каталоги spec/l10n") }
+    for item in translations { issues.push("переклади: $item") }
+    let units = Vec.new<str>()
+    if features > 0 && !screens.is_empty() && !cases.is_empty() {
+        if (vida.units.verify(rules,screens,cases,mut units) ?? 1) != 0 { issues.push("реєстр: перевірку spec/ledger перервано, перевірте YAML і файли джерел") }
+    } else { issues.push("реєстр: неможливо звірити цілі без правил, екранів або кейсів") }
+    for item in units { issues.push("реєстр: $item") }
+    if json {
+        std.sys.Stdio.write_out("{\"sources\":${std.json.encode(sources)},\"issues\":${std.json.encode(issues)},\"screens\":${screens.len()},\"features\":$features,\"rules\":${rules.len()}}\n")?
+    } else if !issues.is_empty() { vida.cli.diagnostics(issues,"",limit)? }
+    else if !quiet { std.sys.Stdio.write_out("OK: функцій $features, правил ${rules.len()}, екранів ${screens.len()}\n")? }
+    if issues.is_empty() { return 0 }
+    1
+}

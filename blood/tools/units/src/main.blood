@@ -26,7 +26,11 @@ pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env } fails { std
         let .Some(cases) = read_set(doc.root(),"cases") else { return 2 }
         let .Some(screens) = read_set(doc.root(),"screens") else { return 2 }
         let ids = Targets { rules: move rules, cases: move cases, screens: move screens }
-        return audit(p,ids,dump)?
+        let issues = Vec.new<str>()
+        if audit(p,ids,dump,mut issues)? != 0 { return 1 }
+        if !dump { std.sys.Stdio.write_out("${std.json.encode(issues)}\n")? }
+        if !issues.is_empty() { return 1 }
+        return 0
     }
     if (count && args[args.len()-1] != "--count") || (!count && args.len() > 2) || file.starts_with("-") { return 2 }
     let section = if count && args.len() == 2 { "" } else { args.get(1) ?? "" }

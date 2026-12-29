@@ -28,7 +28,14 @@ export const paths = {
   sources: join(ROOT, "spec/baseline/sources.txt"),
 };
 
-function strings(items: unknown): items is string[] {
+export async function shots(): Promise<Shot[]> {
+  return (await Bun.file(paths.screens).text())
+    .trim()
+    .split("\n")
+    .map((l) => JSON.parse(l) as Shot);
+}
+
+export function strings(items: unknown): items is string[] {
   return Array.isArray(items) && items.every((x) => typeof x === "string");
 }
 
@@ -37,10 +44,14 @@ export async function inventory() {
     .cwd(join(ROOT, "blood"))
     .json();
   if (
-    !data || typeof data !== "object" ||
-    !("sources" in data) || !strings(data.sources) ||
-    !("missing" in data) || !strings(data.missing)
-  ) throw new Error("Некоректний результат vida.repo");
+    !data ||
+    typeof data !== "object" ||
+    !("sources" in data) ||
+    !strings(data.sources) ||
+    !("missing" in data) ||
+    !strings(data.missing)
+  )
+    throw new Error("Некоректний результат vida.repo");
   return { sources: data.sources, missing: data.missing };
 }
 

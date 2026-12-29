@@ -1,0 +1,1 @@
+Package { name: "vida.verify", entry: "vida.verify.main", deps: [Dep { name: "vida.cli" }, Dep { name: "vida.spec" }, Dep { name: "vida.access" }, Dep { name: "vida.l10n" }, Dep { name: "vida.units" }, Dep { name: "vida.repo" }, Dep { name: "yaml", source: .Blood }, Dep { name: "regex", source: .Blood }] }

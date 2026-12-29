@@ -61,39 +61,44 @@ fn report(file: str, text: str, u: str) needs { std.sys.Stdio } fails { std.sys.
     std.sys.Stdio.write_out("{\"file\":$path,\"u\":\"$u\",\"text\":$value}\n")?
 }
 
-fn audit(p: Patterns, ids: Targets, dump: bool) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, yaml.Error } {
+fn malformed(path: str, mut problems: Vec<str>) -> u8 {
+    problems.push("$path: некоректні sources або entries")
+    1
+}
+
+fn audit(p: Patterns, ids: Targets, dump: bool, mut problems: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, yaml.Error } {
     let sources = Map.new<str,str>()
-    let problems = Vec.new<str>()
     let paths = Vec.new<str>()
     for entry in std.sys.Fs.list("../spec/ledger")? {
         if entry.name.ends_with(".yaml") { paths.push("spec/ledger/${entry.name}") }
     }
     paths.sort()
     if paths.is_empty() {
-        std.sys.Stdio.write_out("[\"Немає реєстрів у spec/ledger\"]\n")?
-        return 1
+        problems.push("Немає реєстрів у spec/ledger")
+        return 0
     }
     for path in paths {
         let doc = yaml.parse(std.sys.Fs.read_text("../$path")?)?
-        let .Some(root) = doc.root_id() else { return 1 }
-        let .Some(inputs) = doc.get(root,"sources") else { return 1 }
-        let .Some(entries) = doc.get(root,"entries") else { return 1 }
-        if !(doc.kind(inputs) is .Seq) || !(doc.kind(entries) is .Map) { return 1 }
+        let .Some(root) = doc.root_id() else { return malformed(path,mut problems) }
+        let .Some(inputs) = doc.get(root,"sources") else { return malformed(path,mut problems) }
+        let .Some(entries) = doc.get(root,"entries") else { return malformed(path,mut problems) }
+        if !(doc.kind(inputs) is .Seq) || !(doc.kind(entries) is .Map) { return malformed(path,mut problems) }
         let seen = Set.new<str>()
         let actions = Map.new<str,str>()
-        for i in 0..(doc.child_count(entries)/2) {
-            let .Some(k) = doc.at(entries,2*i) else { return 1 }
-            let .Some(v) = doc.at(entries,2*i+1) else { return 1 }
-            let .Some(id) = doc.as_str(k) else { return 1 }
-            let .Some(action) = doc.as_str(v) else { return 1 }
+        let cursor = doc.first_child(entries)
+        while cursor is .Some(k) {
+            let .Some(v) = doc.next_child(entries,k) else { return malformed(path,mut problems) }
+            cursor = doc.next_child(entries,v)
+            let .Some(id) = doc.as_str(k) else { return malformed(path,mut problems) }
+            let .Some(action) = doc.as_str(v) else { return malformed(path,mut problems) }
             if actions.contains(id) { problems.push("$path: повтор $id") }
             actions.insert(move id,move action)
         }
         for i in 0..doc.child_count(inputs) {
-            let .Some(src) = doc.at(inputs,i) else { return 1 }
+            let .Some(src) = doc.at(inputs,i) else { return malformed(path,mut problems) }
             let file = field(doc,src,"file")
             let section = field(doc,src,"section")
-            if file.is_empty() { return 1 }
+            if file.is_empty() { return malformed(path,mut problems) }
             if !sources.contains(file) {
                 sources.insert(file.clone(),std.sys.Fs.read_text("../$file")?)
             }
@@ -126,10 +131,8 @@ fn audit(p: Patterns, ids: Targets, dump: bool) -> u8 needs { std.sys.Fs, std.sy
             }
         }
         problems.sort()
-        std.sys.Stdio.write_out("${std.json.encode(problems)}\n")?
     }
-    if problems.is_empty() { return 0 }
-    1
+    0
 }
 
 test "all target classes reject missing references" {
@@ -143,4 +146,9 @@ test "all target classes reject missing references" {
             assert !check_target("u",invalid,ids)?.is_empty()
         }
     }
+}
+
+pub fn verify(rules: Set<str>, screens: Set<str>, cases: Set<str>, mut issues: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, yaml.Error, regex.Refused } {
+    let ids = Targets { rules: rules.clone(), cases: cases.clone(), screens: screens.clone() }
+    audit(patterns()?,ids,false,mut issues)?
 }

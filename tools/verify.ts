@@ -1,9 +1,20 @@
 import { join } from "node:path";
-import { ROOT, prototype } from "./lib.ts";
-import { capture, inventory, paths } from "./baseline.ts";
+import { ROOT } from "./lib.ts";
+import { capture, paths, shots, strings } from "./baseline.ts";
 import { navPath, type Nav } from "./build.ts";
 import { sourceHash } from "./generate.ts";
-import { features, registry, screensOf, shots } from "./spec.ts";
+const args = process.argv.slice(2);
+if (args.includes("--help") || args.includes("-h")) {
+  console.log(
+    "bun run verify [--fast] [-q]\nПерезбирає прототип, перевіряє код, специфікації, демо й еталон.\n--fast  Пропустити порівняння з еталоном.\n-q, --quiet  Приховати успіх.\nbun run audit  Лише специфікації за готовим прототипом.",
+  );
+  process.exit(0);
+}
+if (args.some((a) => !["--fast", "-q", "--quiet"].includes(a))) {
+  console.error("Невідома опція. Див. bun run verify --help");
+  process.exit(2);
+}
+const quiet = args.includes("-q") || args.includes("--quiet");
 
 const problems: string[] = [];
 const fail = (area: string, text: string) => problems.push(`${area}: ${text}`);
@@ -20,10 +31,6 @@ const checks = Promise.all(
       fail(area, (r.stdout.toString() + r.stderr.toString()).slice(0, 800));
   }),
 );
-const [repo] = await Promise.all([inventory(), checks]);
-
-for (const f of repo.missing) fail("маніфест", `немає долі: ${f}`);
-
 // прототип перезбирається, щоб переходи не були застарілими
 const build = await Bun.$`bun tools/design.ts check`
   .cwd(ROOT)
@@ -38,15 +45,52 @@ if (
     (build.stdout.toString() + build.stderr.toString()).slice(-800),
   );
 
-const present = new Set(Object.keys(await prototype()));
-const reg = await registry();
-for (const id of present) {
-  const [prefix = "", n] = id.split("-");
-  if (Number(n) > (reg.issued[prefix] ?? 0))
-    fail("ID", `${id} не в реєстрі: bun run spec ids`);
-  if (reg.retired.includes(id))
-    fail("ID", `${id} був вилучений і виданий знову`);
+async function audit() {
+  const result = await Bun.$`blood run vida.verify.main -- --json`
+    .cwd(join(ROOT, "blood"))
+    .nothrow()
+    .quiet();
+  if (result.exitCode > 1 || !result.stdout.length)
+    throw new Error(
+      result.stderr.toString() ||
+        result.stdout.toString() ||
+        "Немає відповіді Blood",
+    );
+  const repo: unknown = JSON.parse(result.stdout.toString());
+  const count = (n: unknown): n is number =>
+    typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
+  if (
+    !repo ||
+    typeof repo !== "object" ||
+    !("issues" in repo) ||
+    !strings(repo.issues) ||
+    !("sources" in repo) ||
+    !strings(repo.sources) ||
+    !("features" in repo) ||
+    !count(repo.features) ||
+    !("rules" in repo) ||
+    !count(repo.rules) ||
+    !("screens" in repo) ||
+    !count(repo.screens) ||
+    (!repo.issues.length && (!repo.features || !repo.rules || !repo.screens)) ||
+    result.exitCode !== (repo.issues.length ? 1 : 0)
+  )
+    throw new Error("Некоректний результат vida.verify");
+  for (const issue of repo.issues) problems.push(issue);
+  if (result.stderr.length && result.exitCode)
+    fail("аудит", result.stderr.toString().trim().slice(0, 800));
+  return {
+    sources: repo.sources,
+    features: repo.features,
+    rules: repo.rules,
+    screens: repo.screens,
+  };
 }
+await checks;
+const repo = await audit().catch((error: unknown) => {
+  fail("аудит", String(error).slice(0, 800));
+  return { sources: [], features: 0, rules: 0, screens: 0 };
+});
 
 const behaviour = Bun.YAML.parse(
   await Bun.file(join(ROOT, "spec/behaviour.yaml")).text(),
@@ -79,49 +123,6 @@ const { meta } = await import("../test-app/src/generated/index.ts");
 if (meta.source !== (await sourceHash()))
   fail("демо", "test-app/src/generated застарів: bun run app:generate");
 
-async function audit(area: string, command: ReturnType<typeof Bun.$>) {
-  const result = await command.cwd(join(ROOT, "blood")).nothrow().quiet();
-  if (result.exitCode > 1 || !result.stdout.length) {
-    fail(area, result.stderr.toString() || result.stdout.toString() || "немає відповіді Blood");
-    return;
-  }
-  const issues: unknown = JSON.parse(result.stdout.toString());
-  if (!Array.isArray(issues) || !issues.every((s) => typeof s === "string") ||
-      result.exitCode !== (issues.length ? 1 : 0))
-    fail(area, "Некоректний результат Blood");
-  else for (const issue of issues) fail(area, issue);
-}
-
-await audit("доступ", Bun.$`blood run vida.access.main -- --json`);
-await audit("переклади", Bun.$`blood run vida.l10n.main -- --json`);
-
-const all = await features();
-const ruleIds = new Map<string, string>();
-const cases = new Set<string>();
-for await (const f of new Bun.Glob("materials/specs/*/*.md").scan(ROOT))
-  for (const m of (await Bun.file(join(ROOT, f)).text()).matchAll(
-    /\b[A-Z]+-F\d+\b/g,
-  ))
-    cases.add(m[0]);
-for (const f of all) {
-  for (const r of f.rules) {
-    if (ruleIds.has(r.id))
-      fail("правила", `${r.id} повторюється: ${ruleIds.get(r.id)} і ${f.file}`);
-    ruleIds.set(r.id, f.file);
-  }
-  for (const s of screensOf(f))
-    if (!present.has(s)) fail("правила", `${f.id}: немає екрана ${s}`);
-  for (const c of f.cases ?? [])
-    if (!cases.has(c)) fail("правила", `${f.id}: немає кейса ${c}`);
-}
-
-const targets = Buffer.from(JSON.stringify({
-  rules: [...ruleIds.keys()],
-  screens: [...present],
-  cases: [...cases],
-}));
-await audit("реєстр", Bun.$`blood run vida.units.main -- --check < ${targets}`);
-
 // --fast пропускає порівняння з еталоном; крок без нього не закривається
 if (!process.argv.includes("--fast")) {
   const now = await capture("build/verify/png", repo.sources);
@@ -148,9 +149,10 @@ if (!process.argv.includes("--fast")) {
       fail("бібліотека", `нове чи змінене: ${item.slice(0, 100)}`);
 }
 
-console.log(
-  problems.length
-    ? problems.join("\n")
-    : `OK: функцій ${all.length}, правил ${ruleIds.size}, екранів ${present.size}`,
-);
+if (!quiet || problems.length)
+  console.log(
+    problems.length
+      ? problems.join("\n")
+      : `OK: функцій ${repo.features}, правил ${repo.rules}, екранів ${repo.screens}`,
+  );
 process.exit(problems.length ? 1 : 0);

@@ -117,17 +117,7 @@ pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio } fails { std
     }
     if mode == "ids" { return sync_ids()? }
     let q = if mode == "screen" { std.text.upper(arg) } else if mode == "find" { std.text.lower(arg) } else { arg.clone() }
-    let features = Vec.new<Feature>()
-    for e in std.sys.Fs.list("../spec/features")? {
-        if !e.name.ends_with(".yaml") { continue }
-        let file = "spec/features/${e.name}"
-        let doc = yaml.parse(std.sys.Fs.read_text("../$file")?)?
-        let .Some(root) = doc.root_id() else { return 1 }
-        let id = field(doc,root,"id")
-        if id.is_empty() || doc.get(root,"rules").is_none() { return 1 }
-        features.push(Feature { id: move id, file: move file, doc: move doc })
-    }
-    features.sort_by_key(|f| f.id.clone())
+    let .Some(features) = read_features()? else { return 1 }
     if !full { return brief(args,features)? }
     if mode == "screen" { shots(mode,arg,q,limit)? }
     let shown: u64 = 0
@@ -137,4 +127,19 @@ pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio } fails { std
     }
     if mode == "find" { shots(mode,arg,q,limit)? }
     0
+}
+
+fn read_features() -> Option<Vec<Feature>> needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error } {
+    let features = Vec.new<Feature>()
+    for e in std.sys.Fs.list("../spec/features")? {
+        if !e.name.ends_with(".yaml") { continue }
+        let file = "spec/features/${e.name}"
+        let doc = yaml.parse(std.sys.Fs.read_text("../$file")?)?
+        let .Some(root) = doc.root_id() else { return .None }
+        let id = field(doc,root,"id")
+        if id.is_empty() || doc.get(root,"rules").is_none() { return .None }
+        features.push(Feature { id: move id, file: move file, doc: move doc })
+    }
+    features.sort_by_key(|f| f.id.clone())
+    .Some(move features)
 }
