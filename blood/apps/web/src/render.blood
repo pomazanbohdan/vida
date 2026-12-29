@@ -48,16 +48,19 @@ fn render(n: std.json.DocNode, messages: std.json.DocNode, mut html: std.bytes.B
     let kit = escape(vida.ir.text(n,"kit"))
     let label = escape(vida.ir.text(n,"label"))
     let target = ""
+    let back = false
     if n.get("action") is .Some(a) {
         let k = vida.ir.text(a,"type")
+        back = k == "back"
         if k == "navigate" || k == "sheet" { target = vida.ir.text(a,"to") }
     }
     html.push_str("<div data-kit=\"$kit\" style=\"${styles(n)}\">")
     if !target.is_empty() {
-        html.push_str("<a href=\"$target.html\"")
+        html.push_str("<a href=\"$target.html\" data-to=\"$target\"")
         if !label.is_empty() { html.push_str(" aria-label=\"$label\"") }
         html.push_str("></a>")
     }
+    if back { html.push_str("<button type=\"button\" data-back aria-label=\"Назад\"></button>") }
     if n.get("text") is .Some(t) {
         let value = vida.ir.message(t,messages) ?? ""
         html.push_str(escape(value))
@@ -74,9 +77,13 @@ fn render(n: std.json.DocNode, messages: std.json.DocNode, mut html: std.bytes.B
 }
 
 fn page(title: str) -> str {
-    "<!doctype html><html lang=\"uk\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>${escape(title)}</title><style>*{box-sizing:border-box}body{margin:0;background:#edf2f6;color:#162235;font:15px system-ui}main{max-width:430px;min-height:100vh;margin:auto;background:white}div{display:flex;position:relative;min-width:0;overflow-wrap:anywhere}div>a{position:absolute;inset:0;z-index:1;border-radius:12px}div>a:hover{background:#186cb914}main>a{display:block;padding:12px;color:#175495}span{min-width:20px;text-align:center}[data-kit=header]{background:#eef5fa}[data-kit=button]{background:#225697;color:white;border-radius:14px;min-height:44px}[data-kit=list-tile]{border-bottom:1px solid #e6edf3;min-height:44px}[data-kit=text]{white-space:pre-wrap}</style><body>"
+    "<!doctype html><html lang=\"uk\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>${escape(title)}</title>${stylesheet()}<body>"
 }
 
 test "escape text and attributes" {
     assert escape("<a \"&\">") == "&lt;a &quot;&amp;&quot;&gt;"
+}
+
+fn stylesheet() -> str {
+    "<style>div>button[data-back]{display:none}*{box-sizing:border-box}body{margin:0;background:#edf2f6;color:#162235;font:15px system-ui}main{max-width:430px;min-height:100vh;margin:auto;background:white}div{display:flex;position:relative;min-width:0;overflow-wrap:anywhere}div>a{position:absolute;inset:0;z-index:1;border-radius:12px}div>a:hover{background:#186cb914}main>a{display:block;padding:12px;color:#175495}span{min-width:20px;text-align:center}[data-kit=header]{background:#eef5fa}[data-kit=button]{background:#225697;color:white;border-radius:14px;min-height:44px}[data-kit=list-tile]{border-bottom:1px solid #e6edf3;min-height:44px}[data-kit=text]{white-space:pre-wrap}</style>"
 }

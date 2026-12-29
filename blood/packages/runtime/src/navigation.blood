@@ -1,0 +1,59 @@
+namespace vida.runtime
+
+// Return the actual browser history offset, clamped to this demo's trail.
+// At the boundary 0 requests a local reset to the start screen.
+@export("vida_back")
+pub fn back(depth: u32, steps: u32) -> u32 {
+    if steps > depth { return depth }
+    steps
+}
+
+// 0 ignore, 1 append, 2 replace a variant, 3 replace the previous variant.
+@export("vida_visit")
+pub fn visit(current: u32, target: u32, group: u32, next_group: u32, previous_group: u32, role_sheet: u32) -> u32 {
+    if target == 0 || current == target { return 0 }
+    if next_group != 0 {
+        if role_sheet != 0 && (previous_group & next_group) != 0 { return 3 }
+        if (group & next_group) != 0 { return 2 }
+    }
+    1
+}
+
+test "direct links and history boundary" {
+    assert back(0,1) == 0
+    assert back(2,5) == 2
+    assert back(3,1) == 1
+}
+
+test "routes and variants" {
+    assert visit(1,1,0,0,0,0) == 0
+    assert visit(1,0,0,0,0,0) == 0
+    assert visit(1,2,0,0,0,0) == 1
+    assert visit(1,2,7,7,0,0) == 2
+    assert visit(1,2,0,7,7,1) == 3
+}
+
+pub fn role_sheet(id: str) -> u32 {
+    if id == "SPC-70" { 1 } else { 0 }
+}
+
+pub fn groups(id: str) -> u32 {
+    if id == "SPC-09" { return 9 }
+    for v in ["SPC-71","SPC-72","SPC-73","SPC-74"] {
+        if id == v { return 1 }
+    }
+    if id == "CON-14" || id == "CON-29" { return 2 }
+    if id == "CON-44" || id == "CON-45" { return 4 }
+    if id == "SPC-91" { return 8 }
+    if id == "MSG-02" || id == "INF-11" || id == "MSG-56" { return 16 }
+    0
+}
+
+test "overlapping variant groups are not transitive" {
+    let a = groups("SPC-09")
+    let b = groups("SPC-71")
+    let c = groups("SPC-91")
+    assert visit(1,2,a,b,0,0) == 2
+    assert visit(1,2,a,c,0,0) == 2
+    assert visit(1,2,b,c,0,0) == 1
+}

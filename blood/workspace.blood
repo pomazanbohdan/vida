@@ -1,1 +1,1 @@
-Workspace { members: ["apps/web", "packages/ir", "tests/web"] }
+Workspace { members: ["apps/web", "packages/ir", "packages/runtime", "tests/web"] }

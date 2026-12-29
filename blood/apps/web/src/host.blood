@@ -1,0 +1,9 @@
+namespace vida.web
+
+fn host(wasm: Vec<u8>, js: str, mut html: std.bytes.Bytes) {
+    html.push_str("<div id=\"view\"></div><dialog><button type=\"button\" data-back aria-label=\"Закрити\">×</button><section></section></dialog><script>$js([")
+    for byte in wasm {
+        html.push_str("$byte,")
+    }
+    html.push_str("]);</script></body></html>")
+}

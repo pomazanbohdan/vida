@@ -19,16 +19,21 @@ fn links(n: std.json.DocNode, anchors: Vec<str>, mut count: u64) -> bool {
     true
 }
 
-fn browser_check(browser: str, dir: str, id: str) -> bool needs { std.sys.Fs, std.sys.Env, std.sys.Process } fails { std.sys.IoError, std.sys.Nonzero } {
+fn dump(browser: str, path: str, fragment: str) -> str needs { std.sys.Fs, std.sys.Env, std.sys.Process } fails { std.sys.IoError, std.sys.Nonzero } {
     let profile = std.test.TempDir.new()?
     defer std.test.TempDir.close_quiet(move profile)
-    let file = std.text.replace(std.path.resolve("$dir/$id.html")?, "\\", "/")
+    let file = std.text.replace(std.path.resolve(path)?, "\\", "/")
     let slash = if file.starts_with("/") { "" } else { "/" }
     let cmd = std.sys.command(browser)
-    cmd.args = ["--headless", "--disable-background-networking", "--no-first-run", "--no-default-browser-check", "--user-data-dir=${profile.path()}", "--dump-dom", "file://$slash$file"]
+    cmd.args = ["--headless", "--disable-background-networking", "--no-first-run", "--no-default-browser-check", "--user-data-dir=${profile.path()}", "--virtual-time-budget=5000", "--dump-dom", "file://$slash$file$fragment"]
     cmd.timeout_ns = 30000000000
     let out = std.sys.Process.run(cmd)?
-    out.stdout.contains("<main data-screen=\"$id\"") && out.stdout.contains("data-kit=\"text\"")
+    move out.stdout
+}
+
+fn browser_check(browser: str, dir: str, id: str) -> bool needs { std.sys.Fs, std.sys.Env, std.sys.Process } fails { std.sys.IoError, std.sys.Nonzero } {
+    let dom = dump(browser, "$dir/$id.html", "")?
+    dom.contains("<main data-screen=\"$id\"") && dom.contains("data-kit=\"text\"")
 }
 
 pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env, std.sys.Process } fails { std.sys.IoError, std.Malformed, std.json.Bad, std.sys.Nonzero } {
@@ -60,6 +65,7 @@ pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env, std.sys.Proc
     std.sys.Stdio.write_out("Static: ${screens.len()} screens, $count links\n")?
     if (args.get(2) ?? "") == "--static" { return 0 }
     if std.sys.Env.var_non_empty("VIDA_CHROME") is .Some(browser) {
+        if !navigation(browser,dir,screens.len(),count)? { return 1 }
         for id in ["FILE-01","FILE-03","FILE-05","FILE-10","FILE-19"] {
             if !browser_check(browser, dir, id)? {
                 std.sys.Stdio.write_out("Browser failed: $id\n")?

@@ -1,0 +1,42 @@
+namespace vida.web_test
+
+fn route(browser: str, dir: str, screens: u64, links: u64, start: str, commands: str, expected: str) -> bool needs { std.sys.Fs, std.sys.Env, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.sys.Nonzero, std.Malformed } {
+    let tmp = std.test.TempDir.new()?
+    defer std.test.TempDir.close_quiet(move tmp)
+    let path = tmp.join("navigation.html")?
+    let demo = std.sys.Fs.read_text("$dir/demo.html")?
+    let probe = std.bytes.Bytes.new()
+    probe.push_str(demo)
+    probe.push_str("<script>const pages=[...document.querySelectorAll('template[data-id]')];const ids=new Set(pages.map(t=>t.dataset.id));let n=0;for(const t of pages){for(const a of t.content.querySelectorAll('a[data-to]')){if(ids.has(a.dataset.to)&&a.getAttribute('href')===a.dataset.to+'.html')n++}t.remove()}document.body.dataset.counts=[pages.length,ids.size,n].join(',');const trace=[];const commands=[")
+    probe.push_str(commands)
+    probe.push_str("];")
+    probe.push_str("function step(){const base=document.querySelector('#view main')?.dataset.screen;const sheet=document.querySelector('dialog[open] main')?.dataset.screen;trace.push(base+(sheet?'+'+sheet:''));document.body.dataset.trace=trace.join(',');const cmd=commands.shift();if(cmd==='history')history.back();else if(cmd)document.querySelector(cmd)?.click()}document.addEventListener('vida-render',step);step()</script>")
+    std.sys.Fs.write_atomic(path,probe.view_of())?
+    let dom = dump(browser,path,"#$start")?
+    if !dom.contains("data-counts=\"$screens,$screens,$links\"") {
+        std.sys.Stdio.write_out("Invalid browser template or link counts\n")?
+        return false
+    }
+    if !dom.contains("data-trace=\"$expected\"") {
+        let parts = std.text.split(dom,"data-trace=\"")
+        let trace = std.text.split(parts.get(1) ?? "", "\"").get(0) ?? ""
+        std.sys.Stdio.write_out("Navigation failed: $trace\n")?
+        return false
+    }
+    std.sys.Stdio.write_out("WASM: $expected\n")?
+    true
+}
+
+fn navigation(browser: str, dir: str, screens: u64, links: u64) -> bool needs { std.sys.Fs, std.sys.Env, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.sys.Nonzero, std.Malformed } {
+    let open = "'#view a[data-to=FILE-05]','#view a[data-to=FILE-19]'"
+    let back = "'#view button[data-back]'"
+    if !route(browser,dir,screens,links,"FILE-01",
+        "$open,'dialog[open] button[data-back]',$back,$open,'history','history',$back",
+        "FILE-01,FILE-05,FILE-05+FILE-19,FILE-05,FILE-01,FILE-05,FILE-05+FILE-19,FILE-05,FILE-01,ONB-01")? { return false }
+    if !route(browser,dir,screens,links,"CON-14",
+        "'#view a[data-to=CON-29]',$back",
+        "CON-14,CON-29,ONB-01")? { return false }
+    route(browser,dir,screens,links,"SPC-09",
+        "'#view a[data-to=SPC-70]','dialog[open] a[data-to=SPC-71]',$back",
+        "SPC-09,SPC-09+SPC-70,SPC-71,ONB-01")?
+}
