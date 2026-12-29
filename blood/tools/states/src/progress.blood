@@ -1,7 +1,7 @@
 namespace vida.states
 
 fn progress_help() -> str {
-    "bun run ui:progress [--all | -n N | --summary | --json | -q]\nЗвіряє всі стани й сценарії. Типово оновлює build/ui/progress.json та progress.md і показує залишок за станами.\n--all  Усі відсутні ID за станами.\n-n, --limit N  До N ID на стан без скорочення файлів.\n--summary  Лише підсумок без запису файлів.\n--json  Підсумок JSON без запису файлів.\n-q, --quiet  Оновити обидва файли без звіту про успіх.\n"
+    "bun run ui:progress [--all | -n N | --brief | --summary | --json | -q]\nЗвіряє всі стани й сценарії. Типово оновлює build/ui/progress.json та progress.md і показує залишок за станами.\n--all  Усі відсутні ID за станами.\n-n, --limit N  До N ID на стан без скорочення файлів.\n--brief  Оновити обидва файли й показати один рядок.\n--summary  Лише підсумок без запису файлів.\n--json  Підсумок JSON без запису файлів.\n-q, --quiet  Оновити обидва файли без звіту про успіх.\n"
 }
 
 fn progress(screens: Vec<Screen>, known: Set<str>, cfg: Scope, option: str, limit: u64, quiet: bool) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
@@ -34,6 +34,7 @@ fn progress(screens: Vec<Screen>, known: Set<str>, cfg: Scope, option: str, limi
     }
     if quiet { return 0 }
     std.sys.Stdio.write_out("${headline(r)}\n")?
+    if option == "--brief" { return 0 }
     for key in r.order {
         let .Some(count) = r.states.get_view(key) else { continue }
         let n = count.missing.len()

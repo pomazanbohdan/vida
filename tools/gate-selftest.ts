@@ -42,6 +42,8 @@ const cases: Case[] = [
   { name: "тест без expect", expect: "expect-expect", plant: () => append(TEST, `\ntest("порожній", () => {});\n`) },
   { name: "expect без матчера", expect: "valid-expect", plant: () => append(TEST, `\ntest("x", () => { expect(1); });\n`) },
   { name: "видалені тести", expect: "C3 тести", plant: () => rm(join(repo, TEST)) },
+  { name: "видалені тести Blood", expect: "C3 тести", plant: () => rm(join(repo, "blood/tools/states/src/progress_tests.blood")) },
+  { name: "пропущений тест Blood", expect: "C3 тести", plant: () => replace("blood/tools/states/src/progress_tests.blood", /^test /m, '@skip("probe")\ntest ') },
   { name: "коментар із test.skip", expect: "✓", plant: () => append(TEST, "// test.skip( у коментарі\n") },
   {
     name: "any разом із базовою лінією",

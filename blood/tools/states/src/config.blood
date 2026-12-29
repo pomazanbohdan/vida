@@ -72,3 +72,14 @@ fn read_scope(doc: yaml.Doc, mut cfg: Scope) -> str {
 fn config() -> Scope {
     Scope { types: Map.new<str,Vec<str>>(), rules: Map.new<str,Vec<str>>(), separate: Map.new<str,str>() }
 }
+
+fn scope_error(cfg: Scope, known: Set<str>) -> str {
+    if known.is_empty() { return "Немає екранів" }
+    for id in cfg.types.keys_view() {
+        if !known.contains(id) { return "Невідомий екран $id" }
+    }
+    for id in cfg.separate.keys_view() {
+        if !known.contains(id) { return "Невідомий екран standalone $id" }
+    }
+    ""
+}

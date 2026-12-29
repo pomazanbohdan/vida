@@ -1,0 +1,124 @@
+namespace vida.states
+
+fn sample_scope() -> Scope {
+    let cfg = config()
+    cfg.types.insert("AAA-01",["list","search"])
+    cfg.rules.insert("list",["offline","loading"])
+    cfg.rules.insert("search",["loading","error"])
+    cfg
+}
+
+fn sample_ids() -> Set<str> {
+    let ids = Set.new<str>()
+    for id in ["AAA-01","AAA-02"] { let _ = ids.insert(id.clone()) }
+    ids
+}
+
+fn sample_report(cfg: Scope, id: str, entries: Vec<Binding>) -> Report {
+    let registry = Registry { rows: Map.new<str,Vec<Binding>>(), registered: entries.len() }
+    registry.rows.insert(id.clone(),entries.clone())
+    let screens = Vec.new<Screen>()
+    for key in ["AAA-01","AAA-02"] {
+        screens.push(Screen { id: key.clone(), title: key.clone(), hints: Vec.new<str>() })
+    }
+    measure(screens,sample_ids(),cfg,registry)
+}
+
+fn scenario(value: str) -> Binding {
+    Binding { value: value.clone(), attachment: false, create: "" }
+}
+
+test "shared states count once and extra states do not inflate coverage" {
+    let cfg = sample_scope()
+    let r = sample_report(cfg,"AAA-01",[scenario("loading"),scenario("conflict")])
+    assert r.required == 3 && r.covered == 1 && percent(r.covered,r.required) == "33.3"
+    assert std.text.join(r.rows[0].missing,",") == "offline,error"
+    assert r.rows[0].available.len() == 2 && r.pending[0].id == "AAA-02"
+    assert sample_report(cfg,"AAA-01",[]).rows[0].missing.len() == 3
+}
+
+test "empty requires a creation target in the current inventory" {
+    let cfg = config()
+    cfg.types.insert("AAA-01",["list"])
+    cfg.rules.insert("list",["empty"])
+    for target in ["","missing","AAA-02"] {
+        let entry = Binding { value: "empty", attachment: false, create: target.clone() }
+        let r = sample_report(cfg,"AAA-01",[entry])
+        if target == "AAA-02" { assert r.complete == 1 && r.covered == 1 }
+        else {
+            assert r.incomplete == 1 && r.covered == 0
+            assert (r.rows[0].incomplete.get("empty") ?? "") == "Немає дії створення"
+        }
+    }
+}
+
+test "save errors apply to forms only and blocked attachments do not deny resources" {
+    let cfg = sample_scope()
+    let save = scenario("save-error")
+    assert sample_report(cfg,"AAA-01",[save.clone()]).covered == 0
+    cfg.types.insert("AAA-01",["form"])
+    cfg.rules.insert("form",["error","offline"])
+    let r = sample_report(cfg,"AAA-01",[save])
+    assert std.text.join(r.rows[0].missing,",") == "offline"
+    cfg.types.insert("AAA-01",["detail"])
+    cfg.rules.insert("detail",["no-access"])
+    let file = Binding { value: "no-access", attachment: true, create: "" }
+    assert sample_report(cfg,"AAA-01",[file.clone()]).covered == 0
+    assert sample_report(cfg,"AAA-01",[file,scenario("resource-denied")]).complete == 1
+}
+
+test "invalid scope and duplicate scenarios fail before reporting" {
+    let cfg = sample_scope()
+    let empty = Set.new<str>()
+    assert scope_error(cfg,empty) == "Немає екранів"
+    let _ = empty.insert("BBB-01")
+    assert scope_error(cfg,empty).contains("Невідомий екран")
+    let registry = Registry { rows: Map.new<str,Vec<Binding>>(), registered: 0 }
+    let doc = std.json.Doc.parse("{\"value\":\"offline\"}")?
+    assert register(["AAA-01"],doc.root(),sample_ids(),mut registry).is_empty()
+    assert register(["AAA-01"],doc.root(),sample_ids(),mut registry).contains("Повтор сценарію")
+    assert registry.registered == 1
+}
+
+test "missing pairs are conserved across both report indexes" {
+    let r = sample_report(sample_scope(),"AAA-01",[scenario("loading")])
+    let missing: u64 = 0
+    for key in r.order {
+        let .Some(c) = r.states.get_view(key) else { assert false; return }
+        assert c.required == c.covered+c.missing.len()
+        missing += c.missing.len()
+    }
+    assert missing == r.required-r.covered && missing == r.rows[0].missing.len()
+    assert r.rows.len()+r.separate.len()+r.pending.len() == 2
+}
+
+test "standalone screens cannot inflate coverage or overlap scope" {
+    let cfg = sample_scope()
+    cfg.separate.insert("AAA-02","menu")
+    let r = sample_report(cfg,"AAA-01",[])
+    assert r.rows.len() == 1 && r.separate.len() == 1 && r.pending.is_empty()
+    assert r.complete == 0 && r.required == 3 && r.covered == 0
+    cfg.separate.insert("XXX-99","menu")
+    assert scope_error(cfg,sample_ids()).contains("standalone")
+    for ids in ["AAA-01","AAA-02, AAA-02"] {
+        let doc = yaml.parse("kinds: {empty: {}}\nrules: {list: [empty]}\nexceptions: {}\nscope: [{types: [list], screens: [AAA-01]}]\nstandalone: [{reason: menu, screens: [$ids]}]")?
+        let fresh = config()
+        assert read_scope(doc,mut fresh).contains("standalone")
+    }
+}
+
+test "scenarios cannot classify an unassigned screen" {
+    let r = sample_report(sample_scope(),"AAA-02",[scenario("offline")])
+    assert r.pending.len() == 1 && r.pending[0].id == "AAA-02"
+    assert std.text.join(r.pending[0].available,",") == "offline"
+}
+
+test "unsupported exceptions and unknown states block coverage" {
+    for ex in ["{}","{AAA-01: {}}"] {
+        let cfg = config()
+        let doc = yaml.parse("exceptions: $ex\nkinds: {}\nrules: {list: [empty]}\nscope: [{types: [list], screens: [AAA-01]}]")?
+        let issue = read_scope(doc,mut cfg)
+        if ex == "{}" { assert issue.contains("Невідомий стан") }
+        else { assert issue.contains("винятків") }
+    }
+}

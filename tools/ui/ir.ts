@@ -3,7 +3,6 @@ import { deepStrictEqual } from "node:assert";
 import { join } from "node:path";
 import { ROOT } from "../lib.ts";
 import { screenStates } from "./states.ts";
-import { measure } from "./progress.ts";
 import { bindList, lists } from "../../test-app/src/fixtures.ts";
 import { scenarios, searchPages } from "../../test-app/src/scenarios.ts";
 import { baked, catalogs, check, type Fixed } from "../l10n/check.ts";
@@ -247,6 +246,16 @@ export async function screens(): Promise<Screen[]> {
 }
 
 if (import.meta.main) {
+  const args = process.argv.slice(2);
+  if (args.includes("--help") || args.includes("-h")) {
+    console.log("bun run ui:ir [-q]\nПеревірити екрани, переклади та сценарії. Оновити IR, стани й звіт Blood у build/ui.\n-q, --quiet  Лише помилки.");
+    process.exit(0);
+  }
+  const quiet = args.includes("--quiet") || args.includes("-q");
+  if (args.length && (!quiet || args.length !== 1)) {
+    console.error("bun run ui:ir --help");
+    process.exit(2);
+  }
   const yaml = async <T>(f: string) => Bun.YAML.parse(await Bun.file(join(ROOT, f)).text()) as T;
   const registry = await yaml<Registry>("spec/ui/components.yaml");
   const nav = await yaml<{ sheets: string[] }>("spec/nav.yaml");
@@ -302,19 +311,22 @@ if (import.meta.main) {
     process.exit(1);
   }
   const states = screenStates(ir);
-  if (process.argv.includes("--ci")) {
-    // CI runs with Bun only until the Blood toolchain is provisioned there.
-    measure(all, await yaml<Parameters<typeof measure>[1]>("spec/ui/states.yaml"), scenarios);
-  } else {
-    const report = await Bun.$`blood run vida.states.main -- progress`.cwd(join(ROOT, "blood")).text();
-    if (process.argv.includes("--compare-progress")) {
-      const expected = measure(all, await yaml<Parameters<typeof measure>[1]>("spec/ui/states.yaml"), scenarios);
-      deepStrictEqual(await Bun.file(join(ROOT, "build/ui/progress.json")).json(), expected);
-    }
-    console.log(report.split("\n", 1)[0]);
-  }
+  const report = await Bun.$`blood run vida.states.main -- progress --brief`.cwd(join(ROOT, "blood")).text();
+  type Row = { id: string; missing: string[] };
+  const { summary, rows, unclassified, separate, byState } = await Bun.file(join(ROOT, "build/ui/progress.json")).json() as {
+    summary: { registered: number; remaining: number; covered: number; required: number };
+    rows: Row[]; unclassified: { id: string }[]; separate: { id: string }[];
+    byState: Record<string, { missing: string[] }>;
+  };
+  deepStrictEqual([...rows, ...unclassified, ...separate].map(r => r.id).sort(), [...known].sort());
+  deepStrictEqual(summary.registered, scenarios.reduce((n, s) => n + s.anchors.length, 0));
+  const pairs = rows.flatMap(r => r.missing.map(state => [r.id, state]));
+  deepStrictEqual(pairs.sort(), Object.entries(byState).flatMap(([state, r]) => r.missing.map(id => [id, state])).sort());
+  deepStrictEqual(summary.remaining, pairs.length);
+  deepStrictEqual(summary.required, summary.remaining + summary.covered);
+  if (!quiet) console.log(report.trimEnd());
   await Bun.write(join(ROOT, "build/ui/states.json"), JSON.stringify(states, null, 2));
-  console.log(`Стани UI: ${states.matches.length} екранів, вирішити: ${states.review.length} → build/ui/states.json`);
+  if (!quiet) console.log(`Стани UI: ${states.matches.length} екранів, вирішити: ${states.review.length} → build/ui/states.json`);
   await Bun.write(join(ROOT, "build/ui/ir.json"), JSON.stringify(ir));
   const kits = ["box", "text", "icon", ...Object.values(registry.fig).map(c => c.kit),
     ...Object.values(registry.frames ?? {}).map(c => c.kit)];
@@ -324,6 +336,6 @@ if (import.meta.main) {
   }));
   const tokens = await yaml<Scale>("spec/ui/tokens.yaml");
   const off = offscale(ir.map((s) => s.root), tokens);
-  if (off.length) console.log(`поза шкалою токенів: ${off.join(", ")}`);
-  console.log(`IR: екранів ${ir.length} → build/ui/ir.json; текстів із ключем ${keyed}, без ключа ${raw}`);
+  if (!quiet && off.length) console.log(`поза шкалою токенів: ${off.join(", ")}`);
+  if (!quiet) console.log(`IR: екранів ${ir.length} → build/ui/ir.json; текстів із ключем ${keyed}, без ключа ${raw}`);
 }

@@ -48,7 +48,7 @@ pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env, std.sys.Proc
     if args.len() > 1 || (!args.is_empty() && !quiet) { return 2 }
     let dir = "../build/wasm"
     std.sys.Fs.make_dir_all(dir)?
-    if !run("bun",["../tools/ui/ir.ts","--ci"],quiet)? { return 1 }
+    if !run("bun",["../tools/ui/ir.ts","-q"],quiet)? { return 1 }
     let doc = std.json.Doc.parse(std.sys.Fs.read_text("../build/ui/vida-v1.json")?)?
     let issue = vida.ir.validate(doc.root())
     if !issue.is_empty() {

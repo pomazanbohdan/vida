@@ -45,7 +45,7 @@ pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio } fails { std
     let mode = args.get(0) ?? ""
     let option = args.get(1) ?? ""
     if mode == "progress" {
-        if args.len() > 2 || (option != "" && option != "--summary" && option != "--all" && option != "--json") { return 2 }
+        if args.len() > 2 || (option != "" && option != "--brief" && option != "--summary" && option != "--all" && option != "--json") { return 2 }
         if (option != "" && (quiet || limit > 0)) || (quiet && limit > 0) { return 2 }
     } else if args.len() != 1 || (mode != "prepare" && mode != "check" && mode != "status") || (limit > 0 && (mode != "status" || quiet)) { return 2 }
     let dir = "../test-app/src/generated/screens"
@@ -75,13 +75,8 @@ pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio } fails { std
             }
         }
     }
-    if known.is_empty() { return error("Немає екранів")? }
-    for id in cfg.types.keys_view() {
-        if !known.contains(id) { return error("Невідомий екран $id")? }
-    }
-    for id in cfg.separate.keys_view() {
-        if !known.contains(id) { return error("Невідомий екран standalone $id")? }
-    }
+    let issue = scope_error(cfg,known)
+    if !issue.is_empty() { return error(issue)? }
     if mode == "progress" {
         screens.sort_by_key(|s| s.id.clone())
         return progress(screens,known,cfg,option,limit,quiet)?

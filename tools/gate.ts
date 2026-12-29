@@ -163,8 +163,18 @@ const code = (source: string) =>
   );
 const testCount = (source: string) => code(source).match(/(?<![.\w])(?:test|it)(?:\.each)?\(/g)?.length ?? 0;
 
+async function bloodTests(s: Snapshot, base?: string) {
+  const result = await sh(["git", "grep", "-E", '^[[:space:]]*(test[[:space:]]+"|@skip)', ...(base ? [base] : []), "--", "blood/*.blood"], s.dir, s.env);
+  if (result.code === 1) return 0;
+  if (result.code) fail("C3 Blood", result.err);
+  const declarations = result.out.trimEnd().split("\n");
+  const skipped = declarations.find(line => /:\s*@skip/.test(line));
+  if (!base && skipped) fail("C3 тести", skipped);
+  return declarations.filter(line => /:\s*test\s+"/.test(line)).length;
+}
+
 async function testRules(s: Snapshot, base?: string) {
-  let now = 0;
+  let now = await bloodTests(s);
   for (const path of (await gitIn(s, "ls-files", "-z")).split("\0").filter((p) => TESTS.test(p))) {
     const text = code(await Bun.file(join(s.dir, path)).text());
     const hit = /\b(?:test|it|describe)\.(?:skip|todo)\b|\b(?:Bun\.sleep|setTimeout)\s*\(/.exec(text);
@@ -174,7 +184,7 @@ async function testRules(s: Snapshot, base?: string) {
   if (!base || process.env.VIDA_TESTS_OK) return;
   const tree = await sh(["git", "ls-tree", "-r", "-z", "--name-only", base]);
   if (tree.code) return;
-  let before = 0;
+  let before = await bloodTests(s, base);
   for (const path of tree.out.split("\0").filter((p) => TESTS.test(p)))
     before += testCount((await at(base, path)) ?? "");
   if (now < before)
@@ -235,7 +245,7 @@ async function preCommit() {
       if (result.status === "rejected") throw result.reason;
     await step("C5 згенероване", s, ["bun", "run", "ui:generate"]);
     await step("C5/C6 verify --fast", s, ["bun", "run", "verify", "--fast"]);
-    const ir = await step("C7 опис UI й переклади", s, ["bun", "tools/ui/ir.ts", "--compare-progress"]);
+    const ir = await step("C7 опис UI й переклади", s, ["bun", "tools/ui/ir.ts"]);
     const summary = ir.split("\n").find(line => line.startsWith("Стани демо ·"));
     if (summary) console.log(summary.trim());
     const drift = await step("C5 згенероване", s, ["git", "status", "--porcelain", "--untracked-files=all"]);
@@ -289,6 +299,7 @@ async function ci(base?: string) {
   await ratchet(here, known);
   await testRules(here, known);
   await step("тести", here, ["bun", "test"]);
+  await step("тести Blood", { ...here, dir: join(ROOT, "blood") }, ["blood", "test", "--frozen"]);
   await step("Blood WASM", here, ["bun", "run", "web:build"]);
 }
 
