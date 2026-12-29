@@ -1,5 +1,5 @@
 # Поведінка прототипу, якої немає в .fig. Джерело: design/prototypes/tools/template.html
-# (і правила зон кліку в dump-screens.js). Кожен пункт має відтворити test-app.
+# (і правила зон кліку в dump-screens.js). Джерело для поступової реалізації на Blood.
 id: behaviour
 swipe:   # [праворуч, ліворуч]; перша дія — на повний свайп, remove прибирає рядок із «Скасувати»
   CHL-01:
@@ -49,4 +49,4 @@ more:
 source_sha:
   design/prototypes/tools/template.html: "44ad265894"
   design/prototypes/tools/dump-screens.js: "127338806d"
-  tools/build.ts: "66a2da5028"
+  tools/build.ts: "c96cf4a817"

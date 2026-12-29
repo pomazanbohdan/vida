@@ -35,7 +35,7 @@ test "case IDs have ASCII word boundaries" {
     assert cases.len() == 2 && cases.contains("AB-F10") && cases.contains("C-F5")
 }
 
-pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio, std.sys.Process } fails { std.sys.IoError, std.sys.Nonzero, std.Malformed, yaml.Error, std.json.Bad, regex.Refused } {
+pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio, std.sys.Process } fails { std.sys.IoError, std.sys.Nonzero, std.Malformed, yaml.Error, std.json.Bad } {
     let raw = std.os.args()
     if (raw.get(0) ?? "") == "baseline" { return save(raw.slice(1,raw.len()))? }
     let args = Vec.new<str>()
@@ -43,7 +43,7 @@ pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio, std.sys.Proc
     let limit: u64 = 0
     if !vida.cli.parse(raw,mut args,mut quiet,mut limit) { return 2 }
     if args.contains("--help") || args.contains("-h") {
-        std.sys.Stdio.write_out("bun run verify [--fast] [-q] [-n N] [--json]\nПерезбирає прототип, перевіряє типи, лінт, специфікації, демо й еталон.\n--fast  Пропустити еталон у verify.\nbun run audit [-q] [-n N] | --json\nПеревіряє маніфест, доступ, ID, правила, кейси, переклади, поведінку, заглушки й реєстр за наявним прототипом.\n-q, --quiet  Приховати успіх.\n-n, --limit N  Показати перші N проблем.\n--json  Усі проблеми, лічильники й джерела. Без -q та -n.\nbun run verify  Перезібрати прототип і виконати повну перевірку.\n")?
+        std.sys.Stdio.write_out("bun run verify [--fast] [-q] [-n N] [--json]\nПерезбирає прототип, перевіряє типи, лінт, специфікації, дані UI й еталон.\n--fast  Пропустити еталон у verify.\nbun run audit [-q] [-n N] | --json\nПеревіряє маніфест, доступ, ID, правила, кейси, переклади, поведінку, заглушки й реєстр за наявним прототипом.\n-q, --quiet  Приховати успіх.\n-n, --limit N  Показати перші N проблем.\n--json  Усі проблеми, лічильники й джерела. Без -q та -n.\nbun run verify  Перезібрати прототип і виконати повну перевірку.\n")?
         return 0
     }
     let json = args.contains("--json")
@@ -58,14 +58,22 @@ pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio, std.sys.Proc
     let missing = Vec.new<str>()
     let issues = Vec.new<str>()
     if project {
-        try { prepare(mut issues)? } catch { _ => issues.push("збірка: помилка запуску Bun"), }
-        if !(current_demo() ?? false) { issues.push("демо: test-app/src/generated застарів: bun run app:generate") }
+        prepare(mut issues) catch {
+            std.sys.IoError { .. } => issues.push("збірка: помилка запуску Bun"),
+            regex.Refused { .. } => issues.push("збірка: помилка регулярного виразу"),
+        }
+        if !(current_export() ?? false) { issues.push("експорт: test-app/src/generated застарів: bun run ui:generate") }
     }
     try {
         let inventory = vida.audit.repo.inventory(mut sources,mut missing)?
         if inventory.is_none() { issues.push("маніфест: непідтримане правило spec/manifest.yaml") }
         else if (inventory ?? 0) == 0 { issues.push("маніфест: порожній репозиторій") }
-    } catch { _ => issues.push("маніфест: помилка читання spec/manifest.yaml або Git"), }
+    } catch {
+        std.sys.IoError { .. } => issues.push("маніфест: помилка читання файлів"),
+        std.sys.Nonzero { .. } => issues.push("маніфест: помилка Git"),
+        std.Malformed { .. } => issues.push("маніфест: некоректне кодування"),
+        yaml.Error { line, .. } => issues.push("маніфест: spec/manifest.yaml, рядок $line"),
+    }
     for file in missing { issues.push("маніфест: немає долі: $file") }
     navigation(mut issues)
     let screens = Set.new<str>()
@@ -74,7 +82,9 @@ pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio, std.sys.Proc
         for item in items { issues.push("доступ: $item") }
     } else { issues.push("доступ: перевірте spec/access.yaml, прототип і згенеровані екрани") }
     let cases = read_cases() catch {
-        _ => { issues.push("кейси: помилка читання materials/specs"); Set.new<str>() },
+        std.sys.IoError { .. } => { issues.push("кейси: помилка читання materials/specs"); Set.new<str>() },
+        std.Malformed { .. } => { issues.push("кейси: некоректне кодування"); Set.new<str>() },
+        regex.Refused { .. } => { issues.push("кейси: помилка регулярного виразу"); Set.new<str>() },
     }
     let rules = Set.new<str>()
     let features = vida.audit.spec.verify(screens,cases,mut rules,mut issues) ?? 0
@@ -91,7 +101,11 @@ pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio, std.sys.Proc
     } else { issues.push("реєстр: неможливо звірити цілі без правил, екранів або кейсів") }
     for item in units { issues.push("реєстр: $item") }
     if project && !fast {
-        try { baseline(mut issues)? } catch { _ => issues.push("еталон: перевірте знімок і файли spec/baseline"), }
+        baseline(mut issues) catch {
+            std.sys.IoError { .. } => issues.push("еталон: перевірте файли spec/baseline"),
+            std.Malformed { .. } => issues.push("еталон: некоректне кодування"),
+            std.json.Bad { .. } => issues.push("еталон: некоректний JSON"),
+        }
     }
     if json {
         std.sys.Stdio.write_out("{\"sources\":${std.json.encode(sources)},\"issues\":${std.json.encode(issues)},\"screens\":${screens.len()},\"features\":$features,\"rules\":${rules.len()}}\n")?

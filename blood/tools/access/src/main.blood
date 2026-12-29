@@ -119,10 +119,7 @@ fn load() -> Option<Audit> needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.I
         std.sys.Stdio.write_err_bytes(std.bytes.of_str("Некоректні згенеровані екрани\n"))?
         return .None
     }
-    let html = std.sys.Fs.read_text("../design/prototypes/index.html")?
-    let block = std.text.split_once(html,"const SCREENS=") catch { std.NotFound { .. } => return .None, }
-    let json = std.text.split_once(block.after,"};\n") catch { std.NotFound { .. } => return .None, }
-    let prototype = std.json.Doc.parse("${json.before}}")?
+    let prototype = std.json.Doc.parse(std.sys.Fs.read_text("../design/prototypes/screens.json")?)?
     let .Some(g) = graph(prototype.root(),policy,mut data) else {
         std.sys.Stdio.write_err_bytes(std.bytes.of_str("Перевірте склад екранів прототипу й демо та їхні переходи\n"))?
         return .None

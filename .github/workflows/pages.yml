@@ -2,7 +2,7 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ["test-app/**", "blood/**", ".github/actions/blood/**", "spec/ui/rooms.json", "spec/ui/fixtures/**", "tools/app.ts", "tools/lib.ts", "design/prototypes/fonts/**", "package.json", "bun.lock", ".github/workflows/pages.yml"]
+    paths: ["blood/**", "design/screens/**", "design/prototypes/screens.json", "test-app/**", "tools/**", "spec/**", ".github/actions/blood/**", "package.json", "bun.lock", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,12 +27,12 @@ jobs:
           bun-version: "1.5.0"
       # CI не читає .fig: test-app/src/generated закомічено
       - run: bun install --frozen-lockfile
-      # гейт збирає демо сам; без зеленого гейта публікації немає
+      # Гейт збирає модуль Blood та дані екранів
       - run: bun tools/gate.ts ci "$BASE"
         env:
           BASE: ${{ github.event.before }}
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: test-app/dist
+          path: build/wasm
       - id: deploy
         uses: actions/deploy-pages@v4

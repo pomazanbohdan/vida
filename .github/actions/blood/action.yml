@@ -13,4 +13,13 @@ runs:
         tar -xzf blood.tar.gz
         ./blood --version
         clang --version
+        if ! command -v wasm-ld >/dev/null; then
+          linker=$(find /usr/lib -path '*/llvm-*/bin/wasm-ld' | sort -V | tail -1)
+          if [[ -n "$linker" ]]; then
+            ln -s "$linker" "$dir/wasm-ld"
+          else
+            sudo apt-get update
+            sudo apt-get install -y lld
+          fi
+        fi
         echo "$dir" >> "$GITHUB_PATH"

@@ -1,67 +1,70 @@
 namespace vida.web
 
-pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
-    let raw = std.os.args()
-    let args = Vec.new<str>()
-    let quiet = false
-    let limit: u64 = 0
-    if !vida.cli.parse(raw,mut args,mut quiet,mut limit) { return 2 }
+fn run(program: str, args: Vec<str>, quiet: bool) -> bool needs { std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
+    let cmd = std.sys.command(program)
+    cmd.args = args.clone()
+    let r = std.sys.Process.run_status(cmd)?
+    let ok = r.status == std.sys.Exit.Code { code: 0 }
+    if !ok || !quiet {
+        std.sys.Stdio.write_out(r.stdout)?
+        std.sys.Stdio.write_err_bytes(std.bytes.of_str(r.stderr))?
+    }
+    ok
+}
+
+fn package_web(root: std.json.DocNode, dir: str) -> u64 needs { std.sys.Fs } fails { std.sys.IoError } {
+    let .Some(messages) = root.get("messages") else { return 0 }
+    let .Some(screens) = root.get("screens") else { return 0 }
+    let output = std.bytes.Bytes.new()
+    output.push_str("[")
+    let start = false
+    for i in 0..screens.len() {
+        let .Some(s) = screens.at(i) else { return 0 }
+        let .Some(tree) = s.get("root") else { return 0 }
+        let id = vida.ir.text(s,"screen")
+        if id == "ONB-01" { start = true }
+        let nodes = Vec.new<Element>()
+        flatten(tree,messages,mut nodes)
+        let page = Page {
+            id: id.clone(), title: vida.ir.text(s,"title"), sheet: s.get("overlay").is_some(),
+            groups: vida.runtime.groups(id), role: vida.runtime.role_sheet(id), nodes: move nodes,
+        }
+        if i != 0 { output.push_str(",") }
+        output.push_str(std.json.encode(page))
+    }
+    if !start { return 0 }
+    output.push_str("]\n")
+    std.sys.Fs.write_atomic("$dir/screens.json",output.view_of())?
+    screens.len()
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env, std.sys.Process } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let args = std.os.args()
     if args.contains("--help") || args.contains("-h") {
-        std.sys.Stdio.write_out("vida-web [IR] [КАТАЛОГ] [WASM] [-q]\n-q, --quiet  Без звіту про успіх.\nГенерує demo.html, індекс і статичні сторінки. Запускайте з blood/.\nТипово читає ../build/ui/vida-v1.json та ../build/vida-runtime.wasm, пише у ../build/web.\nПовторний запуск перезаписує згенеровані сторінки.\n")?
+        std.sys.Stdio.write_out("bun run web:build [-q]\nПеревірити дані UI, зібрати Blood WASM і підготувати build/wasm для Pages.\n-q, --quiet  Лише помилки.\n")?
         return 0
     }
-    if limit > 0 || args.len() > 3 { return 2 }
-    for arg in args { if arg.starts_with("-") { return 2 } }
-    let path = args.get(0) ?? "../build/ui/vida-v1.json"
-    let out = args.get(1) ?? "../build/web"
-    let doc = std.json.Doc.parse(std.sys.Fs.read_text(path)?)?
-    let root = doc.root()
-    let issue = vida.ir.validate(root)
+    let quiet = args.contains("-q") || args.contains("--quiet")
+    if args.len() > 1 || (!args.is_empty() && !quiet) { return 2 }
+    let dir = "../build/wasm"
+    std.sys.Fs.make_dir_all(dir)?
+    if !run("bun",["../tools/ui/ir.ts","--ci"],quiet)? { return 1 }
+    let doc = std.json.Doc.parse(std.sys.Fs.read_text("../build/ui/vida-v1.json")?)?
+    let issue = vida.ir.validate(doc.root())
     if !issue.is_empty() {
-        std.sys.Stdio.write_out("$issue\n")?
+        std.sys.Stdio.write_err_bytes(std.bytes.of_str("$issue\n"))?
         return 1
     }
-    let .Some(messages) = root.get("messages") else { return 1 }
-    let .Some(screens) = root.get("screens") else { return 1 }
-    std.sys.Fs.make_dir_all(out)?
-    let wasm = std.sys.Fs.read(args.get(2) ?? "../build/vida-runtime.wasm")?
-    if wasm.len() < 8 || wasm[0] != 0 || wasm[1] != 97 || wasm[2] != 115 || wasm[3] != 109 {
-        std.sys.Stdio.write_out("Invalid WebAssembly header\n")?
+    if !run("blood",["build","vida.runtime","--target","wasm32-unknown-unknown","--emit","cdylib","--frozen","-o","$dir/vida-runtime.wasm"],quiet)? { return 1 }
+    let count = package_web(doc.root(),dir)?
+    if count == 0 {
+        std.sys.Stdio.write_err_bytes(std.bytes.of_str("Немає екранів або ONB-01\n"))?
         return 1
     }
-    let js = std.sys.Fs.read_text("apps/web/host/browser.js")?
-    let demo = std.bytes.Bytes.new()
-    demo.push_str("<!doctype html><html lang=\"uk\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>VIDA</title>")
-    demo.push_str(stylesheet())
-    demo.push_str("<style>dialog{position:fixed;inset:auto 0 0;margin:0 auto;padding:0;border:none;border-radius:24px 24px 0 0;width:min(100%,430px)}dialog::backdrop{background:#14203370}dialog main{min-height:0}dialog>button{width:44px;height:44px;background:white;border:0;font-size:24px}#view{display:block}div>button[data-back]{display:block;position:absolute;inset:0;z-index:1;cursor:pointer;background:none;border:0}</style><body data-start=\"ONB-01\">")
-    let index = std.bytes.Bytes.new()
-    index.push_str("${page("VIDA")}<main><h1>VIDA</h1>")
-    for i in 0..screens.len() {
-        let .Some(s) = screens.at(i) else { return 1 }
-        let .Some(tree) = s.get("root") else { return 1 }
-        let id = vida.ir.text(s,"screen")
-        let title = vida.ir.text(s,"title")
-        index.push_str("<a href=\"demo.html#$id\">$id · ${escape(title)}</a><a href=\"$id.html\">Статична сторінка $id</a>")
-        let html = std.bytes.Bytes.new()
-        html.push_str("${page(title)}<main data-screen=\"$id\" aria-label=\"${escape(title)}\">")
-        let content = std.bytes.Bytes.new()
-        render(tree, messages, mut content)
-        html.push_bytes(content.view_of())
-        let sheet = if s.get("overlay").is_some() { " data-sheet" } else { "" }
-        let role = vida.runtime.role_sheet(id)
-        let slot = i + 1
-        let groups = vida.runtime.groups(id)
-        let name = escape(title)
-        demo.push_str("<template data-id=\"$id\" data-title=\"$name\" data-slot=\"$slot\" data-groups=\"$groups\" data-role-sheet=\"$role\"$sheet><main data-screen=\"$id\" aria-label=\"$name\">")
-        demo.push_bytes(content.view_of())
-        demo.push_str("</main></template>")
-        html.push_str("<a href=\"index.html\">Усі екрани</a></main></body></html>")
-        std.sys.Fs.write_atomic("$out/$id.html",html.view_of())?
+    for file in ["browser.js","style.css","sw.js","index.html"] {
+        let data = std.sys.Fs.read("apps/web/host/$file")?
+        std.sys.Fs.write_atomic("$dir/$file",data[0..data.len()])?
     }
-    host(wasm,js,mut demo)
-    std.sys.Fs.write_atomic("$out/demo.html",demo.view_of())?
-    index.push_str("</main></body></html>")
-    std.sys.Fs.write_atomic("$out/index.html",index.view_of())?
-    if !quiet { std.sys.Stdio.write_out("Generated ${screens.len()} screens in $out\n")? }
+    if !quiet { std.sys.Stdio.write_out("Blood WASM · $count екранів → build/wasm\n")? }
     0
 }

@@ -1,4 +1,4 @@
-// Збірка клікабельного прототипу з .fig і spec/nav.yaml: index.html та coverage/screens.md.
+// Граф переходів з .fig і spec/nav.yaml для Blood та перевірок.
 // Усе за один запуск openpencil (одне читання .fig).
 import { join } from "node:path";
 import { ROOT, evaluate } from "./lib.ts";
@@ -64,9 +64,6 @@ export async function build(audit = false): Promise<void> {
     tokens: [string, string][];
     svg: Record<string, string>;
   }>(`${code}return {screens:r0,tokens:r1,svg:r2}`);
-  const palettes: unknown = await Bun.file(
-    join(DESIGN, "system/palettes.json"),
-  ).json();
   const tokens = result.tokens.map(
     ([name, hex]) => [name, new RegExp(`"${hex}"`, "gi")] as const,
   );
@@ -90,7 +87,6 @@ export async function build(audit = false): Promise<void> {
       h: number;
       links: BuiltLink[];
       states: string[];
-      svg: string;
       tg: (Omit<Toggle, "alt"> & { svg: string })[];
     }
   > = {};
@@ -98,7 +94,7 @@ export async function build(audit = false): Promise<void> {
   const idle = new Set<string>();
   for (const s of result.screens) {
     const sid = s.id;
-    const svg = clean(result.svg[sid], sid);
+    clean(result.svg[sid], sid);
     const links: BuiltLink[] = [];
     // повідомлення під посиланнями всередині нього
     const hotspots = s.hs.toSorted(
@@ -142,7 +138,6 @@ export async function build(audit = false): Promise<void> {
       h: s.h,
       links,
       states: nav.states[sid] ?? [],
-      svg,
       // префікс id: вбудовані SVG не мають ділити clipPath з основним екраном
       tg: s.tg.map(({ alt, ...g }, n) => ({
         ...g,
@@ -195,20 +190,8 @@ export async function build(audit = false): Promise<void> {
     );
   }
 
-  const payload = `const PALETTES=${JSON.stringify(palettes)};\nconst SCREENS=${JSON.stringify(data)};`;
-  let html = (await Bun.file(join(PROTO, "tools/template.html")).text()).replace(/\r\n/g, "\n");
-  for await (const font of new Bun.Glob("*.woff2").scan(join(PROTO, "fonts"))) {
-    const bytes = await Bun.file(join(PROTO, "fonts", font)).bytes();
-    html = html.replaceAll(
-      `url(fonts/${font})`,
-      `url(data:font/woff2;base64,${bytes.toBase64()})`,
-    );
-  }
-  const safe = payload.replaceAll("</", "<\\/");
-  await Bun.write(
-    join(PROTO, "index.html"),
-    html.replaceAll("/*DATA*/", () => safe),
-  );
+  const rowsById = Object.entries(data).map(([id, screen]) => JSON.stringify(id) + ":" + JSON.stringify(screen));
+  await Bun.write(join(PROTO, "screens.json"), "{\n" + rowsById.join(",\n") + "\n}\n");
 
   // coverage/screens.md: покажчик екранів; специфікації беруться з таблиць coverage.md
   const coverage = new Map<string, string[]>();
@@ -229,7 +212,7 @@ export async function build(audit = false): Promise<void> {
   const rows = [
     "# Покажчик екранів",
     "",
-    "Генерує `bun run design check`; руками не правити. Екран у прототипі: `prototypes/index.html#<ID>`. Специфікації — `materials/specs/spec-vida-<назва>`.",
+    "Генерує `bun run design check`; руками не правити. Перехід у Web: `#<ID>`. Специфікації — `materials/specs/spec-vida-<назва>`.",
     "",
     "| ID | Назва | Сторінка `vida.fig` | Специфікації |",
     "|---|---|---|---|",

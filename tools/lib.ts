@@ -57,16 +57,17 @@ async function run<T>(code: string, out?: string): Promise<T> {
     throw new Error((text + err).slice(-1500));
   // після JSON CLI може дописати «Written to …» чи попередження
   const start = text.search(/[[{"]/);
-  const close = { "[": "]", "{": "}", '"': '"' }[text[start] ?? "{"] ?? "}";
-  // лише перше значення: у попередженнях після нього теж бувають дужки
-  for (
-    let end = text.indexOf(close, start + 1);
-    end >= 0;
-    end = text.indexOf(close, end + 1)
-  )
-    try {
-      return JSON.parse(text.slice(start, end + 1)) as T;
-    } catch {}
+  // Не декодувати весь префікс повторно на кожній вкладеній дужці.
+  let depth = 0;
+  let quoted = false;
+  for (let i = start; i >= 0 && i < text.length; i++) {
+    const c = text[i];
+    if (quoted && c === "\\") { i++; continue; }
+    if (c === '"') quoted = !quoted;
+    else if (!quoted && (c === "[" || c === "{")) depth++;
+    else if (!quoted && (c === "]" || c === "}")) depth--;
+    if (!quoted && depth === 0) return JSON.parse(text.slice(start, i + 1)) as T;
+  }
   return JSON.parse(text.slice(start)) as T;
 }
 
@@ -97,11 +98,7 @@ export interface ProtoScreen {
 
 /** Екрани зібраного прототипу: переходи й стани вже розгорнуті. */
 export async function prototype(): Promise<Record<string, ProtoScreen>> {
-  const html = await Bun.file(
-    join(ROOT, "design/prototypes/index.html"),
-  ).text();
-  const from = html.indexOf("const SCREENS=") + "const SCREENS=".length;
-  return JSON.parse(html.slice(from, html.indexOf("};\n", from) + 1));
+  return Bun.file(join(ROOT, "design/prototypes/screens.json")).json() as Promise<Record<string, ProtoScreen>>;
 }
 
 export const screenKey = (name: string, page: string) =>

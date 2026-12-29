@@ -35,7 +35,7 @@ fn prepare(mut issues: Vec<str>) needs { std.sys.Process } fails { std.sys.IoErr
     }
 }
 
-fn current_demo() -> bool needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+fn current_export() -> bool needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
     let input = Vec.new<u8>()
     for name in ["design/screens/vida.fig","spec/nav.yaml","tools/figma/extract.ts","tools/generate.ts"] {
         input.append_copy(std.sys.Fs.read("../$name")?)

@@ -1,6 +1,6 @@
 # Покажчик екранів
 
-Генерує `bun run design check`; руками не правити. Екран у прототипі: `prototypes/index.html#<ID>`. Специфікації — `materials/specs/spec-vida-<назва>`.
+Генерує `bun run design check`; руками не правити. Перехід у Web: `#<ID>`. Специфікації — `materials/specs/spec-vida-<назва>`.
 
 | ID | Назва | Сторінка `vida.fig` | Специфікації |
 |---|---|---|---|

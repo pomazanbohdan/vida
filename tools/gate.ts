@@ -184,9 +184,8 @@ async function testRules(s: Snapshot, base?: string) {
 // ── C5: переходи не зникають мовчки ──────────────────────────────────────
 
 /** Ребра «екран>ціль» із зібраного прототипу, з кратністю. */
-function edges(html: string) {
-  const from = html.indexOf("const SCREENS=") + "const SCREENS=".length;
-  const screens = JSON.parse(html.slice(from, html.indexOf("};\n", from) + 1)) as Record<
+function edges(source: string) {
+  const screens = JSON.parse(source) as Record<
     string,
     { links: { to: string }[] }
   >;
@@ -197,9 +196,15 @@ function edges(html: string) {
 }
 
 async function removedEdges(s: Snapshot) {
-  const file = "design/prototypes/index.html";
-  const before = await sh(["git", "show", `HEAD:${file}`]);
-  if (before.code) return;
+  const file = "design/prototypes/screens.json";
+  let before = await sh(["git", "show", `HEAD:${file}`]);
+  if (before.code) {
+    // Compare the migration commit with its HTML predecessor too.
+    const legacy = await sh(["git", "show", "HEAD:design/prototypes/index.html"]);
+    if (legacy.code) return;
+    const from = legacy.out.indexOf("const SCREENS=") + "const SCREENS=".length;
+    before = { ...legacy, out: legacy.out.slice(from, legacy.out.indexOf("};\n", from) + 1) };
+  }
   const now = edges(await Bun.file(join(s.dir, file)).text());
   const gone = [...edges(before.out)].filter(([k, n]) => (now.get(k) ?? 0) < n).map(([k]) => k);
   if (gone.length && !process.env.VIDA_REMOVED_OK)
@@ -228,7 +233,7 @@ async function preCommit() {
     ]);
     for (const result of checks)
       if (result.status === "rejected") throw result.reason;
-    await step("C5 згенероване", s, ["bun", "run", "app:generate"]);
+    await step("C5 згенероване", s, ["bun", "run", "ui:generate"]);
     await step("C5/C6 verify --fast", s, ["bun", "run", "verify", "--fast"]);
     const ir = await step("C7 опис UI й переклади", s, ["bun", "tools/ui/ir.ts", "--compare-progress"]);
     const summary = ir.split("\n").find(line => line.startsWith("Стани демо ·"));
@@ -248,8 +253,6 @@ async function commitMsg(file: string) {
     fail("commit-msg", "немає Signed-off-by: комітьте з git commit -s");
 }
 
-const APP = /^(blood\/tools\/pwa\/|test-app\/|tools\/|spec\/ui\/(fixtures\/|rooms\.json$)|spec\/data\/tasks\.yaml$|spec\/(nav|behaviour|stubs)\.yaml$|design\/(screens|prototypes)\/|package\.json$|bun\.lock$)/;
-
 async function prePush(remoteName = "origin") {
   const lines = (await Bun.stdin.text()).split("\n").filter(Boolean);
   for (const line of lines) {
@@ -261,15 +264,12 @@ async function prePush(remoteName = "origin") {
     const log = await git("log", "-m", "-p", "-U0", "--no-color", "--format=commit %H", ...range);
     const names = async (...args: string[]) => (await git(...args)).split("\0").map((p) => p.trim()).filter(Boolean);
     forbid(log, await names("log", "-m", "--no-renames", "--name-only", "-z", "--format=", "--diff-filter=AM", ...range));
-    // що зміниться на сервері: різниця дерев бачить видалення, перейменування й відкат назад
-    const changed = known ? await names("diff", "--no-renames", "--name-only", "-z", remote, oid) : null;
     await withSnapshot(oid, async (s) => {
       await ratchet(s, known ? remote : undefined);
       await testRules(s, known ? remote : undefined);
       await step("P1 verify", s, ["bun", "run", "verify"]);
       await step("P1 тести", s, ["bun", "test"]);
       await step("P1 Blood", { ...s, dir: join(s.dir, "blood") }, ["blood", "test", "--frozen"]);
-      if (!changed || changed.some((p) => APP.test(p))) await step("P2 демо", s, ["bun", "run", "app:test"]);
     });
   }
 }
@@ -289,8 +289,7 @@ async function ci(base?: string) {
   await ratchet(here, known);
   await testRules(here, known);
   await step("тести", here, ["bun", "test"]);
-  await step("опис UI й переклади", here, ["bun", "tools/ui/ir.ts", "--ci"]);
-  await step("збірка демо", here, ["bun", "run", "app:build"]);
+  await step("Blood WASM", here, ["bun", "run", "web:build"]);
 }
 
 async function writeBaseline() {

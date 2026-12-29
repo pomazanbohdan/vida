@@ -1,7 +1,7 @@
 /** Один вхід для роботи з макетами. */
 import { copyFile, mkdir, rm } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
-import { basename, dirname, join, sep } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { $ } from "bun";
 import { FIG, ROOT, evaluate, transpile } from "./lib.ts";
 import { build, navPath, type Nav } from "./build.ts";
@@ -14,10 +14,9 @@ const HELP = `usage: bun run design КОМАНДА …
   run СКРИПТ.js|.ts …   виконати скрипти за порядком у спільному макеті, один бекап і запис
                         --dry  нічого не записувати   --force  копія редактора відрізняється
   route ID ['{json}']   показати або доповнити маршрути екрана (значення null прибирає)
-  check [--audit]       зібрати прототип (екрани, досяжність) і git diff --check
+  check [--audit]       зібрати граф (екрани, досяжність) і git diff --check
   shot ID… [-o файл]    один PNG з кількох екранів
   export [сторінки…] [--out ТЕКА]   PNG усіх екранів
-  serve                 сервер перегляду прототипу на http://localhost:8123
 
 відносні шляхи — від кореня репозиторію`;
 
@@ -180,29 +179,8 @@ return out`);
   console.log(images.length, "PNG ->", dir);
 }
 
-// HTML-імпорт Bun переписав би сторінку, тому віддається файл як є
-async function serve() {
-  const dir = join(ROOT, "design/prototypes");
-  Bun.serve({
-    port: 8123,
-    hostname: "127.0.0.1",
-    fetch(req) {
-      const path = new URL(req.url).pathname.slice(1) || "index.html";
-      const full = join(dir, decodeURIComponent(path));
-      if (!full.startsWith(dir + sep)) return new Response(null, { status: 404 });
-      const file = Bun.file(full);
-      // сторінка перечитується, коли міняється last-modified
-      return new Response(file, {
-        headers: { "last-modified": new Date(file.lastModified).toUTCString() },
-      });
-    },
-    error: () => new Response(null, { status: 404 }),
-  });
-  console.log("http://localhost:8123/index.html");
-}
-
 const commands: Record<string, (...args: string[]) => Promise<void>> = {
-  find, show, icons, run, route, check, shot, export: exportPng, serve,
+  find, show, icons, run, route, check, shot, export: exportPng,
 };
 const [name = "", ...rest] = process.argv.slice(2);
 const command = commands[name];

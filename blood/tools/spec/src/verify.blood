@@ -65,7 +65,7 @@ fn check_feature(f: Feature, screens: Set<str>, cases: Set<str>, mut owners: Map
 }
 
 pub fn verify(screens: Set<str>, cases: Set<str>, mut rules: Set<str>, mut issues: Vec<str>) -> u64 needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error } {
-    let ok = try { check_registry(yaml.parse(std.sys.Fs.read_text("../spec/screens.yaml")?)?,screens,mut issues) } catch { _ => false, }
+    let ok = try { check_registry(yaml.parse(std.sys.Fs.read_text("../spec/screens.yaml")?)?,screens,mut issues) } catch { std.sys.IoError { .. } => false, std.Malformed { .. } => false, yaml.Error { .. } => false, }
     if !ok { issues.push("ID: некоректний spec/screens.yaml (issued, retired)") }
     let .Some(features) = read_features()? else { return 0 }
     let owners = Map.new<str,str>()

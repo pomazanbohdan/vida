@@ -43,7 +43,7 @@ fn markdown(r: Report, registry: Registry) -> str {
     let out = std.text.Builder.new()
     out.push_str("# Покриття станів демо\n\n${headline(r)}\n\n")
     out.push_str("Усі обов’язкові стани є на ${r.complete} екранах. Загалом зареєстровано ${registry.registered} сценаріїв на ${registry.rows.len()} екранах.\n\n")
-    out.push_str("Кожна пара екрана і стану врахована один раз. Це реєстрація сценаріїв. Поведінку перевіряє bun run app:test.\n\n")
+    out.push_str("Кожна пара екрана і стану врахована один раз. Це реєстрація сценаріїв.\n\n")
     out.push_str("| Стан | Є | Потрібно | Залишилось |\n|---|---:|---:|---:|\n")
     for key in r.order {
         if r.states.get_view(key) is .Some(count) {

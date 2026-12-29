@@ -68,10 +68,7 @@ fn sync_ids() -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError,
             return 1
         }
     }
-    let html = std.sys.Fs.read_text("../design/prototypes/index.html")?
-    let block = std.text.split_once(html,"const SCREENS=") catch { std.NotFound { .. } => return 1, }
-    let json = std.text.split_once(block.after,"};\n") catch { std.NotFound { .. } => return 1, }
-    let screens = std.json.Doc.parse("${json.before}}")?
+    let screens = std.json.Doc.parse(std.sys.Fs.read_text("../design/prototypes/screens.json")?)?
     let .Some(data) = update(screens.root(),mut issued,mut retired) else {
         std.sys.Stdio.write_out("Некоректні ID прототипу\n")?
         return 1

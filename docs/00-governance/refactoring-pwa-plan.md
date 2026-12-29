@@ -1,12 +1,14 @@
 ---
 id: GOV-REFACTORING-PWA-001
-status: approved
-last_updated: 2026-12-26
+status: superseded
+last_updated: 2026-12-29
 source_refs:
   - spec-consolidation-plan.md
 ---
 
 # План: єдине джерело правди, єдині компоненти, демонстраційна PWA
+
+> Архів. Власник скасував демонстраційну PWA та браузерні перевірки. Pages публікує Blood WASM за [чинним планом](blood-migration.md).
 
 ## Погоджено власником 2026-12-26
 

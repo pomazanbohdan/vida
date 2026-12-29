@@ -1,12 +1,5 @@
 namespace vida.web
 
-fn escape(s: str) -> str {
-    let amp = std.text.replace(s, "&", "&amp;")
-    let lt = std.text.replace(amp, "<", "&lt;")
-    let gt = std.text.replace(lt, ">", "&gt;")
-    std.text.replace(gt, "\"", "&quot;")
-}
-
 fn icon(name: str) -> str {
     if name == "arrow-left" { return "←" }
     if name == "chevron-right" { return "›" }
@@ -44,9 +37,17 @@ fn styles(n: std.json.DocNode) -> str {
     css
 }
 
-fn render(n: std.json.DocNode, messages: std.json.DocNode, mut html: std.bytes.Bytes) {
-    let kit = escape(vida.ir.text(n,"kit"))
-    let label = escape(vida.ir.text(n,"label"))
+@derive(std.Json)
+struct Page { id: str, title: str, sheet: bool, groups: u32, role: u32, nodes: Vec<Element> }
+
+@derive(std.Json)
+struct Element {
+    kit: str, label: str, target: str, back: bool, css: str, text: str, glyph: str, children: u64,
+}
+
+// Preorder with child counts lets the host materialize only the visible screen.
+fn flatten(n: std.json.DocNode, messages: std.json.DocNode, mut nodes: Vec<Element>) {
+    let kit = vida.ir.text(n,"kit")
     let target = ""
     let back = false
     if n.get("action") is .Some(a) {
@@ -54,36 +55,27 @@ fn render(n: std.json.DocNode, messages: std.json.DocNode, mut html: std.bytes.B
         back = k == "back"
         if k == "navigate" || k == "sheet" { target = vida.ir.text(a,"to") }
     }
-    html.push_str("<div data-kit=\"$kit\" style=\"${styles(n)}\">")
-    if !target.is_empty() {
-        html.push_str("<a href=\"$target.html\" data-to=\"$target\"")
-        if !label.is_empty() { html.push_str(" aria-label=\"$label\"") }
-        html.push_str("></a>")
-    }
-    if back { html.push_str("<button type=\"button\" data-back aria-label=\"Назад\"></button>") }
-    if n.get("text") is .Some(t) {
-        let value = vida.ir.message(t,messages) ?? ""
-        html.push_str(escape(value))
-    }
-    if kit == "icon" {
-        html.push_str("<span title=\"$label\">${icon(vida.ir.text(n,"icon"))}</span>")
-    }
+    let text = ""
+    if n.get("text") is .Some(t) { text = vida.ir.message(t,messages) ?? "" }
+    let glyph = if kit == "icon" { icon(vida.ir.text(n,"icon")) } else { "" }
+    let count: u64 = 0
+    if n.get("children") is .Some(children) { count = children.len() }
+    nodes.push(Element {
+        kit: move kit, label: vida.ir.text(n,"label"), target: move target, back: back,
+        css: styles(n), text: move text, glyph: move glyph, children: count,
+    })
     if n.get("children") is .Some(children) {
-        for i in 0..children.len() {
-            if children.at(i) is .Some(child) { render(child, messages, mut html) }
+        for i in 0..count {
+            if children.at(i) is .Some(child) { flatten(child,messages,mut nodes) }
         }
     }
-    html.push_str("</div>")
 }
 
-fn page(title: str) -> str {
-    "<!doctype html><html lang=\"uk\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>${escape(title)}</title>${stylesheet()}<body>"
-}
-
-test "escape text and attributes" {
-    assert escape("<a \"&\">") == "&lt;a &quot;&amp;&quot;&gt;"
-}
-
-fn stylesheet() -> str {
-    "<style>div>button[data-back]{display:none}*{box-sizing:border-box}body{margin:0;background:#edf2f6;color:#162235;font:15px system-ui}main{max-width:430px;min-height:100vh;margin:auto;background:white}div{display:flex;position:relative;min-width:0;overflow-wrap:anywhere}div>a{position:absolute;inset:0;z-index:1;border-radius:12px}div>a:hover{background:#186cb914}main>a{display:block;padding:12px;color:#175495}span{min-width:20px;text-align:center}[data-kit=header]{background:#eef5fa}[data-kit=button]{background:#225697;color:white;border-radius:14px;min-height:44px}[data-kit=list-tile]{border-bottom:1px solid #e6edf3;min-height:44px}[data-kit=text]{white-space:pre-wrap}</style>"
+test "preorder keeps labels as data and preserves navigation" {
+    let doc = std.json.Doc.parse("{\"kit\":\"box\",\"children\":[{\"kit\":\"button\",\"label\":\"<x>\",\"action\":{\"type\":\"sheet\",\"to\":\"ACT-01\"}},{\"kit\":\"button\",\"action\":{\"type\":\"back\"}}]}")?
+    let nodes = Vec.new<Element>()
+    flatten(doc.root(),doc.root(),mut nodes)
+    assert nodes.len() == 3 && nodes[0].children == 2
+    assert nodes[1].label == "<x>" && nodes[1].target == "ACT-01"
+    assert nodes[2].back
 }

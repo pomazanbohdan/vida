@@ -17,7 +17,8 @@ fn behaviour(mut issues: Vec<str>) -> bool needs { std.sys.Fs } fails { std.sys.
         let .Some(sha) = doc.as_str(v) else { return false }
         cursor = doc.next_child(map,v)
         let now = try { digest(std.sys.Fs.read_text("../$file")?) } catch {
-            _ => { issues.push("поведінка: не вдалося прочитати $file"); continue },
+            std.Malformed { .. } => { issues.push("поведінка: некоректне кодування $file"); continue },
+            std.sys.IoError { .. } => { issues.push("поведінка: не вдалося прочитати $file"); continue },
         }
         if now != sha { issues.push("поведінка: $file змінено ($now); звірити spec/behaviour.yaml") }
     }
@@ -79,7 +80,7 @@ fn navigation(mut issues: Vec<str>) needs { std.sys.Fs } {
         let stubs = yaml.parse(std.sys.Fs.read_text("../spec/stubs.yaml")?)?
         let nav = yaml.parse(std.sys.Fs.read_text("../spec/nav.yaml")?)?
         check_stubs(stubs,nav,mut issues)
-    } catch { _ => false, }
+    } catch { std.sys.IoError { .. } => false, std.Malformed { .. } => false, yaml.Error { .. } => false, }
     if !valid { issues.push("заглушки: перевірте spec/stubs.yaml та spec/nav.yaml") }
 }
 

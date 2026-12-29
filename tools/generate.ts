@@ -1,4 +1,4 @@
-// .fig + переходи прототипу → test-app/src/generated. Запуск: bun run app:generate
+// .fig + переходи прототипу → test-app/src/generated. Запуск: bun run ui:generate
 import { join } from "node:path";
 import { rm } from "node:fs/promises";
 import { ROOT, FIG, pencil, prototype } from "./lib.ts";
@@ -90,7 +90,7 @@ async function main() {
   const prefixes = [...byPrefix.keys()].sort();
   await Bun.write(
     join(OUT, "index.ts"),
-    `// Згенеровано \`bun run app:generate\`. Руками не правити.
+    `// Згенеровано \`bun run ui:generate\`. Руками не правити.
 import type { Screen } from "../types.ts";
 
 export const meta = ${JSON.stringify({ source: await sourceHash(), screens: source.screens.length })};
