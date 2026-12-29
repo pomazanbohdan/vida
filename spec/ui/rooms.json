@@ -1,0 +1,49 @@
+{
+  "direct": [
+    "MSG-02",
+    "MSG-56",
+    "MSG-19",
+    "INF-11",
+    "MSG-52",
+    "CHL-18",
+    "MSG-60",
+    "MSG-61",
+    "MSG-62"
+  ],
+  "community": [
+    "MSG-54",
+    "CHN-03",
+    "CHN-05",
+    "NOTE-12",
+    "INF-10",
+    "MSG-63",
+    "MSG-64",
+    "MSG-65",
+    "MSG-66"
+  ],
+  "preview": [
+    "MSG-55"
+  ],
+  "team": [
+    "MSG-01",
+    "MSG-13",
+    "MSG-26",
+    "MSG-35",
+    "MSG-49",
+    "MSG-50"
+  ],
+  "here": "toast:Відкриється в цій розмові",
+  "extra": [
+    "CHN-20",
+    "FRM-22"
+  ],
+  "noActions": [
+    "INF-11"
+  ],
+  "directMine": "MSG-45",
+  "directOther": "MSG-48",
+  "teamMine": "ACT-01",
+  "teamOther": "ACT-02",
+  "reply": "ACT-04",
+  "schedule": "MSG-05"
+}

@@ -1,0 +1,1 @@
+Package { name: "vida.access", entry: "vida.access.main", deps: [Dep { name: "yaml", source: .Blood }, Dep { name: "regex", source: .Blood }, Dep { name: "vida.ir" }] }

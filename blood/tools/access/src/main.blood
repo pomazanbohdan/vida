@@ -1,0 +1,105 @@
+namespace vida.access
+
+struct Findings { paid: Set<str>, issues: Vec<str> }
+struct Step { id: str, path: str, depth: u64, own: bool }
+
+fn report(edge: str, message: str, policy: Policy, mut result: Findings) {
+    let known = matches(policy.debt,edge)
+    if !known.is_empty() {
+        let _ = result.paid.insert(move known)
+        return
+    }
+    let line = "$edge $message"
+    if !result.issues.contains(line) { result.issues.push(move line) }
+}
+
+fn check(g: Graph, policy: Policy, rooms: Rooms) -> Vec<str> {
+    let result = Findings { paid: Set.new<str>(), issues: Vec.new<str>() }
+    let entered = Set.new<str>()
+    for zone in policy.zones {
+        for id in zone.screens {
+            if !g.nodes.contains(id) { result.issues.push("${zone.name}: немає екрана $id") }
+        }
+    }
+    for id in g.order {
+        let .Some(start) = g.nodes.get_view(id) else { continue }
+        for edge in start.edges {
+            for zone in policy.zones {
+                if !zone.screens.contains(id) || zone.screens.contains(edge.target) { continue }
+                if matches(zone.may,edge.raw).is_empty() && matches(zone.may,edge.target).is_empty() {
+                    report("$id>${edge.target}","лише читання (${zone.name}), а веде далі",policy,mut result)
+                }
+            }
+        }
+        if start.space.is_empty() { continue }
+        let seen = Set.new<str>()
+        let _ = seen.insert(id.clone())
+        let todo = Vec.new<Step>()
+        todo.push(Step { id: id.clone(), path: id.clone(), depth: 1, own: own_room(id,false,rooms) })
+        let i: u64 = 0
+        while i < todo.len() {
+            let step = todo.get(i) catch { std.NotFound { .. } => break, }
+            i += 1
+            let .Some(node) = g.nodes.get_view(step.id) else { continue }
+            for edge in node.edges {
+                if edge.switched || (step.own && rooms.team.contains(edge.target)) { continue }
+                if !seen.insert(edge.target.clone()) { continue }
+                let .Some(next) = g.nodes.get_view(edge.target) else { continue }
+                if !next.space.is_empty() {
+                    if next.space != start.space && entered.insert("${start.space} ${step.id}>${edge.target}") {
+                        report("${step.path}>${edge.target}","чужий простір: ${start.space} → ${next.space}",policy,mut result)
+                    }
+                } else if step.depth < 99 && !policy.shared.contains(edge.target) {
+                    todo.push(Step { id: edge.target.clone(), path: "${step.path}>${edge.target}", depth: step.depth+1, own: own_room(edge.target,step.own,rooms) })
+                }
+            }
+        }
+    }
+    for known in policy.debt {
+        if !result.paid.contains(known.name) { result.issues.push("${known.name}: дефекту вже немає, прибрати з debt") }
+    }
+    move result.issues
+}
+
+pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
+    let args = std.os.args()
+    if args.contains("--help") || args.contains("-h") {
+        std.sys.Stdio.write_out("bun run access [--json | --graph]\nПеревіряє переходи між просторами, зони лише для читання й записи debt у spec/access.yaml.\n--json   Список проблем для verify.\n--graph  Екрани, простори і переходи у JSON Lines для звірки.\n")?
+        return 0
+    }
+    let mode = args.get(0) ?? ""
+    if args.len() > 1 || (mode != "" && mode != "--json" && mode != "--graph") { return 2 }
+    let rooms = std.json.decode<Rooms>(std.sys.Fs.read_text("../spec/ui/rooms.json")?)?
+    let doc = yaml.parse(std.sys.Fs.read_text("../spec/access.yaml")?)?
+    let .Some(policy) = parse(doc)? else {
+        std.sys.Stdio.write_out("Некоректний spec/access.yaml\n")?
+        return 2
+    }
+    let .Some(data) = layouts(policy,rooms)? else {
+        std.sys.Stdio.write_out("Некоректні згенеровані екрани\n")?
+        return 2
+    }
+    let html = std.sys.Fs.read_text("../design/prototypes/index.html")?
+    let block = std.text.split_once(html,"const SCREENS=") catch { std.NotFound { .. } => return 2, }
+    let json = std.text.split_once(block.after,"};\n") catch { std.NotFound { .. } => return 2, }
+    let prototype = std.json.Doc.parse("${json.before}}")?
+    let .Some(g) = graph(prototype.root(),policy,mut data) else {
+        std.sys.Stdio.write_out("Перевірте склад екранів прототипу й демо та їхні переходи\n")?
+        return 2
+    }
+    if mode == "--graph" {
+        for id in g.order {
+            let .Some(node) = g.nodes.get_view(id) else { return 2 }
+            let targets = Vec.new<str>()
+            for edge in node.edges { targets.push(edge.target.clone()) }
+            std.sys.Stdio.write_out("[${std.json.encode(id)},${std.json.encode(node.space)},${std.json.encode(targets)}]\n")?
+        }
+        return 0
+    }
+    let issues = check(g,policy,rooms)
+    if mode == "--json" { std.sys.Stdio.write_out("${std.json.encode(issues)}\n")? }
+    else if issues.is_empty() { std.sys.Stdio.write_out("Екранів ${g.order.len()} · зон ${policy.zones.len()} · проблем 0\n")? }
+    else { for issue in issues { std.sys.Stdio.write_out("$issue\n")? } }
+    if issues.is_empty() { return 0 }
+    1
+}

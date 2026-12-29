@@ -216,10 +216,18 @@ async function preCommit() {
   await git("diff", "--cached", "--check");
   await withSnapshot(null, async (s) => {
     // усе разом коштує секунди, тож вибору за шляхами тут немає: нічого не пропустити
-    await step("C1 типи", s, ["bun", "check"]);
-    await ratchet(s, "HEAD");
-    await testRules(s, "HEAD");
-    await step("C4 тести", s, ["bun", "test"]);
+    // Обидві гілки мають завершитися до прибирання тимчасового знімка.
+    const checks = await Promise.allSettled([
+      step("C4 Blood", { ...s, dir: join(s.dir, "blood") }, ["blood", "test", "--frozen"]),
+      (async () => {
+        await step("C1 типи", s, ["bun", "check"]);
+        await ratchet(s, "HEAD");
+        await testRules(s, "HEAD");
+        await step("C4 тести", s, ["bun", "test"]);
+      })(),
+    ]);
+    for (const result of checks)
+      if (result.status === "rejected") throw result.reason;
     await step("C5 згенероване", s, ["bun", "run", "app:generate"]);
     await step("C5/C6 verify --fast", s, ["bun", "tools/verify.ts", "--fast"]);
     const ir = await step("C7 опис UI й переклади", s, ["bun", "tools/ui/ir.ts"]);
@@ -240,7 +248,7 @@ async function commitMsg(file: string) {
     fail("commit-msg", "немає Signed-off-by: комітьте з git commit -s");
 }
 
-const APP = /^(test-app\/|tools\/|spec\/ui\/fixtures\/|spec\/data\/tasks\.yaml$|spec\/(nav|behaviour|stubs)\.yaml$|design\/(screens|prototypes)\/|package\.json$|bun\.lock$)/;
+const APP = /^(test-app\/|tools\/|spec\/ui\/(fixtures\/|rooms\.json$)|spec\/data\/tasks\.yaml$|spec\/(nav|behaviour|stubs)\.yaml$|design\/(screens|prototypes)\/|package\.json$|bun\.lock$)/;
 
 async function prePush(remoteName = "origin") {
   const lines = (await Bun.stdin.text()).split("\n").filter(Boolean);
@@ -260,6 +268,7 @@ async function prePush(remoteName = "origin") {
       await testRules(s, known ? remote : undefined);
       await step("P1 verify", s, ["bun", "tools/verify.ts"]);
       await step("P1 тести", s, ["bun", "test"]);
+      await step("P1 Blood", { ...s, dir: join(s.dir, "blood") }, ["blood", "test", "--frozen"]);
       if (!changed || changed.some((p) => APP.test(p))) await step("P2 демо", s, ["bun", "run", "app:test"]);
     });
   }

@@ -1,0 +1,111 @@
+namespace vida.access
+
+@derive(std.Json)
+struct Rooms {
+    direct: Vec<str>, community: Vec<str>, preview: Vec<str>, team: Vec<str>,
+    here: str, extra: Vec<str>, noActions: Vec<str>,
+    directMine: str, directOther: str, teamMine: str, teamOther: str,
+    reply: str, schedule: str,
+}
+
+fn own_room(id: str, previous: bool, rooms: Rooms) -> bool {
+    if id.starts_with("NAV-") || id.starts_with("TASK-") || rooms.team.contains(id) { return false }
+    previous || rooms.direct.contains(id) || rooms.community.contains(id) || rooms.extra.contains(id)
+}
+
+fn gesture(id: str, kind: str, mine: bool, rooms: Rooms, mut links: Vec<str>) {
+    let direct = rooms.direct.contains(id)
+    let community = rooms.community.contains(id)
+    let preview = rooms.preview.contains(id)
+    if kind == "input" {
+        if direct || community || preview { links.push(rooms.here.clone()) }
+        else { links.push(rooms.schedule.clone()) }
+    }
+    if kind != "msg" || preview || rooms.noActions.contains(id) { return }
+    if community || direct { links.push(rooms.here.clone()) }
+    else { links.push(rooms.reply.clone()) }
+    if community { links.push(rooms.here.clone()) }
+    else if direct {
+        if mine { links.push(rooms.directMine.clone()) } else { links.push(rooms.directOther.clone()) }
+    } else {
+        if mine { links.push(rooms.teamMine.clone()) } else { links.push(rooms.teamOther.clone()) }
+    }
+}
+
+struct Pattern { name: str, re: regex.Matcher }
+struct Zone { name: str, screens: Vec<str>, may: Vec<Pattern> }
+struct Policy {
+    spaces: Vec<Pattern>, owns: Map<str,str>, shared: Vec<str>,
+    switches: Vec<Pattern>, zones: Vec<Zone>, debt: Vec<Pattern>,
+}
+
+fn matches(patterns: Vec<Pattern>, value: str) -> str {
+    for p in patterns {
+        if regex.is_match(p.re,value) { return p.name.clone() }
+    }
+    ""
+}
+
+fn glob(path: str) -> Pattern fails { regex.Refused } {
+    let expr = std.text.replace(path,".","\\.")
+    for c in ["+","?","^","$","(",")","[","]","|"] {
+        expr = std.text.replace(expr,c,"\\$c")
+    }
+    expr = std.text.replace(expr,"*","[^/]*")
+    if expr.contains("{") {
+        expr = std.text.replace(expr,"{","(")
+        expr = std.text.replace(expr,",","|")
+        expr = std.text.replace(expr,"}",")")
+    }
+    Pattern { name: path.clone(), re: regex.Matcher.compile("^($expr)$",regex.CompileOptions {})? }
+}
+
+fn values(doc: yaml.Doc, seq: yaml.NodeId) -> Option<Vec<str>> {
+    if !(doc.kind(seq) is .Seq) { return .None }
+    let out = Vec.new<str>()
+    for i in 0..doc.child_count(seq) {
+        let .Some(id) = doc.at(seq,i) else { return .None }
+        let .Some(value) = doc.as_str(id) else { return .None }
+        if value.is_empty() { return .None }
+        out.push(move value)
+    }
+    .Some(move out)
+}
+
+fn parse(doc: yaml.Doc) -> Option<Policy> fails { regex.Refused } {
+    let .Some(root) = doc.root_id() else { return .None }
+    let .Some(common) = doc.get(root,"shared") else { return .None }
+    let .Some(shared) = values(doc,common) else { return .None }
+    let spaces = Vec.new<Pattern>()
+    let owns = Map.new<str,str>()
+    let zones = Vec.new<Zone>()
+    let switches = Vec.new<Pattern>()
+    let debt = Vec.new<Pattern>()
+    for section in ["spaces","owns","switches","readonly","debt"] {
+        let .Some(map) = doc.get(root,section) else { return .None }
+        if !(doc.kind(map) is .Map) { return .None }
+        for i in 0..(doc.child_count(map)/2) {
+            let .Some(k) = doc.at(map,i*2) else { return .None }
+            let .Some(v) = doc.at(map,i*2+1) else { return .None }
+            let .Some(key) = doc.as_str(k) else { return .None }
+            if key.is_empty() { return .None }
+            if section == "spaces" {
+                let .Some(expr) = doc.as_str(v) else { return .None }
+                spaces.push(Pattern { name: move key, re: regex.Matcher.compile(expr,regex.CompileOptions {})? })
+            } else if section == "owns" {
+                let .Some(ids) = values(doc,v) else { return .None }
+                for id in ids { owns.insert(id.clone(),key.clone()) }
+            } else if section == "readonly" {
+                let .Some(group) = doc.get(v,"screens") else { return .None }
+                let .Some(allowed) = doc.get(v,"may") else { return .None }
+                let .Some(ids) = values(doc,group) else { return .None }
+                let .Some(paths) = values(doc,allowed) else { return .None }
+                let may = Vec.new<Pattern>()
+                for path in paths { may.push(glob(path)?) }
+                zones.push(Zone { name: move key, screens: move ids, may: move may })
+            } else if section == "switches" { switches.push(glob(key)?) }
+            else { debt.push(glob(key)?) }
+        }
+    }
+    .Some(Policy { spaces: move spaces, owns: move owns, shared: move shared, switches: move switches, zones: move zones, debt: move debt })
+}

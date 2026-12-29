@@ -1,5 +1,4 @@
 import { join } from "node:path";
-import { access } from "./access.ts";
 import { ROOT, prototype } from "./lib.ts";
 import { capture, inventory, paths } from "./baseline.ts";
 import { navPath, type Nav } from "./build.ts";
@@ -80,7 +79,20 @@ const { meta } = await import("../test-app/src/generated/index.ts");
 if (meta.source !== (await sourceHash()))
   fail("демо", "test-app/src/generated застарів: bun run app:generate");
 
-for (const text of await access()) fail("доступ", text);
+async function audit(area: string, command: ReturnType<typeof Bun.$>) {
+  const result = await command.cwd(join(ROOT, "blood")).nothrow().quiet();
+  if (result.exitCode > 1 || !result.stdout.length) {
+    fail(area, result.stderr.toString() || result.stdout.toString() || "немає відповіді Blood");
+    return;
+  }
+  const issues: unknown = JSON.parse(result.stdout.toString());
+  if (!Array.isArray(issues) || !issues.every((s) => typeof s === "string") ||
+      result.exitCode !== (issues.length ? 1 : 0))
+    fail(area, "Некоректний результат Blood");
+  else for (const issue of issues) fail(area, issue);
+}
+
+await audit("доступ", Bun.$`blood run vida.access.main -- --json`);
 
 const all = await features();
 const ruleIds = new Map<string, string>();
@@ -107,19 +119,7 @@ const targets = Buffer.from(JSON.stringify({
   screens: [...present],
   cases: [...cases],
 }));
-const ledger = await Bun.$`blood run vida.units.main -- --check < ${targets}`
-  .cwd(join(ROOT, "blood"))
-  .nothrow()
-  .quiet();
-if (ledger.exitCode > 1 || !ledger.stdout.length)
-  fail("реєстр", ledger.stderr.toString() || "vida.units не повернув результат");
-else {
-  const issues: unknown = JSON.parse(ledger.stdout.toString());
-  if (!Array.isArray(issues) || !issues.every((s) => typeof s === "string") ||
-      ledger.exitCode !== (issues.length ? 1 : 0))
-    fail("реєстр", "Некоректний результат vida.units");
-  else for (const issue of issues) fail("реєстр", issue);
-}
+await audit("реєстр", Bun.$`blood run vida.units.main -- --check < ${targets}`);
 
 // --fast пропускає порівняння з еталоном; крок без нього не закривається
 if (!process.argv.includes("--fast")) {

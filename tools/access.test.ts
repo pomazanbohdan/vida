@@ -1,42 +1,19 @@
-import { home } from "../test-app/src/moves.ts";
+import { home, messageMoves, scheduleTo } from "../test-app/src/moves.ts";
 import { expect, test } from "bun:test";
-import { check, spaceOf } from "./access.ts";
 
-const screen = (...to: string[]) => ({
-  links: to.map((t) => ({ to: t, k: "row", r: [] })),
-  states: [],
+test("власне меню особистої розмови і команди відрізняється", () => {
+  expect(messageMoves("MSG-02", true)).toEqual({ reply: "toast:Відкриється в цій розмові", hold: "MSG-45" });
+  expect(messageMoves("MSG-02", false)?.hold).toBe("MSG-48");
+  expect(messageMoves("MSG-01", false)).toEqual({ reply: "ACT-04", hold: "ACT-02" });
+  expect(messageMoves("MSG-01", true)?.hold).toBe("ACT-01");
 });
 
-test("чужий простір і дії з перегляду ловляться, застарілий борг теж", () => {
-  const found = check(
-    {
-      spaces: {},
-      owns: {},
-      switches: { "*>NAV-03": "" },
-      readonly: { гість: { screens: ["G-01"], may: ["toast:*"] } },
-      debt: { "A-01>Z-99": "" },
-      shared: [],
-    },
-    {
-      "A-01": screen("B-01", "NAV-03", "done:Ок>B-01"),
-      "B-01": screen("back"),
-      "NAV-03": screen(),
-      "G-01": screen("toast:ні", "B-01"),
-    },
-    { "A-01": "особистий", "B-01": "команда", "NAV-03": "команда" },
-  );
-  expect(found.map((f) => f.split(" ")[0])).toEqual([
-    "A-01>B-01",
-    "G-01>B-01",
-    "A-01>Z-99:",
-  ]);
-});
-
-test("дві назви в шапці — простір невідомий", () => {
-  const spaces = { а: "^А$", б: "^Б$" };
-  const top = (t: string) => ({ t, r: [0, 10] });
-  expect(spaceOf({ r: [], ch: [top("А")] }, spaces)).toBe("а");
-  expect(spaceOf({ r: [], ch: [top("А"), top("Б")] }, spaces)).toBe("");
+test("попередній перегляд і спільнота не відкривають командну дію", () => {
+  expect(messageMoves("MSG-55", false)).toBeNull();
+  expect(messageMoves("INF-11", true)).toBeNull();
+  expect(messageMoves("CHN-03", true)?.hold).toBe("toast:Відкриється в цій розмові");
+  expect(scheduleTo("MSG-55")).toBe("toast:Відкриється в цій розмові");
+  expect(scheduleTo("MSG-01")).toBe("MSG-05");
 });
 
 test("аркуш з особистої розмови повертає в неї, а не в командну", () => {

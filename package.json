@@ -4,6 +4,7 @@
   "type": "module",
   "packageManager": "bun@1.5.0",
   "scripts": {
+    "access": "cd blood && blood run vida.access.main --",
     "units": "cd blood && blood run vida.units.main --",
     "repo": "cd blood && blood run vida.repo.main --",
     "spec": "cd blood && blood run vida.spec.main --",

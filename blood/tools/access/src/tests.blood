@@ -1,0 +1,47 @@
+namespace vida.access
+
+fn sample() -> Rooms {
+    Rooms {
+        direct: ["MSG-02"], community: ["CHN-03"], preview: ["MSG-55"], team: ["MSG-01","MSG-13"],
+        here: "toast:here", extra: ["FRM-22"], noActions: ["INF-11"],
+        directMine: "MSG-45", directOther: "MSG-48", teamMine: "ACT-01", teamOther: "ACT-02",
+        reply: "ACT-04", schedule: "MSG-05",
+    }
+}
+
+test "foreign routes, read-only exits and stale debt" {
+    let source = "spaces: {}\nowns: {}\nswitches: {'*>NAV-03': OK}\nshared: []\nreadonly: {гість: {screens: [G-01], may: ['toast:*']}}\ndebt: {'A-01>Z-99': old}"
+    let .Some(policy) = parse(yaml.parse(source)?)? else { assert false; return }
+    let data = Map.new<str,Layout>()
+    for id in ["A-01","B-01","G-01","NAV-03"] {
+        let space = if id == "A-01" { "особистий" } else if id == "G-01" { "" } else { "команда" }
+        data.insert(id.clone(),Layout { space: move space, gestures: [] })
+    }
+    let doc = std.json.Doc.parse("{\"A-01\":{\"links\":[{\"to\":\"B-01\"},{\"to\":\"NAV-03\"},{\"to\":\"done:Ок>B-01\"}],\"states\":[]},\"B-01\":{\"links\":[{\"to\":\"back\"}],\"states\":[]},\"NAV-03\":{\"links\":[],\"states\":[]},\"G-01\":{\"links\":[{\"to\":\"toast:ні\"},{\"to\":\"B-01\"}],\"states\":[]}}")?
+    let .Some(g) = graph(doc.root(),policy,mut data) else { assert false; return }
+    let issues = check(g,policy,sample())
+    assert issues.len() == 3
+    assert (issues.get(0) ?? "").starts_with("A-01>B-01 чужий простір")
+    assert (issues.get(1) ?? "").starts_with("G-01>B-01 лише читання")
+    assert (issues.get(2) ?? "").starts_with("A-01>Z-99: дефекту вже немає")
+}
+
+test "space depends on unambiguous text above the header boundary" {
+    let .Some(policy) = parse(yaml.parse("spaces: {а: '^А$', б: '^Б$'}\nowns: {}\nswitches: {}\nshared: []\nreadonly: {}\ndebt: {}")?)? else { assert false; return }
+    let doc = std.json.Doc.parse("{\"ch\":[{\"t\":\"А\",\"r\":[0,10]},{\"t\":\"Б\",\"r\":[0,140]}]}")?
+    let both = std.json.Doc.parse("{\"ch\":[{\"t\":\"А\",\"r\":[0,10]},{\"t\":\"Б\",\"r\":[0,10]}]}")?
+    assert layout(doc.root(),"TEST-01",policy,sample()).space == "а"
+    assert layout(both.root(),"TEST-01",policy,sample()).space.is_empty()
+}
+
+test "team redirects, nested confirmations and switches" {
+    let rooms = sample()
+    assert own_room("MSG-11",own_room("MSG-02",false,rooms),rooms)
+    assert !own_room("NAV-03",true,rooms)
+    assert !own_room("MSG-01",true,rooms)
+    assert destination("confirm:Title|OK>ABC-123") == "ABC-123"
+    assert destination("done:OK|FILE-01") == "FILE-01"
+    let rule = glob("{CHL-*,NAV-*}>{MSG-02,CHL-18}")?
+    assert regex.is_match(rule.re,"NAV-50>MSG-02")
+    assert !regex.is_match(rule.re,"XNAV-50>MSG-02")
+}

@@ -37,12 +37,19 @@ $env:VIDA_CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 
 `bun run units docs/02-requirements/access-control-requirements.md` друкує JSON Lines з ID і текстами. Другим аргументом можна передати точний заголовок розділу з символами #. Використовуйте шлях від кореня з прямими рисками, бо шлях входить в ID. Режим `--all` експортує всі джерела реєстрів. Під час verify команда `--check` отримує масиви rules, cases і screens через stdin і повертає лише помилки. Опції описано у `bun run units --help`.
 
+## Перевірка просторів
+
+`bun run access` перевіряє переходи прототипу, стани, приховані в жестах дії та обмеження перегляду. Короткий звіт завершується кодом 1 для порушень. `--json` повертає масив повідомлень. `--graph` виводить окремий запис на екран з ID, визначеним простором та списком цілей. Довідка — `bun run access --help`. Прямий запуск із каталогу blood — `blood run vida.access.main`.
+
+Спільні групи розмов і цілі жестів лежать у spec/ui/rooms.json. При зміні цих даних перевіряти і Blood, і демо. spec/access.yaml використовує регулярні вирази для заголовків, точні переходи, зірочки й альтернативи у фігурних дужках для винятків. Це аудит графа демо. Перевірка серверних повноважень залишається за межами демо.
+
 ## Межі пакетів
 
 У кожного пакета власні `package.blood` та `src/`. Спільний маніфест `workspace.blood` реєструє реалізовані пакети. Тести функцій лежать поруч із кодом. Інтеграційні тести запускаються окремо від застосунку.
 
 | Пакет | Відповідальність |
 |---|---|
+| tools/access | Зони лише для читання, простори, стани й жести демо |
 | tools/units | Розбір Markdown та перевірка реєстрів джерел за один виклик |
 | tools/repo | Зіставлення шляхів Git з manifest.yaml. verify повторно використовує результат під час capture |
 | tools/spec | Короткий пошук, find, show, screen та ids. YAML зафіксовано у package.lock |
@@ -55,5 +62,5 @@ $env:VIDA_CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 
 - packages/runtime отримає решту дій, ролі, жести та сценарії з test-app/src. packages/ports і packages/mock ізолюють демонстраційні дані.
 - packages/ui, packages/tokens і packages/l10n відповідають за компоненти, стилі й повідомлення. packages/screens збирає екрани за розділами. apps/web/host зберігає платформну інтеграцію.
-- tools/export переносить figma, generate та ui/ir. tools/states переносить правила, progress, classify і preview-states. Далі переносимо access. tools/verify переносить перевірки й гейти. Кожен CLI має тонкий src/main.blood, логіка для повторного використання переходить до packages.
+- tools/export переносить figma, generate та ui/ir. tools/states переносить правила, progress, classify і preview-states. tools/verify переносить перевірки й гейти. Кожен CLI має тонкий src/main.blood, логіка для повторного використання переходить до packages.
 - tests/web отримує сценарії app:test. До перевірки всіх поведінок, станів, офлайн-режиму й історії залишаються обов'язковими чинні тести Bun.

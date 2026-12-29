@@ -1,0 +1,107 @@
+namespace vida.access
+
+struct Layout { space: str, gestures: Vec<str> }
+
+fn coordinate(n: std.json.DocNode, axis: u64) -> f64 {
+    let .Some(rect) = n.get("r") else { return 0.0 }
+    let .Some(v) = rect.at(axis) else { return 0.0 }
+    v.as_f64() ?? 0.0
+}
+
+fn scan(n: std.json.DocNode, id: str, policy: Policy, rooms: Rooms, mut found: Vec<str>, mut links: Vec<str>) {
+    let text = vida.ir.text(n,"t")
+    if !text.is_empty() && coordinate(n,1) < 140.0 {
+        for p in policy.spaces {
+            if !found.contains(p.name) && regex.is_match(p.re,text) { found.push(p.name.clone()) }
+        }
+    }
+    if n.get("l") is .Some(action) {
+        gesture(id,vida.ir.text(action,"k"),coordinate(n,0) > 60.0,rooms,mut links)
+    }
+    if n.get("ch") is .Some(children) {
+        for i in 0..children.len() {
+            if children.at(i) is .Some(child) { scan(child,id,policy,rooms,mut found,mut links) }
+        }
+    }
+}
+
+fn layout(n: std.json.DocNode, id: str, policy: Policy, rooms: Rooms) -> Layout {
+    let found = Vec.new<str>()
+    let links = Vec.new<str>()
+    scan(n,id,policy,rooms,mut found,mut links)
+    let header = if found.len() == 1 { found.get(0) ?? "" } else { "" }
+    let space = policy.owns.get(id) ?? header.clone()
+    Layout { space: move space, gestures: move links }
+}
+
+fn layouts(policy: Policy, rooms: Rooms) -> Option<Map<str,Layout>> needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let dir = "../test-app/src/generated/screens"
+    let out = Map.new<str,Layout>()
+    for file in std.sys.Fs.list(dir)? {
+        if !file.name.ends_with(".json") { continue }
+        let doc = std.json.Doc.parse(std.sys.Fs.read_text("$dir/${file.name}")?)?
+        let root = doc.root()
+        if !root.is_object() { return .None }
+        let fields = root.fields()
+        while fields.next(root) is .Some(f) {
+            let id = f.key_str()
+            if id != vida.ir.text(f.value,"id") || out.contains(id) { return .None }
+            let item = layout(f.value,id,policy,rooms)
+            out.insert(move id,move item)
+        }
+    }
+    .Some(move out)
+}
+
+struct Edge { raw: str, target: str, switched: bool }
+struct Screen { space: str, edges: Vec<Edge> }
+struct Graph { order: Vec<str>, nodes: Map<str,Screen> }
+
+fn destination(raw: str) -> str {
+    for sep in [">","|"] {
+        if raw.contains(sep) {
+            let parts = std.text.rsplit_once(raw,sep) catch { std.NotFound { .. } => continue, }
+            if vida.ir.valid_id(parts.after) { return parts.after.clone() }
+        }
+    }
+    raw.clone()
+}
+
+fn graph(root: std.json.DocNode, policy: Policy, mut data: Map<str,Layout>) -> Option<Graph> {
+    if !root.is_object() || root.len() == 0 { return .None }
+    let order = Vec.new<str>()
+    let nodes = Map.new<str,Screen>()
+    let fields = root.fields()
+    while fields.next(root) is .Some(f) {
+        let id = f.key_str()
+        let .Some(item) = data.remove(id) else { return .None }
+        let links = Vec.new<str>()
+        for field in ["links","states"] {
+            let .Some(items) = f.value.get(field) else { return .None }
+            if !items.is_array() { return .None }
+            for i in 0..items.len() {
+                let .Some(v) = items.at(i) else { return .None }
+                let to = if field == "links" { vida.ir.text(v,"to") } else { v.as_str() ?? "" }
+                if to.is_empty() {
+                    let .Some(dest) = v.get("to") else { return .None }
+                    if field != "links" || dest.as_str().is_none() { return .None }
+                }
+                links.push(move to)
+            }
+            if field == "links" {
+                for link in item.gestures { links.push(link.clone()) }
+            }
+        }
+        let edges = Vec.new<Edge>()
+        for raw in links {
+            if raw == "back" || raw == "toggle" || raw == "msg" { continue }
+            let target = destination(raw)
+            let switched = !matches(policy.switches,"$id>$target").is_empty()
+            edges.push(Edge { raw: raw.clone(), target: move target, switched: switched })
+        }
+        order.push(id.clone())
+        nodes.insert(move id,Screen { space: item.space.clone(), edges: move edges })
+    }
+    if data.len() != 0 { return .None }
+    .Some(Graph { order: move order, nodes: move nodes })
+}
