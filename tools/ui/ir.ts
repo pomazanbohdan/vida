@@ -251,6 +251,13 @@ if (import.meta.main) {
   const nav = await yaml<{ sheets: string[] }>("spec/nav.yaml");
   const all = await screens();
   const known = new Set(all.map((s) => s.id));
+  // Перехідний контракт для Blood. Чинний масив ir.json лишається еталоном.
+  const ids = await yaml<{ issued: Record<string, number>; retired: string[] }>("spec/screens.yaml");
+  const active = Object.entries(ids.issued).flatMap(([prefix, n]) =>
+    Array.from({ length: n }, (_, i) => prefix + "-" + String(i + 1).padStart(2, "0"))
+  ).filter(id => !ids.retired.includes(id));
+  if (known.size !== all.length || active.length !== known.size || active.some(id => !known.has(id)))
+    throw new Error("Екрани IR не збігаються з активними ID spec/screens.yaml");
   for (const id of Object.keys(lists)) if (!known.has(id)) throw new Error(`demo.yaml: немає екрана ${id}`);
   for (const scenario of scenarios) for (const id of scenario.anchors) {
     if (!known.has(id)) throw new Error(`Сценарій ${scenario.value}: немає екрана ${id}`);
@@ -298,6 +305,12 @@ if (import.meta.main) {
   await Bun.write(join(ROOT, "build/ui/states.json"), JSON.stringify(states, null, 2));
   console.log(`Стани UI: ${states.matches.length} екранів, вирішити: ${states.review.length} → build/ui/states.json`);
   await Bun.write(join(ROOT, "build/ui/ir.json"), JSON.stringify(ir));
+  const kits = ["box", "text", "icon", ...Object.values(registry.fig).map(c => c.kit),
+    ...Object.values(registry.frames ?? {}).map(c => c.kit)];
+  const messages = Object.fromEntries(Object.entries(lang[source] ?? {}).map(([key, m]) => [key, m.text]));
+  await Bun.write(join(ROOT, "build/ui/vida-v1.json"), JSON.stringify({
+    version: 1, active, kits: [...new Set(kits)].sort(), messages, screens: ir,
+  }));
   const tokens = await yaml<Scale>("spec/ui/tokens.yaml");
   const off = offscale(ir.map((s) => s.root), tokens);
   if (off.length) console.log(`поза шкалою токенів: ${off.join(", ")}`);

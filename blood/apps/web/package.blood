@@ -1,0 +1,1 @@
+Package { name: "vida.web", entry: "vida.web.main", deps: [Dep { name: "vida.ir" }] }

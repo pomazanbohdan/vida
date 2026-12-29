@@ -1,0 +1,82 @@
+namespace vida.web
+
+fn escape(s: str) -> str {
+    let amp = std.text.replace(s, "&", "&amp;")
+    let lt = std.text.replace(amp, "<", "&lt;")
+    let gt = std.text.replace(lt, ">", "&gt;")
+    std.text.replace(gt, "\"", "&quot;")
+}
+
+fn icon(name: str) -> str {
+    if name == "arrow-left" { return "←" }
+    if name == "chevron-right" { return "›" }
+    if name == "plus" { return "+" }
+    if name == "search" { return "⌕" }
+    if name == "check" { return "✓" }
+    if name == "x" { return "×" }
+    if name == "folder" { return "▱" }
+    if name == "more-horizontal" || name == "ellipsis" { return "…" }
+    "◇"
+}
+
+fn number(n: std.json.DocNode, key: str, fallback: u64) -> u64 {
+    let .Some(v) = n.get(key) else { return fallback }
+    v.as_u64() ?? fallback
+}
+
+fn styles(n: std.json.DocNode) -> str {
+    let .Some(s) = n.get("style") else { return "" }
+    let dir = if vida.ir.text(s,"d") == "row" { "row" } else { "column" }
+    let gap = number(s,"g",0)
+    let font = number(s,"fs",15)
+    let weight = number(s,"fw",400)
+    let align = if vida.ir.text(s,"ai") == "CENTER" { "center" } else { "stretch" }
+    let justify = if vida.ir.text(s,"jc") == "CENTER" { "center" } else { "flex-start" }
+    let css = "flex-direction:$dir;gap:${gap}px;font-size:${font}px;font-weight:$weight;align-items:$align;justify-content:$justify;"
+    if s.get("p") is .Some(p) {
+        css = "${css}padding:"
+        for i in 0..4 {
+            if p.at(i) is .Some(v) { css = "${css} ${v.as_u64() ?? 0}px" }
+        }
+        css = "${css};"
+    }
+    if vida.ir.text(s,"sh") == "FILL" { css = "${css}flex-grow:1;" }
+    css
+}
+
+fn render(n: std.json.DocNode, messages: std.json.DocNode, mut html: std.bytes.Bytes) {
+    let kit = escape(vida.ir.text(n,"kit"))
+    let label = escape(vida.ir.text(n,"label"))
+    let target = ""
+    if n.get("action") is .Some(a) {
+        let k = vida.ir.text(a,"type")
+        if k == "navigate" || k == "sheet" { target = vida.ir.text(a,"to") }
+    }
+    html.push_str("<div data-kit=\"$kit\" style=\"${styles(n)}\">")
+    if !target.is_empty() {
+        html.push_str("<a href=\"$target.html\"")
+        if !label.is_empty() { html.push_str(" aria-label=\"$label\"") }
+        html.push_str("></a>")
+    }
+    if n.get("text") is .Some(t) {
+        let value = vida.ir.message(t,messages) ?? ""
+        html.push_str(escape(value))
+    }
+    if kit == "icon" {
+        html.push_str("<span title=\"$label\">${icon(vida.ir.text(n,"icon"))}</span>")
+    }
+    if n.get("children") is .Some(children) {
+        for i in 0..children.len() {
+            if children.at(i) is .Some(child) { render(child, messages, mut html) }
+        }
+    }
+    html.push_str("</div>")
+}
+
+fn page(title: str) -> str {
+    "<!doctype html><html lang=\"uk\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>${escape(title)}</title><style>*{box-sizing:border-box}body{margin:0;background:#edf2f6;color:#162235;font:15px system-ui}main{max-width:430px;min-height:100vh;margin:auto;background:white}div{display:flex;position:relative;min-width:0;overflow-wrap:anywhere}div>a{position:absolute;inset:0;z-index:1;border-radius:12px}div>a:hover{background:#186cb914}main>a{display:block;padding:12px;color:#175495}span{min-width:20px;text-align:center}[data-kit=header]{background:#eef5fa}[data-kit=button]{background:#225697;color:white;border-radius:14px;min-height:44px}[data-kit=list-tile]{border-bottom:1px solid #e6edf3;min-height:44px}[data-kit=text]{white-space:pre-wrap}</style><body>"
+}
+
+test "escape text and attributes" {
+    assert escape("<a \"&\">") == "&lt;a &quot;&amp;&quot;&gt;"
+}

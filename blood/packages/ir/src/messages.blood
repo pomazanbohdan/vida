@@ -1,0 +1,84 @@
+namespace vida.ir
+
+fn plural_uk(n: u64) -> str {
+    let ten = n % 10
+    let hundred = n % 100
+    if ten == 1 && hundred != 11 { return "one" }
+    if ten >= 2 && ten <= 4 && (hundred < 12 || hundred > 14) { return "few" }
+    "many"
+}
+
+pub fn message(t: std.json.DocNode, messages: std.json.DocNode) -> Option<str> {
+    let key = text(t,"key")
+    if key.is_empty() {
+        let .Some(raw) = t.get("raw") else { return .None }
+        return raw.as_str()
+    }
+    let .Some(m) = messages.get(key) else { return .None }
+    let .Some(template) = m.as_str() else { return .None }
+    let body = template.clone()
+    let dollar = "$"
+    if template.starts_with(".input ") {
+        let .Some(args) = t.get("args") else { return .None }
+        let start = std.text.strip_prefix(template, ".input {${dollar}") ?? ""
+        let header = std.text.split_once(start, " :integer}\n.match ") catch { std.NotFound { .. } => return .None, }
+        let name = header.before.clone()
+        let n = std.num.parse_u64(std.text.replace(text(args,name), " ", "")) catch { std.Malformed { .. } => return .None, std.Overflow { .. } => return .None, }
+        let variants = std.text.strip_prefix(header.after, "${dollar}$name\n") ?? ""
+        let selected = std.text.split_once("\n$variants", "\n${plural_uk(n)} {{") catch { std.NotFound { .. } => return .None, }
+        let variant = std.text.split_once("${selected.after}\n", "}}\n") catch { std.NotFound { .. } => return .None, }
+        body = variant.before.clone()
+    }
+    let pieces = std.text.split(body, "{${dollar}")
+    let result = std.text.Builder.new()
+    result.push_str(pieces.get(0) ?? "")
+    for i in 1..pieces.len() {
+        let .Some(args) = t.get("args") else { return .None }
+        let pair = std.text.split_once(pieces.get(i) ?? "", "}") catch { std.NotFound { .. } => return .None, }
+        let .Some(arg) = args.get(pair.before) else { return .None }
+        let .Some(value) = arg.as_str() else { return .None }
+        if pair.before == "date" || pair.before == "month" {
+            let .Some(formatted) = calendar(pair.before,value) else { return .None }
+            result.push_str(formatted)
+        } else { result.push_str(value) }
+        result.push_str(pair.after)
+    }
+    .Some(result.finish())
+}
+
+test "Ukrainian integer plurals" {
+    assert plural_uk(1) == "one" && plural_uk(21) == "one"
+    assert plural_uk(11) == "many" && plural_uk(14) == "many"
+    assert plural_uk(22) == "few" && plural_uk(0) == "many"
+}
+fn calendar(key: str, value: str) -> Option<str> {
+    let interval = std.text.split(value, "/")
+    let end = interval.get(interval.len() - 1) ?? ""
+    let parts = std.text.split(end, "-")
+    let year = parts.get(0) ?? ""
+    let i: u64 = if year.is_empty() { 2 } else { 1 }
+    let month = std.num.parse_u64(parts.get(i) ?? "") ?? 0
+    if month < 1 || month > 12 { return .None }
+    let suffix = if year.is_empty() { "" } else { " $year" }
+    if key == "month" {
+        let names: Vec<str> = ["Січень","Лютий","Березень","Квітень","Травень","Червень","Липень","Серпень","Вересень","Жовтень","Листопад","Грудень"]
+        let name = names.get(month - 1) ?? ""
+        return .Some("$name$suffix")
+    }
+    let names: Vec<str> = ["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"]
+    let name = names.get(month - 1) ?? ""
+    let day = std.num.parse_u64(parts.get(i + 1) ?? "") ?? 0
+    if day < 1 || day > 31 { return .None }
+    if interval.len() == 2 {
+        let first = std.text.split(interval.get(0) ?? "", "-")
+        let start = std.num.parse_u64(first.get(i + 1) ?? "") ?? 0
+        if start < 1 || start > day || (first.get(i) ?? "") != (parts.get(i) ?? "") { return .None }
+        return .Some("$start–$day $name$suffix")
+    }
+    .Some("$day $name$suffix")
+}
+
+test "dates and intervals" {
+    assert (calendar("date","--06-01/--06-14") ?? "") == "1–14 червня"
+    assert (calendar("month","2027-07") ?? "") == "Липень 2027"
+}

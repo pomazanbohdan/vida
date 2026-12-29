@@ -1,0 +1,35 @@
+namespace vida.web
+
+pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let args = std.os.args()
+    let path = args.get(0) ?? "../build/ui/vida-v1.json"
+    let out = args.get(1) ?? "../build/web"
+    let doc = std.json.Doc.parse(std.sys.Fs.read_text(path)?)?
+    let root = doc.root()
+    let issue = vida.ir.validate(root)
+    if !issue.is_empty() {
+        std.sys.Stdio.write_out("$issue\n")?
+        return 1
+    }
+    let .Some(messages) = root.get("messages") else { return 1 }
+    let .Some(screens) = root.get("screens") else { return 1 }
+    std.sys.Fs.make_dir_all(out)?
+    let index = std.bytes.Bytes.new()
+    index.push_str("${page("VIDA")}<main><h1>VIDA</h1>")
+    for i in 0..screens.len() {
+        let .Some(s) = screens.at(i) else { return 1 }
+        let .Some(tree) = s.get("root") else { return 1 }
+        let id = vida.ir.text(s,"screen")
+        let title = vida.ir.text(s,"title")
+        index.push_str("<a href=\"$id.html\">$id · ${escape(title)}</a>")
+        let html = std.bytes.Bytes.new()
+        html.push_str("${page(title)}<main data-screen=\"$id\" aria-label=\"${escape(title)}\">")
+        render(tree, messages, mut html)
+        html.push_str("<a href=\"index.html\">Усі екрани</a></main></body></html>")
+        std.sys.Fs.write_atomic("$out/$id.html",html.view_of())?
+    }
+    index.push_str("</main></body></html>")
+    std.sys.Fs.write_atomic("$out/index.html",index.view_of())?
+    std.sys.Stdio.write_out("Generated ${screens.len()} screens in $out\n")?
+    0
+}

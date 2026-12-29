@@ -1,0 +1,143 @@
+namespace vida.ir
+
+pub fn text(n: std.json.DocNode, key: str) -> str {
+    let .Some(v) = n.get(key) else { return "" }
+    v.as_str() ?? ""
+}
+
+fn action(a: std.json.DocNode, ids: Set<str>, sheets: Set<str>) -> bool {
+    let kind = text(a, "type")
+    if kind == "confirm" {
+        let .Some(next) = a.get("then") else { return false }
+        return !text(a,"title").is_empty() && !text(a,"button").is_empty() && action(next, ids, sheets)
+    }
+    if kind == "navigate" || kind == "sheet" || a.get("to").is_some() {
+        if !ids.contains(text(a,"to")) { return false }
+    }
+    if kind == "navigate" || kind == "sheet" {
+        return sheets.contains(text(a,"to")) == (kind == "sheet")
+    }
+    if kind == "set" {
+        let .Some(value) = a.get("value") else { return false }
+        return value.is_bool() && !text(a,"flag").is_empty()
+    }
+    if kind == "done" || kind == "undo" { return !text(a,"text").is_empty() }
+    if kind == "toast" || kind == "theme" || kind == "palette" || kind == "create-menu" {
+        return !text(a,"value").is_empty()
+    }
+    for k in ["back","none","message-gestures","row-menu","toggle"] {
+        if kind == k { return true }
+    }
+    false
+}
+
+fn visit(n: std.json.DocNode, ids: Set<str>, sheets: Set<str>, kits: Set<str>, messages: std.json.DocNode, mut nodes: Set<str>) -> str {
+    let id = text(n,"id")
+    if id.is_empty() || nodes.contains(id) { return "duplicate or empty node $id" }
+    let kit = text(n,"kit")
+    if !kits.contains(kit) { return "unknown component $kit at $id" }
+    if n.get("text") is .Some(t) {
+        if message(t,messages).is_none() { return "invalid message at $id" }
+    }
+    let _ = nodes.insert(move id)
+    if n.get("action") is .Some(a) {
+        if !action(a, ids, sheets) { return "invalid action at ${text(n,"id")}" }
+    }
+    if n.get("children") is .Some(children) {
+        if !children.is_array() { return "invalid children" }
+        for i in 0..children.len() {
+            let .Some(child) = children.at(i) else { return "missing child" }
+            let problem = visit(child, ids, sheets, kits, messages, mut nodes)
+            if !problem.is_empty() { return problem }
+        }
+    }
+    ""
+}
+
+fn collect(arr: std.json.DocNode, mut values: Set<str>) -> bool {
+    if !arr.is_array() || arr.len() == 0 { return false }
+    for i in 0..arr.len() {
+        let .Some(item) = arr.at(i) else { return false }
+        let .Some(value) = item.as_str() else { return false }
+        if value.is_empty() || values.contains(value) { return false }
+        let _ = values.insert(move value)
+    }
+    true
+}
+
+fn valid_id(id: str) -> bool {
+    let dash: u64 = 0
+    for i in 0..id.len() {
+        let b = id.byte(i)
+        if b == 45 && dash == 0 && (i == 3 || i == 4) { dash = i }
+        else if dash == 0 {
+            if b < 65 || b > 90 { return false }
+        } else if b < 48 || b > 57 { return false }
+    }
+    dash > 0 && (id.len() == dash + 3 || id.len() == dash + 4)
+}
+
+pub fn validate(root: std.json.DocNode) -> str {
+    let .Some(v) = root.get("version") else { return "missing version" }
+    if (v.as_u64() ?? 0) != 1 { return "unsupported version" }
+    let .Some(active) = root.get("active") else { return "missing registry" }
+    let .Some(components) = root.get("kits") else { return "missing kits" }
+    let .Some(screens) = root.get("screens") else { return "missing screens" }
+    let .Some(messages) = root.get("messages") else { return "missing messages" }
+    if !messages.is_object() { return "invalid messages" }
+    let ids = Set.new<str>()
+    let kits = Set.new<str>()
+    let seen = Set.new<str>()
+    let nodes = Set.new<str>()
+    if !collect(active, mut ids) || !collect(components, mut kits) { return "invalid registry" }
+    if !screens.is_array() || screens.len() != ids.len() { return "screen count mismatch" }
+    let sheets = Set.new<str>()
+    for i in 0..screens.len() {
+        let .Some(s) = screens.at(i) else { return "missing screen" }
+        if s.get("overlay") is .Some(overlay) {
+            if (overlay.as_str() ?? "") != "sheet" { return "invalid overlay" }
+            let _ = sheets.insert(text(s,"screen"))
+        }
+    }
+    for i in 0..screens.len() {
+        let .Some(s) = screens.at(i) else { return "missing screen" }
+        let id = text(s,"screen")
+        if !valid_id(id) || !ids.contains(id) || seen.contains(id) { return "invalid screen $id" }
+        let .Some(tree) = s.get("root") else { return "missing root $id" }
+        if text(tree,"id") != id { return "wrong root $id" }
+        let issue = visit(tree, ids, sheets, kits, messages, mut nodes)
+        if !issue.is_empty() { return issue }
+        let .Some(states) = s.get("states") else { return "missing states $id" }
+        let .Some(hot) = s.get("hotspots") else { return "missing hotspots $id" }
+        if !states.is_array() || !hot.is_array() { return "invalid arrays $id" }
+        for j in 0..states.len() {
+            let .Some(state) = states.at(j) else { return "missing state $id" }
+            if !ids.contains(state.as_str() ?? "") { return "unknown state $id" }
+        }
+        for j in 0..hot.len() {
+            let .Some(h) = hot.at(j) else { return "missing hotspot $id" }
+            let .Some(a) = h.get("action") else { return "missing action $id" }
+            if !action(a, ids, sheets) { return "invalid hotspot $id" }
+        }
+        let _ = seen.insert(move id)
+    }
+    ""
+}
+
+test "validate version, paths, nested actions, references and duplicate nodes" {
+    let data = "{\"version\":1,\"active\":[\"ABC-01\"],\"kits\":[\"text\"],\"messages\":{\"hello\":\"Вітаю\"},\"screens\":[{\"screen\":\"ABC-01\",\"states\":[],\"hotspots\":[],\"root\":{\"id\":\"ABC-01\",\"kit\":\"text\",\"text\":{\"key\":\"hello\"},\"action\":{\"type\":\"confirm\",\"title\":\"?\",\"button\":\"OK\",\"then\":{\"type\":\"navigate\",\"to\":\"ABC-01\"}}}}]}"
+    assert validate(std.json.Doc.parse(data)?.root()).is_empty()
+    for broken in [
+        std.text.replace(data, "version\":1", "version\":2"),
+        std.text.replace(data, "ABC-01", "../out"),
+        std.text.replace(data, "ABC-01", "ABCDE-01"),
+        std.text.replace(data, "navigate", "sheet"),
+        std.text.replace(data, "to\":\"ABC", "to\":\"XYZ"),
+        std.text.replace(data, "kit\":\"text", "kit\":\"unknown"),
+        std.text.replace(data, "key\":\"hello", "key\":\"missing"),
+        std.text.replace(data, "states\":[]", "states\":[\"XYZ-01\"]"),
+        std.text.replace(data, "root\":{", "root\":{\"children\":[{\"id\":\"ABC-01\",\"kit\":\"text\"}],"),
+    ] {
+        assert !validate(std.json.Doc.parse(broken)?.root()).is_empty()
+    }
+}
