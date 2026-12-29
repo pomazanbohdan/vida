@@ -1,0 +1,24 @@
+namespace vida.tools.design
+
+fn help() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("bun run design КОМАНДА …\nfind ТЕКСТ [--ids] [-n N]  Пошук за назвою й текстом. --ids виводить тільки ID.\nshow ID…  Дерево шарів і маршрути.\nicons [ЧАСТИНА] [-n N]  Значки бібліотеки.\nroute ID [JSON]  Прочитати або оновити маршрути. null вилучає дію.\ncheck [--audit] [--check] [--json | -q]  Зібрати граф або звірити без запису.\nshot ID… [-o ФАЙЛ]  Знімок екранів в одному PNG.\nexport [НОМЕРИ СТОРІНОК…] [--out ТЕКА]  Експорт PNG.\nrun ФАЙЛ.js|.ts … [--dry] [--force]  Застосувати скрипти з бекапом. --dry лише перевіряє, --force дозволяє замінити відмінну копію редактора.\n--refresh  Оновити кеш find, show, icons, check, shot або export.\n-n, --limit N  Перші N збігів. Шляхи від кореня репозиторію.\n")?
+}
+
+pub fn run_cli() -> u8 needs { std.sys.Clock, std.sys.Env, std.sys.Process, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
+    let status = dispatch()?
+    if status == 2 { std.sys.Stdio.write_err_bytes(std.bytes.of_str("bun run design --help\n"))? }
+    status
+}
+
+fn dispatch() -> u8 needs { std.sys.Clock, std.sys.Env, std.sys.Process, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
+    let raw = std.os.args()
+    let op = raw.get(0) ?? "--help"
+    let args = if raw.is_empty() { Vec.new<str>() } else { raw.slice(1,raw.len()) }
+    if op == "check" { return vida.tools.graph.run(args)? }
+    if op == "--help" || op == "-h" || args.contains("-h") || args.contains("--help") { help()?; return 0 }
+    if op == "run" { return edit(args)? }
+    if op == "route" { return route(args)? }
+    if op == "show" || op == "find" || op == "icons" { return query(op,args)? }
+    if op == "shot" || op == "export" { return images(op == "shot",args)? }
+    2
+}

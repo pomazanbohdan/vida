@@ -1,7 +1,6 @@
 {
  "test-app/src/tasks.ts | @typescript-eslint/no-unnecessary-type-assertion | const sample = rows(kids[first]!)[0]!;": 2,
  "test-app/src/tasks.ts | @typescript-eslint/no-unnecessary-type-assertion | meta: DATA.add[to]!,": 1,
- "tools/design.ts | @typescript-eslint/require-await | async function serve() {": 1,
  "tools/gate.ts | @typescript-eslint/no-unnecessary-type-assertion | \"commit-msg\": () => commitMsg(arg!),": 1,
  "tools/gate.ts | @typescript-eslint/no-unnecessary-type-assertion | await run!();": 1,
  "tools/units.ts | @typescript-eslint/no-unnecessary-type-assertion | } else if (level && heading[1]!.length <= level) level = 0;": 1,

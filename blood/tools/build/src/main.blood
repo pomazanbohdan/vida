@@ -7,6 +7,7 @@ fn output(name: str, windows: bool) -> str {
 }
 
 fn entry(name: str) -> str {
+    if name == "design" { return "vida.design_cli.main" }
     if name == "blood-index" { "blood_index.main" } else { "vida.$name.main" }
 }
 
@@ -63,5 +64,6 @@ test "CLI names map to platform binaries and keep the public index name" {
     assert output("verify",false) == "../build/bin/vida-verify"
     assert output("blood-index",true) == "../build/bin/blood-index.exe"
     assert entry("blood-index") == "blood_index.main"
+    assert entry("design") == "vida.design_cli.main"
     assert entry("spec") == "vida.spec.main"
 }

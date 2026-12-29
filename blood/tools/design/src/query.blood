@@ -1,0 +1,111 @@
+namespace vida.tools.design
+
+fn strings(array: std.json.DocNode) -> Vec<str> {
+    let out = Vec.new<str>()
+    let it = array.elems()
+    while it.next(array) is .Some(item) {
+        if item.as_str() is .Some(value) { out.push(move value) }
+    }
+    move out
+}
+
+fn find(screens: std.json.DocNode, query: str, ids: bool, limit: u64) -> Vec<str> {
+    let lines = Vec.new<str>()
+    let seen = Set.new<str>()
+    let q = std.text.lower(query)
+    let it = screens.elems()
+    while it.next(screens) is .Some(s) {
+        let name = vida.ir.text(s,"name")
+        let hit = Vec.new<str>()
+        if !std.text.lower(name).contains(q) {
+            let fields = s.get("texts") ?? continue
+            for t in strings(fields) {
+                if std.text.lower(t).contains(q) && !hit.contains(t) { hit.push(t.clone()) }
+                if hit.len() == 3 { break }
+            }
+            if hit.is_empty() { continue }
+        }
+        if ids {
+            let id = std.text.split(name," ")[0].clone()
+            if seen.insert(id.clone()) { lines.push(move id) }
+        }
+        else if hit.is_empty() { lines.push(move name) }
+        else { lines.push("$name  ← ${std.text.join(hit," | ")}") }
+        if lines.len() == limit { break }
+    }
+    move lines
+}
+
+fn icons(items: std.json.DocNode, part: str, limit: u64) -> Vec<str> {
+    let names = Set.new<str>()
+    for icon in strings(items) {
+        if icon.contains(part) { let _ = names.insert(icon.clone()) }
+    }
+    let sorted = names.items()
+    sorted.sort()
+    if limit > 0 && limit < sorted.len() { return sorted.slice(0,limit) }
+    move sorted
+}
+
+fn show(screens: std.json.DocNode, id: str, mut lines: Vec<str>) -> bool {
+    let it = screens.elems()
+    while it.next(screens) is .Some(s) {
+        let name = vida.ir.text(s,"name")
+        if !name.starts_with("$id ") { continue }
+        lines.push("$name  [${vida.ir.text(s,"page")}]")
+        let layers = s.get("layers") ?? return false
+        let rows = layers.elems()
+        while rows.next(layers) is .Some(row) {
+            let depth = (row.at(0) ?? return false).as_u64() ?? return false
+            let title = (row.at(1) ?? return false).as_str() ?? return false
+            let component = (row.at(2) ?? return false).as_str() ?? return false
+            let texts = strings(row.at(3) ?? return false)
+            let suffix = if component.is_empty() || component.starts_with("Icon/") { "" } else { " <$component>" }
+            let content = if texts.is_empty() { "" } else { " : ${std.text.join(texts," · ")}" }
+            lines.push("${std.text.repeat("  ",depth)}$title$suffix$content")
+        }
+        return true
+    }
+    false
+}
+
+fn query(op: str, raw: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Process, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error } {
+    let args = Vec.new<str>()
+    let limit: u64 = 0
+    let quiet = false
+    if !vida.cli.parse(raw,mut args,mut quiet,mut limit) || quiet { return 2 }
+    let values = Vec.new<str>()
+    let ids = false
+    let refresh = false
+    for arg in args {
+        if arg == "--ids" && op == "find" && !ids { ids = true }
+        else if arg == "--refresh" && !refresh { refresh = true }
+        else if arg.starts_with("-") { return 2 }
+        else { values.push(arg.clone()) }
+    }
+    if op == "show" {
+        if values.is_empty() || limit != 0 { return 2 }
+        for id in values { if !vida.ir.valid_id(id) { return 2 } }
+    } else if values.len() > 1 || (op == "find" && values.is_empty()) { return 2 }
+    let lib = std.sys.Fs.read_text("../design/tools/lib.js")?
+    let adapter = std.sys.Fs.read_text("tools/design/index.js")?
+    let data = cached("index","$lib\n$adapter",refresh)? ?? return 1
+    let doc = std.json.Doc.parse(data)?
+    let screens = doc.root().get("screens") ?? return 1
+    let lines = Vec.new<str>()
+    if op == "find" { lines = find(screens,values[0],ids,limit) }
+    else if op == "icons" { lines = icons(doc.root().get("icons") ?? return 1,values.get(0) ?? "",limit) }
+    else {
+        let nav = yaml.parse(std.sys.Fs.read_text("../spec/nav.yaml")?)?
+        for id in values {
+            if !show(screens,id,mut lines) { return err("Немає екрана $id")? }
+        }
+        for id in values {
+            let .Some(line) = describe(nav,id) else { return err("Перевірте маршрути $id у spec/nav.yaml")? }
+            lines.push(move line)
+        }
+    }
+    let sep = if op == "icons" { " " } else { "\n" }
+    std.sys.Stdio.write_out("${std.text.join(lines,sep)}\n")?
+    0
+}

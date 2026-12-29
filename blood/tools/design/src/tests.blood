@@ -1,0 +1,35 @@
+namespace vida.tools.design
+
+test "route patch updates one row and preserves unrelated YAML and CRLF" {
+    let source = "# nav\r\nroutes:\r\n  ONB-01: {\"a\":\"back\",\"b\":\"B\"}\r\n  ONB-02: {}\r\n"
+    let patch = std.json.Doc.parse("{\"a\":null,\"b\":\"C\",\"new\":\"back\"}")?
+    let next = patch_routes(source,"ONB-01",patch.root())? ?? ""
+    assert next == "# nav\r\nroutes:\r\n  ONB-01: {\"b\":\"C\",\"new\":\"back\"}\r\n  ONB-02: {}\r\n"
+    assert (patch_routes(next,"ONB-01",patch.root())? ?? "") == next
+    let added = patch_routes(next,"ONB-03",patch.root())? ?? ""
+    assert added.contains("routes:\r\n  ONB-03: {")
+}
+
+test "refuse duplicate, multiline and invalid routes without replacing YAML" {
+    let patch = std.json.Doc.parse("{\"a\":\"back\"}")?
+    for source in ["routes:\n  ONB-01: {}\n  ONB-01: {}\n","routes:\n  ONB-01:\n    a: back\n","routes:\n  'ONB-01': {}\n"] {
+        assert patch_routes(source,"ONB-01",patch.root())?.is_none()
+    }
+    let bad = std.json.Doc.parse("{\"bad\":42}")?
+    assert patch_routes("routes:\n  ONB-01: {}\n","ONB-01",bad.root())?.is_none()
+    assert patch_routes("routes:\n  ONB-01: {}\n","../nav",patch.root())?.is_none()
+}
+
+test "search keeps variants, compact ids deduplicate before limiting" {
+    let doc = std.json.Doc.parse("[{\"name\":\"ONB-01 Вітання\"},{\"name\":\"ONB-01 Вітання\"},{\"name\":\"ONB-02 Інше\",\"texts\":[\"вітання\",\"вітання\"]}]")?
+    let ids = find(doc.root(),"ВІТАННЯ",true,2)
+    assert ids.len() == 2 && ids[0] == "ONB-01" && ids[1] == "ONB-02"
+    let rows = find(doc.root(),"Вітання",false,0)
+    assert rows.len() == 3 && rows[2] == "ONB-02 Інше  ← вітання"
+}
+
+test "icons sorted and deduplicated before limiting" {
+    let doc = std.json.Doc.parse("[\"z\",\"ab\",\"ab\",\"ac\",\"aa\"]")?
+    let rows = icons(doc.root(),"a",2)
+    assert rows.len() == 2 && rows[0] == "aa" && rows[1] == "ab"
+}

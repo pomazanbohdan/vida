@@ -1,0 +1,1 @@
+Package { name: "vida.tools.design", deps: [Dep { name: "vida.cli" }, Dep { name: "vida.tools.graph" }, Dep { name: "vida.design" }, Dep { name: "vida.ir" }, Dep { name: "yaml", source: .Blood }, Dep { name: "regex", source: .Blood }] }

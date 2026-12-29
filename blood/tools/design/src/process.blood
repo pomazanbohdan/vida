@@ -1,0 +1,62 @@
+namespace vida.tools.design
+
+fn err(message: str) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_err_bytes(std.bytes.of_str("$message\n"))?
+    1
+}
+
+fn relative(path: str) -> str { std.path.join_in(std.path.host_flavor(),"..",path) }
+
+fn pipe(cmd: std.sys.Command, input: str) -> Option<str> needs { std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let child = std.sys.spawn_io(cmd,std.sys.SpawnOptions { stdin: .Pipe, stdout: .Capture, stderr: .Capture, own_group: false, reset_sigpipe: false })?
+    let bytes = std.bytes.Bytes.new()
+    let errors = std.bytes.Bytes.new()
+    try {
+        child.write_all(std.bytes.of_str(input))?
+        child.close_stdin()
+        while child.read_stdout_some(mut bytes)? > 0 {}
+        while child.read_stderr_some(mut errors)? > 0 {}
+    } catch { std.sys.IoError { .. } => { child.abort(); return .None }, }
+    let status = child.wait()?
+    let data = bytes.to_str()?
+    if status != (std.sys.Exit.Code { code: 0 }) {
+        if errors.len() > 0 { std.sys.Stdio.write_err_bytes(std.bytes.of_str(errors.to_str()?))? }
+        if !data.is_empty() { std.sys.Stdio.write_err_bytes(std.bytes.of_str(data))? }
+        return .None
+    }
+    .Some(move data)
+}
+
+fn evaluate(code: str, out: str) -> Option<str> needs { std.sys.Env, std.sys.Process, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let local = if std.os.windows() { "../node_modules/.bin/openpencil.exe" } else { "../node_modules/.bin/openpencil" }
+    let custom = std.os.env("OPENPENCIL") ?? ""
+    let cmd = std.sys.command(if !custom.is_empty() { custom.clone() } else if std.sys.Fs.exists(local)? { local.clone() } else { "openpencil" })
+    cmd.args = ["eval","../design/screens/vida.fig","--stdin","--json"]
+    if !out.is_empty() { cmd.args.push("-o"); cmd.args.push(out.clone()) }
+    let text = pipe(cmd,code)? ?? return .None
+    let start = std.text.split_once(text,"{") catch { std.NotFound { .. } => return .None, }
+    let end = std.text.rsplit_once(start.after,"}") catch { std.NotFound { .. } => return .None, }
+    .Some("{${end.before}}")
+}
+
+fn cached(slot: str, code: str, refresh: bool) -> Option<str> needs { std.sys.Env, std.sys.Process, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    if !(std.os.env("OPENPENCIL") ?? "").is_empty() || !(std.os.env("VIDA_NOCACHE") ?? "").is_empty() {
+        return evaluate(code,"")?
+    }
+    let key = "${vida.design.hash_file("../design/screens/vida.fig")?}${vida.design.hash_file("../bun.lock")?}${vida.design.digest(std.bytes.of_str(code))}"
+    let path = "../build/cache/vida-design-$slot"
+    if !refresh {
+        let stamp = std.sys.Fs.read_text("$path.sha256") ?? ""
+        if stamp.starts_with(key) {
+            let data = std.sys.Fs.read_text("$path.json") ?? ""
+            if !data.is_empty() && stamp == "$key${vida.design.digest(std.bytes.of_str(data))}" { return .Some(move data) }
+        }
+    }
+    let data = evaluate(code,"")? ?? return .None
+    let _ = std.json.Doc.parse(data)?
+    std.sys.Fs.make_dir_all("../build/cache")?
+    std.sys.Fs.write_atomic("$path.json",std.bytes.of_str(data))?
+    let stamp = "$key${vida.design.digest(std.bytes.of_str(data))}"
+    std.sys.Fs.write_atomic("$path.sha256",std.bytes.of_str(stamp))?
+    .Some(move data)
+}

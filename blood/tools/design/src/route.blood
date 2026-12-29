@@ -1,0 +1,100 @@
+namespace vida.tools.design
+
+struct Routes { found: bool, keys: Vec<str>, values: Map<str,str> }
+
+fn routes(doc: yaml.Doc, id: str) -> Option<Routes> {
+    if !vida.ir.valid_id(id) { return .None }
+    let root = doc.root_id() ?? return .None
+    let all = doc.get(root,"routes") ?? return .None
+    if !(doc.kind(all) is .Map) { return .None }
+    let result = Routes { found: false, keys: [], values: Map.new<str,str>() }
+    let it = doc.first_child(all)
+    while it is .Some(k) {
+        let v = doc.next_child(all,k) ?? return .None
+        it = doc.next_child(all,v)
+        if (doc.as_str(k) ?? "") != id { continue }
+        if result.found || !(doc.kind(v) is .Map) { return .None }
+        result.found = true
+        let item = doc.first_child(v)
+        while item is .Some(label) {
+            let target = doc.next_child(v,label) ?? return .None
+            let key = doc.as_str(label) ?? return .None
+            let to = doc.as_str(target) ?? return .None
+            if result.values.contains(key) { return .None }
+            result.keys.push(key.clone())
+            result.values.insert(move key,move to)
+            item = doc.next_child(v,target)
+        }
+    }
+    .Some(move result)
+}
+
+fn encoded(r: Routes) -> str {
+    let items = Vec.new<str>()
+    for key in r.keys {
+        if r.values.lookup(key) is .Some(to) { items.push("${std.json.encode(key)}:${std.json.encode(to)}") }
+    }
+    "{${std.text.join(items,",")}}"
+}
+
+fn describe(doc: yaml.Doc, id: str) -> Option<str> {
+    let r = routes(doc,id) ?? return .None
+    if !r.found { return .Some("$id — маршрутів немає") }
+    .Some("$id ${encoded(r)}")
+}
+
+fn patch_routes(text: str, id: str, changes: std.json.DocNode) -> Option<str> fails { yaml.Error } {
+    if !changes.is_object() { return .None }
+    let r = routes(yaml.parse(text)?,id) ?? return .None
+    let fields = changes.fields()
+    while fields.next(changes) is .Some(f) {
+        let key = f.key_str()
+        if f.value.is_null() { let _ = r.values.remove(key); continue }
+        let target = f.value.as_str() ?? return .None
+        if !r.keys.contains(key) { r.keys.push(key.clone()) }
+        r.values.insert(move key,move target)
+    }
+    let value = encoded(r)
+    let out = Vec.new<str>()
+    let inside = false
+    let changed = false
+    let cr = if text.contains("\r\n") { "\r" } else { "" }
+    for line in std.text.split(text,"\n") {
+        if inside && !line.starts_with(" ") && !line.starts_with("#") && !std.text.trim(line).is_empty() { inside = false }
+        if inside && line.starts_with("  $id: ") {
+            if changed || !std.text.trim(line).ends_with("}") { return .None }
+            out.push("  $id: $value$cr")
+            changed = true
+            continue
+        }
+        out.push(line.clone())
+        if line == "routes:" || line == "routes:\r" {
+            inside = true
+            if !r.found { out.push("  $id: $value$cr"); changed = true }
+        }
+    }
+    if !changed { return .None }
+    let next = std.text.join(out,"\n")
+    let check = routes(yaml.parse(next)?,id) ?? return .None
+    if !check.found || encoded(check) != value { return .None }
+    .Some(move next)
+}
+
+fn route(args: Vec<str>) -> u8 needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error, std.json.Bad } {
+    if args.len() < 1 || args.len() > 2 { return 2 }
+    let path = "../spec/nav.yaml"
+    let text = std.sys.Fs.read_text(path)?
+    let id = args[0]
+    if args.len() == 1 {
+        let .Some(line) = describe(yaml.parse(text)?,id) else { return err("Перевірте ID та маршрути $id")? }
+        std.sys.Stdio.write_out("$line\n")?
+        return 0
+    }
+    let changes = std.json.Doc.parse(args[1])?
+    let .Some(next) = patch_routes(text,id,changes.root())? else { return err("$id: потрібні однорядкові маршрути та JSON зі значеннями string або null")? }
+    if std.sys.Fs.read_text(path)? != text { return err("nav.yaml змінився під час редагування")? }
+    if text != next { std.sys.Fs.write_atomic(path,std.bytes.of_str(next))? }
+    let result = routes(yaml.parse(next)?,id) ?? return 1
+    std.sys.Stdio.write_out("$id: ${encoded(result)}\n")?
+    0
+}

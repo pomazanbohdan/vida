@@ -1,0 +1,88 @@
+namespace vida.tools.design
+
+fn script(path: str) -> Option<str> needs { std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let source = std.sys.Fs.read_text(relative(path))?
+    if !path.ends_with(".ts") { return .Some(move source) }
+    let cmd = std.sys.command("bun")
+    cmd.args = ["-e","process.stdout.write(new Bun.Transpiler({loader:'ts'}).transformSync(await Bun.stdin.text()))"]
+    pipe(cmd,source)?
+}
+
+fn mirror_path() -> str needs { std.sys.Env } {
+    let custom = std.os.env("VIDA_FIG_MIRROR") ?? ""
+    if !custom.is_empty() { return relative(custom) }
+    let home = if std.os.windows() { std.os.env("USERPROFILE") ?? "" } else { std.os.env("HOME") ?? "" }
+    if home.is_empty() { return "" }
+    "$home/vida/vida.fig"
+}
+
+priv fn apply(code: str, dry: bool, force: bool, base: str) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let fig = "../design/screens/vida.fig"
+    let mirror = mirror_path()
+    let sync = !mirror.is_empty() && std.sys.Fs.exists(mirror)?
+    let original = std.sys.Fs.read(fig)?
+    let previous = if sync { std.sys.Fs.read(mirror)? } else { Vec.new<u8>() }
+    if sync && previous != original && !force { return err("$mirror відрізняється від $fig. Перевірте правки перед --force.")? }
+    let out = "$base.fig"
+    let data = evaluate(code,out)? ?? return err("OpenPencil не виконав скрипт")?
+    let doc = std.json.Doc.parse(data)?
+    let result = doc.root().get("result") ?? return 1
+    let over = doc.root().get("over") ?? return 1
+    if !over.is_array() || !std.sys.Fs.exists(out)? { return err("OpenPencil не зберіг макет")? }
+    let next = std.sys.Fs.read(out)?
+    if next.len() < 22 || std.enc.hex_str(next[0..4]) != "504b0304" { return err("Некоректний .fig")? }
+    if !result.is_null() { std.sys.Stdio.write_out("${result.encode()}\n")? }
+    if over.len() > 0 { std.sys.Stdio.write_out("Не вміщується: ${std.text.join(strings(over),", ")}\n")? }
+    if dry { std.sys.Stdio.write_out("dry: не записано\n")?; return 0 }
+    if std.sys.Fs.read(fig)? != original || (sync && std.sys.Fs.read(mirror)? != previous) {
+        return err("Макет змінився під час виконання. Запис скасовано.")?
+    }
+    let backup = "$base-backup.fig"
+    if std.sys.Fs.exists(backup)? { return 1 }
+    std.sys.Fs.write_atomic(backup,original[0..original.len()])?
+    if sync && previous != original {
+        let saved = "$base-mirror.fig"
+        if std.sys.Fs.exists(saved)? { return 1 }
+        std.sys.Fs.write_atomic(saved,previous[0..previous.len()])?
+        std.sys.Stdio.write_out("Бекап копії редактора $saved\n")?
+    }
+    std.sys.Fs.write_atomic(fig,next[0..next.len()])?
+    if sync {
+        std.sys.Fs.write_atomic(mirror,next[0..next.len()]) catch {
+            std.sys.IoError { .. } => {
+                if std.sys.Fs.read(fig)? == next { std.sys.Fs.write_atomic(fig,original[0..original.len()])? }
+                return err("Не вдалося оновити $mirror. Бекап $backup")?
+            },
+        }
+    }
+    std.sys.Stdio.write_out("Записано. Бекап $backup\n")?
+    0
+}
+
+fn edit(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio, std.sys.Clock } fails { std.sys.IoError, std.Malformed } {
+    let steps = Vec.new<str>()
+    let dry = false
+    let force = false
+    for arg in args {
+        if arg == "--dry" && !dry { dry = true; continue }
+        if arg == "--force" && !force { force = true; continue }
+        if arg.starts_with("-") { return 2 }
+        let body = script(arg)? ?? return 1
+        let name = std.path.file_name_in(std.path.host_flavor(),arg) ?? return 2
+        steps.push("try { __results.push(await (async()=>{\n$body\n})() ?? null) } catch (err) { throw new Error(${std.json.encode(name)} + ': ' + String(err)) }")
+    }
+    if steps.is_empty() { return 2 }
+    let lib = std.sys.Fs.read_text("../design/tools/lib.js")?
+    let code = "$lib\nconst __results=[]\n${std.text.join(steps,"\n")}\nreturn {result:__results.length===1?__results[0]:__results,over:finish()}"
+    let dir = "${std.sys.temp_dir()}/vida-tools"
+    std.sys.Fs.make_dir_all(dir)?
+    let base = "$dir/vida-${std.sys.Process.pid()}-${std.sys.Clock.now()}"
+    if std.sys.Fs.exists("$base.fig")? { return err("Тимчасовий файл уже існує")? }
+    let status = apply(code,dry,force,base) catch {
+        std.sys.IoError { .. } => err("Помилка обробки файлів макета. Перевірте $dir")?,
+        std.Malformed { .. } => err("Некоректне кодування OpenPencil")?,
+        std.json.Bad { .. } => err("Некоректний JSON OpenPencil")?,
+    }
+    if std.sys.Fs.exists("$base.fig")? { std.sys.Fs.remove("$base.fig")? }
+    status
+}
