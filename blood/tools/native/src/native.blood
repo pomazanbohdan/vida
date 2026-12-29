@@ -52,19 +52,23 @@ fn desktop(code: str) -> bool needs { std.sys.Fs, std.sys.Process, std.sys.Stdio
 }
 
 pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
-    let target = args.get(0) ?? "all"
-    if target == "--help" || target == "-h" {
+    let first = args.get(0) ?? "all"
+    let target = if first.starts_with("-") { "all" } else { first.clone() }
+    if args.contains("--help") || args.contains("-h") {
         std.sys.Stdio.write_out("vd native [windows|android|all]\nONB-01 з UI IR → build/apps/windows/VIDA.exe та build/apps/android/VIDA-debug.apk. Типово обидва. Перший запуск завантажує фіксовані ревізії з GitHub.\n")?
+        std.sys.Stdio.write_out(vida.tools.exporter.MODE_HELP)?
         return 0
     }
-    if args.len() > 1 || (target != "windows" && target != "android" && target != "all") { return 2 }
-    if vida.tools.exporter.generate(true)? != 0 { return 1 }
+    if target != "windows" && target != "android" && target != "all" { return 2 }
+    let start = if args.is_empty() || first.starts_with("-") { 0u64 } else { 1u64 }
+    if vida.tools.exporter.generate_with(true,args.slice(start,args.len()))? != 0 { return 1 }
     let doc = std.json.Doc.parse(std.sys.Fs.read_text("../build/ui/vida-v1.json")?)?
     let palette = std.json.Doc.parse(std.sys.Fs.read_text("../design/system/palettes.json")?)?
     let welcome = welcome_source(doc.root())
     let colors = palette_source(palette.root())
     if welcome.is_empty() || colors.is_empty() { std.sys.Stdio.write_out("ONB-01: unsupported IR, palette, routes or messages\n")?; return 1 }
-    let code = "$welcome$colors"
+    let backend = args.contains("on")
+    let code = "$welcome${colors}pub const BACKEND_REQUIRED: bool = $backend\n"
     if target != "android" && !desktop(code)? { return 1 }
     if target != "windows" && !android(code)? { return 1 }
     0

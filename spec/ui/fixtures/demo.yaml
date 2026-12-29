@@ -1,4 +1,13 @@
 # Вигадані дані демо. Це не переклади: імена, повідомлення й назви файлів не локалізуються.
+# Вузли зі зразками поза прив'язаними списками. Стабільні шляхи UI IR.
+demoOnly:
+  - NOTE-46/Header/Frame/text
+  - NOTE-46/Header/text[1]
+  - NOTE-46/Content/Group
+  - NOTE-46/Content/Group[1]
+  - NOTE-46/Content/Group[2]
+  - FILE-01/Header/Frame/text
+  - FILE-01/Header/Frame[1]/Frame/text[1]
 people:
   olena: {name: Олена Коваль, initials: ОК, role: owner}
   andrii: {name: Андрій Бондар, initials: АБ, role: admin}

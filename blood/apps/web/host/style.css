@@ -7,8 +7,8 @@ main{max-width:430px;margin:auto;background:var(--background)}
 div[data-row]>div{flex-grow:var(--fill-x)}
 div:not([data-row])>div{flex-grow:var(--fill-y)}
 div{--fill-x:0;--fill-y:0}
-span svg{display:block;width:22px;height:22px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
-[data-kit=list-tile]>div:first-of-type:has(svg){width:40px;height:40px;flex-shrink:0}
+.symbol{display:block;width:22px;height:22px;background:currentColor;mask:center/contain no-repeat}
+[data-kit=list-tile]>div:first-of-type:has(.symbol){width:40px;height:40px;flex-shrink:0}
 div{display:flex;position:relative;min-width:0;overflow-wrap:anywhere}
 div>a{position:absolute;inset:0;z-index:1;border-radius:12px}
 :is(a,button):focus-visible{outline:3px solid #175495;outline-offset:-3px;box-shadow:inset 0 0 0 5px white;z-index:2}
@@ -17,6 +17,9 @@ main>a{display:block;padding:12px;color:#175495}
 span{min-width:20px;text-align:center}
 [data-kit=button],[data-kit=list-tile]{min-height:44px}
 [data-kit=button]{color:var(--primary)}
+[data-kit=space-switcher]{min-width:44px;min-height:44px}
+[data-kit=space-switcher]:has([data-kit=text]:empty):not(:has([data-kit=text]:not(:empty)))::before{content:"⇄";font-size:22px;color:var(--primary)}
+[data-kit=bottom-nav]{min-width:0;flex:1}
 [data-kit=text]{white-space:pre-wrap}
 dialog{position:fixed;inset:auto 0 0;margin:0 auto;padding:0;border:none;border-radius:24px 24px 0 0;width:min(100%,430px)}
 dialog::backdrop{background:#14203370}

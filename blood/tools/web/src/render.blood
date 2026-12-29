@@ -1,18 +1,5 @@
 namespace vida.tools.web
 
-fn icon(name: str) -> str {
-    if name == "user-plus" || name == "key-round" || name == "monitor-smartphone" { return name.clone() }
-    if name == "arrow-left" { return "←" }
-    if name == "chevron-right" { return "›" }
-    if name == "plus" { return "+" }
-    if name == "search" { return "⌕" }
-    if name == "check" { return "✓" }
-    if name == "x" { return "×" }
-    if name == "folder" { return "▱" }
-    if name == "more-horizontal" || name == "ellipsis" { return "…" }
-    "◇"
-}
-
 fn number(n: std.json.DocNode, key: str, fallback: u64) -> u64 {
     let .Some(v) = n.get(key) else { return fallback }
     v.as_u64() ?? fallback
@@ -88,7 +75,7 @@ fn flatten(n: std.json.DocNode, messages: std.json.DocNode, mut nodes: Vec<Eleme
     }
     let text = ""
     if n.get("text") is .Some(t) { text = vida.ir.message(t,messages) ?? "" }
-    let glyph = if kit == "icon" { icon(vida.ir.text(n,"icon")) } else { "" }
+    let glyph = if kit == "icon" { vida.ir.text(n,"icon") } else { "" }
     let count: u64 = 0
     if n.get("children") is .Some(children) { count = children.len() }
     nodes.push(Element {

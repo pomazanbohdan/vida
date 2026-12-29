@@ -94,7 +94,10 @@ fn visit(n: std.json.DocNode, id: str, screen: str, parent: Parent, cfg: Layout,
                 out.push_str(",\"binding\":${quote(key)}")
             }
         }
-        out.push_str(",\"text\":${label(text,screen,table,mut counts)}")
+        let resolved = label(text,screen,table,mut counts)
+        let sample = resolved.contains("\"args\":") || (resolved.starts_with("{\"raw\":") && (cfg.samples.contains(text) || parent.name == "Switcher" || parent.name == "Initials"))
+        if cfg.empty.contains(screen) && sample { out.push_str(",\"text\":{\"raw\":\"\"}") }
+        else { out.push_str(",\"text\":$resolved") }
     }
     if n.get("l") is .Some(link) { out.push_str(",${link_fields(link,cfg.routes,mut issue)}") }
     if n.get("ch") is .Some(children) {
@@ -104,12 +107,18 @@ fn visit(n: std.json.DocNode, id: str, screen: str, parent: Parent, cfg: Layout,
         let items = children.elems()
         let first = true
         while items.next(children) is .Some(child) {
-            if !first { out.push_str(",") }
-            first = false
+            if cfg.empty.contains(screen) && rows.paths.contains(vida.ir.text(child,"n")) {
+                let name = vida.ir.text(child,"n")
+                if !rows.seen.insert(name.clone()) { issue = "$screen — повтор вузла $name"; return }
+                continue
+            }
             let part = if child.get("t").is_some() { "text" } else { vida.ir.text(child,"n") }
             let index = seen.get(part) ?? 0
             seen.insert(part.clone(),index+1)
             let next = if index == 0 { "$id/$part" } else { "$id/$part[$index]" }
+            if cfg.empty.contains(screen) && cfg.samples.contains("node:$next") { continue }
+            if !first { out.push_str(",") }
+            first = false
             visit(child,next,screen,ctx,cfg,table,mut rows,mut counts,mut issue,mut out)
             if !issue.is_empty() { return }
         }
@@ -124,7 +133,7 @@ fn render(node: std.json.DocNode, screen: str, cfg: Layout, table: Lookup, mut c
     let out = std.text.Builder.new()
     visit(node,screen,screen,root,cfg,table,mut rows,mut counts,mut issue,mut out)
     if !issue.is_empty() { return "" }
-    if rows.seen.len() != rows.paths.len() || rows.titles.len() != rows.seen.len() {
+    if rows.seen.len() != rows.paths.len() || (!cfg.empty.contains(screen) && rows.titles.len() != rows.seen.len()) {
         issue = "$screen — перевірте прив’язки рядків у demo.yaml"
         return ""
     }

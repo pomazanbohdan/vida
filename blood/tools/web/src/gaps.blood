@@ -14,6 +14,15 @@ fn distinct(mut items: Vec<str>, item: str) {
     if !item.is_empty() && !items.contains(item) { items.push(item.clone()) }
 }
 
+fn resolve_icons(mut row: Review, icons: std.json.DocNode) {
+    let missing = Vec.new<Finding>()
+    for hit in row.findings {
+        if hit.kind == "icon" && vida.ir.text(icons,hit.value).starts_with("<svg") { continue }
+        missing.push(hit.clone())
+    }
+    row.findings = move missing
+}
+
 fn finding(mut row: Review, node: str, kind: str, value: str) {
     row.findings.push(Finding { node: node.clone(), kind: kind.clone(), value: value.clone() })
 }
@@ -52,7 +61,7 @@ fn inspect_node(n: std.json.DocNode, scale: Map<str,Vec<str>>, mut row: Review) 
     inspect_action(n,path,false,mut row)
     if kit == "icon" {
         let glyph = vida.ir.text(n,"icon")
-        if icon(glyph) == "◇" { finding(mut row,path,"icon",glyph) }
+        finding(mut row,path,"icon",glyph)
     }
     if n.get("text") is .Some(t) && t.get("raw").is_some() { row.raw += 1 }
     if n.get("style") is .Some(style) {

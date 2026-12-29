@@ -1,7 +1,7 @@
 namespace vida.tools.exporter
 
 struct Components { fig: Map<str,str>, frames: Map<str,str>, kits: Vec<str> }
-struct Layout { routes: Routes, active: Vec<str>, components: Components, lists: Map<str,Map<str,str>>, values: Set<str>, scale: Map<str,Vec<str>> }
+struct Layout { routes: Routes, active: Vec<str>, components: Components, lists: Map<str,Map<str,str>>, values: Set<str>, scale: Map<str,Vec<str>>, empty: Set<str> = Set.new<str>(), samples: Set<str> }
 
 fn load(path: str) -> yaml.Doc needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error } {
     yaml.parse(std.sys.Fs.read_text("../spec/$path.yaml")?)?
@@ -41,7 +41,7 @@ fn components(doc: yaml.Doc, group: str, mut kits: Vec<str>) -> Map<str,str> {
     move out
 }
 
-fn data_paths(doc: yaml.Doc, node: yaml.NodeId, path: str, mut values: Set<str>) {
+fn data_paths(doc: yaml.Doc, node: yaml.NodeId, path: str, mut values: Set<str>, mut samples: Set<str>) {
     if doc.kind(node) is .Map {
         for i in 0..(doc.child_count(node)/2) {
             let .Some(k) = doc.at(node,2*i) else { continue }
@@ -49,10 +49,10 @@ fn data_paths(doc: yaml.Doc, node: yaml.NodeId, path: str, mut values: Set<str>)
             let key = doc.as_str(k) ?? ""
             if path.is_empty() && key == "lists" { continue }
             let full = if path.is_empty() { key.clone() } else { "$path.$key" }
-            data_paths(doc,v,full,mut values)
+            data_paths(doc,v,full,mut values,mut samples)
         }
     } else if doc.as_str(node) is .Some(value) {
-        if !std.text.trim(value).is_empty() { let _ = values.insert(path.clone()) }
+        if !std.text.trim(value).is_empty() { let _ = values.insert(path.clone()); if !path.starts_with("lists.") { let _ = samples.insert(value.clone()) } }
     }
 }
 
@@ -110,13 +110,15 @@ fn layout() -> Option<Layout> needs { std.sys.Fs } fails { std.sys.IoError, std.
         lists.insert(move id,move entries)
     }
     let values = Set.new<str>()
-    data_paths(demo,start,"",mut values)
+    let samples = Set.new<str>()
+    for path in sequence(demo,"demoOnly") { let _ = samples.insert("node:$path") }
+    data_paths(demo,start,"",mut values,mut samples)
     let tasks = load("data/tasks")?
     let .Some(base) = tasks.root_id() else { return .None }
     let .Some(seq) = tasks.get(base,"tasks") else { return .None }
     for i in 0..tasks.child_count(seq) {
         let .Some(t) = tasks.at(seq,i) else { return .None }
-        data_paths(tasks,t,"tasks.${scalar(tasks,t,"id")}",mut values)
+        data_paths(tasks,t,"tasks.${scalar(tasks,t,"id")}",mut values,mut samples)
     }
-    .Some(Layout { routes: move routes, active: move active, components: move registry, lists: move lists, values: move values, scale: move scale })
+    .Some(Layout { routes: move routes, active: move active, components: move registry, lists: move lists, values: move values, samples: move samples, scale: move scale })
 }

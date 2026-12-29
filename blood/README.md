@@ -1,5 +1,19 @@
 # VIDA на Blood
 
+## Наповнення під час конвертації
+
+`vd ir`, `vd web build` і `vd native windows|android|all` приймають однакові параметри. Без опцій міграція використовує `--data demo --backend off`. Винятки мають пріоритет незалежно від порядку. Невідомий або повторний ID зупиняє конвертацію.
+
+```powershell
+.\vd.cmd web build --empty FILE-01 --empty NOTE-46 --demo NOTE-01
+.\vd.cmd web build --data empty --demo FILE-01
+.\vd.cmd ir --data demo --backend off
+```
+
+Режим empty пропускає прив’язані списки, вузли demoOnly із spec/ui/fixtures/demo.yaml і значення з демошаблонів. Статичні підписи залишаються. Для нового прикладу без прив’язки внесіть шлях вузла з IR в demoOnly. Це керування виглядом, у пакеті можуть залишатися зразки без розмітки. Усі екрани зберігають маршрути. Native поки відображає ONB-01.
+
+`--backend on` записує вимогу адаптера в IR, Web conversion.json і нативну константу BACKEND_REQUIRED. Web показує попередження про відсутність адаптера. Серверних операцій цей прапорець ще не реалізує. Для Pages залишено demo/off.
+
 Після `vd web build` локальний перегляд запускає стандартна утиліта `python -m http.server 8765 --bind 127.0.0.1 --directory build/apps/web`. Відкрийте http://127.0.0.1:8765/. Сервер віддає лише зібраний каталог. Повторна збірка оновлює файли без перезапуску.
 
 Перевірки реалізації — `vd gaps --find page:android`, `vd gaps --find component:input`, `vd gaps --find source`. [Межі аналізу й результати](../spec/verify/ui-conversion.md).

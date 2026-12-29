@@ -16,6 +16,8 @@ test "gap scanner distinguishes repeated fallback glyphs, tokens and untouched v
     let scale = Map.new<str,Vec<str>>()
     scale.insert("space",["4"])
     let rows = collect_reviews(pages.root(),pages.root(),scale)
+    let icons = std.json.Doc.parse(r#"{"plus":"<svg/>"}"#)?
+    resolve_icons(mut rows[0],icons.root())
     assert rows[0].webTargets.is_empty() && rows[0].designTargets == ["AAA-02"]
     assert rows[0].variants == ["AAA-02"] && rows[0].navigable == 0
     assert matches_gap(rows[0],"token:g 3") && matches_gap(rows[0],"hotspot") && matches_gap(rows[0],"kit:icon")

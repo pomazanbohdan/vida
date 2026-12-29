@@ -1,0 +1,41 @@
+namespace vida.tools.exporter
+
+pub const MODE_HELP: str = "--data demo|empty  Наповнення всіх сторінок (типово demo).\n--empty ID / --demo ID  Виняток для екрана, опцію можна повторити.\n--backend off|on  Типово off. on додає контракт бекенду. Сам адаптер ще не реалізований.\n"
+
+fn modes(args: Vec<str>, active: Vec<str>, mut empty: Set<str>) -> str {
+    let overrides = Map.new<str,bool>()
+    let data = ""
+    let backend = ""
+    let i: u64 = 0
+    while i < args.len() {
+        let flag = args[i]
+        i += 1
+        if flag == "-q" || flag == "--quiet" { continue }
+        if i >= args.len() { return "Потрібне значення $flag" }
+        let value = args[i]
+        i += 1
+        if flag == "--data" && data.is_empty() && (value == "demo" || value == "empty") { data = value.clone() }
+        else if flag == "--backend" && backend.is_empty() && (value == "off" || value == "on") { backend = value.clone() }
+        else if flag == "--empty" || flag == "--demo" {
+            if !active.contains(value) { return "Немає екрана $value" }
+            if overrides.contains(value) { return "Повторний режим для $value" }
+            overrides.insert(value.clone(),flag == "--empty")
+        } else { return "Некоректна опція $flag $value" }
+    }
+
+    for id in active {
+        if overrides.get(id) ?? (data == "empty") { let _ = empty.insert(id.clone()) }
+    }
+    ""
+}
+
+test "screen data choices override the default independent of order" {
+    let active: Vec<str> = ["FILE-01","NOTE-01"]
+    let empty = Set.new<str>()
+    assert modes(["--demo","NOTE-01","--data","empty","--backend","off"],active,mut empty).is_empty()
+    assert empty.contains("FILE-01") && !empty.contains("NOTE-01")
+    assert !modes(["--empty","FILE-01","--demo","FILE-01"],active,mut empty).is_empty()
+    assert !modes(["--demo","BAD-01"],active,mut empty).is_empty()
+    assert modes(["--backend","on"],active,mut empty).is_empty()
+    assert !modes(["--backend","other"],active,mut empty).is_empty()
+}

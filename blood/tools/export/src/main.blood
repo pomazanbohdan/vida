@@ -32,7 +32,13 @@ fn page(node: std.json.DocNode, id: str, cfg: Layout, table: Lookup, mut report:
 }
 
 pub fn generate(quiet: bool) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
+    generate_with(quiet,[])?
+}
+
+pub fn generate_with(quiet: bool, args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
     let .Some(cfg) = layout()? else { return reject("Перевірте реєстр екранів, компоненти та списки demo.yaml")? }
+    let problem = modes(args,cfg.active,mut cfg.empty)
+    if !problem.is_empty() { return reject(problem)? }
     let .Some(report) = vida.audit.states.begin_export()? else { return reject("Перевірте states.yaml")? }
     let issues = Vec.new<str>()
     let count: u64 = 0
@@ -69,7 +75,11 @@ pub fn generate(quiet: bool) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { s
         rows.push(move body)
     }
     let source = "[${std.text.join(rows,",")}]"
-    let web = "{\"version\":1,\"active\":${std.json.encode(cfg.active)},\"kits\":${std.json.encode(cfg.components.kits)},\"messages\":${table.messages},\"screens\":$source}"
+    let backend = args.contains("on")
+    let empty = Vec.new<str>()
+    for id in ids { if cfg.empty.contains(id) { empty.push(id.clone()) } }
+    let mode = if backend || !empty.is_empty() { "\"conversion\":{\"backendRequired\":$backend,\"emptyPages\":${std.json.encode(empty)}}," } else { "" }
+    let web = "{\"version\":1,${mode}\"active\":${std.json.encode(cfg.active)},\"kits\":${std.json.encode(cfg.components.kits)},\"messages\":${table.messages},\"screens\":$source}"
     let status = vida.audit.states.finish_export(mut report,cfg.routes.known,source,quiet)?
     if status != 0 { return status }
     let file = "../build/ui/vida-v1.json"
@@ -86,12 +96,9 @@ pub fn generate(quiet: bool) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { s
 pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
     if args.contains("-h") || args.contains("--help") {
         std.sys.Stdio.write_out("vd ir [-q]\nПеревірити екрани, переклади та сценарії. Записати ir.json, vida-v1.json, стани й прогрес у build/ui/.\n-q, --quiet  Лише помилки.\n")?
+        std.sys.Stdio.write_out(MODE_HELP)?
         return 0
     }
     let quiet = args.contains("-q") || args.contains("--quiet")
-    if args.len() > 1 || (!args.is_empty() && !quiet) {
-        std.sys.Stdio.write_err_bytes(std.bytes.of_str("vd ir --help\n"))?
-        return 2
-    }
-    generate(quiet)?
+    generate_with(quiet,args)?
 }

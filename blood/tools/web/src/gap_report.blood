@@ -146,6 +146,7 @@ pub fn gaps(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Pro
     let .Some(touch) = platform.get(root,"min_touch") else { return gap_error("min_touch")? }
     let minimum = platform.as_u64(touch) ?? 0
     if minimum == 0 { return gap_error("min_touch")? }
+    let icons = std.json.Doc.parse(std.sys.Fs.read_text("../test-app/src/generated/icons.json")?)?
     let bounds = touch_report(minimum)?
     let seen = Set.new<str>()
     let selected = Vec.new<Review>()
@@ -153,6 +154,7 @@ pub fn gaps(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Pro
         if !ids.is_empty() && !ids.contains(row.id) { continue }
         let _ = seen.insert(row.id.clone())
         let item = row.clone()
+        resolve_icons(mut item,icons.root())
         for host in hosts { native_gaps(host,mut item) }
         for hit in bounds.remove(row.id) ?? Vec.new<Finding>() { item.findings.push(hit.clone()) }
         if matches_gap(item,filter) { selected.push(move item) }

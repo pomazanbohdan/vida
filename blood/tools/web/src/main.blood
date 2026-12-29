@@ -41,13 +41,13 @@ fn package_web(root: std.json.DocNode, dir: str) -> u64 needs { std.sys.Fs } fai
 pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Process } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
     if args.contains("--help") || args.contains("-h") {
         std.sys.Stdio.write_out("vd web build [-q]\nПеревірити дані UI, зібрати Blood WASM і підготувати build/apps/web для Pages.\n-q, --quiet  Лише помилки.\n")?
+        std.sys.Stdio.write_out(vida.tools.exporter.MODE_HELP)?
         return 0
     }
     let quiet = args.contains("-q") || args.contains("--quiet")
-    if args.len() > 1 || (!args.is_empty() && !quiet) { return 2 }
     let dir = "../build/apps/web"
     std.sys.Fs.make_dir_all(dir)?
-    if vida.tools.exporter.generate(true)? != 0 { return 1 }
+    if vida.tools.exporter.generate_with(true,args)? != 0 { return 1 }
     let doc = std.json.Doc.parse(std.sys.Fs.read_text("../build/ui/vida-v1.json")?)?
     let issue = vida.ir.validate(doc.root())
     if !issue.is_empty() {
@@ -55,12 +55,16 @@ pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.
         return 1
     }
     if !run("blood",["build","vida.runtime","--target","wasm32-unknown-unknown","--emit","cdylib","--frozen","-o","$dir/vida-runtime.wasm"],quiet)? { return 1 }
+    let mode = if doc.root().get("conversion") is .Some(m) { m.encode() } else { r#"{"backendRequired":false,"emptyPages":[]}"# }
+    std.sys.Fs.write_atomic("$dir/conversion.json",std.bytes.of_str(mode))?
     let count = package_web(doc.root(),dir)?
     if count == 0 {
         std.sys.Stdio.write_err_bytes(std.bytes.of_str("Немає екранів або ONB-01\n"))?
         return 1
     }
     std.sys.Fs.copy_file("../design/system/palettes.json","$dir/palettes.json")?
+    std.sys.Fs.copy_file("../test-app/src/generated/icons.json","$dir/icons.json")?
+    std.sys.Fs.copy_file("../LICENSES/ISC-Lucide.txt","$dir/ISC-Lucide.txt")?
     for font in ["geist-latin-wght-normal.woff2","geist-cyrillic-wght-normal.woff2","LICENSE"] {
         std.sys.Fs.copy_file("../design/prototypes/fonts/$font","$dir/$font")?
     }
