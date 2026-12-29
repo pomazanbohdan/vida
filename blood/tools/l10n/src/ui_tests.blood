@@ -1,0 +1,83 @@
+namespace vida.audit.l10n
+
+test "MF2 duplicate branches and stray braces fail even with a fallback" {
+    let head = ".input {$$n :integer}\n.match $$n\n"
+    let p = patterns()?
+    for body in ["one {{a {$$n}}\n* {{c}}","one {{a {oops}}\n* {{c}}","one {{a}}\none {{b}}\n* {{c}}","* {{a}}\n* {{b}}"] {
+        assert !message("$head$body",p)?.err.is_empty()
+    }
+}
+
+test "a malformed middle branch is not swallowed into a multiline variant" {
+    let msg = message(".input {$$n :integer}\n.match $$n\none {{a}}\nbroken {{b}}\n* {{c}}",patterns()?)?
+    assert msg.err.contains("зламаний варіант")
+}
+
+test "UI keeps source order and text but takes scopes only from the base" {
+    let p = patterns()?
+    let .Some(base) = catalog(yaml.parse("a: {text: First, screens: [CHL]}\nb: {text: Second}")?,true,p)? else { assert false; return }
+    let .Some(uk) = catalog(yaml.parse("b: {text: Другий, screens: [MSG]}\na: {text: Перший}")?,false,p)? else { assert false; return }
+    let entries = project(base,uk)
+    assert entries.len() == 2
+    assert entries[0].key == "b" && entries[0].text == "Другий" && entries[0].screens.is_empty()
+    assert entries[1].key == "a" && entries[1].text == "Перший" && entries[1].screens[0] == "CHL"
+    assert project(base,base)[0].text == "First"
+}
+
+fn defects(original: str, translated: str) -> str fails { std.Malformed, regex.Refused, yaml.Error } {
+    let p = patterns()?
+    let .Some(base) = catalog(yaml.parse(original)?,true,p)? else { return "invalid base" }
+    let .Some(uk) = catalog(yaml.parse(translated)?,false,p)? else { return "invalid translation" }
+    let issues = Vec.new<str>()
+    let demo = Vec.new<str>()
+    let cfg = Fixed { names: Vec.new<str>(), numbers: Map.new<str,Vec<str>>() }
+    check("uk",base,uk,categories("uk") ?? Vec.new<str>(),cfg,p,mut issues,mut demo)?
+    std.text.join(issues,"|")
+}
+
+test "translation audit rejects missing extra stale and changed arguments" {
+    let text = "Hi {$$name}"
+    let hash = std.crypto.sha1(std.bytes.of_str(text))
+    let sha = std.enc.hex_str(hash[0..3])
+    let base = "a.b: {text: \"$text\"}"
+    let good = "a.b: {text: \"Привіт, {$$name}\", source: \"$sha\"}"
+    assert defects(base,good)?.is_empty()
+    assert defects(base,"{}")?.contains("немає a.b")
+    assert defects(base,"$good\nc.d: {text: extra}")?.contains("зайвий c.d")
+    assert defects(base,"a.b: {text: Привіт, source: \"$sha\"}")?.contains("інші аргументи")
+    assert defects(base,"a.b: {text: \"Привіт, {$$name}\", source: old}")?.contains("застарілий")
+}
+
+test "plain text cannot replace a selector even with the same arguments" {
+    let base = "k: {text: \".input {$$n :integer}\\n.match $$n\\none {{{$$n} file}}\\n* {{{$$n} files}}\"}"
+    assert defects(base,"k: {text: \"{$$n} файл\"}")?.contains("немає множини")
+}
+
+test "locale categories and wildcard are independently required" {
+    let plural = "k: {text: \".input {$$n :integer}\\n.match $$n\\none {{{$$n} файл}}\\n* {{{$$n} файлу}}\"}"
+    assert defects(plural,plural)?.contains("немає форми few")
+    assert message(".input {$$n :integer}\n.match $$n\none {{x}}",patterns()?)?.err == "немає варіанта *"
+}
+
+test "fixture dates counts and names fail while constants and arguments pass" {
+    let .Some(cfg) = fixed(yaml.parse("names: [Маяк]\nnumbers: {a.limit: [\"100\"]}")?) else { assert false; return }
+    let p = patterns()?
+    let demo = Vec.new<str>()
+    baked("a.limit","До 100 МБ",cfg,p,mut demo)?
+    baked("a.arg",message("{$$date} · {$$total}",p)?.plain,cfg,p,mut demo)?
+    assert demo.is_empty()
+    baked("a.date","12 червня",cfg,p,mut demo)?
+    baked("a.count","приєдналися 4",cfg,p,mut demo)?
+    baked("a.name","Команда Маяк",cfg,p,mut demo)?
+    assert std.text.join(demo,"|") == "a.date: вшита дата|a.date: вшите число 12|a.count: вшите число 4|a.name: вшита назва з макета «Маяк»"
+}
+
+test "UI exceptions and scope metadata require sequences" {
+    let locales = yaml.parse("done: [ONB]")?
+    let data = yaml.parse("screens: [SET-22]\nliterals: [VIDA]")?
+    let .Some(ui) = ui_catalog(locales,data,[]) else { assert false; return }
+    assert ui.done[0] == "ONB" && ui.literals[0] == "VIDA" && ui.screens[0] == "SET-22"
+    assert ui_catalog(locales,yaml.parse("literals: [VIDA]")?,[]).is_none()
+    assert ui_catalog(yaml.parse("done: ONB")?,data,[]).is_none()
+    assert catalog(yaml.parse("a: {text: text, screens: CHL}")?,true,patterns()?)?.is_none()
+}

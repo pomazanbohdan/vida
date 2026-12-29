@@ -1,6 +1,6 @@
 namespace vida.audit.l10n
 
-struct Record { msg: Message, source: str }
+struct Record { msg: Message, source: str, text: str, screens: Vec<str> }
 struct Catalog { keys: Vec<str>, entries: Map<str,Record> }
 struct Fixed { names: Vec<str>, numbers: Map<str,Vec<str>> }
 
@@ -72,12 +72,17 @@ fn catalog(doc: yaml.Doc, base: bool, p: Patterns) -> Option<Catalog> fails { st
         if entries.contains(key) { return .None }
         let msg = message(text,p)?
         let source = field(doc,v,"source") ?? ""
+        let screens = Vec.new<str>()
         if base {
+            if doc.get(v,"screens") is .Some(seq) {
+                let .Some(ids) = strings(doc,seq) else { return .None }
+                screens = move ids
+            }
             let hash = std.crypto.sha1(std.bytes.of_str(text))
             source = std.enc.hex_str(hash[0..3])
         }
         keys.push(key.clone())
-        entries.insert(move key,Record { msg: move msg, source: move source })
+        entries.insert(move key,Record { msg: move msg, source: move source, text: move text, screens: move screens })
     }
     .Some(Catalog { keys: move keys, entries: move entries })
 }

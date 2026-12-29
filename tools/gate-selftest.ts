@@ -79,12 +79,12 @@ const cases: Case[] = [
   },
   {
     name: "пропущений переклад",
-    expect: "C4 тести",
+    expect: "C5/C6 verify",
     plant: () => replace("spec/l10n/en.yaml", /^onb\.onb05\.body:.*\r?\n/m, ""),
   },
   {
     name: "вшита в каталог дата макета",
-    expect: "C4 тести",
+    expect: "C5/C6 verify",
     plant: () => replace("spec/l10n/uk.yaml", /\{\$date\}/, "12 червня"),
   },
   {

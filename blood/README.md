@@ -70,7 +70,7 @@ GitHub Pages публікує лише `build/wasm`. Стала оболонка
 - packages/ui, packages/tokens і packages/l10n відповідають за компоненти, стилі й повідомлення. packages/screens збирає екрани за розділами. apps/web/host зберігає платформну інтеграцію.
 - tools/export переносить figma, generate та ui/ir. tools/states ще має перенести state-rules і preview-states. tools/verify переносить перевірки й гейти. Кожен CLI має тонкий src/main.blood, логіка для повторного використання переходить до packages.
 
-Форми множини у tools/l10n відповідають категоріям Intl.PluralRules для шести мов stage. Додаючи мову, оновіть categories та перевірте її проти Bun. До міграції ui:ir його бібліотека TS і тести CI також перевіряють каталоги.
+Форми множини у tools/l10n відповідають категоріям Intl.PluralRules для шести мов stage. Додаючи мову, оновіть categories та перевірте її проти Bun. `bun run l10n --ui` перевіряє всю групу stage, повертає JSON з текстами у порядку мови макета, розділами бази та винятками. `ui:ir` запускає його паралельно зі звітом про стани.
 
 ## Аудит специфікацій
 

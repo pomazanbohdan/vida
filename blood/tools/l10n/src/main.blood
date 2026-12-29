@@ -12,13 +12,15 @@ fn load(tag: str) -> yaml.Doc needs { std.sys.Fs } fails { std.sys.IoError, std.
 pub fn run_cli() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env } fails { std.sys.IoError, std.Malformed, yaml.Error, regex.Refused } {
     let raw = std.os.args()
     if raw.contains("--help") || raw.contains("-h") {
-        std.sys.Stdio.write_out("bun run l10n [МОВА…] [-q] [-n N] | [--json]\nПеревіряє ключі, MF2, форми множини, актуальність і дані макета. Типово всі мови stage.\nМОВА…  Наприклад uk ar. Базова мова перевіряється завжди.\n-q, --quiet  Без звіту про успіх.\n-n, --limit N  Перші N помилок після повної перевірки.\n--json  Повний масив помилок без -q та -n.\nКоди 0 — успіх, 1 — дефекти, 2 — аргументи або конфігурація.\n")?
+        std.sys.Stdio.write_out("bun run l10n [МОВА…] [-q] [-n N] | --json | --ui\nПеревіряє ключі, MF2, форми множини, актуальність і дані макета. Типово всі мови stage.\nМОВА…  Наприклад uk ar. Базова мова перевіряється завжди.\n-q, --quiet  Без звіту про успіх.\n-n, --limit N  Перші N помилок після повної перевірки.\n--json  Повний масив помилок без -q та -n.\n--ui  Перевірити всі мови й повернути JSON для UI з текстами мови макета та розділами бази. Без інших опцій.\nКоди 0 — успіх, 1 — дефекти, 2 — аргументи або конфігурація.\n")?
         return 0
     }
     let args = Vec.new<str>()
     let quiet = false
     let limit: u64 = 0
     if !vida.cli.parse(raw,mut args,mut quiet,mut limit) { return invalid("Перевірте --limit")? }
+    let ui = args.contains("--ui")
+    if ui && (quiet || limit > 0 || args.len() != 1) { return invalid("--ui без інших опцій")? }
     let json = args.contains("--json")
     if json && (quiet || limit > 0) { return invalid("--json потребує повного виводу")? }
     let issues = Vec.new<str>()
@@ -27,8 +29,11 @@ pub fn run_cli() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env } fails { 
     let code = audit(args,mut issues,mut count,mut keys)?
     if code != 0 { return code }
     if json { std.sys.Stdio.write_out("${std.json.encode(issues)}\n")? }
+    else if ui && !issues.is_empty() {
+        std.sys.Stdio.write_err_bytes(std.bytes.of_str("${issues[0]} (усього ${issues.len()}, докладно: bun run l10n)\n"))?
+    }
     else if !issues.is_empty() { vida.cli.diagnostics(issues,"",limit)? }
-    else if !quiet { std.sys.Stdio.write_out("OK: мов $count, ключів $keys\n")? }
+    else if !quiet && !ui { std.sys.Stdio.write_out("OK: мов $count, ключів $keys\n")? }
     if issues.is_empty() { return 0 }
     1
 }
@@ -40,9 +45,13 @@ pub fn audit(args: Vec<str>, mut issues: Vec<str>, mut count: u64, mut keys: u64
     let .Some(seq) = doc.get(root,"stage") else { return invalid("locales.yaml stage")? }
     let .Some(tags) = strings(doc,seq) else { return invalid("locales.yaml stage")? }
     if !tags.contains(base) || categories(base).is_none() { return invalid("Невідома базова мова $base")? }
+    let ui = args.contains("--ui")
+    let source = field(doc,root,"source") ?? ""
+    if ui && !tags.contains(source) { return invalid("locales.yaml source")? }
+    let entries = Vec.new<UiMessage>()
     let selected = Set.new<str>()
     for arg in args {
-        if arg == "--json" { continue }
+        if arg == "--json" || arg == "--ui" { continue }
         if !tags.contains(arg) { return invalid("Немає у stage — $arg")? }
         let _ = selected.insert(arg.clone())
     }
@@ -56,9 +65,11 @@ pub fn audit(args: Vec<str>, mut issues: Vec<str>, mut count: u64, mut keys: u64
         if tag != base && !selected.is_empty() && !selected.contains(tag) { continue }
         let .Some(forms) = categories(tag) else { return invalid("Невідомі форми множини $tag")? }
         if tag == base {
+            if ui && tag == source { entries = project(original,original) }
             check(tag,original,original,forms,cfg,p,mut issues,mut demo)?
         } else {
             let .Some(current) = catalog(load(tag)?,false,p)? else { return invalid("$tag.yaml")? }
+            if ui && tag == source { entries = project(original,current) }
             check(tag,original,current,forms,cfg,p,mut issues,mut demo)?
         }
         count += 1
@@ -66,6 +77,10 @@ pub fn audit(args: Vec<str>, mut issues: Vec<str>, mut count: u64, mut keys: u64
     let seen = Set.new<str>()
     for issue in demo {
         if seen.insert(issue.clone()) { issues.push(issue.clone()) }
+    }
+    if ui && issues.is_empty() {
+        let .Some(output) = ui_catalog(doc,load("data")?,entries) else { return invalid("locales.yaml done або data.yaml")? }
+        std.sys.Stdio.write_out("${std.json.encode(output)}\n")?
     }
     0
 }

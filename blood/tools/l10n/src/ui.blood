@@ -1,0 +1,33 @@
+namespace vida.audit.l10n
+
+@derive(std.Json)
+struct UiMessage { key: str, text: str, screens: Vec<str> }
+
+@derive(std.Json)
+struct UiCatalog {
+    entries: Vec<UiMessage>, done: Vec<str>, literals: Vec<str>, screens: Vec<str>,
+}
+
+// Order determines priority when several templates match the same text.
+fn project(base: Catalog, source: Catalog) -> Vec<UiMessage> {
+    let entries = Vec.new<UiMessage>()
+    for key in source.keys {
+        let .Some(row) = source.entries.get_view(key) else { continue }
+        let .Some(original) = base.entries.get_view(key) else { continue }
+        entries.push(UiMessage { key: key.clone(), text: row.text.clone(), screens: original.screens.clone() })
+    }
+    entries
+}
+
+fn sequence(doc: yaml.Doc, key: str) -> Option<Vec<str>> {
+    let .Some(root) = doc.root_id() else { return .None }
+    let .Some(id) = doc.get(root,key) else { return .None }
+    strings(doc,id)
+}
+
+fn ui_catalog(locales: yaml.Doc, data: yaml.Doc, entries: Vec<UiMessage>) -> Option<UiCatalog> {
+    let .Some(done) = sequence(locales,"done") else { return .None }
+    let .Some(literals) = sequence(data,"literals") else { return .None }
+    let .Some(screens) = sequence(data,"screens") else { return .None }
+    .Some(UiCatalog { entries: entries.clone(), done: move done, literals: move literals, screens: move screens })
+}

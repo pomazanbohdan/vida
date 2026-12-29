@@ -5,7 +5,6 @@ import { ROOT } from "../lib.ts";
 import { screenStates } from "./states.ts";
 import { bindList, lists } from "../../test-app/src/fixtures.ts";
 import { scenarios, searchPages } from "../../test-app/src/scenarios.ts";
-import { baked, catalogs, check, type Fixed } from "../l10n/check.ts";
 import type { Link, Node, Screen } from "../../test-app/src/types.ts";
 
 export type Action =
@@ -257,12 +256,18 @@ if (import.meta.main) {
     process.exit(2);
   }
   const yaml = async <T>(f: string) => Bun.YAML.parse(await Bun.file(join(ROOT, f)).text()) as T;
-  const registry = await yaml<Registry>("spec/ui/components.yaml");
-  const nav = await yaml<{ sheets: string[] }>("spec/nav.yaml");
-  const all = await screens();
+  const cwd = join(ROOT, "blood");
+  // Separate slots prevent the two Blood entry points from evicting each other.
+  const [catalog, progress, registry, nav, all, ids] = await Promise.all([
+    Bun.$`blood run --slot ui-l10n --frozen vida.l10n.main -- --ui`.cwd(cwd).quiet().nothrow(),
+    Bun.$`blood run --slot ui-states --frozen vida.states.main -- progress --brief`.cwd(cwd).quiet().nothrow(),
+    yaml<Registry>("spec/ui/components.yaml"),
+    yaml<{ sheets: string[] }>("spec/nav.yaml"),
+    screens(),
+    yaml<{ issued: Record<string, number>; retired: string[] }>("spec/screens.yaml"),
+  ]);
   const known = new Set(all.map((s) => s.id));
   // Перехідний контракт для Blood. Чинний масив ir.json лишається еталоном.
-  const ids = await yaml<{ issued: Record<string, number>; retired: string[] }>("spec/screens.yaml");
   const active = Object.entries(ids.issued).flatMap(([prefix, n]) =>
     Array.from({ length: n }, (_, i) => prefix + "-" + String(i + 1).padStart(2, "0"))
   ).filter(id => !ids.retired.includes(id));
@@ -278,13 +283,17 @@ if (import.meta.main) {
   }
   const sheets = new Set(nav.sheets);
   // текст інтерфейсу отримує ключ за точним рядком мови макета
-  const { base, source, all: lang } = await catalogs();
-  const broken = [...check(lang, base), ...baked(Object.values(lang), await yaml<Fixed>("spec/l10n/fixed.yaml"))];
-  if (broken.length) {
-    console.log(broken.join("\n"));
-    process.exit(1);
+  for (const result of [catalog, progress]) {
+    if (result.exitCode) {
+      console.error((result.stderr.toString() || result.text()).trimEnd());
+      process.exit(result.exitCode);
+    }
   }
-  const find = lookup(Object.entries(lang[source] ?? {}).map(([k, m]) => [k, m.text, lang[base]?.[k]?.screens]));
+  const { entries, done, literals, screens: samples } = catalog.json() as {
+    entries: { key: string; text: string; screens: string[] }[];
+    done: string[]; literals: string[]; screens: string[];
+  };
+  const find = lookup(entries.map(m => [m.key, m.text, m.screens]));
   let keyed = 0;
   let raw = 0;
   const key = (text: string, section?: string) => {
@@ -303,15 +312,12 @@ if (import.meta.main) {
     states: s.states.map(([id]) => id),
     backdrop: s.backdrop,
   }));
-  const { done } = await yaml<{ done: string[] }>("spec/l10n/locales.yaml");
-  const { literals, screens: samples } = await yaml<{ literals: string[]; screens: string[] }>("spec/l10n/data.yaml");
   const lost = missing(ir.filter((s) => !samples.includes(s.screen)), done, new Set(literals));
   if (lost.length) {
     console.log(`написи без ключа в закритих розділах:\n${lost.join("\n")}`);
     process.exit(1);
   }
   const states = screenStates(ir);
-  const report = await Bun.$`blood run vida.states.main -- progress --brief`.cwd(join(ROOT, "blood")).text();
   type Row = { id: string; missing: string[] };
   const { summary, rows, unclassified, separate, byState } = await Bun.file(join(ROOT, "build/ui/progress.json")).json() as {
     summary: { registered: number; remaining: number; covered: number; required: number };
@@ -324,13 +330,13 @@ if (import.meta.main) {
   deepStrictEqual(pairs.sort(), Object.entries(byState).flatMap(([state, r]) => r.missing.map(id => [id, state])).sort());
   deepStrictEqual(summary.remaining, pairs.length);
   deepStrictEqual(summary.required, summary.remaining + summary.covered);
-  if (!quiet) console.log(report.trimEnd());
+  if (!quiet) console.log(progress.text().trimEnd());
   await Bun.write(join(ROOT, "build/ui/states.json"), JSON.stringify(states, null, 2));
   if (!quiet) console.log(`Стани UI: ${states.matches.length} екранів, вирішити: ${states.review.length} → build/ui/states.json`);
   await Bun.write(join(ROOT, "build/ui/ir.json"), JSON.stringify(ir));
   const kits = ["box", "text", "icon", ...Object.values(registry.fig).map(c => c.kit),
     ...Object.values(registry.frames ?? {}).map(c => c.kit)];
-  const messages = Object.fromEntries(Object.entries(lang[source] ?? {}).map(([key, m]) => [key, m.text]));
+  const messages = Object.fromEntries(entries.map(m => [m.key, m.text]));
   await Bun.write(join(ROOT, "build/ui/vida-v1.json"), JSON.stringify({
     version: 1, active, kits: [...new Set(kits)].sort(), messages, screens: ir,
   }));
