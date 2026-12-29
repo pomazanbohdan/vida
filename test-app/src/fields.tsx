@@ -1,6 +1,11 @@
 import { createContext, useContext, useState, type CSSProperties } from "react";
 
-export const NameValidation = createContext<boolean | null>(null);
+export const FormValidation = createContext<{
+  ids: string[];
+  invalid: number;
+  required: number[];
+  editing: boolean;
+} | null>(null);
 
 /** Чернетки й надіслане переживають перезавантаження; паролі не зберігаються. */
 const KEY = "vida:text";
@@ -35,8 +40,15 @@ interface FieldProps {
 }
 
 export function Field({ id, kind, hint, style, label, mask }: FieldProps) {
-  const invalid = useContext(NameValidation);
-  const [value, setValue] = useState(() => drafts.get(id) ?? (kind === "area" && !HINT.test(hint) && !hint.endsWith("…") ? hint : ""));
+  const form = useContext(FormValidation);
+  const index = form?.ids.indexOf(id) ?? -1;
+  const invalid = form?.invalid === index;
+  const [value, setValue] = useState(() => {
+    const existing = drafts.get(id);
+    if (existing !== undefined) return existing;
+    if (form?.editing && !invalid) return hint;
+    return kind === "area" && !HINT.test(hint) && !hint.endsWith("…") ? hint : "";
+  });
   const set = (v: string) => {
     if (mask !== undefined || /пароль|PIN|6 цифр|знак/i.test(`${label ?? ""} ${hint}`)) secret.add(id);
     drafts.set(id, v);
@@ -46,8 +58,8 @@ export function Field({ id, kind, hint, style, label, mask }: FieldProps) {
   const Tag = kind === "area" ? "textarea" : "input";
   return (
     <Tag
-      aria-required={invalid !== null || undefined}
-      aria-invalid={invalid ?? undefined}
+      aria-required={form?.required.includes(index) || undefined}
+      aria-invalid={form ? invalid : undefined}
       aria-describedby={invalid ? "name-error" : undefined}
       aria-label={label || hint || "Поле вводу"}
       placeholder={mask ?? hint}
@@ -56,7 +68,7 @@ export function Field({ id, kind, hint, style, label, mask }: FieldProps) {
       style={{ ...style, padding: kind === "area" ? 12 : "0 14px", color: "var(--foreground)", resize: "none" }}
       onChange={(e) => set(e.target.value)}
       // фокус показує наявне значення, крім підказок
-      onFocus={() => invalid === null && kind === "field" && !drafts.has(id) && !HINT.test(hint) && set(hint)}
+      onFocus={() => !form && kind === "field" && !drafts.has(id) && !HINT.test(hint) && set(hint)}
     />
   );
 }

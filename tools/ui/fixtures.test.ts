@@ -3,6 +3,9 @@ import {
   deniedFileView,
   drawn,
   drawnFor,
+  extraFields,
+  fieldError,
+  resolutions,
   requestStates,
   scenarios,
   scenariosFor,
@@ -66,7 +69,7 @@ test("завантаження і помилка відповідають пра
     expect(loading).toContain(id);
 });
 
-test("демо перевіряє назву лише на формах з одним полем і однією дією", () => {
+test("демо перевіряє поля у порядку макета з однією основною дією", () => {
   const forms = scenarios.filter((s) => s.resource === "name-form");
   expect(forms.map((s) => s.value).sort()).toEqual([
     "invalid",
@@ -79,19 +82,47 @@ test("демо перевіряє назву лише на формах з од�
   ];
   for (const id of forms[0]?.anchors ?? []) {
     const nodes = flatten(getScreen(id));
-    expect(
-      nodes.filter((n) => n.l?.k === "field"),
-      id,
-    ).toHaveLength(1);
+    const fields = nodes.filter((n) => n.l?.k === "field");
+    const extra = extraFields[id] ?? [];
+    expect(fields, id).toHaveLength(1 + extra.length);
+    for (const [i, label] of extra.entries()) {
+      const before = nodes.slice(
+        0,
+        nodes.findIndex((n) => n === fields[i + 1]),
+      );
+      expect(before.findLast((n) => n.t)?.t, id).toBe(label);
+    }
     expect(
       nodes.filter((n) => n.l?.k === "button"),
       id,
     ).toHaveLength(1);
     expect(
-      nodes.some((n) => n.t?.startsWith("Назва")),
+      nodes.some((n) => n.t?.startsWith("Назва") || n.t === "Імʼя"),
       id,
     ).toBe(true);
     expect(scenariosFor(id)).toEqual(forms);
+  }
+});
+
+test("валідація розрізняє адресу посилання, пошту й опис", () => {
+  expect(fieldError("CON-27", 0, "  ")).toBe("Введіть імʼя");
+  expect(fieldError("CON-43", 2, "")).toBe("");
+  expect(fieldError("CON-43", 2, "a@")).not.toBe("");
+  expect(fieldError("CON-27", 2, "person@example.org")).toBe("");
+  for (const value of ["", "example.org", "javascript:void(0)", "https://"])
+    expect(fieldError("TASK-66", 1, value)).not.toBe("");
+  expect(fieldError("TASK-66", 1, "https://example.org/plan")).toBe("");
+  expect(fieldError("SPC-05", 1, "без адреси")).toBe("");
+});
+
+test("кожен вибір версії прив’язаний до окремої кнопки макета", () => {
+  const nodes = (n: Node): Node[] => [n, ...(n.ch ?? []).flatMap(nodes)];
+  for (const [id, choices] of Object.entries(resolutions)) {
+    const buttons = nodes(getScreen(id)).filter(
+      (n) => n.l?.k === "button" && !n.n.startsWith("Button Переглянути"),
+    );
+    expect(buttons.map((n) => n.n.slice(7))).toEqual(Object.keys(choices));
+    expect(new Set(Object.values(choices)).size).toBe(buttons.length);
   }
 });
 

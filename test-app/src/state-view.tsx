@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { NameValidation } from "./fields.tsx";
+import { FormValidation } from "./fields.tsx";
 import { Icon, View, type Ctx } from "./render.tsx";
-import type { Screen, Node, Link } from "./types.ts";
-import { drawnFor, scenariosFor } from "./scenarios.ts";
+import type { Screen, Node } from "./types.ts";
+import { drawnFor, fieldError, scenariosFor } from "./scenarios.ts";
 import { bindList, lists, searchRows } from "./fixtures.ts";
 
 function disconnected(n: Node): Node {
@@ -37,8 +37,8 @@ const action =
   "min-h-11 rounded-full bg-(--primary) px-5 font-semibold text-(--primaryForeground)";
 const absent = "Невідомий запис";
 
-function submitLink(n: Node): Link | undefined {
-  return n.l?.k === "button" ? n.l : n.ch?.map(submitLink).find(Boolean);
+function formNodes(n: Node): Node[] {
+  return [n, ...(n.ch?.flatMap(formNodes) ?? [])];
 }
 
 function NameForm({
@@ -53,7 +53,7 @@ function NameForm({
   clear: () => void;
 }) {
   const root = useRef<HTMLDivElement>(null);
-  const [missing, setMissing] = useState(false);
+  const [issue, setIssue] = useState<{ index: number; message: string }>();
   useLayoutEffect(() => {
     if (
       mode === "invalid" &&
@@ -61,14 +61,29 @@ function NameForm({
     )
       clear();
   }, [mode, clear]);
-  const invalid = missing || mode === "invalid";
-  const submit = submitLink(screen);
+  const error =
+    issue ??
+    (mode === "invalid"
+      ? { index: 0, message: fieldError(screen.id, 0, "") }
+      : undefined);
+  const nodes = formNodes(screen);
+  const ids = nodes
+    .filter((n) => n.l?.k === "field")
+    .map((n) => screen.id + ":" + n.r.join());
+  const required = ids
+    .map((_, i) => i)
+    .filter((i) => fieldError(screen.id, i, ""));
+  const submit = nodes.find((n) => n.l?.k === "button")?.l;
   function save() {
-    const field = root.current?.querySelector("input");
-    if (!field?.value.trim()) {
-      setMissing(true);
-      field?.focus();
-      return;
+    const fields = root.current?.querySelectorAll("input");
+    if (!fields || fields.length !== ids.length) return;
+    for (const [index, field] of fields.entries()) {
+      const message = fieldError(screen.id, index, field.value);
+      if (message) {
+        setIssue({ index, message });
+        field.focus();
+        return;
+      }
     }
     if (mode === "offline" || !submit) return;
     clear();
@@ -80,25 +95,37 @@ function NameForm({
     follow: (l) => (l === submit ? save() : ctx.follow(l)),
   };
   return (
-    <NameValidation.Provider value={invalid}>
+    <FormValidation.Provider
+      value={{
+        ids,
+        required,
+        invalid: error?.index ?? -1,
+        editing: ["CON-27", "CON-43", "FRM-17", "SPC-05"].includes(screen.id),
+      }}
+    >
       <div
         className="contents"
         ref={root}
         onInput={(e) => {
-          if (e.target instanceof HTMLInputElement && e.target.value.trim()) {
-            setMissing(false);
+          if (
+            error &&
+            e.target instanceof HTMLInputElement &&
+            root.current?.querySelectorAll("input")[error.index] === e.target &&
+            !fieldError(screen.id, error.index, e.target.value)
+          ) {
+            setIssue(undefined);
             if (mode === "invalid") clear();
           }
         }}
       >
-        {invalid && (
+        {error && (
           <p
             id="name-error"
             role="alert"
             data-state="invalid"
             className="px-4 py-2 font-semibold text-(--destructive)"
           >
-            Введіть назву
+            {error.message}
           </p>
         )}
         {(mode === "save-error" || mode === "offline") && (
@@ -138,7 +165,7 @@ function NameForm({
           />
         ))}
       </div>
-    </NameValidation.Provider>
+    </FormValidation.Provider>
   );
 }
 
@@ -147,11 +174,13 @@ export function StateView({
   ctx,
   source,
   refresh,
+  decision,
 }: {
   screen: Screen;
   ctx: Ctx;
   source: string;
   refresh: () => void;
+  decision?: string;
 }) {
   const options = scenariosFor(source);
   const [mode, setMode] = useState(
@@ -333,6 +362,25 @@ export function StateView({
           ))}
         </select>
       </label>
+      {decision && !value && (
+        <aside
+          data-decision
+          role="status"
+          className="bg-(--muted) px-4 py-2 text-sm"
+        >
+          {decision}
+          {(screen.id === "NOTE-11" || screen.id === "FILE-01") && (
+            <button
+              className="ml-2 min-h-11 font-semibold underline"
+              onClick={() =>
+                ctx.go(screen.id === "NOTE-11" ? "NOTE-25" : "FILE-06")
+              }
+            >
+              Обидві версії
+            </button>
+          )}
+        </aside>
+      )}
       {value === "sync-error" && (
         <div
           data-state={value}
@@ -351,7 +399,9 @@ export function StateView({
       ) : (
         <div
           className="contents"
-          data-state={source !== screen.id ? value : undefined}
+          data-state={
+            source !== screen.id || value === "conflict" ? value : undefined
+          }
         >
           {(value === "sync-error" ? localCopy(screen) : screen).ch?.map(
             (n, i) =>

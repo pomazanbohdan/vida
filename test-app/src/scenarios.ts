@@ -109,7 +109,35 @@ export const requestStates = [
     action: "Спробувати ще раз",
   },
 ] as const;
+export const extraFields: Record<string, string[]> = {
+  "CAL-20": ["Повідомлення"],
+  "CON-27": ["Телефон", "E-mail", "Нотатка"],
+  "CON-43": ["Телефон", "E-mail", "Нотатка"],
+  "FRM-17": ["Опис"],
+  "SPC-05": ["Опис"],
+  "TASK-52": ["Дата"],
+  "TASK-66": ["Адреса"],
+};
+
+export function fieldError(id: string, index: number, value: string) {
+  const text = value.trim();
+  if (index === 0 && !text)
+    return id.startsWith("CON-") && extraFields[id]
+      ? "Введіть імʼя"
+      : "Введіть назву";
+  const label = extraFields[id]?.[index - 1];
+  if (
+    label === "Адреса" &&
+    (!/^https?:\/\//i.test(text) || !URL.canParse(text))
+  )
+    return "Введіть адресу http:// або https://";
+  if (label === "E-mail" && text && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text))
+    return "Перевірте адресу електронної пошти";
+  return "";
+}
+
 const nameForms = [
+  ...Object.keys(extraFields),
   "CAL-09",
   "CHL-21",
   "CHL-22",
@@ -122,6 +150,18 @@ const nameForms = [
   "TASK-74",
   "TASK-100",
 ];
+// Окремі екрани порівняння вже мають власні переходи в макеті.
+export const resolutions: Record<string, Record<string, string>> = {
+  "NOTE-25": {
+    "Прийняти поточне": "Бюджет · Сцена: оренда 8 000 грн",
+    "Застосувати моє": "Бюджет · Сцена: власна, доставка 2 500 грн",
+  },
+  "FILE-06": {
+    "Прийняти поточне": "print.xlsx · Поточна версія · 48 КБ",
+    "Зберегти мою як ревізію": "print.xlsx · Нова ревізія · 51 КБ",
+    "Створити окрему копію": "print.xlsx · Оригінал 48 КБ і окрема копія 51 КБ",
+  },
+};
 export const drawn = [
   {
     layer: "resource",
@@ -220,6 +260,20 @@ export function drawnFor(id: string, mode: string | null) {
 }
 export const scenarios = [
   ...drawn,
+  {
+    layer: "resource",
+    resource: "note",
+    value: "conflict",
+    anchors: ["NOTE-25"],
+    label: "Конфлікт нотатки",
+  },
+  {
+    layer: "resource",
+    resource: "file",
+    value: "conflict",
+    anchors: ["FILE-06"],
+    label: "Конфлікт файла",
+  },
   {
     layer: "action",
     resource: "name-form",

@@ -4,7 +4,7 @@ import { join, sep } from "node:path";
 import { ROOT, prototype } from "./lib.ts";
 import { buildApp, DIST } from "./app.ts";
 import { fixture, lists } from "../test-app/src/fixtures.ts";
-import { requestStates, scenarios } from "../test-app/src/scenarios.ts";
+import { extraFields, fieldError, requestStates, scenarios } from "../test-app/src/scenarios.ts";
 
 await buildApp();
 const serve = () => Bun.serve({
@@ -107,20 +107,45 @@ const stateChecks = Promise.all(Array.from({length:Math.min(3,cores)}, async () 
         if(!target || !proto[target])throw Error(`${id}: немає цілі форми`);
         const result=await w.tab.evaluate<string>(`(async()=>{
           const q=s=>document.querySelector(s), field=q('main input'), panel=q('[data-state="${value}"]');
-          const submit=[...document.querySelectorAll('main a')].find(a=>/^(Створити|Зберегти|Надіслати)/.test(a.innerText.trim()));
-          if(!field||!submit||!panel?.innerText.includes(${JSON.stringify(label)}))return 'немає форми або повідомлення';
+          const submit=[...document.querySelectorAll('main a')].find(a=>/^(Створити|Зберегти|Надіслати|Закріпити)/.test(a.innerText.trim()));
+          if(!field||!submit||!panel?.innerText.includes(${JSON.stringify(value==="invalid"?fieldError(id,0,""):label)}))return 'немає форми або повідомлення';
           const paint=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
-          const type=async v=>{
-            Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(field,v);
-            field.dispatchEvent(new Event('input',{bubbles:true}));
+          const type=async (v,input=field)=>{
+            Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,v);
+            input.dispatchEvent(new Event('input',{bubbles:true}));
             await paint();
           };
+          if('${value}'==='save-error' && ['CON-27','CON-43','FRM-17','SPC-05'].includes('${id}')){
+            const original=${JSON.stringify(proto[id]?.links.filter(l=>l.k==="field").map(l=>"v" in l ? l.v : null))};
+            const inputs=[...document.querySelectorAll('main input')];
+            if(inputs.length!==original.length||inputs.some((el,i)=>el.value!==original[i]))return 'порожні поля редагування';
+            await type('${id}'.startsWith('CON')?'+380 00 000 00 03':'Новий опис',inputs[1]);
+            if(inputs.some((el,i)=>i!==1 && el.value!==original[i]))return 'втрачено незмінені поля';
+            panel.querySelector('button').click();
+            await ${settled};
+            return location.hash==='#${target}'?'':'зміна лише другого поля';
+          }
           await type('   ');
           submit.click();
           await paint();
           if(location.hash!=='#${id}'||document.activeElement!==field||field.getAttribute('aria-invalid')!=='true'||!q('#name-error'))return 'порожня назва';
           await type('Ранкова зустріч');
           if(q('#name-error')||field.getAttribute('aria-invalid')==='true')return 'помилка після виправлення';
+          const others=[...document.querySelectorAll('main input')].slice(1);
+          const labels=${JSON.stringify(extraFields[id]??[])};
+          if(others.length!==labels.length)return 'кількість полів';
+          for(const [i,input] of others.entries()){
+            const key=labels[i];
+            if(key==='Адреса'||key==='E-mail'){
+              await type('без адреси',input);
+              submit.click();
+              await paint();
+              if(document.activeElement!==input||input.getAttribute('aria-invalid')!=='true'||field.getAttribute('aria-invalid')==='true'||field.value!=='Ранкова зустріч')return 'помилка іншого поля';
+            }
+            await type(({'Адреса':'https://example.org/plan','E-mail':'test@example.org','Телефон':'+380 00 000 00 01','Дата':'15 липня'})[key]??'Примітка '+i,input);
+          }
+          const draft=others.map(input=>input.value);
+          if(q('#name-error'))return 'помилка після виправлення адреси';
           if('${value}'==='invalid'){
             const select=q('main select');
             select.value='invalid';
@@ -136,6 +161,7 @@ const stateChecks = Promise.all(Array.from({length:Math.min(3,cores)}, async () 
             await paint();
             if(q('[data-state]')||q('main input')?.value!=='Ранкова зустріч')return 'втрачено чернетку';
           }
+          if([...document.querySelectorAll('main input')].slice(1).some((input,i)=>input.value!==draft[i]))return 'втрачено додаткові поля';
           ('${value}'==='save-error'?panel.querySelector('button'):submit).click();
           await ${settled};
           return location.hash==='#${target}' && !new URL(location.href).searchParams.get('states')?'':'не виконано дію форми '+location.hash;
@@ -194,6 +220,28 @@ const stateChecks = Promise.all(Array.from({length:Math.min(3,cores)}, async () 
       const result = await w.tab.evaluate<string>(`(async()=>{
         const q=s=>document.querySelector(s), panel=q('[data-state="${value}"]');
         const layout=${JSON.stringify("target" in scenario ? scenario.target : "")};
+        if(!layout && '${value}'==='conflict'){
+          const note='${id}'==='NOTE-25', target=note?'NOTE-11':'FILE-01';
+          const choices=note?[['Прийняти поточне','8 000 грн'],['Застосувати моє','2 500 грн']]:[['Прийняти поточне','Поточна версія · 48 КБ'],['Зберегти мою як ревізію','Нова ревізія · 51 КБ'],['Створити окрему копію','окрема копія 51 КБ']];
+          if(!panel)return 'немає порівняння';
+          for(const [action,expected] of choices){
+            const button=[...document.querySelectorAll('main a')].find(a=>a.innerText.trim()===action);
+            if(!button)return 'немає вибору '+action;
+            button.click();
+            await ${settled};
+            if(location.hash!=='#'+target||!q('[data-decision]')?.innerText.includes(expected)||q('main').innerText.includes('Конфлікт · дві версії'))return 'наслідок '+action;
+            q('[data-decision] button').click();
+            await ${settled};
+            if(location.hash!=='#${id}'||!q('main').innerText.includes(note?'8 000 грн':'48 КБ')||!q('main').innerText.includes(note?'2 500 грн':'51 КБ'))return 'втрачено версію';
+          }
+          for(const list of note?['NOTE-01','NOTE-02','NOTE-59','NOTE-60','NOTE-61']:['FILE-01','FILE-17']){
+            location.hash=list;
+            await ${settled};
+            const row=[...document.querySelectorAll('main a')].find(a=>a.innerText.includes(note?'Бюджет':'print.xlsx'));
+            if(!row?.innerText.includes('Вирішено')||row.innerText.includes('Конфлікт'))return 'позначка у '+list;
+          }
+          return '';
+        }
         if(layout){
           const select=q('main select');
           if(!panel || !select || !q('main').dataset.screen.startsWith(layout+' '))return 'інший макет';

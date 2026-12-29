@@ -6,7 +6,7 @@ import palettes from "./generated/palettes.json";
 import { rowMenu, View, type Ctx } from "./render.tsx";
 import { StateView } from "./state-view.tsx";
 import { drafts } from "./fields.tsx";
-import { deniedFileView, drawnFor, scenariosFor, withoutInvite } from "./scenarios.ts";
+import { deniedFileView, drawnFor, resolutions, scenariosFor, withoutInvite } from "./scenarios.ts";
 import type { Action } from "./behaviour.ts";
 import { home, ownRoom } from "./moves.ts";
 import { START, back, push, screenOf, settle, trail } from "./history.ts";
@@ -25,7 +25,8 @@ const titleOf = (n: Node): string | undefined =>
   n.n === "Title" ? n.t : n.ch?.map(titleOf).find((t) => t !== undefined);
 /** Рядок показує вибране значення замість намальованого. */
 const chosen = (screen: string, n: Node, value?: string): Node => {
-  const pick = n.l?.k === "row" ? picked.get(`${screen}|${titleOf(n)}`) : value;
+  const resolved = n.l && resolutions[n.l.to] && picked.get(n.l.to);
+  const pick = resolved ? "Вирішено · обидві версії" : n.l?.k === "row" ? picked.get(`${screen}|${titleOf(n)}`) : value;
   return {
     ...n,
     ...(screen === "TASK-09" && n.n === "Статус: У роботі" && picked.has("TASK-09|status")
@@ -33,6 +34,7 @@ const chosen = (screen: string, n: Node, value?: string): Node => {
     ...(screen === "CON-20" && n.t === "2 картки · вибрані люди" && picked.has("CON-20|phone")
       ? { t: `Андрій · ${picked.get("CON-20|phone")}` } : {}),
     ...(pick !== undefined && n.n === "Subtitle" ? { t: pick } : {}),
+    ...(pick && n.n === "Status" && n.t === "Конфлікт · два варіанти" ? { t: "Вирішено" } : {}),
     // збережений загальний обсяг видно й у заголовках релея
     ...(/^DATA-(17|22)$/.test(screen) && picked.has("DATA-17|total") && /з 10 ГБ$/.test(n.t ?? "")
       ? { t: n.t!.replace(/з 10 ГБ$/, picked.get("DATA-17|total")!) }
@@ -433,6 +435,13 @@ function App() {
       if (ORDER.test(screen.id)) draft = undefined;
       const no = refused(done, screen.id, nodes(screen).find((n) => n.l === l)!, l.to);
       if (no) return setToast({ text: no });
+      const decision = resolutions[screen.id]?.[hit?.n.replace(/^Button /, "") ?? ""];
+      if (decision && new URLSearchParams(location.search).has("states")) {
+        picked.set(screen.id, decision);
+        const url = new URL(location.href);
+        url.searchParams.set("states", "");
+        history.replaceState(history.state, "", url);
+      }
       if (l.k === "button" && drawnFor(source, "conflict")?.target === screen.id) {
         if (screen.id === "CON-22") {
           const keep = hit?.n === "Button Лишити у VIDA";
@@ -549,7 +558,8 @@ function App() {
         )}
         <div role={sheet ? "dialog" : undefined} aria-label={sheet ? screen.name.slice(screen.id.length + 1) : undefined} className={`relative flex h-full flex-col overflow-y-auto ${sheet ? "sheet-in pointer-events-none justify-end *:pointer-events-auto" : ""}`} style={{ padding: screen.p?.map((v) => `${v}px`).join(" ") }}>
           {new URLSearchParams(location.search).has("states") && scenariosFor(source).length > 0 ? (
-            <StateView key={screen.id} screen={screen} source={source} refresh={() => setTick(t => t + 1)} ctx={ctx} />
+            <StateView key={screen.id} screen={screen} source={source} refresh={() => setTick(t => t + 1)} ctx={ctx}
+              decision={picked.get(screen.id === "NOTE-11" ? "NOTE-25" : screen.id === "FILE-01" ? "FILE-06" : screen.id)} />
           ) : screen.ch?.map((n, i) => (
             <View key={i} n={n} parent={{ ...screen, d: "column" }} ctx={ctx} />
           ))}
