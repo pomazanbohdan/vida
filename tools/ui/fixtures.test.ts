@@ -23,11 +23,12 @@ import {
   searchRows,
 } from "../../test-app/src/fixtures.ts";
 import { prune } from "../../test-app/src/state.ts";
-import { load } from "../../test-app/src/generated/index.ts";
+import index from "../../test-app/src/generated/index.json";
 
-const all = (await Promise.all(Object.values(load).map(async read =>
-  Object.values(((await read()) as { default: Record<string, Screen> }).default),
-))).flat();
+const all = (await Promise.all(index.sections.map(async section => {
+  const file = new URL(`../../test-app/src/generated/screens/s-${section}.json`, import.meta.url);
+  return Object.values(await Bun.file(file).json() as Record<string, Screen>);
+}))).flat();
 function getScreen(id: string) {
   const found = all.find((s) => s.id === id);
   if (!found) throw Error(id);

@@ -1,0 +1,120 @@
+namespace vida.tools.generate
+
+@derive(Copy)
+struct Rect { x: f64, y: f64, w: f64, h: f64 }
+struct Links { owner: Map<u64,str>, hot: Vec<str>, backdrop: str }
+
+fn number(n: std.json.DocNode, i: u64) -> f64 {
+    let .Some(v) = n.at(i) else { return 0.0 }
+    v.as_f64() ?? 0.0
+}
+
+fn bounds(node: std.json.DocNode) -> Option<Rect> {
+    if !node.is_array() || node.len() != 4 { return .None }
+    for i in 0..4 {
+        let .Some(v) = node.at(i) else { return .None }
+        if !v.is_number() { return .None }
+    }
+    .Some(Rect { x: number(node,0), y: number(node,1), w: number(node,2), h: number(node,3) })
+}
+
+fn rounded(x: f64) -> f64 { std.f64.floor(x+0.5) }
+
+fn relative(r: Rect, origin: Rect) -> Rect {
+    Rect { x: rounded(r.x-origin.x), y: rounded(r.y-origin.y), w: rounded(r.w), h: rounded(r.h) }
+}
+
+fn coords(r: Rect) -> str {
+    "[${std.f64.to_i64(r.x)},${std.f64.to_i64(r.y)},${std.f64.to_i64(r.w)},${std.f64.to_i64(r.h)}]"
+}
+
+fn zone(r: Rect, sw: f64, sh: f64) -> Rect {
+    let w = std.f64.max(r.w,44.0)
+    let h = std.f64.max(r.h,44.0)
+    let x = std.f64.max(0.0,std.f64.min(r.x-(w-r.w)/2.0,sw-w))
+    let y = std.f64.max(0.0,std.f64.min(r.y-(h-r.h)/2.0,sh-h))
+    Rect { x: x, y: y, w: std.f64.min(w,sw-x), h: std.f64.min(h,sh-y) }
+}
+
+fn collect(node: std.json.DocNode, origin: Rect, mut rects: Vec<Rect>) -> bool {
+    let .Some(raw) = node.get("bounds") else { return false }
+    let .Some(r) = bounds(raw) else { return false }
+    rects.push(relative(r,origin))
+    if node.get("children") is .Some(children) {
+        if !children.is_array() { return false }
+        let items = children.elems()
+        while items.next(children) is .Some(child) {
+            if !collect(child,origin,mut rects) { return false }
+        }
+    }
+    true
+}
+
+fn matches(a: Rect, b: Rect) -> bool {
+    std.f64.abs(a.x-b.x) <= 2.0 && std.f64.abs(a.y-b.y) <= 2.0 &&
+        std.f64.abs(a.w-b.w) <= 2.0 && std.f64.abs(a.h-b.h) <= 2.0
+}
+
+fn quote(value: str) -> str { std.json.encode(value) }
+
+fn link_data(link: std.json.DocNode) -> str {
+    let pairs = Vec.new<str>()
+    let fields = link.fields()
+    while fields.next(link) is .Some(field) {
+        let key = field.key_str()
+        if key != "r" { pairs.push("${quote(key)}:${field.value.encode()}") }
+    }
+    std.text.join(pairs,",")
+}
+
+fn attributes(link: std.json.DocNode, page: std.json.DocNode, proto: std.json.DocNode, data: str) -> str {
+    let base = ",\"l\":{$data}"
+    if link.get("t") is .Some(index) {
+        if page.get("tg") is .Some(toggles) {
+            if toggles.at(index.as_u64() ?? std.u64.MAX) is .Some(toggle) {
+                let label = quote(vida.ir.text(toggle,"l"))
+                let role = quote(vida.ir.text(toggle,"kind"))
+                let checked = if toggle.get("on") is .Some(v) { v.as_bool() ?? false } else { false }
+                return "$base,\"role\":$role,\"checked\":$checked,\"label\":$label"
+            }
+        }
+    }
+    let to = vida.ir.text(link,"to")
+    if to == "back" { return "$base,\"label\":\"Назад\"" }
+    if link.get("a") is .Some(arg) { return "$base,\"label\":${arg.encode()}" }
+    if proto.get(to) is .Some(target) { return "$base,\"label\":${quote(vida.ir.text(target,"name"))}" }
+    base
+}
+
+fn attach(rects: Vec<Rect>, page: std.json.DocNode, proto: std.json.DocNode) -> Option<Links> {
+    let .Some(width) = page.get("w") else { return .None }
+    let .Some(height) = page.get("h") else { return .None }
+    let .Some(sw) = width.as_f64() else { return .None }
+    let .Some(sh) = height.as_f64() else { return .None }
+    let .Some(links) = page.get("links") else { return .None }
+    if !links.is_array() { return .None }
+    let result = Links { owner: Map.new<u64,str>(), hot: [], backdrop: "" }
+    let zones = Vec.new<Rect>()
+    for r in rects { zones.push(zone(r,sw,sh)) }
+    let items = links.elems()
+    while items.next(links) is .Some(link) {
+        let .Some(raw) = link.get("r") else { return .None }
+        let .Some(r) = bounds(raw) else { return .None }
+        if vida.ir.text(link,"to") == "back" && r.x == 0.0 && r.y == 0.0 && r.w == 390.0 {
+            let .Some(height) = raw.at(3) else { return .None }
+            result.backdrop = ",\"backdrop\":${height.encode()}"
+            continue
+        }
+        let data = link_data(link)
+        // Reverse preorder, excluding the screen itself. Each node owns at most one link.
+        for i in 1..zones.len() {
+            let index = zones.len()-i
+            if !matches(zones[index],r) || result.owner.contains(index) { continue }
+            result.owner.insert(index,attributes(link,page,proto,data))
+            break
+        } else {
+            result.hot.push("{$data,\"r\":${raw.encode()}}")
+        }
+    }
+    .Some(move result)
+}

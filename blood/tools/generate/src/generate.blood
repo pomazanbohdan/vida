@@ -1,0 +1,71 @@
+namespace vida.tools.generate
+
+struct Output { sections: Vec<str>, files: Map<str,str>, screens: u64, attached: u64, overlays: u64, icons: u64 }
+
+fn build(raw: std.json.DocNode, proto: std.json.DocNode, mut error: str) -> Option<Output> fails { regex.Refused, std.Malformed } {
+    let .Some(screens) = raw.get("screens") else { return .None }
+    let .Some(icons) = raw.get("icons") else { return .None }
+    if !screens.is_array() || !icons.is_object() || screens.len() == 0 || !proto.is_object() { return .None }
+    let files = Map.new<str,str>()
+    let groups = Map.new<str,Vec<str>>()
+    let prefixes = Vec.new<str>()
+    let store = assets()
+    let ids = Set.new<str>()
+    let attached: u64 = 0
+    let zones: u64 = 0
+    let frames = screens.elems()
+    while frames.next(screens) is .Some(node) {
+        let id = std.text.split(vida.ir.text(node,"name")," ")[0].clone()
+        error = "Перевірте екран $id у макеті та прототипі"
+        if !vida.ir.valid_id(id) || !ids.insert(id.clone()) { return .None }
+        let .Some(page) = proto.get(id) else { return .None }
+        let .Some(box) = node.get("bounds") else { return .None }
+        let .Some(origin) = bounds(box) else { return .None }
+        let rects = Vec.new<Rect>()
+        if !collect(node,origin,mut rects) { return .None }
+        let .Some(links) = attach(rects,page,proto) else { return .None }
+        let pos: u64 = 0
+        let body = tree(node,rects,links,mut pos,mut store)
+        attached += links.owner.len()
+        zones += links.hot.len()
+        let .Some(variants) = page.get("states") else { return .None }
+        if !variants.is_array() { return .None }
+        let states = Vec.new<str>()
+        let items = variants.elems()
+        while items.next(variants) is .Some(item) {
+            let .Some(child) = item.as_str() else { return .None }
+            let title = if proto.get(child) is .Some(other) { vida.ir.text(other,"name") } else { child.clone() }
+            states.push("[${quote(child)},${quote(title)}]")
+        }
+        let title = quote(vida.ir.text(page,"name"))
+        let prefix = std.text.split(id,"-")[0].clone()
+        let entries = groups.remove(prefix) ?? Vec.new<str>()
+        if entries.is_empty() { prefixes.push(prefix.clone()) }
+        entries.push("\"$id\":{\"id\":\"$id\",$body,\"name\":$title,\"states\":[${std.text.join(states,",")}],\"hot\":[${std.text.join(links.hot,",")}]${links.backdrop}}")
+        groups.insert(move prefix,move entries)
+    }
+    if ids.len() != proto.len() { error = "Кількість екранів у макеті й прототипі різна"; return .None }
+    prefixes.sort()
+    for prefix in prefixes {
+        let .Some(entries) = groups.remove(prefix) else { return .None }
+        files.insert("screens/s-$prefix.json","{${std.text.join(entries,",")}}")
+    }
+    let svg = svg_rules()?
+    let images = Vec.new<str>()
+    for name in store.icon_order {
+        error = "Немає SVG для $name"
+        let .Some(source) = store.icons.lookup(name) else { return .None }
+        let image = normalize(vida.ir.text(icons,source),name,svg)?
+        if image.is_empty() { return .None }
+        images.push("${quote(name)}:${quote(image)}")
+    }
+    let controls = Vec.new<str>()
+    for name in store.control_order {
+        let .Some(value) = store.controls.remove(name) else { return .None }
+        controls.push("${quote(name)}:$value")
+    }
+    files.insert("controls.json","{${std.text.join(controls,",")}}")
+    files.insert("icons.json","{${std.text.join(images,",")}}")
+    error = ""
+    .Some(Output { sections: move prefixes, files: move files, screens: ids.len(), attached: attached, overlays: zones, icons: images.len() })
+}

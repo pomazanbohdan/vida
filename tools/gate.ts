@@ -243,7 +243,7 @@ async function preCommit() {
     ]);
     for (const result of checks)
       if (result.status === "rejected") throw result.reason;
-    await step("C5 згенероване", s, ["bun", "run", "ui:generate"]);
+    await step("C5 застаріле згенероване", s, ["bun", "run", "ui:generate", "--check"]);
     await step("C5/C6 verify --fast", s, ["bun", "run", "verify", "--fast"]);
     const ir = await step("C7 опис UI й переклади", s, ["bun", "run", "ui:ir"]);
     const summary = ir.split("\n").find(line => line.startsWith("Стани демо ·"));

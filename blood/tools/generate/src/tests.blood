@@ -1,0 +1,57 @@
+namespace vida.tools.generate
+
+test "hit targets expand around center, clip to the screen and allow two pixels" {
+    let r = Rect { x: 0.0, y: 60.0, w: 14.0, h: 20.0 }
+    assert coords(zone(r,38.0,80.0)) == "[0,36,38,44]"
+    assert matches(r,Rect { x: 2.0, y: 58.0, w: 14.0, h: 20.0 })
+    assert !matches(r,Rect { x: 3.0, y: 60.0, w: 14.0, h: 20.0 })
+}
+
+test "SVG keeps interior dimensions and strips only illustration backgrounds" {
+    let svg = "<?xml?><svg width=\"22\" height=\"22\"><rect fill=\"#fff\"/><path width=\"5\" stroke=\"#aA00FF\"/></svg>"
+    let rules = svg_rules()?
+    assert normalize(svg,"~draw",rules)? == "<svg width=\"100%\" height=\"100%\"><path width=\"5\" stroke=\"currentColor\"/></svg>"
+    assert normalize(svg,"symbol",rules)?.contains("<rect fill=\"currentColor\"/>")
+}
+
+test "links use the last eligible descendant once and leave overflow transparent" {
+    let page = std.json.Doc.parse("{\"w\":390,\"h\":844,\"links\":[{\"r\":[0,0,390,76],\"to\":\"back\"},{\"r\":[0,0,44,44],\"to\":\"toggle\",\"t\":0},{\"r\":[0,0,44,44],\"to\":\"back\"},{\"r\":[0,0,44,44],\"to\":\"msg\"}],\"tg\":[{\"kind\":\"checkbox\",\"on\":false,\"l\":\"Проєкти\"}]}")?
+    let r = Rect { x: 0.0, y: 0.0, w: 44.0, h: 44.0 }
+    let result = attach([r,r,r],page.root(),page.root())
+    assert result.is_some()
+    if result is .Some(links) {
+        assert links.backdrop == ",\"backdrop\":76"
+        assert links.owner.len() == 2
+        assert (links.owner.get(2) ?? "").contains("\"role\":\"checkbox\",\"checked\":false,\"label\":\"Проєкти\"")
+        assert (links.owner.get(1) ?? "").contains("Назад")
+        assert links.hot.len() == 1 && links.hot[0] == "{\"to\":\"msg\",\"r\":[0,0,44,44]}"
+    }
+}
+
+test "layout coordinates use the screen origin and JavaScript rounding for negative ties" {
+    let origin = Rect { x: -50.0, y: 600.0, w: 390.0, h: 844.0 }
+    let node = Rect { x: -51.5, y: 620.5, w: 8.49, h: 14.5 }
+    assert coords(relative(node,origin)) == "[-1,21,8,15]"
+}
+
+test "one icon name retains its first position and last SVG source" {
+    let first = std.json.Doc.parse("{\"svg\":\"16\",\"icon\":\"Icon/wifi 16\"}")?
+    let last = std.json.Doc.parse("{\"svg\":\"22\",\"icon\":\"Icon/wifi 22\"}")?
+    let store = assets()
+    let r = Rect { x: 0.0, y: 0.0, w: 22.0, h: 22.0 }
+    let _ = appearance(first.root(),r,"",mut store)
+    let _ = appearance(last.root(),r,"",mut store)
+    assert store.icon_order.len() == 1 && store.icon_order[0] == "wifi"
+    assert store.icons.lookup("wifi") == .Some("22")
+}
+
+test "incomplete or duplicate source screens cannot replace the generated data" {
+    let proto = std.json.Doc.parse("{\"AAA-01\":{\"w\":44,\"h\":44,\"name\":\"A\",\"links\":[],\"states\":[]}}")?
+    let node = "{\"name\":\"AAA-01 A\",\"bounds\":[0,0,44,44]}"
+    let duplicate = std.json.Doc.parse("{\"screens\":[$node,$node],\"icons\":{}}")?
+    let missing = std.json.Doc.parse("{\"screens\":[],\"icons\":{}}")?
+    let issue = ""
+    assert build(duplicate.root(),proto.root(),mut issue)?.is_none()
+    assert issue.contains("AAA-01")
+    assert build(missing.root(),proto.root(),mut issue)?.is_none()
+}

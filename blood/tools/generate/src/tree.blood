@@ -1,0 +1,117 @@
+namespace vida.tools.generate
+
+struct Assets { icons: Map<str,str>, icon_order: Vec<str>, controls: Map<str,str>, control_order: Vec<str> }
+
+fn assets() -> Assets {
+    Assets { icons: Map.new<str,str>(), icon_order: [], controls: Map.new<str,str>(), control_order: [] }
+}
+
+fn color(node: std.json.DocNode, key: str) -> str {
+    let .Some(paint) = node.get(key) else { return "" }
+    if paint.as_str() is .Some(name) { return "var(--$name)" }
+    let .Some(alpha) = paint.at(3) else { return "" }
+    let rgb = Vec.new<str>()
+    for i in 0..3 { rgb.push("${std.f64.to_i64(rounded(number(paint,i)*255.0))}") }
+    "rgb(${std.text.join(rgb," ")} / ${alpha.encode()})"
+}
+
+fn prop(n: std.json.DocNode, key: str, short: str) -> str {
+    let .Some(v) = n.get(key) else { return "" }
+    ",\"$short\":${v.encode()}"
+}
+
+fn paint_prop(value: str, key: str) -> str {
+    if value.is_empty() { return "" }
+    ",\"$key\":${quote(value)}"
+}
+
+fn appearance(n: std.json.DocNode, r: Rect, component: str, mut store: Assets) -> str {
+    let fill = color(n,"fill")
+    if n.get("svg") is .Some(svg) {
+        let stroke = color(n,"stroke")
+        let icon = vida.ir.text(n,"icon")
+        let name = if icon.is_empty() { "~${vida.ir.text(n,"name")}-${std.f64.to_i64(r.w)}-$stroke" } else {
+            std.text.split(std.text.strip_prefix(icon,"Icon/") ?? icon.clone()," ")[0].clone()
+        }
+        if !store.icons.contains(name) {
+            store.icon_order.push(name.clone())
+        }
+        // A later instance can supply a different viewBox for the same symbol.
+        store.icons.insert(name.clone(),svg.as_str() ?? "")
+        let tint = if stroke.is_empty() { fill.clone() } else { stroke.clone() }
+        return ",\"i\":${quote(name)}${paint_prop(tint,"c")}"
+    }
+    let out = std.text.Builder.new()
+    out.push_str(paint_prop(component,"set"))
+    out.push_str(prop(n,"horizontal","sh"))
+    out.push_str(prop(n,"vertical","sv"))
+    if vida.ir.text(n,"position") == "ABSOLUTE" { out.push_str(",\"abs\":true") }
+    if n.get("opacity") is .Some(opacity) {
+        if (opacity.as_f64() ?? 1.0) < 1.0 { out.push_str(",\"o\":${opacity.encode()}") }
+    }
+    let kind = vida.ir.text(n,"type")
+    if kind == "TEXT" {
+        out.push_str(prop(n,"characters","t"))
+        out.push_str(prop(n,"fontSize","fs"))
+        let style = vida.ir.text(n,"fontStyle")
+        let weight: u64 = if style == "Regular" { 400 } else if style == "Medium" { 500 } else if style == "SemiBold" { 600 } else if style == "Bold" { 700 } else { 0 }
+        if weight != 0 { out.push_str(",\"fw\":$weight") }
+        out.push_str(paint_prop(fill,"c"))
+        let align = vida.ir.text(n,"align")
+        if align != "LEFT" { out.push_str(paint_prop(std.text.lower(align),"ta")) }
+        return out.finish()
+    }
+    if kind == "ELLIPSE" { out.push_str(",\"round\":true") }
+    out.push_str(paint_prop(fill,"bg"))
+    let border = color(n,"stroke")
+    if !border.is_empty() {
+        let width = if n.get("weight") is .Some(w) { w.encode() } else { "null" }
+        out.push_str(",\"bd\":[${quote(border)},$width]")
+    }
+    if n.get("corners") is .Some(corners) {
+        let values = Vec.new<str>()
+        let present = false
+        for i in 0..4 {
+            if number(corners,i) != 0.0 { present = true }
+            let value = if corners.at(i) is .Some(v) { if v.is_null() { "0" } else { v.encode() } } else { "0" }
+            values.push(move value)
+        }
+        if present { out.push_str(",\"rad\":[${std.text.join(values,",")}]") }
+    }
+    let layout = vida.ir.text(n,"layout")
+    if !layout.is_empty() && layout != "NONE" {
+        let axis = if layout == "HORIZONTAL" { "row" } else { "column" }
+        out.push_str(",\"d\":\"$axis\"")
+        out.push_str(prop(n,"spacing","g"))
+        out.push_str(prop(n,"padding","p"))
+        out.push_str(prop(n,"primary","jc"))
+        out.push_str(prop(n,"counter","ai"))
+    }
+    out.finish()
+}
+
+fn tree(n: std.json.DocNode, rects: Vec<Rect>, links: Links, mut pos: u64, mut store: Assets) -> str {
+    let index = pos
+    pos += 1
+    let r = rects[index]
+    let component = vida.ir.text(n,"component")
+    let variants: Vec<str> = ["ShadSwitch/On","ShadSwitch/Off","ShadCheckbox/On","ShadCheckbox/Off","ShadRadio/On","ShadRadio/Off"]
+    let capture = !component.is_empty() && variants.contains(component) && !store.control_order.contains(component)
+    if capture { store.control_order.push(component.clone()) }
+    let out = std.text.Builder.new()
+    out.push_str("\"n\":${quote(vida.ir.text(n,"name"))},\"r\":${coords(r)}")
+    out.push_str(appearance(n,r,component,mut store))
+    if n.get("children") is .Some(children) {
+        let items = children.elems()
+        let parts = Vec.new<str>()
+        while items.next(children) is .Some(child) {
+            let body = tree(child,rects,links,mut pos,mut store)
+            parts.push("{$body}")
+        }
+        if !parts.is_empty() { out.push_str(",\"ch\":[${std.text.join(parts,",")}]") }
+    }
+    if links.owner.lookup(index) is .Some(link) { out.push_str(link) }
+    let result = out.finish()
+    if capture { store.controls.insert(component.clone(),"{$result}") }
+    move result
+}

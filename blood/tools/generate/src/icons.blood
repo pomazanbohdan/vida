@@ -1,0 +1,41 @@
+namespace vida.tools.generate
+
+struct Svg { background: regex.Matcher, color: regex.Matcher, size: regex.Matcher }
+
+fn svg_rules() -> Svg fails { regex.Refused } {
+    Svg {
+        background: regex.Matcher.compile("(?i)<rect[^>]*fill=\"#(?:fff|ffffff)\"[^>]*/>",regex.CompileOptions {})?,
+        color: regex.Matcher.compile("(?:stroke|fill)=\"#[0-9a-fA-F]{3,8}\"",regex.CompileOptions {})?,
+        size: regex.Matcher.compile("(?:width|height)=\"[0-9.]+\"",regex.CompileOptions {})?,
+    }
+}
+
+fn substitute(svg: str, pattern: regex.Matcher, value: str, header: str) -> str fails { std.Malformed } {
+    let spans = regex.find_all(pattern,svg)
+    if spans.len() == 0 { return svg.clone() }
+    let bytes = std.bytes.Bytes.new()
+    bytes.push_str(svg)
+    let out = std.text.Builder.new()
+    let offset: u64 = 0
+    for i in 0..spans.len() {
+        let span = spans.get(i)
+        out.push_str(bytes.to_str_range(offset,span.lo)?)
+        offset = span.hi
+        if value.is_empty() { continue }
+        let prop = bytes.to_str_range(span.lo,span.hi)?
+        if !header.is_empty() && !header.contains(prop) { out.push_str(prop); continue }
+        let key = std.text.split(prop,"=")[0].clone()
+        out.push_str("$key=\"$value\"")
+    }
+    out.push_str(bytes.to_str_range(offset,svg.len())?)
+    out.finish()
+}
+
+fn normalize(raw: str, name: str, rules: Svg) -> str fails { std.Malformed } {
+    let start = std.text.split_once(raw,"<svg") catch { std.NotFound { .. } => return "", }
+    let svg = "<svg${start.after}"
+    let head = std.text.split_once(svg,">") catch { std.NotFound { .. } => return "", }
+    let cleaned = if name.starts_with("~") { substitute(svg,rules.background,"","")? } else { svg.clone() }
+    let colored = substitute(cleaned,rules.color,"currentColor","")?
+    substitute(colored,rules.size,"100%",head.before)?
+}

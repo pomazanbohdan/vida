@@ -1,0 +1,103 @@
+namespace vida.tools.generate
+
+fn reject(message: str) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_err_bytes(std.bytes.of_str("$message\n"))?
+    1
+}
+
+fn extract(custom: str) -> str needs { std.sys.Process, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let local = if std.os.windows() { "../node_modules/.bin/openpencil.exe" } else { "../node_modules/.bin/openpencil" }
+    let program = if !custom.is_empty() { custom.clone() } else if std.sys.Fs.exists(local)? { local.clone() } else { "openpencil" }
+    let cmd = std.sys.command(program)
+    let adapter = std.sys.Fs.read_text("tools/generate/read.js")?
+    cmd.args = ["eval","../design/screens/vida.fig","-c",move adapter,"--json"]
+    let result = std.sys.Process.run_status(cmd)?
+    if result.status != (std.sys.Exit.Code { code: 0 }) {
+        std.sys.Stdio.write_err_bytes(std.bytes.of_str(result.stderr))?
+        return ""
+    }
+    // The CLI can append notices after the JSON document.
+    let first = std.text.split_once(result.stdout,"{") catch { std.NotFound { .. } => return "", }
+    let last = std.text.rsplit_once(first.after,"}") catch { std.NotFound { .. } => return "", }
+    "{${last.before}}"
+}
+
+fn save(path: str, content: str, check: bool) -> bool needs { std.sys.Fs } fails { std.sys.IoError } {
+    if (std.sys.Fs.read_text(path) ?? "") == content { return true }
+    if check { return false }
+    std.sys.Fs.write_atomic(path,std.bytes.of_str(content))?
+    true
+}
+
+pub fn run_cli() -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Env, std.sys.Process } fails { std.sys.IoError, std.Malformed, std.json.Bad, regex.Refused } {
+    let args = std.os.args()
+    if args.contains("--help") || args.contains("-h") {
+        std.sys.Stdio.write_out("bun run ui:generate [--check] [--refresh] [-q]\nЗібрати екрани з vida.fig і переходів прототипу через OpenPencil.\n--check  Звірити всі файли без зміни test-app/src/generated.\n--refresh  Прочитати .fig заново й оновити кеш.\n-q, --quiet  Лише помилки.\n")?
+        return 0
+    }
+    let quiet = args.contains("-q") || args.contains("--quiet")
+    let check = args.contains("--check")
+    let refresh = args.contains("--refresh")
+    let expected: u64 = 0
+    if quiet { expected += 1 }
+    if check { expected += 1 }
+    if refresh { expected += 1 }
+    if expected != args.len() { std.sys.Stdio.write_err_bytes(std.bytes.of_str("bun run ui:generate --help\n"))?; return 2 }
+    let custom = std.os.env("OPENPENCIL") ?? ""
+    let cacheable = custom.is_empty() && (std.os.env("VIDA_NOCACHE") ?? "").is_empty()
+    let hash = vida.design.extraction_key()?
+    let key = vida.design.generation_key(hash)?
+    let root = "../test-app/src/generated"
+    let cache = "../build/cache/vida-openpencil.json"
+    let stamp = "../build/cache/vida-openpencil.sha256"
+    let receipt = "../build/cache/vida-generated.sha256"
+    if cacheable && !refresh && !check && (std.sys.Fs.read_text(receipt) ?? "") == (vida.design.hash_file("$root/index.json") ?? "-") && (vida.design.current(root,key) ?? false) {
+        if !quiet { std.sys.Stdio.write_out("Без змін · test-app/src/generated\n")? }
+        return 0
+    }
+    let saved = if cacheable && !refresh { std.sys.Fs.read_text(stamp) ?? "" } else { "" }
+    let data = if saved.starts_with(hash) { std.sys.Fs.read_text(cache) ?? "" } else { "" }
+    let cached = !data.is_empty() && saved == "$hash${vida.design.digest(std.bytes.of_str(data))}"
+    if !cached { data = extract(custom)? }
+    if data.is_empty() { return reject("OpenPencil не повернув екрани")? }
+    let raw = std.json.Doc.parse(data)?
+    let proto = std.json.Doc.parse(std.sys.Fs.read_text("../design/prototypes/screens.json")?)?
+    let issue = "Некоректна відповідь OpenPencil"
+    let .Some(out) = build(raw.root(),proto.root(),mut issue)? else { return reject(issue)? }
+    if cacheable && !cached {
+        std.sys.Fs.make_dir_all("../build/cache")?
+        std.sys.Fs.write_atomic(cache,std.bytes.of_str(data))?
+        let stamp_value = "$hash${vida.design.digest(std.bytes.of_str(data))}"
+        std.sys.Fs.write_atomic(stamp,std.bytes.of_str(stamp_value))?
+    }
+    out.files.insert("palettes.json",std.sys.Fs.read_text("../design/system/palettes.json")?)
+    if !check { std.sys.Fs.make_dir_all("$root/screens")? }
+    if std.sys.Fs.exists("$root/screens")? {
+        for file in std.sys.Fs.list("$root/screens")? {
+            let name = file.name
+            if !name.ends_with(".json") || out.files.contains("screens/$name") { continue }
+            let stem = std.text.strip_prefix(name,"s-") ?? ""
+            let prefix = std.text.strip_suffix(stem,".json") ?? ""
+            if !vida.ir.valid_id("$prefix-01") { return reject("Невідомий файл розділу $name")? }
+            if check { return reject("Зайвий розділ $name")? }
+            std.sys.Fs.remove("$root/screens/$name")?
+        }
+    }
+    let hashes = Vec.new<str>()
+    for name in vida.design.file_list(out.sections) {
+        let .Some(content) = out.files.get_view(name) else { return 1 }
+        hashes.push(vida.design.digest(std.bytes.of_str(content)))
+        if !save("$root/$name",content,check)? { return reject("Застарілий файл $name")? }
+    }
+    let digest = vida.design.digest(std.bytes.of_str(std.text.join(hashes,"")))
+    let manifest = vida.design.Manifest { source: key.clone(), screens: out.screens, sections: out.sections.clone(), content: move digest }
+    let index = "${std.json.encode(manifest)}\n"
+    if !save("$root/index.json",index,check)? { return reject("Застарілий index.json")? }
+    if cacheable {
+        let _ = save(receipt,vida.design.digest(std.bytes.of_str(index)),false)?
+    }
+    if !quiet {
+        std.sys.Stdio.write_out("Екрани ${out.screens} · переходи ${out.attached} · прозорі зони ${out.overlays} · значки ${out.icons}\n")?
+    }
+    0
+}

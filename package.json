@@ -12,7 +12,7 @@
     "audit": "cd blood && blood run vida.verify.main -- audit",
     "verify": "cd blood && blood run vida.verify.main -- verify",
     "design": "bun tools/design.ts",
-    "ui:generate": "bun tools/generate.ts",
+    "ui:generate": "cd blood && blood run --slot ui-generate --frozen vida.generate.main --",
     "ui:states": "cd blood && blood run --slot ui-states --frozen vida.states.main -- preview",
     "ui:classify": "cd blood && blood run vida.states.main --",
     "ui:progress": "cd blood && blood run vida.states.main -- progress",

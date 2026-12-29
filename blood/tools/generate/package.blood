@@ -1,0 +1,1 @@
+Package { name: "vida.tools.generate", deps: [Dep { name: "vida.design" }, Dep { name: "vida.ir" }, Dep { name: "regex", source: .Blood }] }

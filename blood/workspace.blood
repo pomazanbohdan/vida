@@ -1,6 +1,7 @@
 Workspace { members: [
     "apps/web",
     "packages/cli",
+    "packages/design",
     "packages/ir",
     "packages/runtime",
     "tools/access",
@@ -8,6 +9,7 @@ Workspace { members: [
     "tools/bin/blood-index",
     "tools/bin/build",
     "tools/bin/export",
+    "tools/bin/generate",
     "tools/bin/l10n",
     "tools/bin/repo",
     "tools/bin/spec",
@@ -17,6 +19,7 @@ Workspace { members: [
     "tools/blood-index",
     "tools/build",
     "tools/export",
+    "tools/generate",
     "tools/l10n",
     "tools/repo",
     "tools/spec",
