@@ -27,12 +27,12 @@ files:
   video: {name: zal-video.mp4, size: 480 МБ}
   photo: {name: foto.zip}
 notes:
-  plan: {title: План фестивалю}
+  plan: {title: План фестивалю, body: "Мета: до 300 людей у дворі бібліотеки 14 червня"}
   checklist: {title: Купити на ярмарок}
-  invite: {title: Тексти запрошення}
+  invite: {title: Тексти запрошення, body: Запрошуємо на літній фестиваль!}
   archive: {title: Ретроспективи}
-  budget: {title: Бюджет}
-  ideas: {title: Ідеї для стендів}
+  budget: {title: Бюджет, body: "Друк, звук, вода"}
+  ideas: {title: Ідеї для стендів, body: "Карта двору, майстерня, фотозона"}
 lists:
   CHL-01:
     Row Збережене: chats.saved.title
@@ -58,3 +58,57 @@ lists:
     Card План фестивалю: notes.plan.title
     Card Купити на ярмарок: notes.checklist.title
     Card Бюджет: notes.budget.title
+  TASK-01:
+    Row Літній фестиваль: projects.festival.title
+    Row Ремонт залу: projects.hall.title
+    Row Весняна толока: projects.spring.title
+  TASK-06:
+    Row Макет запрошення: tasks.invite.title
+    Row Фінальна афіша: tasks.poster.title
+    Row Замовити сцену: tasks.stage-order.title
+    Row Волонтери: tasks.volunteers.title
+    Row Дозвіл міської ради: tasks.permit.title
+  TASK-22:
+    Row Оплатити друк: tasks.print-pay.title
+    Row Подзвонити друкарні: tasks.print-call.title
+    Row Купити стрічки: tasks.ribbons.title
+    Row Полити квіти: tasks.flowers.title
+    Row Забронювати сцену: tasks.stage-book.title
+  TASK-23:
+    Row Ідея для афіші: tasks.poster-idea.title
+    Row Запитати про звук: tasks.sound-ask.title
+  TASK-24:
+    Row Подзвонити друкарні: tasks.print-call.title
+    Row Надіслати кошторис: tasks.estimate.title
+    Row Монтаж сцени: tasks.stage-setup.title
+    Row Прибрати двір: tasks.yard.title
+  CON-01:
+    Row Ірина Гнатюк: people.iryna.name
+    Row Петро Сич: contacts.petro.name
+    Row Міська рада: contacts.council.name
+  CON-35:
+    Row Ірина Гнатюк: people.iryna.name
+    Row Петро Сич: contacts.petro.name
+    Row Міська рада: contacts.maria.name
+  CAL-05:
+    Card Планірка: events.meeting.title
+    Card Фестиваль: events.festival.title
+    Card Друкарня: events.print.title
+    Card Монтаж сцени: events.stage.title
+    Card Огляд залу: events.visit.title
+    "Card День народження: Ірина": events.birthday.title
+projects:
+  festival: {title: Літній фестиваль}
+  hall: {title: Ремонт залу}
+  spring: {title: Весняна толока}
+contacts:
+  petro: {name: Петро Сич, company: Друкарня «Лінія»}
+  council: {name: Міська рада, department: Відділ культури}
+  maria: {name: Марія Коваль}
+events:
+  meeting: {title: Планірка, time: "10:00–10:30 · щотижня"}
+  festival: {title: Фестиваль, time: "12:00–20:00 · двір бібліотеки"}
+  print: {title: Друкарня, time: "15:00–15:30"}
+  stage: {title: Монтаж сцени, time: "10:00–12:00"}
+  visit: {title: Огляд залу, time: "18:00–19:00 · вул. Садова, 12"}
+  birthday: {title: "День народження: Ірина"}

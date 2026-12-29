@@ -173,7 +173,7 @@ export function screenIr(
   known: Set<string>,
   key: (text: string, section?: string) => Message | undefined = () => undefined,
 ): IrNode {
-  const titles = lists[screen.id] ? bindList(screen.id, screen, "layout").titles : undefined;
+  const fields = lists[screen.id] ? bindList(screen.id, screen, "layout").fields : undefined;
   const visit = (n: Node, id: string, parent?: Node): IrNode => {
     const entry = n.set ? registry.fig[n.set] : registry.frames?.[n.n];
     if (n.set && !entry) throw new Error(`${screen.id}: компонент «${n.set}» не описаний у spec/ui/components.yaml`);
@@ -190,7 +190,7 @@ export function screenIr(
       ...(Object.keys(style).length ? { style } : {}),
     };
     if (n.t !== undefined) {
-      const binding = titles?.get(n);
+      const binding = fields?.get(n);
       if (binding) out.binding = binding;
       const found = key(n.t, screen.id.split("-")[0]);
       out.text = found ?? { raw: n.t };
@@ -253,6 +253,7 @@ if (import.meta.main) {
   for (const id of Object.keys(lists)) if (!known.has(id)) throw new Error(`demo.yaml: немає екрана ${id}`);
   for (const scenario of scenarios) for (const id of scenario.anchors) {
     if (!known.has(id)) throw new Error(`Сценарій ${scenario.value}: немає екрана ${id}`);
+    if (scenario.value === "empty" && !known.has(scenario.create[0])) throw new Error(`${id}: немає цілі створення ${scenario.create[0]}`);
     if (scenario.value === "no-results" && !lists[id]) throw new Error(`demo.yaml: немає списку ${id}`);
   }
   const sheets = new Set(nav.sheets);

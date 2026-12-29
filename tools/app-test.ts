@@ -3,6 +3,7 @@
 import { join, sep } from "node:path";
 import { ROOT, prototype } from "./lib.ts";
 import { buildApp, DIST } from "./app.ts";
+import { fixture, lists } from "../test-app/src/fixtures.ts";
 import { scenarios } from "../test-app/src/scenarios.ts";
 
 await buildApp();
@@ -87,8 +88,15 @@ const screensRun = Promise.all(Array.from({ length: Math.min(6, cores) }, async 
 // поведінка: фокус на «Скасувати», «Назад» за прямим посиланням, повернення після done: без цілі
 // замість пауз: екран зʼявився й сторінка стихла (100 мс без змін, не довше 2 с)
 const settled = `new Promise(done=>{let t;const end=()=>{if((!document.querySelector('main[data-screen]')||'busy' in document.documentElement.dataset||'moving' in document.documentElement.dataset)&&Date.now()-t0<5000){t=setTimeout(end,50);return}o.disconnect();removeEventListener('hashchange',poke);done()};const poke=()=>{clearTimeout(t);t=setTimeout(end,Date.now()-t0<2000?150:0)};const t0=Date.now(),o=new MutationObserver(poke);o.observe(document.documentElement,{subtree:true,childList:true,attributes:true,characterData:true});addEventListener('hashchange',poke);poke()})`;
-const stateChecks = (async () => {
-  for (const { anchors, value, label } of scenarios) for (const id of anchors) {
+const checks = scenarios.flatMap(s => s.anchors.map(id => ({ id, scenario: s })));
+const stateCount = checks.length;
+const stateChecks = Promise.all(Array.from({length:Math.min(3,cores)}, async () => {
+  for(let check=checks.shift();check;check=checks.shift()){
+    const {id,scenario}=check;
+    const {value,label}=scenario;
+    const names=Object.values(lists[id]??{}).map(path=>fixture(path));
+    const item=names.find(name=>names.filter(other=>other.toLowerCase().includes(name.toLowerCase())).length===1);
+    if ((value === "empty" || value === "offline" || value === "no-results") && !item) throw new Error(`${id}: немає однозначного запису для пошуку`);
     const w = await open(`?states=${value}#${id}`);
     try {
       await w.tab.evaluate(settled);
@@ -96,7 +104,7 @@ const stateChecks = (async () => {
         const q=s=>document.querySelector(s), panel=q('[data-state="${value}"]');
         if(!panel?.innerText.includes(${JSON.stringify(label)}) || !q('main select'))return 'немає стану';
         if('${value}'==='revoked' && q('main a'))return 'видно вміст';
-        const item=${JSON.stringify(id === "FILE-01" ? "print.xlsx" : id.startsWith("NOTE-") ? "План фестивалю" : "Андрій Бондар")};
+        const item=${JSON.stringify(item)};
         if(['empty','no-results'].includes('${value}') && q('main').innerText.includes(item))return 'видно записи';
         if('${value}'==='offline'){
           if(q('main').innerText.includes('Онлайн') || !q('main').innerText.includes(item))return 'помилка локальної копії';
@@ -109,7 +117,7 @@ const stateChecks = (async () => {
         if('${value}'==='not-sent' && !q('main').innerText.includes('Спробувати ще раз'))return 'немає повтору';
         panel.querySelector('button').click();
         await ${settled};
-        const target=${JSON.stringify(value === "empty" ? (id==="FILE-01"?"FILE-20":id==="CHL-01"?"CHL-19":"NOTE-21") : value === "revoked" ? "NAV-01" : id)};
+        const target=${JSON.stringify(scenario.value === "empty" ? scenario.create[0] : value === "revoked" ? "NAV-01" : id)};
         if(['offline','no-results'].includes('${value}') && !q('main').innerText.includes(item))return 'список не відновився';
         return q('[data-state]') || !q('main')?.dataset.screen.startsWith(target+' ') ? 'дія не спрацювала' : '';
       })()`);
@@ -118,7 +126,7 @@ const stateChecks = (async () => {
       await w.close();
     }
   }
-})();
+}));
 const probe = async (from: string, script: string) => {
   await settle(from);
   await Bun.sleep(150);
@@ -342,6 +350,6 @@ const offline = String(await view.evaluate(`document.querySelector('main[data-sc
 if (!offline.startsWith("SET-01 ")) problems.push(`офлайн: «${offline}»`);
 
 view.close();
-console.log(`екранів ${Object.keys(proto).length}, простих переходів ${links}, поведінок ${behaviours}, проблем ${problems.length}`);
+console.log(`екранів ${Object.keys(proto).length}, простих переходів ${links}, поведінок ${behaviours}, перевірок станів ${stateCount}, проблем ${problems.length}`);
 console.log(problems.slice(0, 40).join("\n"));
 process.exit(problems.length ? 1 : 0);

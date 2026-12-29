@@ -1,10 +1,15 @@
 import demo from "../../spec/ui/fixtures/demo.yaml";
+import { DATA } from "./tasks.ts";
 import type { Node } from "./types.ts";
 
 type Lists = Record<string, Record<string, string>>;
 export const lists = (demo as { lists: Lists }).lists;
 
-export function fixture(path: string, source: unknown = demo): string {
+const sourceData = {
+  ...(demo as object),
+  tasks: Object.fromEntries(DATA.tasks.map((t) => [t.id, t])),
+};
+export function fixture(path: string, source: unknown = sourceData): string {
   let value = source;
   for (const part of path.split(".")) {
     if (!value || typeof value !== "object" || !Object.hasOwn(value, part))
@@ -14,6 +19,43 @@ export function fixture(path: string, source: unknown = demo): string {
   if (typeof value !== "string" || !value.trim())
     throw new Error(`Немає назви ${path}`);
   return value;
+}
+
+function detailPath(
+  screen: string,
+  path: string,
+  field: string,
+  parent?: string,
+) {
+  if (
+    parent === "Meta" &&
+    path.startsWith("chats.") &&
+    path !== "chats.sofiia.title"
+  )
+    return path.replace(/title$/, "time");
+  if (
+    field === "Body" &&
+    path.startsWith("notes.") &&
+    path !== "notes.archive.title"
+  )
+    return path.replace(/title$/, "body");
+  if (
+    field === "Time" &&
+    path.startsWith("events.") &&
+    path !== "events.birthday.title"
+  )
+    return path.replace(/title$/, "time");
+  if (
+    field === "Коли · список" &&
+    path.startsWith("tasks.") &&
+    !(screen === "TASK-24" && path === "tasks.print-call.title")
+  )
+    return path.replace(/title$/, "meta");
+  if (field === "Subtitle" && screen === "CON-01") {
+    if (path === "contacts.petro.name") return "contacts.petro.company";
+    if (path === "contacts.council.name") return "contacts.council.department";
+  }
+  return undefined;
 }
 
 // Зберігаємо геометрію, дії й стабільні назви вузлів з макета.
@@ -27,18 +69,24 @@ export function bindList(
     throw new Error(`${screen}: відсутній список demo.yaml`);
   const seen = new Set<string>();
   const titles = new Map<Node, string>();
-  function visit(n: Node, path?: string): Node {
+  const fields = new Map<Node, string>();
+  function visit(n: Node, path?: string, parent?: string): Node {
+    if (n.task?.startsWith("new-")) return n;
     const own = Object.hasOwn(bindings, n.n) ? bindings[n.n] : undefined;
     if (own) {
       if (seen.has(n.n)) throw new Error(`${screen}: повтор вузла ${n.n}`);
       seen.add(n.n);
     }
-    if (path && n.n === "Title" && n.t !== undefined) {
-      const title = { ...n, t: fixture(path) };
-      titles.set(n, path);
-      return title;
+    if (path && n.t !== undefined) {
+      const title = n.n === "Title" || n.n === "Назва";
+      const key = title ? path : detailPath(screen, path, n.n, parent);
+      if (key) {
+        if (title) titles.set(n, path);
+        fields.set(n, key);
+        return { ...n, t: fixture(key) };
+      }
     }
-    return n.ch ? { ...n, ch: n.ch.map((c) => visit(c, own ?? path)) } : n;
+    return n.ch ? { ...n, ch: n.ch.map((c) => visit(c, own ?? path, n.n)) } : n;
   }
   const node = visit(root);
   const paths = Object.values(bindings);
@@ -48,7 +96,7 @@ export function bindList(
     new Set(titles.values()).size !== seen.size
   )
     throw new Error(`${screen}: перевірте прив’язки рядків у demo.yaml`);
-  return { node, titles };
+  return { node, titles, fields };
 }
 
 export function searchRows(
@@ -59,6 +107,13 @@ export function searchRows(
   const rows: Node[] = [];
   const term = query.trim().toLocaleLowerCase("uk");
   function visit(n: Node) {
+    if (n.task?.startsWith("new-")) {
+      const title = n.ch
+        ?.find((c) => c.n === "Text")
+        ?.ch?.find((c) => c.n === "Назва")?.t;
+      if (title?.toLocaleLowerCase("uk").includes(term)) rows.push(n);
+      return;
+    }
     const path = bindings[n.n];
     if (path) {
       if (fixture(path).toLocaleLowerCase("uk").includes(term)) rows.push(n);

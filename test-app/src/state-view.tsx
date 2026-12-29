@@ -27,16 +27,13 @@ export function StateView({ screen, ctx }: { screen: Screen; ctx: Ctx }) {
   const bindings = lists[screen.id];
   const parent = { ...screen, d: "column" as const };
   const change = (next: string) => {
+    const url = new URL(location.href);
+    url.searchParams.set("states", next);
+    history.replaceState(history.state, "", url);
     setMode(next);
     setQuery(next === "no-results" ? absent : "");
   };
   const clear = () => change("");
-  const create =
-    screen.id === "CHL-01"
-      ? ["CHL-19", "Нова розмова"]
-      : screen.id === "FILE-01"
-        ? ["FILE-20", "Створити папку"]
-        : ["NOTE-21", "Створити нотатку"];
   const panel = (
     <section
       data-state={value}
@@ -45,9 +42,15 @@ export function StateView({ screen, ctx }: { screen: Screen; ctx: Ctx }) {
       <h2 role="status" className="text-lg font-semibold">
         {scenario?.label}
       </h2>
-      {value === "empty" && (
-        <button className={action} onClick={() => ctx.go(create[0])}>
-          {create[1]}
+      {scenario?.value === "empty" && (
+        <button
+          className={action}
+          onClick={() => {
+            clear();
+            ctx.go(scenario.create[0]);
+          }}
+        >
+          {scenario.create[1]}
         </button>
       )}
       {value === "loading" && (
@@ -132,7 +135,7 @@ export function StateView({ screen, ctx }: { screen: Screen; ctx: Ctx }) {
             data-results={rows.length}
           >
             {rows.map((row) => (
-              <View key={row.n} n={row} parent={parent} ctx={ctx} />
+              <View key={row.task ?? row.n} n={row} parent={parent} ctx={ctx} />
             ))}
           </div>
         ) : (

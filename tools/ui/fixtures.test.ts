@@ -1,3 +1,5 @@
+import { empty, project } from "../../test-app/src/tasks.ts";
+import { scenariosFor } from "../../test-app/src/scenarios.ts";
 import { expect, test } from "bun:test";
 import {
   bindList,
@@ -44,4 +46,63 @@ test("пошкоджені прив’язки не проходять пере�
   expect(() => bindList("FILE-01", { ...s, ch: [s, s] }, "layout")).toThrow(
     "повтор вузла",
   );
+});
+
+test("поля списків відповідають джерелам даних та макету", () => {
+  for (const [id, binding] of Object.entries(lists)) {
+    const { fields, titles } = bindList(id, getScreen(id), "layout");
+    expect(titles.size).toBe(Object.keys(binding).length);
+    for (const [original, path] of fields)
+      expect(original.t).toBe(fixture(path));
+    const modes = scenariosFor(id).map((s) => s.value);
+    expect(modes).toContain("offline");
+    expect(modes).toContain("no-results");
+    expect(new Set(modes).size).toBe(modes.length);
+  }
+});
+
+test("підписи залежать від контексту списку", () => {
+  const paths = (id: string) => [
+    ...bindList(id, getScreen(id), "layout").fields.values(),
+  ];
+  expect(paths("CAL-05")).toContain("events.meeting.time");
+  expect(paths("CON-01")).toContain("contacts.petro.company");
+  expect(paths("CON-35")).not.toContain("contacts.petro.company");
+  expect(paths("TASK-22")).toContain("tasks.print-call.meta");
+  expect(paths("TASK-24")).not.toContain("tasks.print-call.meta");
+  expect(paths("CHL-01")).toContain("chats.andrii.time");
+  expect(paths("NOTE-02")).toContain("notes.plan.body");
+});
+
+test("пошук у різних просторах зберігає потрібну картку", () => {
+  for (const [id, term, target] of [
+    ["CON-01", "ірина", "CON-09"],
+    ["CON-35", "Ірина", "CON-38"],
+    ["CAL-05", "огляд", "CAL-35"],
+    ["TASK-01", "фестиваль", "TASK-42"],
+    ["TASK-06", "макет", "TASK-09"],
+  ] as const) {
+    const { node } = bindList(id, getScreen(id), "visible");
+    expect(searchRows(node, lists[id], term).map((r) => r.l?.to)).toEqual([
+      target,
+    ]);
+  }
+});
+
+test("пошук задач зберігає локальні назви, приховує відкладені й не дублює шаблон", () => {
+  const state = empty();
+  state.postponed.push("print-pay");
+  state.added.push({
+    id: "new-1",
+    list: "TASK-22",
+    title: "Передати лист",
+    meta: "Сьогодні",
+  });
+  const screen = project(getScreen("TASK-22"), state);
+  const { node } = bindList(screen.id, screen, "visible");
+  const find = (q: string) =>
+    searchRows(node, lists[screen.id], q).map((r) => r.task);
+  expect(find("оплатити")).toEqual([]);
+  expect(find("передати")).toEqual(["new-1"]);
+  expect(find("стрічки")).toEqual(["ribbons"]);
 });
