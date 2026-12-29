@@ -22,8 +22,22 @@ const proto = await prototype();
 const problems: string[] = [];
 const shots = process.argv.slice(2);
 
-const settle = (id: string) =>
-  view.evaluate(`new Promise(done=>{location.hash=${JSON.stringify(id)};const t0=Date.now();(function wait(){
+// вікно з власним портом має власний localStorage, тож прогони не заважають один одному
+const open = async () => {
+  const own = serve();
+  const at = `http://127.0.0.1:${own.port}/`;
+  const tab = new Bun.WebView({ width: 390, height: 872 });
+  await tab.navigate(at);
+  return { tab, at, close: async () => (tab.close(), await own.stop(true)) };
+};
+
+const settle = (id: string, tab = view) =>
+  tab.evaluate<{
+    links: string[];
+    text: number;
+    wide: boolean;
+    frame: { w: number; inside: boolean; fill: number; spill: boolean };
+  } | null>(`new Promise(done=>{location.hash=${JSON.stringify(id)};const t0=Date.now();(function wait(){
     const s=document.querySelector('main[data-screen]');
     if(s&&s.dataset.screen.startsWith(${JSON.stringify(id + " ")}))return requestAnimationFrame(()=>done({
       links:[...document.querySelectorAll('main a[href^="#"]:not([href="#"])')].map(a=>a.getAttribute('href').slice(1)),
@@ -32,22 +46,17 @@ const settle = (id: string) =>
       // ширина екрана в пікселях макета й місце, яке він займає у вікні
       frame:(f=>{const r=f.getBoundingClientRect();return{w:f.offsetWidth,inside:r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1,
         fill:Math.max(r.width/innerWidth,r.height/innerHeight),spill:f.scrollWidth>f.clientWidth+1}})(document.querySelector('main [data-frame]')??document.querySelector('main'))}));
-    if(Date.now()-t0>3000)return done(null);setTimeout(wait,10)})()})`) as Promise<{
-    links: string[];
-    text: number;
-    wide: boolean;
-    frame: { w: number; inside: boolean; fill: number; spill: boolean };
-  } | null>;
+    if(Date.now()-t0>3000)return done(null);setTimeout(wait,10)})()})`);
 
 let links = 0;
-for (const id of Object.keys(proto)) {
-  const r = await settle(id);
+const check = async (tab: Bun.WebView, at: string, id: string) => {
+  const r = await settle(id, tab);
   // замок за годинником лишається в памʼяті демо: далі — з чистого запуску
   // так само екран архіву: після нього проєкт у демо вважається архівованим
-  if (id === "SPC-77" || id === "TASK-64") await view.navigate(`${base}?fresh-${id}`);
+  if (id === "SPC-77" || id === "TASK-64") await tab.navigate(`${at}?fresh-${id}`);
   if (!r) {
     problems.push(`${id}: не відрендерився`);
-    continue;
+    return;
   }
   if (r.text < 1 && !r.links.length) problems.push(`${id}: порожній`);
   if (r.wide) problems.push(`${id}: горизонтальна прокрутка`);
@@ -66,7 +75,14 @@ for (const id of Object.keys(proto)) {
       links++;
       if (!r.links.includes(l.to)) problems.push(`${id}: немає переходу на ${l.to}`);
     }
-}
+};
+const ids = Object.keys(proto);
+const cores = navigator.hardwareConcurrency;
+const screensRun = Promise.all(Array.from({ length: Math.min(6, cores) }, async () => {
+  const w = await open();
+  for (let id = ids.shift(); id; id = ids.shift()) await check(w.tab, w.at, id);
+  await w.close();
+}));
 // поведінка: фокус на «Скасувати», «Назад» за прямим посиланням, повернення після done: без цілі
 // замість пауз: екран зʼявився й сторінка стихла (100 мс без змін, не довше 2 с)
 const settled = `new Promise(done=>{let t;const end=()=>{if((!document.querySelector('main[data-screen]')||'busy' in document.documentElement.dataset||'moving' in document.documentElement.dataset)&&Date.now()-t0<5000){t=setTimeout(end,50);return}o.disconnect();removeEventListener('hashchange',poke);done()};const poke=()=>{clearTimeout(t);t=setTimeout(end,Date.now()-t0<2000?150:0)};const t0=Date.now(),o=new MutationObserver(poke);o.observe(document.documentElement,{subtree:true,childList:true,attributes:true,characterData:true});addEventListener('hashchange',poke);poke()})`;
@@ -105,6 +121,7 @@ const actIn = async (view: Bun.WebView, base: string, screen: string, name: stri
 let behaviours = 0;
 const act = (screen: string, name: string, script: string, want: RegExp) => actIn(view, base, screen, name, script, want);
 const row = `q('main a[data-press=swipe]')`;
+const firstActs = (async () => {
 await act("CHL-01", "повний свайп праворуч", `await swipe(${row},320);return status()`, /Закріплено/);
 await act("CHL-01", "частковий свайп відкриває кнопки", `await swipe(${row},-100);return all('button').map(b=>b.textContent).join()`, /Без звуку.*Архів/);
 await act("CHL-01", "архів прибирає рядок і повертає", `const n=all('main a[data-press=swipe]').length;await swipe(${row},-320);const a=all('main a[data-press=swipe]').length;button('Скасувати').click();await wait(150);return [n-a,n-all('main a[data-press=swipe]').length].join()`, /^1,0$/);
@@ -118,19 +135,22 @@ await act("MSG-01", "надіслане збережено", `return q('main').i
 await view.evaluate(`localStorage.removeItem('vida:text')`);
 await act("NOTE-01", "утримання картки нотатки", `const el=q('main a[data-press]');pe(el,'pointerdown',100,300);await wait(700);return location.hash`, /^#NOTE-03$/);
 await act("ACT-09", "прапорець на місці", `const a=q('main a[role=checkbox]'),was=a.getAttribute('aria-checked');a.click();await wait(150);const b=q('main a[role=checkbox]');return [was!==b.getAttribute('aria-checked'),location.hash].join()`, /^true,#ACT-09$/);
+})();
 // задачі: дія переживає перезавантаження (spec/data/tasks.yaml)
+const second = await open();
+const act2 = (screen: string, name: string, script: string, want: RegExp) => actIn(second.tab, second.at, screen, name, script, want);
 const main = `q('main').innerText`;
-await view.evaluate(`localStorage.removeItem('vida:tasks')`);
-await act("TASK-22", "кружок виконує задачу", `q('main a[aria-label="Виконати"]').click();await wait(200);return ${main}+'|'+status()`, /ВИКОНАНІ · 2[\s\S]*Оплатити друк[\s\S]*\|[\s\S]*Скасувати/);
-await act("TASK-22", "виконане збережено", `return ${main}`, /ВИКОНАНІ · 2/);
-await act("TASK-23", "свайп «Відкласти»", `await swipe(${row},-320);return String(${main}.includes('Ідея для афіші'))`, /^false$/);
-await act("TASK-23", "відкладене збережено", `return String(${main}.includes('Ідея для афіші'))`, /^false$/);
-await act("TASK-23", "швидке додавання", `q('main a[href="#TASK-29"]').click();await wait(500);const i=q('main input');i.focus();await type(i,'Купити воду');all('main a').find(a=>a.textContent.trim()==='Додати').click();await wait(600);return location.hash+'|'+${main}`, /^#TASK-23\|[\s\S]*Купити воду/);
-await act("TASK-23", "створене збережено", `return ${main}`, /Купити воду/);
-await view.evaluate(`localStorage.removeItem('vida:tasks')`);
-await act("NAV-12", "відновлення з простору — без кроків першого запуску", `q('main a[href="#RCV-01"]').click();await wait(400);const steps=/КРОК/.test(q('main').innerText);q('main a[href="#RCV-07"]').click();await wait(400);all('main a,main button').find(e=>(e.getAttribute('aria-label')||e.innerText).trim()==='Не зараз').click();await wait(600);return steps+','+location.hash`, /^false,#NAV-01$/);
-await act("CHL-01", "накладена рейка не ламає розкладку", `const m=q('main'),c=[...m.querySelectorAll('a')].find(a=>a.innerText.includes('Андрій Бондар')).getBoundingClientRect();const d=m.querySelector('[data-layer="Dock"]')??[...m.querySelectorAll('a[href="#NOTE-01"]')].at(-1).parentElement,r=m.querySelector('[data-layer="Community rail"]').getBoundingClientRect(),b=d.getBoundingClientRect();return [c.left>=48,c.top>90&&c.top<600,b.left-m.getBoundingClientRect().left<48,r.bottom<=b.top+1].join()`, /^true,true,true,true$/);
-await act("MSG-01", "кнопка емодзі стоїть біля повідомлення", `const h=q('main').firstElementChild.getBoundingClientRect();return String(all('main a[href="#ACT-03"]').every(e=>e.getBoundingClientRect().top>100))+','+all('main a[href="#ACT-03"]').length`, /^true,[1-9]/);
+await second.tab.evaluate(`localStorage.removeItem('vida:tasks')`);
+await act2("TASK-22", "кружок виконує задачу", `q('main a[aria-label="Виконати"]').click();await wait(200);return ${main}+'|'+status()`, /ВИКОНАНІ · 2[\s\S]*Оплатити друк[\s\S]*\|[\s\S]*Скасувати/);
+await act2("TASK-22", "виконане збережено", `return ${main}`, /ВИКОНАНІ · 2/);
+await act2("TASK-23", "свайп «Відкласти»", `await swipe(${row},-320);return String(${main}.includes('Ідея для афіші'))`, /^false$/);
+await act2("TASK-23", "відкладене збережено", `return String(${main}.includes('Ідея для афіші'))`, /^false$/);
+await act2("TASK-23", "швидке додавання", `q('main a[href="#TASK-29"]').click();await wait(500);const i=q('main input');i.focus();await type(i,'Купити воду');all('main a').find(a=>a.textContent.trim()==='Додати').click();await wait(600);return location.hash+'|'+${main}`, /^#TASK-23\|[\s\S]*Купити воду/);
+await act2("TASK-23", "створене збережено", `return ${main}`, /Купити воду/);
+await second.tab.evaluate(`localStorage.removeItem('vida:tasks')`);
+await act2("NAV-12", "відновлення з простору — без кроків першого запуску", `q('main a[href="#RCV-01"]').click();await wait(400);const steps=/КРОК/.test(q('main').innerText);q('main a[href="#RCV-07"]').click();await wait(400);all('main a,main button').find(e=>(e.getAttribute('aria-label')||e.innerText).trim()==='Не зараз').click();await wait(600);return steps+','+location.hash`, /^false,#NAV-01$/);
+await act2("CHL-01", "накладена рейка не ламає розкладку", `const m=q('main'),c=[...m.querySelectorAll('a')].find(a=>a.innerText.includes('Андрій Бондар')).getBoundingClientRect();const d=m.querySelector('[data-layer="Dock"]')??[...m.querySelectorAll('a[href="#NOTE-01"]')].at(-1).parentElement,r=m.querySelector('[data-layer="Community rail"]').getBoundingClientRect(),b=d.getBoundingClientRect();return [c.left>=48,c.top>90&&c.top<600,b.left-m.getBoundingClientRect().left<48,r.bottom<=b.top+1].join()`, /^true,true,true,true$/);
+await act2("MSG-01", "кнопка емодзі стоїть біля повідомлення", `const h=q('main').firstElementChild.getBoundingClientRect();return String(all('main a[href="#ACT-03"]').every(e=>e.getBoundingClientRect().top>100))+','+all('main a[href="#ACT-03"]').length`, /^true,[1-9]/);
 // межі просторів натисканнями: крок — "#ID" (посилання) або підпис елемента
 // Сценарії незалежні: виконуються паралельно, кожен потік — на власному порту,
 // тобто з власним localStorage, і кожен сценарій починає з порожнього.
@@ -241,7 +261,7 @@ walk("NOTE-34", ["Ірина Гнатюк", "Відкликати доступ",
 walk("FILE-05", ["Макет запрошення", "У роботі", "Готово"], "вибір у задачі не змінює рядок файла", /^#TASK-09\|/);
 walk("DATA-17", ["Зберігання", "Обсяг загалом", "Без ліміту", "Зберегти"], "необмежений обсяг видно у зведенні", /^#DATA-17\|[\s\S]*без ліміту/);
 walk("PRF-01", ["Відкликати всі інші", "Відкликати всі"], "відкликані пристрої зникають зі списку", /^#PRF-01\|(?![\s\S]*Браузер Chrome\n)/);
-await Promise.all(Array.from({ length: Math.min(6, navigator.hardwareConcurrency) }, async () => {
+await Promise.all(Array.from({ length: Math.min(10, cores) }, async () => {
   const own = serve();
   const at = `http://127.0.0.1:${own.port}/`;
   const tab = new Bun.WebView({ width: 390, height: 872 });
@@ -254,6 +274,8 @@ await Promise.all(Array.from({ length: Math.min(6, navigator.hardwareConcurrency
   tab.close();
   await own.stop(true);
 }));
+await Promise.all([screensRun, firstActs]);
+await second.close();
 for (const id of shots) {
   // десктопні знімаються у вікні ноутбука
   const desk = proto[id]!.w > 430;
