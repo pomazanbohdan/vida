@@ -66,6 +66,35 @@ test("завантаження і помилка відповідають пра
     expect(loading).toContain(id);
 });
 
+test("демо перевіряє назву лише на формах з одним полем і однією дією", () => {
+  const forms = scenarios.filter((s) => s.resource === "name-form");
+  expect(forms.map((s) => s.value).sort()).toEqual([
+    "invalid",
+    "offline",
+    "save-error",
+  ]);
+  const flatten = (node: Node): Node[] => [
+    node,
+    ...(node.ch ?? []).flatMap(flatten),
+  ];
+  for (const id of forms[0]?.anchors ?? []) {
+    const nodes = flatten(getScreen(id));
+    expect(
+      nodes.filter((n) => n.l?.k === "field"),
+      id,
+    ).toHaveLength(1);
+    expect(
+      nodes.filter((n) => n.l?.k === "button"),
+      id,
+    ).toHaveLength(1);
+    expect(
+      nodes.some((n) => n.t?.startsWith("Назва")),
+      id,
+    ).toBe(true);
+    expect(scenariosFor(id)).toEqual(forms);
+  }
+});
+
 test("джерела назв зіставлено з єдиним вузлом, пошук зберігає дію", () => {
   for (const [id, count, term, to] of [
     ["NOTE-01", 6, "  ПЛАН ", "NOTE-11"],

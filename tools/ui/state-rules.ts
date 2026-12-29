@@ -68,6 +68,14 @@ export const patterns: Record<string, Pattern[]> = {
   CHN: [["resource", "posts", "scheduled", "chn.scheduled", "chn.create_post"]],
   CON: [
     [
+      "resource",
+      "contact",
+      "conflict",
+      "con.number_changed_here_and_phone",
+      "con.keep_in_vida",
+      "con.take_from_phone",
+    ],
+    [
       "access",
       "contacts",
       "limited",

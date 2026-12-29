@@ -98,10 +98,52 @@ const stateChecks = Promise.all(Array.from({length:Math.min(3,cores)}, async () 
     const {value,label}=scenario;
     const names=Object.values(lists[id]??{}).map(path=>fixture(path));
     const item=names.find(name=>names.filter(other=>other.toLowerCase().includes(name.toLowerCase())).length===1);
-    if ((value === "empty" || value === "offline" || value === "no-results") && !item) throw new Error(`${id}: немає однозначного запису для пошуку`);
+    if (scenario.resource !== "name-form" && (value === "empty" || value === "offline" || value === "no-results") && !item) throw new Error(`${id}: немає однозначного запису для пошуку`);
     const w = await open(`?states=${value}#${id}`);
     try {
       await w.tab.evaluate(settled);
+      if(scenario.resource==="name-form"){
+        const target=proto[id]?.links.find(l=>l.k==="button")?.to.split(">").at(-1);
+        if(!target || !proto[target])throw Error(`${id}: немає цілі форми`);
+        const result=await w.tab.evaluate<string>(`(async()=>{
+          const q=s=>document.querySelector(s), field=q('main input'), panel=q('[data-state="${value}"]');
+          const submit=[...document.querySelectorAll('main a')].find(a=>/^(Створити|Зберегти|Надіслати)/.test(a.innerText.trim()));
+          if(!field||!submit||!panel?.innerText.includes(${JSON.stringify(label)}))return 'немає форми або повідомлення';
+          const paint=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+          const type=async v=>{
+            Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(field,v);
+            field.dispatchEvent(new Event('input',{bubbles:true}));
+            await paint();
+          };
+          await type('   ');
+          submit.click();
+          await paint();
+          if(location.hash!=='#${id}'||document.activeElement!==field||field.getAttribute('aria-invalid')!=='true'||!q('#name-error'))return 'порожня назва';
+          await type('Ранкова зустріч');
+          if(q('#name-error')||field.getAttribute('aria-invalid')==='true')return 'помилка після виправлення';
+          if('${value}'==='invalid'){
+            const select=q('main select');
+            select.value='invalid';
+            select.dispatchEvent(new Event('change',{bubbles:true}));
+            await paint();
+            if(select.value || q('#name-error') || field.getAttribute('aria-invalid')==='true' || field.value!=='Ранкова зустріч')return 'позначено заповнену назву';
+          }
+          if('${value}'==='offline'){
+            submit.click();
+            await paint();
+            if(location.hash!=='#${id}' || q('main').innerText.includes('Онлайн'))return 'збереження без мережі';
+            panel.querySelector('button').click();
+            await paint();
+            if(q('[data-state]')||q('main input')?.value!=='Ранкова зустріч')return 'втрачено чернетку';
+          }
+          ('${value}'==='save-error'?panel.querySelector('button'):submit).click();
+          await ${settled};
+          return location.hash==='#${target}' && !new URL(location.href).searchParams.get('states')?'':'не виконано дію форми '+location.hash;
+        })()`);
+        if(result) problems.push(`${id} ${value}: ${result}`);
+        else stateCount++;
+        continue;
+      }
       if(value === "loading"){
         const result = await w.tab.evaluate<string>(`(async()=>{
           const q=s=>document.querySelector(s), select=q('main select');
@@ -155,6 +197,23 @@ const stateChecks = Promise.all(Array.from({length:Math.min(3,cores)}, async () 
         if(layout){
           const select=q('main select');
           if(!panel || !select || !q('main').dataset.screen.startsWith(layout+' '))return 'інший макет';
+          if('${value}'==='conflict'){
+            const task=layout==='TASK-18';
+            for(const [action,outcome] of task ? [['Прийняти поточне','Статус: Готово'],['Застосувати моє','Статус: Заблоковано']] : [['Лишити у VIDA','Андрій · +380 00 000 00 01'],['Взяти з телефона','Андрій · +380 00 000 00 02']]){
+              const button=[...document.querySelectorAll('main a')].find(a=>a.innerText.includes(action));
+              if(!button)return 'немає вибору '+action;
+              button.click();
+              await ${settled};
+              if(!q('main').dataset.screen.startsWith('${id} ')||q('[data-state]')||!q('main').innerText.includes(outcome))return 'невірний результат '+action;
+              if(action==='Прийняти поточне'||action==='Лишити у VIDA'){
+                const next=q('main select');
+                next.value='conflict';
+                next.dispatchEvent(new Event('change',{bubbles:true}));
+                await ${settled};
+              }
+            }
+            return '';
+          }
           if('${value}'==='no-access' && (q('main').innerText.includes('invite-v3.png') || !panel.innerText.includes('доступу')))return 'помилка доступу';
           if(layout==='FILE-10' || layout==='FILE-07'){
             const action=layout==='FILE-10'?'До списку':'Продовжити';

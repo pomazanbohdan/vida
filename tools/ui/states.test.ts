@@ -35,6 +35,19 @@ test("недоступний релей не ховає локальні рез�
   expect(result.review.map((r) => r.value)).toEqual(["loading", "error"]);
 });
 
+test("розбіжність номера потребує обох способів вирішення", () => {
+  const base = sample("CON-20");
+  base.states.push("CON-22");
+  const keys = ["con.number_changed_here_and_phone", "con.keep_in_vida"];
+  expect(
+    screenStates([base, sample("CON-22", ...keys)]).review.map((r) => r.value),
+  ).toEqual(["conflict"]);
+  expect(
+    screenStates([base, sample("CON-22", ...keys, "con.take_from_phone")])
+      .review,
+  ).toEqual([]);
+});
+
 test("доступ до файлу і доставка повідомлення незалежні", () => {
   const { matches } = screenStates([
     sample("MSG-29", "msg.file_no_access", "msg.delivered_of", "field.message"),

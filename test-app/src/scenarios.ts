@@ -109,7 +109,36 @@ export const requestStates = [
     action: "Спробувати ще раз",
   },
 ] as const;
+const nameForms = [
+  "CAL-09",
+  "CHL-21",
+  "CHL-22",
+  "CON-39",
+  "FILE-20",
+  "NOTE-41",
+  "NOTE-64",
+  "NOTE-66",
+  "TASK-04",
+  "TASK-74",
+  "TASK-100",
+];
 export const drawn = [
+  {
+    layer: "resource",
+    resource: "task",
+    value: "conflict",
+    anchors: ["TASK-09"],
+    target: "TASK-18",
+    label: "Конфлікт статусу",
+  },
+  {
+    layer: "resource",
+    resource: "contact",
+    value: "conflict",
+    anchors: ["CON-20"],
+    target: "CON-22",
+    label: "Розбіжність у картці",
+  },
   {
     layer: "access",
     resource: "file",
@@ -191,6 +220,27 @@ export function drawnFor(id: string, mode: string | null) {
 }
 export const scenarios = [
   ...drawn,
+  {
+    layer: "action",
+    resource: "name-form",
+    value: "invalid",
+    anchors: nameForms,
+    label: "Введіть назву",
+  },
+  {
+    layer: "action",
+    resource: "name-form",
+    value: "save-error",
+    anchors: nameForms,
+    label: "Не вдалося зберегти зміни",
+  },
+  {
+    layer: "connection",
+    resource: "name-form",
+    value: "offline",
+    anchors: nameForms,
+    label: "Офлайн · Чернетка на пристрої",
+  },
   {
     layer: "resource",
     resource: "note",

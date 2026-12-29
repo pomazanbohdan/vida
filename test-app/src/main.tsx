@@ -5,6 +5,7 @@ import { load, type Screens } from "./generated/index.ts";
 import palettes from "./generated/palettes.json";
 import { rowMenu, View, type Ctx } from "./render.tsx";
 import { StateView } from "./state-view.tsx";
+import { drafts } from "./fields.tsx";
 import { deniedFileView, drawnFor, scenariosFor, withoutInvite } from "./scenarios.ts";
 import type { Action } from "./behaviour.ts";
 import { home, ownRoom } from "./moves.ts";
@@ -27,6 +28,10 @@ const chosen = (screen: string, n: Node, value?: string): Node => {
   const pick = n.l?.k === "row" ? picked.get(`${screen}|${titleOf(n)}`) : value;
   return {
     ...n,
+    ...(screen === "TASK-09" && n.n === "Статус: У роботі" && picked.has("TASK-09|status")
+      ? { t: picked.get("TASK-09|status") } : {}),
+    ...(screen === "CON-20" && n.t === "2 картки · вибрані люди" && picked.has("CON-20|phone")
+      ? { t: `Андрій · ${picked.get("CON-20|phone")}` } : {}),
     ...(pick !== undefined && n.n === "Subtitle" ? { t: pick } : {}),
     // збережений загальний обсяг видно й у заголовках релея
     ...(/^DATA-(17|22)$/.test(screen) && picked.has("DATA-17|total") && /з 10 ГБ$/.test(n.t ?? "")
@@ -428,6 +433,23 @@ function App() {
       if (ORDER.test(screen.id)) draft = undefined;
       const no = refused(done, screen.id, nodes(screen).find((n) => n.l === l)!, l.to);
       if (no) return setToast({ text: no });
+      if (l.k === "button" && drawnFor(source, "conflict")?.target === screen.id) {
+        if (screen.id === "CON-22") {
+          const keep = hit?.n === "Button Лишити у VIDA";
+          const field = nodes(screen).filter(n => n.l?.k === "field")[keep ? 0 : 1];
+          const number = field && (drafts.get(`${screen.id}:${field.r.join()}`) ?? field.l?.v)?.trim();
+          if (!number) return setToast({ text: "Введіть номер" });
+          picked.set("CON-20|phone", number);
+          setToast({ text: keep ? "Залишено номер із VIDA" : "Взято номер із телефона" });
+        }
+        const url = new URL(location.href);
+        url.searchParams.set("states", "");
+        history.replaceState(history.state, "", url);
+        if (screen.id === "TASK-18") {
+          picked.set("TASK-09|status", hit?.n === "Button Прийняти поточне" ? "Статус: Готово" : "Статус: Заблоковано");
+        }
+        setTick(t => t + 1);
+      }
       if (screen.id === "SPC-43" && l.to.startsWith("done:Ви приєдналися")) {
         const marks = nodes(screen).filter((n) => n.checked !== undefined);
         const on = (text: string) => marks.some((n) => nodes(n).some((c) => c.t === text) && ctx.checked(n));

@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { NameValidation } from "./fields.tsx";
 import { Icon, View, type Ctx } from "./render.tsx";
-import type { Screen, Node } from "./types.ts";
+import type { Screen, Node, Link } from "./types.ts";
 import { drawnFor, scenariosFor } from "./scenarios.ts";
 import { bindList, lists, searchRows } from "./fixtures.ts";
 
@@ -35,6 +36,111 @@ function localCopy(n: Node): Node {
 const action =
   "min-h-11 rounded-full bg-(--primary) px-5 font-semibold text-(--primaryForeground)";
 const absent = "Невідомий запис";
+
+function submitLink(n: Node): Link | undefined {
+  return n.l?.k === "button" ? n.l : n.ch?.map(submitLink).find(Boolean);
+}
+
+function NameForm({
+  screen,
+  ctx,
+  mode,
+  clear,
+}: {
+  screen: Screen;
+  ctx: Ctx;
+  mode: string;
+  clear: () => void;
+}) {
+  const root = useRef<HTMLDivElement>(null);
+  const [missing, setMissing] = useState(false);
+  useLayoutEffect(() => {
+    if (
+      mode === "invalid" &&
+      root.current?.querySelector("input")?.value.trim()
+    )
+      clear();
+  }, [mode, clear]);
+  const invalid = missing || mode === "invalid";
+  const submit = submitLink(screen);
+  function save() {
+    const field = root.current?.querySelector("input");
+    if (!field?.value.trim()) {
+      setMissing(true);
+      field?.focus();
+      return;
+    }
+    if (mode === "offline" || !submit) return;
+    clear();
+    ctx.follow(submit);
+  }
+  const formCtx: Ctx = {
+    ...ctx,
+    href: (l) => (l === submit ? undefined : ctx.href(l)),
+    follow: (l) => (l === submit ? save() : ctx.follow(l)),
+  };
+  return (
+    <NameValidation.Provider value={invalid}>
+      <div
+        className="contents"
+        ref={root}
+        onInput={(e) => {
+          if (e.target instanceof HTMLInputElement && e.target.value.trim()) {
+            setMissing(false);
+            if (mode === "invalid") clear();
+          }
+        }}
+      >
+        {invalid && (
+          <p
+            id="name-error"
+            role="alert"
+            data-state="invalid"
+            className="px-4 py-2 font-semibold text-(--destructive)"
+          >
+            Введіть назву
+          </p>
+        )}
+        {(mode === "save-error" || mode === "offline") && (
+          <div
+            data-state={mode}
+            className="flex shrink-0 items-center justify-between gap-2 bg-(--muted) px-4 text-sm"
+          >
+            {mode === "offline" ? (
+              <>
+                <span role="status">Офлайн · Чернетка на пристрої</span>
+                <button
+                  className="min-h-11 font-semibold underline"
+                  onClick={clear}
+                >
+                  Відновити звʼязок
+                </button>
+              </>
+            ) : (
+              <>
+                <span role="alert">Не вдалося зберегти зміни</span>
+                <button
+                  className="min-h-11 font-semibold underline"
+                  onClick={save}
+                >
+                  Спробувати ще раз
+                </button>
+              </>
+            )}
+          </div>
+        )}
+        {screen.ch?.map((n, i) => (
+          <View
+            key={i}
+            n={mode === "offline" && n.n === "Header" ? disconnected(n) : n}
+            parent={{ ...screen, d: "column" }}
+            ctx={formCtx}
+          />
+        ))}
+      </div>
+    </NameValidation.Provider>
+  );
+}
 
 export function StateView({
   screen,
@@ -238,7 +344,9 @@ export function StateView({
           </button>
         </div>
       )}
-      {value === "revoked" || value === "loading" || value === "error" ? (
+      {options.some((s) => s.resource === "name-form") ? (
+        <NameForm screen={screen} ctx={ctx} mode={value ?? ""} clear={clear} />
+      ) : value === "revoked" || value === "loading" || value === "error" ? (
         panel
       ) : (
         <div

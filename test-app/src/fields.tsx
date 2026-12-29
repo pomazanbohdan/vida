@@ -1,4 +1,6 @@
-import { useState, type CSSProperties } from "react";
+import { createContext, useContext, useState, type CSSProperties } from "react";
+
+export const NameValidation = createContext<boolean | null>(null);
 
 /** Чернетки й надіслане переживають перезавантаження; паролі не зберігаються. */
 const KEY = "vida:text";
@@ -33,6 +35,7 @@ interface FieldProps {
 }
 
 export function Field({ id, kind, hint, style, label, mask }: FieldProps) {
+  const invalid = useContext(NameValidation);
   const [value, setValue] = useState(() => drafts.get(id) ?? (kind === "area" && !HINT.test(hint) && !hint.endsWith("…") ? hint : ""));
   const set = (v: string) => {
     if (mask !== undefined || /пароль|PIN|6 цифр|знак/i.test(`${label ?? ""} ${hint}`)) secret.add(id);
@@ -43,6 +46,9 @@ export function Field({ id, kind, hint, style, label, mask }: FieldProps) {
   const Tag = kind === "area" ? "textarea" : "input";
   return (
     <Tag
+      aria-required={invalid !== null || undefined}
+      aria-invalid={invalid ?? undefined}
+      aria-describedby={invalid ? "name-error" : undefined}
       aria-label={label || hint || "Поле вводу"}
       placeholder={mask ?? hint}
       type={mask === undefined ? undefined : "password"}
@@ -50,7 +56,7 @@ export function Field({ id, kind, hint, style, label, mask }: FieldProps) {
       style={{ ...style, padding: kind === "area" ? 12 : "0 14px", color: "var(--foreground)", resize: "none" }}
       onChange={(e) => set(e.target.value)}
       // фокус показує наявне значення, крім підказок
-      onFocus={() => kind === "field" && !drafts.has(id) && !HINT.test(hint) && set(hint)}
+      onFocus={() => invalid === null && kind === "field" && !drafts.has(id) && !HINT.test(hint) && set(hint)}
     />
   );
 }
