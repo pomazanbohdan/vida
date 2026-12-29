@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { View, type Ctx } from "./render.tsx";
+import { Icon, View, type Ctx } from "./render.tsx";
 import type { Screen, Node } from "./types.ts";
 import { drawnFor, scenariosFor } from "./scenarios.ts";
 import { bindList, lists, searchRows } from "./fixtures.ts";
@@ -65,7 +65,9 @@ export function StateView({
     if (drawnFor(source, next) || drawnFor(source, mode)) return refresh();
     if (mode === "no-access") refresh();
     setMode(next);
-    setQuery(next === "no-results" ? absent : "");
+    if (next === "no-results") setQuery(absent);
+    else if (mode === "no-results" && next !== "loading" && next !== "error")
+      setQuery("");
   };
   const clear = () => change("");
   const panel = (
@@ -73,7 +75,21 @@ export function StateView({
       data-state={value}
       className="flex flex-1 flex-col items-center justify-center gap-4 p-6 text-center"
     >
-      <h2 role="status" className="text-lg font-semibold">
+      {scenario && "icon" in scenario && (
+        <span
+          className={
+            value === "error"
+              ? "size-10 text-(--destructive)"
+              : "size-10 text-(--primary) motion-safe:animate-spin"
+          }
+        >
+          <Icon name={scenario.icon} />
+        </span>
+      )}
+      <h2
+        role={value === "error" ? "alert" : "status"}
+        className="text-lg font-semibold"
+      >
         {scenario?.label}
       </h2>
       {scenario?.value === "empty" && (
@@ -88,15 +104,15 @@ export function StateView({
         </button>
       )}
       {value === "loading" && (
-        <>
-          <progress
-            aria-label={scenario?.label}
-            className="w-32 accent-(--primary)"
-          />
-          <button className={action} onClick={clear}>
-            Скасувати
-          </button>
-        </>
+        <progress
+          aria-label={scenario?.label}
+          className="w-32 accent-(--primary)"
+        />
+      )}
+      {scenario && "action" in scenario && (
+        <button className={action} onClick={clear}>
+          {scenario.action}
+        </button>
       )}
       {value === "revoked" && (
         <button className={action} onClick={() => ctx.go("NAV-01")}>
@@ -106,7 +122,7 @@ export function StateView({
     </section>
   );
   function content(n: Node) {
-    if (value === "empty" || value === "loading") return panel;
+    if (value === "empty") return panel;
     if (value === "not-sent") {
       const last = n.ch?.findLastIndex((c) => c.set === "Message status") ?? -1;
       return (
@@ -157,8 +173,8 @@ export function StateView({
           className="mx-4 my-2 min-h-11 rounded-xl border border-(--border) px-3"
           value={query}
           onChange={(e) => {
+            if (value === "no-results") clear();
             setQuery(e.target.value);
-            if (value === "no-results") setMode("");
           }}
         />
         {!rows ? (
@@ -222,7 +238,7 @@ export function StateView({
           </button>
         </div>
       )}
-      {value === "revoked" ? (
+      {value === "revoked" || value === "loading" || value === "error" ? (
         panel
       ) : (
         <div

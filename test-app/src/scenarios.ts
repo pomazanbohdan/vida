@@ -78,6 +78,37 @@ const collections = [
 ] as const;
 
 const searchable = Object.keys(lists);
+const requests = [
+  { resource: "list", anchors: searchable },
+  { resource: "chat-search", anchors: ["CHL-07"] },
+  {
+    resource: "detail",
+    anchors: [
+      "FILE-05",
+      "NOTE-11",
+      "NOTE-26",
+      "NOTE-27",
+      "TASK-09",
+      "TASK-42",
+      "CON-09",
+      "CAL-35",
+    ],
+  },
+] as const;
+export const requestStates = [
+  {
+    value: "loading",
+    label: "Завантаження…",
+    icon: "refresh-cw",
+    action: "Скасувати",
+  },
+  {
+    value: "error",
+    label: "Не вдалося завантажити",
+    icon: "triangle-alert",
+    action: "Спробувати ще раз",
+  },
+] as const;
 export const drawn = [
   {
     layer: "access",
@@ -197,13 +228,16 @@ export const scenarios = [
     anchors: searchable,
     label: "Нічого не знайдено",
   },
-  {
-    layer: "content",
-    resource: "chat-search",
-    value: "loading",
-    anchors: ["CHL-07"],
-    label: "Завантаження…",
-  },
+  ...requests.flatMap((group) =>
+    requestStates.map(
+      (state) =>
+        ({
+          ...group,
+          ...state,
+          layer: "content",
+        }) as const,
+    ),
+  ),
   {
     layer: "resource",
     resource: "delivery",

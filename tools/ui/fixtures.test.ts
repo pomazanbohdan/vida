@@ -3,6 +3,8 @@ import {
   deniedFileView,
   drawn,
   drawnFor,
+  requestStates,
+  scenarios,
   scenariosFor,
   withoutInvite,
 } from "../../test-app/src/scenarios.ts";
@@ -23,6 +25,46 @@ function getScreen(id: string) {
   if (!found) throw Error(id);
   return found;
 }
+
+test("завантаження і помилка відповідають правилам UI та українському словнику", async () => {
+  const spec = Bun.YAML.parse(
+    await Bun.file(
+      new URL("../../spec/ui/states.yaml", import.meta.url),
+    ).text(),
+  ) as {
+    kinds: Record<string, { title: string; icon: string; action?: string }>;
+    rules: Record<string, string[]>;
+  };
+  const uk = Bun.YAML.parse(
+    await Bun.file(new URL("../../spec/l10n/uk.yaml", import.meta.url)).text(),
+  ) as Record<string, { text: string }>;
+  for (const state of requestStates) {
+    const kind = spec.kinds[state.value];
+    expect(kind.icon).toBe(state.icon);
+    expect(uk[kind.title]?.text).toBe(state.label);
+    expect(uk[kind.action ?? "button.cancel"]?.text).toBe(state.action);
+    for (const group of ["list", "search", "detail"])
+      expect(spec.rules[group]).toContain(state.value);
+  }
+  const screensFor = (mode: string) =>
+    scenarios
+      .filter((s) => s.value === mode)
+      .flatMap((s) => s.anchors)
+      .sort();
+  const loading = screensFor("loading");
+  expect(loading).toEqual(screensFor("error"));
+  expect(new Set(loading).size).toBe(loading.length);
+  for (const id of [
+    ...Object.keys(lists),
+    "CHL-07",
+    "TASK-09",
+    "NOTE-11",
+    "FILE-05",
+    "CON-09",
+    "CAL-35",
+  ])
+    expect(loading).toContain(id);
+});
 
 test("джерела назв зіставлено з єдиним вузлом, пошук зберігає дію", () => {
   for (const [id, count, term, to] of [

@@ -4,7 +4,7 @@ import { join, sep } from "node:path";
 import { ROOT, prototype } from "./lib.ts";
 import { buildApp, DIST } from "./app.ts";
 import { fixture, lists } from "../test-app/src/fixtures.ts";
-import { scenarios } from "../test-app/src/scenarios.ts";
+import { requestStates, scenarios } from "../test-app/src/scenarios.ts";
 
 await buildApp();
 const serve = () => Bun.serve({
@@ -88,8 +88,10 @@ const screensRun = Promise.all(Array.from({ length: Math.min(6, cores) }, async 
 // поведінка: фокус на «Скасувати», «Назад» за прямим посиланням, повернення після done: без цілі
 // замість пауз: екран зʼявився й сторінка стихла (100 мс без змін, не довше 2 с)
 const settled = `new Promise(done=>{let t;const end=()=>{if((!document.querySelector('main[data-screen]')||'busy' in document.documentElement.dataset||'moving' in document.documentElement.dataset)&&Date.now()-t0<5000){t=setTimeout(end,50);return}o.disconnect();removeEventListener('hashchange',poke);done()};const poke=()=>{clearTimeout(t);t=setTimeout(end,Date.now()-t0<2000?150:0)};const t0=Date.now(),o=new MutationObserver(poke);o.observe(document.documentElement,{subtree:true,childList:true,attributes:true,characterData:true});addEventListener('hashchange',poke);poke()})`;
-const checks = scenarios.flatMap(s => s.anchors.map(id => ({ id, scenario: s })));
-const stateCount = checks.length;
+const cases = scenarios.flatMap(s => s.anchors.map(id => ({ id, scenario: s })));
+// Завантаження й помилка не змінюють даних. Перевіряємо обидва в одному вікні.
+const checks = cases.filter(c => c.scenario.value !== "error");
+let stateCount = 0;
 const stateChecks = Promise.all(Array.from({length:Math.min(3,cores)}, async () => {
   for(let check=checks.shift();check;check=checks.shift()){
     const {id,scenario}=check;
@@ -100,6 +102,53 @@ const stateChecks = Promise.all(Array.from({length:Math.min(3,cores)}, async () 
     const w = await open(`?states=${value}#${id}`);
     try {
       await w.tab.evaluate(settled);
+      if(value === "loading"){
+        const result = await w.tab.evaluate<string>(`(async()=>{
+          const q=s=>document.querySelector(s), select=q('main select');
+          const paint=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+          if(!select)return 'немає перемикача';
+          let restored;
+          const states=${JSON.stringify(requestStates)};
+          const item=${JSON.stringify(item)};
+          for(const state of states){
+            if(state.value==='error'){
+              select.value=state.value;
+              select.dispatchEvent(new Event('change',{bubbles:true}));
+              await paint();
+            }
+            const panel=q('main [data-state]'), button=panel?.querySelector('button');
+            if(panel?.dataset.state!==state.value || select.value!==state.value || new URL(location.href).searchParams.get('states')!==state.value)return 'не відкрито '+state.value;
+            if(!panel.innerText.includes(state.label) || button?.textContent!==state.action || !panel.querySelector('svg'))return 'вміст '+state.value;
+            if(!panel.querySelector(state.value==='error'?'[role=alert]':'progress') || q('main a, main input'))return 'некоректні дії '+state.value;
+            button.click();
+            await paint();
+            const main=q('main');
+            if(q('[data-state]') || !main?.dataset.screen.startsWith('${id} ') || select.value || new URL(location.href).searchParams.get('states')!=='')return 'не відновлено '+state.value;
+            if(!q('main a') || (item && !main.innerText.includes(item)) || (restored && restored!==main.innerText))return 'змінені дані після '+state.value;
+            restored=main.innerText;
+          }
+          if(item){
+            const input=q('input[type=search]'), term=item.toUpperCase();
+            Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,term);
+            input.dispatchEvent(new Event('input',{bubbles:true}));
+            await paint();
+            for(const state of states){
+              select.value=state.value;
+              select.dispatchEvent(new Event('change',{bubbles:true}));
+              await paint();
+              const panel=q('main [data-state]');
+              if(panel?.dataset.state!==state.value || q('main [data-results]'))return 'пошук видно під час '+state.value;
+              panel.querySelector('button').click();
+              await paint();
+              if(q('input[type=search]')?.value!==term || !q('[data-results="1"]')?.innerText.includes(item))return 'втрачено пошук після '+state.value;
+            }
+          }
+          return '';
+        })()`);
+        if(result) problems.push(`${id} loading/error: ${result}`);
+        else stateCount += requestStates.length;
+        continue;
+      }
       const result = await w.tab.evaluate<string>(`(async()=>{
         const q=s=>document.querySelector(s), panel=q('[data-state="${value}"]');
         const layout=${JSON.stringify("target" in scenario ? scenario.target : "")};
@@ -150,6 +199,7 @@ const stateChecks = Promise.all(Array.from({length:Math.min(3,cores)}, async () 
         return q('[data-state]') || !q('main')?.dataset.screen.startsWith(target+' ') ? 'дія не спрацювала' : '';
       })()`);
       if (result) problems.push(`${id} ${value}: ${result}`);
+      else stateCount++;
     } finally {
       await w.close();
     }
@@ -345,6 +395,7 @@ await Promise.all(Array.from({ length: Math.min(10, cores) }, async () => {
   await own.stop(true);
 }));
 await Promise.all([screensRun, firstActs, stateChecks]);
+if (stateCount !== cases.length) problems.push(`Успішних перевірок станів ${stateCount} з ${cases.length}`);
 await second.close();
 for (const id of shots) {
   // десктопні знімаються у вікні ноутбука

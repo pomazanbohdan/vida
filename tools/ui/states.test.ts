@@ -32,7 +32,7 @@ test("недоступний релей не ховає локальні рез�
     "unavailable",
   ]);
   expect(result.matches[1]?.facts.map((f) => f.value)).toEqual(["no-results"]);
-  expect(result.review.map((r) => r.value)).toEqual(["loading"]);
+  expect(result.review.map((r) => r.value)).toEqual(["loading", "error"]);
 });
 
 test("доступ до файлу і доставка повідомлення незалежні", () => {
@@ -95,6 +95,8 @@ test("порожні нотатки не закривають прогалину
   expect(result.matches.map((m) => m.facts.length)).toEqual([1, 1]);
   expect(result.review.map((r) => r.value).sort()).toEqual([
     "empty",
+    "error",
+    "loading",
     "no-results",
     "offline",
   ]);
@@ -125,7 +127,7 @@ test("прогалина належить конкретному екрану, �
     screenStates([list, search])
       .review.filter((r) => r.value === "empty" || r.value === "loading")
       .map((r) => r.anchors),
-  ).toEqual([["CHL-01"], ["CHL-07"]]);
+  ).toEqual([["CHL-01"], ["CHL-01"], ["CHL-07"]]);
   const group = sample("MSG-01", "field.message", "msg.status.failed");
   expect(screenStates([group, sample("MSG-02")]).review[0]?.anchors).toEqual([
     "MSG-02",
