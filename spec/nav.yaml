@@ -1,5 +1,5 @@
 # Переходи й стани прототипу: "ID екрана": {"підпис елемента": "ціль"}; "back" = повернення.
-# Читає tools/build.ts; правити через `bun run design route <ID> '{…}'`.
+# Читає blood/tools/graph; правити через `bun run design route <ID> '{…}'`.
 global_nav: {"Чати":"CHL-01","Нотатки":"NOTE-01","Проєкти":"TASK-01","Ще":"NAV-04"}
 desktop_nav: {"Чати":"WIN-01","Нотатки":"WIN-02","Проєкти":"WIN-03","Календар":"CAL-01","Файли":"FILE-01","Контакти":"CON-01","Активність":"NAV-06","Налаштування":"SET-01"}
 global: {"arrow-left":"back","Скасувати":"back","Назад":"back","persona":"NAV-02","space":"NAV-03","chevron-down":"NAV-03","wifi":"NAV-06","wifi-off":"NAV-06","Емодзі":"ACT-03","Rail Особисте":"NAV-03","Rail Rust":"SPC-41","Rail Дизайн":"toast:Відкриється інша спільнота","Rail Додати":"NAV-05"}

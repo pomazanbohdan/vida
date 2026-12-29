@@ -49,4 +49,7 @@ more:
 source_sha:
   design/prototypes/tools/template.html: "44ad265894"
   design/prototypes/tools/dump-screens.js: "127338806d"
-  tools/build.ts: "c96cf4a817"
+  blood/tools/graph/src/graph.blood: "1277ebae7e"
+  blood/tools/graph/src/links.blood: "41c023afdc"
+  blood/tools/graph/src/nav.blood: "6e6c35c7d0"
+  blood/tools/graph/src/svg.blood: "f5bec2247b"

@@ -1,0 +1,5 @@
+namespace vida.graph
+
+pub fn main() -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Env, std.sys.Process } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
+    vida.tools.graph.run_cli()?
+}

@@ -60,7 +60,10 @@ pub fn run_cli() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio, std.sys.P
     let issues = Vec.new<str>()
     if project {
         prepare(mut issues) catch {
-            std.sys.IoError { .. } => issues.push("збірка: помилка запуску Bun"),
+            std.sys.IoError { .. } => issues.push("збірка: помилка читання файлів або запуску процесу"),
+            std.Malformed { .. } => issues.push("граф: некоректне кодування"),
+            std.json.Bad { .. } => issues.push("граф: некоректний JSON OpenPencil"),
+            yaml.Error { .. } => issues.push("граф: некоректний spec/nav.yaml"),
             regex.Refused { .. } => issues.push("збірка: помилка регулярного виразу"),
         }
         if !(current_export() ?? false) { issues.push("експорт: test-app/src/generated застарів: bun run ui:generate") }

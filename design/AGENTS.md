@@ -47,7 +47,7 @@
 | `coverage/coverage.md` | Покажчик специфікацій і вимоги → екрани. **Починати пошук звідси** |
 | `coverage/screens.md` | Усі екрани: ID, назва, сторінка, специфікації; генерує `bun run design check` |
 | `prototypes/screens.json` | Згенерований граф екранів і переходів |
-| `prototypes/tools/` | Скрипти всередині `.fig` (`dump-screens.js`, `sentinel-colors.js`, `export-svg.js`) і поведінка `template.html`; збірка — `tools/build.ts`, картинки — `bun run design export`, переходи — `spec/nav.yaml` |
+| `prototypes/tools/` | Скрипти всередині `.fig` (`dump-screens.js`, `sentinel-colors.js`, `export-svg.js`) і поведінка `template.html`; збірка — `bun run graph`, картинки — `bun run design export`, переходи — `spec/nav.yaml` |
 
 ## Правки макетів
 1. Редагувати через OpenPencil MCP. Якщо MCP не бачить репозиторій — працювати з копією в його робочій теці, зберегти й скопіювати назад у `screens/vida.fig`. Перед копіюванням перевірити, що цільовий файл не новіший. Після зміни файлу поза редактором перевідкрити його, інакше збереження з редактора затре зміни. Без редактора — скрипт Figma API: `openpencil eval screens/vida.fig --stdin --json -o <копія> < script.js`, потім скопіювати копію на місце. Перед текстом завантажити шрифти Geist; у наявний інстанс не можна додати дочірні шари — міняти компонент.

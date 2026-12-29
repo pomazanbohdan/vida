@@ -68,7 +68,7 @@ const cases: Case[] = [
     expect: "✗ C5",
     plant: async () => {
       await replace("spec/nav.yaml", /(^ {2}SPC-69: \{)"[^"]+":"[^"]+"(, )?/m, "$1");
-      await $`bun tools/design.ts check`.cwd(repo).quiet().nothrow();
+      await $`bun run graph`.cwd(repo).quiet().nothrow();
       await $`bun run ui:generate`.cwd(repo).quiet().nothrow();
     },
   },

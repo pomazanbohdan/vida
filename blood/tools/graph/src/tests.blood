@@ -1,0 +1,43 @@
+namespace vida.tools.graph
+
+test "routes preserve desktop overrides, user actions and FAB sheets" {
+    let doc = yaml.parse("sheets: []\nstates: {}\nroutes: {ONB-01: {Go: 'done:ok>ONB-02'}}\nglobal_nav: {Tab: CHL-01}\ndesktop_nav: {Tab: WIN-02}\nglobal: {Close: back}\n")?
+    let nav = navigation(doc) ?? { assert false; return }
+    let used = Set.new<str>()
+    assert destination(nav,"ONB-01","button","Go",false,mut used) == "done:ok>ONB-02"
+    assert used.contains("ONB-01\tGo")
+    assert destination(nav,"WEB-02","nav","Tab",false,mut used) == "WIN-02"
+    assert destination(nav,"ONB-01","nav","Tab",false,mut used) == "CHL-01"
+    assert destination(nav,"WIN-01","icon","Close",false,mut used) == ""
+    assert destination(nav,"ONB-01","fab","FAB task",false,mut used) == "sheet:task"
+    assert destination(nav,"ONB-01","row","Flag",true,mut used) == "toggle"
+}
+
+test "unknown action targets are rejected" {
+    let ids = Set.new<str>()
+    let _ = ids.insert("ONB-01")
+    assert valid_target("confirm:ok|ONB-01",ids)
+    assert !valid_target("undo:ok>ONB-02",ids)
+    assert !valid_target("ONB-03",ids)
+    assert valid_target("back",ids)
+}
+
+test "overlay validates size and isolates ids" {
+    let rect = std.json.Doc.parse("[0,0,10,20]")?
+    let svg = "<svg width=\"10\" height=\"20\"><path id=\"a\"/><use href=\"#a\"/></svg>"
+    let out = overlay(svg,rect.root(),2) ?? ""
+    assert out.contains("id=\"t2-a\"") && out.contains("href=\"#t2-a\"")
+    assert overlay(std.text.replace(svg,"10","12"),rect.root(),0).is_none()
+    let names = Map.new<str,str>()
+    assert clean("<svg fill=\"#010A03\"/>",names)?.is_none()
+    names.insert("#010a03","var(--card)")
+    assert (clean("<svg fill=\"#010A03\"/>",names)? ?? "") == "<svg fill=\"var(--card)\"/>"
+}
+
+test "coverage ignores longer numbers and deduplicates mentions" {
+    let ids = Set.new<str>()
+    let _ = ids.insert("ONB-01")
+    let _ = ids.insert("ONB-123")
+    let map = coverage("## `spec-vida-test`\n| ONB-01 ONB-01 ONB-1234 |",ids)?
+    assert map.get("ONB-01")?.len() == 1 && !map.contains("ONB-123")
+}

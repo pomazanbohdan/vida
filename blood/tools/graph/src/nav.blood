@@ -1,0 +1,81 @@
+namespace vida.tools.graph
+
+struct Nav {
+    targets: Map<str,str>,
+    routes: Vec<str>,
+    states: Map<str,Vec<str>>,
+    sheets: Set<str>
+}
+
+fn labels(doc: yaml.Doc, node: yaml.NodeId) -> Option<Vec<str>> {
+    if !(doc.kind(node) is .Seq) { return .None }
+    let values = Vec.new<str>()
+    let it = doc.first_child(node)
+    while it is .Some(n) {
+        values.push(doc.as_str(n) ?? return .None)
+        it = doc.next_child(node,n)
+    }
+    .Some(move values)
+}
+
+fn add_routes(doc: yaml.Doc, node: yaml.NodeId, id: str, local: bool, mut nav: Nav) -> bool {
+    if !(doc.kind(node) is .Map) { return false }
+    let it = doc.first_child(node)
+    while it is .Some(k) {
+        let v = doc.next_child(node,k) ?? return false
+        let label = doc.as_str(k) ?? return false
+        let to = doc.as_str(v) ?? return false
+        let key = "$id\t$label"
+        if nav.targets.contains(key) { return false }
+        if local { nav.routes.push(key.clone()) }
+        nav.targets.insert(move key,move to)
+        it = doc.next_child(node,v)
+    }
+    true
+}
+
+fn navigation(doc: yaml.Doc) -> Option<Nav> {
+    let root = doc.root_id() ?? return .None
+    let nav = Nav { targets: Map.new<str,str>(), routes: [], states: Map.new<str,Vec<str>>(), sheets: Set.new<str>() }
+    let sheets = labels(doc,doc.get(root,"sheets") ?? return .None) ?? return .None
+    for id in sheets { let _ = nav.sheets.insert(id.clone()) }
+    for key in ["global","global_nav","desktop_nav"] {
+        if !add_routes(doc,doc.get(root,key) ?? return .None,key,false,mut nav) { return .None }
+    }
+    for key in ["states","routes"] {
+        let map = doc.get(root,key) ?? return .None
+        if !(doc.kind(map) is .Map) { return .None }
+        let it = doc.first_child(map)
+        while it is .Some(k) {
+            let v = doc.next_child(map,k) ?? return .None
+            let id = doc.as_str(k) ?? return .None
+            if key == "states" {
+                let states = labels(doc,v) ?? return .None
+                nav.states.insert(move id,move states)
+            } else if !add_routes(doc,v,id,true,mut nav) { return .None }
+            it = doc.next_child(map,v)
+        }
+    }
+    .Some(move nav)
+}
+
+fn tail(to: str) -> str {
+    for sep in [">","|"] {
+        let pair = std.text.rsplit_once(to,sep) catch { std.NotFound { .. } => continue, }
+        if vida.ir.valid_id(pair.after) { return pair.after.clone() }
+    }
+    to.clone()
+}
+
+fn action(to: str) -> bool {
+    to.starts_with("done:") || to.starts_with("undo:") || to.starts_with("confirm:")
+}
+
+fn valid_target(to: str, ids: Set<str>) -> bool {
+    if action(to) { let id = tail(to); return id == to || ids.contains(id) }
+    if to == "back" || ids.contains(to) { return true }
+    for prefix in ["toast:","theme:","palette:","set:","mark:","unmark:","sheet:"] {
+        if to.starts_with(prefix) { return true }
+    }
+    false
+}

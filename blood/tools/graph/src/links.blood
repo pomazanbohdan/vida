@@ -1,0 +1,70 @@
+namespace vida.tools.graph
+
+struct Graph {
+    ids: Set<str>,
+    edges: Map<str,Vec<str>>,
+    used: Set<str>,
+    idle: Set<str>,
+    dead: Vec<str>,
+    count: u64
+}
+
+fn destination(nav: Nav, id: str, kind: str, label: str, toggle: bool, mut used: Set<str>) -> str {
+    let key = "$id\t$label"
+    let to = nav.targets.get(key) ?? ""
+    if !to.is_empty() { let _ = used.insert(move key) }
+    if kind == "fab" { return "sheet:${std.text.strip_prefix(label,"FAB ") ?? label}" }
+    if kind == "msg" || kind == "more" { return kind.clone() }
+    let desktop = id.starts_with("WIN") || id.starts_with("WEB-02")
+    if to.is_empty() && kind == "nav" {
+        let menu = if desktop { "desktop_nav" } else { "global_nav" }
+        to = nav.targets.get("$menu\t$label") ?? ""
+    }
+    if to.is_empty() && !(desktop && kind == "icon") { to = nav.targets.get("global\t$label") ?? "" }
+    if to.is_empty() && toggle { return "toggle" }
+    move to
+}
+
+fn links(frame: std.json.DocNode, id: str, nav: Nav, indexes: Map<str,u64>, states: Vec<str>, mut graph: Graph) -> Option<Vec<str>> {
+    let hs = frame.get("hs") ?? return .None
+    let rows = Vec.new<str>()
+    let edges = states.clone()
+    let exit = nav.sheets.contains(id)
+    if exit {
+        let top = if frame.get("top") is .Some(n) { n.as_f64() ?? 0.0 } else { 0.0 }
+        let height = if top == 0.0 { 280 } else { std.f64.to_i64(std.f64.floor(top+0.5)) }
+        rows.push("{\"r\":[0,0,390,$height],\"to\":\"back\"}")
+    }
+    for message in [true,false] {
+        let it = hs.elems()
+        while it.next(hs) is .Some(h) {
+            let k = vida.ir.text(h,"k")
+            if (k == "msg") != message { continue }
+            let label = vida.ir.text(h,"l")
+            let rect = (h.get("r") ?? return .None).encode()
+            let kind = std.json.encode(k)
+            if k == "input" || k == "field" || k == "area" || k == "md" {
+                rows.push("{\"r\":$rect,\"to\":\"\",\"k\":$kind,\"v\":${std.json.encode(label)}}")
+                exit = true
+                continue
+            }
+            let toggle = k == "row" && indexes.contains(label)
+            let to = destination(nav,id,k,label,toggle,mut graph.used)
+            if to.is_empty() {
+                if k != "icon" && k != "seg" && k != "nav" { let _ = graph.idle.insert("$id\t$k\t$label") }
+                continue
+            }
+            if to == id { continue }
+            if to != "toggle" { exit = true }
+            let target = tail(to)
+            if graph.ids.contains(target) { edges.push(move target) }
+            let a = if action(to) || to.starts_with("toast:") { ",\"a\":${std.json.encode(label)}" } else { "" }
+            let t = if toggle { ",\"t\":${indexes.get(label) ?? 0}" } else { "" }
+            rows.push("{\"r\":$rect,\"to\":${std.json.encode(to)},\"k\":$kind$a$t}")
+        }
+    }
+    graph.count += rows.len()
+    if !exit { graph.dead.push(id.clone()) }
+    graph.edges.insert(id.clone(),move edges)
+    .Some(move rows)
+}

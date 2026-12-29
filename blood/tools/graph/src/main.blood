@@ -1,0 +1,42 @@
+namespace vida.tools.graph
+
+fn list(items: Vec<str>) -> str {
+    if items.is_empty() { return "[]" }
+    "['${std.text.join(items,"', '")}']"
+}
+
+pub fn run_cli() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Process, std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
+    let args = std.os.args()
+    if args.contains("--help") || args.contains("-h") {
+        std.sys.Stdio.write_out("bun run graph [--audit] [--check] [--refresh] [--json | -q]\nЗібрати переходи з vida.fig і nav.yaml, оновити screens.json та покажчик, перевірити git diff.\n--check  Лише порівняти з файлами репозиторію.\n--refresh  Заново прочитати макет через OpenPencil.\n--audit  Показати елементи без призначеної дії.\n--json  Підсумок у JSON.\n-q, --quiet  Лише помилки.\n")?
+        return 0
+    }
+    let quiet = args.contains("-q") || args.contains("--quiet")
+    let json = args.contains("--json")
+    let audit = args.contains("--audit")
+    let check = args.contains("--check")
+    let refresh = args.contains("--refresh")
+    let n: u64 = 0
+    for flag in [quiet || json,audit,check,refresh] { if flag { n += 1 } }
+    if n != args.len() { std.sys.Stdio.write_err_bytes(std.bytes.of_str("bun run graph --help\n"))?; return 2 }
+    let issues = Vec.new<str>()
+    let result = generate(Options { refresh: refresh, audit: audit, check: check },mut issues)?
+    if !issues.is_empty() {
+        std.sys.Stdio.write_err_bytes(std.bytes.of_str("${std.text.join(issues,"\n")}\n"))?
+        return 1
+    }
+    let .Some(r) = result else { return 1 }
+    let cmd = std.sys.command("git")
+    cmd.args = ["-C","..","diff","--check"]
+    let diff = std.sys.Process.run_status(cmd)?
+    if diff.status != (std.sys.Exit.Code { code: 0 }) {
+        std.sys.Stdio.write_err_bytes(std.bytes.of_str("${diff.stdout}${diff.stderr}"))?
+        return 1
+    }
+    if json { std.sys.Stdio.write_out("${std.json.encode(r)}\n")? }
+    else if !quiet {
+        std.sys.Stdio.write_out("screens ${r.screens} links ${r.links} reachable ${r.reachable}\nunreachable ${list(r.unreachable)}\ndead ends ${list(r.dead)}\n")?
+        if audit { std.sys.Stdio.write_out("${std.text.join(r.idle,"\n")}\n")? }
+    }
+    0
+}

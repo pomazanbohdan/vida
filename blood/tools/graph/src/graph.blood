@@ -1,0 +1,74 @@
+namespace vida.tools.graph
+
+@derive(std.Json)
+struct Summary { screens: u64, links: u64, reachable: u64, unreachable: Vec<str>, dead: Vec<str>, idle: Vec<str> }
+struct Output { summary: Summary, json: str, markdown: str }
+
+fn validate(graph: Graph, nav: Nav, mut issues: Vec<str>) {
+    for key in nav.routes {
+        let to = nav.targets.get(key) ?? ""
+        if !graph.used.contains(key) || !valid_target(to,graph.ids) { issues.push("Маршрут без елемента або невідома ціль: $key → $to") }
+    }
+    for id in nav.states.keys() {
+        if !graph.ids.contains(id) { issues.push("Невідомий екран: $id") }
+        let states = nav.states.get(id) ?? Vec.new<str>()
+        for target in states {
+            if !graph.ids.contains(target) { issues.push("Невідомий стан: $id → $target") }
+        }
+    }
+}
+
+fn summary(graph: Graph, audit: bool) -> Summary {
+    let seen = Set.new<str>()
+    let todo: Vec<str> = ["ONB-01"]
+    while !todo.is_empty() {
+        let id = todo.pop() ?? break
+        if !seen.insert(id.clone()) { continue }
+        if graph.edges.lookup(id) is .Some(next) {
+            for target in next { if !seen.contains(target) { todo.push(target.clone()) } }
+        }
+    }
+    let missing = Vec.new<str>()
+    for id in graph.ids.items() { if !seen.contains(id) { missing.push(id.clone()) } }
+    missing.sort()
+    let idle = if audit { graph.idle.items() } else { Vec.new<str>() }
+    idle.sort()
+    let dead = graph.dead.clone()
+    dead.sort()
+    Summary { screens: graph.ids.len(), links: graph.count, reachable: seen.len(), unreachable: move missing, dead: move dead, idle: move idle }
+}
+
+fn build(root: std.json.DocNode, nav: Nav, source: str, audit: bool, mut issues: Vec<str>) -> Option<Output> fails { std.Malformed, regex.Refused } {
+    let screens = root.get("screens") ?? return .None
+    let images = root.get("svg") ?? return .None
+    let names = colours(root) ?? return .None
+    let graph = Graph { ids: Set.new<str>(), edges: Map.new<str,Vec<str>>(), used: Set.new<str>(), idle: Set.new<str>(), dead: [], count: 0 }
+    let frames = screens.elems()
+    while frames.next(screens) is .Some(s) {
+        let id = vida.ir.text(s,"id")
+        if !vida.ir.valid_id(id) || !graph.ids.insert(id.clone()) { issues.push("Некоректний або повторний ID: $id"); return .None }
+    }
+    if !graph.ids.contains("ONB-01") { issues.push("Немає ONB-01"); return .None }
+    let rows = Vec.new<str>()
+    let it = screens.elems()
+    while it.next(screens) is .Some(s) {
+        let id = vida.ir.text(s,"id")
+        if clean(vida.ir.text(images,id),names)?.is_none() { issues.push("$id: немає SVG або невідома змінна кольору"); return .None }
+        let indexes = Map.new<str,u64>()
+        let .Some(tg) = toggles(s.get("tg") ?? return .None,images,names,mut indexes)? else {
+            issues.push("$id: помилка SVG або розміру перемикача")
+            return .None
+        }
+        let states = nav.states.get(id) ?? Vec.new<str>()
+        let targets = links(s,id,nav,indexes,states,mut graph) ?? return .None
+        let name = std.json.encode(vida.ir.text(s,"name"))
+        let page = std.json.encode(vida.ir.text(s,"page"))
+        let w = (s.get("w") ?? return .None).as_u64() ?? return .None
+        let h = (s.get("h") ?? return .None).as_u64() ?? return .None
+        rows.push("\"$id\":{\"name\":$name,\"page\":$page,\"w\":$w,\"h\":$h,\"links\":[${std.text.join(targets,",")}],\"states\":${std.json.encode(states)},\"tg\":[${std.text.join(tg,",")}]}")
+    }
+    validate(graph,nav,mut issues)
+    if !issues.is_empty() { return .None }
+    let index = coverage(source,graph.ids)?
+    .Some(Output { summary: summary(graph,audit), json: "{\n${std.text.join(rows,",\n")}\n}\n", markdown: table(screens,index) })
+}

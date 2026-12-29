@@ -22,14 +22,16 @@ fn success(output: std.sys.Output) -> bool {
     output.status == std.sys.Exit.Code { code: 0 }
 }
 
-fn prepare(mut issues: Vec<str>) needs { std.sys.Process } fails { std.sys.IoError, regex.Refused } {
-    let commands: Vec<std.sys.Command> = [bun(["check","tools"]),bun(["lint","--type-aware","tools"]),bun(["tools/design.ts","check"])]
+fn prepare(mut issues: Vec<str>) needs { std.sys.Process, std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, regex.Refused, std.Malformed, std.json.Bad, yaml.Error } {
+    vida.tools.graph.verify(mut issues)?
+    let diff = std.sys.command("git")
+    diff.args = ["-C","..","diff","--check"]
+    let commands: Vec<std.sys.Command> = [bun(["check","tools"]),bun(["lint","--type-aware","tools"]),move diff]
     let outputs = std.sys.run_batch(commands,3)?
-    let areas = ["типи","лінт","прототип"]
-    let clean = regex.Matcher.compile("unreachable \\[\\]\\s+dead ends \\[\\]",regex.CompileOptions {})?
+    let areas = ["типи","лінт","git diff"]
     for i in 0..areas.len() {
         let r = outputs[i]
-        if !success(r) || (i == 2 && regex.find_all(clean,r.stdout).len() == 0) {
+        if !success(r) {
             issues.push("${areas[i]}: ${excerpt("${r.stdout}${r.stderr}",800)}")
         }
     }

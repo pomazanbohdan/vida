@@ -1,0 +1,43 @@
+namespace vida.tools.graph
+
+fn heading(line: str) -> str {
+    let part = std.text.split_once(line,"`spec-vida-") catch {
+        std.NotFound { .. } => return if line.contains("Підключення пристрою") { "persona-recovery" } else { "" },
+    }
+    let name = std.text.split_once(part.after,"`") catch { std.NotFound { .. } => return "", }
+    name.before.clone()
+}
+
+fn coverage(text: str, ids: Set<str>) -> Map<str,Vec<str>> fails { std.Malformed, regex.Refused } {
+    let index = Map.new<str,Vec<str>>()
+    let pattern = regex.Matcher.compile("[A-Z]{3,4}-[0-9]{2,3}",regex.CompileOptions {})?
+    let spec = ""
+    for line in std.text.split(text,"\n") {
+        if line.starts_with("## ") { spec = heading(line); continue }
+        if spec.is_empty() || !line.starts_with("|") { continue }
+        let data = std.bytes.of_str(line)
+        let spans = regex.find_all(pattern,line)
+        for i in 0..spans.len() {
+            let s = spans.get(i)
+            if s.hi < data.len() && data[s.hi] >= 48 && data[s.hi] <= 57 { continue }
+            let id = data[s.lo..s.hi].to_str()?
+            if !ids.contains(id) { continue }
+            let values = index.get(id) ?? Vec.new<str>()
+            if !values.contains(spec) { values.push(spec.clone()); index.insert(move id,move values) }
+        }
+    }
+    move index
+}
+
+fn table(screens: std.json.DocNode, index: Map<str,Vec<str>>) -> str {
+    let rows: Vec<str> = ["# Покажчик екранів","","Генерує `bun run design check`; руками не правити. Перехід у Web: `#<ID>`. Специфікації — `materials/specs/spec-vida-<назва>`.","","| ID | Назва | Сторінка `vida.fig` | Специфікації |","|---|---|---|---|"]
+    let it = screens.elems()
+    while it.next(screens) is .Some(s) {
+        let id = vida.ir.text(s,"id")
+        let name = vida.ir.text(s,"name")
+        let title = try { std.text.split_once(name," ")?.after.clone() } catch { std.NotFound { .. } => name.clone(), }
+        let specs = if index.lookup(id) is .Some(values) { std.text.join(values,", ") } else { "—" }
+        rows.push("| $id | $title | ${vida.ir.text(s,"page")} | $specs |")
+    }
+    "${std.text.join(rows,"\n")}\n"
+}

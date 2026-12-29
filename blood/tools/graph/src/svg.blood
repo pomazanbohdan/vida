@@ -1,0 +1,73 @@
+namespace vida.tools.graph
+
+fn colours(root: std.json.DocNode) -> Option<Map<str,str>> {
+    let tokens = root.get("tokens") ?? return .None
+    let names = Map.new<str,str>()
+    let it = tokens.elems()
+    while it.next(tokens) is .Some(token) {
+        let name = (token.at(0) ?? return .None).as_str() ?? return .None
+        let code = (token.at(1) ?? return .None).as_str() ?? return .None
+        names.insert(std.text.lower(code),"var(--$name)")
+    }
+    .Some(move names)
+}
+
+fn clean(svg: str, names: Map<str,str>) -> Option<str> fails { std.Malformed } {
+    let start = std.text.split_once(svg,"<svg") catch { std.NotFound { .. } => return .None, }
+    let data = std.bytes.of_str(start.after)
+    let out = std.text.Builder.new()
+    out.push_str("<svg")
+    let last: u64 = 0
+    let i: u64 = 0
+    while i+8 < data.len() {
+        if data[i] == 34 && data[i+1] == 35 && data[i+2] == 48 && data[i+3] == 49 &&
+            data[i+6] == 48 && data[i+7] == 51 && data[i+8] == 34 {
+            let code = std.text.lower(data[i+1..i+8].to_str()?)
+            let name = names.lookup(code) ?? return .None
+            out.push_str(data[last..i+1].to_str()?)
+            out.push_str(name)
+            last = i+8
+            i = last
+        }
+        i += 1
+    }
+    out.push_str(data[last..data.len()].to_str()?)
+    .Some(out.finish())
+}
+
+fn size(header: str, attr: str) -> Option<f64> {
+    let part = std.text.split_once(header," $attr=\"") catch { std.NotFound { .. } => return .None, }
+    let value = std.text.split_once(part.after,"\"") catch { std.NotFound { .. } => return .None, }
+    let doc = std.json.Doc.parse(value.before) ?? return .None
+    doc.root().as_f64()
+}
+
+fn overlay(raw: str, rect: std.json.DocNode, index: u64) -> Option<str> {
+    let header = std.text.split_once(raw,">") catch { std.NotFound { .. } => return .None, }
+    for i in 0..2 {
+        let value = size(header.before,if i == 0 { "width" } else { "height" }) ?? return .None
+        let expected = (rect.at(i+2) ?? return .None).as_f64() ?? return .None
+        if std.f64.abs(value-expected) >= 2.0 { return .None }
+    }
+    let svg = raw.clone()
+    for part in ["id=\"","url(#","href=\"#"] { svg = std.text.replace(svg,part,"${part}t$index-") }
+    .Some(move svg)
+}
+
+fn toggles(items: std.json.DocNode, images: std.json.DocNode, names: Map<str,str>, mut indexes: Map<str,u64>) -> Option<Vec<str>> fails { std.Malformed } {
+    let results = Vec.new<str>()
+    let it = items.elems()
+    while it.next(items) is .Some(g) {
+        let name = vida.ir.text(g,"l")
+        let key = "alt ${vida.ir.text(g,"alt")}"
+        let raw = clean(vida.ir.text(images,key),names)? ?? return .None
+        let rect = g.get("r") ?? return .None
+        let svg = overlay(raw,rect,results.len()) ?? return .None
+        if !indexes.contains(name) { indexes.insert(name.clone(),results.len()) }
+        let group = std.json.encode(vida.ir.text(g,"g"))
+        let kind = std.json.encode(vida.ir.text(g,"kind"))
+        let on = (g.get("on") ?? return .None).as_bool() ?? return .None
+        results.push("{\"l\":${std.json.encode(name)},\"g\":$group,\"r\":${rect.encode()},\"kind\":$kind,\"on\":$on,\"svg\":${std.json.encode(svg)}}")
+    }
+    .Some(move results)
+}

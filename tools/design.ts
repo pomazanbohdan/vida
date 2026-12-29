@@ -2,9 +2,9 @@
 import { copyFile, mkdir, rm } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
-import { $ } from "bun";
 import { FIG, ROOT, evaluate, transpile } from "./lib.ts";
-import { build, navPath, type Nav } from "./build.ts";
+const navPath = join(ROOT, "spec/nav.yaml");
+type Nav = { routes: Record<string, Record<string, string>> };
 
 const HELP = `usage: bun run design КОМАНДА …
 
@@ -14,7 +14,7 @@ const HELP = `usage: bun run design КОМАНДА …
   run СКРИПТ.js|.ts …   виконати скрипти за порядком у спільному макеті, один бекап і запис
                         --dry  нічого не записувати   --force  копія редактора відрізняється
   route ID ['{json}']   показати або доповнити маршрути екрана (значення null прибирає)
-  check [--audit]       зібрати граф (екрани, досяжність) і git diff --check
+  check [--help]        зібрати граф і звірити переходи через bun run graph
   shot ID… [-o файл]    один PNG з кількох екранів
   export [сторінки…] [--out ТЕКА]   PNG усіх екранів
 
@@ -126,10 +126,8 @@ async function route(sid: string, patch?: string) {
 }
 
 async function check(...args: string[]) {
-  if (args.some((a) => a !== "--audit")) throw new Error("check [--audit]");
-  await build(args.includes("--audit"));
-  const diff = await $`git diff --check`.cwd(ROOT).nothrow();
-  process.exitCode = diff.exitCode;
+  const graph = Bun.spawn(["bun", "run", "graph", ...args], { cwd: ROOT, stdout: "inherit", stderr: "inherit" });
+  process.exitCode = await graph.exited;
 }
 
 async function shot(...args: string[]) {

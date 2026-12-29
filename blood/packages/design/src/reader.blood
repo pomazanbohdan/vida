@@ -1,11 +1,14 @@
 namespace vida.design
 
 pub fn read_fig(path: str, custom: str) -> str needs { std.sys.Process, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    eval_fig(std.sys.Fs.read_text(path)?,custom)?
+}
+
+pub fn eval_fig(adapter: str, custom: str) -> str needs { std.sys.Process, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
     let local = if std.os.windows() { "../node_modules/.bin/openpencil.exe" } else { "../node_modules/.bin/openpencil" }
     let program = if !custom.is_empty() { custom.clone() } else if std.sys.Fs.exists(local)? { local.clone() } else { "openpencil" }
     let cmd = std.sys.command(program)
-    let adapter = std.sys.Fs.read_text(path)?
-    cmd.args = ["eval","../design/screens/vida.fig","-c",move adapter,"--json"]
+    cmd.args = ["eval","../design/screens/vida.fig","-c",adapter.clone(),"--json"]
     let result = std.sys.Process.run_status(cmd)?
     if result.status != (std.sys.Exit.Code { code: 0 }) {
         std.sys.Stdio.write_err_bytes(std.bytes.of_str(result.stderr))?
