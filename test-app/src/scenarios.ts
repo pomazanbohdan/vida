@@ -1,3 +1,24 @@
+import { lists } from "./fixtures.ts";
+import type { Node, Screen } from "./types.ts";
+
+// Той самий файл трапляється також у пошуку, медіа та історії версій.
+export function withoutInvite<T extends Node>(node: T): T {
+  return node.ch
+    ? {
+        ...node,
+        ch: node.ch
+          .filter((c) => c.n !== "Row invite-v3.png")
+          .map((c) => withoutInvite(c)),
+      }
+    : node;
+}
+
+export function deniedFileView(screen: Screen) {
+  return ["FILE-05", "FILE-11", "FILE-16", "FILE-19", "NOTE-34"].includes(
+    screen.id,
+  );
+}
+
 const collections = [
   {
     resource: "note-list",
@@ -11,8 +32,23 @@ const collections = [
   },
   {
     resource: "chat-list",
-    anchors: ["CHL-01"],
+    anchors: ["CHL-01", "CHL-02", "CHL-03", "CHL-05", "CHL-26"],
     create: ["CHL-19", "Нова розмова"],
+  },
+  {
+    resource: "channels",
+    anchors: ["CHL-04"],
+    create: ["CHL-22", "Новий канал"],
+  },
+  {
+    resource: "personal-chats",
+    anchors: ["CHL-28"],
+    create: ["CHL-29", "Нова розмова"],
+  },
+  {
+    resource: "personal-notes",
+    anchors: ["NOTE-54"],
+    create: ["NOTE-55", "Створити нотатку"],
   },
   {
     resource: "projects",
@@ -41,12 +77,103 @@ const collections = [
   },
 ] as const;
 
-// В особистих контактах макет не має переходу створення.
-const searchable = [
-  ...collections.flatMap((c) => c.anchors),
-  "CON-35",
+const searchable = Object.keys(lists);
+export const drawn = [
+  {
+    layer: "access",
+    resource: "file",
+    value: "no-access",
+    anchors: ["FILE-05"],
+    target: "FILE-10",
+    label: "Немає доступу",
+  },
+  {
+    layer: "resource",
+    resource: "file",
+    value: "interrupted",
+    anchors: ["FILE-08"],
+    target: "FILE-07",
+    label: "Передавання перервано",
+  },
+  {
+    layer: "resource",
+    resource: "file",
+    value: "no-space",
+    anchors: ["FILE-08"],
+    target: "FILE-09",
+    label: "Бракує місця",
+  },
+  {
+    layer: "access",
+    resource: "file",
+    value: "no-access",
+    anchors: ["NOTE-11"],
+    target: "NOTE-51",
+    label: "Файл без доступу",
+  },
+  {
+    layer: "access",
+    resource: "file",
+    value: "no-access",
+    anchors: ["TASK-09"],
+    target: "TASK-89",
+    label: "Файл без доступу",
+  },
+  {
+    layer: "resource",
+    resource: "project",
+    value: "pending-sync",
+    anchors: ["TASK-42"],
+    target: "TASK-79",
+    label: "Офлайн · зміни чекають",
+  },
+  {
+    layer: "resource",
+    resource: "note",
+    value: "synced",
+    anchors: ["NOTE-26"],
+    target: "NOTE-27",
+    label: "Синхронізовано",
+  },
+  {
+    layer: "connection",
+    resource: "note",
+    value: "device-only",
+    anchors: ["NOTE-26"],
+    target: "NOTE-28",
+    label: "Лише на пристрої",
+  },
+  {
+    layer: "connection",
+    resource: "note",
+    value: "peers-offline",
+    anchors: ["NOTE-26"],
+    target: "NOTE-29",
+    label: "Інші пристрої не в мережі",
+  },
 ] as const;
+
+export function drawnFor(id: string, mode: string | null) {
+  return drawn.find(
+    (s) => s.value === mode && s.anchors.some((anchor) => anchor === id),
+  );
+}
 export const scenarios = [
+  ...drawn,
+  {
+    layer: "resource",
+    resource: "note",
+    value: "sync-error",
+    anchors: ["NOTE-27"],
+    label: "Не вдалося синхронізувати",
+  },
+  {
+    layer: "resource",
+    resource: "task",
+    value: "sync-error",
+    anchors: ["TASK-09"],
+    label: "Не вдалося синхронізувати",
+  },
   ...collections.map(
     (c) =>
       ({

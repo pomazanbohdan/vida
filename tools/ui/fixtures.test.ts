@@ -1,5 +1,12 @@
 import { empty, project } from "../../test-app/src/tasks.ts";
-import { scenariosFor } from "../../test-app/src/scenarios.ts";
+import {
+  deniedFileView,
+  drawn,
+  drawnFor,
+  scenariosFor,
+  withoutInvite,
+} from "../../test-app/src/scenarios.ts";
+import type { Node } from "../../test-app/src/types.ts";
 import { expect, test } from "bun:test";
 import {
   bindList,
@@ -23,11 +30,43 @@ test("джерела назв зіставлено з єдиним вузлом,
     ["NOTE-02", 3, "бюджет", "NOTE-25"],
     ["FILE-01", 5, "PRINT.XLSX", "FILE-06"],
     ["CHL-01", 6, "бондар", "MSG-02"],
+    ["CHL-28", 4, "rust", "CHN-20"],
+    ["FILE-12", 2, "video", "FILE-08"],
+    ["TASK-95", 3, "афіша", "FILE-14"],
+    ["NOTE-54", 6, "книжки", "toast:Відкриється в особистому просторі"],
   ] as const) {
     const { node, titles } = bindList(id, getScreen(id), "layout");
     expect(titles.size).toBe(count);
     expect(searchRows(node, lists[id], term).map((n) => n.l?.to)).toEqual([to]);
     expect(searchRows(node, lists[id], "Невідомий запис")).toHaveLength(0);
+  }
+});
+
+test("варіанти доступні тільки на екранах, яким належать", () => {
+  for (const entry of drawn)
+    for (const id of entry.anchors) {
+      expect(drawnFor(id, entry.value)?.target).toBe(entry.target);
+      expect(getScreen(id).states.map(([key]) => key)).toContain(entry.target);
+      expect(drawnFor(id, null)).toBeUndefined();
+      expect(drawnFor(entry.target, entry.value)).toBeUndefined();
+    }
+  expect(drawnFor("FILE-05", "no-space")).toBeUndefined();
+  expect(drawnFor("TASK-09", "sync-error")).toBeUndefined();
+});
+
+test("закритий файл не з’являється у списках, пошуку та деталях", () => {
+  const containsFile = (n: Node): boolean =>
+    !!n.t?.includes(fixture("files.invite.name")) || !!n.ch?.some(containsFile);
+  const references = all.filter(containsFile);
+  expect(references.length).toBeGreaterThan(0);
+  for (const screen of references) {
+    const next = getScreen(
+      drawnFor(screen.id, "no-access")?.target ?? screen.id,
+    );
+    const visible = deniedFileView(next)
+      ? getScreen("FILE-10")
+      : withoutInvite(next);
+    expect(containsFile(visible), screen.id).toBe(false);
   }
 });
 

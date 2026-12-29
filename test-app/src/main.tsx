@@ -5,7 +5,7 @@ import { load, type Screens } from "./generated/index.ts";
 import palettes from "./generated/palettes.json";
 import { rowMenu, View, type Ctx } from "./render.tsx";
 import { StateView } from "./state-view.tsx";
-import { scenariosFor } from "./scenarios.ts";
+import { deniedFileView, drawnFor, scenariosFor, withoutInvite } from "./scenarios.ts";
 import type { Action } from "./behaviour.ts";
 import { home, ownRoom } from "./moves.ts";
 import { START, back, push, screenOf, settle, trail } from "./history.ts";
@@ -149,7 +149,7 @@ function usePalette() {
 
 function useScreen(tick: number) {
   const [id, setId] = useState(screenOf);
-  const [screen, setScreen] = useState<Screen | null>(null);
+  const [view, setView] = useState<{screen: Screen | null; source: string}>({screen:null, source:id});
   useEffect(() => {
     const on = () => setId(screenOf());
     addEventListener("hashchange", on);
@@ -168,10 +168,18 @@ function useScreen(tick: number) {
     void screensOf(shown.split("-")[0]!)
       .then(async (m) => {
         let next = m[shown] ?? null;
+        const mode = new URLSearchParams(location.search).get("states");
+        const layout = drawnFor(shown, mode);
+        if (next && !outside(done, next) && !locked(done, next)) {
+          if (layout) next = m[layout.target] ?? next;
+          if (mode === "no-access") next = deniedFileView(next)
+            ? (await screensOf("FILE"))["FILE-10"] ?? null
+            : withoutInvite(next);
+        }
         if (next && outside(done, next)) next = (await screensOf("CHL"))["CHL-01"] ?? null;
         if (next && locked(done, next)) next = (await screensOf("SPC"))["SPC-77"] ?? null;
         if (live) {
-          setScreen(next);
+          setView({ screen: next, source: layout && next?.id === layout.target ? shown : next?.id ?? shown });
           delete document.documentElement.dataset.busy;
         }
       })
@@ -179,7 +187,7 @@ function useScreen(tick: number) {
       .catch(() => location.reload());
     return () => void (live = false);
   }, [id, tick]);
-  return screen;
+  return view;
 }
 
 type Ask =
@@ -203,7 +211,8 @@ function useFit(w: number, h: number) {
 function App() {
   const theme = usePalette();
   const [tick, setTick] = useState(0);
-  const loaded = inContext(showTasks(useScreen(tick)), trail().includes(START));
+  const { screen: raw, source } = useScreen(tick);
+  const loaded = inContext(showTasks(raw), trail().includes(START));
   const screen = loaded && (cited(loaded.id, ordered(loaded.id, chosen(loaded.id, prune(done, loaded))) ) as Screen);
   const fit = useFit(screen?.r[2] ?? 1, screen?.r[3] ?? 1);
   useEffect(() => {
@@ -248,6 +257,21 @@ function App() {
     (to: string): void => {
       const [kind, value = ""] = to.split(/:(.*)/s);
       const from = screenOf();
+      if (to === "done:Завантаження триває" && (from === "FILE-07" || from === "FILE-08")) {
+        const url = new URL(location.href);
+        if (url.searchParams.get("states") === "interrupted") {
+          url.searchParams.set("states", "");
+          history.replaceState(history.state, "", url);
+          if (from === "FILE-08") {
+            setTick(t => t + 1);
+            return setToast({ text: value });
+          }
+        }
+        if (from === "FILE-07" && !trail().length) {
+          settle("FILE-08");
+          return setToast({ text: value });
+        }
+      }
       // учасник із пошуку потрапляє в спільноту, колишній — у перегляд
       if (from === "SPC-51" && to === "SPC-42" && !done.left) return go("SPC-41");
       // файл із особистої розмови чи обговорення: права й доступ ті самі, що в команді
@@ -502,8 +526,8 @@ function App() {
           <button type="button" aria-label="Закрити" className="absolute inset-0 bg-black/60" onClick={() => back()} />
         )}
         <div role={sheet ? "dialog" : undefined} aria-label={sheet ? screen.name.slice(screen.id.length + 1) : undefined} className={`relative flex h-full flex-col overflow-y-auto ${sheet ? "sheet-in pointer-events-none justify-end *:pointer-events-auto" : ""}`} style={{ padding: screen.p?.map((v) => `${v}px`).join(" ") }}>
-          {new URLSearchParams(location.search).has("states") && scenariosFor(screen.id).length > 0 ? (
-            <StateView key={screen.id} screen={screen} ctx={ctx} />
+          {new URLSearchParams(location.search).has("states") && scenariosFor(source).length > 0 ? (
+            <StateView key={screen.id} screen={screen} source={source} refresh={() => setTick(t => t + 1)} ctx={ctx} />
           ) : screen.ch?.map((n, i) => (
             <View key={i} n={n} parent={{ ...screen, d: "column" }} ctx={ctx} />
           ))}

@@ -36,7 +36,8 @@ function detailPath(
   if (
     field === "Body" &&
     path.startsWith("notes.") &&
-    path !== "notes.archive.title"
+    path !== "notes.archive.title" &&
+    path !== "notes.recipes.title"
   )
     return path.replace(/title$/, "body");
   if (

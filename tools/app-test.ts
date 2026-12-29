@@ -102,6 +102,34 @@ const stateChecks = Promise.all(Array.from({length:Math.min(3,cores)}, async () 
       await w.tab.evaluate(settled);
       const result = await w.tab.evaluate<string>(`(async()=>{
         const q=s=>document.querySelector(s), panel=q('[data-state="${value}"]');
+        const layout=${JSON.stringify("target" in scenario ? scenario.target : "")};
+        if(layout){
+          const select=q('main select');
+          if(!panel || !select || !q('main').dataset.screen.startsWith(layout+' '))return 'інший макет';
+          if('${value}'==='no-access' && (q('main').innerText.includes('invite-v3.png') || !panel.innerText.includes('доступу')))return 'помилка доступу';
+          if(layout==='FILE-10' || layout==='FILE-07'){
+            const action=layout==='FILE-10'?'До списку':'Продовжити';
+            const button=[...panel.querySelectorAll('a')].find(a=>a.innerText.includes(action));
+            if(!button)return 'немає дії '+action;
+            button.click();
+            await ${settled};
+            if(layout==='FILE-07')return q('main').dataset.screen.startsWith('FILE-08 ') && !q('[data-state]') ? '' : 'передавання не відновилось';
+            if(!q('main').dataset.screen.startsWith('FILE-01 ') || q('main').innerText.includes('invite-v3.png') || !q('main').innerText.includes('plan-yard.pdf'))return 'список після відмови';
+            const input=q('input[type=search]');
+            Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,'invite');
+            input.dispatchEvent(new Event('input',{bubbles:true}));
+            await ${settled};
+            return q('[data-results]') || q('main').innerText.includes('invite-v3.png') ? 'закритий файл знайдено' : '';
+          }
+          select.value='';
+          select.dispatchEvent(new Event('change',{bubbles:true}));
+          await ${settled};
+          return q('[data-state]') || !q('main').dataset.screen.startsWith('${id} ') ? 'макет не відновився' : '';
+        }
+        if('${value}'==='sync-error'){
+          const text=q('main').innerText;
+          if(/Синхронізовано|Копія є на пристрої/.test(text) || !text.includes('На пристрої') || !text.includes('${id}'==='NOTE-27'?'Запрошуємо':'Макет A5'))return 'помилка локальних даних';
+        }
         if(!panel?.innerText.includes(${JSON.stringify(label)}) || !q('main select'))return 'немає стану';
         if('${value}'==='revoked' && q('main a'))return 'видно вміст';
         const item=${JSON.stringify(item)};
@@ -165,6 +193,7 @@ const row = `q('main a[data-press=swipe]')`;
 const firstActs = (async () => {
 await act("CHL-01", "повний свайп праворуч", `await swipe(${row},320);return status()`, /Закріплено/);
 await act("CHL-01", "частковий свайп відкриває кнопки", `await swipe(${row},-100);return all('button').map(b=>b.textContent).join()`, /Без звуку.*Архів/);
+await act("FILE-07", "пряме посилання відновлює передачу", `all('main a').find(a=>a.innerText.includes('Продовжити')).click();await settled();return location.hash`, /^#FILE-08$/);
 await act("CHL-01", "архів прибирає рядок і повертає", `const n=all('main a[data-press=swipe]').length;await swipe(${row},-320);const a=all('main a[data-press=swipe]').length;button('Скасувати').click();await wait(150);return [n-a,n-all('main a[data-press=swipe]').length].join()`, /^1,0$/);
 await act("CHL-01", "права кнопка відкриває меню", `${row}.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true}));await wait(150);return dialog()`, /Закріпити[\s\S]*Відкрити/);
 await act("CHL-01", "меню відкривається вдруге, архів прибирає рядок", `const open=async()=>{const el=${row};pe(el,'pointerdown',9,9);el.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true}));await wait(150)};await open();button('Скасувати').click();await wait(200);const n=all('main a[data-press=swipe]').length;await open();button('Архів').click();await wait(200);return String(n-all('main a[data-press=swipe]').length)`, /^1$/);

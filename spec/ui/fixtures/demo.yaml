@@ -11,6 +11,8 @@ spaces:
   team: {name: Команда «Маяк», members: [olena, andrii, marko, sofiia]}
   community: {name: Rust UA, members: [olena]}
 chats:
+  fair: {title: Ярмарок 2025}
+  rust: {title: Оголошення Rust UA, time: "09:00"}
   saved: {title: Збережене, kind: saved, pinned: true, last: Подзвонити друкарні}
   design: {title: Дизайн, kind: group, space: team, time: "12:06", unread: 3}
   design-chat: {title: Дизайн · чат, kind: group, space: team, time: "12:04", unread: 1}
@@ -21,12 +23,28 @@ relays:
   own: {host: relay.vida.example, state: works}
   foreign: {host: relay.example.net, state: works}
 files:
+  poster: {name: Афіша-чернетка.pdf}
+  site: {name: План майданчика.png}
+  permit: {name: Дозвіл.pdf}
   print: {name: print.xlsx, size: 48 КБ}
   yard: {name: plan-yard.pdf, size: "1,2 МБ"}
   invite: {name: invite-v3.png, size: "2,4 МБ"}
   video: {name: zal-video.mp4, size: 480 МБ}
   photo: {name: foto.zip}
 notes:
+  volunteers: {title: Список волонтерів}
+  retroJune: {title: Ретро 7 червня}
+  retroMay: {title: Ретро 31 травня}
+  improve: {title: Що покращити}
+  fair: {title: Ярмарок 2025, body: Підсумки й контакти}
+  estimate: {title: Старий кошторис, body: Версія за травень}
+  poster: {title: Чернетка афіші}
+  shopping: {title: Список покупок, body: "Молоко, кава, корм для кота"}
+  home: {title: Ремонт вдома}
+  books: {title: Книжки на літо, body: Три назви з подкасту}
+  recipes: {title: Рецепти}
+  trip: {title: Подорож, body: "Квитки, житло, страхування"}
+  gifts: {title: Ідеї подарунків, body: "Мамі — плед, Андрію — настільна гра"}
   plan: {title: План фестивалю, body: "Мета: до 300 людей у дворі бібліотеки 14 червня"}
   checklist: {title: Купити на ярмарок}
   invite: {title: Тексти запрошення, body: Запрошуємо на літній фестиваль!}
@@ -34,6 +52,99 @@ notes:
   budget: {title: Бюджет, body: "Друк, звук, вода"}
   ideas: {title: Ідеї для стендів, body: "Карта двору, майстерня, фотозона"}
 lists:
+  CHL-02:
+    Row Збережене: chats.saved.title
+    Row Андрій Бондар: chats.andrii.title
+    Row Софія Мельник: chats.sofiia.title
+  CHL-03:
+    Row Дизайн: chats.design.title
+    Row Оргкомітет: chats.design-chat.title
+  CHL-04:
+    Row Оголошення «Маяк»: chats.news.title
+  CHL-05:
+    Row Дизайн: chats.design.title
+    Row Оргкомітет: chats.design-chat.title
+  CHL-17:
+    Row Софія Мельник: chats.sofiia.title
+    Row Ярмарок 2025: chats.fair.title
+  CHL-26:
+    Row Збережене: chats.saved.title
+    Row Дизайн: chats.design.title
+    Row Оргкомітет: chats.design-chat.title
+    Row Андрій Бондар: chats.andrii.title
+    Row Оголошення «Маяк»: chats.news.title
+    Row Софія Мельник: chats.sofiia.title
+  CHL-28:
+    Row Збережене: chats.saved.title
+    Row Андрій Бондар: chats.andrii.title
+    Row Оголошення Rust UA: chats.rust.title
+    Row Софія Мельник: chats.sofiia.title
+  FILE-12:
+    Row invite-v3.png: files.invite.name
+    Row zal-video.mp4: files.video.name
+  FILE-17:
+    Row plan-yard.pdf: files.yard.name
+    Row print.xlsx: files.print.name
+  FILE-18:
+    Row foto.zip: files.photo.name
+  NOTE-06:
+    Card Ретро 7 червня: notes.retroJune.title
+    Card Ідеї для стендів: notes.ideas.title
+    Card Ретро 31 травня: notes.retroMay.title
+    Card Що покращити: notes.improve.title
+  NOTE-08:
+    Card Ярмарок 2025: notes.fair.title
+    Card Старий кошторис: notes.estimate.title
+  NOTE-09:
+    Row Чернетка афіші: notes.poster.title
+  NOTE-45:
+    Row Тексти запрошення: notes.invite.title
+    Row Купити на ярмарок: notes.checklist.title
+  NOTE-54:
+    Card План фестивалю: notes.shopping.title
+    Card Купити на ярмарок: notes.home.title
+    Card Тексти запрошення: notes.books.title
+    Card Ретроспективи: notes.recipes.title
+    Card Бюджет: notes.trip.title
+    Card Ідеї для стендів: notes.gifts.title
+  NOTE-59:
+    Card План фестивалю: notes.plan.title
+    Card Ідеї для стендів: notes.ideas.title
+    Card Бюджет: notes.budget.title
+  NOTE-60:
+    Card План фестивалю: notes.plan.title
+    Card Тексти запрошення: notes.invite.title
+    Card Бюджет: notes.budget.title
+  NOTE-61:
+    Card План фестивалю: notes.plan.title
+    Card Бюджет: notes.budget.title
+    Card Тексти запрошення: notes.invite.title
+    Card Купити на ярмарок: notes.checklist.title
+  NOTE-62:
+    Card Купити на ярмарок: notes.checklist.title
+    Card Ідеї для стендів: notes.ideas.title
+  TASK-47:
+    Row Тексти запрошення: notes.invite.title
+    Row Бюджет: notes.budget.title
+    Row Список волонтерів: notes.volunteers.title
+  TASK-48:
+    Row Афіша-чернетка.pdf: files.poster.name
+    Row План майданчика.png: files.site.name
+    Row Дозвіл.pdf: files.permit.name
+  TASK-76:
+    Row Літній фестиваль: projects.festival.title
+    Row Весняна толока: projects.spring.title
+  TASK-83:
+    Row Літній фестиваль: projects.festival.title
+    Row Ремонт залу: projects.hall.title
+  TASK-94:
+    Row Тексти запрошення: notes.invite.title
+    Row Бюджет: notes.budget.title
+    Row Список волонтерів: notes.volunteers.title
+  TASK-95:
+    Row Афіша-чернетка.pdf: files.poster.name
+    Row План майданчика.png: files.site.name
+    Row Дозвіл.pdf: files.permit.name
   CHL-01:
     Row Збережене: chats.saved.title
     Row Дизайн: chats.design.title

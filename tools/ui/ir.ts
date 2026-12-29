@@ -253,6 +253,8 @@ if (import.meta.main) {
   for (const id of Object.keys(lists)) if (!known.has(id)) throw new Error(`demo.yaml: немає екрана ${id}`);
   for (const scenario of scenarios) for (const id of scenario.anchors) {
     if (!known.has(id)) throw new Error(`Сценарій ${scenario.value}: немає екрана ${id}`);
+    if ("target" in scenario && !all.find(s => s.id === id)?.states.some(([key]) => key === scenario.target))
+      throw new Error(`${id}: немає варіанта ${scenario.target}`);
     if (scenario.value === "empty" && !known.has(scenario.create[0])) throw new Error(`${id}: немає цілі створення ${scenario.create[0]}`);
     if (scenario.value === "no-results" && !lists[id]) throw new Error(`demo.yaml: немає списку ${id}`);
   }

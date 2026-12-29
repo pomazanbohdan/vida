@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { View, type Ctx } from "./render.tsx";
 import type { Screen, Node } from "./types.ts";
-import { scenariosFor } from "./scenarios.ts";
+import { drawnFor, scenariosFor } from "./scenarios.ts";
 import { bindList, lists, searchRows } from "./fixtures.ts";
 
 function disconnected(n: Node): Node {
@@ -10,12 +10,44 @@ function disconnected(n: Node): Node {
   return n.ch ? { ...n, ch: n.ch.map(disconnected) } : n;
 }
 
+function localCopy(n: Node): Node {
+  if (n.t === "Синхронізовано") return { ...n, t: "На пристрої" };
+  return n.ch
+    ? {
+        ...n,
+        ch: n.ch
+          .filter(
+            (c) =>
+              !(
+                c.n === "Notice" &&
+                c.ch?.some((item) => item.t?.startsWith("Копія є на пристрої"))
+              ),
+          )
+          .map((c) =>
+            n.n === "Button Стан" && c.i === "check"
+              ? { ...c, i: "clock" }
+              : localCopy(c),
+          ),
+      }
+    : n;
+}
+
 const action =
   "min-h-11 rounded-full bg-(--primary) px-5 font-semibold text-(--primaryForeground)";
 const absent = "Невідомий запис";
 
-export function StateView({ screen, ctx }: { screen: Screen; ctx: Ctx }) {
-  const options = scenariosFor(screen.id);
+export function StateView({
+  screen,
+  ctx,
+  source,
+  refresh,
+}: {
+  screen: Screen;
+  ctx: Ctx;
+  source: string;
+  refresh: () => void;
+}) {
+  const options = scenariosFor(source);
   const [mode, setMode] = useState(
     () => new URLSearchParams(location.search).get("states") ?? "",
   );
@@ -30,6 +62,8 @@ export function StateView({ screen, ctx }: { screen: Screen; ctx: Ctx }) {
     const url = new URL(location.href);
     url.searchParams.set("states", next);
     history.replaceState(history.state, "", url);
+    if (drawnFor(source, next) || drawnFor(source, mode)) return refresh();
+    if (mode === "no-access") refresh();
     setMode(next);
     setQuery(next === "no-results" ? absent : "");
   };
@@ -177,24 +211,45 @@ export function StateView({ screen, ctx }: { screen: Screen; ctx: Ctx }) {
           ))}
         </select>
       </label>
-      {value === "revoked"
-        ? panel
-        : screen.ch?.map((n, i) =>
-            n.n === "Content" ? (
-              <div key={i} className="flex min-h-0 flex-1 flex-col">
-                {content(n)}
-              </div>
-            ) : (
-              <View
-                key={i}
-                n={
-                  value === "offline" && n.n === "Header" ? disconnected(n) : n
-                }
-                parent={parent}
-                ctx={ctx}
-              />
-            ),
+      {value === "sync-error" && (
+        <div
+          data-state={value}
+          className="flex shrink-0 items-center justify-between gap-2 px-4 text-sm text-(--destructive)"
+        >
+          <span role="alert">{scenario?.label}</span>
+          <button className="min-h-11 font-semibold underline" onClick={clear}>
+            Спробувати ще раз
+          </button>
+        </div>
+      )}
+      {value === "revoked" ? (
+        panel
+      ) : (
+        <div
+          className="contents"
+          data-state={source !== screen.id ? value : undefined}
+        >
+          {(value === "sync-error" ? localCopy(screen) : screen).ch?.map(
+            (n, i) =>
+              n.n === "Content" ? (
+                <div key={i} className="flex min-h-0 flex-1 flex-col">
+                  {content(n)}
+                </div>
+              ) : (
+                <View
+                  key={i}
+                  n={
+                    value === "offline" && n.n === "Header"
+                      ? disconnected(n)
+                      : n
+                  }
+                  parent={parent}
+                  ctx={ctx}
+                />
+              ),
           )}
+        </div>
+      )}
     </>
   );
 }
