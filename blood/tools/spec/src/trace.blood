@@ -1,0 +1,162 @@
+namespace vida.audit.spec
+
+// Reverse links are derived. A group or a named layout is never evidence of an approved rule.
+struct Links {
+    direct: Map<str,Vec<str>>, groups: Map<str,Vec<str>>,
+    variants: Map<str,Vec<str>>, contracts: Map<str,Vec<str>>,
+}
+
+fn links() -> Links {
+    Links { direct: Map.new<str,Vec<str>>(), groups: Map.new<str,Vec<str>>(),
+        variants: Map.new<str,Vec<str>>(), contracts: Map.new<str,Vec<str>>() }
+}
+
+fn add_link(mut index: Map<str,Vec<str>>, id: str, value: str) {
+    let items = index.remove(id) ?? Vec.new<str>()
+    if !items.contains(value) { items.push(value.clone()) }
+    index.insert(id.clone(),move items)
+}
+
+fn feature_links(f: Feature, mut out: Links, mut issues: Vec<str>) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let .Some(root) = f.doc.root_id() else { return }
+    let status = field(f.doc,root,"status")
+    let docs = Vec.new<str>()
+    if f.doc.get(root,"contracts") is .Some(seq) {
+        if !(f.doc.kind(seq) is .Seq) { issues.push("${f.id}: contracts має бути списком") }
+        for name in list(f.doc,seq) {
+            if name.is_empty() || name.contains("/") || name.contains("\\") || name.contains("..") || !std.sys.Fs.exists("../docs/04-specifications/$name.md")? {
+                issues.push("${f.id}: немає технічного опису $name")
+            }
+            docs.push(name.clone())
+        }
+    }
+    if f.doc.get(root,"screens") is .Some(groups) {
+        for i in 0..(f.doc.child_count(groups)/2) {
+            let .Some(k) = f.doc.at(groups,i*2) else { continue }
+            let .Some(seq) = f.doc.at(groups,i*2+1) else { continue }
+            for id in list(f.doc,seq) {
+                add_link(mut out.groups,id,"${f.id}/${f.doc.as_str(k) ?? ""}")
+                for doc in docs { add_link(mut out.contracts,id,doc) }
+            }
+        }
+    }
+    let .Some(rules) = f.doc.get(root,"rules") else { return }
+    for i in 0..f.doc.child_count(rules) {
+        let .Some(rule) = f.doc.at(rules,i) else { continue }
+        let .Some(seq) = f.doc.get(rule,"screens") else { continue }
+        let key = field(f.doc,rule,"id")
+        for id in list(f.doc,seq) {
+            add_link(mut out.direct,id,"${f.id}/$key@$status")
+            for doc in docs { add_link(mut out.contracts,id,doc) }
+        }
+    }
+}
+
+fn add_variants(nav: yaml.Doc, mut out: Links) {
+    let .Some(root) = nav.root_id() else { return }
+    let .Some(states) = nav.get(root,"states") else { return }
+    for i in 0..(nav.child_count(states)/2) {
+        let .Some(k) = nav.at(states,i*2) else { continue }
+        let .Some(parent) = nav.as_str(k) else { continue }
+        if !out.groups.contains(parent) && !out.direct.contains(parent) { continue }
+        let .Some(seq) = nav.at(states,i*2+1) else { continue }
+        for id in list(nav,seq) { add_link(mut out.variants,id,parent) }
+    }
+}
+
+fn column(index: Map<str,Vec<str>>, id: str) -> str {
+    let values = index.get(id) ?? Vec.new<str>()
+    values.sort()
+    if values.is_empty() { return "—" }
+    std.text.join(values,",")
+}
+
+fn trace_rows(out: Links, markdown: str, mut issues: Vec<str>) -> Vec<str> {
+    let rows = Vec.new<str>()
+    let ids = Set.new<str>()
+    for line in std.text.split(markdown,"\n") {
+        if !line.starts_with("| ") { continue }
+        let cells = std.text.split(line,"|")
+        let id = std.text.trim(cells.get(1) ?? "")
+        if !vida.ir.valid_id(id) { continue }
+        if !ids.insert(id.clone()) { issues.push("повтор екрана $id") }
+        let design = std.text.trim(cells.get(cells.len()-2) ?? "")
+        let kind = if out.direct.contains(id) { "direct" } else if out.groups.contains(id) { "group" }
+            else if out.variants.contains(id) { "variant" } else if design != "—" && !design.is_empty() { "layout" } else { "unlinked" }
+        rows.push("$id\t$kind\t${column(out.direct,id)}\t${column(out.groups,id)}\t${column(out.variants,id)}\t$design\t${column(out.contracts,id)}")
+    }
+    for id in out.direct.keys_view() { if !ids.contains(id) { issues.push("правило → відсутній $id") } }
+    for id in out.groups.keys_view() { if !ids.contains(id) { issues.push("група → відсутній $id") } }
+    if rows.is_empty() { issues.push("порожній покажчик екранів") }
+    rows.sort()
+    move rows
+}
+
+fn matrix(features: Vec<Feature>, mut issues: Vec<str>) -> Vec<str> needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error } {
+    let index = std.sys.Fs.read_text("../docs/04-specifications/README.md")?
+    for item in std.sys.Fs.list("../docs/04-specifications")? {
+        if item.name.ends_with(".md") && item.name != "README.md" && !index.contains("](${item.name})") {
+            issues.push("docs/04-specifications/README.md: немає ${item.name}")
+        }
+    }
+    let out = links()
+    for f in features { feature_links(f,mut out,mut issues)? }
+    add_variants(yaml.parse(std.sys.Fs.read_text("../spec/nav.yaml")?)?,mut out)
+    trace_rows(out,std.sys.Fs.read_text("../design/coverage/screens.md")?,mut issues)
+}
+
+fn trace_text(rows: Vec<str>) -> str {
+    "screen\tcoverage\trules\tgroups\tvariantOf\tdesign\tfeatureContracts\n${std.text.join(rows,"\n")}\n"
+}
+
+fn saved_trace() -> str needs { std.sys.Fs } {
+    std.text.replace(std.sys.Fs.read_text("../spec/trace.tsv") ?? "","\r","")
+}
+
+pub fn trace(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, yaml.Error } {
+    let q = args.get(0) ?? ""
+    if q == "--help" || q == "-h" {
+        std.sys.Stdio.write_out("vd trace [ID | --gaps | --write]\nБез опцій звіряє spec/trace.tsv. ID екрана чи правила показує зв’язки.\n--gaps  Екрани без правил, груп, пов’язаних варіантів і посилань макета.\n--write  Оновити матрицю після vd design check та зміни правил.\n")?
+        return 0
+    }
+    if args.len() > 1 || (q.starts_with("-") && q != "--write" && q != "--gaps") { return 2 }
+    let .Some(features) = read_features()? else { return 1 }
+    let issues = Vec.new<str>()
+    let rows = matrix(features,mut issues)?
+    if !issues.is_empty() { vida.cli.diagnostics(issues,"",10)?; return 1 }
+    let text = trace_text(rows)
+    let hits: u64 = 0
+    let missing: u64 = 0
+    for row in rows {
+        let gap = row.contains("\tunlinked\t")
+        if gap { missing += 1 }
+        if (q == "--gaps" && gap) || (!q.is_empty() && (row.starts_with("$q\t") || row.contains("/$q@"))) {
+            std.sys.Stdio.write_out("$row\n")?
+            hits += 1
+        }
+    }
+    if !q.is_empty() && q != "--write" && q != "--gaps" {
+        if hits == 0 { std.sys.Stdio.write_err_bytes(std.bytes.of_str("Немає зв’язків для $q\n"))?; return 1 }
+        return 0
+    }
+    if q != "--gaps" && text != saved_trace() {
+        if q != "--write" { std.sys.Stdio.write_err_bytes(std.bytes.of_str("Зв’язки змінилися. Перевірте vd trace --write і git diff spec/trace.tsv\n"))?; return 1 }
+        std.sys.Fs.write_atomic("../spec/trace.tsv",std.bytes.of_str(text))?
+    }
+    std.sys.Stdio.write_out("Екрани ${rows.len()} · без зв’язків $missing\n")?
+    0
+}
+
+test "trace distinguishes variants from approvals and catches missing targets" {
+    let idx = links()
+    add_link(mut idx.direct,"AAA-01","foo/R1@review")
+    add_link(mut idx.groups,"AAA-01","foo/start")
+    add_link(mut idx.direct,"AAA-09","foo/R2@review")
+    add_variants(yaml.parse("states: {AAA-01: [AAA-02], AAA-04: [AAA-03]}")?,mut idx)
+    let issues = Vec.new<str>()
+    let rows = trace_rows(idx,"| AAA-02 | Two | a | — |\n| AAA-01 | One | a | x |\n| AAA-03 | Three | a | — |\n| AAA-04 | Four | a | § test |",mut issues)
+    assert rows.len() == 4 && issues.len() == 1 && issues[0].contains("AAA-09")
+    assert rows[0].starts_with("AAA-01\tdirect\tfoo/R1@review")
+    assert rows[1].starts_with("AAA-02\tvariant\t—\t—\tAAA-01")
+    assert rows[2].contains("\tunlinked\t") && rows[3].contains("\tlayout\t")
+}

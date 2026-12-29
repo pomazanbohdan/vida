@@ -1,5 +1,6 @@
 id: downloads
 title: Автозавантаження та мобільна мережа
+contracts: [blob-store-contract]
 status: approved
 decided: 2026-12-26
 question: "OQ-0066: окрема межа для кожної мережі"

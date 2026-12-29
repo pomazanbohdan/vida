@@ -1,5 +1,6 @@
 id: files-access
 title: Вкладення для аудиторії без доступу
+contracts: [blob-store-contract, space-membership-contract]
 status: approved
 decided: 2026-12-26
 question: OQ-0083

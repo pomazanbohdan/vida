@@ -1,5 +1,6 @@
 id: localization
 title: Мови, регіон і формати
+contracts: [localization-system]
 status: approved   # REQ — погоджені; L10N-R і L10N-N перенесені з чернетки SPEC
 decided: 2026-12-26
 question: OQ-0087

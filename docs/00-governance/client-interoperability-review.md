@@ -4,7 +4,7 @@
 
 ## Що вже вирішено
 
-[ADR-0013](../03-architecture/decisions/ADR-0013-open-interoperability.md) дозволяє незалежні клієнти та вузли. [ADR-0020](../03-architecture/decisions/ADR-0020-flutter-windows-in-release-1.md) і [ADR-0021](../03-architecture/decisions/ADR-0021-static-web-client-in-release-1.md) визначають офіційні Flutter Android, iOS, Windows і статичний Web. Для них спільна реалізація правил у Rust обов’язкова, включно з Rust/Wasm у браузері. Інший офіційний стек потребує окремого рішення про підтримку і ресурси. Незалежний клієнт може реалізувати публічний протокол самостійно.
+[ADR-0013](../03-architecture/decisions/ADR-0013-open-interoperability.md) дозволяє незалежні клієнти та вузли. Для офіційних клієнтів рішення про стек оновив [ADR-0022](../03-architecture/decisions/ADR-0022-blood-native.md). Спільна реалізація на Blood, Web через WASM. Подальші згадки Rust і Flutter стосуються попередньої пропозиції.
 
 ## Три різні задачі розробника
 

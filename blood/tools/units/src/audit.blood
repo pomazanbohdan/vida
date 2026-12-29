@@ -68,6 +68,8 @@ fn malformed(path: str, mut problems: Vec<str>) -> u8 {
 
 fn audit(p: Patterns, ids: Targets, dump: bool, mut problems: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, yaml.Error } {
     let sources = Map.new<str,str>()
+    let claimed = Set.new<str>()
+    let complete = Set.new<str>()
     let paths = Vec.new<str>()
     for entry in std.sys.Fs.list("../spec/ledger")? {
         if entry.name.ends_with(".yaml") { paths.push("spec/ledger/${entry.name}") }
@@ -91,7 +93,7 @@ fn audit(p: Patterns, ids: Targets, dump: bool, mut problems: Vec<str>) -> u8 ne
             cursor = doc.next_child(entries,v)
             let .Some(id) = doc.as_str(k) else { return malformed(path,mut problems) }
             let .Some(action) = doc.as_str(v) else { return malformed(path,mut problems) }
-            if actions.contains(id) { problems.push("$path: повтор $id") }
+            if !claimed.insert(id.clone()) { problems.push("$path: повтор $id") }
             actions.insert(move id,move action)
         }
         for i in 0..doc.child_count(inputs) {
@@ -106,12 +108,26 @@ fn audit(p: Patterns, ids: Targets, dump: bool, mut problems: Vec<str>) -> u8 ne
                 problems.push("немає розділу «$section» у $file")
                 continue
             }
+            if section.is_empty() && !complete.insert(file.clone()) { problems.push("$path: повтор джерела $file") }
+            let annex = Set.new<str>()
+            if doc.get(src,"annex") is .Some(seq) {
+                if !(doc.kind(seq) is .Seq) { return malformed(path,mut problems) }
+                for j in 0..doc.child_count(seq) {
+                    let .Some(n) = doc.at(seq,j) else { return malformed(path,mut problems) }
+                    let id = doc.as_str(n) ?? ""
+                    if !claimed.insert(id.clone()) { problems.push("$file: подвійна доля $id") }
+                    let _ = annex.insert(move id)
+                }
+            }
+            let found = Set.new<str>()
             for text in lines {
                 let u = unit_id(file,text)
                 if dump { report(file,text,u)? }
+                if annex.contains(u) { let _ = found.insert(u.clone()); continue }
                 if (actions.get(u) ?? "").is_empty() { problems.push("$path: без долі $u $file: ${excerpt(text)}") }
                 let _ = seen.insert(move u)
             }
+            for id in annex.items_view() { if !found.contains(id) { problems.push("$file: застарілий додаток $id") } }
         }
         if dump { continue }
         for u in actions.keys() {
@@ -123,6 +139,16 @@ fn audit(p: Patterns, ids: Targets, dump: bool, mut problems: Vec<str>) -> u8 ne
         }
     }
     if !dump {
+        let roots: Vec<str> = ["docs/02-requirements","materials/specs"]
+        for entry in std.sys.Fs.list("../materials/specs")? {
+            if entry.kind is .Dir && !entry.name.starts_with(".") { roots.push("materials/specs/${entry.name}") }
+        }
+        for dir in roots {
+            for entry in std.sys.Fs.list("../$dir")? {
+                let file = "$dir/${entry.name}"
+                if entry.name.ends_with(".md") && !complete.contains(file) { problems.push("бракує повного джерела $file") }
+            }
+        }
         let baseline = std.sys.Fs.read_text("../spec/baseline/sources.txt")?
         for line in std.text.split(baseline,"\n") {
             let file = std.text.trim_end(line)

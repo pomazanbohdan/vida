@@ -1,5 +1,6 @@
 id: resources
 title: Ресурси, звʼязки й спільний вміст
+contracts: [platform-resource-conformance]
 status: review   # перенесено зі spec-vida-resource-domain (draft); нових рішень немає
 question: OQ-0003
 screens:

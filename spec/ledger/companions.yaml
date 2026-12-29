@@ -1,0 +1,257 @@
+sources:
+  - {"file": "materials/specs/spec-vida-accessibility/accessibility-conformance-cases.md", "annex": ["ff3a554053", "9ba6af060c", "7d10ac117d", "8652ab6117", "2887f98f9d", "be877966fc", "1e66b9f3ce", "b5dd875acd", "b1b0edaf4d", "d19a982ec1", "243d8b457c", "0ed4e83782", "6095f0d597", "951a7023d1", "5143049e82", "845b44b9d9", "6fd83668f4"]}
+  - {"file": "materials/specs/spec-vida-accessibility/SPEC.md", "annex": ["e26f5831f4", "6cb9449d96", "bc22011fba", "dd043365ff", "a618fe310a", "72a0d80b5d", "ec2b13b7ee", "1acba9dfc4", "cef0a4ef53", "25e9d640b1", "8d2aed5de6", "05c6ef121c", "6dada3e966", "18f441071e", "286cd434bb", "dc0e79285f", "75064d8c7b", "66b55d1c91", "8cd959780b", "1186ca3e58", "7d2b5701e3", "423fcfba2b", "0966901752", "400d09c762", "96947ca695", "a2ebb62dca", "a181d16fe8", "74b884fec9", "6d78c76ec8", "d2924b9949", "e5333221e5", "6074a4ac26", "7dcce4c752", "356d065624", "ad38e2364b"]}
+  - {"file": "materials/specs/spec-vida-app-packages/app-package-model.md", "annex": ["af8380cd90", "a681e2bc07", "c291e69f1d", "9e72d23acc", "43cf12b2ce", "669365f28a", "05b61ef89a", "ce6a7c17d9", "4f6b7a6940", "f6f1d2e4c1", "c4e9688a00", "416f77b49e", "e34516e097", "2d93be5ebf", "b2ed5aec04", "ad08df22f9", "453e19c2d2", "9eca9d2cb3", "92918d4b16", "d848eab42f", "4b4e839a69", "7500402683", "ed05bb9438", "2a6fe811e0", "cbe24eade1", "feb574d328", "00ae9e68f2", "15966c73c9", "2170e3e04d", "be36416bd1"]}
+  - {"file": "materials/specs/spec-vida-app-packages/cross-app-dependency-conformance.md", "annex": ["ecb9c40db0", "09b914890e", "4fee49543d", "607173e2e0", "102729e061", "5d32cb157c", "786b94f2a5", "cb70dda109", "7270015df1", "b1c5ff6e2a", "af5fe24e23", "60bf80d85a", "39f666761d", "664060b6b1", "6649fa37dd", "eaa076c9a8", "1328cd5ac0", "dd55542116", "0cecece2ff"]}
+  - {"file": "materials/specs/spec-vida-app-packages/repository-trust-options.md", "annex": ["138c2b5ccd", "4b9a480541", "fbe6f59ca7", "8ff31af625", "eef82f73cf", "941dc19567", "80f1037830", "dd0b650d16", "580dddf574", "8d6e3505ab", "d33886757d", "0de2ea648f", "10a59ab739", "c49b05c5f2", "29d6a72d5c", "d8cfd8b72f", "8ac31db02e", "0a989cf200", "6c8530039e", "be82044c6b", "1e819cfb1b", "ecaa1b70ea", "05f13705e1", "eba6365b86", "1ef55feaf3"]}
+  - {"file": "materials/specs/spec-vida-app-packages/SPEC.md", "annex": ["38f0a94f3d", "6e194c629b", "def9796a40", "53c0263564", "a5e9ec9666", "275b35bfc0", "f6154a965a", "91ac43047a", "89b0f3217a", "da0428178c", "682cac6cb6", "d267c60c30", "29fae07a3b", "79ab107dc9", "a6b2f91fe5", "778f1352cc", "d82c416aba", "349872751b", "98de4118aa", "4dc70c77e0", "9b77bbd869", "aa2b4a1248", "ae6a31446d", "dd658d209f", "c421e06eca", "64a6eaa79d", "e7e3293ca4", "ab56443117", "7192570508", "78491f7580", "16d2809ff9", "039d2eb65c", "442cbaf827", "62dab3e7ba", "d0bd5585e1", "f34d8ace8a", "551c891189", "13f9cd0060", "7eeb216f68", "2f0615ff0a", "f29e4cff1c", "edeb35ef24", "1d00c99537", "d682eb0ac6", "5d6024fab9", "2a6f040dc5", "9461bfb29b", "93b7d4ed3a", "3131850819", "b86a720a7e", "77590eebaf", "0dc2e9cbd4", "73a9f12cae"]}
+  - {"file": "materials/specs/spec-vida-approval-process/approval-cases.md", "annex": ["49f8bde1c7", "5b0c8b2f85", "3d53ff4d0a", "728ecbb81a", "0821d7754e", "3687f7a062"]}
+  - {"file": "materials/specs/spec-vida-approval-process/SPEC.md", "annex": ["f552cfe46b", "efae00428c", "5609dcbbee", "9c2190465a", "5fb02e3c45", "80b235104d", "0fef628116", "3c3d9a1d35", "ee920d6944", "10cc60286b", "d0628c87cd", "1fe5f953c3", "3bd6f5cc7a", "30e39674bb", "61d2711771", "ff7137f43f", "479e58025d", "652834910b", "aa42ca3306", "54ccc08dc4", "69d8ac943e", "8a447f4e70", "cca805e897", "d51daef089", "e828214bad", "812285068e", "e35cc268d2", "1ac26e1e88", "9a9c39d7bd", "8b456e97c6", "7293494076", "0957c4bb84", "7c572f001e"]}
+  - {"file": "materials/specs/spec-vida-call-control/call-state-machine.md", "annex": ["7180624ce7", "754337ee04", "3dd4a9810e", "37e8037830", "b4f90ae372", "429b8efcd5", "578e26e6b4", "13a0384b25", "b7d4a2bd4f", "3103ab716f", "6aa65d438e", "657f5e1f21", "0de241c4cb", "8a0570ac0a", "fe44d809b2", "1e7646550e", "1bc2e74707", "2f7e023510", "5011b1a643", "b50a742fe1", "16950042fa", "f4d2e6fe79", "4ffbf55c29", "65b44a7dee", "4fe4245759", "0882dd3230", "9760b8504e", "bc70341e15", "d0a7fee1c1", "dbc2a027f3", "2da2826ce3", "b7ebc6c4a3", "2c3434bc62", "54d82e02d2", "23833c6485", "860ef81c54", "951a181b9e", "2005bd9cbb", "c9baabaffa", "0111f25f1d", "fce083eeab", "28156b41c6", "dc588f4d38", "284cbce1d4", "306a206b0d", "a8ff5d03eb", "2fca8b2913", "7fff92d8ec", "7812f3098a", "ae46df2f66", "7c88ea1886", "22d919245c", "b11727deb8", "475f5a7642"]}
+  - {"file": "materials/specs/spec-vida-call-control/SPEC.md", "annex": ["7a3210296b", "a7e2df78c3", "b1c1f87e3e", "d683304e2d", "bf9ec12683", "cd98722f42", "8142c71b0e", "22aa15b4e8", "b279ea9159", "4a48b9fd67", "f8662f38c3", "4e4518205d", "9121b1d168", "b4a765e7a8", "e083accecc", "a7a0ad447b", "c2db3f6a25", "57bc1291eb", "c370883610", "bbefa992d8", "f9c8d0fafc", "c48b5b26d5", "b040484175", "43e5c8c94e", "8e29032119", "bbf6b8933a", "8a3c2364cd", "9eff62d0cb", "8cbdbc6193", "9db1879118", "bf111fa8f7", "0ca4ee91a2", "6ab624c5c5", "8f6660a2e2", "c9ff971de5", "15058bc941", "0a783a2a67", "f473ac779a", "8c13ee0e65"]}
+  - {"file": "materials/specs/spec-vida-cross-device-notifications/SPEC.md", "annex": ["7c57c4490a", "1240f12810", "caea3b2393", "39c3919cc4", "ad1086dcb8", "43e67fec50", "f36ec55651", "559f29ef01", "f1536e3866", "3e1549f26b", "697a35d5d1", "d1c855471d", "f8d4824212", "d7552ae8f3", "0ce1b713ea", "1f3129c0cb", "1d4bb81a2e", "9413f5cb7c", "9b4109efe1", "5dc56c1521", "3fdca9a2e2", "d92bbe0c05", "9d01e51bb6", "5c5eebfe6c", "7a1c16a265", "e0242376b1", "dce26e830a", "ae1248ef1b", "7b7458f895", "32cc097598", "cf20834af6", "c884e416e7", "51db221e64", "70810be5cc", "74e8e1aef7", "e265e1c64e", "3942d698de", "bc231d3412", "f5b60e369f", "e6fdd5a339", "2aacd06c4b", "90bfbe8ace", "98d1b00870", "265cdfe64a", "afefd56802", "dbaabcc8b7", "de7a5f9ed5", "bfd159089f", "bcf32b531d", "12176492dd", "a840be4bf9", "1079fb1658", "87dd31bf49", "94c5841fe2", "3ea60f8ef8", "f1f003cf55", "6bcb602be1"]}
+  - {"file": "materials/specs/spec-vida-diagnostics/diagnostic-conformance-cases.md", "annex": ["024b3e0635", "8658e9f997", "701636f4f7", "6d1a9f66b9", "4b4f9d3710"]}
+  - {"file": "materials/specs/spec-vida-diagnostics/SPEC.md", "annex": ["81f819ae89", "e44c3b164f", "ee372fa712", "e885a30658", "96f07cae4a", "ee0b6385ed", "f91a12c800", "156f72bc75", "0b11ebb44f", "580bd648e5", "e49ca3b7ff", "1ed6507f23", "4a771cab52", "5d87751c83", "425462b68a", "f4ff52d2b2", "71d8eeefd7", "9cf87c64af", "697dacebd0", "099028fc31", "42066c665e", "1a54e12d3f", "782bcb8ad6", "55d092a040", "e2b35aa1ec", "85162685a9", "7c8a971948"]}
+  - {"file": "materials/specs/spec-vida-exclusive-authority/authority-options-and-cases.md", "annex": ["4a1983bd52", "8bba7dc269", "b412c85650", "afe492e5f4", "446bca93ac", "a47231a60f", "bc2ac23078", "8db684968f", "0b5d010869", "24ac1aa9c6", "ed18d8edc5", "f9ad448aee", "8b9a08ccf3", "e09b00f56d", "0c892af30e", "9aff35b30c", "08e9a1a525", "e11d64d8a9", "aff2a8f47f", "3f8dce35a6", "047e215fd9", "d57b9b64a0", "c69b0f2dd4", "f092d1b5fe", "7294878624", "514e533717", "380808a121", "ccbed124f5", "014da8d95a", "0020bc25af", "b209528b61", "3101c34876", "ff64da1d4e", "7759860d93", "e013dabd18", "ab8e64958d", "e0e93de060", "eae5e72494", "8e9c5ea8f7"]}
+  - {"file": "materials/specs/spec-vida-exclusive-authority/SPEC.md", "annex": ["802befc97f", "3966a82914", "522aa421de", "db330ea21d", "afae860491", "4d142887d0", "582b1b6cf4", "a9bd445937", "5908ff554c", "c532d404fc", "60dd61a860", "e1f80c5af3", "749a039961", "8bba929bad", "dff33310fa", "f446c2a7e4", "199910d5fd", "fbae9c0565", "7a8a1995a4", "793ff675b3", "e6836885b2", "983d327126", "db8361caf9", "3c18834434", "f0733e28c3", "ead9b898ed", "2127069289", "b00332109b", "8146655e1c", "f0f5d90aca", "2b6327aad1", "340b9964a9", "1c884874da", "a285cc6f6e", "d72a51c445"]}
+  - {"file": "materials/specs/spec-vida-first-run/first-run-cases.md", "annex": ["020a01cc78", "f0f8d69e10", "e0b7419324", "3f7f0d201d"]}
+  - {"file": "materials/specs/spec-vida-first-run/SPEC.md", "annex": ["db09a7b33f", "7cefea59d7", "a17a38967d", "b7c38d23e3", "a506bd69e8", "eb56abaaee", "4584a71f9f", "31f556f24f", "e26fa9f79f", "d6b3722fc8", "3dd1dbdb64", "d21f2a5011", "305c267e73", "d5f1b90891", "ec30b9cea0", "91c476626d", "896d644b61", "8253fd40ed", "e7b2a322fe", "ce98ab5762", "4a41c337ff", "3ffff52317", "9d86dc3a9f", "87d266c0ac", "cddfff8528", "e3774f5aaf", "be52a13c38", "906a01a58a", "1d1803db74", "815905c9bf", "09b9cbdcae", "634142d3a5", "db7707d817", "3f1d4b665d", "40944c70b6", "7945cd0e72", "74fd66b215", "a3abf1086b", "62cbb117fe", "430bd791a6"]}
+  - {"file": "materials/specs/spec-vida-local-search/index-provider-evidence.md", "annex": ["a12079cc2f", "dc83dc1002", "bcb2531cfe", "319bef0874", "c18ac15ced", "26e636f228", "72b1c35ea1", "f354d042de", "d2d2d13d30"]}
+  - {"file": "materials/specs/spec-vida-local-search/local-search-conformance-cases.md", "annex": ["e2046cc068", "60e3d8fef1", "5c8975ed14", "6796bf04f9", "7811fae30d", "474963328a", "5087c414bb", "d092ccd220"]}
+  - {"file": "materials/specs/spec-vida-local-search/SPEC.md", "annex": ["76549e900a", "fff89dcd0b", "aa64e357b6", "9166a897ee", "4c0a3df5aa", "90c0f3cc53", "14e610fc9d", "1fca8a50e1", "4dbbcdac8d", "e72a97c895", "b84b89cd9f", "9f7c33f2d9", "c976290ce7", "295ead1af5", "12cdfe107f", "ea6872ade3", "5e0b774af3", "e2de531e7d", "2f88915efa", "b6c46c7695", "c6ab16e74f", "227f873f10", "8c9ff3841b", "4b76ecc0b9", "91dcb1287e", "0e1e25d433", "e94264ca4a", "7315b44683", "aa6d06d074", "877633847b", "5cb4e66cd6", "9381da883c", "c17cb7ae51"]}
+  - {"file": "materials/specs/spec-vida-mobile-availability/availability-conformance-cases.md", "annex": ["ae3e27caf8", "1fa4af64fd", "5f430694ea", "78f4e63de6", "b62e35eb6e", "06939da3f3", "6084e3b51f"]}
+  - {"file": "materials/specs/spec-vida-mobile-availability/SPEC.md", "annex": ["fb8ecf3b35", "cf8cc2cf11", "7ee0c0e1fc", "57478eeb5a", "5a9405e006", "8ae7852690", "a251e65668", "6c78b67c2d", "da352b1470", "2996e107ea", "cfe2750fde", "6e70bcef7f", "b1e38dd145", "03dd971dae", "0636d8318b", "4dc950875f", "a73ade0adc", "66dec280ee", "233c98fa46", "1795bbd908", "4e735add97", "e21a7e65f1", "8645e2712d", "a5b99da57a", "4f0d3f57de", "10b7ea141c", "eee67272dd", "96c3c2e633", "ca1137b293", "20db09becc", "e4912303b7", "78e8a0a35d"]}
+  - {"file": "materials/specs/spec-vida-operation-envelope/semantic-field-dictionary.md", "annex": ["d785e4e452", "88a51af679", "e46aa85979", "31b752bb50", "25a7166d6f", "7128e6cd2a", "55a572f05f", "e74245f199", "41a4e53d87", "183a5c8132", "8fc60d874d", "e9ecb4ff38", "d9a1be8738", "4bfc9c9642", "027b6f94db", "8c95352491", "3879bd5896", "0f93fd54d4", "c0860073ff", "02067e2a92", "0de768832d", "619e5987d4", "dafb9772e4", "21c77d5a8c", "490a593987", "899311af3f", "094fcbe1be", "6c7cbc1023", "d6fab201de", "208cf18244", "44bb19bad8", "9880354277", "dfb860a728", "1dc297fa30", "8bd83a284a", "fb1b5444f7", "de5c9362f4", "8fcde9dd57", "ae1bc4051b", "5bddd0c6b1", "2e30e54741"]}
+  - {"file": "materials/specs/spec-vida-operation-envelope/SPEC.md", "annex": ["8e501214e3", "74bc90b5a9", "4f50f0111d", "94165569b5", "6c70a73976", "1258499a80", "36632714e5", "5b217be9bd", "fc7ecc6f51", "3745931bec", "c08776dd13", "0c0f373a7c", "baa4c4acfa", "bccbbd9c36", "8ea02306db", "8a18406cbf", "889a147449", "d1f001d09e", "01da7df6fa", "ee29942334", "f7ecdd546b", "db3447e27e", "1b9c86153b", "ec62f33029", "407a69c2d7", "4de17a3736", "1783a9112e", "d6f8b32609", "1ce5ae2a4c", "0a9494f945", "edd7c5a198", "f341da69f5", "eaa08cc793", "2d9491a4dd", "f0f57c59f9", "91c58ef40e", "2e68c9e61c", "e072dfaf72", "6a83b0dd8e"]}
+  - {"file": "materials/specs/spec-vida-operation-envelope/wire-profile-decisions.md", "annex": ["891b0285c0", "d45e0b6351", "05bb34d15f", "38dbf1d7f1", "1328ef55c4", "fa882cfb3f", "f0ed99bf30", "8a025a62d1", "912ea4471f", "279fec596e", "de9715ee06", "8bde85f832", "101068fb3f", "9e3c251ce8", "793acba204", "18863eaf44", "74741c72f3", "07a4c5b1f9", "f1e4e0c3aa", "207d600ab4", "3d6e08a05f", "b84a4197fc", "dc23780b91", "2c99bf47f0", "6d9641c5dd", "65ab9b68cf", "dff5622a12", "d0cdf9ad17", "98572b6cdd", "fb6dd143a5", "10a9ca8818", "6096aeb8ca", "3dba348f19", "4ad6a16ee6", "5fd53c4035", "3bcd8bf7fe"]}
+  - {"file": "materials/specs/spec-vida-persona-recovery/recovery-bundle-contract.md", "annex": ["8f19fb1165", "24a27f7fb2", "29d65db8a9", "3f7efe9cb9", "3c7afaf885", "96c2667fe6", "d5e7801202", "aebbd86eb1", "0bd81d38ce", "2e0c164c28", "f0009bd7b3", "893c50cc0d", "7b5a9d4759", "ba08dec5d0", "0c09e9a5b8", "48d873b142", "fbda8c1fb7", "9a50e42374", "6ac153bd0c", "c861346732", "d826ca8fed", "b155ed7047", "b7fa85ee75", "e0827e308e", "e68490476f", "1ff54f9160", "f6066f7326", "247bed21ec", "0a87fb3612", "de67355f2a", "f079fede4d", "48361192f9", "f9a3bb98da", "466c2c742c", "210b09fca6", "4cafd2a104", "0677ef4a8b", "acfd08a6d4", "4d20d9da05", "df4f5d92ea", "6661d477f9", "8f703ca433", "a8bf4ae6f9", "b97e54a877", "2cca49bee7"]}
+  - {"file": "materials/specs/spec-vida-persona-recovery/recovery-cases.md", "annex": ["cc9a9666bf", "cb60eac9d7", "88dc68a766", "87350ce021", "313a487a59", "78614e5deb", "1ffc31dcf4", "865b8d7c84", "7e319b5b74", "a58d1d0ecc", "e371d26c05", "adb629e886", "cfdff76b51", "1c22d0278b", "a4dcc5d54f", "c5d4f1625a"]}
+  - {"file": "materials/specs/spec-vida-persona-recovery/SPEC.md", "annex": ["a4a3a04c38", "a05fc9cc0a", "e4bbef59d7", "db173aff0d", "263619da6c", "3b3729b5dd", "437d93ad1c", "dad1381f17", "c91af7cc55", "1927252e28", "59157d7fc6", "9fb2257936", "6ff7fa3397", "321c2de25d", "c49f643d38", "eecdf4c6d3", "8f7de6e258", "e65926499e", "4235f87f95", "a4f733f4e8", "a863bc6f08", "5ec66c2bb0", "345ee62189", "c9c7ce9cf3", "7a8acdf9f3", "8efbc9bae5", "e83b6002c8", "f0a99ead3d", "bb0858f7c9", "ce2871ca68", "fb07c864a7", "c30057d791", "85a1a3110e", "10a1ec2c89", "29666f47aa", "b586880208", "5b822ec140", "46da7901cb", "fecd435a00", "523a0027aa", "52b9b1a48f", "58270de2c0", "d31b28ad3f", "77f0ebd974", "db74688fdb", "5a3ea4424f", "bdc4cac272", "9c51e843a6", "b3d30d208b", "7c906b2e00", "b5d09213ee", "3b3c94d48d", "e768a94ac4", "822c02f7d7", "562d125a6d", "936453e31d", "8fbd20c81d", "d84a11d10d", "4fc9da6448", "37b273d585", "5fd4085257", "d8909bc8ac", "115e8410dc", "c8d88e316b", "db1dadfb9f", "2dd5f3664e", "74ff5b3d5f", "40bcacf095", "09ab791484", "65945354b5", "d5e82b1758", "b5b43c444a", "7d63e9b449", "fe0fa68eca", "80bf3d5650", "d6696f78b5", "60cebdde0a", "5dea49fe2d", "08d80fac9a", "6d7dce57eb"]}
+  - {"file": "materials/specs/spec-vida-platform-bindings/binding-behavior.md", "annex": ["80b1650a4e", "f1d90c5eb5", "011f11a10b", "ae060da755", "462af293b3", "375ebfd9b1", "2fed4331fc", "0ffb0372f5", "c68331db88", "78c36107cd", "5e3c62abab", "44c3aae2cf", "dfded7276a", "9b4188369f", "8c26c4743c", "c8a8923c87", "884f4fda2d", "2b44ff1bb3", "15314b6bf8", "233edc5abb", "6f060ec5b9", "ddf5433ad3", "da46f9f73b", "68e2bcb169", "4736b4ea48", "6402a38c40", "228fc40ffb", "2cdb45cd5c", "1e3183592a", "bf587e9b96", "4f4b189be7", "807ac2950a", "ab7b5768a0", "b23e4a36b2", "381c154f17", "dfb3bc365f", "7a653c80ab", "9978c89940", "d104b48b61", "3afde22e0d", "db0530f894", "0e820f7c98", "cae5698f2b", "3567ae4df6", "948cf1c30e", "733bb8d76e", "b565c3bb94", "1ff0cbdb7f", "ea5989516a", "46f4da9902", "313aa9e036", "649cb3d8c6", "aff29bc2cd", "0d1134e36f", "c8c31832f1", "0610f23f26", "2be8e11394", "9ae59c5eb0", "70a5fe36b9", "f27af00f40", "14dfee7645"]}
+  - {"file": "materials/specs/spec-vida-platform-bindings/SPEC.md", "annex": ["6ce757e91a", "e0a37f1590", "c72877d84d", "4b81bedd5f", "420c03d2e7", "37b79b2bac", "b80c2cad05", "03422c942a", "29556b5391", "d2a6aa1f07", "9a33ced426", "855f13e595", "5da9a7093b", "d6cd8624c3", "fc421846ef", "7a62967182", "1836fcfa03", "36a02226f2", "e95af74bbd", "5f71128fab", "f82bf731e5", "8d808bced2", "efcba17efb", "fe51af7bb7", "6ca7f006f1", "53ef1f7e37", "ef35dee2a9", "ef67ce4984", "bf529b7ce2", "98d38bf168", "e182b55124", "a63882ea54", "71be1266e8", "787d62cbbd", "0d7d4c9c62", "1c5ed2c8da", "345e1814b2", "a2aee50f2e", "22dddb9230", "a572395dbf", "cd0fbe933c"]}
+  - {"file": "materials/specs/spec-vida-portable-export/portable-export-cases.md", "annex": ["5c3235b10e", "da43569f28", "c58a0650f6", "31acaa1c12"]}
+  - {"file": "materials/specs/spec-vida-portable-export/SPEC.md", "annex": ["3d5ddc2fc5", "e1f18d13f7", "4a90b7158f", "7f716ccd47", "6153a75b33", "23e6b9dc6d", "c307b95413", "5049473add", "f704fa92bf", "3760dcdbe7", "852b13bb05", "75af5a9688", "b824a2183a", "358c9481a4", "13c1cdfd3d", "e7be7dcb12", "bd7f271874", "d466c7b93e", "1c3f6c7da5", "2b053c9b8c", "66a8bb6f7c", "7826b9f6da", "1b9ac96b5f", "20093f55a5", "0710010eb8", "00cb2e8bd8", "cfa49e845a", "9a03ee6e2d", "68ae552566", "be2b0edb33"]}
+  - {"file": "materials/specs/spec-vida-post-commit-effects/effect-conformance-cases.md", "annex": ["730dbee75a", "82129a6e59", "02618bcae6", "831fe7913b"]}
+  - {"file": "materials/specs/spec-vida-post-commit-effects/SPEC.md", "annex": ["3273feff1d", "92ed8d40bc", "caf8bb3aac", "d7bb028c2b", "db8f9f51f6", "999acb1e02", "3afe5db5d3", "5e4327cb95", "bedc9fcabe", "fc5309c70e", "3b1c853248", "1f52a66b2a", "1f592c78cf", "b9615f8244", "f615e416e0", "ac3d1033d4", "96dac71b4f", "ffb3cb2080", "002931cebb", "e09fb8dde6", "224bd9b039", "f36258ed00", "65de93275a", "f1a9eef235", "1c5c0857f9", "4122768f98", "5b420f085b", "33940b450f", "8492b0fc1b", "fad6bb5b52", "277a48206e", "1c02a29f54", "a0f41cb531", "fb1d666300", "703077c53d", "5c9a9941cf", "15aa7c63da", "4c068d198d", "3e184ce8f6", "5bd91e8587", "17874db76d", "b4c50dbd15"]}
+  - {"file": "materials/specs/spec-vida-release-compatibility/compatibility-matrix.md", "annex": ["86366f0cd3", "2400f00537", "aec6bb78fb", "6257092909", "99db5b7c85", "d0bc8c612e", "66a5f46b16", "6cfd4aaa20", "fec8a911c4", "ed7176cc5d", "560a453573", "11af8dcd46", "8e33b24912", "2f3e3eff73", "00dcab8cfd", "082111ed19", "e9e2b09499", "0c499f2194", "459d81049b", "40e4044824", "104f386851", "d20bfe7f70", "4ce0e1be7f", "846239683e"]}
+  - {"file": "materials/specs/spec-vida-release-compatibility/SPEC.md", "annex": ["f7aec283fa", "e18d979322", "d071c67413", "7052d044df", "28af7e3590", "002eceac6c", "06175b6082", "6680abf266", "8238fe7af0", "8a04085299", "4e1642c082", "d31b8b46e4", "437e77d38d", "79f701ee81", "e37a3d822f", "ce65d40fdc", "d80cbb675f", "35cb442097", "60a7359a48", "29d52449ff", "de73bc1ff8", "2ae123b8ff", "7b062697a7", "f35cf5ce15", "e74e463a68", "87648a32b3", "4802ad96bd", "e6529462bd", "4e3633f3f9", "fc4e0bcf4d", "8259dbf148", "3e230ac8fc", "54d00687c0", "c7dd9f636b"]}
+  - {"file": "materials/specs/spec-vida-release-security-evidence/security-evidence-plan.md", "annex": ["aa72e3220e", "764ebe936f", "5547e787ce", "9589864b41", "984c717205", "cadf195616", "fe0c736243", "12da9a7f74", "8ae8433a09", "72ac169a7e", "0ab0ef8777", "671b5b7593", "c4bf75e242", "b633b1fd10", "75fbab9022", "89ab619b8e", "2fab0d5e25", "798a48e6af", "1bf07b6bc0", "20ea2e3771", "85be29142f", "1fef8a9c12", "76040daab8", "a3208fe0b4", "8379b035f7", "684be1d423", "53aa4bda38", "4e1d391a64", "0bb5d61d10", "c73a32f025", "b0d0a5ccad", "78169a8328", "81667bc4be"]}
+  - {"file": "materials/specs/spec-vida-release-security-evidence/SPEC.md", "annex": ["1464e32d6e", "aa500a3d8d", "02105030c2", "ebce7f83bb", "61010a1e22", "456f7ac03b", "5db135b72f", "9a1d407c88", "84b9ef3c96", "387ad5460f", "5e1c8a48a4", "d9ee0ad2c0", "0e5089cee5", "1e77533b73", "8bdfefdf62", "4c12a4e754", "f06b933269", "eacec253dd", "0391985177", "84d4469a02", "08f7ab2e3c", "4344a49571", "09a1542a21"]}
+  - {"file": "materials/specs/spec-vida-resource-domain/contact-card-placement-options.md", "annex": ["33da728326", "577bd3e136", "224a834600", "f1b3a20ba3", "cc3f6f67d5", "d1d66e3d55", "d70f1fc6ce", "792857785a", "c0af54ee36", "6e59dceea2", "f529c9db5f", "57f2002e7f", "3cdf90efc2", "15b3534c62", "e54f26962c", "7afd61750c", "f6416b4b52"]}
+  - {"file": "materials/specs/spec-vida-resource-domain/container-placement-options.md", "annex": ["275c187272", "13a4379974", "8d11db585d", "2218b00fa1", "7bf93b10c1", "d136fd7d70", "bc377fff80", "4d31f2f580", "7e39d207c9", "f137a28f6b", "6460466bc6", "e76486e722", "531a414824", "79f2d643e9", "540fb1cd7b", "07a13d3e5d", "7554da51c9", "8df84d671b", "1ab872d935", "5334038541", "5230f46dea", "55ad6ed3a5", "bf7c430757"]}
+  - {"file": "materials/specs/spec-vida-resource-domain/relation-scope-options.md", "annex": ["5124f4b8f2", "8f2575a121", "4c017101e5", "78013439fa", "93b6b8da86", "9abfc12ccb", "29654f2ce5", "fc7b95238a", "529d987426", "322903d874", "442a3d99e9", "b3be3efb67", "3e28f40848", "53780df0a3", "7c3c42c56f", "91e8d3487b", "0a3ff21087", "f4db7d1514", "9ace107980", "b97775c526", "6b6cfc60ed", "1cbae76607", "799e48f481", "6f809c1166"]}
+  - {"file": "materials/specs/spec-vida-resource-domain/resource-transfer-options.md", "annex": ["c363ddbe22", "81137c0999", "ed950dd045", "4039d9011e", "875ea30708", "2e4253cacc", "a8c327b558", "5aec1e5523", "7955da461d", "09089c0bb0", "d36de47d21", "e603e2c028", "f7ab582d9f", "96c684964a", "02be0c5d53", "b423bec563", "f6a7a8f788"]}
+  - {"file": "materials/specs/spec-vida-rights-reconciliation-proof/proof-options-and-fixtures.md", "annex": ["8922d769bc", "664a604f49", "99059f665b", "776565fd79", "b7de6ca94e", "bb421fe13a", "11f593fba2", "887ba11636", "fd320347c9", "a909b9e0a2", "906a4dac8d"]}
+  - {"file": "materials/specs/spec-vida-rights-reconciliation-proof/SPEC.md", "annex": ["32e750b272", "385f33fce7", "95abbeb00a", "d6017cbee3", "5f8b4c76cb", "d0cb020e09", "25b83551cf", "97b4c9efc3", "2386361d8a", "aa85bf288d", "5fb61ff3d1", "127a45f876", "7216685a4e", "057b3db8a2", "82c9092553", "28d8ea091a", "e9a7bcc3bc", "cee820fc75", "7a7ad242d9", "47993fd2a5", "eabbf54895", "23c1ec6668", "6f6a4069a7", "707109b200", "f66e3455a0", "c840ef18b4", "ac9abf288a", "6391913c3f"]}
+  - {"file": "materials/specs/spec-vida-schema-evolution/SPEC.md", "annex": ["4918ded19b", "dd7c45af7c", "41bc012945", "b17fad7c6f", "4d410bce7a", "0539337da4", "82d6f7bdb1", "9311547fad", "bacabc963c", "5337a77e63", "7e015e6af1", "2dc3e0e817", "228f3b1ada", "62f63f8d4e", "6aa10d9a5b", "3880c45057", "37e8849621", "0c8963f859", "0d4287fb1b", "70c81a3eb4", "b589af72b3", "43622c7998", "440e6dc596", "2ffde11c00", "3824c13a17", "3c732095b3", "4efe73d522", "c2dfce62a2", "42836ed07c", "ebae1f4c99", "72b2614574", "d20840fe85", "4da3474430", "af64eac2c4", "9293d25edf", "5dd620d673"]}
+  - {"file": "materials/specs/spec-vida-signed-log-engine/candidate-evaluation-and-conformance.md", "annex": ["88b201b521", "d6e06605e1", "480c05c300", "94f52d1d07", "975ac24460", "0fade9e125", "977db9aea9", "135687cf21", "d7dba69454", "8216d9a7d5", "735dc6958e", "d9710e23d1", "4572095cb7", "d014150923", "e48fb13d3f", "c1710d4a2f", "77595f2551", "d7059a3aa6", "08ac1f5afa", "cd991860e6", "0f26891fa2", "80e780cf06", "1d029c7237", "975799af85", "c54b48be4f", "67f394a3dd", "9b1cc1d785", "b89a1d37a3", "05c5ac04c4", "5e9021fac4", "7be24a2e7a", "31afd8ab3c", "9dee5a4eca", "856f4d673a", "98c732bf65", "6a747bdef7", "01d930c2e2", "c036abccdb", "39d6d44391", "22571fa40e", "1043cd836e", "b143ae22ee", "2bd0466647", "a701daa936", "3c36fe8eae", "9bbddda4e1", "f087d31e99", "a81755be8e", "24dd6ba458", "39da83b43b", "5ac896e582", "8a298669ee", "709ae6a5d1", "c49c6e6917", "a9dc890bea", "4f9a3d8c38", "09275d6fa0", "c52c67efad", "94c1299b52"]}
+  - {"file": "materials/specs/spec-vida-signed-log-engine/SPEC.md", "annex": ["bb49c99023", "e3c9116944", "b9b638f079", "e7d86f620f", "88a8999ff9", "5f00d4ea1e", "a6bb3ad820", "c6c05ee4e9", "516fff2121", "e4d40c044c", "d4263159b7", "0ffd35f387", "ea5bffab45", "8a5ae55a80", "162790adba", "32f93141d3", "dcd1d4c99d", "de341eb378", "38a6e8f62d", "b12e35daf9", "2f843ac7a4", "0bab382a63", "562acadcf7", "71d114e8dd", "c2d8ac9ee5", "8d96d33c55", "6e622c9796", "8ba500e768", "44a0a2ceef", "7cf22e69e6", "241557fe54", "63417ae093", "125ff2a82a", "4ec6537878", "7fe15d1888", "b3635f092e", "a67baf601d"]}
+  - {"file": "materials/specs/spec-vida-storage-provider/fault-injection-cases.md", "annex": ["018a45b8f2", "57c5f49536", "5a8be438e2", "87222effb4", "820e018c23", "7b42a6d414", "53bc31d38f", "9c80623471", "c4e045166f", "67e60bad30", "f31caad95d", "61c569fa6c", "b31a641af4", "73fb573ce2", "27c02d1970", "1446d0cdd6", "1f88783505", "6c084438f2", "a61bc4a8f3", "56aea8661a", "dfbf15907b", "c82618d233", "16ea954006", "d063f35ccf", "8f253dd045", "3f90ed474d", "b13969e993", "e7a547ea1f"]}
+  - {"file": "materials/specs/spec-vida-storage-provider/prototype-dispatch.md", "annex": ["0cfb4fd5db", "a69547afaa", "0411181089", "f69177c32a", "549a070f03", "d0f9809ba2", "a410b63be8", "255862a7cf", "2ff5682312", "e345240fb9", "88720cd041", "57363f90ee", "ec212e4d09", "3de840276c", "733b868c76", "540fc110f6", "418370bfc7", "7d85812c52", "96939d91fc", "37fc649196", "daf6a30c3b", "a6c8d487b6", "03af9b161b", "fc761c01db", "2160bfa7ff", "73fd2aafbe", "d0e7e7626d", "29071ddd01", "8827b358a3", "aa4d95b8d8", "4608c23a3c", "23ea34eed0", "632bedcdcc", "2a46144b00", "9c6afa9035", "6d2ab485a5", "69ab13cf85", "88ec5e85fd", "0e1d82055e", "ed94129041", "4b1c92c64d", "267c4f0995", "01be9e1cf9"]}
+  - {"file": "materials/specs/spec-vida-storage-provider/provider-contract-v1.md", "annex": ["d050e038c5", "da04bb2b43", "c76dcf860f", "5d88db83d2", "2f81e878b3", "f8dc950144", "0afeac5dee", "366137dc3b", "e7b08c7359", "ac49cfdc1c", "3ae8e87473", "0ebf28d7b2", "47b6773436", "7d068a5a4b", "c8fc3e1d65", "aecb45858f", "8519937c2c", "1bea2ed9d0", "06a4b8fc86", "f5177b1ea3", "483497238a", "99980aff49", "f80a0acbd3", "2b0c1d88f5", "f6dc040f9e", "f03048b399", "a43a49f41f", "d2939983d0", "f1833880b1", "7ae21b0df6", "7bb14f7146", "ad033d3502", "c84b18b61e", "e17810f318", "0aed444e32", "7dad133aac", "02103f9be8", "76809426a6", "af0580523c", "536e88a425", "b192217ee0", "527f746656", "db04b6aa3e", "81d5a0ea22", "0b69cba579", "a3f12e30dd", "b6dbb70cb4", "40cd9fb2d8", "73c72c58f8", "459aa9da0b", "deb5b54ce0", "6d9d07f263", "75219ce924", "c09b4e1939", "f92c7182bd", "9b9212cc1f", "1e64df2d0b", "a7d6488e8a", "1268fdf9f1", "7b138e9e64"]}
+  - {"file": "materials/specs/spec-vida-storage-provider/provider-evidence.md", "annex": ["4f4d88c51c", "39abb620a6", "0c3e1bf425", "51b9c29dbd", "45592243e5"]}
+  - {"file": "materials/specs/spec-vida-storage-provider/SPEC.md", "annex": ["512c02183f", "d9eb1de66b", "595bc7c6c3", "18fc78fee0", "03c69a48fc", "763a704a4a", "98ae68668a", "18f7dfec50", "add4c89fee", "524dd9aae1", "f0b5a4316e", "dd7332dc25", "108947b5ed", "e688241e18", "113024afba", "279fdc02eb", "b81f7b0943", "7f7e9ab4b6", "709c387519", "d795bf87db", "c2fac8cb9b", "28180a53f7", "7fafdf15a6", "d948bfd467", "440a652f14", "71fb7f77e5", "f0ea35e403", "8ecf243aa1", "c97d64b941", "8c028f7910", "2ee4f79ae3", "07979f1388", "fc79517322", "7abb36779d", "076b1263fa", "513807fc11", "704a208b8e", "81b8586224", "8234c15b7e"]}
+  - {"file": "materials/specs/spec-vida-storage-provider/storage-behavior.md", "annex": ["0e8bc233fc", "c633564b0f", "88e535d53b", "b68cd5ec92", "e20c47b5a0", "ef0395b7f8", "3e75940eec", "5c10c3eb20", "cc6fa2fd01", "f4453102cd", "1b3776f0b9", "d5dcdeceee", "78d8d7bfb9", "a89bd810dc", "fb120d6709", "4e2a3cf62b", "84056a6ddc", "267286dbe1", "bf3a4f5e18", "8c37e08bf7", "d4f77da8f5", "3d2ef3e11e", "b5bebb9672", "90402fe4e8", "197388b09c", "99e5972864", "ce4831df93", "39bf324b54", "06f044df58", "21c7fa6bd8", "7ebd90c8bb", "f3bd4dd919", "e1fc91d7ee", "db0b67e8de", "65c4002421", "b747dae07b", "504d53ace0", "b7bb3c0464", "fef0bf7604", "7ecefc04b0", "10b568fd1c", "f29ef6ab79", "c850c01fa4", "82fd6f96ba", "0a0ea6a3cf", "93533b0d82", "3fa642636e", "141ab6d765", "8e1656b1c3", "5d0d03e313", "a7f4797783", "627c4693c8"]}
+  - {"file": "materials/specs/spec-vida-tor-network-mode/SPEC.md", "annex": ["f4fe983203", "87d344c5b2", "34fe776b1e", "dc49e6eea4", "1f1d754987", "e806525c77", "ea3fedaa5f", "5bf9a695ed", "d4b989d27a", "616a9041ac", "61daf52df7", "6b983c3d5c", "1d307994f5", "18552faaa9", "3ee43f02c4", "a9c399f311", "c8006ced17", "895212a460", "013c66c747", "fb5607546e", "7e44c3a962", "eb79bb7f2f", "3fdb643b33", "2dbf539aab", "6b1c8ff71f", "cbc4de5aa2", "32a6480b28", "407e979f89", "0e3a06ec38", "26a16499c9", "42fc250cb8", "4956ac8172", "2f25aca187", "5ad8cfda96", "39afa803c7", "59cb8d78a7", "9700a9c2bc", "8f5308cac0"]}
+  - {"file": "materials/specs/spec-vida-tor-network-mode/web-feasibility-and-story.md", "annex": ["1ff172a198", "a7d22ba050", "9c527b7a82", "56b831659b", "628e4d7b89", "d8ffca5d16", "53e9396b8c", "c04f083ce9", "968df604e5", "924d095afd", "3b783ce51b", "42e9b57032", "85b2de2ee7", "e89189ff2a", "ada4b40bc1", "d2e82c21d9", "6eeb838a86", "9b2c23fcb0", "a80f26e474", "d5eecc3c2b", "80a818dce1", "abc94ee2e9", "4aa6c6165a", "101322099a", "846d6a8729", "fb940e014e", "4854674574", "4b6a0d622c", "02df0e0843", "fc147ac3e4", "78dbcedcd4", "c66c915e65", "463b7a90a3", "4184de35ec", "c9cc38e68b", "1c7155b866", "5e2e4dad1d", "8365c4c22f"]}
+  - {"file": "materials/specs/spec-vida-windows-shell/SPEC.md", "annex": ["32859ad0b7", "c10f551f28", "8eceadc5bd", "bc400ef260", "86cff8e758", "4f76a6fce6", "87663275c7", "82c00d9f2e", "39db30a6d0", "b1011bd195", "b221129b82", "00314dca08", "8d77ed5730", "974fd3472a", "39b638265b", "d690188c05", "2bbd32eb06", "463ea086b9", "df632196c5", "8164506485", "075a3dff65", "56cf5d0389", "f3c673dcfd", "ea2cf7db8a", "2aebccd972", "14278622f3", "9b2b1f0a5c"]}
+  - {"file": "materials/specs/spec-vida-windows-shell/windows-shell-conformance-cases.md", "annex": ["cb92ab174a", "0f3d147b48", "29bb22cfac", "2bcf27580b", "8b71ccc2e4"]}
+entries:
+  "aafa419173": "case: DEP-F01"
+  "f509e9767f": "case: DEP-F02"
+  "0e5927f5ff": "case: DEP-F03"
+  "1672890d01": "case: DEP-F04"
+  "0d07036b9a": "case: DEP-F05"
+  "3b06477fd1": "case: DEP-F06"
+  "7cdd2c8bec": "case: DEP-F07"
+  "420d2e6f19": "case: DEP-F08"
+  "e4f2677dd9": "case: DEP-F09"
+  "e9e115d947": "case: APR-F01"
+  "15fd0930e4": "case: APR-F02"
+  "cbebef07a7": "case: APR-F03"
+  "6799990887": "case: APR-F04"
+  "de0ac2bc46": "case: APR-F05"
+  "0e389c0708": "case: APR-F06"
+  "bc7eabb6ab": "case: APR-F07"
+  "aae55da5fc": "case: APR-F08"
+  "a9d75b32cb": "case: APR-F09"
+  "6389efbfa1": "case: APR-F10"
+  "24759cd329": "case: APR-F11"
+  "c1fdc55ef4": "case: APR-F12"
+  "fb84a14804": "case: APR-F13"
+  "07db462c19": "case: DIAG-F01"
+  "7439ffa401": "case: DIAG-F02"
+  "a4935193dd": "case: DIAG-F03"
+  "060afb5dc4": "case: DIAG-F04"
+  "9c18ac521c": "case: DIAG-F05"
+  "8414c0f56d": "case: DIAG-F06"
+  "cbba85aae3": "case: AUTH-F01"
+  "2c6df709a1": "case: AUTH-F02"
+  "55d2ad8d0b": "case: AUTH-F03"
+  "c48111e94f": "case: AUTH-F04"
+  "5303e5da5c": "case: AUTH-F05"
+  "ec9b035a8d": "case: AUTH-F06"
+  "fa227e0bb6": "case: AUTH-F07"
+  "52e37048c2": "case: AUTH-F08"
+  "1568aaf61c": "case: AUTH-F09"
+  "db229ed19a": "case: AUTH-F10"
+  "4de3f648ad": "case: AUTH-F11"
+  "59617a73c5": "case: AUTH-F12"
+  "87e9f71148": "case: AUTH-F13"
+  "84f583923c": "case: AUTH-F14"
+  "57da19bf12": "case: ONB-F01"
+  "2587b7c17d": "case: ONB-F02"
+  "22839b3a7c": "case: ONB-F03"
+  "722051fe85": "case: ONB-F04"
+  "d486017aff": "case: ONB-F05"
+  "993e6ea018": "case: ONB-F06"
+  "8e721cb16a": "case: ONB-F07"
+  "01128a9509": "case: ONB-F08"
+  "9e66577e6c": "case: ONB-F09"
+  "1a590ac2e6": "case: ONB-F10"
+  "193ce2f68d": "case: ONB-F11"
+  "4db1275b69": "case: ONB-F12"
+  "d32d838176": "case: ONB-F13"
+  "4a479a2624": "case: ONB-F14"
+  "791b952b05": "case: ONB-F15"
+  "cf9b4d9df6": "case: ONB-F16"
+  "b4ec1f7b96": "case: SEARCH-F01"
+  "2cd3b5f021": "case: SEARCH-F02"
+  "ed2556d5db": "case: SEARCH-F03"
+  "584da2f7ac": "case: SEARCH-F04"
+  "64ef050906": "case: SEARCH-F05"
+  "2bf069250c": "case: SEARCH-F06"
+  "dee8c1e239": "case: SEARCH-F07"
+  "91a289e37e": "case: SEARCH-F08"
+  "42cfab87af": "case: SEARCH-F09"
+  "ddc975fa03": "case: SEARCH-F10"
+  "dd9513a199": "case: SEARCH-F11"
+  "1e15a21643": "case: AV-F01"
+  "2e447f94aa": "case: AV-F02"
+  "bf52b73544": "case: AV-F03"
+  "87a0671467": "case: AV-F04"
+  "f63fb7837b": "case: AV-F05"
+  "efbc17eddc": "case: AV-F06"
+  "bb1ae720c8": "case: AV-F07"
+  "9f8b181df5": "case: AV-F08"
+  "c88094c57b": "case: AV-F09"
+  "39b90c2ae7": "case: AV-F10"
+  "d501f4899d": "case: AV-F11"
+  "f398005af3": "case: AV-F12"
+  "e091b5e841": "case: AV-F13"
+  "ee02d90909": "case: AV-F14"
+  "45a6879849": "case: ENV-F01"
+  "5e890fd58c": "case: ENV-F02"
+  "55f0a45aad": "case: ENV-F03"
+  "f5a7536a64": "case: ENV-F04"
+  "7c5098724a": "case: ENV-F05"
+  "bb5666de33": "case: ENV-F06"
+  "297e52f8f0": "case: ENV-F07"
+  "41ce58b318": "case: ENV-F08"
+  "3063a2a9f5": "case: ENV-F09"
+  "8e618a7d53": "case: ENV-F10"
+  "d84f536c01": "case: ENV-F11"
+  "46c0564c61": "case: ENV-F12"
+  "6a9ddff11d": "case: ENV-F13"
+  "ce461501c8": "case: REC-F01"
+  "bb3c9b6d80": "case: REC-F02"
+  "8e245e1aed": "case: REC-F03"
+  "8db8a6cec8": "case: REC-F04"
+  "0e4bd3b7e8": "case: REC-F05"
+  "7c4d544d68": "case: REC-F06"
+  "7cc135828e": "case: REC-F07"
+  "1633c70800": "case: REC-F08"
+  "82f757f6d3": "case: REC-F09"
+  "77a8e3ff04": "case: REC-F10"
+  "e1620d7eea": "case: REC-F11"
+  "9a4ecfddd6": "case: REC-F12"
+  "bb520c08a7": "case: REC-F13"
+  "1739ad3f93": "case: REC-F14"
+  "765d61bc2d": "case: REC-F15"
+  "04beaba480": "case: REC-F16"
+  "f838af2925": "case: REC-F17"
+  "a438bd61bc": "case: REC-F18"
+  "ac3c9b0c8c": "case: REC-F19"
+  "b014f99c20": "case: REC-F20"
+  "cb32870db2": "case: REC-F21"
+  "caf7ac5c1e": "case: REC-F22"
+  "e6aff15d37": "case: REC-F23"
+  "68af8e8620": "case: REC-F24"
+  "451713e5a1": "case: REC-F25"
+  "6b7a7c80d2": "case: REC-F26"
+  "8cf1ff05bb": "case: REC-F27"
+  "71849c425e": "case: REC-F28"
+  "482453323a": "case: REC-F29"
+  "863b5d1efa": "case: REC-F30"
+  "3ba374aabe": "case: REC-F31"
+  "6c42e58c55": "case: REC-F32"
+  "66583998f1": "case: REC-F33"
+  "3c7e593bc9": "case: REC-F34"
+  "0e3a5c2a67": "case: REC-F35"
+  "a5a07ac554": "case: PORT-F01"
+  "46d5bfdff7": "case: PORT-F02"
+  "57e4ee98a6": "case: PORT-F03"
+  "fb07bfdfb8": "case: PORT-F04"
+  "4b0563731b": "case: PORT-F05"
+  "376637f122": "case: PORT-F06"
+  "fd7199cc58": "case: PORT-F07"
+  "296d9032e2": "case: PORT-F08"
+  "c8442e11b4": "case: PORT-F09"
+  "1cce272100": "case: PORT-F10"
+  "4c99c52d4d": "case: PORT-F11"
+  "9803320ade": "case: EFF-F01"
+  "45946f95cc": "case: EFF-F02"
+  "a3f1a4840a": "case: EFF-F03"
+  "93818ba5f0": "case: EFF-F04"
+  "f4fccd5a65": "case: EFF-F05"
+  "e731d1a536": "case: EFF-F06"
+  "0192234171": "case: EFF-F07"
+  "9fcf2fc56f": "case: EFF-F08"
+  "125e4238d2": "case: EFF-F09"
+  "d3ee399102": "case: EFF-F10"
+  "308234155c": "case: EFF-F11"
+  "7105462d16": "case: EFF-F12"
+  "858b3e9793": "case: EFF-F13"
+  "4f09500ba3": "case: EFF-F14"
+  "90b2bd98f9": "case: EFF-F15"
+  "56598d57f8": "case: EFF-F16"
+  "3b68b00743": "case: EFF-F17"
+  "01c0ecbf54": "case: CMP-F01"
+  "2a343c84ac": "case: CMP-F02"
+  "9b55d84fc4": "case: CMP-F03"
+  "45d29adea8": "case: CMP-F04"
+  "5d39d211ab": "case: CMP-F05"
+  "1e8e43e936": "case: CMP-F06"
+  "294fdb974a": "case: CMP-F07"
+  "6491015956": "case: CMP-F08"
+  "6c0ced27ce": "case: CMP-F09"
+  "9674d66a8b": "case: CMP-F10"
+  "494171c49c": "case: CMP-F11"
+  "d65eb66752": "case: CMP-F12"
+  "d450cfd4b2": "case: RRP-F01"
+  "f3f6cfb3bc": "case: RRP-F02"
+  "ade1daa916": "case: RRP-F03"
+  "2560a5fbe4": "case: RRP-F04"
+  "3f61fa87fb": "case: RRP-F05"
+  "1ede22394f": "case: RRP-F06"
+  "1f61d08d03": "case: RRP-F07"
+  "95c48be6bb": "case: RRP-F08"
+  "25e826ecff": "case: RRP-F09"
+  "f6654dfb29": "case: RRP-F10"
+  "21a1f31c39": "case: RRP-F11"
+  "a9f619e7cd": "case: RRP-F12"
+  "a9d0669775": "case: RRP-F13"
+  "acbf93b583": "case: RRP-F14"
+  "a4d0519746": "case: RRP-F15"
+  "a810a131cd": "case: RRP-F16"
+  "ec0aa3715d": "case: RRP-F17"
+  "25d1fa0c79": "case: RRP-F18"
+  "919114625a": "case: RRP-F19"
+  "6064fa9bf2": "case: WIN-F01"
+  "ec22fb0538": "case: WIN-F02"
+  "c383fa3767": "case: WIN-F03"
+  "61917cf12d": "case: WIN-F04"
+  "d755e9680c": "case: WIN-F05"
+  "a53758b3d8": "case: WIN-F06"
+  "14ef54d910": "case: WIN-F07"
+  "40622118a9": "case: WIN-F08"

@@ -51,7 +51,7 @@ fn check_stubs(stubs: yaml.Doc, nav: yaml.Doc, mut issues: Vec<str>) -> bool {
         let cursor = stubs.first_child(seq)
         while cursor is .Some(item) {
             let .Some(label) = stubs.as_str(item) else { return false }
-            let _ = known.insert(move label)
+            if !known.insert(label.clone()) { issues.push("повтор заглушки: $label") }
             cursor = stubs.next_child(seq,item)
         }
         group = stubs.next_child(root,seq)

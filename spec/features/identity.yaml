@@ -1,8 +1,11 @@
 id: identity
 title: Ідентичність, профіль і відновлення
+contracts: [identity-domain-contract, persona-controller-recovery-wire-v1]
 status: approved
 decided: 2026-12-26
 screens:
+  backup_file: [BKP-08, BKP-09, BKP-28, BKP-29, RCV-17]
+  profile_fields: [PRF-14, PRF-15, PRF-16, PRF-17, PRF-18, PRF-19, PRF-20, PRF-21]
   onboarding: [ONB-01, ONB-02]
   recovery: [RCV-01, RCV-02]
   devices: [DEV-02, DEV-04, DEV-05, DEV-06, DEV-10, DEV-14]

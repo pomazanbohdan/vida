@@ -1,0 +1,179 @@
+namespace vida.tools.web
+
+@derive(std.Json)
+struct Count { key: str, occurrences: u64, screens: u64 }
+
+@derive(std.Json)
+struct Manual { id: str, why: str }
+
+fn manual_gaps() -> Vec<Manual> needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error } {
+    let doc = yaml.parse(std.sys.Fs.read_text("../spec/ui/gaps.yaml")?)?
+    let out = Vec.new<Manual>()
+    let root = doc.root_id() ?? return out
+    let features = doc.get(root,"features") ?? return out
+    for i in 0..doc.child_count(features) {
+        let .Some(entry) = doc.at(features,i) else { continue }
+        let .Some(id) = doc.get(entry,"id") else { continue }
+        let .Some(why) = doc.get(entry,"why") else { continue }
+        out.push(Manual { id: doc.as_str(id) ?? "", why: doc.as_str(why) ?? "" })
+    }
+    move out
+}
+
+fn gap_error(message: str) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_err_bytes(std.bytes.of_str("$message\n"))?
+    1
+}
+
+fn tally(rows: Vec<Review>) -> Vec<Count> {
+    let totals = Map.new<str,u64>()
+    let affected = Map.new<str,u64>()
+    for row in rows {
+        let seen = Set.new<str>()
+        let labels = Vec.new<str>()
+        for state in row.missing { labels.push("state:$state") }
+        for f in row.findings {
+            if f.kind == "action" || f.kind == "input" { labels.push("${f.kind}:${f.value}") }
+            else { labels.push(f.kind.clone()) }
+        }
+        for key in labels {
+            let n = totals.get(key) ?? 0
+            totals.insert(key.clone(),n+1)
+            if seen.insert(key.clone()) {
+                let count = affected.get(key) ?? 0
+                affected.insert(key.clone(),count+1)
+            }
+        }
+    }
+    let keys = totals.keys()
+    keys.sort()
+    let out = Vec.new<Count>()
+    for key in keys {
+        out.push(Count { key: key.clone(), occurrences: totals.get(key) ?? 0, screens: affected.get(key) ?? 0 })
+    }
+    move out
+}
+
+fn matches_gap(row: Review, filter: str) -> bool {
+    if filter.is_empty() { return true }
+    if filter == "state" && !row.missing.is_empty() { return true }
+    for item in row.missing { if filter == "state:$item" { return true } }
+    for kit in row.kits { if filter == "kit:$kit" { return true } }
+    for f in row.findings {
+        if filter == f.kind || filter == "${f.kind}:${f.value}" { return true }
+    }
+    false
+}
+
+@derive(Copy, std.Json)
+struct Summary { screens: u64, actions: u64, navigable: u64, unsupported: u64, affected: u64, missing: u64, raw: u64 }
+
+fn summarize(rows: Vec<Review>) -> Summary {
+    let affected: u64 = 0
+    let actions: u64 = 0
+    let mapped: u64 = 0
+    let missing: u64 = 0
+    let raw: u64 = 0
+    for row in rows {
+        if row.actions > row.navigable { affected += 1 }
+        actions += row.actions
+        mapped += row.navigable
+        missing += row.missing.len()
+        raw += row.raw
+    }
+    Summary { screens: rows.len(), actions: actions, navigable: mapped, unsupported: actions-mapped, affected: affected, missing: missing, raw: raw }
+}
+
+fn show_gaps(rows: Vec<Review>, totals: Vec<Count>, limit: u64, detail: bool) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let s = summarize(rows)
+    let lines: Vec<str> = ["Екрани ${rows.len()} · Web-навігація ${s.navigable}/${s.actions} дій · без обробника ${s.unsupported} (${s.affected} екранів) · відсутні стани ${s.missing} · літерали ${s.raw}"]
+    if !detail {
+        for t in totals { lines.push("${t.key} ${t.occurrences} · ${t.screens} екранів") }
+    } else {
+        for i in 0..rows.len() {
+            if i >= limit { lines.push("ще ${rows.len()-limit} · -n N або --json"); break }
+            let row = rows[i]
+            let labels = Vec.new<str>()
+            for f in row.findings {
+                if f.kind == "action" || f.kind == "input" { distinct(mut labels,f.value) }
+                else { distinct(mut labels,f.kind) }
+            }
+            lines.push("${row.id} ${row.title} · ${row.navigable}/${row.actions} · макет ←${row.designIncoming.len()} →${row.designTargets.len()} Web →${row.webTargets.len()} · ${std.text.join(row.missing,",")} ${std.text.join(labels,",")}")
+        }
+    }
+    std.sys.Stdio.write_out("${std.text.join(lines,"\n")}\n")?
+}
+
+pub fn gaps(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Process } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
+    if args.contains("--help") || args.contains("-h") {
+        std.sys.Stdio.write_out("vd gaps [ID…] [--find КЛЮЧ] [-n N] [--json | --export]\nЗвірити поточні дані UI, сценарії, токени й реалізацію Web.\n--find  action:toggle, state:offline, kit:input, icon, token, label:route, label:empty, touch, input:field або hotspot\n-n N    Рядків у текстовій вибірці (типово 10)\n--json  Усі вибрані екрани, вузли, залежності та причини\n--export  Записати вибірку й граф модулів Blood у build/ui/gaps.json\n")?
+        return 0
+    }
+    let ids = Vec.new<str>()
+    let filter = ""
+    let limit: u64 = 10
+    let json = args.contains("--json")
+    let save = args.contains("--export")
+    if save && json { return gap_error("Виберіть --json або --export")? }
+    let i: u64 = 0
+    while i < args.len() {
+        let arg = args[i]
+        if arg == "--find" {
+            i += 1
+            filter = args.get(i) ?? ""
+            if filter.is_empty() || filter.starts_with("-") { return gap_error("Потрібен ключ --find")? }
+        } else if arg == "-n" {
+            i += 1
+            limit = std.num.parse_u64(args.get(i) ?? "") ?? 0
+            if limit == 0 { return gap_error("Потрібне додатне -n N")? }
+        } else if vida.ir.valid_id(arg) { distinct(mut ids,arg) }
+        else if arg != "--json" && arg != "--export" { return gap_error("Невідомий аргумент $arg · vd gaps --help")? }
+        i += 1
+    }
+    let key = vida.design.generation_key(vida.design.extraction_key()?)?
+    if !vida.design.current("../test-app/src/generated",key)? { return gap_error("Дані UI застаріли. Виконайте vd generate")? }
+    let status = vida.tools.exporter.generate(true)?
+    if status != 0 { return status }
+    let doc = std.json.Doc.parse(std.sys.Fs.read_text("../build/ui/vida-v1.json")?)?
+    let progress = std.json.Doc.parse(std.sys.Fs.read_text("../build/ui/progress.json")?)?
+    let .Some(pages) = doc.root().get("screens") else { return gap_error("Немає screens")? }
+    let all = collect_reviews(pages,progress.root(),vida.tools.exporter.token_scale()?)
+    let platform = yaml.parse(std.sys.Fs.read_text("../spec/ui/platforms.yaml")?)?
+    let .Some(root) = platform.root_id() else { return gap_error("platforms.yaml")? }
+    let .Some(touch) = platform.get(root,"min_touch") else { return gap_error("min_touch")? }
+    let minimum = platform.as_u64(touch) ?? 0
+    if minimum == 0 { return gap_error("min_touch")? }
+    let bounds = touch_report(minimum)?
+    let seen = Set.new<str>()
+    let selected = Vec.new<Review>()
+    for row in all {
+        if !ids.is_empty() && !ids.contains(row.id) { continue }
+        let _ = seen.insert(row.id.clone())
+        let item = row.clone()
+        for hit in bounds.remove(row.id) ?? Vec.new<Finding>() { item.findings.push(hit.clone()) }
+        if matches_gap(item,filter) { selected.push(move item) }
+    }
+    for id in ids { if !seen.contains(id) { return gap_error("Немає екрана $id")? } }
+    let totals = tally(selected)
+    if json || save {
+        let modules = "null"
+        if save {
+            let cmd = std.sys.command("blood")
+            cmd.args = ["map","--deps","--limit","10000","--json","--frozen"]
+            let res = std.sys.Process.run_status(cmd)?
+            if res.status != (std.sys.Exit.Code { code: 0 }) { return gap_error(res.stderr)? }
+            let graph = std.json.Doc.parse(res.stdout)?
+            if graph.root().get("deps").is_none() { return gap_error("blood map не повернув deps")? }
+            modules = graph.root().encode()
+        }
+        let manual = manual_gaps()?
+        let report = "{\"minTouch\":$minimum,\"source\":${std.json.encode(key)},\"filter\":${std.json.encode(filter)},\"summary\":${std.json.encode(summarize(selected))},\"totals\":${std.json.encode(totals)},\"projectFeatures\":${std.json.encode(manual)},\"screens\":${std.json.encode(selected)},\"modules\":$modules}\n"
+        if json { std.sys.Stdio.write_out(report)?; return 0 }
+        let file = "../build/ui/gaps.json"
+        if (std.sys.Fs.read_text(file) ?? "") != report { std.sys.Fs.write_atomic(file,std.bytes.of_str(report))? }
+        std.sys.Stdio.write_out("build/ui/gaps.json · ${selected.len()} екранів\n")?
+        return 0
+    }
+    show_gaps(selected,totals,limit,!ids.is_empty() || !filter.is_empty())?
+    0
+}

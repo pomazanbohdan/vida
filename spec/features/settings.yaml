@@ -3,6 +3,7 @@ title: Налаштування, довідка й умови
 status: approved
 decided: 2026-12-28
 screens:
+  appearance: [SET-02]
   main: [SET-01, SET-36]
   search: [SET-38]
   help: [SET-39, SET-40, SET-41]

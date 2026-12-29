@@ -69,11 +69,20 @@ pub fn verify(screens: Set<str>, cases: Set<str>, mut rules: Set<str>, mut issue
     if !ok { issues.push("ID: некоректний spec/screens.yaml (issued, retired)") }
     let .Some(features) = read_features()? else { return 0 }
     let owners = Map.new<str,str>()
+    let names = Set.new<str>()
     for f in features {
+        if !names.insert(f.id.clone()) { issues.push("повтор функції ${f.id}") }
         if !check_feature(f,screens,cases,mut owners,mut issues) {
             issues.push("правила: некоректний файл ${f.file}")
         }
     }
+    let rows = matrix(features,mut issues)?
+    for row in rows {
+        let id = std.text.splitn(row,"\t",2).get(0) ?? ""
+        if !screens.contains(id) { issues.push("зв’язки: немає $id у прототипі") }
+        if row.contains("\tunlinked\t") { issues.push("зв’язки: $id без опису, перевірте vd trace --gaps") }
+    }
+    if rows.len() != screens.len() || trace_text(rows) != saved_trace() { issues.push("Зв’язки: звірте vd design check і vd trace --write") }
     for key in owners.keys_view() { let _ = rules.insert(key.clone()) }
     features.len()
 }

@@ -1,8 +1,12 @@
 id: notes
 title: Нотатки й знання
+contracts: [crdt-editor-conformance]
 status: approved   # перенесено з чернетки SPEC: лише погоджене
 decided: 2026-12-27
 screens:
+  personal_notes: [NOTE-54, NOTE-55]
+  project_access: [NOTE-56, NOTE-57, NOTE-58, NOTE-67, NOTE-68, NOTE-69, NOTE-70, NOTE-71]
+  note_folders: [NOTE-59, NOTE-60, NOTE-61, NOTE-62, NOTE-63, NOTE-64, NOTE-65, NOTE-66]
   lists: [NOTE-01, NOTE-02, NOTE-03, NOTE-04, NOTE-05, NOTE-06, NOTE-07, NOTE-08, NOTE-09, NOTE-10, NOTE-21]
   editor: [NOTE-11, NOTE-12, NOTE-13, NOTE-14, NOTE-15, NOTE-16, NOTE-17, NOTE-18, NOTE-19]
   states: [NOTE-20, NOTE-24, NOTE-25, NOTE-26, NOTE-27, NOTE-28, NOTE-29, NOTE-30, NOTE-53]

@@ -1,0 +1,34 @@
+namespace vida.tools.web
+
+test "gap scanner follows confirmation destinations without counting them as live clicks" {
+    let pages = std.json.Doc.parse("[{\"screen\":\"AAA-01\",\"root\":{\"id\":\"x\",\"action\":{\"type\":\"confirm\",\"then\":{\"type\":\"done\",\"to\":\"AAA-02\"}},\"children\":[{\"id\":\"y\",\"action\":{\"type\":\"navigate\",\"to\":\"AAA-02\"}}]}},{\"screen\":\"AAA-02\",\"root\":{\"id\":\"z\",\"action\":{\"type\":\"back\"}}}]")?
+    let p = std.json.Doc.parse("{\"rows\":[{\"id\":\"AAA-01\",\"missing\":[\"offline\"]}]}")?
+    let rows = collect_reviews(pages.root(),p.root(),Map.new<str,Vec<str>>())
+    assert rows[0].actions == 2 && rows[0].navigable == 1
+    assert rows[0].designTargets == ["AAA-02"] && rows[1].designIncoming == ["AAA-01"]
+    assert matches_gap(rows[0],"state:offline") && matches_gap(rows[0],"action:confirm")
+    assert matches_gap(rows[0],"label") && !matches_gap(rows[1],"label")
+    assert rows[1].navigable == 1 && rows[1].findings.is_empty()
+}
+
+test "gap scanner distinguishes repeated fallback glyphs, tokens and untouched variants" {
+    let pages = std.json.Doc.parse("[{\"screen\":\"AAA-01\",\"states\":[\"AAA-02\"],\"root\":{\"id\":\"x\",\"kit\":\"icon\",\"icon\":\"missing\",\"style\":{\"g\":3},\"children\":[{\"id\":\"y\",\"kit\":\"icon\",\"icon\":\"missing\"},{\"id\":\"z\",\"kit\":\"icon\",\"icon\":\"plus\"}]},\"hotspots\":[{\"action\":{\"type\":\"sheet\",\"to\":\"AAA-02\"}}]}]")?
+    let scale = Map.new<str,Vec<str>>()
+    scale.insert("space",["4"])
+    let rows = collect_reviews(pages.root(),pages.root(),scale)
+    assert rows[0].webTargets.is_empty() && rows[0].designTargets == ["AAA-02"]
+    assert rows[0].variants == ["AAA-02"] && rows[0].navigable == 0
+    assert matches_gap(rows[0],"token:g 3") && matches_gap(rows[0],"hotspot") && matches_gap(rows[0],"kit:icon")
+    let counts = tally(rows)
+    assert counts.len() == 3
+    assert counts[1].key == "icon" && counts[1].occurrences == 2 && counts[1].screens == 1
+}
+
+test "route labels and editable candidates stay separate from missing actions" {
+    let pages = std.json.Doc.parse("[{\"screen\":\"AAA-01\",\"root\":{\"label\":\"AAA-02 Home\",\"action\":{\"type\":\"navigate\",\"to\":\"AAA-02\"},\"children\":[{\"source\":{\"kind\":\"field\"},\"action\":{\"type\":\"none\"}}]}}]")?
+    let rows = collect_reviews(pages.root(),pages.root(),Map.new<str,Vec<str>>())
+    assert link_label("AAA-02 Home","AAA-02") == "Home" && link_label("Home","AAA-02") == "Home"
+    assert !matches_gap(rows[0],"label:route") && matches_gap(rows[0],"input:field")
+    let s = summarize(rows)
+    assert s.navigable == 1 && s.actions == 1 && s.affected == 0
+}

@@ -8,11 +8,11 @@ rules:
   - {path: "docs/00-governance/**", fate: norm}
   - {path: "docs/01-product/feature-candidates.md", fate: archive, note: "невибрані можливості"}
   - {path: "docs/01-product/**", fate: norm}
-  - {path: "docs/02-requirements/**", fate: migrate}
+  - {path: "docs/02-requirements/**", fate: keep, note: "Джерела й додатки під контролем spec/ledger"}
   - {path: "docs/03-architecture/**", fate: norm}
   - {path: "docs/_templates/**", fate: keep}
   - {path: "docs/README.md", fate: keep}
-  - {path: "materials/specs/**", fate: migrate}
+  - {path: "materials/specs/**", fate: keep, note: "Контракти й кейси під контролем spec/ledger"}
   - {path: "materials/planning-artifacts/research/**", fate: archive}
   - {path: "materials/planning-artifacts/ux-designs/**", fate: migrate}
   - {path: "materials/planning-artifacts/prds/**", fate: migrate}
@@ -23,6 +23,7 @@ rules:
   - {path: "research/**", fate: archive}
   - {path: "docs/research/**", fate: archive}
   - {path: "design/**", fate: keep}
+  - {path: "spec/features/**", fate: norm, note: "Статус кожного правила визначає файл функції"}
   - {path: "spec/**", fate: keep}
   - {path: "blood/**", fate: keep}
   - {path: "test-app/**", fate: keep}

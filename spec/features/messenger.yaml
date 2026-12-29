@@ -1,9 +1,13 @@
 id: messenger
 title: Чати й форум
+contracts: [e2ee-calls-conformance, durable-delivery-contract]
 status: review   # перенесено зі spec-vida-messenger-forum (draft); REQ-CHAT — не нові рішення
 decided: 2026-12-26
 question: OQ-0082
 screens:
+  personal_threads: [CHL-28, CHL-29, CHL-30, INF-42, INF-43, INF-44, MSG-60, MSG-61, MSG-62, MSG-63, MSG-64, MSG-65, MSG-66]
+  channel_actions: [CHN-20, CHN-21, CHN-22]
+  forum_actions: [FRM-22, FRM-23, FRM-24, FRM-25]
   msg: [MSG-01, MSG-02, MSG-08, MSG-03, MSG-04, MSG-18, MSG-17, MSG-19, MSG-20, MSG-33, MSG-34, MSG-35, MSG-36, MSG-45, MSG-46, MSG-47, MSG-23, MSG-24, MSG-25, MSG-26, MSG-27, MSG-28, MSG-29, MSG-30, MSG-31, MSG-32, MSG-09, MSG-05, MSG-06, MSG-07, MSG-11, MSG-12, MSG-13, MSG-44, MSG-14, MSG-15, MSG-16, MSG-38, MSG-42, MSG-37, MSG-39, MSG-40, MSG-41, MSG-21, MSG-22, MSG-43, MSG-10]
   chl: [CHL-01, CHL-06, CHL-19, CHL-20, CHL-21, CHL-07, CHL-02, CHL-03, CHL-04, CHL-26, CHL-22, CHL-17, CHL-08, CHL-09, CHL-23, CHL-24, CHL-25, CHL-05, CHL-10, CHL-11, CHL-12, CHL-13, CHL-14, CHL-15, CHL-16, CHL-18]
   act: [ACT-01, ACT-02, ACT-05, ACT-06, ACT-10, ACT-04, ACT-03, ACT-07, ACT-08, ACT-09]

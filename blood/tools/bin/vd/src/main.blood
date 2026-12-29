@@ -57,7 +57,7 @@ pub fn main() -> u8 needs { std.sys.Clock, std.sys.Fs, std.sys.Stdio, std.sys.En
     let name = parts[0]
     let args = parts.slice(1,parts.len())
     if name == "--help" || name == "-h" || name == "help" {
-        std.sys.Stdio.write_out("vd [--quiet | --json] КОМАНДА [опції] · vd КОМАНДА --help\n--quiet  Лише помилки. --json  Код завершення та stdout у JSON.\nverify · audit · baseline · snapshot   Перевірки та еталони\nspec · units · repo · access · l10n    Пошук і правила\ndesign · graph · generate · ir         Макет і дані UI\nclassify · progress · preview [--watch] Стани екранів\nweb build   Зібрати WASM для Pages\nbuild       Зібрати CLI в build/bin\ngate        Перевірки Git і CI\ntest gates [--case ID]   Самоперевірка\nblood-index   Каталог пакетів\n")?
+        std.sys.Stdio.write_out("vd [--quiet | --json] КОМАНДА [опції] · vd КОМАНДА --help\n--quiet  Лише помилки. --json  Код завершення та stdout у JSON.\nverify · audit · baseline · snapshot   Перевірки та еталони\ntrace · spec · units · repo · access · l10n    Пошук і правила\ndesign · graph · generate · ir         Макет і дані UI\nclassify · progress · preview [--watch] Стани екранів\ngaps        Прогалини Web, стани, залежності й експорт\nweb build   Зібрати WASM для Pages\nbuild       Зібрати CLI в build/bin\ngate        Перевірки Git і CI\ntest gates [--case ID]   Самоперевірка\nblood-index   Каталог пакетів\n")?
         return 0
     }
     if name == "access" { return vida.audit.access.run_cli(args)? }
@@ -70,10 +70,12 @@ pub fn main() -> u8 needs { std.sys.Clock, std.sys.Fs, std.sys.Stdio, std.sys.En
     if name == "graph" { return vida.tools.graph.run_cli(args)? }
     if name == "l10n" { return vida.audit.l10n.run_cli(args)? }
     if name == "repo" { return vida.audit.repo.run_cli(args)? }
+    if name == "trace" { return vida.audit.spec.trace(args)? }
     if name == "spec" { return vida.audit.spec.run_cli(args)? }
     if name == "states" { return vida.audit.states.run_cli(args)? }
     if name == "units" { return vida.audit.units.run_cli(args)? }
     if name == "verify" { return vida.audit.verify.run_cli(args)? }
+    if name == "gaps" { return vida.tools.web.gaps(args)? }
     if name == "web" { return vida.tools.web.run_cli(args)? }
     std.sys.Stdio.write_err_bytes(std.bytes.of_str("Невідома команда $name. vd --help\n"))?
     2

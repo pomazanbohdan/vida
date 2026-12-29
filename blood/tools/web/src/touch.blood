@@ -1,0 +1,46 @@
+namespace vida.tools.web
+
+// The IR omits relative rectangles. Inspect original layout bounds before
+// any expansion by a host. Small bounds are review candidates, not failures.
+fn touch_bounds(n: std.json.DocNode, path: str, minimum: u64, nested: bool, mut hits: Vec<Finding>) {
+    let inside = nested
+    if n.get("l") is .Some(link) && n.get("r") is .Some(rect) {
+        let kind = vida.ir.text(link,"k")
+        if rect.at(2) is .Some(w) && rect.at(3) is .Some(h) {
+            let width = std.f64.to_u64(std.f64.floor(w.as_f64() ?? 0.0))
+            let height = std.f64.to_u64(std.f64.floor(h.as_f64() ?? 0.0))
+            if width < minimum || height < minimum {
+                hits.push(Finding { node: path.clone(), kind: if nested { "nested-touch" } else { "touch" }, value: "$kind ${w.encode()}×${h.encode()} ${vida.ir.text(n,"n")}" })
+            } else { inside = true }
+        }
+    }
+    if n.get("ch") is .Some(children) {
+        for i in 0..children.len() {
+            if children.at(i) is .Some(child) { touch_bounds(child,"$path/ch/$i",minimum,inside,mut hits) }
+        }
+    }
+}
+
+fn touch_report(minimum: u64) -> Map<str,Vec<Finding>> needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let dir = "../test-app/src/generated/screens"
+    let out = Map.new<str,Vec<Finding>>()
+    for file in std.sys.Fs.list(dir)? {
+        if !file.name.ends_with(".json") { continue }
+        let doc = std.json.Doc.parse(std.sys.Fs.read_text("$dir/${file.name}")?)?
+        let root = doc.root()
+        let pages = root.fields()
+        while pages.next(root) is .Some(page) {
+            let hits = Vec.new<Finding>()
+            touch_bounds(page.value,page.key_str(),minimum,false,mut hits)
+            if !hits.is_empty() { out.insert(page.key_str(),move hits) }
+        }
+    }
+    move out
+}
+
+test "minimum touch includes the boundary and excludes decorative children" {
+    let doc = std.json.Doc.parse("{\"ch\":[{\"r\":[0,0,43.5,60],\"l\":{\"k\":\"icon\"}},{\"r\":[0,0,44,44],\"l\":{}},{\"r\":[0,0,1,2]}]}")?
+    let hits = Vec.new<Finding>()
+    touch_bounds(doc.root(),"AAA-01",44,false,mut hits)
+    assert hits.len() == 1 && hits[0].node == "AAA-01/ch/0"
+}

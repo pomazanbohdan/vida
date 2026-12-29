@@ -1,7 +1,7 @@
 ---
 id: SPEC-INDEX
 status: review
-last_updated: 2026-12-23
+last_updated: 2026-12-29
 ---
 
 # Technical specifications
@@ -10,6 +10,10 @@ last_updated: 2026-12-23
 
 | Specification | Scope | Status | Implementation |
 |---|---|---|---|
+| [SPEC-ADAPTIVE-001](adaptive-layout.md) | Компонування та ввід | draft | design |
+| [SPEC-L10N-SYSTEM-001](localization-system.md) | Каталоги й локалі | draft | partial |
+| [SPEC-OPERATION-SEMANTICS-DRAFT](operation-semantics-catalog.md) | Семантика операцій | draft | partially-approved |
+| [SPEC-PERSONA-CONTROLLER-RECOVERY-WIRE-V1](persona-controller-recovery-wire-v1.md) | Відновлення Persona | experimental-headless-proof | reference |
 | [SPEC-IDENTITY-001](identity-domain-contract.md) | Persona, bindings, public projection, devices і transitions | approved | unplanned |
 | [SPEC-NODE-HOST-001](vida-node-host-contract.md) | Iroh endpoint/router і platform network lifecycle | approved | unplanned |
 | [SPEC-DURABLE-DELIVERY-001](durable-delivery-contract.md) | Offline encrypted store-and-forward та ACK state | approved | unplanned |

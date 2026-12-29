@@ -1,0 +1,15 @@
+id: diagnostics-feedback
+title: "Diagnostics і feedback без централізованого tracking"
+status: review
+source_status: review
+origin: docs/02-requirements/diagnostics-feedback-requirements.md
+rules:
+  - {"id": "REQ-DIAG-001", "text": "VIDA `MUST` зберігати crash/diagnostic evidence спочатку локально, окремо за Persona, у захищеному bounded storage."}
+  - {"id": "REQ-DIAG-002", "text": "Release 1 `MUST NOT` автоматично відправляти diagnostic bundle без явної згоди користувача."}
+  - {"id": "REQ-DIAG-003", "text": "Після crash користувач `MUST` мати preview перед надсиланням: версія/build, ОС, device class, stack/panic, component state і технічні operation IDs; message/note/file content, contacts, keys, tokens та raw Persona IDs `MUST` бути виключені за замовчуванням."}
+  - {"id": "REQ-DIAG-004", "text": "Користувач `MAY` явно додати опис, screenshot або вибраний контент після окремого попередження."}
+  - {"id": "REQ-DIAG-005", "text": "Основний канал `SHOULD` використовувати вбудований Support Contact/Persona у Messenger: diagnostic bundle є зашифрованим вкладенням до звичайного support conversation і повертає receipt/ticket ID."}
+  - {"id": "REQ-DIAG-006", "text": "Якщо Messenger/Core не може відправити report, client `MUST` дозволити encrypted export bundle через platform share/save flow."}
+  - {"id": "REQ-DIAG-007", "text": "Support recipient `MUST` мати окремі access, retention, audit, key-rotation і deletion rules; support identity `MUST NOT` отримувати доступ до інших Spaces або Personas."}
+  - {"id": "REQ-DIAG-008", "text": "Opt-in background crash upload, якщо буде додано, `MUST` бути окремим режимом від ручного support message, вимкненим за замовчуванням і некорельованим між Personas."}
+  - {"id": "REQ-DIAG-009", "text": "Локальний report і серверна копія `MUST` мати видимі користувачу retention/deletion rules до активації каналу."}

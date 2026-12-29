@@ -1,8 +1,6 @@
 sources:
   - {"file":"materials/specs/spec-vida-files/SPEC.md"}
   - {"file":"materials/specs/spec-vida-files/file-conformance-cases.md"}
-  - {"file":"docs/02-requirements/access-control-requirements.md","section":"### REQ-ACL-024 — Вкладення файла для аудиторії без доступу"}
-  - {"file":"docs/02-requirements/transport-sync-requirements.md","section":"## Автозавантаження та мобільна мережа"}
 entries:
   "ab7be72236": "rule: FILE-N02; oq: OQ-0029; rule: REQ-DL-002"   # **Decision-gated contract.** File behavior approved for Release 1 is a
   "40b17c11b5": "drop: мотивація розділу, поведінку несуть FILE-R01–R07"   # People need files that belong to their Spaces and can be reused in mes
@@ -65,21 +63,3 @@ entries:
   "ff65e901a1": "oq: OQ-0033; oq: OQ-0034"   # - The exact conflict acceptance proof is still `OQ-0033/0034`; transpo
   "4dd3fa40da": "rule: FILE-C03"   # - `FILE-F15` asserts the existing access boundary, not a sharing flow.
   "da8f88410f": "rule: FILE-C01"   # - Unless a scenario is explicitly OS-specific, these cases run on inst
-  "52159e1aac": "drop: заголовок, правила — REQ-ACL-024.1–6"   # ### REQ-ACL-024 — Вкладення файла для аудиторії без доступу
-  "5ddb14179f": "drop: дата, OQ й сфера — поля decided, question, applies"   # Рішення власника продукту 2026-12-26 (`OQ-0083`).
-  "df4edfa783": "drop: дата, OQ й сфера — поля decided, question, applies"   # Правило діє в чатах, каналах, нотатках, задачах і подіях.
-  "8ef0bcf209": "rule: REQ-ACL-024.1"   # - Новий файл, доданий із пристрою прямо в розмову чи ресурс, `MUST` от
-  "1d0888d1ff": "rule: REQ-ACL-024.2"   # - Коли наявний File читають не всі з аудиторії, клієнт `MUST` до надси
-  "28f4bc60f1": "rule: REQ-ACL-024.3"   # - Доступ, виданий аудиторії, `MUST` поширюватися на тих, хто приєднаєт
-  "f064f276e1": "rule: REQ-ACL-024.4"   # - Якщо аудиторія відкрита для всіх, клієнт `MUST` окремо попередити, щ
-  "7259f1f5a1": "rule: REQ-ACL-024.5"   # - Читач без доступу `MUST` бачити «Файл без доступу» без назви, розмір
-  "4707d82c79": "rule: REQ-ACL-024.6"   # - Відправник `MUST` бачити, скільком адресатам файл недоступний, і мат
-  "4b2bc61835": "drop: дата, OQ й сфера — поля decided, question, applies"   # Рішення власника продукту 2026-12-26 (`OQ-0066`): окрема межа для кожн
-  "53b1cc040f": "rule: REQ-DL-001"   # - `REQ-DL-001`: налаштування автозавантаження `MUST` бути окремим для 
-  "5883dff62e": "rule: REQ-DL-002"   # - `REQ-DL-002`: межа задається окремо для Wi-Fi, мобільної мережі та р
-  "995e6c8010": "rule: REQ-DL-003"   # - `REQ-DL-003`: текст, мініатюри й голосові повідомлення `MUST` завант
-  "7d53dfeafe": "rule: REQ-DL-004"   # - `REQ-DL-004`: в ощадному режимі платформи вкладення `MUST NOT` заван
-  "031bf0aada": "rule: REQ-DL-005"   # - `REQ-DL-005`: файл понад межу `MUST` показувати розмір і дію заванта
-  "b94da84f6c": "rule: REQ-DL-006"   # - `REQ-DL-006`: перед надсиланням понад 20 МБ мобільною мережею клієнт
-  "7bd5eed296": "rule: REQ-DL-007"   # - `REQ-DL-007`: коли вільно менше 1 ГБ, автозавантаження `MUST` зупиня
-  "5354f56f70": "rule: REQ-DL-008"   # - `REQ-DL-008`: під час дзвінка передавання вкладень `MUST` призупинят

@@ -1,0 +1,120 @@
+namespace vida.tools.web
+
+@derive(std.Json)
+struct Finding { node: str, kind: str, value: str }
+
+@derive(std.Json)
+struct Review {
+    id: str, title: str, missing: Vec<str>, variants: Vec<str>, designTargets: Vec<str>, webTargets: Vec<str>,
+    designIncoming: Vec<str>, kits: Vec<str>, actions: u64, navigable: u64, raw: u64,
+    findings: Vec<Finding>,
+}
+
+fn distinct(mut items: Vec<str>, item: str) {
+    if !item.is_empty() && !items.contains(item) { items.push(item.clone()) }
+}
+
+fn finding(mut row: Review, node: str, kind: str, value: str) {
+    row.findings.push(Finding { node: node.clone(), kind: kind.clone(), value: value.clone() })
+}
+
+fn targets(a: std.json.DocNode, mut row: Review) {
+    distinct(mut row.designTargets,vida.ir.text(a,"to"))
+    if a.get("then") is .Some(child) { targets(child,mut row) }
+}
+
+fn inspect_action(n: std.json.DocNode, path: str, hotspot: bool, mut row: Review) {
+    let .Some(a) = n.get("action") else { return }
+    let kind = vida.ir.text(a,"type")
+    targets(a,mut row)
+    if kind == "none" {
+        if n.get("source") is .Some(source) { finding(mut row,path,"input",vida.ir.text(source,"kind")) }
+        return
+    }
+    row.actions += 1
+    if hotspot { finding(mut row,path,"hotspot",kind) }
+    else if opens_screen(kind) || kind == "back" {
+        row.navigable += 1
+        if opens_screen(kind) {
+            let target = vida.ir.text(a,"to")
+            distinct(mut row.webTargets,target)
+            let label = link_label(vida.ir.text(n,"label"),target)
+            if label.trim().is_empty() { finding(mut row,path,"label","empty") }
+            else if !target.is_empty() && label == target { finding(mut row,path,"label","route") }
+        }
+    } else { finding(mut row,path,"action",kind) }
+}
+
+fn inspect_node(n: std.json.DocNode, scale: Map<str,Vec<str>>, mut row: Review) {
+    let path = vida.ir.text(n,"id")
+    let kit = vida.ir.text(n,"kit")
+    distinct(mut row.kits,kit)
+    inspect_action(n,path,false,mut row)
+    if kit == "icon" {
+        let glyph = vida.ir.text(n,"icon")
+        if icon(glyph) == "◇" { finding(mut row,path,"icon",glyph) }
+    }
+    if n.get("text") is .Some(t) && t.get("raw").is_some() { row.raw += 1 }
+    if n.get("style") is .Some(style) {
+        for value in vida.tools.exporter.off_scale(style,scale) { finding(mut row,path,"token",value) }
+    }
+    if n.get("children") is .Some(children) {
+        for i in 0..children.len() {
+            if children.at(i) is .Some(child) { inspect_node(child,scale,mut row) }
+        }
+    }
+}
+
+fn inspect_page(page: std.json.DocNode, scale: Map<str,Vec<str>>, missing: Vec<str>) -> Review {
+    let row = Review { id: vida.ir.text(page,"screen"), title: vida.ir.text(page,"title"), missing: missing.clone(),
+        variants: [], designTargets: [], webTargets: [], designIncoming: [], kits: [], actions: 0, navigable: 0, raw: 0, findings: [] }
+    if page.get("root") is .Some(root) { inspect_node(root,scale,mut row) }
+    if page.get("hotspots") is .Some(areas) {
+        for i in 0..areas.len() {
+            if areas.at(i) is .Some(area) { inspect_action(area,"${row.id}/hotspots/$i",true,mut row) }
+        }
+    }
+    if page.get("states") is .Some(states) {
+        for i in 0..states.len() {
+            if states.at(i) is .Some(item) { distinct(mut row.variants,item.as_str() ?? "") }
+        }
+    }
+    move row
+}
+
+fn missing_by_id(progress: std.json.DocNode) -> Map<str,Vec<str>> {
+    let out = Map.new<str,Vec<str>>()
+    let .Some(rows) = progress.get("rows") else { return out }
+    for i in 0..rows.len() {
+        let .Some(row) = rows.at(i) else { continue }
+        let .Some(items) = row.get("missing") else { continue }
+        let names = Vec.new<str>()
+        for j in 0..items.len() {
+            if items.at(j) is .Some(v) { names.push(v.as_str() ?? "") }
+        }
+        out.insert(vida.ir.text(row,"id"),move names)
+    }
+    move out
+}
+
+fn collect_reviews(pages: std.json.DocNode, progress: std.json.DocNode, scale: Map<str,Vec<str>>) -> Vec<Review> {
+    let rows = Vec.new<Review>()
+    let missing = missing_by_id(progress)
+    let designIncoming = Map.new<str,Vec<str>>()
+    for i in 0..pages.len() {
+        let .Some(page) = pages.at(i) else { continue }
+        let id = vida.ir.text(page,"screen")
+        let row = inspect_page(page,scale,missing.get(id) ?? [])
+        for dest in row.designTargets {
+            let from = designIncoming.remove(dest) ?? Vec.new<str>()
+            from.push(id.clone())
+            designIncoming.insert(dest.clone(),move from)
+        }
+        rows.push(move row)
+    }
+    for i in 0..rows.len() {
+        let id = rows[i].id.clone()
+        rows[i].designIncoming = designIncoming.remove(id) ?? []
+    }
+    move rows
+}

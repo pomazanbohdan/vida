@@ -15,15 +15,27 @@ fn token(value: std.json.DocNode, name: str, scale: Map<str,Vec<str>>, mut count
     counts.off.insert(move label,n+1)
 }
 
+pub fn off_scale(style_node: std.json.DocNode, scale: Map<str,Vec<str>>) -> Vec<str> {
+    let counts = stats()
+    measure_style(style_node,scale,mut counts)
+    counts.order.clone()
+}
+
+fn measure_style(node: std.json.DocNode, scale: Map<str,Vec<str>>, mut counts: Stats) {
+    for k in ["g","rad","fs"] {
+        let .Some(value) = node.get(k) else { continue }
+        if k == "rad" {
+            if value.at(0) is .Some(radius) { token(radius,k,scale,mut counts) }
+        } else { token(value,k,scale,mut counts) }
+    }
+}
+
 fn style(node: std.json.DocNode, scale: Map<str,Vec<str>>, mut counts: Stats) -> str {
+    measure_style(node,scale,mut counts)
     let fields = Vec.new<str>()
     for k in ["sh","sv","d","g","p","jc","ai","abs","o","bg","c","bd","rad","round","fs","fw","ta"] {
         let .Some(value) = node.get(k) else { continue }
         fields.push("\"$k\":${value.encode()}")
-        if k == "fs" || k == "g" { token(value,k,scale,mut counts) }
-        if k == "rad" {
-            if value.at(0) is .Some(radius) { token(radius,k,scale,mut counts) }
-        }
     }
     if fields.is_empty() { return "" }
     ",\"style\":{${std.text.join(fields,",")}}"

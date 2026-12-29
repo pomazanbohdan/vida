@@ -1,0 +1,852 @@
+screen	coverage	rules	groups	variantOf	design	featureContracts
+ACT-01	direct	messenger/REQ-CHAT-005@review,messenger/REQ-CHAT-013@review	messenger/act	MSG-01	messenger-forum, § Реакції та жести	durable-delivery-contract,e2ee-calls-conformance
+ACT-02	direct	messenger/REQ-CHAT-005@review,messenger/REQ-CHAT-013@review	messenger/act	MSG-01	messenger-forum, § Реакції та жести	durable-delivery-contract,e2ee-calls-conformance
+ACT-03	direct	messenger/REQ-CHAT-013@review	messenger/act	—	§ Реакції та жести	durable-delivery-contract,e2ee-calls-conformance
+ACT-04	direct	messenger/REQ-CHAT-013@review	messenger/act	—	§ Реакції та жести	durable-delivery-contract,e2ee-calls-conformance
+ACT-05	direct	messenger/REQ-CHAT-005@review	messenger/act	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+ACT-06	direct	messenger/REQ-CHAT-005@review	messenger/act	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+ACT-07	direct	messenger/REQ-CHAT-013@review	messenger/act	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+ACT-08	direct	messenger/REQ-CHAT-013@review	messenger/act	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+ACT-09	direct	messenger/REQ-CHAT-013@review,messenger/REQ-CHAT-030@review	messenger/act	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+ACT-10	direct	messenger/REQ-CHAT-005@review	messenger/act	MSG-01	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+APP-01	layout	—	—	—	first-run, app-packages	—
+APP-02	layout	—	—	—	app-packages	—
+APP-03	layout	—	—	—	app-packages	—
+APP-04	layout	—	—	—	app-packages	—
+APP-05	layout	—	—	—	app-packages	—
+APP-06	direct	localization/REQ-L10N-008@approved	—	—	app-packages	localization-system
+APP-07	layout	—	—	—	app-packages	—
+APP-08	layout	—	—	—	app-packages	—
+APP-09	direct	localization/REQ-L10N-008@approved	—	—	app-packages	localization-system
+APP-10	variant	—	—	APP-09	app-packages, release-compatibility	—
+APP-11	layout	—	—	—	first-run, app-packages	—
+APP-12	layout	—	—	—	app-packages	—
+APP-13	layout	—	—	—	app-packages	—
+APP-14	layout	—	—	—	post-commit-effects	—
+APP-15	layout	—	—	—	app-packages, release-compatibility, schema-evolution	—
+APP-16	layout	—	—	—	first-run, app-packages	—
+APP-17	layout	—	—	—	§ Доповнення 2026-12-26	—
+APP-18	layout	—	—	—	§ Доповнення 2026-12-26	—
+APP-19	layout	—	—	—	§ Доповнення 2026-12-26	—
+APP-20	layout	—	—	—	§ Доповнення 2026-12-26	—
+APP-21	layout	—	—	—	§ Доповнення 2026-12-26	—
+APP-22	group	—	app-package/personal_modules	—	—	app-package-runtime-baseline,schema-evolution-contract
+APP-23	group	—	app-package/personal_modules	—	—	app-package-runtime-baseline,schema-evolution-contract
+APP-24	group	—	app-package/personal_modules	—	—	app-package-runtime-baseline,schema-evolution-contract
+APP-25	group	—	app-package/personal_modules	—	—	app-package-runtime-baseline,schema-evolution-contract
+APR-01	layout	—	—	—	approval-process	—
+APR-02	direct	states/STATE-R06@approved	—	—	approval-process, exclusive-authority	sync-presence-status-model
+APR-03	variant	—	—	APR-02	approval-process	—
+APR-04	variant	—	—	APR-02	approval-process, exclusive-authority	—
+APR-05	variant	—	—	APR-02	approval-process	—
+APR-06	layout	—	—	—	exclusive-authority	—
+APR-07	direct	states/STATE-R02@approved,states/STATE-R06@approved	states/help	—	—	sync-presence-status-model
+APR-08	layout	—	—	—	approval-process	—
+BKP-01	layout	—	—	—	persona-recovery	—
+BKP-02	layout	—	—	—	persona-recovery, § Доповнення 2026-12-26	—
+BKP-03	layout	—	—	—	persona-recovery	—
+BKP-04	layout	—	—	—	persona-recovery, § Доповнення 2026-12-26	—
+BKP-05	layout	—	—	—	persona-recovery	—
+BKP-06	layout	—	—	—	persona-recovery	—
+BKP-07	layout	—	—	—	persona-recovery	—
+BKP-08	group	—	identity/backup_file	—	—	identity-domain-contract,persona-controller-recovery-wire-v1
+BKP-09	group	—	identity/backup_file	—	—	identity-domain-contract,persona-controller-recovery-wire-v1
+BKP-10	layout	—	—	—	persona-recovery	—
+BKP-11	layout	—	—	—	persona-recovery	—
+BKP-12	layout	—	—	—	persona-recovery	—
+BKP-13	layout	—	—	—	persona-recovery	—
+BKP-14	layout	—	—	—	§ Доповнення 2026-12-26	—
+BKP-15	layout	—	—	—	§ Доповнення 2026-12-26	—
+BKP-16	layout	—	—	—	§ Доповнення 2026-12-26	—
+BKP-17	layout	—	—	—	§ Доповнення 2026-12-26	—
+BKP-18	layout	—	—	—	§ Доповнення 2026-12-26	—
+BKP-19	layout	—	—	—	§ Доповнення 2026-12-26	—
+BKP-20	layout	—	—	—	§ Доповнення 2026-12-26	—
+BKP-21	layout	—	—	—	§ Доповнення 2026-12-26	—
+BKP-22	layout	—	—	—	§ Доповнення 2026-12-26	—
+BKP-23	layout	—	—	—	§ Доповнення 2026-12-26	—
+BKP-24	layout	—	—	—	§ Доповнення 2026-12-26	—
+BKP-25	layout	—	—	—	§ Доповнення 2026-12-26	—
+BKP-26	layout	—	—	—	§ Доповнення 2026-12-26	—
+BKP-27	layout	—	—	—	§ Доповнення 2026-12-26	—
+BKP-28	group	—	identity/backup_file	—	—	identity-domain-contract,persona-controller-recovery-wire-v1
+BKP-29	group	—	identity/backup_file	—	—	identity-domain-contract,persona-controller-recovery-wire-v1
+CAL-01	layout	—	—	—	§ Реакції та жести	—
+CAL-02	layout	—	—	—	§ Реакції та жести	—
+CAL-03	layout	—	—	—	§ Реакції та жести	—
+CAL-04	layout	—	—	—	§ Реакції та жести	—
+CAL-05	layout	—	—	—	§ Реакції та жести	—
+CAL-06	layout	—	—	—	§ Реакції та жести	—
+CAL-07	layout	—	—	—	§ Реакції та жести	—
+CAL-08	layout	—	—	—	§ Реакції та жести	—
+CAL-09	variant	—	—	CAL-17	§ Реакції та жести	—
+CAL-10	layout	—	—	—	§ Реакції та жести	—
+CAL-11	layout	—	—	—	§ Реакції та жести	—
+CAL-12	layout	—	—	—	§ Доповнення 2026-12-25	—
+CAL-13	layout	—	—	—	§ Реакції та жести	—
+CAL-14	layout	—	—	—	§ Доповнення 2026-12-25	—
+CAL-15	layout	—	—	—	§ Реакції та жести	—
+CAL-16	layout	—	—	—	§ Реакції та жести	—
+CAL-17	direct	messenger/REQ-CHAT-041@review	—	—	§ Реакції та жести	durable-delivery-contract,e2ee-calls-conformance
+CAL-18	layout	—	—	—	§ Реакції та жести	—
+CAL-19	layout	—	—	—	§ Реакції та жести	—
+CAL-20	layout	—	—	—	§ Реакції та жести	—
+CAL-21	layout	—	—	—	§ Реакції та жести	—
+CAL-22	layout	—	—	—	messenger-forum	—
+CAL-23	layout	—	—	—	messenger-forum	—
+CAL-24	layout	—	—	—	§ Реакції та жести	—
+CAL-25	layout	—	—	—	§ Доповнення 2026-12-26	—
+CAL-26	group	—	files-access/picker	—	§ Доповнення 2026-12-26	blob-store-contract,space-membership-contract
+CAL-27	group	—	files-access/choice	—	§ Доповнення 2026-12-26	blob-store-contract,space-membership-contract
+CAL-28	direct	files-access/REQ-ACL-024.5@approved	files-access/reader	—	§ Доповнення 2026-12-26	blob-store-contract,space-membership-contract
+CAL-29	layout	—	—	—	§ Доповнення 2026-12-26	—
+CAL-30	layout	—	—	—	§ Доповнення 2026-12-26	—
+CAL-31	layout	—	—	—	§ Доповнення 2026-12-26	—
+CAL-32	layout	—	—	—	§ Доповнення 2026-12-26	—
+CAL-33	layout	—	—	—	§ Доповнення 2026-12-26	—
+CAL-34	layout	—	—	—	§ Доповнення 2026-12-26	—
+CAL-35	layout	—	—	—	§ Сценарії макета 2026-12-29	—
+CAL-36	layout	—	—	—	§ Сценарії макета 2026-12-29	—
+CAL-37	layout	—	—	—	§ Сценарії макета 2026-12-29	—
+CALL-01	variant	—	—	MSG-01	call-control, messenger-forum	—
+CALL-02	direct	messenger/REQ-CHAT-009@review	messenger/call	—	call-control	durable-delivery-contract,e2ee-calls-conformance
+CALL-03	variant	—	—	CALL-02	call-control	—
+CALL-04	layout	—	—	—	call-control	—
+CALL-05	layout	—	—	—	call-control	—
+CALL-06	layout	—	—	—	call-control	—
+CALL-07	layout	—	—	—	call-control	—
+CALL-08	direct	messenger/REQ-CHAT-009@review,messenger/REQ-CHAT-041@review	messenger/call	—	call-control, messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CALL-09	direct	messenger/REQ-CHAT-009@review	messenger/call	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CALL-10	layout	—	—	—	call-control, mobile-availability	—
+CALL-11	variant	—	—	CALL-08	call-control	—
+CALL-12	direct	messenger/REQ-CHAT-029@review	messenger/call	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+CALL-13	direct	native-client/REQ-CLIENT-030@review	—	CALL-02	§ Доповнення 2026-12-26	adaptive-layout
+CALL-14	direct	native-client/REQ-CLIENT-030@review	—	—	§ Доповнення 2026-12-26	adaptive-layout
+CALL-15	direct	wording/WORD-R07@approved	wording/examples	CALL-02	§ Доповнення 2026-12-26	—
+CALL-16	variant	—	—	CALL-02	§ Доповнення 2026-12-26	—
+CALL-17	variant	—	—	CALL-02	§ Доповнення 2026-12-26	—
+CALL-18	layout	—	—	—	§ Доповнення 2026-12-26	—
+CALL-19	group	—	localization/examples_en	CALL-15	§ Доповнення 2026-12-26	localization-system
+CALL-20	group	—	localization/examples_de	CALL-15	§ Доповнення 2026-12-26	localization-system
+CALL-21	group	—	localization/examples_ar	CALL-15	§ Доповнення 2026-12-26	localization-system
+CALL-22	direct	messenger/REQ-CHAT-009@review	messenger/call	CALL-08	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+CALL-23	direct	messenger/REQ-CHAT-009@review	messenger/call	MSG-02	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+CALL-24	layout	—	—	—	call-control	—
+CALL-25	direct	messenger/REQ-CHAT-040@review	—	—	—	durable-delivery-contract,e2ee-calls-conformance
+CALL-26	layout	—	—	—	call-control	—
+CALL-27	layout	—	—	—	call-control	—
+CHL-01	direct	messenger/REQ-CHAT-001@review	messenger/chl	—	messenger-forum, § Реакції та жести	durable-delivery-contract,e2ee-calls-conformance
+CHL-02	direct	messenger/REQ-CHAT-010@review	messenger/chl	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHL-03	direct	messenger/REQ-CHAT-010@review	messenger/chl	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHL-04	direct	messenger/REQ-CHAT-010@review	messenger/chl	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHL-05	direct	messenger/REQ-CHAT-019@review	messenger/chl	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHL-06	direct	messenger/REQ-CHAT-001@review	messenger/chl	—	§ Доповнення 2026-12-25	durable-delivery-contract,e2ee-calls-conformance
+CHL-07	direct	messenger/REQ-CHAT-018@review,messenger/REQ-CHAT-022@review	messenger/chl	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHL-08	direct	messenger/REQ-CHAT-018@review	messenger/chl	CHL-07	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHL-09	direct	messenger/REQ-CHAT-018@review	messenger/chl	CHL-07	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHL-10	direct	messenger/REQ-CHAT-019@review	messenger/chl	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHL-11	direct	messenger/REQ-CHAT-019@review	messenger/chl	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHL-12	direct	messenger/REQ-CHAT-019@review	messenger/chl	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHL-13	direct	messenger/REQ-CHAT-019@review	messenger/chl	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHL-14	direct	messenger/REQ-CHAT-019@review	messenger/chl	CHL-05	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHL-15	direct	messenger/REQ-CHAT-019@review	messenger/chl	CHL-01	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHL-16	direct	messenger/REQ-CHAT-019@review	messenger/chl	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHL-17	direct	messenger/REQ-CHAT-017@review	messenger/chl	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHL-18	direct	messenger/REQ-CHAT-020@review	messenger/chl	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHL-19	direct	messenger/REQ-CHAT-001@review	messenger/chl	CHL-01	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHL-20	direct	messenger/REQ-CHAT-001@review	messenger/chl	—	§ Доповнення 2026-12-25	durable-delivery-contract,e2ee-calls-conformance
+CHL-21	direct	messenger/REQ-CHAT-001@review	messenger/chl	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHL-22	direct	messenger/REQ-CHAT-011@review	messenger/chl	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHL-23	direct	messenger/REQ-CHAT-018@review	messenger/chl	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHL-24	direct	messenger/REQ-CHAT-018@review	messenger/chl	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHL-25	direct	messenger/REQ-CHAT-018@review	messenger/chl	CHL-23	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHL-26	direct	messenger/REQ-CHAT-010@review	messenger/chl	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+CHL-28	group	—	messenger/personal_threads	—	—	durable-delivery-contract,e2ee-calls-conformance
+CHL-29	group	—	messenger/personal_threads	—	—	durable-delivery-contract,e2ee-calls-conformance
+CHL-30	group	—	messenger/personal_threads	—	—	durable-delivery-contract,e2ee-calls-conformance
+CHN-01	direct	messenger/REQ-CHAT-010@review	messenger/chn	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHN-02	direct	messenger/REQ-CHAT-011@review,messenger/REQ-CHAT-022@review	messenger/chn	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHN-03	direct	messenger/REQ-CHAT-010@review	messenger/chn	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHN-04	direct	messenger/REQ-CHAT-016@review	messenger/chn	CHN-01	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHN-05	direct	messenger/REQ-CHAT-010@review	messenger/chn	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHN-06	direct	messenger/REQ-CHAT-010@review	messenger/chn	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHN-07	direct	messenger/REQ-CHAT-010@review,wording/WORD-R05@approved	messenger/chn,wording/examples	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHN-08	direct	messenger/REQ-CHAT-011@review	messenger/chn	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHN-09	direct	messenger/REQ-CHAT-021@review	messenger/chn	CHN-01	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHN-10	direct	messenger/REQ-CHAT-010@review	messenger/chn	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHN-11	direct	messenger/REQ-CHAT-010@review	messenger/chn	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHN-12	direct	messenger/REQ-CHAT-016@review	messenger/chn	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHN-13	direct	messenger/REQ-CHAT-021@review	messenger/chn	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHN-14	direct	messenger/REQ-CHAT-021@review	messenger/chn	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHN-15	direct	messenger/REQ-CHAT-021@review	messenger/chn	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHN-16	direct	messenger/REQ-CHAT-021@review	messenger/chn	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHN-17	direct	messenger/REQ-CHAT-021@review	messenger/chn	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHN-18	direct	messenger/REQ-CHAT-027@review	messenger/chn	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHN-19	direct	messenger/REQ-CHAT-011@review	messenger/chn	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+CHN-20	group	—	messenger/channel_actions	—	—	durable-delivery-contract,e2ee-calls-conformance
+CHN-21	group	—	messenger/channel_actions	—	—	durable-delivery-contract,e2ee-calls-conformance
+CHN-22	group	—	messenger/channel_actions	—	—	durable-delivery-contract,e2ee-calls-conformance
+CON-01	group	—	contacts/list	—	contact-core	identity-domain-contract
+CON-02	group	—	contacts/list	—	messenger-forum	identity-domain-contract
+CON-03	group	—	contacts/list	—	messenger-forum	identity-domain-contract
+CON-04	direct	contacts/REQ-CONTACT-010@approved	contacts/list	—	§ Реакції та жести	identity-domain-contract
+CON-05	direct	contacts/REQ-CONTACT-019@approved	contacts/add	—	§ Доповнення 2026-12-25	identity-domain-contract
+CON-06	direct	contacts/REQ-CONTACT-019@approved	contacts/add	—	§ Доповнення 2026-12-25	identity-domain-contract
+CON-07	direct	contacts/REQ-CONTACT-019@approved	contacts/add	—	§ Доповнення 2026-12-25	identity-domain-contract
+CON-08	direct	contacts/REQ-CONTACT-019@approved	contacts/add	—	§ Доповнення 2026-12-25	identity-domain-contract
+CON-09	direct	contacts/REQ-CONTACT-002@approved,contacts/REQ-CONTACT-016@approved,contacts/REQ-CONTACT-018@approved	contacts/card	—	contact-core	identity-domain-contract
+CON-10	direct	contacts/REQ-CONTACT-020@approved	contacts/card	—	§ Реакції та жести	identity-domain-contract
+CON-11	direct	contacts/REQ-CONTACT-020@approved	contacts/invite	—	§ Доповнення 2026-12-25, § Доповнення 2026-12-26	identity-domain-contract
+CON-12	direct	contacts/REQ-CONTACT-020@approved	contacts/invite	—	§ Доповнення 2026-12-25, § Доповнення 2026-12-26	identity-domain-contract
+CON-13	direct	contacts/REQ-CONTACT-002@approved	contacts/add	CON-01	contact-core	identity-domain-contract
+CON-14	direct	contacts/REQ-CONTACT-011@approved,contacts/REQ-CONTACT-013@approved	contacts/share	CON-09	contact-core	identity-domain-contract
+CON-15	direct	contacts/REQ-CONTACT-012@approved	contacts/share	CON-09	contact-core	identity-domain-contract
+CON-16	direct	contacts/REQ-CONTACT-005@approved,contacts/REQ-CONTACT-015@approved	contacts/connector	CON-17	first-run, contact-core, messenger-forum	identity-domain-contract
+CON-17	direct	contacts/REQ-CONTACT-005@approved,contacts/REQ-CONTACT-017@approved	contacts/connector	—	first-run, contact-core	identity-domain-contract
+CON-18	direct	contacts/REQ-CONTACT-017@approved	contacts/connector	—	contact-core	identity-domain-contract
+CON-19	direct	contacts/REQ-CONTACT-017@approved	contacts/connector	—	contact-core	identity-domain-contract
+CON-20	direct	contacts/REQ-CONTACT-017@approved	contacts/connector	CON-01	contact-core	identity-domain-contract
+CON-21	direct	contacts/REQ-CONTACT-017@approved,native-client/REQ-CLIENT-030@review	contacts/connector	CON-20	contact-core, § Доповнення 2026-12-26	adaptive-layout,identity-domain-contract
+CON-22	direct	contacts/CONTACT-R04@approved,contacts/REQ-CONTACT-017@approved	contacts/connector	CON-20	contact-core	identity-domain-contract
+CON-23	direct	contacts/REQ-CONTACT-015@approved	contacts/connector	CON-16	first-run, contact-core	identity-domain-contract
+CON-24	direct	contacts/CONTACT-R05@approved	contacts/connector	CON-23	contact-core	identity-domain-contract
+CON-25	direct	contacts/REQ-CONTACT-020@approved,states/STATE-R07@approved	contacts/invite	CON-12	§ Доповнення 2026-12-26	identity-domain-contract,sync-presence-status-model
+CON-26	direct	contacts/REQ-CONTACT-002@approved	contacts/card	—	§ Доповнення 2026-12-26	identity-domain-contract
+CON-27	direct	contacts/REQ-CONTACT-002@approved	contacts/card	—	§ Доповнення 2026-12-26	identity-domain-contract
+CON-28	group	—	contacts/share	—	§ Доповнення 2026-12-26	identity-domain-contract
+CON-29	group	—	contacts/share	—	§ Доповнення 2026-12-26	identity-domain-contract
+CON-30	group	—	contacts/share	—	§ Доповнення 2026-12-26	identity-domain-contract
+CON-31	layout	—	—	—	contact-core, § Доповнення 2026-12-26	—
+CON-32	layout	—	—	—	contact-core, § Доповнення 2026-12-26	—
+CON-33	layout	—	—	—	contact-core, § Доповнення 2026-12-26	—
+CON-34	layout	—	—	—	contact-core, § Доповнення 2026-12-26	—
+CON-35	group	—	contacts/personal_cards	—	—	identity-domain-contract
+CON-36	group	—	contacts/personal_cards	—	—	identity-domain-contract
+CON-37	direct	contacts/REQ-CONTACT-012@approved	—	CON-09	—	identity-domain-contract
+CON-38	group	—	contacts/personal_cards	—	—	identity-domain-contract
+CON-39	group	—	contacts/personal_cards	—	—	identity-domain-contract
+CON-40	group	—	contacts/personal_cards	—	—	identity-domain-contract
+CON-41	group	—	contacts/personal_cards	—	—	identity-domain-contract
+CON-42	group	—	contacts/card_access	—	—	identity-domain-contract
+CON-43	group	—	contacts/card_access	—	—	identity-domain-contract
+CON-44	group	—	contacts/card_access	—	—	identity-domain-contract
+CON-45	group	—	contacts/card_access	—	—	identity-domain-contract
+CON-46	group	—	contacts/card_access	—	—	identity-domain-contract
+CON-47	group	—	contacts/card_access	—	—	identity-domain-contract
+CON-48	group	—	contacts/card_access	—	—	identity-domain-contract
+CON-49	group	—	contacts/card_access	—	—	identity-domain-contract
+CON-50	group	—	contacts/card_access	—	—	identity-domain-contract
+DATA-01	direct	resources/RES-R13@review	—	—	portable-export	platform-resource-conformance
+DATA-02	variant	—	—	DATA-01	portable-export, resource-domain	—
+DATA-03	layout	—	—	—	portable-export	—
+DATA-04	layout	—	—	—	portable-export	—
+DATA-05	variant	—	—	SET-01	storage-provider	—
+DATA-06	variant	—	—	SET-01	signed-log-engine, storage-provider	—
+DATA-07	variant	—	—	SET-01	storage-provider	—
+DATA-08	direct	messenger/REQ-CHAT-029@review	messenger/data	—	messenger-forum, § Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+DATA-09	layout	—	—	—	messenger-forum	—
+DATA-10	layout	—	—	—	tor-network-mode	—
+DATA-11	layout	—	—	—	tor-network-mode	—
+DATA-12	layout	—	—	—	tor-network-mode	—
+DATA-13	layout	—	—	—	tor-network-mode	—
+DATA-14	variant	—	—	SPC-03	tor-network-mode	—
+DATA-15	layout	—	—	—	diagnostics	—
+DATA-16	direct	states/STATE-R09@approved	—	—	diagnostics	sync-presence-status-model
+DATA-17	direct	messenger/REQ-CHAT-028@review	messenger/data	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+DATA-18	direct	messenger/REQ-CHAT-028@review	messenger/data	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+DATA-19	direct	messenger/REQ-CHAT-028@review	messenger/data	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+DATA-20	direct	messenger/REQ-CHAT-028@review	messenger/data	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+DATA-21	direct	messenger/REQ-CHAT-028@review	messenger/data	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+DATA-22	direct	messenger/REQ-CHAT-028@review	messenger/data	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+DATA-23	direct	messenger/REQ-CHAT-028@review	—	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+DATA-24	direct	messenger/REQ-CHAT-028@review	—	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+DATA-25	direct	messenger/REQ-CHAT-028@review	—	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+DATA-26	direct	messenger/REQ-CHAT-028@review	—	DATA-17	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+DATA-27	direct	messenger/REQ-CHAT-029@review	—	DATA-08	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+DATA-28	layout	—	—	—	§ Доповнення 2026-12-26	—
+DATA-29	layout	—	—	—	§ Доповнення 2026-12-26	—
+DATA-30	direct	states/STATE-R08@approved	—	—	§ Доповнення 2026-12-26	sync-presence-status-model
+DATA-31	layout	—	—	—	§ Доповнення 2026-12-26	—
+DATA-32	layout	—	—	—	§ Доповнення 2026-12-26	—
+DATA-33	direct	resources/RES-R13@review	—	—	—	platform-resource-conformance
+DATA-34	group	—	transport-sync/relay_status	—	—	durable-delivery-contract,sync-log-contract,vida-node-host-contract
+DATA-35	group	—	transport-sync/relay_status	—	—	durable-delivery-contract,sync-log-contract,vida-node-host-contract
+DATA-36	group	—	transport-sync/relay_status	—	—	durable-delivery-contract,sync-log-contract,vida-node-host-contract
+DEV-01	layout	—	—	—	persona-recovery	—
+DEV-02	direct	identity/REQ-ID-010@approved	identity/devices	—	persona-recovery	identity-domain-contract,persona-controller-recovery-wire-v1
+DEV-04	group	—	identity/devices	—	persona-recovery	identity-domain-contract,persona-controller-recovery-wire-v1
+DEV-05	direct	identity/REQ-ID-010@approved	identity/devices	—	persona-recovery	identity-domain-contract,persona-controller-recovery-wire-v1
+DEV-06	direct	identity/REQ-ID-010@approved	identity/devices	—	persona-recovery	identity-domain-contract,persona-controller-recovery-wire-v1
+DEV-07	variant	—	—	DEV-06	persona-recovery	—
+DEV-08	variant	—	—	DEV-05	persona-recovery	—
+DEV-09	layout	—	—	—	persona-recovery	—
+DEV-10	direct	identity/REQ-ID-010@approved	identity/devices	DEV-05	persona-recovery	identity-domain-contract,persona-controller-recovery-wire-v1
+DEV-11	layout	—	—	—	persona-recovery	—
+DEV-12	variant	—	—	DEV-05	persona-recovery	—
+DEV-13	direct	identity/REQ-ID-026@approved	—	—	persona-recovery	identity-domain-contract,persona-controller-recovery-wire-v1
+DEV-14	direct	native-client/REQ-CLIENT-030@review	identity/devices	DEV-02	§ Доповнення 2026-12-26	adaptive-layout,identity-domain-contract,persona-controller-recovery-wire-v1
+DEV-15	direct	identity/REQ-ID-026@approved	—	—	—	identity-domain-contract,persona-controller-recovery-wire-v1
+DEV-16	direct	identity/REQ-ID-025@approved,identity/REQ-ID-026@approved	—	—	—	identity-domain-contract,persona-controller-recovery-wire-v1
+FILE-01	direct	resources/RES-R07@review	files/list,resources/files	—	files	blob-store-contract,platform-resource-conformance
+FILE-02	layout	—	—	—	messenger-forum	—
+FILE-03	layout	—	—	—	messenger-forum	—
+FILE-04	group	—	files/list	—	§ Реакції та жести	blob-store-contract
+FILE-05	direct	resources/RES-R07@review	files/detail,resources/files	—	files, resource-domain, § Доповнення 2026-12-26	blob-store-contract,platform-resource-conformance
+FILE-06	group	—	files/detail	—	cross-device-notifications, files, signed-log-engine	blob-store-contract
+FILE-07	group	—	files/failures	FILE-08	files	blob-store-contract
+FILE-08	direct	resources/RES-R08@review,states/STATE-R05@approved	files/failures,resources/files	FILE-01	files	blob-store-contract,platform-resource-conformance,sync-presence-status-model
+FILE-09	group	—	files/failures	FILE-08	files, storage-provider	blob-store-contract
+FILE-10	direct	resources/RES-R04@review,resources/RES-R05@review,states/STATE-R05@approved	files/failures,resources/denied	FILE-05	files, local-search	blob-store-contract,platform-resource-conformance,sync-presence-status-model
+FILE-11	group	—	files/detail	—	§ Доповнення 2026-12-26	blob-store-contract
+FILE-12	layout	—	—	—	§ Доповнення 2026-12-26	—
+FILE-13	direct	states/STATE-R02@approved,states/STATE-R05@approved	states/help	—	—	sync-presence-status-model
+FILE-14	group	—	files/project_files	—	—	blob-store-contract
+FILE-15	group	—	files/project_files	—	—	blob-store-contract
+FILE-16	group	—	files/project_files	—	—	blob-store-contract
+FILE-17	group	—	files/project_files	—	—	blob-store-contract
+FILE-18	group	—	files/project_files	—	—	blob-store-contract
+FILE-19	group	—	files/project_files	—	—	blob-store-contract
+FILE-20	group	—	files/project_files	—	—	blob-store-contract
+FILE-21	group	—	files/project_files	—	—	blob-store-contract
+FILE-22	group	—	files/project_files	—	—	blob-store-contract
+FRM-01	direct	messenger/REQ-CHAT-006@review	messenger/frm	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+FRM-02	direct	messenger/REQ-CHAT-006@review	messenger/frm	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+FRM-03	direct	messenger/REQ-CHAT-012@review	messenger/frm	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+FRM-04	direct	messenger/REQ-CHAT-012@review	messenger/frm	—	—	durable-delivery-contract,e2ee-calls-conformance
+FRM-05	direct	messenger/REQ-CHAT-006@review,messenger/REQ-CHAT-012@review	messenger/frm	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+FRM-06	direct	messenger/REQ-CHAT-012@review	messenger/frm	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+FRM-07	direct	messenger/REQ-CHAT-012@review	messenger/frm	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+FRM-08	direct	messenger/REQ-CHAT-012@review	messenger/frm	—	—	durable-delivery-contract,e2ee-calls-conformance
+FRM-09	direct	messenger/REQ-CHAT-016@review	messenger/frm	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+FRM-10	direct	messenger/REQ-CHAT-012@review	messenger/frm	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+FRM-11	direct	messenger/REQ-CHAT-016@review	messenger/frm	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+FRM-12	direct	messenger/REQ-CHAT-016@review	messenger/frm	FRM-05	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+FRM-13	direct	messenger/REQ-CHAT-016@review	messenger/frm	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+FRM-14	direct	messenger/REQ-CHAT-016@review	messenger/frm	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+FRM-15	direct	messenger/REQ-CHAT-021@review	messenger/frm	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+FRM-16	direct	messenger/REQ-CHAT-021@review	messenger/frm	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+FRM-17	direct	messenger/REQ-CHAT-021@review	messenger/frm	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+FRM-18	direct	messenger/REQ-CHAT-021@review	messenger/frm	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+FRM-19	direct	messenger/REQ-CHAT-021@review	messenger/frm	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+FRM-20	direct	messenger/REQ-CHAT-027@review	messenger/frm	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+FRM-21	direct	messenger/REQ-CHAT-021@review	messenger/frm	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+FRM-22	group	—	messenger/forum_actions	—	—	durable-delivery-contract,e2ee-calls-conformance
+FRM-23	group	—	messenger/forum_actions	—	—	durable-delivery-contract,e2ee-calls-conformance
+FRM-24	group	—	messenger/forum_actions	—	—	durable-delivery-contract,e2ee-calls-conformance
+FRM-25	group	—	messenger/forum_actions	—	—	durable-delivery-contract,e2ee-calls-conformance
+INF-01	direct	messenger/REQ-CHAT-014@review	messenger/inf	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-02	direct	messenger/REQ-CHAT-014@review	messenger/inf	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-03	direct	messenger/REQ-CHAT-014@review	messenger/inf	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-04	direct	messenger/REQ-CHAT-014@review	messenger/inf	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-05	direct	messenger/REQ-CHAT-014@review	messenger/inf	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-06	direct	messenger/REQ-CHAT-008@review	messenger/inf	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-07	direct	messenger/REQ-CHAT-016@review	messenger/inf	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-08	direct	messenger/REQ-CHAT-016@review	messenger/inf	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-09	direct	messenger/REQ-CHAT-016@review	messenger/inf	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-10	direct	messenger/REQ-CHAT-016@review	messenger/inf	CHN-05	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-11	direct	messenger/REQ-CHAT-014@review	messenger/inf	MSG-02	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-12	direct	messenger/REQ-CHAT-014@review	messenger/inf	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-13	direct	messenger/REQ-CHAT-014@review	messenger/inf	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-14	direct	messenger/REQ-CHAT-014@review	messenger/inf	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-15	direct	messenger/REQ-CHAT-021@review	messenger/inf	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-16	direct	messenger/REQ-CHAT-021@review	messenger/inf	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-17	direct	messenger/REQ-CHAT-021@review	messenger/inf	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-18	direct	messenger/REQ-CHAT-027@review	messenger/inf	—	§ Доповнення 2026-12-25, messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-19	direct	messenger/REQ-CHAT-021@review,messenger/REQ-CHAT-025@review,states/STATE-R07@approved	messenger/inf	—	messenger-forum, § Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance,sync-presence-status-model
+INF-20	direct	messenger/REQ-CHAT-025@review	messenger/inf	—	messenger-forum, § Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+INF-21	direct	messenger/REQ-CHAT-021@review	messenger/inf	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-22	direct	messenger/REQ-CHAT-021@review	messenger/inf	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-23	direct	messenger/REQ-CHAT-021@review	messenger/inf	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-24	direct	messenger/REQ-CHAT-021@review	messenger/inf	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-25	direct	messenger/REQ-CHAT-021@review	messenger/inf	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-26	direct	messenger/REQ-CHAT-021@review	messenger/inf	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-27	direct	messenger/REQ-CHAT-021@review,wording/WORD-R04@approved	messenger/inf,wording/examples	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-28	direct	messenger/REQ-CHAT-021@review	messenger/inf	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-29	direct	messenger/REQ-CHAT-021@review	messenger/inf	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-30	direct	messenger/REQ-CHAT-027@review	messenger/inf	INF-18	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-31	direct	messenger/REQ-CHAT-027@review	messenger/inf	INF-18	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-32	direct	messenger/REQ-CHAT-027@review	messenger/inf	INF-18	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-33	direct	messenger/REQ-CHAT-027@review	messenger/inf	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+INF-34	direct	messenger/REQ-CHAT-028@review	messenger/inf	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+INF-35	direct	messenger/REQ-CHAT-025@review,states/STATE-R07@approved	messenger/inf	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance,sync-presence-status-model
+INF-36	direct	states/STATE-R02@approved,states/STATE-R07@approved	states/help	—	—	sync-presence-status-model
+INF-37	direct	messenger/REQ-CHAT-008@review	—	—	—	durable-delivery-contract,e2ee-calls-conformance
+INF-38	direct	messenger/REQ-CHAT-008@review	—	—	—	durable-delivery-contract,e2ee-calls-conformance
+INF-39	direct	messenger/REQ-CHAT-008@review	—	—	—	durable-delivery-contract,e2ee-calls-conformance
+INF-40	direct	messenger/REQ-CHAT-008@review	—	—	—	durable-delivery-contract,e2ee-calls-conformance
+INF-41	direct	messenger/REQ-CHAT-008@review	—	—	—	durable-delivery-contract,e2ee-calls-conformance
+INF-42	group	—	messenger/personal_threads	—	—	durable-delivery-contract,e2ee-calls-conformance
+INF-43	group	—	messenger/personal_threads	—	—	durable-delivery-contract,e2ee-calls-conformance
+INF-44	group	—	messenger/personal_threads	—	—	durable-delivery-contract,e2ee-calls-conformance
+INF-45	group	—	access/membership_roles	—	—	operation-finality-contract,space-membership-contract
+INF-46	group	—	access/membership_roles	—	—	operation-finality-contract,space-membership-contract
+INF-47	group	—	access/membership_roles	—	—	operation-finality-contract,space-membership-contract
+MSG-01	direct	messenger/REQ-CHAT-001@review,messenger/REQ-CHAT-004@review,messenger/REQ-CHAT-032@review	messenger/msg	—	messenger-forum, § Реакції та жести	durable-delivery-contract,e2ee-calls-conformance
+MSG-02	direct	messenger/REQ-CHAT-001@review,messenger/REQ-CHAT-032@review,messenger/REQ-CHAT-036@review,states/STATE-R03@approved	messenger/msg	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance,sync-presence-status-model
+MSG-03	direct	messenger/REQ-CHAT-001@review	messenger/msg	MSG-01	§ Реакції та жести	durable-delivery-contract,e2ee-calls-conformance
+MSG-04	direct	messenger/REQ-CHAT-001@review	messenger/msg	—	§ Реакції та жести	durable-delivery-contract,e2ee-calls-conformance
+MSG-05	direct	messenger/REQ-CHAT-015@review	messenger/msg	—	messenger-forum, § Реакції та жести	durable-delivery-contract,e2ee-calls-conformance
+MSG-06	direct	messenger/REQ-CHAT-015@review	messenger/msg	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+MSG-07	direct	messenger/REQ-CHAT-015@review	messenger/msg	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+MSG-08	direct	messenger/REQ-CHAT-001@review	messenger/msg	—	§ Реакції та жести	durable-delivery-contract,e2ee-calls-conformance
+MSG-09	direct	messenger/REQ-CHAT-013@review,messenger/REQ-CHAT-026@review	messenger/msg	MSG-01	§ Реакції та жести	durable-delivery-contract,e2ee-calls-conformance
+MSG-10	direct	messenger/REQ-CHAT-026@review	messenger/msg	CHN-03,FRM-05,FRM-06,FRM-23,NOTE-11,NOTE-12	§ Доповнення 2026-12-25	durable-delivery-contract,e2ee-calls-conformance
+MSG-11	direct	messenger/REQ-CHAT-015@review	messenger/msg	—	messenger-forum, § Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+MSG-12	direct	messenger/REQ-CHAT-015@review	messenger/msg	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+MSG-13	direct	messenger/REQ-CHAT-015@review	messenger/msg	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+MSG-14	direct	messenger/REQ-CHAT-017@review	gif/picker,messenger/msg	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+MSG-15	direct	messenger/REQ-CHAT-017@review	messenger/msg	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+MSG-16	direct	messenger/REQ-CHAT-017@review	messenger/msg	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+MSG-17	direct	messenger/REQ-CHAT-002@review,messenger/REQ-CHAT-003@review	messenger/msg	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+MSG-18	direct	messenger/REQ-CHAT-001@review	messenger/msg	MSG-01	messenger-forum, storage-provider	durable-delivery-contract,e2ee-calls-conformance
+MSG-19	direct	messenger/REQ-CHAT-002@review,messenger/REQ-CHAT-029@review,messenger/REQ-CHAT-032@review	messenger/msg	MSG-02	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+MSG-20	direct	messenger/REQ-CHAT-002@review,wording/WORD-R06@approved	messenger/msg,wording/examples	MSG-19	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+MSG-21	direct	messenger/REQ-CHAT-017@review,native-client/REQ-CLIENT-030@review	messenger/msg	MSG-11	§ Доповнення 2026-12-26	adaptive-layout,durable-delivery-contract,e2ee-calls-conformance
+MSG-22	direct	messenger/REQ-CHAT-017@review,native-client/REQ-CLIENT-030@review	messenger/msg	MSG-02	§ Доповнення 2026-12-26	adaptive-layout,durable-delivery-contract,e2ee-calls-conformance
+MSG-23	direct	files-access/REQ-ACL-024.2@approved,messenger/REQ-CHAT-007@review	files-access/choice,messenger/msg	—	§ Доповнення 2026-12-26	blob-store-contract,durable-delivery-contract,e2ee-calls-conformance,space-membership-contract
+MSG-24	direct	files-access/REQ-ACL-024.2@approved,messenger/REQ-CHAT-007@review	files-access/choice,messenger/msg	MSG-23	§ Доповнення 2026-12-26	blob-store-contract,durable-delivery-contract,e2ee-calls-conformance,space-membership-contract
+MSG-25	direct	files-access/REQ-ACL-024.4@approved,messenger/REQ-CHAT-007@review	files-access/choice,messenger/msg	MSG-23	§ Доповнення 2026-12-26	blob-store-contract,durable-delivery-contract,e2ee-calls-conformance,space-membership-contract
+MSG-26	direct	files-access/REQ-ACL-024.6@approved,messenger/REQ-CHAT-007@review	files-access/sender,messenger/msg	MSG-23	§ Доповнення 2026-12-26	blob-store-contract,durable-delivery-contract,e2ee-calls-conformance,space-membership-contract
+MSG-27	direct	files-access/REQ-ACL-024.6@approved,messenger/REQ-CHAT-007@review	files-access/sender,messenger/msg	—	§ Доповнення 2026-12-26	blob-store-contract,durable-delivery-contract,e2ee-calls-conformance,space-membership-contract
+MSG-28	direct	files-access/REQ-ACL-024.6@approved,messenger/REQ-CHAT-007@review	files-access/sender,messenger/msg	—	§ Доповнення 2026-12-26	blob-store-contract,durable-delivery-contract,e2ee-calls-conformance,space-membership-contract
+MSG-29	direct	files-access/REQ-ACL-024.5@approved,messenger/REQ-CHAT-007@review	files-access/reader,messenger/msg	MSG-01	§ Доповнення 2026-12-26	blob-store-contract,durable-delivery-contract,e2ee-calls-conformance,space-membership-contract
+MSG-30	direct	files-access/REQ-ACL-024.5@approved,messenger/REQ-CHAT-007@review	files-access/reader,messenger/msg	—	§ Доповнення 2026-12-26	blob-store-contract,durable-delivery-contract,e2ee-calls-conformance,space-membership-contract
+MSG-31	direct	files-access/REQ-ACL-024.5@approved,messenger/REQ-CHAT-007@review	files-access/reader,messenger/msg	—	§ Доповнення 2026-12-26	blob-store-contract,durable-delivery-contract,e2ee-calls-conformance,space-membership-contract
+MSG-32	direct	messenger/REQ-CHAT-007@review	files-access/picker,messenger/msg	—	§ Доповнення 2026-12-26	blob-store-contract,durable-delivery-contract,e2ee-calls-conformance,space-membership-contract
+MSG-33	direct	downloads/REQ-DL-005@approved,messenger/REQ-CHAT-002@review,states/STATE-R05@approved	downloads/chat,messenger/msg	MSG-01	§ Доповнення 2026-12-26	blob-store-contract,durable-delivery-contract,e2ee-calls-conformance,sync-presence-status-model
+MSG-34	direct	downloads/REQ-DL-005@approved,messenger/REQ-CHAT-002@review,states/STATE-R05@approved	downloads/chat,messenger/msg	—	§ Доповнення 2026-12-26	blob-store-contract,durable-delivery-contract,e2ee-calls-conformance,sync-presence-status-model
+MSG-35	direct	downloads/REQ-DL-006@approved,messenger/REQ-CHAT-002@review,states/STATE-R05@approved	downloads/chat,messenger/msg	—	§ Доповнення 2026-12-26	blob-store-contract,durable-delivery-contract,e2ee-calls-conformance,sync-presence-status-model
+MSG-36	direct	downloads/REQ-DL-006@approved,messenger/REQ-CHAT-002@review	downloads/send,messenger/msg	—	§ Доповнення 2026-12-26	blob-store-contract,durable-delivery-contract,e2ee-calls-conformance
+MSG-37	direct	messenger/REQ-CHAT-017@review	messenger/msg	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+MSG-38	direct	gif/GIF-R01@approved,messenger/REQ-CHAT-017@review	gif/picker,messenger/msg	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+MSG-39	direct	messenger/REQ-CHAT-017@review	messenger/msg	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+MSG-40	direct	messenger/REQ-CHAT-017@review	messenger/msg	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+MSG-41	direct	messenger/REQ-CHAT-017@review	messenger/msg	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+MSG-42	direct	messenger/REQ-CHAT-017@review	messenger/msg	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+MSG-43	direct	messenger/REQ-CHAT-017@review	messenger/msg	MSG-15	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+MSG-44	direct	messenger/REQ-CHAT-016@review	messenger/msg	MSG-01	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+MSG-45	direct	messenger/REQ-CHAT-005@review	messenger/msg	MSG-02	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+MSG-46	direct	messenger/REQ-CHAT-005@review	messenger/msg	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+MSG-47	direct	messenger/REQ-CHAT-005@review	messenger/msg	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+MSG-48	direct	messenger/REQ-CHAT-005@review	—	MSG-02	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+MSG-49	direct	messenger/REQ-CHAT-017@review	—	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+MSG-50	direct	messenger/REQ-CHAT-017@review	—	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+MSG-51	direct	messenger/REQ-CHAT-017@review	—	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+MSG-52	direct	messenger/REQ-CHAT-032@review	—	MSG-02	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+MSG-53	direct	messenger/REQ-CHAT-032@review,states/STATE-R01@approved,states/STATE-R02@approved,states/STATE-R10@approved	states/help	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance,sync-presence-status-model
+MSG-54	group	—	community/community_views	—	—	space-membership-contract
+MSG-55	group	—	community/community_views	—	—	space-membership-contract
+MSG-56	direct	messenger/REQ-CHAT-017@review	—	MSG-02	—	durable-delivery-contract,e2ee-calls-conformance
+MSG-57	direct	messenger/REQ-CHAT-017@review	—	—	—	durable-delivery-contract,e2ee-calls-conformance
+MSG-58	direct	messenger/REQ-CHAT-036@review	—	MSG-02	—	durable-delivery-contract,e2ee-calls-conformance
+MSG-59	direct	messenger/REQ-CHAT-036@review	—	—	—	durable-delivery-contract,e2ee-calls-conformance
+MSG-60	group	—	messenger/personal_threads	—	—	durable-delivery-contract,e2ee-calls-conformance
+MSG-61	group	—	messenger/personal_threads	—	—	durable-delivery-contract,e2ee-calls-conformance
+MSG-62	group	—	messenger/personal_threads	—	—	durable-delivery-contract,e2ee-calls-conformance
+MSG-63	group	—	messenger/personal_threads	—	—	durable-delivery-contract,e2ee-calls-conformance
+MSG-64	group	—	messenger/personal_threads	—	—	durable-delivery-contract,e2ee-calls-conformance
+MSG-65	group	—	messenger/personal_threads	—	—	durable-delivery-contract,e2ee-calls-conformance
+MSG-66	group	—	messenger/personal_threads	—	—	durable-delivery-contract,e2ee-calls-conformance
+NAV-01	layout	—	—	—	first-run	—
+NAV-02	direct	identity/REQ-ID-013@approved,wording/WORD-R10@approved	—	—	first-run	identity-domain-contract,persona-controller-recovery-wire-v1
+NAV-03	layout	—	—	—	first-run, § Доповнення 2026-12-26	—
+NAV-04	direct	messenger/REQ-CHAT-040@review	—	—	§ Реакції та жести, § Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+NAV-05	layout	—	—	—	first-run, § Доповнення 2026-12-26	—
+NAV-06	direct	states/STATE-R01@approved,states/STATE-R04@approved	—	—	cross-device-notifications, mobile-availability, platform-bindings, signed-log-engine	sync-presence-status-model
+NAV-07	variant	—	—	NAV-06	cross-device-notifications, project-app, § Доповнення 2026-12-26	—
+NAV-08	direct	messenger/REQ-CHAT-008@review	—	—	local-search, messenger-forum, notes-knowledge, resource-domain	durable-delivery-contract,e2ee-calls-conformance
+NAV-09	variant	—	—	NAV-08	local-search	—
+NAV-10	layout	—	—	—	local-search, rights-reconciliation-proof	—
+NAV-11	layout	—	—	—	rights-reconciliation-proof	—
+NAV-12	layout	—	—	—	first-run, persona-recovery	—
+NAV-13	direct	messenger/REQ-CHAT-028@review	—	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+NAV-14	layout	—	—	—	§ Доповнення 2026-12-26	—
+NAV-15	layout	—	—	—	§ Доповнення 2026-12-26	—
+NAV-16	layout	—	—	—	§ Доповнення 2026-12-26	—
+NAV-17	variant	—	—	NAV-06	§ Доповнення 2026-12-26	—
+NAV-18	direct	messenger/REQ-CHAT-008@review	—	—	—	durable-delivery-contract,e2ee-calls-conformance
+NAV-19	direct	messenger/REQ-CHAT-008@review	—	—	—	durable-delivery-contract,e2ee-calls-conformance
+NAV-20	direct	messenger/REQ-CHAT-008@review	—	—	—	durable-delivery-contract,e2ee-calls-conformance
+NAV-21	direct	messenger/REQ-CHAT-008@review	—	—	—	durable-delivery-contract,e2ee-calls-conformance
+NAV-22	direct	messenger/REQ-CHAT-008@review	—	—	—	durable-delivery-contract,e2ee-calls-conformance
+NAV-23	direct	messenger/REQ-CHAT-008@review	—	—	—	durable-delivery-contract,e2ee-calls-conformance
+NAV-24	group	—	owner-decisions/activity_search	—	—	operation-finality-contract
+NAV-25	group	—	owner-decisions/activity_search	—	—	operation-finality-contract
+NAV-26	group	—	owner-decisions/activity_search	—	—	operation-finality-contract
+NAV-27	layout	—	—	—	§ Сценарії макета 2026-12-29	—
+NAV-28	layout	—	—	—	§ Сценарії макета 2026-12-29	—
+NAV-29	group	—	owner-decisions/activity_search	—	—	operation-finality-contract
+NOTE-01	direct	notes/NOTE-R01@approved,notes/NOTE-R08@approved	notes/lists	—	messenger-forum, notes-knowledge	crdt-editor-conformance
+NOTE-02	direct	notes/NOTE-R08@approved	notes/lists	—	messenger-forum	crdt-editor-conformance
+NOTE-03	direct	notes/NOTE-R09@approved	notes/lists	NOTE-01	messenger-forum	crdt-editor-conformance
+NOTE-04	group	—	notes/lists	—	messenger-forum	crdt-editor-conformance
+NOTE-05	group	—	notes/lists	—	messenger-forum	crdt-editor-conformance
+NOTE-06	group	—	notes/lists	—	§ Реакції та жести, § Доповнення 2026-12-26	crdt-editor-conformance
+NOTE-07	group	—	notes/lists	—	§ Реакції та жести, § Доповнення 2026-12-26	crdt-editor-conformance
+NOTE-08	direct	notes/NOTE-R09@approved	notes/lists	—	messenger-forum	crdt-editor-conformance
+NOTE-09	direct	notes/NOTE-R09@approved	notes/lists	—	messenger-forum	crdt-editor-conformance
+NOTE-10	direct	notes/NOTE-R09@approved	notes/lists	—	messenger-forum	crdt-editor-conformance
+NOTE-11	direct	notes/NOTE-R02@approved,notes/NOTE-R03@approved,notes/NOTE-R04@approved	notes/editor	—	notes-knowledge, resource-domain, § Доповнення 2026-12-26	crdt-editor-conformance
+NOTE-12	direct	notes/NOTE-R15@approved	notes/editor	—	§ Доповнення 2026-12-25	crdt-editor-conformance
+NOTE-13	direct	notes/NOTE-R08@approved	notes/editor	—	messenger-forum	crdt-editor-conformance
+NOTE-14	direct	notes/NOTE-R08@approved	notes/editor	—	messenger-forum	crdt-editor-conformance
+NOTE-15	direct	notes/NOTE-R08@approved	notes/editor	—	messenger-forum	crdt-editor-conformance
+NOTE-16	direct	notes/NOTE-R09@approved	notes/editor	—	messenger-forum, § Доповнення 2026-12-26	crdt-editor-conformance
+NOTE-17	direct	notes/NOTE-R09@approved	notes/editor	—	messenger-forum	crdt-editor-conformance
+NOTE-18	direct	notes/NOTE-R09@approved	notes/editor	—	messenger-forum	crdt-editor-conformance
+NOTE-19	direct	notes/NOTE-R09@approved	notes/editor	—	messenger-forum	crdt-editor-conformance
+NOTE-20	direct	notes/NOTE-R14@approved	notes/states	NOTE-01	notes-knowledge, operation-envelope, release-compatibility, schema-evolution	crdt-editor-conformance
+NOTE-21	direct	notes/NOTE-R01@approved	notes/lists	—	§ Доповнення 2026-12-25	crdt-editor-conformance
+NOTE-22	direct	notes/NOTE-R05@approved	notes/access	—	first-run, notes-knowledge	crdt-editor-conformance
+NOTE-23	direct	notes/NOTE-R05@approved,resources/RES-R01@review,resources/RES-R04@review	notes/access,resources/links	—	notes-knowledge	crdt-editor-conformance,platform-resource-conformance
+NOTE-24	direct	notes/NOTE-R07@approved	notes/states	—	notes-knowledge	crdt-editor-conformance
+NOTE-25	direct	notes/NOTE-R03@approved	notes/states	—	notes-knowledge, signed-log-engine	crdt-editor-conformance
+NOTE-26	direct	notes/NOTE-R13@approved,states/STATE-R04@approved	notes/states	—	first-run, files, notes-knowledge, project-app	crdt-editor-conformance,sync-presence-status-model
+NOTE-27	direct	notes/NOTE-R13@approved,states/STATE-R03@approved,states/STATE-R04@approved	notes/states	NOTE-26	first-run	crdt-editor-conformance,sync-presence-status-model
+NOTE-28	group	—	notes/states	NOTE-26	first-run	crdt-editor-conformance
+NOTE-29	group	—	notes/states	NOTE-26	first-run	crdt-editor-conformance
+NOTE-30	group	—	notes/states	—	first-run	crdt-editor-conformance
+NOTE-31	direct	access/REQ-ACL-020@approved,access/REQ-ACL-023@approved,notes/NOTE-R05@approved	access/share,notes/access	—	§ Доповнення 2026-12-26	crdt-editor-conformance,operation-finality-contract,space-membership-contract
+NOTE-32	direct	access/REQ-ACL-020@approved	access/share,notes/access	NOTE-31	§ Доповнення 2026-12-26	crdt-editor-conformance,operation-finality-contract,space-membership-contract
+NOTE-33	direct	access/REQ-ACL-020@approved,notes/NOTE-R05@approved	access/share,notes/access	—	§ Доповнення 2026-12-26	crdt-editor-conformance,operation-finality-contract,space-membership-contract
+NOTE-34	direct	access/REQ-ACL-023@approved	access/share,notes/access	—	§ Доповнення 2026-12-26	crdt-editor-conformance,operation-finality-contract,space-membership-contract
+NOTE-35	direct	access/REQ-ACL-007@approved,access/REQ-ACL-023@approved	access/share,notes/access	—	§ Доповнення 2026-12-26	crdt-editor-conformance,operation-finality-contract,space-membership-contract
+NOTE-36	direct	access/REQ-ACL-014@approved,access/REQ-ACL-023@approved,notes/NOTE-R14@approved	access/share,notes/access	NOTE-23	§ Доповнення 2026-12-26	crdt-editor-conformance,operation-finality-contract,space-membership-contract
+NOTE-37	direct	notes/NOTE-R10@approved,wording/WORD-R01@approved,wording/WORD-R09@approved	notes/folders,wording/examples	—	§ Доповнення 2026-12-26	crdt-editor-conformance
+NOTE-38	direct	notes/NOTE-R10@approved	notes/folders	—	§ Доповнення 2026-12-26	crdt-editor-conformance
+NOTE-39	direct	notes/NOTE-R10@approved	notes/folders	—	§ Доповнення 2026-12-26	crdt-editor-conformance
+NOTE-40	direct	notes/NOTE-R10@approved	notes/folders	—	§ Доповнення 2026-12-26	crdt-editor-conformance
+NOTE-41	direct	notes/NOTE-R10@approved	notes/folders	—	§ Доповнення 2026-12-26	crdt-editor-conformance
+NOTE-42	direct	notes/NOTE-R06@approved,notes/NOTE-R11@approved	notes/folders	—	§ Доповнення 2026-12-26	crdt-editor-conformance
+NOTE-43	group	—	notes/folders	—	§ Доповнення 2026-12-26	crdt-editor-conformance
+NOTE-44	group	—	notes/folders	—	§ Доповнення 2026-12-26	crdt-editor-conformance
+NOTE-45	group	—	notes/folders	—	§ Доповнення 2026-12-26	crdt-editor-conformance
+NOTE-46	group	—	localization/examples_en	NOTE-31	§ Доповнення 2026-12-26	localization-system
+NOTE-47	group	—	localization/examples_de	NOTE-31	§ Доповнення 2026-12-26	localization-system
+NOTE-48	group	—	localization/examples_ar	NOTE-31	§ Доповнення 2026-12-26	localization-system
+NOTE-49	direct	notes/NOTE-R02@approved	files-access/picker	—	§ Доповнення 2026-12-26	blob-store-contract,crdt-editor-conformance,space-membership-contract
+NOTE-50	group	—	files-access/choice	—	§ Доповнення 2026-12-26	blob-store-contract,space-membership-contract
+NOTE-51	direct	files-access/REQ-ACL-024.5@approved	files-access/reader	NOTE-11	§ Доповнення 2026-12-26	blob-store-contract,space-membership-contract
+NOTE-52	layout	—	—	—	§ Доповнення 2026-12-26	—
+NOTE-53	direct	notes/NOTE-R13@approved,states/STATE-R02@approved,states/STATE-R04@approved	notes/states,states/help	—	—	crdt-editor-conformance,sync-presence-status-model
+NOTE-54	group	—	notes/personal_notes	—	—	crdt-editor-conformance
+NOTE-55	group	—	notes/personal_notes	—	—	crdt-editor-conformance
+NOTE-56	group	—	notes/project_access	—	—	crdt-editor-conformance
+NOTE-57	group	—	notes/project_access	—	—	crdt-editor-conformance
+NOTE-58	group	—	notes/project_access	—	—	crdt-editor-conformance
+NOTE-59	group	—	notes/note_folders	—	—	crdt-editor-conformance
+NOTE-60	group	—	notes/note_folders	—	—	crdt-editor-conformance
+NOTE-61	group	—	notes/note_folders	—	—	crdt-editor-conformance
+NOTE-62	group	—	notes/note_folders	—	—	crdt-editor-conformance
+NOTE-63	group	—	notes/note_folders	—	—	crdt-editor-conformance
+NOTE-64	group	—	notes/note_folders	—	—	crdt-editor-conformance
+NOTE-65	group	—	notes/note_folders	—	—	crdt-editor-conformance
+NOTE-66	group	—	notes/note_folders	—	—	crdt-editor-conformance
+NOTE-67	group	—	notes/project_access	—	—	crdt-editor-conformance
+NOTE-68	group	—	notes/project_access	—	—	crdt-editor-conformance
+NOTE-69	group	—	notes/project_access	—	—	crdt-editor-conformance
+NOTE-70	group	—	notes/project_access	—	—	crdt-editor-conformance
+NOTE-71	group	—	notes/project_access	—	—	crdt-editor-conformance
+ONB-01	direct	identity/REQ-ID-001@approved,localization/REQ-L10N-013@approved	identity/onboarding,localization/welcome	—	first-run, § Доповнення 2026-12-26	identity-domain-contract,localization-system,persona-controller-recovery-wire-v1
+ONB-02	direct	identity/REQ-ID-001@approved	identity/onboarding	—	first-run, § Профіль — `identity-requirements`	identity-domain-contract,persona-controller-recovery-wire-v1
+ONB-03	variant	—	—	RCV-01	first-run	—
+ONB-04	layout	—	—	—	first-run, app-packages	—
+ONB-05	layout	—	—	—	first-run	—
+ONB-06	layout	—	—	—	first-run	—
+ONB-07	layout	—	—	—	first-run, mobile-availability	—
+ONB-08	layout	—	—	—	first-run	—
+ONB-09	layout	—	—	—	first-run	—
+ONB-10	layout	—	—	—	first-run	—
+ONB-11	variant	—	—	RCV-16	persona-recovery, storage-provider	—
+PRF-01	direct	identity/REQ-ID-025@approved	—	—	persona-recovery, mobile-availability	identity-domain-contract,persona-controller-recovery-wire-v1
+PRF-02	direct	identity/REQ-ID-019@approved	identity/profile	—	§ Профіль — `identity-requirements`	identity-domain-contract,persona-controller-recovery-wire-v1
+PRF-03	layout	—	—	—	§ Профіль — `identity-requirements`	—
+PRF-04	direct	identity/REQ-ID-019@approved	identity/profile	—	§ Профіль — `identity-requirements`	identity-domain-contract,persona-controller-recovery-wire-v1
+PRF-05	layout	—	—	—	§ Профіль — `identity-requirements`	—
+PRF-06	layout	—	—	—	§ Профіль — `identity-requirements`	—
+PRF-07	direct	identity/REQ-ID-020@approved	identity/profile	—	§ Профіль — `identity-requirements`	identity-domain-contract,persona-controller-recovery-wire-v1
+PRF-08	direct	identity/REQ-ID-021@approved	—	—	§ Профіль — `identity-requirements`	identity-domain-contract,persona-controller-recovery-wire-v1
+PRF-09	layout	—	—	—	§ Профіль — `identity-requirements`	—
+PRF-10	layout	—	—	—	§ Профіль — `identity-requirements`	—
+PRF-11	direct	wording/WORD-R10@approved	—	—	first-run, § Доповнення 2026-12-26	—
+PRF-12	layout	—	—	—	§ Доповнення 2026-12-26	—
+PRF-13	layout	—	—	—	§ Доповнення 2026-12-26	—
+PRF-14	group	—	identity/profile_fields	—	—	identity-domain-contract,persona-controller-recovery-wire-v1
+PRF-15	group	—	identity/profile_fields	—	—	identity-domain-contract,persona-controller-recovery-wire-v1
+PRF-16	group	—	identity/profile_fields	—	—	identity-domain-contract,persona-controller-recovery-wire-v1
+PRF-17	group	—	identity/profile_fields	—	—	identity-domain-contract,persona-controller-recovery-wire-v1
+PRF-18	group	—	identity/profile_fields	—	—	identity-domain-contract,persona-controller-recovery-wire-v1
+PRF-19	group	—	identity/profile_fields	—	—	identity-domain-contract,persona-controller-recovery-wire-v1
+PRF-20	group	—	identity/profile_fields	—	—	identity-domain-contract,persona-controller-recovery-wire-v1
+PRF-21	group	—	identity/profile_fields	—	—	identity-domain-contract,persona-controller-recovery-wire-v1
+RCV-01	direct	identity/REQ-ID-011@approved,identity/REQ-ID-015@approved	identity/recovery	—	first-run, persona-recovery	identity-domain-contract,persona-controller-recovery-wire-v1
+RCV-02	direct	identity/REQ-ID-015@approved	identity/recovery	—	persona-recovery	identity-domain-contract,persona-controller-recovery-wire-v1
+RCV-03	variant	—	—	RCV-01	first-run, persona-recovery	—
+RCV-04	variant	—	—	RCV-01	first-run, persona-recovery	—
+RCV-05	variant	—	—	RCV-01	first-run, persona-recovery	—
+RCV-06	variant	—	—	RCV-01	first-run, persona-recovery	—
+RCV-07	direct	identity/REQ-ID-015@approved	—	RCV-01	first-run, persona-recovery	identity-domain-contract,persona-controller-recovery-wire-v1
+RCV-08	variant	—	—	RCV-01	first-run, persona-recovery	—
+RCV-09	layout	—	—	—	first-run, persona-recovery	—
+RCV-10	direct	identity/REQ-ID-015@approved	—	RCV-01	first-run, persona-recovery	identity-domain-contract,persona-controller-recovery-wire-v1
+RCV-11	group	—	identity/restore	RCV-16	first-run, persona-recovery	identity-domain-contract,persona-controller-recovery-wire-v1
+RCV-12	group	—	identity/restore	—	persona-recovery	identity-domain-contract,persona-controller-recovery-wire-v1
+RCV-13	group	—	identity/restore	RCV-16	persona-recovery, § Доповнення 2026-12-26	identity-domain-contract,persona-controller-recovery-wire-v1
+RCV-14	group	—	identity/restore	RCV-16	persona-recovery	identity-domain-contract,persona-controller-recovery-wire-v1
+RCV-15	group	—	identity/restore	—	—	identity-domain-contract,persona-controller-recovery-wire-v1
+RCV-16	group	—	identity/restore	—	—	identity-domain-contract,persona-controller-recovery-wire-v1
+RCV-17	group	—	identity/backup_file	—	—	identity-domain-contract,persona-controller-recovery-wire-v1
+SET-01	direct	localization/REQ-L10N-010@approved,settings/REQ-SET-001@approved	downloads/settings,localization/settings,settings/main	—	first-run, § Доповнення 2026-12-26	blob-store-contract,localization-system
+SET-02	group	—	settings/appearance	—	—	—
+SET-03	direct	localization/REQ-L10N-002@approved,localization/REQ-L10N-010@approved,localization/REQ-L10N-011@approved	localization/settings	SET-01	accessibility, localization, § Доповнення 2026-12-26	localization-system
+SET-04	direct	messenger/REQ-CHAT-039@review	—	SET-01	cross-device-notifications	durable-delivery-contract,e2ee-calls-conformance
+SET-05	variant	—	—	SET-04	mobile-availability	—
+SET-06	layout	—	—	—	first-run	—
+SET-07	layout	—	—	—	first-run	—
+SET-08	layout	—	—	—	first-run	—
+SET-09	direct	native-client/REQ-CLIENT-030@review	—	—	first-run, § Доповнення 2026-12-26	adaptive-layout
+SET-10	layout	—	—	—	messenger-forum	—
+SET-11	direct	messenger/REQ-CHAT-017@review	messenger/set	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
+SET-12	layout	—	—	—	messenger-forum	—
+SET-13	layout	—	—	—	app-packages, operation-envelope, release-compatibility, schema-evolution	—
+SET-14	direct	identity/REQ-ID-024@approved	—	—	§ Доповнення 2026-12-26	identity-domain-contract,persona-controller-recovery-wire-v1
+SET-15	variant	—	—	SET-14	§ Доповнення 2026-12-26	—
+SET-16	variant	—	—	SET-14	§ Доповнення 2026-12-26	—
+SET-17	variant	—	—	SET-14	§ Доповнення 2026-12-26	—
+SET-18	layout	—	—	—	§ Доповнення 2026-12-26	—
+SET-19	layout	—	—	—	§ Доповнення 2026-12-26	—
+SET-20	direct	messenger/REQ-CHAT-033@review,native-client/REQ-CLIENT-030@review	—	SET-04	§ Доповнення 2026-12-26	adaptive-layout,durable-delivery-contract,e2ee-calls-conformance
+SET-21	direct	localization/REQ-L10N-002@approved,localization/REQ-L10N-012@approved	localization/settings	—	§ Доповнення 2026-12-26	localization-system
+SET-22	group	—	localization/examples_en	SET-03	§ Доповнення 2026-12-26	localization-system
+SET-23	group	—	localization/examples_de	SET-03	§ Доповнення 2026-12-26	localization-system
+SET-24	direct	localization/REQ-L10N-004@approved	localization/examples_ar	SET-03	§ Доповнення 2026-12-26	localization-system
+SET-25	direct	downloads/REQ-DL-001@approved,downloads/REQ-DL-002@approved	downloads/settings	—	§ Доповнення 2026-12-26	blob-store-contract
+SET-26	direct	downloads/REQ-DL-004@approved	downloads/settings	SET-25	§ Доповнення 2026-12-26	blob-store-contract
+SET-27	direct	downloads/REQ-DL-007@approved	downloads/settings	SET-25	§ Доповнення 2026-12-26	blob-store-contract
+SET-28	direct	downloads/REQ-DL-002@approved	downloads/limit	—	§ Доповнення 2026-12-26	blob-store-contract
+SET-29	direct	downloads/REQ-DL-002@approved	downloads/limit	—	§ Доповнення 2026-12-26	blob-store-contract
+SET-30	direct	downloads/REQ-DL-002@approved	downloads/limit	—	§ Доповнення 2026-12-26	blob-store-contract
+SET-32	direct	localization/REQ-L10N-012@approved	localization/settings	—	§ Доповнення 2026-12-26	localization-system
+SET-33	direct	localization/REQ-L10N-012@approved	localization/settings	—	§ Доповнення 2026-12-26	localization-system
+SET-34	direct	localization/REQ-L10N-012@approved	localization/settings	—	§ Доповнення 2026-12-26	localization-system
+SET-35	direct	localization/REQ-L10N-012@approved	localization/settings	—	§ Доповнення 2026-12-26	localization-system
+SET-36	direct	privacy-compliance/REQ-PRIV-003@review,settings/REQ-SET-002@approved	settings/main	—	§ Доповнення 2026-12-26	privacy-release-evidence
+SET-37	direct	messenger/REQ-CHAT-039@review	—	—	—	durable-delivery-contract,e2ee-calls-conformance
+SET-38	direct	settings/REQ-SET-001@approved	settings/search	—	—	—
+SET-39	direct	settings/REQ-SET-002@approved	settings/help	—	—	—
+SET-40	direct	settings/REQ-SET-002@approved	settings/help	—	—	—
+SET-41	direct	settings/REQ-SET-002@approved	settings/help	—	—	—
+SPC-01	layout	—	—	—	first-run	—
+SPC-02	layout	—	—	—	app-packages	—
+SPC-03	direct	wording/WORD-R03@approved,wording/WORD-R04@approved	access/members,wording/examples	—	exclusive-authority, § Доповнення 2026-12-26	operation-finality-contract,space-membership-contract
+SPC-04	direct	identity/REQ-ID-020@approved	—	—	§ Профіль — `identity-requirements`	identity-domain-contract,persona-controller-recovery-wire-v1
+SPC-05	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-06	direct	access/REQ-ACL-009@approved	—	—	§ Доповнення 2026-12-26	operation-finality-contract,space-membership-contract
+SPC-07	direct	access/REQ-ACL-025@approved	—	SPC-06	§ Доповнення 2026-12-26	operation-finality-contract,space-membership-contract
+SPC-08	direct	access/REQ-ACL-022@approved	—	—	§ Доповнення 2026-12-26	operation-finality-contract,space-membership-contract
+SPC-09	direct	access/REQ-ACL-006@approved	access/members	—	§ Доповнення 2026-12-26	operation-finality-contract,space-membership-contract
+SPC-10	direct	access/REQ-ACL-021@approved	access/join	—	first-run	operation-finality-contract,space-membership-contract
+SPC-11	direct	access/REQ-ACL-021@approved	access/join	—	first-run	operation-finality-contract,space-membership-contract
+SPC-12	direct	access/REQ-ACL-021@approved	access/join	SPC-11	first-run	operation-finality-contract,space-membership-contract
+SPC-13	layout	—	—	—	first-run	—
+SPC-14	direct	access/REQ-ACL-021@approved	access/join	SPC-11	first-run, § Доповнення 2026-12-26	operation-finality-contract,space-membership-contract
+SPC-15	group	—	access/members	—	—	operation-finality-contract,space-membership-contract
+SPC-16	variant	—	—	SPC-15	resource-domain	—
+SPC-17	direct	access/REQ-ACL-009@approved	access/members	—	—	operation-finality-contract,space-membership-contract
+SPC-18	layout	—	—	—	messenger-forum	—
+SPC-19	layout	—	—	—	messenger-forum	—
+SPC-20	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-21	direct	access/REQ-ACL-021@approved	—	SPC-03	§ Доповнення 2026-12-26	operation-finality-contract,space-membership-contract
+SPC-22	direct	access/REQ-ACL-022@approved	—	SPC-08	§ Доповнення 2026-12-26	operation-finality-contract,space-membership-contract
+SPC-23	direct	access/REQ-ACL-022@approved	—	—	§ Доповнення 2026-12-26	operation-finality-contract,space-membership-contract
+SPC-24	direct	access/REQ-ACL-022@approved	—	SPC-23	§ Доповнення 2026-12-26	operation-finality-contract,space-membership-contract
+SPC-25	variant	—	—	SPC-08	§ Доповнення 2026-12-26	—
+SPC-26	direct	access/REQ-ACL-022@approved	—	—	§ Доповнення 2026-12-26	operation-finality-contract,space-membership-contract
+SPC-27	direct	access/REQ-ACL-014@approved,identity/REQ-ID-022@approved	—	—	§ Доповнення 2026-12-26	identity-domain-contract,operation-finality-contract,persona-controller-recovery-wire-v1,space-membership-contract
+SPC-28	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-29	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-30	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-31	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-32	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-33	direct	access/REQ-ACL-016@approved,access/REQ-ACL-018@approved,states/STATE-R08@approved	—	—	§ Доповнення 2026-12-26	operation-finality-contract,space-membership-contract,sync-presence-status-model
+SPC-34	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-35	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-36	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-37	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-38	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-39	direct	states/STATE-R08@approved,wording/WORD-R02@approved,wording/WORD-R06@approved	wording/examples	—	§ Доповнення 2026-12-26	sync-presence-status-model
+SPC-40	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-41	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-42	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-43	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-44	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-45	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-46	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-47	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-48	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-49	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-50	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-51	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-52	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-53	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-54	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-55	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-56	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-57	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-58	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-59	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-60	direct	messenger/REQ-CHAT-016@review	—	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+SPC-61	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-62	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-63	direct	states/STATE-R06@approved	—	—	§ Доповнення 2026-12-26	sync-presence-status-model
+SPC-64	direct	states/STATE-R08@approved	—	—	§ Доповнення 2026-12-26	sync-presence-status-model
+SPC-65	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-66	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-67	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-68	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-69	direct	access/REQ-ACL-003@approved,access/REQ-ACL-007@approved	—	—	§ Доповнення 2026-12-26	operation-finality-contract,space-membership-contract
+SPC-70	direct	access/REQ-ACL-006@approved	—	—	§ Доповнення 2026-12-26	operation-finality-contract,space-membership-contract
+SPC-71	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-72	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-73	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-74	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-75	direct	access/REQ-ACL-010@approved,states/STATE-R06@approved,wording/WORD-R03@approved	wording/examples	SPC-03	§ Доповнення 2026-12-26	operation-finality-contract,space-membership-contract,sync-presence-status-model
+SPC-76	direct	access/REQ-ACL-010@approved,states/STATE-R06@approved	—	SPC-03	§ Доповнення 2026-12-26	operation-finality-contract,space-membership-contract,sync-presence-status-model
+SPC-77	direct	access/REQ-OWN-010@approved	—	—	§ Доповнення 2026-12-26	operation-finality-contract,space-membership-contract
+SPC-78	direct	states/STATE-R02@approved,states/STATE-R08@approved	states/help	—	—	sync-presence-status-model
+SPC-79	direct	access/REQ-OWN-010@approved	—	—	—	operation-finality-contract,space-membership-contract
+SPC-80	direct	access/REQ-OWN-010@approved	—	—	—	operation-finality-contract,space-membership-contract
+SPC-81	direct	access/REQ-OWN-010@approved	—	SPC-79	—	operation-finality-contract,space-membership-contract
+SPC-82	group	—	community/community_views	—	—	space-membership-contract
+SPC-83	group	—	community/community_views	—	—	space-membership-contract
+SPC-84	group	—	community/community_views	—	—	space-membership-contract
+SPC-85	group	—	community/community_views	—	—	space-membership-contract
+SPC-86	group	—	community/community_views	—	—	space-membership-contract
+SPC-87	group	—	access/membership_roles	—	—	operation-finality-contract,space-membership-contract
+SPC-88	group	—	community/community_views	—	—	space-membership-contract
+SPC-89	group	—	community/community_views	—	—	space-membership-contract
+SPC-90	group	—	community/community_views	SPC-88	—	space-membership-contract
+SPC-91	group	—	access/membership_roles	SPC-92	—	operation-finality-contract,space-membership-contract
+SPC-92	group	—	access/membership_roles	—	—	operation-finality-contract,space-membership-contract
+SPC-93	direct	messenger/REQ-CHAT-016@review	—	—	—	durable-delivery-contract,e2ee-calls-conformance
+SPC-94	direct	access/REQ-ACL-025@approved	—	SPC-07	—	operation-finality-contract,space-membership-contract
+TASK-01	group	—	projects/projects	—	project-app, § Реакції та жести	—
+TASK-02	group	—	projects/projects	—	messenger-forum	—
+TASK-03	group	—	projects/projects	—	messenger-forum	—
+TASK-04	direct	projects/PRJ-R01@approved	projects/projects	—	§ Доповнення 2026-12-25	—
+TASK-05	direct	projects/PRJ-R01@approved	projects/projects	TASK-25	project-app	—
+TASK-06	direct	projects/PRJ-R02@approved	projects/tasks	—	project-app	—
+TASK-07	group	—	projects/tasks	—	§ Реакції та жести	—
+TASK-08	direct	projects/PRJ-R02@approved	projects/tasks	—	project-app	—
+TASK-09	direct	projects/PRJ-R02@approved	projects/tasks	—	cross-device-notifications, project-app, resource-domain	—
+TASK-10	group	—	projects/tasks	—	project-app	—
+TASK-100	group	—	projects/project_views	—	—	—
+TASK-101	group	—	projects/project_views	—	—	—
+TASK-11	group	—	projects/tasks	—	project-app	—
+TASK-12	group	—	projects/tasks	—	project-app	—
+TASK-13	group	—	projects/tasks	—	project-app	—
+TASK-14	group	—	projects/tasks	—	project-app	—
+TASK-15	direct	projects/PRJ-R03@approved	projects/tasks	—	§ Доповнення 2026-12-25	—
+TASK-16	group	—	projects/tasks	TASK-09	release-compatibility, resource-domain, schema-evolution	—
+TASK-17	group	—	projects/tasks	TASK-09	project-app	—
+TASK-18	direct	projects/PRJ-R06@approved	projects/tasks	TASK-09	cross-device-notifications, project-app, signed-log-engine	—
+TASK-19	direct	projects/PRJ-R05@approved	projects/tasks	TASK-09	post-commit-effects	—
+TASK-20	direct	projects/PRJ-R05@approved,states/STATE-R09@approved	projects/tasks	TASK-09	post-commit-effects	sync-presence-status-model
+TASK-21	group	—	projects/tasks	TASK-09	post-commit-effects	—
+TASK-22	direct	tasks/TSK-R01@approved,tasks/TSK-R02@approved,tasks/TSK-R07@approved	tasks/lists	—	§ Реакції та жести	—
+TASK-23	direct	tasks/TSK-R01@approved,tasks/TSK-R02@approved,tasks/TSK-R07@approved	tasks/lists	—	§ Реакції та жести	—
+TASK-24	direct	tasks/TSK-R01@approved,tasks/TSK-R02@approved,tasks/TSK-R07@approved,tasks/TSK-R16@approved	tasks/lists	—	§ Реакції та жести	—
+TASK-25	direct	tasks/TSK-R02@approved,tasks/TSK-R07@approved	tasks/lists	—	§ Реакції та жести	—
+TASK-26	direct	tasks/TSK-R02@approved,tasks/TSK-R16@approved	tasks/lists	—	§ Реакції та жести	—
+TASK-27	direct	tasks/TSK-R08@approved	tasks/lists	—	§ Реакції та жести	—
+TASK-28	direct	tasks/TSK-R09@approved	tasks/lists	—	§ Реакції та жести	—
+TASK-29	direct	tasks/TSK-R03@approved	tasks/lists	—	§ Реакції та жести	—
+TASK-30	direct	tasks/TSK-R04@approved	tasks/lists	—	§ Реакції та жести	—
+TASK-31	direct	tasks/TSK-R05@approved	tasks/lists	—	§ Реакції та жести	—
+TASK-32	direct	tasks/TSK-R05@approved	tasks/lists	—	§ Реакції та жести	—
+TASK-33	direct	tasks/TSK-R02@approved	tasks/lists	—	§ Реакції та жести	—
+TASK-34	direct	tasks/TSK-R06@approved	tasks/lists	—	§ Реакції та жести	—
+TASK-35	direct	tasks/TSK-R07@approved,tasks/TSK-R11@approved	tasks/lists	—	§ Реакції та жести	—
+TASK-36	direct	tasks/TSK-R11@approved,tasks/TSK-R12@approved	tasks/lists	—	§ Реакції та жести	—
+TASK-37	direct	tasks/TSK-R10@approved	tasks/tools	—	§ Реакції та жести	—
+TASK-38	direct	tasks/TSK-R13@approved	tasks/tools	—	§ Реакції та жести	—
+TASK-39	direct	tasks/TSK-R14@approved,wording/WORD-R08@approved	tasks/tools,wording/examples	—	§ Реакції та жести	—
+TASK-40	direct	tasks/TSK-R14@approved	tasks/tools	—	§ Реакції та жести	—
+TASK-41	direct	tasks/TSK-R15@approved	tasks/tools	—	§ Реакції та жести	—
+TASK-42	direct	projects/PRJ-R07@approved	projects/projects	—	project-app	—
+TASK-43	direct	projects/PRJ-R07@approved	projects/projects	TASK-42	project-app	—
+TASK-44	direct	projects/PRJ-R09@approved	projects/projects	—	project-app	—
+TASK-45	direct	projects/PRJ-R08@approved	projects/projects	—	project-app	—
+TASK-46	direct	projects/PRJ-R08@approved	projects/projects	—	project-app	—
+TASK-47	direct	projects/PRJ-D1@approved	projects/projects	—	project-app	—
+TASK-48	direct	projects/PRJ-D1@approved	projects/projects	—	project-app	—
+TASK-49	direct	projects/PRJ-R04@approved	projects/projects	—	project-app	—
+TASK-50	group	—	projects/projects	—	project-app, § Доповнення 2026-12-26	—
+TASK-51	direct	projects/PRJ-R09@approved	projects/planning	—	project-app	—
+TASK-52	group	—	projects/planning	—	project-app	—
+TASK-53	direct	projects/PRJ-R10@approved	projects/planning	—	project-app	—
+TASK-54	direct	projects/PRJ-R10@approved	projects/planning	—	project-app	—
+TASK-55	direct	projects/PRJ-R11@approved	projects/planning	—	project-app	—
+TASK-56	direct	projects/PRJ-R11@approved	projects/planning	TASK-09	project-app	—
+TASK-57	direct	projects/PRJ-R12@approved	projects/planning	—	project-app	—
+TASK-58	direct	projects/PRJ-R12@approved	projects/planning	—	project-app	—
+TASK-59	direct	projects/PRJ-R13@approved	projects/planning	—	project-app	—
+TASK-60	direct	projects/PRJ-R13@approved	projects/planning	—	project-app	—
+TASK-61	direct	projects/PRJ-R07@approved	projects/manage	—	project-app	—
+TASK-62	direct	projects/PRJ-R15@approved,tasks/TSK-R16@approved	projects/manage,tasks/projects	—	project-app	—
+TASK-63	direct	projects/PRJ-D4@approved,projects/PRJ-R14@approved	projects/manage	TASK-04	project-app	—
+TASK-64	direct	projects/PRJ-R14@approved	projects/manage	—	project-app	—
+TASK-65	direct	projects/PRJ-R14@approved	projects/manage	—	project-app	—
+TASK-66	direct	projects/PRJ-R09@approved	projects/manage	—	project-app	—
+TASK-67	direct	projects/PRJ-D2@approved,projects/PRJ-D3@approved	projects/planning	—	project-app	—
+TASK-68	group	—	projects/planning	—	project-app	—
+TASK-69	direct	projects/PRJ-R09@approved	projects/planning	—	project-app	—
+TASK-70	group	—	projects/planning	—	project-app	—
+TASK-71	direct	projects/PRJ-D2@approved	projects/planning	—	project-app	—
+TASK-72	direct	projects/PRJ-R13@approved	projects/planning	—	project-app	—
+TASK-73	direct	projects/PRJ-R13@approved	projects/planning	—	project-app	—
+TASK-74	direct	projects/PRJ-R14@approved	projects/manage	—	project-app	—
+TASK-75	direct	projects/PRJ-R08@approved	projects/manage	TASK-47	project-app	—
+TASK-76	group	—	projects/projects	—	project-app	—
+TASK-77	group	—	projects/planning	TASK-51	project-app	—
+TASK-78	group	—	projects/planning	TASK-55	project-app	—
+TASK-79	direct	projects/PRJ-R05@approved	projects/manage	TASK-42	project-app	—
+TASK-80	direct	projects/PRJ-R15@approved	projects/projects	TASK-42	project-app	—
+TASK-81	direct	tasks/TSK-R12@approved	tasks/lists	—	§ Доповнення 2026-12-26	—
+TASK-82	direct	tasks/TSK-R11@approved	tasks/lists	—	§ Доповнення 2026-12-26	—
+TASK-83	group	—	projects/projects	—	§ Доповнення 2026-12-26	—
+TASK-84	group	—	localization/examples_en	TASK-42	§ Доповнення 2026-12-26	localization-system
+TASK-85	group	—	localization/examples_de	TASK-42	§ Доповнення 2026-12-26	localization-system
+TASK-86	group	—	localization/examples_ar	TASK-42	§ Доповнення 2026-12-26	localization-system
+TASK-87	group	—	files-access/picker	—	§ Доповнення 2026-12-26	blob-store-contract,space-membership-contract
+TASK-88	group	—	files-access/choice	—	§ Доповнення 2026-12-26	blob-store-contract,space-membership-contract
+TASK-89	direct	files-access/REQ-ACL-024.5@approved	files-access/reader	TASK-09	§ Доповнення 2026-12-26	blob-store-contract,space-membership-contract
+TASK-90	direct	tasks/TSK-R14@approved	tasks/tools	—	§ Доповнення 2026-12-26	—
+TASK-91	direct	states/STATE-R02@approved,states/STATE-R09@approved	states/help	—	—	sync-presence-status-model
+TASK-92	direct	tasks/TSK-R16@approved	tasks/lists	—	—	—
+TASK-93	direct	tasks/TSK-R16@approved	tasks/projects	—	—	—
+TASK-94	group	—	projects/project_views	—	—	—
+TASK-95	group	—	projects/project_views	—	—	—
+TASK-96	group	—	projects/project_views	—	—	—
+TASK-97	group	—	projects/project_views	—	—	—
+TASK-98	direct	projects/PRJ-R12@approved	—	TASK-57	—	—
+TASK-99	group	—	projects/project_views	—	—	—
+WEB-01	direct	browser-client/REQ-BROWSER-010@review	—	—	persona-recovery, § Доповнення 2026-12-26	adaptive-layout
+WEB-02	layout	—	—	—	persona-recovery	—
+WEB-03	layout	—	—	—	persona-recovery	—
+WEB-04	direct	browser-client/REQ-BROWSER-010@review	—	—	persona-recovery, § Доповнення 2026-12-26	adaptive-layout
+WEB-05	variant	—	—	WEB-01	storage-provider	—
+WEB-06	layout	—	—	—	platform-bindings, release-compatibility	—
+WEB-07	layout	—	—	—	tor-network-mode	—
+WEB-08	direct	browser-client/REQ-BROWSER-010@review	—	—	§ Доповнення 2026-12-26	adaptive-layout
+WEB-09	direct	browser-client/REQ-BROWSER-010@review,identity/REQ-ID-015@approved	—	—	§ Доповнення 2026-12-26	adaptive-layout,identity-domain-contract,persona-controller-recovery-wire-v1
+WEB-10	direct	browser-client/REQ-BROWSER-010@review	—	—	§ Доповнення 2026-12-26	adaptive-layout
+WEB-11	layout	—	—	—	§ Доповнення 2026-12-26	—
+WEB-12	direct	identity/REQ-ID-015@approved	—	—	—	identity-domain-contract,persona-controller-recovery-wire-v1
+WEB-13	direct	identity/REQ-ID-015@approved	—	WEB-12	—	identity-domain-contract,persona-controller-recovery-wire-v1
+WEB-14	group	—	browser-client/invitation	—	—	adaptive-layout
+WIN-01	layout	—	—	—	accessibility, windows-shell	—
+WIN-02	layout	—	—	—	accessibility, windows-shell	—
+WIN-03	layout	—	—	—	accessibility, windows-shell	—
+WIN-04	layout	—	—	—	platform-bindings	—
+WIN-05	layout	—	—	—	windows-shell	—

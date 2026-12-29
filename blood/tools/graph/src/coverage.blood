@@ -8,29 +8,63 @@ fn heading(line: str) -> str {
     name.before.clone()
 }
 
+fn record(id: str, spec: str, ids: Set<str>, mut index: Map<str,Vec<str>>) {
+    if !ids.contains(id) { return }
+    let values = index.get(id) ?? Vec.new<str>()
+    if !values.contains(spec) { values.push(spec.clone()); index.insert(id.clone(),move values) }
+}
+
+fn span(first: str, last: str, spec: str, ids: Set<str>, mut index: Map<str,Vec<str>>) {
+    let a = std.text.splitn(first,"-",2)
+    let b = std.text.splitn(last,"-",2)
+    let prefix = a.get(0) ?? ""
+    if prefix != (b.get(0) ?? "") { return }
+    let lo = std.num.parse_u64(a.get(1) ?? "") ?? 0
+    let hi = std.num.parse_u64(b.get(1) ?? "") ?? 0
+    if lo == 0 || hi <= lo { return }
+    for n in lo..hi {
+        let id = if n < 10 { "$prefix-0$n" } else { "$prefix-$n" }
+        record(id,spec,ids,mut index)
+    }
+}
+
 fn coverage(text: str, ids: Set<str>) -> Map<str,Vec<str>> fails { std.Malformed, regex.Refused } {
     let index = Map.new<str,Vec<str>>()
     let pattern = regex.Matcher.compile("[A-Z]{3,4}-[0-9]{2,3}",regex.CompileOptions {})?
     let spec = ""
     for line in std.text.split(text,"\n") {
-        if line.starts_with("## ") { spec = heading(line); continue }
+        if line.starts_with("## ") {
+            spec = heading(line)
+            if spec.is_empty() && !line.starts_with("## Покажчик") && !line.starts_with("## Ще немає") {
+                let title = std.text.strip_prefix(line,"## ") ?? line
+                spec = "§ $title"
+            }
+            continue
+        }
         if spec.is_empty() || !line.starts_with("|") { continue }
+        let inline = heading(line)
+        let source = if inline.is_empty() { spec.clone() } else { inline.clone() }
         let data = std.bytes.of_str(line)
         let spans = regex.find_all(pattern,line)
         for i in 0..spans.len() {
             let s = spans.get(i)
             if s.hi < data.len() && data[s.hi] >= 48 && data[s.hi] <= 57 { continue }
             let id = data[s.lo..s.hi].to_str()?
-            if !ids.contains(id) { continue }
-            let values = index.get(id) ?? Vec.new<str>()
-            if !values.contains(spec) { values.push(spec.clone()); index.insert(move id,move values) }
+            if s.lo > 0 && data[s.lo-1] == 45 { continue }
+            if i > 0 {
+                let previous = spans.get(i-1)
+                if data[previous.hi..s.lo].to_str()? == "–" {
+                    span(data[previous.lo..previous.hi].to_str()?,id,source,ids,mut index)
+                }
+            }
+            record(id,source,ids,mut index)
         }
     }
     move index
 }
 
 fn table(screens: std.json.DocNode, index: Map<str,Vec<str>>) -> str {
-    let rows: Vec<str> = ["# Покажчик екранів","","Генерує `vd design check`; руками не правити. Перехід у Web: `#<ID>`. Специфікації — `materials/specs/spec-vida-<назва>`.","","| ID | Назва | Сторінка `vida.fig` | Специфікації |","|---|---|---|---|"]
+    let rows: Vec<str> = ["# Покажчик екранів","","§ позначає розділ coverage.md. Генерує `vd design check`; руками не правити. Перехід у Web: `#<ID>`. Специфікації — `materials/specs/spec-vida-<назва>`.","","| ID | Назва | Сторінка `vida.fig` | Специфікації |","|---|---|---|---|"]
     let it = screens.elems()
     while it.next(screens) is .Some(s) {
         let id = vida.ir.text(s,"id")
@@ -40,4 +74,11 @@ fn table(screens: std.json.DocNode, index: Map<str,Vec<str>>) -> str {
         rows.push("| $id | $title | ${vida.ir.text(s,"page")} | $specs |")
     }
     "${std.text.join(rows,"\n")}\n"
+}
+
+test "coverage expands live IDs only, including ranges starting at a retired ID" {
+    let ids = Set.new<str>()
+    for id in ["SET-32","SET-33","SET-34","APP-01"] { let _ = ids.insert(id.clone()) }
+    let index = coverage("## Доповнення\n| REQ-APP-01 | SET-31–SET-34 |\n",ids)?
+    assert index.len() == 3 && index.contains("SET-33") && !index.contains("APP-01")
 }

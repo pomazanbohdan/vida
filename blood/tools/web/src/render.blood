@@ -45,6 +45,13 @@ struct Element {
     kit: str, label: str, target: str, back: bool, css: str, text: str, glyph: str, children: u64,
 }
 
+fn opens_screen(k: str) -> bool { k == "navigate" || k == "sheet" }
+
+fn link_label(label: str, target: str) -> str {
+    if target.is_empty() { return label.clone() }
+    std.text.strip_prefix(label,"$target ") ?? label.clone()
+}
+
 // Preorder with child counts lets the host materialize only the visible screen.
 fn flatten(n: std.json.DocNode, messages: std.json.DocNode, mut nodes: Vec<Element>) {
     let kit = vida.ir.text(n,"kit")
@@ -53,7 +60,7 @@ fn flatten(n: std.json.DocNode, messages: std.json.DocNode, mut nodes: Vec<Eleme
     if n.get("action") is .Some(a) {
         let k = vida.ir.text(a,"type")
         back = k == "back"
-        if k == "navigate" || k == "sheet" { target = vida.ir.text(a,"to") }
+        if opens_screen(k) { target = vida.ir.text(a,"to") }
     }
     let text = ""
     if n.get("text") is .Some(t) { text = vida.ir.message(t,messages) ?? "" }
@@ -61,7 +68,7 @@ fn flatten(n: std.json.DocNode, messages: std.json.DocNode, mut nodes: Vec<Eleme
     let count: u64 = 0
     if n.get("children") is .Some(children) { count = children.len() }
     nodes.push(Element {
-        kit: move kit, label: vida.ir.text(n,"label"), target: move target, back: back,
+        kit: move kit, label: link_label(vida.ir.text(n,"label"),target), target: move target, back: back,
         css: styles(n), text: move text, glyph: move glyph, children: count,
     })
     if n.get("children") is .Some(children) {

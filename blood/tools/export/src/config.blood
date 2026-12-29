@@ -56,6 +56,13 @@ fn data_paths(doc: yaml.Doc, node: yaml.NodeId, path: str, mut values: Set<str>)
     }
 }
 
+pub fn token_scale() -> Map<str,Vec<str>> needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error } {
+    let scale = Map.new<str,Vec<str>>()
+    let tokens = load("ui/tokens")?
+    for name in ["size","space","radius"] { scale.insert(name.clone(),sequence(tokens,name)) }
+    move scale
+}
+
 fn layout() -> Option<Layout> needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error } {
     let ids = load("screens")?
     let .Some(root) = ids.root_id() else { return .None }
@@ -84,9 +91,7 @@ fn layout() -> Option<Layout> needs { std.sys.Fs } fails { std.sys.IoError, std.
     kits.sort()
     if fig.is_empty() || kits.contains("") || routes.sheets.is_empty() { return .None }
     let registry = Components { fig: move fig, frames: move frames, kits: move kits }
-    let scale = Map.new<str,Vec<str>>()
-    let tokens = load("ui/tokens")?
-    for name in ["size","space","radius"] { scale.insert(name.clone(),sequence(tokens,name)) }
+    let scale = token_scale()?
     let demo = load("ui/fixtures/demo")?
     let .Some(start) = demo.root_id() else { return .None }
     let .Some(rows) = demo.get(start,"lists") else { return .None }

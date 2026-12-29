@@ -1,5 +1,6 @@
 id: states
 title: Єдина мова станів
+contracts: [sync-presence-status-model]
 status: approved
 decided: 2026-12-26
 screens:
