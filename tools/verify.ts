@@ -93,6 +93,7 @@ async function audit(area: string, command: ReturnType<typeof Bun.$>) {
 }
 
 await audit("доступ", Bun.$`blood run vida.access.main -- --json`);
+await audit("переклади", Bun.$`blood run vida.l10n.main -- --json`);
 
 const all = await features();
 const ruleIds = new Map<string, string>();

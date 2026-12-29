@@ -1,0 +1,63 @@
+namespace vida.l10n
+
+fn invalid(reason: str) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_err_bytes(std.bytes.of_str("$reason\n"))?
+    2
+}
+
+fn load(tag: str) -> yaml.Doc needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error } {
+    yaml.parse(std.sys.Fs.read_text("../spec/l10n/$tag.yaml")?)?
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env } fails { std.sys.IoError, std.Malformed, yaml.Error, regex.Refused } {
+    let raw = std.os.args()
+    if raw.contains("--help") || raw.contains("-h") {
+        std.sys.Stdio.write_out("bun run l10n [МОВА…] [-q] [-n N] | [--json]\nПеревіряє ключі, MF2, форми множини, актуальність і дані макета. Типово всі мови stage.\nМОВА…  Наприклад uk ar. Базова мова перевіряється завжди.\n-q, --quiet  Без звіту про успіх.\n-n, --limit N  Перші N помилок після повної перевірки.\n--json  Повний масив помилок без -q та -n.\nКоди 0 — успіх, 1 — дефекти, 2 — аргументи або конфігурація.\n")?
+        return 0
+    }
+    let args = Vec.new<str>()
+    let quiet = false
+    let limit: u64 = 0
+    if !vida.cli.parse(raw,mut args,mut quiet,mut limit) { return invalid("Перевірте --limit")? }
+    let json = args.contains("--json")
+    if json && (quiet || limit > 0) { return invalid("--json потребує повного виводу")? }
+    let doc = load("locales")?
+    let .Some(root) = doc.root_id() else { return invalid("locales.yaml")? }
+    let .Some(base) = field(doc,root,"base") else { return invalid("locales.yaml base")? }
+    let .Some(seq) = doc.get(root,"stage") else { return invalid("locales.yaml stage")? }
+    let .Some(tags) = strings(doc,seq) else { return invalid("locales.yaml stage")? }
+    if !tags.contains(base) || categories(base).is_none() { return invalid("Невідома базова мова $base")? }
+    let selected = Set.new<str>()
+    for arg in args {
+        if arg == "--json" { continue }
+        if !tags.contains(arg) { return invalid("Немає у stage — $arg")? }
+        let _ = selected.insert(arg.clone())
+    }
+    let p = patterns()?
+    let .Some(cfg) = fixed(load("fixed")?) else { return invalid("fixed.yaml")? }
+    let .Some(original) = catalog(load(base)?,true,p)? else { return invalid("$base.yaml")? }
+    if original.keys.is_empty() { return invalid("Порожня база $base")? }
+    let issues = Vec.new<str>()
+    let demo = Vec.new<str>()
+    let count: u64 = 0
+    for tag in tags {
+        if tag != base && !selected.is_empty() && !selected.contains(tag) { continue }
+        let .Some(forms) = categories(tag) else { return invalid("Невідомі форми множини $tag")? }
+        if tag == base {
+            check(tag,original,original,forms,cfg,p,mut issues,mut demo)?
+        } else {
+            let .Some(current) = catalog(load(tag)?,false,p)? else { return invalid("$tag.yaml")? }
+            check(tag,original,current,forms,cfg,p,mut issues,mut demo)?
+        }
+        count += 1
+    }
+    let seen = Set.new<str>()
+    for issue in demo {
+        if seen.insert(issue.clone()) { issues.push(issue.clone()) }
+    }
+    if json { std.sys.Stdio.write_out("${std.json.encode(issues)}\n")? }
+    else if !issues.is_empty() { vida.cli.diagnostics(issues,"",limit)? }
+    else if !quiet { std.sys.Stdio.write_out("OK: мов $count, ключів ${original.keys.len()}\n")? }
+    if issues.is_empty() { return 0 }
+    1
+}

@@ -1,4 +1,4 @@
-// Перевірка каталогів MF2 (docs/04-specifications/localization-system.md). Запуск: bun run l10n
+// Для ui:ir і тестів Bun до перенесення CI. CLI і verify використовують vida.l10n.
 import { join } from "node:path";
 import { ROOT } from "../lib.ts";
 
@@ -88,12 +88,4 @@ export async function catalogs(): Promise<{ base: string; source: string; all: R
   const all: Record<string, Catalog> = {};
   for (const tag of locales.stage) all[tag] = await yaml<Catalog>(`${tag}.yaml`);
   return { base: locales.base, source: locales.source, all };
-}
-
-if (import.meta.main) {
-  const { base, all } = await catalogs();
-  const fixed = Bun.YAML.parse(await Bun.file(join(ROOT, "spec/l10n/fixed.yaml")).text()) as Fixed;
-  const problems = [...check(all, base), ...baked(Object.values(all), fixed)];
-  console.log(problems.join("\n") || `OK: мов ${Object.keys(all).length}, ключів ${Object.keys(all[base] ?? {}).length}`);
-  process.exit(problems.length ? 1 : 0);
 }

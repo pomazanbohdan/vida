@@ -1,0 +1,97 @@
+namespace vida.l10n
+
+struct Patterns { arg: regex.Matcher, head: regex.Matcher, branch: regex.Matcher, number: regex.Matcher, month: regex.Matcher }
+fn pattern(s: str) -> regex.Matcher fails { regex.Refused } {
+    regex.Matcher.compile(s,regex.CompileOptions {})?
+}
+fn patterns() -> Patterns fails { regex.Refused } {
+    Patterns {
+        arg: pattern("\\{\\$[a-zA-Z0-9_-]+\\}")?,
+        head: pattern("^\\.input \\{\\$[a-zA-Z0-9_-]+ :(integer|string)\\}$")?,
+        branch: pattern("^\\S+ \\{\\{")?,
+        number: pattern("[0-9]+")?,
+        month: pattern("січ(ень|ня)|лют(ий|ого)|берез(ень|ня)|квіт(ень|ня)|трав(ень|ня)|черв(ень|ня|\\.)|лип(ень|ня)|серп(ень|ня)|верес(ень|ня)|жовт(ень|ня)|листопад|груд(ень|ня)|(^|[^a-z0-9_])(january|february|april|june|july|august|september|october|november|december)([^a-z0-9_]|$)")?,
+    }
+}
+
+struct Message { empty: bool, args: Vec<str>, variants: Vec<str>, plain: str, err: str }
+
+fn body(text: str, p: Patterns, mut args: Vec<str>) -> str fails { std.Malformed } {
+    if !text.contains("{$") { return text.clone() }
+    let bytes = std.bytes.Bytes.new()
+    bytes.push_str(text)
+    let result = std.text.Builder.new()
+    let spans = regex.find_all(p.arg,text)
+    let pos: u64 = 0
+    for i in 0..spans.len() {
+        let s = spans.get(i)
+        let name = bytes.to_str_range(s.lo+2,s.hi-1)?
+        if !args.contains(name) { args.push(move name) }
+        result.push_str(bytes.to_str_range(pos,s.lo)?)
+        result.push_str(" ")
+        pos = s.hi
+    }
+    result.push_str(bytes.to_str_range(pos,text.len())?)
+    result.finish()
+}
+
+fn message(text: str, p: Patterns) -> Message fails { std.Malformed } {
+    let msg = Message { empty: std.text.trim(text).is_empty(), args: Vec.new<str>(), variants: Vec.new<str>(), plain: "", err: "" }
+    if !text.starts_with(".") {
+        msg.plain = body(text,p,mut msg.args)?
+        if msg.plain.contains("{") || msg.plain.contains("}") { msg.err = "зайві дужки" }
+        msg.args.sort()
+        return msg
+    }
+    let lines = std.text.split(text,"\n")
+    let parsed = variants(lines,p)?
+    if parsed.err.is_empty() { return parsed }
+    // Keep fixture diagnostics independent of parse errors in a variant.
+    let fallback = text.clone()
+    if lines.len() >= 3 && lines[0].starts_with(".input") && lines[1].starts_with(".match ") {
+        let tail = std.text.split_once(text,"\n") catch { std.NotFound { .. } => return parsed, }
+        let rest = std.text.split_once(tail.after,"\n") catch { std.NotFound { .. } => return parsed, }
+        fallback = rest.after.clone()
+    }
+    let unused = Vec.new<str>()
+    parsed.plain = body(fallback,p,mut unused)?
+    parsed
+}
+
+fn variants(lines: Vec<str>, p: Patterns) -> Message fails { std.Malformed } {
+    let msg = Message { empty: false, args: Vec.new<str>(), variants: Vec.new<str>(), plain: "", err: "" }
+    let first = lines.get(0) ?? ""
+    msg.err = "очікується .input і .match того самого аргументу"
+    if lines.len() < 2 || !regex.is_match(p.head,first) { return msg }
+    let parts = std.text.split(first," ")
+    let name = std.text.strip_prefix(parts[1],"{$") ?? ""
+    let selector = std.text.strip_prefix(parts[1],"{") ?? ""
+    if lines[1] != ".match $selector" { return msg }
+    msg.args.push(move name)
+    let i: u64 = 2
+    let duplicate = false
+    let out = std.text.Builder.new()
+    while i < lines.len() {
+        let line = lines[i].clone()
+        i += 1
+        while i < lines.len() && !regex.is_match(p.branch,lines[i]) && !lines[i].starts_with(".match ") {
+            let next = lines[i]
+            line = "$line\n$next"
+            i += 1
+        }
+        msg.err = "зламаний варіант «$line»"
+        let split = std.text.split_once(line," {{") catch { std.NotFound { .. } => return msg, }
+        let allowed: Vec<str> = ["zero","one","two","few","many","*"]
+        if !allowed.contains(split.before) { return msg }
+        let inner = std.text.strip_suffix(split.after,"}}") catch { std.NotFound { .. } => return msg, }
+        let clean = body(inner,p,mut msg.args)?
+        if clean.contains("{") || clean.contains("}") { return msg }
+        if msg.variants.contains(split.before) { duplicate = true }
+        msg.variants.push(split.before.clone())
+        out.push_str("$clean\n")
+    }
+    msg.plain = out.finish()
+    msg.args.sort()
+    msg.err = if duplicate { "варіант повторюється" } else if !msg.variants.contains("*") { "немає варіанта *" } else { "" }
+    msg
+}

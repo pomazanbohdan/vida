@@ -1,0 +1,68 @@
+namespace vida.l10n
+
+test "MF2 keeps multiline variants, deduplicates arguments and rejects bad headers" {
+    let p = patterns()?
+    let head = ".input {$$n :integer}\n.match $$n\n"
+    let good = message("$head* {{Маємо {$$n}\n{$$a} {$$a}}}",p)?
+    assert good.err.is_empty()
+    assert std.text.join(good.args,",") == "a,n"
+    assert good.variants.len() == 1
+    let broken = message("${head}broken {{12 Маяк}}",p)?
+    assert !broken.err.is_empty() && broken.plain.contains("12 Маяк")
+    assert message(".input {$$a :string}\n.match $$b\n* {{ok}}",p)?.err.contains(".match")
+    assert message("$head* {{a}}\n* {{b}}",p)?.err == "варіант повторюється"
+    assert message("${head}one {{x}}",p)?.err == "немає варіанта *"
+    assert message("зайва }",p)?.err == "зайві дужки"
+    for bad in ["one {{a {$$n}}","one {{a {oops}}","one {{a}}\nbroken {{b}}"] {
+        assert message("$head$bad\n* {{c}}",p)?.err.starts_with("зламаний варіант")
+    }
+}
+
+test "catalog audit detects key, source, argument, plural, and fixture drift" {
+    let p = patterns()?
+    let .Some(cfg) = fixed(yaml.parse("names: [Маяк]\nnumbers: {limit: [\"100\"]}")?) else {
+        assert false
+        return
+    }
+    let a = "a: {text: Save}\nb: {text: \"Hi {$$name}\"}\nc: {text: missing}\n"
+    let b = "a: {text: Зберегти, source: efc007}\nb: {text: Привіт, source: old}\nd: {text: extra}\n"
+    let .Some(base) = catalog(yaml.parse(a)?,true,p)? else {
+        assert false
+        return
+    }
+    let .Some(other) = catalog(yaml.parse(b)?,false,p)? else {
+        assert false
+        return
+    }
+    let issues = Vec.new<str>()
+    let demo = Vec.new<str>()
+    let forms = categories("uk") ?? Vec.new<str>()
+    check("uk",base,other,forms,cfg,p,mut issues,mut demo)?
+    assert std.text.join(issues,"|") == "uk: немає c|uk: інші аргументи b|uk: застарілий b|uk: зайвий d"
+    baked("limit","До 100 МБ",cfg,p,mut demo)?
+    assert demo.is_empty()
+    baked("demo","12 червня Маяк",cfg,p,mut demo)?
+    assert std.text.join(demo,"|") == "demo: вшита дата|demo: вшите число 12|demo: вшита назва з макета «Маяк»"
+    assert categories("unknown").is_none()
+    assert std.text.join(forms,",") == "one,few,many"
+}
+
+test "plural source needs a selector and every locale category" {
+    let p = patterns()?
+    let cfg = Fixed { names: Vec.new<str>(), numbers: Map.new<str,Vec<str>>() }
+    let plural = "\".input {$$n :integer}\\n.match $$n\\none {{file}}\\n* {{files}}\""
+    let .Some(base) = catalog(yaml.parse("a: {text: $plural}\nb: {text: $plural}")?,true,p)? else {
+        assert false
+        return
+    }
+    let .Some(translated) = catalog(yaml.parse("a: {text: \"{$$n} файл\"}\nb: {text: $plural}")?,false,p)? else {
+        assert false
+        return
+    }
+    let issues = Vec.new<str>()
+    let demo = Vec.new<str>()
+    check("uk",base,translated,categories("uk") ?? Vec.new<str>(),cfg,p,mut issues,mut demo)?
+    assert issues.contains("uk: немає множини у a")
+    assert issues.contains("uk: немає форми few у b")
+    assert issues.contains("uk: немає форми many у b")
+}

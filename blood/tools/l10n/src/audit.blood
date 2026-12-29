@@ -1,0 +1,120 @@
+namespace vida.l10n
+
+struct Record { msg: Message, source: str }
+struct Catalog { keys: Vec<str>, entries: Map<str,Record> }
+struct Fixed { names: Vec<str>, numbers: Map<str,Vec<str>> }
+
+fn field(doc: yaml.Doc, node: yaml.NodeId, key: str) -> Option<str> {
+    let .Some(id) = doc.get(node,key) else { return .None }
+    doc.as_str(id)
+}
+
+fn strings(doc: yaml.Doc, seq: yaml.NodeId) -> Option<Vec<str>> {
+    if !(doc.kind(seq) is .Seq) { return .None }
+    let values = Vec.new<str>()
+    for i in 0..doc.child_count(seq) {
+        let .Some(id) = doc.at(seq,i) else { return .None }
+        let .Some(s) = doc.as_str(id) else { return .None }
+        values.push(move s)
+    }
+    .Some(move values)
+}
+
+fn fixed(doc: yaml.Doc) -> Option<Fixed> {
+    let .Some(root) = doc.root_id() else { return .None }
+    let .Some(seq) = doc.get(root,"names") else { return .None }
+    let .Some(names) = strings(doc,seq) else { return .None }
+    let .Some(map) = doc.get(root,"numbers") else { return .None }
+    if !(doc.kind(map) is .Map) { return .None }
+    let numbers = Map.new<str,Vec<str>>()
+    for i in 0..(doc.child_count(map)/2) {
+        let .Some(k) = doc.at(map,i*2) else { return .None }
+        let .Some(key) = doc.as_str(k) else { return .None }
+        let .Some(v) = doc.at(map,i*2+1) else { return .None }
+        let .Some(values) = strings(doc,v) else { return .None }
+        numbers.insert(move key,move values)
+    }
+    .Some(Fixed { names: move names, numbers: move numbers })
+}
+
+fn baked(key: str, text: str, cfg: Fixed, p: Patterns, mut issues: Vec<str>) fails { std.Malformed } {
+    if regex.is_match(p.month,std.text.lower(text)) { issues.push("$key: вшита дата") }
+    let spans = regex.find_all(p.number,text)
+    if spans.len() > 0 {
+        let bytes = std.bytes.Bytes.new()
+        bytes.push_str(text)
+        let allowed = cfg.numbers.get(key) ?? Vec.new<str>()
+        for i in 0..spans.len() {
+            let span = spans.get(i)
+            let n = bytes.to_str_range(span.lo,span.hi)?
+            if !allowed.contains(n) { issues.push("$key: вшите число $n") }
+        }
+    }
+    for name in cfg.names {
+        if text.contains(name) {
+            issues.push("$key: вшита назва з макета «$name»")
+            break
+        }
+    }
+}
+
+fn catalog(doc: yaml.Doc, base: bool, p: Patterns) -> Option<Catalog> fails { std.Malformed } {
+    let .Some(root) = doc.root_id() else { return .None }
+    if !(doc.kind(root) is .Map) { return .None }
+    let keys = Vec.new<str>()
+    let entries = Map.new<str,Record>()
+    for i in 0..(doc.child_count(root)/2) {
+        let .Some(k) = doc.at(root,i*2) else { return .None }
+        let .Some(key) = doc.as_str(k) else { return .None }
+        let .Some(v) = doc.at(root,i*2+1) else { return .None }
+        let .Some(text) = field(doc,v,"text") else { return .None }
+        if entries.contains(key) { return .None }
+        let msg = message(text,p)?
+        let source = field(doc,v,"source") ?? ""
+        if base {
+            let hash = std.crypto.sha1(std.bytes.of_str(text))
+            source = std.enc.hex_str(hash[0..3])
+        }
+        keys.push(key.clone())
+        entries.insert(move key,Record { msg: move msg, source: move source })
+    }
+    .Some(Catalog { keys: move keys, entries: move entries })
+}
+
+// Intl.PluralRules for the six stage locales. The wildcard covers other.
+fn categories(tag: str) -> Option<Vec<str>> {
+    if tag == "uk" { return .Some(["one","few","many"]) }
+    if tag == "ar" { return .Some(["zero","one","two","few","many"]) }
+    if tag == "es-419" { return .Some(["one","many"]) }
+    if tag == "en" || tag == "de" { return .Some(["one"]) }
+    if tag == "zh-Hans" { return .Some(Vec.new<str>()) }
+    .None
+}
+
+fn check(tag: str, base: Catalog, current: Catalog, forms: Vec<str>, cfg: Fixed, p: Patterns, mut issues: Vec<str>, mut demo: Vec<str>) fails { std.Malformed } {
+    for key in base.keys {
+        if !current.entries.contains(key) { issues.push("$tag: немає $key") }
+    }
+    for key in current.keys {
+        let .Some(row) = current.entries.get_view(key) else { continue }
+        baked(key,row.msg.plain,cfg,p,mut demo)?
+        let .Some(original) = base.entries.get_view(key) else {
+            issues.push("$tag: зайвий $key")
+            continue
+        }
+        if row.msg.empty { issues.push("$tag: порожній $key") }
+        let err = if row.msg.err.is_empty() { original.msg.err.clone() } else { row.msg.err.clone() }
+        if !err.is_empty() { issues.push("$tag: $key: $err") }
+        else {
+            if std.text.join(row.msg.args,",") != std.text.join(original.msg.args,",") { issues.push("$tag: інші аргументи $key") }
+            if row.msg.variants.is_empty() {
+                if !original.msg.variants.is_empty() { issues.push("$tag: немає множини у $key") }
+            } else {
+                for form in forms {
+                    if !row.msg.variants.contains(form) { issues.push("$tag: немає форми $form у $key") }
+                }
+            }
+        }
+        if row.source != original.source { issues.push("$tag: застарілий $key") }
+    }
+}

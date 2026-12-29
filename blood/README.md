@@ -4,6 +4,8 @@
 
 ## Короткі запити з кореня
 
+- `bun run l10n uk ar -n 3` перевіряє дві мови та базу en за один виклик. Без переліку мов перевіряються всі каталоги stage. `--json` повертає всі помилки для verify.
+
 - bun run access --graph MSG-01 FILE-01 повертає екрани без повторів у порядку графа. Перегляд графа пропускає аудит.
 - bun run spec find доступ -n 2 показує до двох правил і двох назв екранів. Загальна кількість екранів зберігається.
 - bun run units README.md --count показує кількість одиниць. Замість --count можна вказати -n 3 для перших трьох записів.
@@ -59,6 +61,7 @@ $env:VIDA_CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 | Пакет | Відповідальність |
 |---|---|
 | tools/access | Зони лише для читання, простори, стани й жести демо |
+| tools/l10n | Каталоги MF2, аргументи, форми множини та дані макета |
 | tools/units | Розбір Markdown та перевірка реєстрів джерел за один виклик |
 | tools/repo | Зіставлення шляхів Git з manifest.yaml. verify повторно використовує результат під час capture |
 | tools/spec | Короткий пошук, find, show, screen та ids. YAML зафіксовано у package.lock |
@@ -73,3 +76,5 @@ $env:VIDA_CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 - packages/ui, packages/tokens і packages/l10n відповідають за компоненти, стилі й повідомлення. packages/screens збирає екрани за розділами. apps/web/host зберігає платформну інтеграцію.
 - tools/export переносить figma, generate та ui/ir. tools/states переносить правила, progress, classify і preview-states. tools/verify переносить перевірки й гейти. Кожен CLI має тонкий src/main.blood, логіка для повторного використання переходить до packages.
 - tests/web отримує сценарії app:test. До перевірки всіх поведінок, станів, офлайн-режиму й історії залишаються обов'язковими чинні тести Bun.
+
+Форми множини у tools/l10n відповідають категоріям Intl.PluralRules для шести мов stage. Додаючи мову, оновіть categories та перевірте її проти Bun. До міграції ui:ir його бібліотека TS і тести CI також перевіряють каталоги.
