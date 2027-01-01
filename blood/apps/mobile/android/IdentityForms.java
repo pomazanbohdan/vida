@@ -1,5 +1,6 @@
 package dev.vida.preview;
 
+import android.graphics.drawable.GradientDrawable;
 import android.app.*;
 import android.content.*;
 import android.content.ClipboardManager;
@@ -522,13 +523,18 @@ final class IdentityForms {
         if (a.isDestroyed() || a.isFinishing()) return;
         if (a.scanner!=null) a.scanner.stop();
         LinearLayout box = panel();
-        EditText text = field(box,t("dev.invite_text"));
+        EditText text = field(box,t("dev.invitation"));
         text.setSingleLine(false);
         text.setMinLines(3); text.setMaxLines(6);
         text.setFilters(new InputFilter[]{new InputFilter.LengthFilter(65536)});
         text.setText(value);
-        IdentityActivity.Page d = page(t("dev.link_device")).body(box)
-            .submit(t("button.check"),null);
+        text.setHint("vida:enroll:\u2026"); text.setHintTextColor(a.muted); text.setTextColor(a.ink);
+        GradientDrawable frame=new GradientDrawable();
+        frame.setColor(a.card); frame.setCornerRadius(dp(14)); frame.setStroke(dp(1),a.muted);
+        text.setBackground(frame); text.setPadding(dp(12),dp(10),dp(12),dp(10));
+        IdentityActivity.Page d = page(t("dev.invite_text")).body(box)
+            .submit(t("dev.link"),null)
+            .secondary(t("button.back"),(p,i)->a.onBackPressed()).topForm();
         d.navigate();
         if (a.scanner!=null) a.scanner.reading(false);
         d.primary.setOnClickListener(v -> {
