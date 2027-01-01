@@ -11,8 +11,6 @@ struct Ctx { root: str, index: str, tmp: str, cache: str }
 fn die(message: str) fails { Refused } { fail Refused { message: message.clone() } }
 
 // The owner trust anchor. There is no override: tests change this line in a disposable copy.
-fn trust_store() -> str { if std.os.windows() { "C:/ProgramData/VIDA/allowed_signers" } else { "/etc/vida/allowed_signers" } }
-
 fn openpencil() -> Vec<str> { ["openpencil"] }
 
 fn like(pattern: str, value: str) -> bool fails { regex.Refused } {

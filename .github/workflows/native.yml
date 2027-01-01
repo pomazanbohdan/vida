@@ -11,14 +11,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Configure public UI reviewer
+      - name: Install FFmpeg
         shell: pwsh
-        env:
-          SIGNERS: ${{ vars.VIDA_UI_ALLOWED_SIGNERS }}
-        run: |
-          New-Item -ItemType Directory -Force C:/ProgramData/VIDA
-          Set-Content C:/ProgramData/VIDA/allowed_signers $env:SIGNERS -Encoding utf8NoBOM
-          if (!(Get-Command ffprobe -ErrorAction Ignore)) { choco install ffmpeg -y }
+        run: if (!(Get-Command ffprobe -ErrorAction Ignore)) { choco install ffmpeg -y }
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

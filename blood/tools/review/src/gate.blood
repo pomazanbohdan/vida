@@ -1,13 +1,13 @@
 namespace vida.tools.review
 
-// index, candidate, check, plan, authorize, pages, range and ci: one comparison of trees.
+// index, check, plan, authorize, pages and range: one comparison of trees.
 
 const ROOTS: [str;12] = ["blood","design","spec","test-app",".github",".githooks","vd","vd.cmd","AGENTS.md","LICENSES",".gitattributes",".gitignore"]
 
 const NOTES: str = ":(exclude)spec/verify/**"
 
-// mode: what is being checked. tree and base: the trees compared. signed: owner signatures required.
-struct Review { mode: str, tree: str, base: str, local: str, head: str, signed: bool }
+// mode: what is being checked. tree and base: the trees compared.
+struct Review { mode: str, tree: str, base: str, local: str, head: str }
 
 fn roots() -> Vec<str> {
     let out = Vec.new<str>()

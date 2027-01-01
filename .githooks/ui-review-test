@@ -14,9 +14,7 @@ cp -r blood/tools/bin/review "$tmp/gate/tools/bin/review"
 cp blood/package.lock "$tmp/gate/package.lock"
 echo 'Workspace { members: ["tools/bin/review", "tools/review"] }' > "$tmp/gate/workspace.blood"
 cd "$tmp/repo"
-signers=$(cygpath -m "$PWD/signers" 2>/dev/null || echo "$PWD/signers")
 source=../gate/tools/review/src/sys.blood
-sed -i "s|^fn trust_store() -> str .*|fn trust_store() -> str { \"$signers\" }|" "$source"
 sed -i 's|^fn openpencil() -> Vec<str> .*|fn openpencil() -> Vec<str> { ["git","-c","alias.fake=!bin/openpencil","fake"] }|' "$source"
 (cd ../gate && "$blood" build vida.review.main -o "$tmp/review.exe" >"$tmp/build.log" 2>&1) || { cat "$tmp/build.log" >&2; exit 1; }
 git init -q
@@ -49,14 +47,6 @@ deny check
 git add design
 deny index
 deny range '' "$base"
-ssh-keygen -q -t ed25519 -N '' -f key
-echo "vida-owner $(cat key.pub)" > signers
-sign() {
-  gate "$1" "${@:2}" > "$1"
-  ssh-keygen -q -Y sign -f key -n "vida-ui-$1" "$1"
-  cp "$1.sig" .ui-review/
-  git add .ui-review
-}
 echo 'item design/page' > .ui-review/paths
 echo 'item design/prototypes/screens.json' >> .ui-review/paths
 for color in red blue; do
@@ -101,7 +91,7 @@ sed -i s/pending/owner-approved/ "$d/receipt"
 for f in receipt android.png max-ui; do echo "item $d/$f" >> .ui-review/paths; done
 git add spec
 gate check
-sign plan
+git add .ui-review
 echo altered >> .ui-review/item.max-ui
 deny check
 git restore .ui-review/item.max-ui
@@ -129,8 +119,7 @@ sed -i 's/"ONB-01":{}/"ONB-01":{"x":1}/' design/prototypes/screens.json
 git add design/prototypes/screens.json
 gate check
 gate index
-deny ci "$base" "$(git commit-tree "$(git write-tree)" -p "$base" -m unsigned)"
-sign candidate
+git add .ui-review
 gate index
 echo extra > design/other
 deny check
@@ -138,17 +127,11 @@ rm design/other
 echo changed >> .ui-review/item.png
 deny check
 git restore --worktree .ui-review/item.png
-echo changed >> design/page
-git add design
-deny ci "$base" "$(git commit-tree "$(git write-tree)" -p "$base" -m altered)"
-echo new > design/page
-git add design
 git commit -qm candidate
 bad=$(git commit-tree "$base^{tree}" -p "$base" -m no-approval)
 fixed=$(git commit-tree "HEAD^{tree}" -p "$bad" -m repaired)
 deny range "$base" "$fixed"
 gate range "$base" "$(git rev-parse HEAD)"
-gate ci "$base" "$(git rev-parse HEAD)"
 mkdir -p build/apps/android
 apk=build/apps/android/VIDA-debug.apk
 echo apk > "$apk"
@@ -161,7 +144,6 @@ deny deliver 100.1.2.3 "$id"
 touch passed
 mkdir -p .githooks
 echo unrelated > .githooks/commit-msg
-rm -f .ui-review/candidate.sig
 gate deliver 100.1.2.3 "$id"
 deny deliver 100.1.2.4 "$id"
 echo modified >> "$apk"

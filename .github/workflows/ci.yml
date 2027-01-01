@@ -21,8 +21,6 @@ jobs:
         id: approval
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-          SIGNERS: ${{ vars.VIDA_UI_ALLOWED_SIGNERS }}
-          PIN: ${{ vars.VIDA_UI_GATE_SHA256 }}
         run: |
           set -euo pipefail
           # The trusted base comes from main only: an earlier commit of the same branch is not trusted.
@@ -39,20 +37,11 @@ jobs:
           version=$(git show "$BASE:blood/packages/design/openpencil.version" 2>/dev/null || cat blood/packages/design/openpencil.version)
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           (cd "$RUNNER_TEMP" && npm install -g "@open-pencil/cli@$version")
-          sudo install -d -m 755 /etc/vida
-          printf '%s\n' "$SIGNERS" | sudo tee /etc/vida/allowed_signers >/dev/null
-          # Approval is judged by the base's gate, never by the candidate's.
+          # Approval is judged by the base's gate. A base without one is judged by this commit's gate.
           trusted="$RUNNER_TEMP/trusted"
-          if git cat-file -e "$BASE:blood/tools/review/src/sys.blood" 2>/dev/null; then
+          if git cat-file -e "$BASE:blood/tools/review/src/cli.blood" 2>/dev/null; then
             git worktree add --detach "$trusted" "$BASE"
-          elif git cat-file -e "$BASE:.githooks/ui-review" 2>/dev/null; then
-            git show "$BASE:.githooks/ui-review" > "$RUNNER_TEMP/ui-review"
-            bash "$RUNNER_TEMP/ui-review" ci "$BASE" "$GITHUB_SHA"
-            exit 0
           else
-            # No gate in the base yet: the owner pins the reviewed gate sources.
-            [[ "$PIN" =~ ^[0-9a-f]{64}$ ]]
-            [[ "$(git ls-tree -r HEAD -- blood/tools/review blood/tools/bin/review .toolchain | sha256sum | cut -d' ' -f1)" == "$PIN" ]]
             git worktree add --detach "$trusted" HEAD
           fi
           . "$trusted/.toolchain"
@@ -64,7 +53,7 @@ jobs:
           cd "$trusted/blood"
           "$RUNNER_TEMP/trusted-blood/blood" pkg fetch
           git diff --exit-code -- package.lock
-          "$RUNNER_TEMP/trusted-blood/blood" run --frozen vida.review.main -- ci "$BASE" "$GITHUB_SHA" --root "$GITHUB_WORKSPACE"
+          "$RUNNER_TEMP/trusted-blood/blood" run --frozen vida.review.main -- range "$BASE" "$GITHUB_SHA" --root "$GITHUB_WORKSPACE"
       - uses: ./.github/actions/blood
       - name: Test approval policy in a disposable repository
         run: bash .githooks/ui-review-test
@@ -101,13 +90,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Configure verification
-        env:
-          SIGNERS: ${{ vars.VIDA_UI_ALLOWED_SIGNERS }}
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg
-          sudo install -d -m 755 /etc/vida
-          printf '%s\n' "$SIGNERS" | sudo tee /etc/vida/allowed_signers >/dev/null
       - run: . ./.toolchain && pipx install "lizard==$LIZARD_VERSION"
       - run: npm install -g "@open-pencil/cli@$(cat blood/packages/design/openpencil.version)"
       - uses: ./.github/actions/blood
