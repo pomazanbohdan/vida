@@ -86,14 +86,12 @@ final class IdentityForms {
             && scanner!=null && scanner==a.scanner && !a.isDestroyed();
     }
     private void link() {
-        IdentityActivity.Page screen=page(t("prf.app_link_device"));
-        TextView hint=new TextView(a);
-        hint.setGravity(Gravity.CENTER);
-        hint.setTextColor(a.ink);
-        hint.setTextSize(16); hint.setPadding(dp(4),dp(12),dp(4),dp(12));
-        hint.setText(t("prf.app_open_devices_hint"));
+        IdentityActivity.Page screen=page(t("dev.link_device"));
+        TextView hint=small(t("dev.qr_profile_link_path"));
+        TextView status=small("");
+        status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         linkPage=screen;
-        InlineQr scanner=new InlineQr(a,hint,text->{
+        InlineQr scanner=new InlineQr(a,status,text->{
             if (screen.active() && screen==linkPage) invitation(text);
         });
         a.scanner=scanner;
@@ -102,18 +100,28 @@ final class IdentityForms {
             if (linkPage==screen) { readGeneration++; linkPage=null; }
             if (a.scanner==scanner) a.scanner=null;
         };
-        screen.body(hint).body(scanner.frame)
-            .choices(new String[]{t("dev.open_invite_file"),t("dev.paste_invite_text")},(v,i)->{
-                  readGeneration++;
-                scanner.reading(true);
-                if (i==0) { pick(5); return; }
-                ClipboardManager clipboard=a.getSystemService(ClipboardManager.class);
-                ClipData clip=null;
-                try { if (clipboard!=null) clip=clipboard.getPrimaryClip(); }
-                catch (SecurityException ignored) { /* Manual input remains available. */ }
-                CharSequence raw=clip==null || clip.getItemCount()==0?null:clip.getItemAt(0).getText();
-                invitation(raw==null || raw.length()>65536?"":raw.toString());
-            }).note(t("prf.app_own_invites_only")).navigate();
+        screen.context(t("onb.onb11.header")).body(hint).body(scanner.frame).body(status)
+            .submit(t("chat.chl09.scan_qr"),(d,i)->{ readGeneration++; scanner.scan(); })
+            .entry(t("dev.open_invite_file"),(d,i)->{ readGeneration++; scanner.reading(true); pick(5); })
+            .entry(t("dev.paste_invite_text"),(d,i)->{ readGeneration++; scanner.reading(true); paste(); })
+            .caution(t("dev.only_own_invite"));
+        // With the permission already given the camera scans at once; otherwise the button asks for it.
+        scanner.onScanning(()->screen.primary.setVisibility(View.GONE));
+        screen.navigate();
+    }
+    private TextView small(String text) {
+        TextView label=new TextView(a);
+        label.setText(text); label.setTextSize(14); label.setTextColor(a.muted);
+        label.setPadding(0,dp(4),0,dp(8));
+        return label;
+    }
+    private void paste() {
+        ClipboardManager clipboard=a.getSystemService(ClipboardManager.class);
+        ClipData clip=null;
+        try { if (clipboard!=null) clip=clipboard.getPrimaryClip(); }
+        catch (SecurityException ignored) { /* Manual input remains available. */ }
+        CharSequence raw=clip==null || clip.getItemCount()==0?null:clip.getItemAt(0).getText();
+        invitation(raw==null || raw.length()>65536?"":raw.toString());
     }
     boolean picking;
     static final class Export {

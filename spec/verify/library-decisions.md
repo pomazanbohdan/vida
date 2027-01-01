@@ -33,3 +33,4 @@
 - RCV-15 один екран | blood-index search restore profile screen | none | refactor | Java-дубль екрана прибрано, лишився Blood-екран зі спільним пунктом списку
 - відбиток нативних файлів після RCV-15 | blood-index search native proof hash | none | refactor | оновлено після перевірки збірок Android і Windows
 - RCV-16 за шаблоном | blood-index search android password form | none | own | платформна форма Android: обраний файл, пароль, дії внизу
+- DEV-02 за шаблоном | blood-index search qr scanner link device screen | none | refactor | прибрано невживаний Blood-дубль, камера і дії лишаються платформною формою Android

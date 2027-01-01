@@ -246,6 +246,37 @@ public final class IdentityActivity extends Activity {
             content.addView(new View(IdentityActivity.this),content.indexOfChild(primary),new LinearLayout.LayoutParams(0,0,1));
             return this;
         }
+        // Where this screen was opened from, beside the back arrow; the title starts the form.
+        Page context(String text) {
+            TextView origin = line(text,14,muted);
+            origin.setPadding(dp(4),0,0,0);
+            head.addView(origin);
+            ((TextView)content.getChildAt(0)).setGravity(Gravity.START);
+            content.setGravity(Gravity.CENTER_HORIZONTAL);
+            return this;
+        }
+        Page entry(String text,Action action) {
+            Button b=button(text+"   \u203A",false);
+            b.setTextColor(ink); b.setGravity(Gravity.CENTER_VERTICAL|Gravity.START);
+            b.setPadding(dp(16),0,dp(16),0);
+            GradientDrawable back=new GradientDrawable();
+            back.setColor(card); back.setCornerRadius(dp(18));
+            b.setBackground(back);
+            b.setOnClickListener(v->action.run(this,0));
+            LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(-1,dp(58));
+            params.topMargin=dp(12);
+            content.addView(b,params); return this;
+        }
+        Page caution(String text) {
+            TextView label=line("\u26A0\uFE0E  "+text,14,ink);
+            label.setPadding(dp(12),dp(8),dp(12),dp(8));
+            GradientDrawable back=new GradientDrawable();
+            back.setColor(VidaActivity.color(dark,"warningSoft")); back.setCornerRadius(dp(14));
+            label.setBackground(back);
+            LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(-1,-2);
+            params.topMargin=dp(12);
+            content.addView(label,params); return this;
+        }
         Page note(String text) {
             TextView label = new TextView(IdentityActivity.this);
             label.setText(text); label.setTextSize(16); label.setTextColor(ink);
