@@ -256,3 +256,6 @@ v4-SET-01 blood/tools/review/src/gate.blood
 v4-SET-01 blood/tools/review/src/images.blood
 v4-SET-01 blood/tools/review/src/modes.blood
 v4-SET-01 blood/tools/review/src/sys.blood
+v4-SET-01 spec/ui-approvals/ONB-01/receipt
+v4-SET-01 spec/ui-approvals/ONB-01/android.png
+v4-SET-01 spec/ui-approvals/ONB-01/max-ui

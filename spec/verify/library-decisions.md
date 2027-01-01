@@ -28,3 +28,4 @@
 - UI approval gate on Blood (vida.tools.review) | blood-index search git approval gate ssh signature | none | own | у реєстрі немає гейта погоджень: перенесено власний bash-скрипт, зовнішні git, ssh-keygen, ffmpeg і openpencil лишаються процесами
 - UI gate без підписів | blood-index search git approval gate ssh signature | none | refactor | власник скасував підписи погоджень, з гейта прибрано ssh-перевірку й режим candidate
 - pages лише для релізу | blood-index search git range page gate | none | refactor | власник вимагає сторінки для релізу, з режиму range прибрано перевірку кожного коміту
+- погодження сторінки ONB-01 | blood-index search page approval receipt | none | own | докази погодження власника записано за форматом гейта сторінок
