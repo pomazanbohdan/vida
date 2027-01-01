@@ -1,0 +1,17 @@
+namespace vida
+
+pub fn main() -> u8 fails { iroh.Error, std.Malformed, std.Overflow, std.NotFound } {
+    let token = provide { std.sys.Host } { std.os.env("VIDA_TOKEN")? }
+    if token.is_empty() { return 1 }
+    provide { std.os.Libc, std.sys.Host, std.tasks.PoolTasks, bquic.native.Native, iroh.live.Live, iroh.live.Admission.Listed([], .Some(token)) } {
+        let r = iroh.live.RelayServer.bind(iroh.live.RelayServerConfig {
+            listen: std.sys.SocketAddr.parse("127.0.0.1:3000")?,
+            urls: ["https://relay.pomazan.xyz"],
+            reflector: .Some(std.sys.SocketAddr.parse("0.0.0.0:7842")?),
+            rate: .Some(iroh.live.Rate { bytes_per_second: 2_097_152 }),
+        })?
+        defer r.close()
+        r.run(2)?
+    }
+    0
+}

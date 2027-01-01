@@ -1,0 +1,26 @@
+services:
+  relay:
+    image: ghcr.io/pomazanbohdan/vida-relay:latest
+    build: .
+    restart: unless-stopped
+    user: "65532:65532"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    cpus: 2
+    pids_limit: 512
+    init: true
+    env_file: .env
+    ports: ["7842:7842/udp"]
+    networks: [proxy]
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: proxy
+      traefik.http.routers.vida-relay.rule: Host(`relay.pomazan.xyz`)
+      traefik.http.routers.vida-relay.entrypoints: https
+      traefik.http.routers.vida-relay.tls.certresolver: http
+      traefik.http.services.vida-relay.loadbalancer.server.port: "3340"
+networks:
+  proxy:
+    external: true

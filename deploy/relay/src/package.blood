@@ -1,0 +1,11 @@
+Package {
+    name: "vida"
+    entry: "vida.main"
+    caps: [.Env, .Clock, .Fs, .Net, .Process, .Random, .Scheduler]
+    ffi: Ffi {}
+    deps: [
+        Dep { name: "iroh", caps: [.Clock, .Net, .Random] }
+        Dep { name: "iroh.live", caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler], allow_ffi: true }
+        Dep { name: "bquic.native", source: .Git { url: "https://github.com/pomazanbohdan/bquic.git", rev: "4e9261fb1095f23e757df07d1e1fa897faee16e6", path: "pkg/bquic/native" }, allow_ffi: true }
+    ]
+}
