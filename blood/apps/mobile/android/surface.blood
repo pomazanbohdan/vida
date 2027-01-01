@@ -1,24 +1,126 @@
 // Adapted from Werner1201/Sample c410310, MIT. See LICENSE-Sample.
 namespace vida.android
 
+@export("vida_recovery_policy")
+pub fn recovery_policy(count: u32, matches: bool, records: [u8], digest: [u8]) -> u32 {
+    vida.identity.recovery_policy(count,matches,vida.identity.common_lookup(records,digest))
+}
+
+@export("vida_envelope")
+pub fn envelope(data: [u8]) -> u32 { vida.identity.envelope(data) }
+
+@export("vida_avatar_axis")
+pub fn avatar_axis(extent: f64, side: f64, center: f64) -> f64 {
+    vida.identity.avatar_axis(extent,side,center)
+}
+
+@export("vida_pick_options")
+pub fn pick_options(op: u32, mut mime: [u8]) -> u32 {
+    let filter: blood_android_fs.MimeFilter = if op == 1 { .Image } else { .Any }
+    let options = os.FilePickOptions {
+        mime_types: [filter.as_str()],
+        max_bytes: if op == 3 { 4194386u32 } else { 65536u32 }
+    }
+    let bytes = std.bytes.of_str(options.mime_types[0])
+    if mime.len() <= bytes.len() { return 0 }
+    for i in 0..bytes.len() { mime[i] = bytes[i] }
+    mime[bytes.len()] = 0
+    options.max_bytes
+}
+
+@export("vida_avatar_bounds")
+pub fn avatar_bounds(data: [u8]) -> u32 {
+    // Unknown formats still go through Android bounds checking before decode.
+    let .Some(header) = image.probe(data,image.Caps.default()) else { return 0 }
+    if header.w > 1024 || header.h > 1024 { return 2 }
+    1
+}
+
+@export("vida_avatar_side")
+pub fn avatar_side(width: f32, height: f32, zoom: f32) -> f32 {
+    if zoom <= 0.0 { return 0.0 }
+    (if width < height { width } else { height }) / zoom
+}
+
+@export("vida_qr_read")
+pub fn qr_read(gray: [u8], edge: u64, mut out: [u8]) -> u64 {
+    if edge < 21 || edge > 2048 || gray.len() != edge * edge { return 0 }
+    let texts = qr.read(gray,edge,edge)
+    if texts.len() != 1 { return 0 }
+    let bytes = std.bytes.of_str(texts[0])
+    if bytes.len() > out.len() { return 0 }
+    for i in 0..bytes.len() { out[i] = bytes[i] }
+    bytes.len()
+}
+
+fn system_language(code: u32) -> u64 {
+    let tag: [u8;2] = [(code >> 8).to_u8(),(code & 255).to_u8()]
+    let raw = tag[0..2].to_str() catch { _ => return 2 }
+    let locale = i18n.Locale.parse(raw) catch { _ => return 2 }
+    let lang = locale.language_code()
+    if lang.len() != 2 { return 2 }
+    vida.ui.language((lang.byte(0).to_u32() << 8) | lang.byte(1).to_u32())
+}
+
 priv struct Session {
     surface: ui.android.Surface<vida.ui.Msg>
     state: vida.ui.State
 }
 
+fn identity_route(dest: u64) -> u32 {
+    if dest == vida.ui.PRF_01 { return 10 }
+    if dest == vida.ui.PRF_02 { return 7 }
+    if dest == vida.ui.DEV_02 { return 4 }
+    if dest == vida.ui.ONB_02 { return 8 }
+    0
+}
+
 priv fn on(mut state: vida.ui.State, move msg: vida.ui.Msg, move cmds: ui.Cmds<vida.ui.Msg>) -> ui.Cmds<vida.ui.Msg> {
+    let operation = vida.ui.profile_action(mut state,msg)
+    if operation != 0 { state.request = operation; return move cmds }
+    if msg is .Notice(action) && action >= 20000 {
+        vida.ui.select_profile(mut state,action)
+        return move cmds
+    }
+    if msg is .Go(dest) {
+        if vida.ui.commits_space(state.slot,dest) {
+            let index = state.preview
+            vida.ui.activate(mut state,index)
+            return move cmds
+        }
+        let op = identity_route(dest)
+        if op != 0 { state.request = op; return move cmds }
+    }
+    if msg is .Notice(id) && id >= 10001 && id <= 10007 {
+        state.request = id.to_u32() - 10000u32
+        return move cmds
+    }
+    if state.slot == vida.ui.ONB_02 && msg is .Go(_) {
+        if std.text.trim(state.name).is_empty() { state.notice = 7 }
+        else { state.request = 2 }
+        return move cmds
+    }
     vida.ui.update(mut state, move msg)
     move cmds
 }
 
+fn startup_slot(status: u32) -> u64 {
+    match status { 0 => vida.ui.ONB_01, 1 => vida.ui.NAV_01, _ => vida.ui.RCV_15 }
+}
+
+fn at_root(state: vida.ui.State) -> bool {
+    state.depth == 0 && (state.slot == vida.ui.ONB_01 || state.slot == vida.ui.NAV_01 || state.slot == vida.ui.RCV_15)
+}
+
 @export("blood_android_open")
-pub fn open_surface(snapshot: [u8]) -> u64 {
-    let initial = vida.ui.State {}
-    if snapshot.len() == 1 {
-        initial.page = match snapshot[0] { 1 => .Create, 2 => .Restore, 3 => .Link, 4 => .Language, _ => .Back }
+pub fn open_surface(snapshot: [u8], code: u32, dark: bool) -> u64 {
+    let initial = vida.ui.State { system: system_language(code & 65535), dark, slot: startup_slot(code >> 16) }
+    if snapshot.len() > 0 && snapshot[0] <= 6 { initial.preference = snapshot[0].to_u64() }
+    if snapshot.len() > 1 && initial.slot == vida.ui.NAV_01 {
+        initial.catalog = snapshot[1..snapshot.len()].to_str() ?? "[]"
     }
     let session = Session {
-        surface: ui.android.Surface.new<vida.ui.Msg>(128u64, .Light),
+        surface: ui.android.Surface.new<vida.ui.Msg>(128u64, if dark { .Dark } else { .Light }),
         state: initial
     }
     match std.hot.try_box_new(move session) {
@@ -33,24 +135,41 @@ pub fn close_surface(handle: u64) -> bool {
 }
 
 @export("blood_android_event")
-pub fn event(handle: u64, kind: u32, mods: u32, a: i32, b: i32, now: u64, reduce_motion: bool, text: [u8]) -> u32 {
+pub fn event(handle: u64, kind: u32, mods: u32, a: i32, b: i32, now: u64, reduce_motion: bool, dark: bool, text: [u8]) -> u32 {
     let _ = reduce_motion
-    let _ = text
     let session = match std.hot.try_box_take<Session>(handle) {
         .Some(value) => move value
         .None => { return 0u32 }
     }
-    let before = session.state
+    if session.state.dark != dark {
+        session.state.dark = dark
+        // Android uses a headless shell. Only desktop links the OS window theme setter.
+        session.surface.inner.shell.core.theme = if dark { .Dark } else { .Light }
+        session.surface.inner.window.invalidate()
+    }
+    let preference = session.state.preference
     let ev = ui.engine.HostEvent { kind, mods, a, b, t_ns: now }
-    let back = kind == 7 && a == 27 && before.page != .Back
-    if back { session.state.page = .Back }
-    ui.android.route_with(mut session.surface.inner.window, mut session.state, ev, draw, on)
+    let back = (kind == ui.android.EV_BACK || (kind == 7 && a == 27)) && !at_root(session.state)
+    if kind == 0x56494441 {
+        handle_ime(mut session,a,text)
+    } else if back {
+        vida.ui.update(mut session.state,.Back)
+        session.surface.inner.window.invalidate()
+    }
+    else if kind != 0x56494454 { ui.android.route_with(mut session.surface.inner.window, mut session.state, ev, draw, on) }
     provide { ui.WindowHost } {
         session.surface.frame_with(session.state, handle, draw)
     }
-    let flags = session.surface.requests(0u32, before != session.state)
+    let editing = ui.engine.focused_single_field(session.surface.inner.window).is_some()
+    let flags = session.surface.requests(if editing { 1u32 } else { 0u32 }, preference != session.state.preference)
+    if !at_root(session.state) { flags = flags | ui.android.REQ_BACK }
+    if session.state.request != 0 {
+        let lang = if session.state.preference == 0 { session.state.system } else { session.state.preference }
+        flags = flags | (session.state.request << 24) | (lang.to_u32() << 20)
+        session.state.request = 0
+    }
     std.hot.box_put(handle, move session)
-    if back { flags | ui.android.REQ_HANDLED } else { flags }
+    if back { flags | ui.android.REQ_HANDLED | ui.android.REQ_WANTS_FRAME } else { flags }
 }
 
 @export("blood_android_snapshot")
@@ -59,10 +178,74 @@ pub fn snapshot_surface(handle: u64, mut out: [u8]) -> u64 {
         .Some(value) => move value
         .None => { return 0u64 }
     }
-    let size = if out.len() > 0 {
-        out[0] = match session.state.page { .Create => 1, .Continue => 1, .Restore => 2, .Link => 3, .Language => 4, .Back => 0 }
+    let size = if out.len() > 1 {
+        let bytes = std.bytes.of_str(std.text.trim(session.state.name))
+        if bytes.len() <= out.len() {
+            for i in 0..bytes.len() { out[i] = bytes[i] }
+            bytes.len()
+        } else { 0u64 }
+    } else if out.len() > 0 {
+        out[0] = session.state.preference.to_u8()
         1u64
     } else { 0u64 }
     std.hot.box_put(handle, move session)
     size
+}
+
+fn handle_ime(mut session: Session, a: i32, text: [u8]) {
+    let value = text.to_str() ?? ""
+    if a == -1 {
+        session.state.composing = value.clone()
+        session.surface.inner.window.input_with(mut session.state,ui.Input.Preedit { text: value.clone() },draw,on)
+        session.surface.inner.window.invalidate()
+    } else if !value.is_empty() {
+        let composed = !session.state.composing.is_empty()
+        session.state.composing = ""
+        session.surface.inner.window.input_with(mut session.state,ui.Input.Commit { text: value.clone(), composed },draw,on)
+    }
+}
+
+test "library QR round trip and invalid frame" {
+    let text = "vida://invite/test-123"
+    let code = qrcode.encode_text(text,.M)?
+    let edge = (code.size+8)*5
+    let gray = Vec.filled<u8>(edge*edge,255)
+    for y in 0..edge {
+        for x in 0..edge {
+            if x >= 20 && y >= 20 && x < edge-20 && y < edge-20 && code.get(x/5-4,y/5-4) { gray[y*edge+x] = 0 }
+        }
+    }
+    let out = Vec.filled<u8>(256,0)
+    let n = qr_read(gray,edge,mut out)
+    assert n == text.len()
+    assert out[0..n].to_str()? == text
+    assert qr_read(gray,edge+1,mut out) == 0
+}
+
+test "library Android picker, crop and system locale parity" {
+    let mime = Vec.filled<u8>(32,0)
+    assert pick_options(1,mut mime) == 65536
+    assert mime[0..7].to_str()? == "image/*"
+    assert pick_options(3,mut mime) == 4194386
+    assert mime[0..3].to_str()? == "*/*"
+    assert mime[3] == 0
+    assert avatar_bounds([]) == 0
+    assert avatar_side(800.0,600.0,2.0) == 300.0
+    for code in [0u32,0x756b,0x6465,0x6573,0x6172,0x7a68,0x656e,0x6672] {
+        assert system_language(code) == vida.ui.language(code)
+    }
+}
+
+test "profile startup routes and home back boundary" {
+    assert identity_route(vida.ui.PRF_01) == 10
+    assert identity_route(vida.ui.PRF_02) == 7 && identity_route(vida.ui.NAV_01) == 0
+    assert startup_slot(0) == vida.ui.ONB_01
+    assert startup_slot(1) == vida.ui.NAV_01
+    assert startup_slot(2) == vida.ui.RCV_15
+    let state = vida.ui.State { slot: startup_slot(1) }
+    assert at_root(state)
+    vida.ui.update(mut state,.Go(vida.ui.SET_01))
+    assert !at_root(state)
+    vida.ui.update(mut state,.Back)
+    assert at_root(state) && state.slot == vida.ui.NAV_01
 }

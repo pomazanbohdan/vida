@@ -1,0 +1,10 @@
+run	arm	seed	prompt_bytes	opened	diff	automatic	judge	total	test_output
+1	B	101	3029	blood/tools/spec/src/ids.blood	Y	8	2	10	ok listed=0 picked=11 executed=11 passed=11 failed=0 skipped=0 refused=0
+2	C	101	465	blood/tools/spec/src/ids.blood	Y	8	2	10	ok listed=0 picked=11 executed=11 passed=11 failed=0 skipped=0 refused=0
+3	A	101	3522	blood/tools/spec/src/ids.blood	X	8	2	10	ok listed=0 picked=11 executed=11 passed=11 failed=0 skipped=0 refused=0
+4	C	202	465	blood/tools/spec/src/ids.blood,blood/tools/spec/src/main.blood	X	8	2	10	ok listed=0 picked=11 executed=11 passed=11 failed=0 skipped=0 refused=0
+5	A	202	3522	blood/tools/spec/src/ids.blood	X	8	2	10	ok listed=0 picked=11 executed=11 passed=11 failed=0 skipped=0 refused=0
+6	B	202	3029	blood/tools/spec/src/ids.blood	Y	8	2	10	ok listed=0 picked=11 executed=11 passed=11 failed=0 skipped=0 refused=0
+7	A	303	3522	blood/tools/spec/src/ids.blood	Y	8	2	10	ok listed=0 picked=11 executed=11 passed=11 failed=0 skipped=0 refused=0
+8	B	303	3029	blood/tools/spec/src/ids.blood	Y	8	2	10	ok listed=0 picked=11 executed=11 passed=11 failed=0 skipped=0 refused=0
+9	C	303	465	blood/tools/spec/src/ids.blood	Y	8	2	10	ok listed=0 picked=11 executed=11 passed=11 failed=0 skipped=0 refused=0

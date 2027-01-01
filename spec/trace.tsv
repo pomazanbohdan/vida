@@ -447,18 +447,18 @@ MSG-63	group	—	messenger/personal_threads	—	—	durable-delivery-contract,e2
 MSG-64	group	—	messenger/personal_threads	—	—	durable-delivery-contract,e2ee-calls-conformance
 MSG-65	group	—	messenger/personal_threads	—	—	durable-delivery-contract,e2ee-calls-conformance
 MSG-66	group	—	messenger/personal_threads	—	—	durable-delivery-contract,e2ee-calls-conformance
-NAV-01	layout	—	—	—	first-run	—
-NAV-02	direct	identity/REQ-ID-013@approved,wording/WORD-R10@approved	—	—	first-run	identity-domain-contract,persona-controller-recovery-wire-v1
-NAV-03	layout	—	—	—	first-run, § Доповнення 2026-12-26	—
+NAV-01	direct	identity/REQ-ID-027@approved	—	—	first-run	identity-domain-contract,persona-controller-recovery-wire-v1
+NAV-02	direct	identity/REQ-ID-013@approved,identity/REQ-ID-027@approved,wording/WORD-R10@approved	—	—	first-run	identity-domain-contract,persona-controller-recovery-wire-v1
+NAV-03	direct	identity/REQ-ID-027@approved	—	—	first-run, § Доповнення 2026-12-26	identity-domain-contract,persona-controller-recovery-wire-v1
 NAV-04	direct	messenger/REQ-CHAT-040@review	—	—	§ Реакції та жести, § Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
-NAV-05	layout	—	—	—	first-run, § Доповнення 2026-12-26	—
+NAV-05	direct	identity/REQ-ID-028@approved	—	—	first-run, § Доповнення 2026-12-26	identity-domain-contract,persona-controller-recovery-wire-v1
 NAV-06	direct	states/STATE-R01@approved,states/STATE-R04@approved	—	—	cross-device-notifications, mobile-availability, platform-bindings, signed-log-engine	sync-presence-status-model
 NAV-07	variant	—	—	NAV-06	cross-device-notifications, project-app, § Доповнення 2026-12-26	—
 NAV-08	direct	messenger/REQ-CHAT-008@review	—	—	local-search, messenger-forum, notes-knowledge, resource-domain	durable-delivery-contract,e2ee-calls-conformance
 NAV-09	variant	—	—	NAV-08	local-search	—
-NAV-10	layout	—	—	—	local-search, rights-reconciliation-proof	—
-NAV-11	layout	—	—	—	rights-reconciliation-proof	—
-NAV-12	layout	—	—	—	first-run, persona-recovery	—
+NAV-10	direct	identity/REQ-ID-029@approved	—	—	local-search, rights-reconciliation-proof	identity-domain-contract,persona-controller-recovery-wire-v1
+NAV-11	variant	—	—	NAV-10	rights-reconciliation-proof	—
+NAV-12	variant	—	—	NAV-01	first-run, persona-recovery	—
 NAV-13	direct	messenger/REQ-CHAT-028@review	—	—	§ Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
 NAV-14	layout	—	—	—	§ Доповнення 2026-12-26	—
 NAV-15	layout	—	—	—	§ Доповнення 2026-12-26	—
@@ -473,8 +473,8 @@ NAV-23	direct	messenger/REQ-CHAT-008@review	—	—	—	durable-delivery-contrac
 NAV-24	group	—	owner-decisions/activity_search	—	—	operation-finality-contract
 NAV-25	group	—	owner-decisions/activity_search	—	—	operation-finality-contract
 NAV-26	group	—	owner-decisions/activity_search	—	—	operation-finality-contract
-NAV-27	layout	—	—	—	§ Сценарії макета 2026-12-29	—
-NAV-28	layout	—	—	—	§ Сценарії макета 2026-12-29	—
+NAV-27	variant	—	—	NAV-01	§ Сценарії макета 2026-12-29	—
+NAV-28	direct	identity/REQ-ID-027@approved	—	—	§ Сценарії макета 2026-12-29	identity-domain-contract,persona-controller-recovery-wire-v1
 NAV-29	group	—	owner-decisions/activity_search	—	—	operation-finality-contract
 NOTE-01	direct	notes/NOTE-R01@approved,notes/NOTE-R08@approved	notes/lists	—	messenger-forum, notes-knowledge	crdt-editor-conformance
 NOTE-02	direct	notes/NOTE-R08@approved	notes/lists	—	messenger-forum	crdt-editor-conformance
@@ -547,8 +547,8 @@ NOTE-68	group	—	notes/project_access	—	—	crdt-editor-conformance
 NOTE-69	group	—	notes/project_access	—	—	crdt-editor-conformance
 NOTE-70	group	—	notes/project_access	—	—	crdt-editor-conformance
 NOTE-71	group	—	notes/project_access	—	—	crdt-editor-conformance
-ONB-01	direct	identity/REQ-ID-001@approved,localization/REQ-L10N-013@approved	identity/onboarding,localization/welcome	—	first-run, § Доповнення 2026-12-26	identity-domain-contract,localization-system,persona-controller-recovery-wire-v1
-ONB-02	direct	identity/REQ-ID-001@approved	identity/onboarding	—	first-run, § Профіль — `identity-requirements`	identity-domain-contract,persona-controller-recovery-wire-v1
+ONB-01	direct	identity/REQ-ID-001@approved,identity/REQ-ID-028@approved,localization/REQ-L10N-013@approved	identity/onboarding,localization/welcome	—	first-run, § Доповнення 2026-12-26	identity-domain-contract,localization-system,persona-controller-recovery-wire-v1
+ONB-02	direct	identity/REQ-ID-001@approved	identity/onboarding	PRF-11	first-run, § Профіль — `identity-requirements`	identity-domain-contract,persona-controller-recovery-wire-v1
 ONB-03	variant	—	—	RCV-01	first-run	—
 ONB-04	layout	—	—	—	first-run, app-packages	—
 ONB-05	layout	—	—	—	first-run	—
@@ -568,7 +568,7 @@ PRF-07	direct	identity/REQ-ID-020@approved	identity/profile	—	§ Профіл�
 PRF-08	direct	identity/REQ-ID-021@approved	—	—	§ Профіль — `identity-requirements`	identity-domain-contract,persona-controller-recovery-wire-v1
 PRF-09	layout	—	—	—	§ Профіль — `identity-requirements`	—
 PRF-10	layout	—	—	—	§ Профіль — `identity-requirements`	—
-PRF-11	direct	wording/WORD-R10@approved	—	—	first-run, § Доповнення 2026-12-26	—
+PRF-11	direct	identity/REQ-ID-028@approved,wording/WORD-R10@approved	—	—	first-run, § Доповнення 2026-12-26	identity-domain-contract,persona-controller-recovery-wire-v1
 PRF-12	layout	—	—	—	§ Доповнення 2026-12-26	—
 PRF-13	layout	—	—	—	§ Доповнення 2026-12-26	—
 PRF-14	group	—	identity/profile_fields	—	—	identity-domain-contract,persona-controller-recovery-wire-v1
@@ -588,7 +588,7 @@ RCV-06	variant	—	—	RCV-01	first-run, persona-recovery	—
 RCV-07	direct	identity/REQ-ID-015@approved	—	RCV-01	first-run, persona-recovery	identity-domain-contract,persona-controller-recovery-wire-v1
 RCV-08	variant	—	—	RCV-01	first-run, persona-recovery	—
 RCV-09	layout	—	—	—	first-run, persona-recovery	—
-RCV-10	direct	identity/REQ-ID-015@approved	—	RCV-01	first-run, persona-recovery	identity-domain-contract,persona-controller-recovery-wire-v1
+RCV-10	direct	identity/REQ-ID-015@approved	—	NAV-01,RCV-01	first-run, persona-recovery	identity-domain-contract,persona-controller-recovery-wire-v1
 RCV-11	group	—	identity/restore	RCV-16	first-run, persona-recovery	identity-domain-contract,persona-controller-recovery-wire-v1
 RCV-12	group	—	identity/restore	—	persona-recovery	identity-domain-contract,persona-controller-recovery-wire-v1
 RCV-13	group	—	identity/restore	RCV-16	persona-recovery, § Доповнення 2026-12-26	identity-domain-contract,persona-controller-recovery-wire-v1
@@ -686,8 +686,8 @@ SPC-47	layout	—	—	—	§ Доповнення 2026-12-26	—
 SPC-48	layout	—	—	—	§ Доповнення 2026-12-26	—
 SPC-49	layout	—	—	—	§ Доповнення 2026-12-26	—
 SPC-50	layout	—	—	—	§ Доповнення 2026-12-26	—
-SPC-51	layout	—	—	—	§ Доповнення 2026-12-26	—
-SPC-52	layout	—	—	—	§ Доповнення 2026-12-26	—
+SPC-51	variant	—	—	NAV-05	§ Доповнення 2026-12-26	—
+SPC-52	variant	—	—	NAV-05	§ Доповнення 2026-12-26	—
 SPC-53	layout	—	—	—	§ Доповнення 2026-12-26	—
 SPC-54	layout	—	—	—	§ Доповнення 2026-12-26	—
 SPC-55	layout	—	—	—	§ Доповнення 2026-12-26	—
@@ -712,7 +712,7 @@ SPC-73	layout	—	—	—	§ Доповнення 2026-12-26	—
 SPC-74	layout	—	—	—	§ Доповнення 2026-12-26	—
 SPC-75	direct	access/REQ-ACL-010@approved,states/STATE-R06@approved,wording/WORD-R03@approved	wording/examples	SPC-03	§ Доповнення 2026-12-26	operation-finality-contract,space-membership-contract,sync-presence-status-model
 SPC-76	direct	access/REQ-ACL-010@approved,states/STATE-R06@approved	—	SPC-03	§ Доповнення 2026-12-26	operation-finality-contract,space-membership-contract,sync-presence-status-model
-SPC-77	direct	access/REQ-OWN-010@approved	—	—	§ Доповнення 2026-12-26	operation-finality-contract,space-membership-contract
+SPC-77	direct	access/REQ-OWN-010@approved	—	NAV-03	§ Доповнення 2026-12-26	operation-finality-contract,space-membership-contract
 SPC-78	direct	states/STATE-R02@approved,states/STATE-R08@approved	states/help	—	—	sync-presence-status-model
 SPC-79	direct	access/REQ-OWN-010@approved	—	—	—	operation-finality-contract,space-membership-contract
 SPC-80	direct	access/REQ-OWN-010@approved	—	—	—	operation-finality-contract,space-membership-contract

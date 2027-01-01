@@ -37,21 +37,7 @@ fn check_feature(f: Feature, screens: Set<str>, cases: Set<str>, mut owners: Map
             cursor = f.doc.next_child(groups,v)
         }
     }
-    let .Some(rules) = f.doc.get(root,"rules") else { return false }
-    if !(f.doc.kind(rules) is .Seq) { return false }
-    let cursor = f.doc.first_child(rules)
-    while cursor is .Some(rule) {
-        let key = field(f.doc,rule,"id")
-        if key.is_empty() { return false }
-        if owners.get_view(key) is .Some(old) {
-            issues.push("правила: $key повторюється: $old і ${f.file}")
-        }
-        owners.insert(move key,f.file.clone())
-        if f.doc.get(rule,"screens") is .Some(seq) {
-            if !include_ids(f.doc,seq,mut refs) { return false }
-        }
-        cursor = f.doc.next_child(rules,rule)
-    }
+    if !check_rules(f,root,mut refs,mut owners,mut issues) { return false }
     for id in refs.items_view() {
         if !screens.is_empty() && !screens.contains(id) { issues.push("правила: ${f.id}: немає екрана $id") }
     }
@@ -104,4 +90,23 @@ test "rule duplicates and missing links are all reported once" {
     let _ = screens.insert("ABC-02")
     assert check_feature(f,screens,Set.new<str>(),mut owners,mut issues)
     assert issues.len() == 3 && owners.len() == 1
+}
+
+fn check_rules(f: Feature, root: yaml.NodeId, mut refs: Set<str>, mut owners: Map<str,str>, mut issues: Vec<str>) -> bool {
+    let .Some(rules) = f.doc.get(root,"rules") else { return false }
+    if !(f.doc.kind(rules) is .Seq) { return false }
+    let cursor = f.doc.first_child(rules)
+    while cursor is .Some(rule) {
+        let key = field(f.doc,rule,"id")
+        if key.is_empty() { return false }
+        if owners.get_view(key) is .Some(old) {
+            issues.push("правила: $key повторюється: $old і ${f.file}")
+        }
+        owners.insert(move key,f.file.clone())
+        if f.doc.get(rule,"screens") is .Some(seq) {
+            if !include_ids(f.doc,seq,mut refs) { return false }
+        }
+        cursor = f.doc.next_child(rules,rule)
+    }
+    true
 }

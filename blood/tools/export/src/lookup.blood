@@ -45,7 +45,7 @@ fn iso_date(input: str) -> str {
 
 fn literal(value: str, mut b: std.text.Builder, mut fixed: u64) {
     for c in value.chars() {
-        if c == 92 || c == 94 || c == 36 || c == 46 || c == 124 || c == 63 || c == 42 || c == 43 || c == 40 || c == 41 || c == 91 || c == 93 || c == 123 || c == 125 { b.push_str("\\") }
+        if regex_meta(c) { b.push_str("\\") }
         let _ = b.push_scalar(c)
         fixed += if c > 65535 { 2 } else { 1 }
     }
@@ -129,4 +129,9 @@ fn resolve(table: Lookup, text: str, section: str) -> Option<str> {
         }
     }
     .None
+}
+
+fn regex_meta(c: u32) -> bool {
+    for symbol in "\\^$.|?*+()[]{}".chars() { if c == symbol { return true } }
+    false
 }

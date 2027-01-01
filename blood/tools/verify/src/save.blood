@@ -9,7 +9,7 @@ fn update(name: str, rows: Vec<str>) needs { std.sys.Fs } fails { std.sys.IoErro
 }
 
 fn save(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Process, std.sys.Stdio, std.sys.Env } fails { std.sys.IoError, std.sys.Nonzero, std.Malformed, std.json.Bad, yaml.Error } {
-    if args.contains("--help") || args.contains("-h") {
+    if help_requested(args) {
         std.sys.Stdio.write_out("vd baseline [-q | --quiet]\nОновлює еталони екранів, бібліотеки й джерел у spec/baseline за поточним прототипом. PNG пише в build/baseline/png.\n-q, --quiet  Приховати успіх.\nvd verify  Лише порівняти з еталонами.\n")?
         return 0
     }
@@ -43,3 +43,5 @@ fn save(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Process, std.sys.Stdio
     if !quiet { std.sys.Stdio.write_out("screens ${seen.len()} png $png library ${now.library.len()} sources ${sources.len()}\n")? }
     0
 }
+
+fn help_requested(args: Vec<str>) -> bool { args.contains("--help") || args.contains("-h") }

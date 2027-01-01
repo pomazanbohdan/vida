@@ -1,0 +1,115 @@
+namespace vida.tools.native
+
+fn metric(n: std.json.DocNode, key: str, index: u64) -> str {
+    let .Some(field) = n.get(key) else { return "" }
+    if field.at(index) is .Some(v) { return decimal(v.encode()) }
+    decimal(field.encode())
+}
+
+fn android_layout(screen: std.json.DocNode, icons: std.json.DocNode) -> str {
+    let .Some(content_nodes) = screen.get("ch") else { return "" }
+    let .Some(content) = content_nodes.at(0) else { return "" }
+    let .Some(group_nodes) = content.get("ch") else { return "" }
+    let .Some(group) = group_nodes.at(0) else { return "" }
+    let .Some(actions_nodes) = screen.get("ch") else { return "" }
+    let .Some(actions) = actions_nodes.at(1) else { return "" }
+    let .Some(button_nodes) = actions.get("ch") else { return "" }
+    let .Some(button) = button_nodes.at(0) else { return "" }
+    let .Some(first_nodes) = group.get("ch") else { return "" }
+    let .Some(first) = first_nodes.at(0) else { return "" }
+    let .Some(lead_nodes) = first.get("ch") else { return "" }
+    let .Some(lead) = lead_nodes.at(0) else { return "" }
+    let .Some(symbol_nodes) = lead.get("ch") else { return "" }
+    let .Some(symbol) = symbol_nodes.at(0) else { return "" }
+    let .Some(copy_nodes) = first.get("ch") else { return "" }
+    let .Some(copy) = copy_nodes.at(1) else { return "" }
+    let .Some(title_nodes) = copy.get("ch") else { return "" }
+    let .Some(title) = title_nodes.at(0) else { return "" }
+    let .Some(hint_nodes) = copy.get("ch") else { return "" }
+    let .Some(hint) = hint_nodes.at(1) else { return "" }
+    let names: Vec<str> = ["TOP","EDGE","GROUP_GAP","ROW_GAP","ROW_PAD","LEFT","RIGHT","LEAD","LEAD_RADIUS","SIDE","COPY_GAP","TITLE","HINT","BAR_GAP","BAR_PAD","BUTTON_H","BUTTON_R"]
+    let dims: Vec<str> = [
+        metric(content,"p",0),metric(content,"p",1),metric(group,"g",0),metric(first,"g",0),
+        metric(first,"p",0),metric(first,"p",3),metric(first,"p",1),metric(lead,"r",2),metric(lead,"rad",0),
+        metric(symbol,"r",2),metric(copy,"g",0),metric(title,"fs",0),metric(hint,"fs",0),
+        metric(actions,"g",0),metric(actions,"p",0),metric(button,"r",3),metric(button,"rad",0)
+    ]
+    let out = std.text.Builder.new()
+    out.push_str("namespace vida.android\n")
+    for i in 0..names.len() {
+        if dims[i].is_empty() { return "" }
+        let floor = match names[i] {
+            "GROUP_GAP" | "BAR_GAP" => vida.ir.TOUCH_GAP
+            "TITLE" => vida.ir.LABEL_SIZE
+            "HINT" => vida.ir.DETAIL_SIZE
+            "BUTTON_H" => vida.ir.TOUCH_SIZE
+            _ => 0u64
+        }
+        let dimension = if floor > 0 && (std.num.parse_u64(std.text.strip_suffix(dims[i],".0") ?? dims[i].clone()) ?? floor) < floor { "$floor.0" } else { dims[i].clone() }
+        out.push_str("const ${names[i]}: f32 = $dimension\n")
+    }
+    if !row_glyphs(group,icons,mut out) { return "" }
+    let symbols: Vec<str> = ["package","image","copy","globe","triangle-alert","arrow-left","wifi","search","notebook-pen","folder-kanban","monitor","user-plus","users","message-circle","notebook-text","check-check","ellipsis","user-round","monitor-smartphone","settings","lock"]
+    for i in 0..symbols.len() {
+        let body = vector(vida.ir.text(icons,symbols[i]))
+        if body.is_empty() { return "" }
+        out.push_str("fn glyph${i+4}(mut c: ui.canvas.Ctx, ink: ui.Color, side: f32) {\n${body}}\n")
+    }
+    out.push_str(dock_source(release_pages()))
+    out.finish()
+}
+
+fn dock_source(pages: Vec<str>) -> str {
+    let entries = Vec.new<str>()
+    let roots: Vec<str> = ["CHL-01","NOTE-01","TASK-01"]
+    for id in roots {
+        if pages.contains(id) { entries.push("vida.ui.${std.text.replace(id,"-","_")}") }
+        else { entries.push("0u64") }
+    }
+    "fn dock_targets() -> Vec<u64> { [${std.text.join(entries,",")}] }\n"
+}
+
+test "dock uses only released app roots" {
+    assert dock_source([]) == "fn dock_targets() -> Vec<u64> { [0u64,0u64,0u64] }\n"
+    assert dock_source(["NOTE-01"]) == "fn dock_targets() -> Vec<u64> { [0u64,vida.ui.NOTE_01,0u64] }\n"
+}
+
+test "welcome geometry and vectors come from the design export" {
+    provide { std.sys.Host } {
+        let doc = std.json.Doc.parse(std.sys.Fs.read_text("../test-app/src/generated/screens/s-ONB.json")?)?
+        let svg = std.json.Doc.parse(std.sys.Fs.read_text("../test-app/src/generated/icons.json")?)?
+        let .Some(page) = doc.root().get("ONB-01") else { assert false; return }
+        let source = android_layout(page,svg.root())
+        assert source.contains("fn glyph3(") && source.contains("c.cubic_bezier(")
+        let moved = std.json.Doc.parse(std.text.replace(page.encode(),"RCV-15","RCV-11"))?
+        assert android_layout(moved.root(),svg.root()).is_empty()
+        assert source.contains("const GROUP_GAP: f32 = 8.0") && source.contains("const TITLE: f32 = 16.0") && source.contains("const HEIGHT2:")
+    }
+}
+
+fn row_glyphs(group: std.json.DocNode, icons: std.json.DocNode, mut out: std.text.Builder) -> bool {
+    let routes: Vec<str> = ["RCV-01","RCV-15","DEV-02"]
+    for i in 0..4u64 {
+        let .Some(row_nodes) = group.get("ch") else { return false }
+        let .Some(row) = row_nodes.at(if i == 3 { 0u64 } else { i }) else { return false }
+        let .Some(link) = row.get("l") else { return false }
+        if i < 3 && vida.ir.text(link,"to") != routes[i] { return false }
+        let .Some(box_nodes) = row.get("ch") else { return false }
+        let .Some(box) = box_nodes.at(0) else { return false }
+        let .Some(icon_nodes) = box.get("ch") else { return false }
+        let .Some(pic) = (if i == 3 { box_nodes.at(2) } else { icon_nodes.at(0) }) else { return false }
+        let body = vector(vida.ir.text(icons,vida.ir.text(pic,"i")))
+        if body.is_empty() { return false }
+        out.push_str("fn glyph$i(mut c: ui.canvas.Ctx, ink: ui.Color, side: f32) {\n${body}}\n")
+        if i == 3 { break }
+        let h = metric(row,"r",3)
+        if h.is_empty() { return false }
+        out.push_str("const HEIGHT$i: f32 = $h\n")
+        for j in 0..4u64 {
+            let r = metric(row,"rad",j)
+            if r.is_empty() { return false }
+            out.push_str("const R${i}_$j: f32 = $r\n")
+        }
+    }
+    true
+}

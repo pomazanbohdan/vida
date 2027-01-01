@@ -1,0 +1,67 @@
+namespace vida.tools.native
+
+fn native_files(android: bool) -> Vec<str> {
+    let files: Vec<str> = ["kit/generated.blood","kit/welcome.blood"]
+    if android {
+        for path in ["app/onboarding.blood","app/surface.blood","app/view.blood","app/layout.blood"] { files.push(path.clone()) }
+    } else { files.push("app/main.blood") }
+    move files
+}
+
+fn native_metrics(defs: std.json.DocNode, required: Vec<str>) -> Vec<str> {
+    if !defs.is_array() || defs.len() > 30000 { return ["invalid or truncated native map"] }
+    let seen = Set.new<str>()
+    let issues = Vec.new<str>()
+    let items = defs.elems()
+    while items.next(defs) is .Some(node) {
+        let kind = vida.ir.text(node,"kind")
+        if kind != "fn" && kind != "layer" { continue }
+        let path = std.text.replace(vida.ir.text(node,"file"),"\\","/")
+        if !path.starts_with("kit/") && !path.starts_with("app/") { continue }
+        let name = vida.ir.text(node,"name")
+        let .Some(value) = node.get("cc") else { return ["missing cc $path"] }
+        let .Some(cc) = value.as_u64() else { return ["invalid cc $path"] }
+        let _ = seen.insert(path.clone())
+        if cc > 15 { issues.push("$path $name CC $cc > 15") }
+    }
+    for file in required {
+        if !seen.contains(file) { issues.push("missing $file") }
+    }
+    move issues
+}
+
+fn native_report(data: str, android: bool) -> Vec<str> fails { std.json.Bad } {
+    let doc = std.json.Doc.parse(data)?
+    let .Some(metrics) = doc.root().get("hotspots") else { return ["missing hotspots"] }
+    let it = metrics.elems()
+    while it.next(metrics) is .Some(metric) {
+        if vida.ir.text(metric,"metric") != "cc" { continue }
+        let .Some(defs) = metric.get("defs") else { return ["missing defs"] }
+        return native_metrics(defs,native_files(android))
+    }
+    ["missing cc map"]
+}
+
+fn native_quality(dir: str, android: bool) -> bool needs { std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.json.Bad } {
+    let cmd = std.sys.command("blood")
+    cmd.cwd = dir.clone()
+    cmd.args = ["--frozen","--json","map","--hotspots","--limit","30001"]
+    let res = std.sys.Process.run_status(cmd)?
+    if res.status != (std.sys.Exit.Code { code: 0 }) {
+        std.sys.Stdio.write_err_bytes(std.bytes.of_str("C8 $dir: ${res.stderr}${res.stdout}\n"))?
+        return false
+    }
+    let issues = native_report(res.stdout,android)?
+    if issues.is_empty() { return true }
+    std.sys.Stdio.write_err_bytes(std.bytes.of_str("C8 $dir\n${std.text.join(issues,"\n")}\n"))?
+    false
+}
+
+test "native CC covers generated code, rejects absent files and ignores SDK deps" {
+    let doc = std.json.Doc.parse(r#"[{"file":"kit/generated.blood","kind":"fn","cc":15},{"file":"pkg/sdk","kind":"fn","cc":52}]"#)?
+    assert native_metrics(doc.root(),["kit/generated.blood"]).is_empty()
+    assert native_metrics(doc.root(),native_files(false)).len() == 2
+    let high = std.json.Doc.parse(r#"[{"file":"kit/generated.blood","kind":"fn","cc":16}]"#)?
+    assert native_metrics(high.root(),["kit/generated.blood"]).len() == 1
+    assert !native_report("{}",true)?.is_empty()
+}

@@ -90,9 +90,8 @@ fn snapshot(dir: str, refresh: bool) -> Option<Capture> needs { std.sys.Env, std
     }
     let cache = "../build/cache/vida-snapshot.json"
     let stamp = "../build/cache/vida-snapshot.sha256"
-    let saved = if cacheable && !refresh { std.sys.Fs.read_text(stamp) ?? "" } else { "" }
-    let input = if saved.starts_with(key) { std.sys.Fs.read_text(cache) ?? "" } else { "" }
-    let cached = !input.is_empty() && saved == "$key${vida.design.digest(std.bytes.of_str(input))}"
+    let input = if cacheable && !refresh { cached_input(stamp,cache,key) } else { "" }
+    let cached = !input.is_empty()
     if !cached { input = vida.design.read_fig("tools/verify/snapshot.js",custom)? }
     if input.is_empty() { return .None }
     let doc = std.json.Doc.parse(input)?
@@ -134,4 +133,12 @@ fn snapshot_cli(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.P
     if json { std.sys.Stdio.write_out(std.json.encode(now))? }
     else if !quiet { std.sys.Stdio.write_out("Знімок · ${now.screens.len()} екранів · ${now.library.len()} записів бібліотеки · $dir\n")? }
     0
+}
+
+fn cached_input(stamp: str, cache: str, key: str) -> str needs { std.sys.Fs } {
+    let saved = std.sys.Fs.read_text(stamp) ?? ""
+    if !saved.starts_with(key) { return "" }
+    let input = std.sys.Fs.read_text(cache) ?? ""
+    if input.is_empty() || saved != "$key${vida.design.digest(std.bytes.of_str(input))}" { return "" }
+    input
 }

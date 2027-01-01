@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "artifact"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "route_file": {
+          "const": "spec/nav.yaml"
+        },
+        "rule_file": {
+          "const": "spec/features/identity.yaml"
+        },
+        "routes": {
+          "const": {
+            "DEV-02": {
+              "Відкрити файл запрошення": "DEV-05",
+              "Вставити текст запрошення": "DEV-04",
+              "Сканувати QR": "DEV-05"
+            },
+            "DEV-06": {
+              "Додати пристрій": "DEV-09",
+              "Відхилити": "back",
+              "Код не підходить": "DEV-11"
+            },
+            "DEV-07": {
+              "Додати пристрій": "DEV-09",
+              "Відхилити": "back",
+              "Код не підходить": "DEV-11"
+            },
+            "DEV-09": {
+              "Так, це я": "PRF-01",
+              "Ні, відкликати": "DEV-15"
+            },
+            "DEV-16": {
+              "Відкликати всі": "done:Інші пристрої відкликано>PRF-01",
+              "Скасувати": "back"
+            }
+          }
+        },
+        "states": {
+          "const": {
+            "DEV-02": [
+              "DEV-14"
+            ],
+            "DEV-05": [
+              "DEV-08",
+              "DEV-10",
+              "DEV-12"
+            ],
+            "DEV-06": [
+              "DEV-07"
+            ]
+          }
+        },
+        "rules": {
+          "const": {
+            "enrollment": "REQ-ID-010",
+            "bulk": "REQ-ID-025",
+            "wipe": "REQ-ID-026"
+          }
+        },
+        "qr_alone": {
+          "const": false
+        },
+        "keep_current": {
+          "const": true
+        },
+        "guaranteed_wipe": {
+          "const": false
+        },
+        "acceptance": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "route_file",
+        "rule_file",
+        "routes",
+        "states",
+        "rules",
+        "qr_alone",
+        "keep_current",
+        "guaranteed_wipe",
+        "acceptance",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

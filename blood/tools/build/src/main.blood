@@ -36,6 +36,19 @@ pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Process, std.sy
     }
     if selected.is_empty() { selected = move names }
     if selected.is_empty() { return 1 }
+    compile_bins(selected,release,quiet)?
+}
+
+test "CLI names map to platform binaries and keep the public index name" {
+    assert output("access",true) == "../build/bin/vida-access.exe"
+    assert output("verify",false) == "../build/bin/vida-verify"
+    assert output("blood-index",true) == "../build/bin/blood-index.exe"
+    assert entry("blood-index") == "blood_index.main"
+    assert entry("design") == "vida.design_cli.main"
+    assert entry("spec") == "vida.spec.main"
+}
+
+priv fn compile_bins(selected: Vec<str>, release: bool, quiet: bool) -> u8 needs { std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
     std.sys.Fs.make_dir_all("../build/bin")?
     let commands = Vec.new<std.sys.Command>()
     for name in selected {
@@ -56,13 +69,4 @@ pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Process, std.sy
     }
     if !quiet { std.sys.Stdio.write_out("build/bin · ${selected.len()} · ${std.text.join(selected," ")}\n")? }
     0
-}
-
-test "CLI names map to platform binaries and keep the public index name" {
-    assert output("access",true) == "../build/bin/vida-access.exe"
-    assert output("verify",false) == "../build/bin/vida-verify"
-    assert output("blood-index",true) == "../build/bin/blood-index.exe"
-    assert entry("blood-index") == "blood_index.main"
-    assert entry("design") == "vida.design_cli.main"
-    assert entry("spec") == "vida.spec.main"
 }

@@ -55,12 +55,11 @@ fn brief(args: Vec<str>, features: Vec<Feature>) -> u8 needs { std.sys.Fs, std.s
     let index = references(features)
     let code: u8 = 0
     for id in wanted {
-        if !found.contains(id) {
+        let .Some(line) = found.lookup(id) else {
             std.sys.Stdio.write_out("$id — немає в еталоні\n")?
             code = 1
             continue
         }
-        let line = found.get(id) ?? ""
         std.sys.Stdio.write_out("$line\n")?
         let refs = index.get(id) ?? ""
         std.sys.Stdio.write_out(refs)?

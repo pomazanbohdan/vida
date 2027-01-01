@@ -10,7 +10,7 @@ fn visit_welcome(n: std.json.DocNode, messages: std.json.DocNode, mut labels: Ve
     } else if (kit != "box" && kit != "action-bar" && kit != "icon" && kit != "text") || n.get("action").is_some() { return false }
     if kit == "text" {
         let .Some(t) = n.get("text") else { return false }
-        let keys: Vec<str> = ["","onb.onb01.tagline","onb.onb01.intro","onb.onb01.create","onb.onb01.create_hint","onb.onb01.restore","onb.onb01.restore_hint","onb.onb01.link","onb.onb01.link_hint","button.continue","onb.onb01.language"]
+        let keys: Vec<str> = ["onb.onb01.create","onb.onb01.create_hint","onb.onb01.restore","onb.onb01.restore_hint","onb.onb01.link","onb.onb01.link_hint","onb.onb01.language"]
         if labels.len() >= keys.len() || vida.ir.text(t,"key") != keys[labels.len()] { return false }
         let .Some(value) = vida.ir.message(t,messages) else { return false }
         labels.push(value.clone())
@@ -35,16 +35,16 @@ fn welcome_source(root: std.json.DocNode) -> str {
         let .Some(n) = p.get("root") else { return "" }
         if !visit_welcome(n,messages,mut labels,mut routes) { return "" }
     }
-    if routes != ["ONB-02","RCV-15","DEV-02","ONB-02","SET-03"] || labels.len() != 11 { return "" }
+    if routes != ["RCV-01","RCV-15","DEV-02","SET-03"] || labels.len() != 7 { return "" }
     let .Some(back) = messages.get("button.back") else { return "" }
     labels.push(back.as_str() ?? "")
-    for idx in [0u64,1u64,2u64,4u64] {
+    for idx in [0u64,1u64,2u64,3u64] {
         for j in 0..pages.len() {
             let .Some(p) = pages.at(j) else { return "" }
             if vida.ir.text(p,"screen") == routes[idx] { labels.push(vida.ir.text(p,"title")) }
         }
     }
-    let names: Vec<str> = ["BRAND","TAGLINE","INTRO","CREATE","CREATE_HINT","RESTORE","RESTORE_HINT","LINK","LINK_HINT","NEXT","LANGUAGE","BACK","CREATE_TITLE","RESTORE_TITLE","LINK_TITLE","LANGUAGE_TITLE"]
+    let names: Vec<str> = ["CREATE","CREATE_HINT","RESTORE","RESTORE_HINT","LINK","LINK_HINT","LANGUAGE","BACK","CREATE_TITLE","RESTORE_TITLE","LINK_TITLE","LANGUAGE_TITLE"]
     if labels.len() != names.len() { return "" }
     let code = std.text.Builder.new()
     code.push_str("namespace vida.ui\n")
@@ -60,23 +60,36 @@ fn palette_source(root: std.json.DocNode) -> str {
     let .Some(tokens) = root.get("tokens") else { return "" }
     let .Some(all) = root.get("palettes") else { return "" }
     let .Some(palette) = all.get(vida.ir.text(root,"default")) else { return "" }
-    let .Some(colors) = palette.get("light") else { return "" }
-    let names: Vec<str> = ["background","foreground","primary","accent","primaryForeground","mutedForeground","card"]
-    let ids: Vec<str> = ["BG","FG","PRIMARY","ACCENT","ON_PRIMARY","MUTED","CARD"]
+    let names: Vec<str> = ["background","foreground","primary","accent","primaryForeground","mutedForeground","card","warningSoft"]
+    let ids: Vec<str> = ["bg","fg","primary","accent","on_primary","muted","card","warning_soft"]
     let code = std.text.Builder.new()
-    for i in 0..names.len() {
-        let hex = ""
-        for j in 0..tokens.len() {
-            let .Some(token) = tokens.at(j) else { return "" }
-            if (token.as_str() ?? "") != names[i] { continue }
-            let .Some(value) = colors.at(j) else { return "" }
-            hex = std.text.strip_prefix(value.as_str() ?? "", "#") ?? ""
+    let css = std.text.Builder.new()
+    code.push_str("@derive(Copy, Eq)\npub struct Palette {\n")
+    for id in ids { code.push_str("    $id: u32\n") }
+    code.push_str("}\n")
+    for mode in ["light","dark"] {
+        let .Some(colors) = palette.get(mode) else { return "" }
+        if colors.len() != tokens.len() { return "" }
+        code.push_str("pub const ${std.text.upper(mode)}: Palette = Palette {\n")
+        css.push_str("@media (prefers-color-scheme: $mode) { :root { ")
+        for i in 0..names.len() {
+            let hex = ""
+            for j in 0..tokens.len() {
+                let .Some(token) = tokens.at(j) else { return "" }
+                if (token.as_str() ?? "") != names[i] { continue }
+                let .Some(value) = colors.at(j) else { return "" }
+                hex = std.text.strip_prefix(value.as_str() ?? "", "#") ?? ""
+            }
+            if hex.len() != 6 { return "" }
+            for c in std.bytes.of_str(hex) {
+                if !(c >= 48 && c <= 57 || c >= 97 && c <= 102 || c >= 65 && c <= 70) { return "" }
+            }
+            code.push_str("    ${ids[i]}: 0x$hex,\n")
+            css.push_str("--vida-${std.text.replace(ids[i],"_","-")}: #$hex; ")
         }
-        if hex.len() != 6 { return "" }
-        for c in std.bytes.of_str(hex) {
-            if !(c >= 48 && c <= 57 || c >= 97 && c <= 102 || c >= 65 && c <= 70) { return "" }
-        }
-        code.push_str("pub const ${ids[i]}: u32 = 0x$hex\npub const ${ids[i]}_CSS: str = \"#$hex\"\n")
+        code.push_str("}\n")
+        css.push_str("} } ")
     }
+    code.push_str("pub const COLOR_SCHEMES: str = ${std.json.encode(css.finish())}\n")
     code.finish()
 }

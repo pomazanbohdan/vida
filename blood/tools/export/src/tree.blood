@@ -30,11 +30,22 @@ fn measure_style(node: std.json.DocNode, scale: Map<str,Vec<str>>, mut counts: S
     }
 }
 
-fn style(node: std.json.DocNode, scale: Map<str,Vec<str>>, mut counts: Stats) -> str {
+fn style(node: std.json.DocNode, compact: bool, scale: Map<str,Vec<str>>, mut counts: Stats) -> str {
     measure_style(node,scale,mut counts)
     let fields = Vec.new<str>()
     for k in ["sh","sv","d","g","p","jc","ai","abs","o","bg","c","bd","rad","round","fs","fw","ta"] {
         let .Some(value) = node.get(k) else { continue }
+        if compact && k == "p" && value.len() == 4 {
+            let .Some(l) = value.at(3) else { continue }
+            let left = l.as_u64() ?? 0
+            if left >= 48 {
+                let .Some(top) = value.at(0) else { continue }
+                let .Some(right) = value.at(1) else { continue }
+                let .Some(bottom) = value.at(2) else { continue }
+                fields.push("\"p\":[${top.encode()},${right.encode()},${bottom.encode()},${left-48}]")
+                continue
+            }
+        }
         fields.push("\"$k\":${value.encode()}")
     }
     if fields.is_empty() { return "" }
@@ -54,31 +65,30 @@ fn label(text: str, screen: str, table: Lookup, mut counts: Stats) -> str {
     "{\"raw\":${quote(text)}}"
 }
 
+fn ui_literal(value: str) -> bool {
+    match value {
+        "VIDA" | "Українська" | "English" | "Deutsch" | "Español (Latinoamérica)" | "العربية" | "简体中文" | "Polski" | "+" | "✓" | "×" | "…" | "›" => true
+        _ => false
+    }
+}
+
+fn fixture_action(node: std.json.DocNode, cfg: Layout, table: Lookup) -> bool {
+    if node.get("l") is .Some(link) {
+        let to = vida.ir.text(link,"to")
+        if to.starts_with("confirm:") && to.contains("«") { return true }
+    }
+    let title = vida.ir.text(node,"label")
+    if title.is_empty() || ui_literal(title) { return false }
+    cfg.samples.contains(title) || table.literals.contains(title) || title.contains("«Маяк»")
+}
+
 fn visit(n: std.json.DocNode, id: str, screen: str, parent: Parent, cfg: Layout, table: Lookup,
     mut rows: Rows, mut counts: Stats, mut issue: str, mut out: std.text.Builder) {
     let name = vida.ir.text(n,"n")
-    let component = vida.ir.text(n,"set")
-    let icon = vida.ir.text(n,"i")
-    let entry = if component.is_empty() { cfg.components.frames.get(name) ?? "" } else { cfg.components.fig.get(component) ?? "" }
-    if entry.is_empty() {
-        if !component.is_empty() { issue = "$screen — компонент «$component» не описаний у spec/ui/components.yaml"; return }
-        let kind = if !icon.is_empty() { "icon" } else if n.get("t").is_some() { "text" } else { "box" }
-        entry = "\"kit\":\"$kind\""
-    }
-    out.push_str("{\"id\":${quote(id)},$entry")
-    if !icon.is_empty() { out.push_str(",\"icon\":${quote(icon)}") }
-    let title = vida.ir.text(n,"label")
-    if !title.is_empty() { out.push_str(",\"label\":${quote(title)}") }
-    let role = vida.ir.text(n,"role")
-    if !role.is_empty() {
-        let checked = if n.get("checked") is .Some(v) { v.as_bool() ?? false } else { false }
-        out.push_str(",\"role\":${quote(role)},\"checked\":$checked")
-    }
-    let abs = if n.get("abs") is .Some(a) { a.as_bool() ?? false } else { false }
-    if abs || parent.absolute {
-        if n.get("r") is .Some(rect) { out.push_str(",\"rect\":${rect.encode()}") }
-    }
-    out.push_str(style(n,cfg.scale,mut counts))
+    open_node(n,id,screen,name,cfg,mut issue,mut out)
+    if !issue.is_empty() { return }
+    emit_rect(n,parent,mut out)
+    out.push_str(style(n,parent.remove_rail && (name == "Header" || name == "Content"),cfg.scale,mut counts))
     let skip = parent.skip || vida.ir.text(n,"task").starts_with("new-")
     let path = parent.path.clone()
     if !skip && rows.paths.contains(name) {
@@ -87,49 +97,49 @@ fn visit(n: std.json.DocNode, id: str, screen: str, parent: Parent, cfg: Layout,
     }
     if n.get("t") is .Some(t) {
         let .Some(text) = t.as_str() else { issue = "$id — некоректний текст"; return }
-        if !skip {
-            let key = binding(screen,name,parent,mut rows,mut issue)
-            if !key.is_empty() {
-                if !cfg.values.contains(key) { issue = "$screen — немає даних $key"; return }
-                out.push_str(",\"binding\":${quote(key)}")
-            }
-        }
-        let resolved = label(text,screen,table,mut counts)
-        let sample = resolved.contains("\"args\":") || (resolved.starts_with("{\"raw\":") && (cfg.samples.contains(text) || parent.name == "Switcher" || parent.name == "Initials"))
-        if cfg.empty.contains(screen) && sample { out.push_str(",\"text\":{\"raw\":\"\"}") }
-        else { out.push_str(",\"text\":$resolved") }
+        if !skip { emit_binding(screen,name,parent,cfg,mut rows,mut issue,mut out) }
+        if !issue.is_empty() { return }
+        node_text(text,screen,cfg,table,mut counts,mut out)
     }
-    if n.get("l") is .Some(link) { out.push_str(",${link_fields(link,cfg.routes,mut issue)}") }
+    if n.get("l") is .Some(link) { out.push_str(",${link_fields(link,cfg.routes,cfg.empty.contains(screen),mut issue)}") }
     if n.get("ch") is .Some(children) {
-        let ctx = Parent { path: move path, name: move name, absolute: vida.ir.text(n,"d").is_empty(), skip: skip }
-        let seen = Map.new<str,u64>()
-        out.push_str(",\"children\":[")
-        let items = children.elems()
-        let first = true
-        while items.next(children) is .Some(child) {
-            if cfg.empty.contains(screen) && rows.paths.contains(vida.ir.text(child,"n")) {
-                let name = vida.ir.text(child,"n")
-                if !rows.seen.insert(name.clone()) { issue = "$screen — повтор вузла $name"; return }
-                continue
-            }
-            let part = if child.get("t").is_some() { "text" } else { vida.ir.text(child,"n") }
-            let index = seen.get(part) ?? 0
-            seen.insert(part.clone(),index+1)
-            let next = if index == 0 { "$id/$part" } else { "$id/$part[$index]" }
-            if cfg.empty.contains(screen) && cfg.samples.contains("node:$next") { continue }
-            if !first { out.push_str(",") }
-            first = false
-            visit(child,next,screen,ctx,cfg,table,mut rows,mut counts,mut issue,mut out)
-            if !issue.is_empty() { return }
-        }
-        out.push_str("]")
+        let ctx = Parent { dock: parent.dock, remove_rail: parent.remove_rail, path: move path, name: move name, absolute: vida.ir.text(n,"d").is_empty(), skip: skip }
+        emit_children(children,id,screen,ctx,cfg,table,mut rows,mut counts,mut issue,mut out)
+        if !issue.is_empty() { return }
     }
     out.push_str("}")
 }
 
+fn chat_rail(screen: str) -> bool {
+    match screen {
+        "CHL-01" | "CHL-02" | "CHL-03" | "CHL-04" | "CHL-05" | "CHL-26" | "CHL-28" => true,
+        "SPC-41" | "SPC-46" | "FRM-22" | "WEB-11" => true,
+        _ => false,
+    }
+}
+
+fn chrome(node: std.json.DocNode, screen: str) -> Parent {
+    let root = Parent { name: "", path: "", skip: false, absolute: false }
+    let .Some(children) = node.get("ch") else { return move root }
+    let it = children.elems()
+    while it.next(children) is .Some(child) {
+        let name = vida.ir.text(child,"n")
+        if name == "Dock" { root.dock = true }
+        if name == "Community rail" && !chat_rail(screen) { root.remove_rail = true }
+    }
+    move root
+}
+
+fn duplicate_chrome(child: std.json.DocNode, id: str, screen: str, ctx: Parent) -> bool {
+    let name = vida.ir.text(child,"n")
+    if ctx.remove_rail && name == "Community rail" { return true }
+    if !ctx.dock || id != "$screen/Header/Frame" { return false }
+    name == "Context" || vida.ir.text(child,"t").contains(" · ")
+}
+
 fn render(node: std.json.DocNode, screen: str, cfg: Layout, table: Lookup, mut counts: Stats, mut issue: str) -> str {
     let rows = Rows { paths: cfg.lists.get(screen) ?? Map.new<str,str>(), seen: Set.new<str>(), titles: Set.new<str>() }
-    let root = Parent { name: "", path: "", skip: false, absolute: false }
+    let root = chrome(node,screen)
     let out = std.text.Builder.new()
     visit(node,screen,screen,root,cfg,table,mut rows,mut counts,mut issue,mut out)
     if !issue.is_empty() { return "" }
@@ -138,4 +148,105 @@ fn render(node: std.json.DocNode, screen: str, cfg: Layout, table: Lookup, mut c
         return ""
     }
     out.finish()
+}
+
+fn node_labels(n: std.json.DocNode, icon: str, mut out: std.text.Builder) {
+    if !icon.is_empty() { out.push_str(",\"icon\":${quote(icon)}") }
+    let title = vida.ir.text(n,"label")
+    if !title.is_empty() { out.push_str(",\"label\":${quote(title)}") }
+    if title.is_empty() && n.get("l").is_some() {
+        let key = if icon == "ellipsis" { "nav.more" } else if icon == "plus" { "action.create" } else { "" }
+        if !key.is_empty() { out.push_str(",\"labelKey\":${quote(key)}") }
+    }
+    let role = vida.ir.text(n,"role")
+    if !role.is_empty() {
+        let checked = if n.get("checked") is .Some(v) { v.as_bool() ?? false } else { false }
+        out.push_str(",\"role\":${quote(role)},\"checked\":$checked")
+    }
+}
+
+fn node_text(text: str, screen: str, cfg: Layout, table: Lookup, mut counts: Stats, mut out: std.text.Builder) {
+    let resolved = label(text,screen,table,mut counts)
+    // Untagged design values are examples. Preserve UI symbols and structural counters.
+    let symbol = ui_literal(text)
+    let counter = resolved.contains("\"key\":\"onb.step\"") || resolved.contains("\"key\":\"rcv.length_out_of_15\"")
+    let sample = (resolved.contains("\"args\":") && !counter) || (resolved.starts_with("{\"raw\":") && !symbol)
+    if cfg.empty.contains(screen) && sample { out.push_str(",\"text\":{\"raw\":\"\"}") }
+    else { out.push_str(",\"text\":$resolved") }
+}
+
+fn sample_child(part: str, next: str, child: std.json.DocNode, cfg: Layout, table: Lookup) -> bool {
+    cfg.samples.contains("node:$next") || part == "Message own" || part == "Message in" || fixture_action(child,cfg,table)
+}
+
+fn emit_children(children: std.json.DocNode, id: str, screen: str, ctx: Parent, cfg: Layout, table: Lookup, mut rows: Rows, mut counts: Stats, mut issue: str, mut out: std.text.Builder) {
+    let seen = Map.new<str,u64>()
+    out.push_str(",\"children\":[")
+    let items = children.elems()
+    let first = true
+    while items.next(children) is .Some(child) {
+        if cfg.empty.contains(screen) && rows.paths.contains(vida.ir.text(child,"n")) {
+            let name = vida.ir.text(child,"n")
+            if !rows.seen.insert(name.clone()) { issue = "$screen — повтор вузла $name"; return }
+            continue
+        }
+        let part = if child.get("t").is_some() { "text" } else { vida.ir.text(child,"n") }
+        let index = seen.get(part) ?? 0
+        seen.insert(part.clone(),index+1)
+        let next = if index == 0 { "$id/$part" } else { "$id/$part[$index]" }
+        if cfg.empty.contains(screen) {
+            if sample_child(part,next,child,cfg,table) { continue }
+        }
+        if duplicate_chrome(child,id,screen,ctx) { continue }
+        if !first { out.push_str(",") }
+        first = false
+        visit(child,next,screen,ctx,cfg,table,mut rows,mut counts,mut issue,mut out)
+        if !issue.is_empty() { return }
+    }
+    out.push_str("]")
+}
+
+fn open_node(n: std.json.DocNode, id: str, screen: str, name: str, cfg: Layout, mut issue: str, mut out: std.text.Builder) {
+    let component = vida.ir.text(n,"set")
+    let icon = vida.ir.text(n,"i")
+    let entry = if component.is_empty() { cfg.components.frames.get(name) ?? "" } else { cfg.components.fig.get(component) ?? "" }
+    if entry.is_empty() {
+        if !component.is_empty() { issue = "$screen — компонент «$component» не описаний у spec/ui/components.yaml"; return }
+        let kind = if !icon.is_empty() { "icon" } else if n.get("t").is_some() { "text" } else { "box" }
+        entry = "\"kit\":\"$kind\",\"pattern\":\"${vida.ir.pattern(kind)}\""
+    }
+    out.push_str("{\"id\":${quote(id)},$entry")
+    node_labels(n,icon,mut out)
+}
+
+fn emit_binding(screen: str, name: str, parent: Parent, cfg: Layout, mut rows: Rows, mut issue: str, mut out: std.text.Builder) {
+    let key = binding(screen,name,parent,mut rows,mut issue)
+    if !key.is_empty() {
+        if !cfg.values.contains(key) { issue = "$screen — немає даних $key"; return }
+        if !cfg.empty.contains(screen) { out.push_str(",\"binding\":${quote(key)}") }
+    }
+}
+
+fn emit_rect(n: std.json.DocNode, parent: Parent, mut out: std.text.Builder) {
+    let abs = if n.get("abs") is .Some(a) { a.as_bool() ?? false } else { false }
+    if abs || parent.absolute {
+        if n.get("r") is .Some(rect) { out.push_str(",\"rect\":${rect.encode()}") }
+    }
+}
+
+test "space rail belongs to chats and repeated context belongs to the dock" {
+    let doc = std.json.Doc.parse(r#"{"ch":[{"n":"Dock"},{"n":"Community rail"}],"n":"Context"}"#)?
+    let root = doc.root()
+    let nav = chrome(root,"NAV-01")
+    assert nav.remove_rail && nav.dock
+    for id in ["CHL-01","CHL-02","CHL-03","CHL-04","CHL-05","CHL-26","CHL-28","SPC-41","SPC-46","FRM-22","WEB-11"] {
+        assert !chrome(root,id).remove_rail
+    }
+    for id in ["NAV-01","NOTE-01","TASK-01","SPC-82","SPC-83","WEB-02","CHL-99"] {
+        assert chrome(root,id).remove_rail
+    }
+    assert duplicate_chrome(root,"NAV-01/Header/Frame","NAV-01",nav)
+    assert !duplicate_chrome(root,"NAV-01/Content","NAV-01",nav)
+    let plain = std.json.Doc.parse("{}")?
+    assert !duplicate_chrome(root,"NAV-01/Header/Frame","NAV-01",chrome(plain.root(),"NAV-01"))
 }

@@ -67,8 +67,6 @@ filter.author: {text: "المؤلف", source: "5fda23", state: machine}
 filter.type: {text: "النوع", source: "3deb74", state: machine}
 segment.list: {text: "قائمة", source: "a1fffa", state: machine}
 date.today: {text: "اليوم", source: "24345a", state: machine}
-onb.onb01.tagline: {text: "مساحاتك على أجهزتك", source: "484219", state: machine}
-onb.onb01.intro: {text: "تعمل الدردشات والملاحظات والمشاريع دون خادم مركزي.", source: "f1e38f", state: machine}
 onb.onb01.create: {text: "إنشاء ملف شخصي جديد", source: "2037ab", state: machine}
 onb.onb01.create_hint: {text: "مستقل عن الحسابات الأخرى", source: "43cd37", state: machine}
 onb.onb01.restore: {text: "استعادة ملف شخصي موجود", source: "ea02e8", state: machine}
@@ -89,6 +87,7 @@ onb.step_android: {text: "الخطوة {$n} من 5 · Android فقط", source: "
 onb.onb02.title: {text: "كيف سيراك الآخرون", source: "8a5e0e", state: machine}
 onb.onb02.hint: {text: "سيرى هذه الحقول من تشاركهم ملفك الشخصي.", source: "690c83", state: machine}
 button.add_photo: {text: "إضافة صورة", source: "d14349", state: machine}
+button.add_photo.notice: {text: "سيتم فتح منتقي الصور", source: "ba672c", state: machine}
 button.back: {text: "رجوع", source: "b52b36", state: machine}
 onb.onb03.header: {text: "لم يُحفظ", source: "3d5640", state: machine}
 onb.onb03.title: {text: "لم يُنشأ الملف الشخصي", source: "0d255a", state: machine}
@@ -106,7 +105,7 @@ onb.onb04.contacts_hint: {text: "بطاقات الأشخاص", source: "e4b372",
 onb.onb05.body: {text: "أُجّل إعداد الاسترداد: إذا فقدت الجهاز فلن تستعيد الوصول.", source: "101f96", state: machine}
 onb.onb05.setup: {text: "الإعداد الآن", source: "ab6d6d", state: machine}
 onb.onb06.title: {text: "إضافة جهات اتصال؟", source: "f95860", state: machine}
-onb.onb06.body: {text: "يمكنك اختيار أشخاص من هاتفك. تُشغَّل وحدة «جهات الاتصال» في مساحتك الشخصية فقط.", source: "5ee8ec", state: machine}
+onb.onb06.body: {text: "تُشغَّل وحدة «جهات الاتصال» في مساحتك الشخصية فقط.", source: "7b8b2a", state: machine}
 onb.onb06.pick: {text: "الاختيار من الهاتف", source: "631184", state: machine}
 button.skip: {text: "تخطٍّ", source: "3da474", state: machine}
 onb.onb07.title: {text: "هل تريد البقاء متصلًا أكثر؟", source: "752123", state: machine}
@@ -119,7 +118,6 @@ onb.onb08.allow: {text: "السماح والتشغيل", source: "1a22eb", state
 onb.onb08.keep: {text: "الإبقاء على الوضع العادي", source: "524c24", state: machine}
 onb.onb09.header: {text: "مربّع حوار نظام Android", source: "1a4f79", state: machine}
 onb.onb09.title: {text: "هل تسمح لتطبيق VIDA بإرسال الإشعارات؟", source: "11becd", state: machine}
-onb.onb09.note: {text: "يعرض Android هذا المربّع، لا VIDA.", source: "d7789c", state: machine}
 button.allow: {text: "سماح", source: "3ad0e3", state: machine}
 button.dont_allow: {text: "عدم السماح", source: "63da96", state: machine}
 onb.onb10.title: {text: "بقي الوضع العادي", source: "382257", state: machine}
@@ -1465,7 +1463,6 @@ rcv.keep_as_is: {text: "الإبقاء كما هو", source: "35aa9f", state: ma
 rcv.read_back_and_opened_from_location: {text: "أُعيدت القراءة والفتح من موقع الحفظ", source: "514266", state: machine}
 rcv.verified_copy: {text: "نسخة تم التحقق منها", source: "fbb70b", state: machine}
 rcv.recovery_not_configured: {text: "الاسترداد غير مُعدّ", source: "024492", state: machine}
-rcv.recovery_heading: {text: "الاسترداد", source: "b668d9", state: machine}
 rcv.restore_profile: {text: "استعادة الملف الشخصي", source: "28b160", state: machine}
 rcv.file_selected: {text: "تم اختيار ملف", source: "efca39", state: machine}
 rcv.file_did_not_open: {text: "لم يُفتح الملف. لم تُفتح أي بيانات. يلزم التحقق من كلمة المرور أو اختيار ملف آخر.", source: "388849", state: machine}
@@ -1759,7 +1756,6 @@ web.development_upper: {text: "التطوير", source: "4bf9f8", state: machine
 web.community_menu: {text: "قائمة المجتمع", source: "af3edc", state: machine}
 web.channel_general: {text: "# عام", source: "2eb070", state: machine}
 web.write_to_channel: {text: "الكتابة في «{$name}»", source: "bea411", state: machine}
-web.choose_invite_method: {text: "اختيار طريقة تمرير الدعوة.", source: "fbe03c", state: machine}
 web.scan_qr_camera: {text: "مسح رمز QR بالكاميرا", source: "d1c9c3", state: machine}
 win.activity: {text: "النشاط", source: "81c0d9", state: machine}
 win.device_online: {text: "الجهاز متصل", source: "5b9f7c", state: machine}
@@ -2839,3 +2835,5 @@ fmt.gb: {text: "{$gb} غ.ب", source: "2f957a", state: machine}
 fmt.date_time: {text: "{$date}، {$time}", source: "aff612", state: machine}
 fmt.month: {text: "{$month}", source: "63fbdb", state: machine}
 fmt.duration: {text: "{$h} س {$m} د", source: "9a5a30", state: machine}
+nav.devices: {text: "الأجهزة", source: "df485c", state: machine}
+rcv.save_profile: {text: "حفظ الملف الشخصي", source: "f597c0", state: machine}

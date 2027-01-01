@@ -1,0 +1,13 @@
+run	arm	seed	alias	tests	auto	judge	total	status	read	grep
+1	O	731	d	invalid	0	0	0	budget	spec/nav.yaml	spec/features/identity.yaml,spec/nav.yaml,spec/ui/states.yaml,spec/verify/gaps-2026-12-28.md,spec/verify/stage-8-identity-ui.md
+2	F	731	a	invalid	0	0	0	budget	spec/nav.yaml	spec/features/access.yaml,spec/features/contacts.yaml,spec/features/identity.yaml,spec/features/messenger.yaml,spec/features/owner-decisions.yaml,spec/features/tor-anonymous-mode.yaml,spec/features/transport-sync.yaml,spec/nav.yaml
+3	B	731	l	111111111	9	1	10	valid	spec/nav.yaml,spec/features/identity.yaml,spec/features/states.yaml	spec/nav.yaml
+4	C	731	i	invalid	0	0	0	budget		blood/tools/native/src/welcome.blood,design/coverage/coverage.md,design/coverage/screens.md,design/patterns.md,design/prototypes/screens.json,docs/research/blood-modules.md,materials/planning-artifacts/ux-designs/ux-vida-2026-09-22/EXPERIENCE.md,spec/features/identity.yaml,spec/nav.yaml
+5	B	832	f	invalid	0	0	0	budget	spec/screens.yaml,spec/nav.yaml	spec/access.yaml,spec/nav.yaml
+6	C	832	h	011100001	4	0	4	valid		blood/tools/native/src/welcome.blood,design/coverage/coverage.md,design/coverage/screens.md,design/patterns.md,design/prototypes/screens.json,docs/research/blood-modules.md,materials/planning-artifacts/ux-designs/ux-vida-2026-09-22/EXPERIENCE.md,spec/features/identity.yaml,spec/nav.yaml,test-app/src/generated/screens/s-DEV.json
+7	O	832	c	invalid	0	0	0	budget	spec/nav.yaml,spec/features/identity.yaml,spec/ui/states.yaml	spec/features/identity.yaml,spec/nav.yaml,spec/ui/states.yaml,spec/verify/gaps-2026-12-28.md,spec/verify/stage-8-identity-ui.md
+8	F	832	k	invalid	0	0	0	budget	spec/nav.yaml	spec/features/identity.yaml,spec/nav.yaml
+9	C	933	g	invalid	0	0	0	budget	spec/nav.yaml	blood/tools/native/src/welcome.blood,design/coverage/coverage.md,design/coverage/screens.md,design/patterns.md,design/prototypes/screens.json,docs/research/blood-modules.md,materials/planning-artifacts/ux-designs/ux-vida-2026-09-22/EXPERIENCE.md,spec/nav.yaml,test-app/src/generated/screens/s-DEV.json
+10	F	933	b	111111111	9	1	10	valid	spec/nav.yaml,spec/ui/states.yaml	spec/features/identity.yaml,spec/nav.yaml,spec/ui/states.yaml,spec/verify/gaps-2026-12-28.md,spec/verify/stage-8-identity-ui.md
+11	B	933	j	110000101	4	1	5	valid	spec/screens.yaml,spec/nav.yaml	spec/features/identity.yaml,spec/nav.yaml,spec/ui/states.yaml,spec/verify/gaps-2026-12-28.md,spec/verify/stage-8-identity-ui.md
+12	O	933	e	invalid	0	0	0	budget	spec/nav.yaml,spec/ui/states.yaml,spec/features/identity.yaml	spec/features/identity.yaml,spec/nav.yaml,spec/ui/states.yaml,spec/verify/gaps-2026-12-28.md,spec/verify/stage-8-identity-ui.md

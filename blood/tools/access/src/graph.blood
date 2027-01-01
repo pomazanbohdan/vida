@@ -75,23 +75,7 @@ fn graph(root: std.json.DocNode, policy: Policy, mut data: Map<str,Layout>) -> O
     while fields.next(root) is .Some(f) {
         let id = f.key_str()
         let .Some(item) = data.remove(id) else { return .None }
-        let links = Vec.new<str>()
-        for field in ["links","states"] {
-            let .Some(items) = f.value.get(field) else { return .None }
-            if !items.is_array() { return .None }
-            for i in 0..items.len() {
-                let .Some(v) = items.at(i) else { return .None }
-                let to = if field == "links" { vida.ir.text(v,"to") } else { v.as_str() ?? "" }
-                if to.is_empty() {
-                    let .Some(dest) = v.get("to") else { return .None }
-                    if field != "links" || dest.as_str().is_none() { return .None }
-                }
-                links.push(move to)
-            }
-            if field == "links" {
-                for link in item.gestures { links.push(link.clone()) }
-            }
-        }
+        let .Some(links) = screen_links(f.value,item) else { return .None }
         let edges = Vec.new<Edge>()
         for raw in links {
             if raw == "back" || raw == "toggle" || raw == "msg" { continue }
@@ -104,4 +88,25 @@ fn graph(root: std.json.DocNode, policy: Policy, mut data: Map<str,Layout>) -> O
     }
     if data.len() != 0 { return .None }
     .Some(Graph { order: move order, nodes: move nodes })
+}
+
+fn screen_links(value: std.json.DocNode, item: Layout) -> Option<Vec<str>> {
+    let links = Vec.new<str>()
+    for field in ["links","states"] {
+        let .Some(items) = value.get(field) else { return .None }
+        if !items.is_array() { return .None }
+        for i in 0..items.len() {
+            let .Some(v) = items.at(i) else { return .None }
+            let to = if field == "links" { vida.ir.text(v,"to") } else { v.as_str() ?? "" }
+            if to.is_empty() {
+                let .Some(dest) = v.get("to") else { return .None }
+                if field != "links" || dest.as_str().is_none() { return .None }
+            }
+            links.push(move to)
+        }
+        if field == "links" {
+            for link in item.gestures { links.push(link.clone()) }
+        }
+    }
+    .Some(move links)
 }

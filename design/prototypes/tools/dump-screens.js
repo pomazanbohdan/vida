@@ -17,16 +17,28 @@ for(const p of figma.root.children.filter(p=>/^\d\d /.test(p.name)&&!/^00 |Те�
  const ox=Math.min(...top.map(b=>b.x)), oy=Math.min(...top.map(b=>b.y))
  for(const s of screens){
   const sb=s.absoluteBoundingBox, hs=[], tg=[]
+  const id=s.name.split(' ')[0]
   const add=(n,kind,label)=>{const b=n.absoluteBoundingBox; let x=b.x-sb.x,y=b.y-sb.y; if(x>=sb.width||y>=sb.height) return
+   // Apply reviewed exceptions before expansion, while the original bounds are available.
+   const hit=r=>hs.push({k:kind,l:label,r:r.map(Math.round),sourceRect:[x,y,b.width,b.height].map(Math.round)})
+   if(id==='TASK-08'&&kind==='card'&&x+b.width>sb.width) return hit([x,y,sb.width-x,b.height])
+   if(id==='INF-15'&&kind==='row'&&['Теми','Історія для нових'].includes(label)) return hit([x,y,b.width,b.height])
+   if(id==='RCV-10'&&kind==='icon'){
+    if(label==='arrow-left')return hit([0,y+b.height/2-22,44,44])
+    if(label==='wifi')return hit([44,y+b.height/2-22,74,44])
+   }
+   if(kind==='row'&&sb.height-y<24&&((id==='SPC-05'&&label==='Видалити простір')||(id==='CON-09'&&label==='Хто має доступ')))
+    return hit([x,sb.height,b.width,48])
    // зона дотику не менша за 44×44, навіть якщо видимий елемент менший
    const w=Math.max(b.width,44), h=Math.max(b.height,44); x=Math.max(0,Math.min(x-(w-b.width)/2,sb.width-w)); y=Math.max(0,Math.min(y-(h-b.height)/2,sb.height-h))
    hs.push({k:kind,l:label,r:[x,y,Math.min(w,sb.width-x),Math.min(h,sb.height-y)].map(Math.round)})}
   const txt=n=>(n.type==='TEXT'?[n]:n.findAll(c=>c.type==='TEXT')).map(t=>t.characters)
   const icn=n=>n.mainComponent?.name.split('/')[1]?.split(' ')[0]
+  const addIcon=n=>{ let a=n.parent; if(icn(n)==='ellipsis'){ for(let r=a;r&&r!==s;r=r.parent) if(r.name.startsWith('Row ')){add(n,'more','more');return} } while(a&&a!==s){ if(/^(Header|Pane header|Composer|Editor toolbar)$/.test(a.name)||/^Control /.test(a.name)){add(n,'icon',icn(n));break} a=a.parent } if(a===s&&s.name.startsWith('WIN'))add(n,'icon',icn(n)); return }
   const walk=n=>{
    const m=n.name
    if(n.visible===false) return
-   if(n.type==='INSTANCE'&&n.mainComponent?.name.startsWith('Icon/')){ let a=n.parent; if(icn(n)==='ellipsis'){ for(let r=a;r&&r!==s;r=r.parent) if(r.name.startsWith('Row ')){add(n,'more','more');return} } while(a&&a!==s){ if(/^(Header|Pane header|Composer|Editor toolbar)$/.test(a.name)||/^Control /.test(a.name)){add(n,'icon',icn(n));break} a=a.parent } if(a===s&&s.name.startsWith('WIN'))add(n,'icon',icn(n)); return }
+   if(n.type==='INSTANCE'&&n.mainComponent?.name.startsWith('Icon/')){ addIcon(n); return }
    if(n.type==='INSTANCE'&&/^ShadItem\/(Switch|Checkbox|Radio) /.test(n.mainComponent?.name||'')){const b=n.absoluteBoundingBox; tg.push({l:txt(n.children.find(c=>c.name==='Text')||n)[0],g:n.parent.id,r:[b.x-sb.x,b.y-sb.y,b.width,b.height],...flip(n,p)})}
    // живі поля: рядок повідомлення та ShadInput
    if(m==='Composer'){const f=n.children.find(c=>c.type==='FRAME'); if(f) add(f,'input',txt(f)[0])}

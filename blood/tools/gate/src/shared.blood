@@ -1,0 +1,178 @@
+namespace vida.tools.gate
+
+struct Origin { area: str, path: str, line: u64 }
+struct Copies { seen: Map<str,Origin>, hits: Vec<str>, pairs: Set<str> }
+
+fn copies() -> Copies {
+    Copies { seen: Map.new<str,Origin>(), hits: [], pairs: Set.new<str>() }
+}
+
+fn area_of(path: str) -> str {
+    let parts = std.text.split(path,"/")
+    if path.starts_with("blood/packages/") { return "shared" }
+    if parts[2] == "mobile" || parts[2] == "desktop" { return parts[3].clone() }
+    parts[2].clone()
+}
+
+fn boundary(area: str, path: str, code: str) -> bool fails { regex.Refused } {
+    for name in ["android","desktop","web","windows","ios","macos","linux"] {
+        if area == name || (area == "windows" && name == "desktop") { continue }
+        if regex.is_match(matcher("\\b(vida|ui)\\s*\\.\\s*$name\\b|\\bblood_${name}_|apps/(mobile/|desktop/)?$name/")?,code) { return false }
+    }
+    if !platform_api(area,code)? { return false }
+    if area != "shared" { return true }
+    if adapter(path) || code.contains("\"oxy\"") { return false }
+    !regex.is_match(matcher("\\b(oxy|android|win32|UIKit|AppKit|WindowsLocale|JNIEnv|document|navigator|localStorage)\\s*[.{]|\\bextern\\s+service\\b|\\bvida\\s*\\.\\s*(tools|audit|vd|catalog|verify|gate|generate|graph|repo|states|spec|units|build|export|access|l10n|design_cli)\\b")?,code)
+}
+
+fn record_copy(key: str, here: Origin, mut index: Copies) {
+    let first = index.seen.get(key) ?? here.clone()
+    if first.path != here.path {
+        if first.area == here.area { return }
+        let pair = "${first.path} -> ${here.path}"
+        if index.pairs.insert(pair) {
+            index.hits.push("${first.path}:${first.line} -> ${here.path}:${here.line}")
+        }
+    } else { index.seen.insert(key.clone(),here.clone()) }
+}
+
+fn scan_copies(path: str, source: str, width: u64, mut index: Copies) fails { regex.Refused, std.Malformed } {
+    let area = area_of(path)
+    let number = 0u64
+    let tokens = Vec.new<str>()
+    let lines = Vec.new<u64>()
+    let pattern = matcher("[A-Za-z0-9_]+|[^\\s]")?
+    for line in std.text.split(source,"\n") {
+        number += 1; let spans = regex.find_all(pattern,line)
+        let data = std.bytes.of_str(line)
+        for i in 0..spans.len() {
+            let span = spans.get(i)
+            tokens.push(data.to_str_range(span.lo,span.hi)?)
+            lines.push(number)
+        }
+    }
+    if tokens.len() < width { return }
+    for start in 0..(tokens.len()-width+1) {
+        let key = std.text.join(tokens.slice(start,start+width)," ")
+        record_copy(key,Origin { area: area.clone(), path: path.clone(), line: lines[start] },mut index)
+    }
+}
+
+fn shared_gate(tree: Tree, audit: bool) -> str needs { std.sys.Process, std.sys.Fs } fails { Rejected, std.sys.IoError, regex.Refused, std.Malformed } {
+    let paths = git(tree,["ls-files","-z","--cached","--others","--exclude-standard","--","blood/apps","blood/packages"])?
+    let index = copies()
+    let count = 0u64
+    let areas = Set.new<str>()
+    for path in std.text.split(paths,"\0") {
+        if !path.ends_with(".blood") && !adapter(path) { continue }
+        let raw = std.sys.Fs.read_text(join(tree.root,path))?
+        let clean = uncomment(raw)?
+        let code = visible_code(clean)?
+        let area = area_of(path)
+        let manifest = path.ends_with("/package.blood")
+        if !imports_ok(area,clean)? || !boundary(area,path,if manifest { clean.clone() } else { code.clone() })? {
+            fail Rejected { message: "SH1 platform dependency: $path ($area)" }
+        }
+        if manifest { continue }
+        let _ = areas.insert(area.clone())
+        count += 1
+        scan_copies(path,clean,if audit { 24 } else { 64 },mut index)?
+    }
+    if !areas.contains("shared") || areas.len() < 2 { fail Rejected { message: "SH1 missing packages/apps" } }
+    let report = "SH1 files=$count areas=${areas.len()} pairs=${index.hits.len()}\n${std.text.join(index.hits,"\n")}\n"
+    if !audit && !index.hits.is_empty() { fail Rejected { message: report.clone() } }
+    report
+}
+
+fn uncomment(source: str) -> str fails { std.Malformed } {
+    let data = std.bytes.of_str(source)
+    let pos = 0u64
+    let last = 0u64
+    let out = std.text.Builder.new()
+    while pos < data.len() {
+        let b = data[pos]
+        let next = if pos+1 < data.len() { data[pos+1] } else { 0 }
+        let comment = b == 47 && (next == 47 || next == 42)
+        if !comment && b != 34 && b != 39 && b != 96 { pos += 1; continue }
+        let end = literal_end(data,pos,b,next,comment)
+        if comment {
+            out.push_str(data[last..pos].to_str()?)
+            out.push_str(" ")
+            for i in pos..end { if data[i] == 10 { out.push_str("\n") } }
+            last = end
+        }
+        pos = end
+    }
+    out.push_str(data[last..data.len()].to_str()?)
+    out.finish()
+}
+
+fn imports_ok(area: str, source: str) -> bool fails { regex.Refused, std.Malformed } {
+    let imports = regex.find_all(matcher("\\b(from|require|import|include)\\s*\\(?\\s*[<\"'][^>\"'\\n]+")?,source)
+    let bytes = std.bytes.of_str(source)
+    let visible = strip_literals(source)?
+    if !regex.is_match(matcher("\\b(from|require|import|include)\\b")?,visible) { return true }
+    for i in 0..imports.len() {
+        let span = imports.get(i)
+        let path = std.text.replace(bytes.to_str_range(span.lo,span.hi)?,"\\","/")
+        for target in ["android","windows","ios","web","macos","linux","desktop"] {
+            if target != area && !(target == "desktop" && area == "windows") && regex.is_match(matcher("[/<\"']$target(/|$)")?,path) { return false }
+        }
+    }
+    true
+}
+
+test "SH1 shared has no native services or platform deps" {
+    assert !boundary("shared","x.blood","extern service Win {")?
+    assert !boundary("shared","package.blood","Dep { name: \"blood_android_fs\" }")?
+    assert !boundary("shared","x.blood","vida.android.run()")?
+    assert boundary("android","x.blood","ui.android.run()")?
+    assert !boundary("android","x.blood","vida.desktop.run()")?
+    assert !imports_ok("web","import x from '../mobile/android/file'")?
+    assert boundary("shared","x.blood",strip_literals(uncomment("// ui.android\n\"vida.desktop\"")?)?)?
+}
+
+test "SH1 duplicate threshold ignores comments and same-platform copies" {
+    let idx = copies()
+    let body = "if x { return a + b }"
+    scan_copies("blood/apps/web/x.js",body,8,mut idx)?
+    scan_copies("blood/apps/web/y.js",body,8,mut idx)?
+    scan_copies("blood/apps/mobile/android/z.java","if x { return a + b",8,mut idx)?
+    assert idx.hits.is_empty()
+    scan_copies("blood/apps/mobile/android/z.java",uncomment("if x /* ok */ {\nreturn a+b}")?,8,mut idx)?
+    assert idx.hits.len() == 1
+}
+
+fn platform_api(area: str, code: str) -> bool fails { regex.Refused } {
+    if area != "windows" && regex.is_match(matcher("\\b(oxy|win32|WindowsLocale)\\b")?,code) { return false }
+    if area != "android" && regex.is_match(matcher("\\b(android|JNIEnv)\\s*[.{]")?,code) { return false }
+    if area != "web" && regex.is_match(matcher("(^|[^.A-Za-z0-9_])(document|navigator|localStorage|window)\\s*\\.")?,code) { return false }
+    true
+}
+
+test "SH1 host APIs and relative imports stay in their host" {
+    assert !boundary("android","package.blood","Dep { name: \"oxy.native\" }")?
+    assert !boundary("shared","package.blood","Dep { name: \"vida.audit.spec\" }")?
+    assert !imports_ok("web","import x from '../mobile/android'")?
+    assert !imports_ok("web","require('android/foo')")?
+    assert imports_ok("web","let x = \"import x from '/android/foo'\"")?
+}
+
+fn visible_code(clean: str) -> str fails { regex.Refused, std.Malformed } {
+    let out = std.text.Builder.new()
+    out.push_str(strip_literals(clean)?)
+    let expressions = regex.find_all(matcher("\\$\\{[^}]*\\}")?,clean)
+    let data = std.bytes.of_str(clean)
+    for i in 0..expressions.len() {
+        let span = expressions.get(i)
+        out.push_str(" ")
+        out.push_str(data.to_str_range(span.lo,span.hi)?)
+    }
+    out.finish()
+}
+
+test "SH1 interpolation and UI window member" {
+    let expr = std.text.join(["\"$","{vida.desktop.run()}\""],"")
+    assert !boundary("shared","x.blood",visible_code(expr)?)?
+    assert platform_api("android","session.surface.inner.window.invalidate()")?
+}

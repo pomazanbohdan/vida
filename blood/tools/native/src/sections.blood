@@ -1,0 +1,153 @@
+namespace vida.tools.native
+
+fn section_issue(root: std.json.DocNode, screen: std.json.DocNode, id: str, trace: Map<str,str>) -> str {
+    let title = vida.ir.text(screen,"name")
+    if !title.starts_with("$id ") { return "title" }
+    if !trace.contains(id) { return "trace" }
+    if !title.starts_with("$id Стан ") { return "" }
+    let parts = std.text.split(title," ")
+    let parent = parts.get(2) ?? return ""
+    if !vida.ir.valid_id(parent) { return "" }
+    let node = root.get(parent) ?? return "missing $parent"
+    if vida.ir.text(node,"page") != vida.ir.text(screen,"page") { return "page $parent" }
+    let states = node.get("states") ?? return "states $parent"
+    for i in 0..states.len() {
+        let item = states.at(i) ?? continue
+        if (item.as_str() ?? "") == id { return "" }
+    }
+    "states $parent → $id"
+}
+
+fn section_report(root: std.json.DocNode, query: str, trace: Map<str,str>) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let pages = Vec.new<str>()
+    let counts = Map.new<str,u64>()
+    let findings = Map.new<str,str>()
+    let total = 0u64
+    let errors = 0u64
+    let fields = root.fields()
+    while fields.next(root) is .Some(f) {
+        let page = vida.ir.text(f.value,"page")
+        if page.is_empty() { return 1 }
+        if query != "all" && query != "issues" && !page.starts_with("$query ") { continue }
+        if !counts.contains(page) { pages.push(page.clone()) }
+        let n = counts.get(page) ?? 0u64
+        counts.insert(page.clone(),n + 1)
+        total += 1
+        let id = f.key_str()
+        let meta = section_issue(root,f.value,id,trace)
+        let hits = conflicting_hits(f.value)
+        if !meta.is_empty() { errors += 1 }
+        errors += hits.len()
+        let issue = "$meta${std.text.join(hits," ")}"
+        if !issue.is_empty() {
+            let prev = findings.get(page) ?? ""
+            findings.insert(page.clone(),"$prev $id $issue")
+        }
+    }
+    pages.sort()
+    for page in pages {
+        let count = counts.get(page) ?? return 1
+        let problems = findings.get(page) ?? ""
+        if query != "issues" || !problems.is_empty() {
+            std.sys.Stdio.write_out("$page · $count$problems\n")?
+        }
+    }
+    std.sys.Stdio.write_out("screens $total issues $errors\n")?
+    if total == 0 { return 2 }
+    if errors > 0 { return 1 }
+    0
+}
+
+fn hit_axis(a: std.json.DocNode, b: std.json.DocNode, axis: u64, any_area: bool = false) -> bool {
+    let x = (a.at(axis) ?? return false).as_f64() ?? return false
+    let y = (b.at(axis) ?? return false).as_f64() ?? return false
+    let w = (a.at(axis+2) ?? return false).as_f64() ?? return false
+    let h = (b.at(axis+2) ?? return false).as_f64() ?? return false
+    if any_area { return w > 0.0 && h > 0.0 && x < y+h && y < x+w }
+    let p = x + w / 2.0
+    let q = y + h / 2.0
+    p >= y && p < y+h && q >= x && q < x+w
+}
+
+fn overlap_pairs(screen: std.json.DocNode) -> u64 {
+    let links = screen.get("links") ?? return 0
+    let count = 0u64
+    for i in 0..links.len() {
+        let r = (links.at(i) ?? continue).get("r") ?? continue
+        for j in 0..i {
+            let s = (links.at(j) ?? continue).get("r") ?? continue
+            if hit_axis(r,s,0,true) && hit_axis(r,s,1,true) { count += 1 }
+        }
+    }
+    count
+}
+
+fn overlap_report(root: std.json.DocNode) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let fields = root.fields()
+    let rows = Vec.new<str>()
+    let total = 0u64
+    while fields.next(root) is .Some(f) {
+        let count = overlap_pairs(f.value)
+        if count == 0 { continue }
+        let page = vida.ir.text(f.value,"page")
+        let number = std.text.split(page," ")[0].clone()
+        rows.push("$number ${f.key_str()} $count")
+        total += count
+    }
+    rows.sort()
+    std.sys.Stdio.write_out("${std.text.join(rows,"\n")}\nscreens ${rows.len()} pairs $total (including nested)\n")?
+    0
+}
+
+test "section overlap counts partial icons and separate toggle targets but not touching edges" {
+    let doc = std.json.Doc.parse(r#"{"links":[{"r":[5,19,44,44]},{"r":[31,19,44,44]},{"r":[75,19,44,44]},{"r":[0,100,366,58],"t":0},{"r":[0,148,366,58],"t":1}]}"#)?
+    assert overlap_pairs(doc.root()) == 2
+}
+
+fn embedded_axis(outer: std.json.DocNode, inner: std.json.DocNode, axis: u64) -> bool {
+    let x = (outer.at(axis) ?? return false).as_f64() ?? return false
+    let y = (inner.at(axis) ?? return false).as_f64() ?? return false
+    let w = (outer.at(axis+2) ?? return false).as_f64() ?? return false
+    let h = (inner.at(axis+2) ?? return false).as_f64() ?? return false
+    x <= y && y+h <= x+w
+}
+
+fn conflicting_hits(screen: std.json.DocNode) -> Vec<str> {
+    let hits = Vec.new<str>()
+    let links = screen.get("links") ?? return []
+    for i in 0..links.len() {
+        let a = links.at(i) ?? continue
+        let r = a.get("r") ?? continue
+        for j in 0..i {
+            let b = links.at(j) ?? continue
+            let s = b.get("r") ?? continue
+            if !hit_axis(r,s,0) || !hit_axis(r,s,1) { continue }
+            let first = vida.ir.text(b,"to")
+            let second = vida.ir.text(a,"to")
+            if vida.ir.text(b,"k") == "msg" && vida.ir.text(a,"k") == "link" && embedded_axis(s,r,0) && embedded_axis(s,r,1) { continue }
+            if first != second { hits.push("hit $first/$second") }
+            else if vida.ir.text(a,"a") != vida.ir.text(b,"a") && vida.ir.text(a,"k") == "card" { hits.push("cards #$j/#$i") }
+        }
+    }
+    move hits
+}
+
+test "section hit audit separates peer conflicts from embedded links" {
+    let doc = std.json.Doc.parse("{\"links\":[{\"k\":\"row\",\"r\":[12,770,366,58],\"to\":\"A\"},{\"k\":\"row\",\"r\":[12,786,366,58],\"to\":\"B\"}]}")?
+    assert conflicting_hits(doc.root()) == ["hit A/B"]
+    let nested = std.json.Doc.parse("{\"links\":[{\"k\":\"msg\",\"r\":[0,0,100,60],\"to\":\"msg\"},{\"k\":\"link\",\"r\":[10,10,80,40],\"to\":\"B\"}]}")?
+    assert conflicting_hits(nested.root()).is_empty()
+    let mixed = std.json.Doc.parse(r#"{"links":[{"k":"row","r":[0,0,60,60],"to":"A"},{"k":"icon","r":[0,0,60,60],"to":"B"},{"k":"card","r":[0,0,60,60],"to":"C"}]}"#)?
+    assert conflicting_hits(mixed.root()) == ["hit A/B","hit A/C","hit B/C"]
+}
+
+test "section states require explicit ID and parent edge" {
+    let doc = std.json.Doc.parse("{\"ABC-01\":{\"states\":[\"ABC-02\"]},\"ABC-02\":{\"name\":\"ABC-02 Стан ABC-01 · A\"},\"ABC-03\":{\"name\":\"ABC-03 Стан ABC-01 · B\"},\"ABC-04\":{\"name\":\"ABC-04 Стан проєкту\"}}")?
+    let root = doc.root()
+    let trace = Map.new<str,str>()
+    for id in ["ABC-02","ABC-03","ABC-04"] {
+        trace.insert(id.clone(),"ok")
+        let screen = root.get(id) ?? root
+        assert section_issue(root,screen,id,trace).is_empty() == (id != "ABC-03")
+    }
+}

@@ -1,0 +1,109 @@
+namespace vida.tools.native
+
+@derive(std.Json)
+struct Route { id: str, links: Vec<str> }
+
+fn route_record(id: str, rows: Vec<Entry>, names: Vec<str>) -> Route {
+    let links = Vec.new<str>()
+    for row in rows {
+        if row.target == 0 { continue }
+        let dest = names[row.target-1]
+        if !links.contains(dest) { links.push(dest.clone()) }
+    }
+    Route { id: id.clone(), links: move links }
+}
+
+fn shortest(graph: Vec<Route>, start: str, goal: str) -> str {
+    let queue: Vec<str> = [start.clone()]
+    let paths = Map.new<str,str>()
+    paths.insert(start.clone(),start.clone())
+    let i = 0u64
+    while i < queue.len() {
+        let id = queue[i].clone()
+        i += 1
+        let path = (paths.get(id) ?? "").clone()
+        if id == goal { return path.clone() }
+        for node in graph {
+            if node.id != id { continue }
+            for next in node.links {
+                if !(paths.get(next) ?? "").is_empty() { continue }
+                queue.push(next.clone())
+                paths.insert(next.clone(),"$path → $next")
+            }
+        }
+    }
+    ""
+}
+
+pub fn routes(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.json.Bad } {
+    if args.contains("--help") || args.contains("-h") {
+        std.sys.Stdio.write_out("vd routes [--live] [FROM [TO]] · остання конвертація, виходи або найкоротший шлях між ID. --live згортає меню з єдиною дією. Без перезбірки.\n")?
+        return 0
+    }
+    let live = (args.get(0) ?? "") == "--live"
+    let offset = if live { 1u64 } else { 0u64 }
+    if args.len() > offset+2 { return 2 }
+    let file = std.sys.Fs.read_text("../build/ui/routes.json") ?? ""
+    if file.is_empty() { std.sys.Stdio.write_out("Спершу виконайте vd native.\n")?; return 1 }
+    let graph = std.json.decode<Vec<Route>>(file)?
+    if live { graph = live_routes(graph) }
+    let start = args.get(offset) ?? ""
+    for node in graph {
+        if !start.is_empty() && node.id != start { continue }
+        if args.len() == offset+2 {
+            let path = shortest(graph,start,args[offset+1])
+            if path.is_empty() { std.sys.Stdio.write_out("Немає шляху\n")?; return 1 }
+            std.sys.Stdio.write_out("$path\n")?
+            return 0
+        }
+        std.sys.Stdio.write_out("${node.id} → ${std.text.join(node.links,", ")}\n")?
+        if !start.is_empty() { return 0 }
+    }
+    if start.is_empty() { 0 } else { 1 }
+}
+
+test "routes prefer direct edges and terminate on cycles" {
+    let graph: Vec<Route> = [Route { id: "A", links: ["B","C"] },Route { id: "B", links: ["A","C"] }]
+    assert shortest(graph,"A","C") == "A → C"
+    assert shortest(graph,"B","D").is_empty()
+}
+
+fn scope_ok(graph: Vec<Route>, key_count: u64) -> bool {
+    if key_count > 120 || graph.len() != release_pages().len() { return false }
+    for dest in ["PRF-02","NAV-03","PRF-11","DEV-02"] {
+        if shortest(graph,"NAV-01",dest).is_empty() { return false }
+    }
+    for dest in ["RCV-01","RCV-15","DEV-02","SET-03"] {
+        if shortest(graph,"ONB-01",dest).is_empty() { return false }
+    }
+    true
+}
+
+test "scope rejects missing required routes" {
+    assert !scope_ok([],1)
+    assert !scope_ok([],121)
+}
+
+fn live_routes(graph: Vec<Route>) -> Vec<Route> {
+    let direct = false
+    for row in graph {
+        if row.id == "NAV-05" && row.links == ["PRF-11"] { direct = true }
+    }
+    let result = Vec.new<Route>()
+    for row in graph {
+        let links = Vec.new<str>()
+        for target in row.links {
+            let dest = if direct && row.id == "NAV-03" && target == "NAV-05" { "PRF-11" } else { target.clone() }
+            if !links.contains(dest) { links.push(dest.clone()) }
+        }
+        result.push(Route { id: row.id.clone(), links: move links })
+    }
+    move result
+}
+
+test "live profile route only skips a single-action menu" {
+    let graph: Vec<Route> = [Route { id: "NAV-03", links: ["NAV-05"] },Route { id: "NAV-05", links: ["PRF-11"] }]
+    assert shortest(live_routes(graph),"NAV-03","PRF-11") == "NAV-03 → PRF-11"
+    graph[1].links.push("SPC-01")
+    assert shortest(live_routes(graph),"NAV-03","PRF-11") == "NAV-03 → NAV-05 → PRF-11"
+}

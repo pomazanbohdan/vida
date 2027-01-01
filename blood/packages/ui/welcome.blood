@@ -1,39 +1,260 @@
 namespace vida.ui
 
-@derive(Copy, Eq, std.Json)
-pub enum Msg { Create, Restore, Link, Continue, Language, Back }
+@derive(Eq, std.Json)
+pub enum Msg { Create, Restore, Link, Language, Back, Go(u64), Locale(u64), Notice(u64), Name(str), Search(str) }
 
-@derive(Copy, Eq)
-pub struct State { page: Msg = .Back }
+@derive(Eq)
+pub struct State {
+    catalog: str = "[]"
+    preview: u64 = 0
+    request: u32 = 0
+    dark: bool = false
+    name: str = ""
+    edited: bool = false
+    search: str = ""
+    composing: str = ""
+    slot: u64 = ONB_01
+    notice: u64 = 0
+    depth: u64 = 0
+    path: [u64; 32] = [0u64; 32]
+    system: u64 = 1
+    preference: u64 = 0
+}
 
-// Native glyphs until the design icon paths are exported.
+pub fn palette(s: State) -> Palette { if s.dark { DARK } else { LIGHT } }
+
+test "welcome system palette changes without resetting navigation" {
+    let s = State {}
+    update(mut s,.Create)
+    update(mut s,.Name("Олена"))
+    assert palette(s) == LIGHT
+    s.dark = true
+    assert palette(s) == DARK && DARK.bg != LIGHT.bg && DARK.fg != LIGHT.fg
+    assert s.slot == RCV_01 && s.name == "Олена"
+}
+
 pub fn leading(msg: Msg) -> str {
     match msg { .Create => "👤⁺", .Restore => "🔑", .Link => "📲", _ => "" }
 }
 pub const TRAILING: str = "›"
 
-pub fn update(mut state: State, move msg: Msg) {
-    state.page = if msg == .Continue { .Create } else { msg }
+pub fn update(mut s: State, move msg: Msg) {
+    if msg is .Locale(code) && code > 6 { return }
+    s.notice = 0
+    s.composing = ""
+    let dest = match msg {
+        .Name(value) => { s.edited = true; s.name = value.clone(); return }
+        .Search(value) => { s.search = value.clone(); return }
+        .Notice(index) => { s.notice = index; return }
+        .Create => RCV_01
+        .Restore => RCV_15
+        .Link => DEV_02
+        .Language => SET_03
+        .Go(id) => id
+        .Locale(lang) => { if lang <= 6 { s.preference = lang }; 0u64 }
+        .Back => 0u64
+    }
+    navigate(mut s,dest)
+
 }
 
-pub fn heading(state: State) -> str {
-    match state.page {
-        .Create => CREATE_TITLE
-        .Continue => CREATE_TITLE
-        .Restore => RESTORE_TITLE
-        .Link => LINK_TITLE
-        .Language => LANGUAGE_TITLE
-        .Back => TAGLINE
+pub fn language(code: u32) -> u64 {
+    match code { 0x756b => 1, 0x6465 => 3, 0x6573 => 4, 0x6172 => 5, 0x7a68 => 6, _ => 2 }
+}
+
+@derive(std.Json)
+pub struct Entry { pattern: str, key: str, args: str, notice: str, label: str, target: u64, emphasis: bool }
+
+pub fn tr(dict: std.json.DocNode, key: str, fallback: str) -> str {
+    if !key.is_empty() && dict.get(key) is .Some(v) { return v.as_str() ?? fallback.clone() }
+    fallback.clone()
+}
+
+pub fn dictionary(s: State) -> str {
+    words(if s.preference == 0 { s.system } else { s.preference })
+}
+
+pub fn rows(s: State, dict: std.json.DocNode) -> Vec<Entry> {
+    let items = Vec.new<Entry>()
+    if s.slot == SET_03 {
+        let names: Vec<str> = [tr(dict,"set.set03.same_as_phone","System"),"Українська","English","Deutsch","Español","العربية","简体中文"]
+        for i in 0..names.len() {
+            let prefix = if s.preference == i { "✓ " } else { "" }
+            let name = if i == 4 { "Español (Latinoamérica)" } else { names[i].clone() }
+            items.push(Entry { pattern: "choice", key: "", args: "", notice: "", label: "$prefix$name", target: i, emphasis: true })
+        }
+        // Only the settings route has a regional formats subpage.
+        if s.depth == 0 || s.path[s.depth-1] != SET_01 { return move items }
     }
+    let data = std.json.decode<Vec<Entry>>(page_data(s.slot)) ?? []
+    for row in data {
+        let label = tr(dict,row.key,row.label)
+        if !row.args.is_empty() {
+            let args = std.json.Doc.parse(row.args) ?? continue
+            {
+                let root = args.root()
+                let fields = root.fields()
+                while fields.next(root) is .Some(f) {
+                    let dollar = "$"
+                    label = std.text.replace(label,"{${dollar}${f.key_str()}}",f.value.as_str() ?? f.value.encode())
+                }
+            }
+        }
+        items.push(Entry { pattern: row.pattern.clone(), key: row.key.clone(), args: "", notice: if row.notice.is_empty() { "" } else { tr(dict,"${row.key}.notice",row.notice) }, label: move label, target: row.target, emphasis: row.emphasis })
+    }
+    move items
 }
 
 test "welcome navigation and back" {
     let s = State {}
-    for action in [Msg.Create, Msg.Restore, Msg.Link, Msg.Continue, Msg.Language] {
-        update(mut s, action)
-        assert heading(s) != TAGLINE && !heading(s).is_empty()
-        if action == .Continue { assert s.page == .Create }
+    for action in [Msg.Create, Msg.Restore, Msg.Link, Msg.Language] {
+        update(mut s, action.clone())
+        assert s.slot != ONB_01
         update(mut s, .Back)
-        assert heading(s) == TAGLINE
+        assert s.slot == ONB_01
     }
+    update(mut s,.Create)
+    update(mut s,.Name("Олена"))
+    update(mut s,.Language)
+    update(mut s,.Search("Deutsch"))
+    assert s.search == "Deutsch"
+    update(mut s,.Locale(3))
+    assert s.search.is_empty() && s.edited && s.name == "Олена"
+    assert s.slot == RCV_01 && s.preference == 3
+    assert language(0x756b) == 1 && language(0) == 2
+}
+
+test "welcome generated pages and English actions" {
+    for i in 0..COUNT {
+        let page = std.json.decode<Vec<Entry>>(page_data(i+1))?
+        assert page.len() > 0
+        for row in page { assert row.target <= COUNT }
+    }
+    let s = State { system: 2 }
+    let data = dictionary(s)
+    let doc = std.json.Doc.parse(data)?
+    update(mut s,.Create)
+    assert s.slot == RCV_01
+    let recovery = rows(s,doc.root())
+    assert recovery[0].key == "rcv.save_profile" && recovery[0].label == "Save profile"
+    let profile = rows(State { slot: ONB_02, system: 2 },doc.root())
+    let photo = false
+    for row in profile { if row.notice == "The photo picker will open" { photo = true } }
+    assert photo
+    update(mut s,.Language)
+    assert rows(s,doc.root()).len() == 7
+    update(mut s,.Back)
+    update(mut s,.Go(SET_01))
+    update(mut s,.Language)
+    let formats = false
+    for row in rows(s,doc.root()) { if row.label == "Formats" && row.target != 0 { formats = true } }
+    assert formats
+    let options = rows(s,doc.root())
+    assert options.len() == 8 && options[7].key == "set.set03.formats"
+}
+
+test "startup languages are bundled, independent of sync, and return to welcome" {
+    for i in 0..7 {
+        let s = State { system: 3 }
+        update(mut s,.Language)
+        update(mut s,.Locale(99))
+        assert s.slot == SET_03 && s.preference == 0
+        let doc = std.json.Doc.parse(dictionary(s))?
+        let choices = rows(s,doc.root())
+        assert choices.len() == 7
+        for row in choices { assert row.pattern == "choice" }
+        update(mut s,.Locale(i))
+        assert s.slot == ONB_01 && s.depth == 0 && s.preference == i
+        let translated = std.json.Doc.parse(dictionary(s))?
+        assert !tr(translated.root(),"button.back","").is_empty()
+    }
+}
+
+fn navigate(mut s: State, dest: u64) {
+    s.search = ""
+    s.preview = 0
+    if dest == 0 {
+        if s.depth > 0 { s.depth -= 1; s.slot = s.path[s.depth] }
+    } else if dest <= COUNT && dest != s.slot {
+        if dest == ONB_01 { s.depth = 0 }
+        else if s.depth > 0 && s.path[s.depth-1] == dest { s.depth -= 1 }
+        else {
+            if s.depth == 32 {
+                for i in 1..32 { s.path[i-1] = s.path[i] }
+                s.depth -= 1
+            }
+            s.path[s.depth] = s.slot
+            s.depth += 1
+        }
+        s.slot = dest
+    }
+}
+@derive(std.Json)
+pub struct AccountItem { id: str, label: str }
+
+pub fn select_profile(mut state: State, action: u64) {
+    let accounts = std.json.decode<Vec<AccountItem>>(state.catalog) ?? return
+    let index = action-20000
+    if index >= accounts.len() { return }
+    if state.slot == NAV_03 {
+        state.preview = index
+        return
+    }
+    if state.slot != NAV_02 { return }
+    activate(mut state,index)
+}
+
+pub fn activate(mut state: State, index: u64) {
+    let accounts = std.json.decode<Vec<AccountItem>>(state.catalog) ?? return
+    if index >= accounts.len() { return }
+    if index == 0 {
+        state.depth = 0
+        state.slot = NAV_01
+        state.preview = 0
+        return
+    }
+    state.name = accounts[index].id.clone()
+    state.request = 9
+}
+
+pub fn commits_space(slot: u64, dest: u64) -> bool {
+    (slot == NAV_03 || slot == NAV_10) && dest == NAV_01
+}
+
+test "switch preview is isolated until a known profile is committed" {
+    let s = State { slot: NAV_03, catalog: r#"[{"id":"a","label":"A"},{"id":"b","label":"B"}]"# }
+    select_profile(mut s,20001)
+    assert s.preview == 1 && s.request == 0 && s.name.is_empty()
+    activate(mut s,2)
+    assert s.request == 0
+    activate(mut s,1)
+    assert s.request == 9 && s.name == "b"
+}
+
+test "switch cancel and current profile do not write" {
+    let s = State { slot: NAV_01, catalog: r#"[{"id":"a","label":"A"}]"# }
+    update(mut s,.Go(NAV_03))
+    update(mut s,.Back)
+    assert s.depth == 0 && s.slot == NAV_01 && s.request == 0
+    update(mut s,.Go(NAV_02))
+    select_profile(mut s,20000)
+    assert s.depth == 0 && s.slot == NAV_01 && s.request == 0
+}
+
+pub fn profile_action(mut s: State, msg: Msg) -> u32 {
+    let op = match msg { .Create => 8u32, .Restore => 3u32, .Link => 4u32, _ => 0u32 }
+    if op != 0 && s.slot == PRF_11 { navigate(mut s,0) }
+    op
+}
+
+test "switch cancellation returns to caller and storage failure stays closed" {
+    let s = State { slot: RCV_15 }
+    update(mut s,.Back)
+    assert s.slot == RCV_15
+    s.slot = NAV_01
+    update(mut s,.Go(NAV_03))
+    update(mut s,.Go(PRF_11))
+    assert profile_action(mut s,.Restore) == 3 && s.slot == NAV_03
+    update(mut s,.Back)
+    assert s.slot == NAV_01
 }

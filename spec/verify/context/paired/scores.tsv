@@ -1,0 +1,13 @@
+task	run	arm	seed	alias	tests	auto	judge	total	status	read	grep
+devices	1	D	1411	n	111111111	9	1	10	valid	spec/nav.yaml	spec/features/identity.yaml,spec/features/native-client.yaml,spec/nav.yaml
+devices	2	F	1411	p	invalid	0	0	0	budget	spec/nav.yaml	spec/features/identity.yaml,spec/nav.yaml,spec/ui/states.yaml,spec/verify/gaps-2026-12-28.md,spec/verify/stage-8-identity-ui.md
+devices	3	F	1522	q	invalid	0	0	0	budget	spec/nav.yaml	spec/features/identity.yaml,spec/nav.yaml,spec/ui/states.yaml,spec/verify/gaps-2026-12-28.md,spec/verify/stage-8-identity-ui.md
+devices	4	D	1522	r	111111111	9	1	10	valid	spec/nav.yaml,spec/ui/states.yaml,spec/features/states.yaml,spec/features/identity.yaml	spec/nav.yaml
+devices	5	D	1633	m	111111111	9	1	10	valid	spec/nav.yaml,spec/features/identity.yaml,spec/features/states.yaml,spec/ui/states.yaml,spec/ui/state-rules.json	spec/nav.yaml
+devices	6	F	1633	o	invalid	0	0	0	budget	spec/nav.yaml	spec/features/access.yaml,spec/features/contacts.yaml,spec/features/files-access.yaml,spec/features/files.yaml,spec/features/identity.yaml,spec/features/messenger.yaml,spec/features/owner-decisions.yaml,spec/nav.yaml
+files	1	F	1411	d	111111111	9	1	10	valid	spec/nav.yaml,spec/features/files.yaml,spec/features/files-access.yaml,spec/features/files-cases.yaml,spec/ui/states.yaml	spec/features/files.yaml,spec/features/resources.yaml,spec/features/states.yaml,spec/nav.yaml,spec/ui/fixtures/scenarios.json,spec/ui/states.yaml
+files	2	D	1411	c	111111011	8	1	9	valid	spec/features/files-access.yaml,spec/ui/states.yaml,spec/features/files.yaml	spec/features/files.yaml,spec/nav.yaml
+files	3	D	1522	f	111111111	9	1	10	valid	spec/features/files-access.yaml,spec/features/files.yaml,spec/features/states.yaml,spec/nav.yaml	spec/nav.yaml
+files	4	F	1522	e	111111111	9	1	10	valid	spec/features/files.yaml,spec/features/files-access.yaml,spec/features/files-cases.yaml,spec/nav.yaml,spec/features/downloads.yaml	spec/nav.yaml
+files	5	F	1633	a	111111111	9	1	10	valid	spec/nav.yaml,spec/features/files.yaml,spec/features/files-access.yaml,spec/features/files-cases.yaml	spec/nav.yaml
+files	6	D	1633	b	111111111	9	1	10	valid	spec/nav.yaml,spec/features/files.yaml,spec/features/files-cases.yaml,spec/features/files-access.yaml	spec/nav.yaml

@@ -1,0 +1,315 @@
+#!/usr/bin/env bash
+# Git supplies bash, openssh and coreutils on Windows.
+set -euo pipefail
+export LC_ALL=C GIT_NO_REPLACE_OBJECTS=1
+die() { echo "UI approval: $*" >&2; exit 1; }
+digest() { sha256sum | cut -d' ' -f1; }
+pixels() { ffmpeg -nostdin -v error -protocol_whitelist file -i "$1" -frames:v 1 -pix_fmt rgb24 -f rawvideo - | digest; }
+pair() {
+  local a b
+  a=$(ffprobe -v error -protocol_whitelist file -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x "$1")
+  b=$(ffprobe -v error -protocol_whitelist file -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x "$2")
+  [[ $a == "$b" && $a =~ ^[0-9]+x[0-9]+$ && ${a%x*} -ge 160 && ${a#*x} -ge 160 ]] || die 'matching screen dimensions required'
+  ffmpeg -v error -nostdin -y -protocol_whitelist file -i "$1" -protocol_whitelist file -i "$2" -filter_complex '[0:v]format=rgb24[l];[1:v]format=rgb24[r];[l][r]hstack=inputs=2' -frames:v 1 "$3"
+}
+render_frame() {
+  [[ $2 =~ ^[A-Z]+-[0-9]+$ ]] || die 'invalid template ID'
+  local code
+  code='const id="'$2'"; const matches=figma.root.children.flatMap(p=>p.name.startsWith("00")?[]:p.findAll(n=>n.type==="FRAME"&&n.name.startsWith(id+" "))); if(matches.length!==1)throw Error("missing or ambiguous template "+id);const r=await matches[0].exportAsync({format:"PNG"});let s="";for(let i=0;i<r.length;i+=32768)s+=String.fromCharCode.apply(null,r.subarray(i,i+32768));return btoa(s)'
+  openpencil eval "$1" -c "$code" --json | tr -d '"\r\n' | base64 -d > "$3"
+  [[ -s $3 ]] || die 'empty template export'
+}
+max_ui() {
+  local skill="$HOME/.codex/skills/ui-ux-pro-max" query
+  [[ -s $skill/SKILL.md && -s $skill/references/pro-rules.md && -s $skill/scripts/search.py ]] || die 'UI UX Pro Max required'
+  echo "MaxUI-v1 $1 $(digest < "$2") $(digest < "$skill/SKILL.md") $(digest < "$skill/references/pro-rules.md")"
+  for query in "mobile navigation spacing touch targets" "accessibility contrast focus forms error feedback" "layout alignment responsive safe area"; do
+    PYTHONUTF8=1 python "$skill/scripts/search.py" "$query" --domain ux -n 4 > "$tmp/results"
+    grep -q '^### Result 1' "$tmp/results" || die "no Max UI guidance for $query"
+    tr -d '\r' < "$tmp/results"
+  done
+}
+layout_check() {
+  local code
+  code='const id="'$1'";'
+  code+=$(cat <<'JS'
+const frames=figma.root.children.filter(p=>!p.name.startsWith("00")).flatMap(p=>p.findAll(f=>f.type==="FRAME"&&/^[A-Z]+-\d+ /.test(f.name)))
+const selected=id==="all"?frames:frames.filter(f=>f.name.split(" ")[0]===id)
+if(!selected.length||id!=="all"&&selected.length!==1)throw Error("missing or ambiguous frame "+id)
+const failures=[]
+for(const f of selected){
+ const issue=(n,why)=>failures.push(f.name.split(" ")[0]+" "+n.name+" "+why)
+ const mobile=f.width<600
+ function walk(n,x){
+  const kids=(n.children||[]).filter(c=>c.visible)
+  const targets=kids.filter(c=>/^(Button |Row |Tab |Switcher$|Bottom nav$|Field$)/.test(c.name))
+  for(const t of targets){
+   if(x+t.x<-.5||x+t.x+t.width>f.width+.5)issue(t,"outside width")
+   if(mobile&&Math.min(t.width,t.height)<48)issue(t,"target under 48")
+  }
+  for(let i=0;i<targets.length;i++)for(const a of targets.slice(i+1)){
+   const b=targets[i],dx=Math.max(a.x-b.x-b.width,b.x-a.x-a.width),dy=Math.max(a.y-b.y-b.height,b.y-a.y-a.height)
+   if(dx<0&&dy<0)issue(a,"overlap")
+   else if(mobile&&Math.max(dx,dy)<7.99)issue(a,"gap under 8")
+  }
+  if(n.name==="Dock"&&targets.length===2){
+   const [a,b]=targets
+   if(Math.abs(a.y+a.height/2-b.y-b.height/2)>1)issue(n,"vertical alignment")
+   if(Math.abs(a.x-(n.width-b.x-b.width))>2)issue(n,"unbalanced margins")
+  }
+  for(const c of kids)if(c.type!=="INSTANCE"||c.name==="Bottom nav")walk(c,x+c.x)
+ }
+ walk(f,0)
+}
+if(id!=="all"&&failures.length)throw Error(failures.slice(0,6).join(", "))
+return {frames:selected.length,issues:failures}
+JS
+)
+  openpencil eval "$2" -c "$code" --json > "$3"
+  grep -Eq '"frames"[[:space:]]*:[[:space:]]*[1-9]' "$3" || die 'Max UI geometry unavailable'
+}
+case ${1:-help} in
+  help|--help|-h) echo 'vd gate ui preview ID SCREEN PROPOSED.fig | pages | max-audit | plan | authorize | candidate | check | release ADDRESS
+preview produces build/review/ID.png. See docs/00-governance/ui-review.md for external signatures.'; exit 0;;
+  max-audit)
+    tmp=$(mktemp -d)
+    trap 'rm -rf "$tmp"' EXIT
+    mkdir -p build/review
+    max_ui all design/screens/vida.fig > build/review/max-ui.md
+    layout_check all design/screens/vida.fig build/review/max-ui.json
+    echo build/review/max-ui.json
+    exit 0;;
+  derived)
+    # Only design-derived outputs may use this checkpoint. Never used by index/range or shipping.
+    name=${VIDA_UI_PLAN:-}
+    if [[ -z $name ]]; then exec bash "$0" check; fi
+    [[ $name =~ ^[a-z0-9_-]+$ ]] || die 'invalid operation name'
+    record="build/review/$name.scope"
+    read -r op png fig plan adapter extra < "$record"
+    [[ -z $extra && $(digest < "build/review/$name.png") == "$png" ]] || die 'comparison changed'
+    [[ $(digest < "design/changes/$name.json") == "$plan" && $(digest < design/tools/reorganize.js) == "$adapter" ]] || die 'operation changed'
+    read -r result nav graph rest < "build/review/$name.result"
+    [[ -z $rest && $(digest < design/screens/vida.fig) == "$result" ]] || die 'result changed'
+    [[ $(digest < spec/nav.yaml) == "$nav" && $(digest < design/prototypes/screens.json) == "$graph" ]] || die 'graph changed'
+    exit 0;;
+  organize)
+    # Local operations bind the reviewed inputs, not unrelated worktree edits.
+    # Commit, range and delivery policy remain separate.
+    [[ $# == 3 && $2 =~ ^[a-zA-Z0-9_-]+$ && $3 =~ ^(move|merge|retire)$ ]] || die 'invalid plan'
+    record="build/review/$2.scope"
+    [[ -f $record ]] || die 'missing reviewed operation'
+    read -r op png fig plan adapter extra < "$record"
+    [[ $op == "$3" && -z $extra ]] || die 'scope mismatch'
+    [[ $(digest < "build/review/$2.png") == "$png" ]] || die 'preview changed'
+    [[ $(digest < design/screens/vida.fig) == "$fig" ]] || die 'design changed'
+    [[ $(digest < "design/changes/$2.json") == "$plan" ]] || die 'plan changed'
+    [[ $(digest < design/tools/reorganize.js) == "$adapter" ]] || die 'adapter changed'
+    exit 0;;
+  preview)
+    [[ $# == 4 && $2 =~ ^[A-Za-z0-9_-]+$ && $3 =~ ^[A-Z]+-[0-9]+$ && $4 == *.fig && -f $4 ]] || die 'preview ID SCREEN PROPOSED.fig'
+    mkdir -p build/review
+    tmp=$(mktemp -d)
+    trap 'rm -rf "$tmp"' EXIT
+    src=design/screens/vida.fig
+    max_ui "$3" "$4" > "$tmp/max"
+    layout_check "$3" "$4" "$tmp/layout"
+    cat "$tmp/layout" >> "$tmp/max"
+    render_frame "$src" "$3" "$tmp/before.png"
+    render_frame "$4" "$3" "$tmp/after.png"
+    [[ $(pixels "$tmp/before.png") != "$(pixels "$tmp/after.png")" ]] || die 'no visible change'
+    pair "$tmp/before.png" "$tmp/after.png" "$tmp/pair.png"
+    out=build/review/$2
+    cp "$tmp/before.png" "$out.before.png"
+    cp "$tmp/after.png" "$out.after.png"
+    cp "$tmp/pair.png" "$out.png"
+    cp "$tmp/max" "$out.max-ui"
+    echo "$3 $(digest < "$src") $(digest < "$4") $(digest < "$out.png") $(digest < "$out.max-ui")" > "$out.source"
+    cat "$out.source"
+    echo "$out.png (left: before, right: proposed)"
+    exit 0;;
+esac
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+trust=/etc/vida/allowed_signers
+case $(uname -s) in MINGW*|MSYS*) trust=/c/ProgramData/VIDA/allowed_signers;; esac
+roots=(blood design spec test-app .github .githooks vd vd.cmd AGENTS.md LICENSES .gitattributes .gitignore)
+scope=("${roots[@]}" ':(exclude)spec/verify/**')
+mode=$1
+if [[ $mode == deliver || $mode == release ]]; then
+  [[ ${2:-} =~ ^100\.[0-9]+\.[0-9]+\.[0-9]+$ ]] || die 'invalid recipient'
+  file=${4:-build/apps/android/VIDA-debug.apk}
+  [[ -s $file && $file == *.apk ]] || die "missing APK"
+  apk=$(digest < "$file")
+  if [[ $mode == release ]]; then echo "$apk $2"; exit 0; fi
+  # Owner decision: Do not reintroduce release.sig or a separate delivery signature.
+  [[ $apk == "$3" ]] || die 'APK changed'
+  target=$(tr -d '\r\n' < "${LOCALAPPDATA:?}/VIDA/poco.txt")
+  [[ $target == "$2" ]] || die 'recipient differs from local target'
+  unset GIT_INDEX_FILE
+  bash vd verify
+  [[ $(digest < "$file") == "$apk" ]] || die 'APK changed during verification'
+  exit 0
+fi
+signed=false
+case $mode in ci) signed=true;; esac
+if [[ $mode == ci ]]; then mode=range; fi
+base=HEAD
+case $mode in
+  index|candidate) tree=$(git write-tree);;
+  range) base=${2:?missing-base}; tree=${3:?missing-tip}
+    [[ $base =~ ^[a-f0-9]{40}$ && $tree =~ ^[a-f0-9]{40}$ ]] || die 'unknown range'
+    git merge-base --is-ancestor "$base" "$tree" || die 'unknown or divergent base';;
+  pages|plan|authorize|check)
+    export GIT_INDEX_FILE="$tmp/index"
+    git read-tree HEAD
+    git ls-files -z --cached --others --exclude-standard -- .ui-review "${roots[@]}" |
+      git -c core.safecrlf=false update-index --add --remove -z --stdin
+    tree=$(git write-tree);;
+  *) die 'unknown operation';;
+esac
+# The release registry selects pages. A feature stage never grants page approval.
+page_gate() {
+  local rev=$1 registry=blood/tools/native/src/features.blood id record status decision ref shot proof extra actual
+  git cat-file blob "$rev:$registry" > "$tmp/features" || die "missing release registry $rev"
+  awk '
+    /^fn registry\(\) -> Vec<Feature> \{$/ {inside=1; starts++; next}
+    inside && /^}$/ {inside=0; next}
+    !inside || /^ *(\[|\]) *$/ {next}
+    !/^ +Feature \{ name: "[^"]+", spec: "[^"]+", prefix: "[^"]+", stage: \.(Approved|Released|Development|Design|Planned), screens: \["[A-Z0-9]+-[0-9]+"(,"[A-Z0-9]+-[0-9]+")*\] \},?$/ {exit 1}
+    /stage: \.(Approved|Released),/ {
+      sub(/^.*screens: \[/,""); sub(/\].*$/,""); gsub(/"/,"")
+      n=split($0,a,","); for(i=1;i<=n;i++){if(seen[a[i]]++)exit 1; print a[i]; count++}
+    }
+    END {if(inside || starts!=1 || !count)exit 1}
+  ' "$tmp/features" > "$tmp/required" || die 'invalid or ambiguous release registry'
+  git cat-file blob "$rev:spec/baseline/screens.jsonl" > "$tmp/shots" || die 'no screen baseline'
+  local missing=() runtime
+  runtime=$(git ls-tree -r "$rev" -- blood/apps/mobile/android blood/packages/ui blood/tools/native/src | digest)
+  while read -r id; do
+    record="spec/ui-approvals/$id"
+    if ! git cat-file -e "$rev:$record/receipt" 2>/dev/null; then missing+=("$id"); continue; fi
+    git cat-file blob "$rev:$record/receipt" > "$tmp/receipt"
+    read -r status decision ref shot proof extra < "$tmp/receipt" || die "$id incomplete"
+    [[ $(wc -l < "$tmp/receipt") == 1 && $status == reviewed && $decision == owner-approved && $ref =~ ^[A-Za-z0-9:_-]{8,}$ && -z $extra ]] || die "$id missing owner decision"
+    grep -F "{\"key\":\"$id\"," "$tmp/shots" > "$tmp/frame" || die "$id absent from baseline"
+    [[ $(wc -l < "$tmp/frame") == 1 && $(digest < "$tmp/frame") == "$shot" ]] || die "$id stale baseline"
+    git cat-file blob "$rev:$record/android.png" > "$tmp/runtime.png" || die "$id missing device evidence"
+    ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$tmp/runtime.png" | grep -qx png || die "$id invalid screenshot"
+    git cat-file blob "$rev:$record/max-ui" > "$tmp/audit" || die "$id missing Max UI"
+    grep -q "^MaxUI-v1 $id " "$tmp/audit" || die "$id incorrect audit"
+    actual=$({ echo "$id $runtime"; cat "$tmp/runtime.png" "$tmp/audit"; } | digest)
+    [[ "$actual" == "$proof" ]] || die "$id stale runtime or evidence ($runtime)"
+  done < "$tmp/required"
+  (("${#missing[@]}" == 0)) || die "unreviewed pages ($rev): ${missing[*]}"
+}
+if [[ $mode == pages ]]; then page_gate "$tree"; echo 'All release pages reviewed'; exit 0; fi
+if [[ $mode == range ]]; then
+  git rev-list "$base..$tree" > "$tmp/outgoing"
+  if [[ ! -s $tmp/outgoing ]]; then echo "$tree" > "$tmp/outgoing"; fi
+  while read -r revision; do page_gate "$revision"; done < "$tmp/outgoing"
+fi
+base=$(git rev-parse --verify "$base^{commit}")
+if [[ $mode == check || $mode == authorize || $mode == plan ]] && [[ -f build/review/local-base ]]; then
+  read -r head local_tree < build/review/local-base
+  [[ $head == "$base" && $local_tree =~ ^[a-f0-9]{40}$ && $(git cat-file -t "$local_tree") == tree ]] || die 'stale local snapshot'
+  base=$local_tree
+fi
+git diff --no-renames --name-only -z "$base" "$tree" -- "${scope[@]}" > "$tmp/paths"
+if [[ ! -s $tmp/paths ]]; then
+  case $mode in
+    index|range) exit 0;;
+  esac
+fi
+read_blob() {
+  [[ $(git ls-tree "$tree" -- ".ui-review/$1" | cut -d' ' -f1) == 100644 ]] || die "missing regular .ui-review/$1"
+  git cat-file blob "$tree:.ui-review/$1"
+}
+verify() {
+  [[ -s $trust ]] || die "missing owner trust store $trust"
+  read_blob "$1.sig" > "$tmp/sig"
+  ssh-keygen -q -Y verify -f "$trust" -I vida-owner -n "vida-ui-$1" -s "$tmp/sig" < "$tmp/$1" || die "$1 signature refused"
+}
+approved=$(read_blob base)
+[[ $approved =~ ^[0-9a-f]{40}$ ]] || die 'invalid approved base'
+if [[ -n ${local_tree:-} ]]; then
+  [[ $approved == "$head" ]] || die 'wrong local approval base'
+elif ! git merge-base --is-ancestor "$approved" "$base"; then die 'stale or divergent approval'
+fi
+if [[ -z ${local_tree:-} && $approved != "$base" ]]; then
+  git diff --no-renames --name-only -z "$approved" "$tree" -- "${scope[@]}" >> "$tmp/paths"
+  base=$approved
+fi
+read_blob scope > "$tmp/scope"
+# One feature per line: ID, screen/state, comparison digest, explanation.
+: > "$tmp/plan"
+echo "vida-ui-v1 $base" >> "$tmp/plan"
+while read -r id state hash reason; do
+  [[ $id =~ ^[A-Za-z0-9_-]+$ && $state =~ ^[A-Za-z0-9_./:-]+$ && $hash =~ ^[a-f0-9]{64}$ && -n $reason ]] || die 'invalid scope'
+  [[ ! -e $tmp/seen-$id ]] || die 'duplicate feature'
+  touch "$tmp/seen-$id"
+  echo "${state%%/*}" >> "$tmp/screens"
+  read_blob "$id.source" > "$tmp/source"
+  read -r screen old new comparison maxhash extra < "$tmp/source"
+  [[ $screen == "${state%%/*}" && -z $extra && $comparison == "$hash" ]] || die "wrong template receipt $id"
+  if [[ ! -f $tmp/base.fig ]]; then
+    git cat-file blob "$base:design/screens/vida.fig" > "$tmp/base.fig"
+    read_blob proposed.fig > "$tmp/proposed.fig"
+    git cat-file blob "$tree:design/screens/vida.fig" > "$tmp/current.fig"
+  fi
+  [[ $(digest < "$tmp/base.fig") == "$old" && $(digest < "$tmp/proposed.fig") == "$new" ]] || die "stale template $id"
+  read_blob "$id.max-ui" > "$tmp/max"
+  [[ $(digest < "$tmp/max") == "$maxhash" ]] || die "missing Max UI proof $id"
+  grep -Fq "MaxUI-v1 $screen $new " "$tmp/max" || die "wrong Max UI frame $id"
+  layout_check "$screen" "$tmp/proposed.fig" "$tmp/layout"
+  echo "$screen $old $new $comparison $maxhash" >> "$tmp/plan"
+  read_blob "$id.png" > "$tmp/image"
+  read_blob "$id.before.png" > "$tmp/before.png"
+  read_blob "$id.after.png" > "$tmp/after.png"
+  render_frame "$tmp/base.fig" "$screen" "$tmp/from.png"
+  render_frame "$tmp/proposed.fig" "$screen" "$tmp/to.png"
+  [[ $(pixels "$tmp/from.png") == "$(pixels "$tmp/before.png")" && $(pixels "$tmp/to.png") == "$(pixels "$tmp/after.png")" ]] || die "PNG outside template $id"
+  [[ $(pixels "$tmp/from.png") != "$(pixels "$tmp/to.png")" ]] || die "unchanged template $id"
+  if [[ $mode != plan && $mode != authorize ]]; then
+    if ! cmp -s "$tmp/current.fig" "$tmp/proposed.fig"; then
+      render_frame "$tmp/current.fig" "$screen" "$tmp/current.png"
+      [[ $(pixels "$tmp/current.png") == "$(pixels "$tmp/to.png")" ]] || die "unapproved frame $screen"
+    fi
+  fi
+  pair "$tmp/before.png" "$tmp/after.png" "$tmp/pair.png"
+  expected=$(pixels "$tmp/pair.png")
+  actual=$(pixels "$tmp/image")
+  [[ $actual == "$expected" ]] || die 'comparison differs from sources'
+  [[ $(digest < "$tmp/image") == "$hash" && $(od -An -tx1 -N8 "$tmp/image" | tr -d ' \n') == 89504e470d0a1a0a ]] || die "invalid comparison $id"
+  echo "$id $state $hash $reason" >> "$tmp/plan"
+done < "$tmp/scope"
+[[ $(wc -l < "$tmp/plan") -gt 1 ]] || die 'no feature'
+read_blob paths > "$tmp/map"
+while read -r id path; do
+  [[ $id =~ ^[A-Za-z0-9_-]+$ && -f $tmp/seen-$id && -n $path ]] || die 'path without feature'
+  echo "$path" >> "$tmp/allowed"
+done < "$tmp/map"
+cat "$tmp/map" >> "$tmp/plan"
+while IFS= read -r -d '' file; do
+  [[ $file != *$'\n'* ]] && grep -Fxq -- "$file" "$tmp/allowed" || die "outside scope: $file"
+done < "$tmp/paths"
+if grep -Fxq 'design/prototypes/screens.json' "$tmp/allowed"; then
+  git diff --no-ext-diff --no-textconv --no-color -U0 "$base" "$tree" -- design/prototypes/screens.json > "$tmp/diff"
+  while IFS= read -r line; do
+    case "$line" in '+++'*|'---'*) continue;; +*|-*) ;; *) continue;; esac
+    [[ $line =~ ^[+-]\"([A-Z0-9-]+)\":\{ ]] || die 'unknown screen format'
+    grep -Fxq "${BASH_REMATCH[1]}" "$tmp/screens" || die "unapproved screen ${BASH_REMATCH[1]}"
+  done < "$tmp/diff"
+fi
+if [[ $mode == plan ]]; then cat "$tmp/plan"; exit 0; fi
+if $signed; then verify plan; fi
+if [[ $mode == authorize ]]; then
+  [[ $approved == "$(git rev-parse HEAD)" && ! -s $tmp/paths ]] || die 'start from the approved base'
+  unset GIT_INDEX_FILE
+  git diff --cached --quiet HEAD -- "${scope[@]}" || die 'unapproved staged changes'
+  exit 0
+fi
+if [[ $mode == check && -s $tmp/paths ]] && ! git diff --quiet HEAD "$tree" -- "${scope[@]}"; then exit 0; fi
+snapshot=$(git ls-tree -r "$tree" -- "${roots[@]}" | awk -F '\t' '$2 !~ /^spec\/verify\//' | digest)
+echo "$(digest < "$tmp/plan") $snapshot" > "$tmp/candidate"
+if [[ $mode == candidate ]]; then cat "$tmp/candidate"; exit 0; fi
+if $signed; then verify candidate; fi

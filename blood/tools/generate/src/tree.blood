@@ -51,14 +51,7 @@ fn appearance(n: std.json.DocNode, r: Rect, component: str, mut store: Assets) -
     }
     let kind = vida.ir.text(n,"type")
     if kind == "TEXT" {
-        out.push_str(prop(n,"characters","t"))
-        out.push_str(prop(n,"fontSize","fs"))
-        let style = vida.ir.text(n,"fontStyle")
-        let weight: u64 = if style == "Regular" { 400 } else if style == "Medium" { 500 } else if style == "SemiBold" { 600 } else if style == "Bold" { 700 } else { 0 }
-        if weight != 0 { out.push_str(",\"fw\":$weight") }
-        out.push_str(paint_prop(fill,"c"))
-        let align = vida.ir.text(n,"align")
-        if align != "LEFT" { out.push_str(paint_prop(std.text.lower(align),"ta")) }
+        text_style(n,fill,mut out)
         return out.finish()
     }
     if kind == "ELLIPSE" { out.push_str(",\"round\":true") }
@@ -68,16 +61,7 @@ fn appearance(n: std.json.DocNode, r: Rect, component: str, mut store: Assets) -
         let width = if n.get("weight") is .Some(w) { w.encode() } else { "null" }
         out.push_str(",\"bd\":[${quote(border)},$width]")
     }
-    if n.get("corners") is .Some(corners) {
-        let values = Vec.new<str>()
-        let present = false
-        for i in 0..4 {
-            if number(corners,i) != 0.0 { present = true }
-            let value = if corners.at(i) is .Some(v) { if v.is_null() { "0" } else { v.encode() } } else { "0" }
-            values.push(move value)
-        }
-        if present { out.push_str(",\"rad\":[${std.text.join(values,",")}]") }
-    }
+    corner_style(n,mut out)
     let layout = vida.ir.text(n,"layout")
     if !layout.is_empty() && layout != "NONE" {
         let axis = if layout == "HORIZONTAL" { "row" } else { "column" }
@@ -114,4 +98,28 @@ fn tree(n: std.json.DocNode, rects: Vec<Rect>, links: Links, mut pos: u64, mut s
     let result = out.finish()
     if capture { store.controls.insert(component.clone(),"{$result}") }
     move result
+}
+
+fn text_style(n: std.json.DocNode, fill: str, mut out: std.text.Builder) {
+    out.push_str(prop(n,"characters","t"))
+    out.push_str(prop(n,"fontSize","fs"))
+    let style = vida.ir.text(n,"fontStyle")
+    let weight: u64 = if style == "Regular" { 400 } else if style == "Medium" { 500 } else if style == "SemiBold" { 600 } else if style == "Bold" { 700 } else { 0 }
+    if weight != 0 { out.push_str(",\"fw\":$weight") }
+    out.push_str(paint_prop(fill,"c"))
+    let align = vida.ir.text(n,"align")
+    if align != "LEFT" { out.push_str(paint_prop(std.text.lower(align),"ta")) }
+}
+
+fn corner_style(n: std.json.DocNode, mut out: std.text.Builder) {
+    if n.get("corners") is .Some(corners) {
+        let values = Vec.new<str>()
+        let present = false
+        for i in 0..4 {
+            if number(corners,i) != 0.0 { present = true }
+            let value = if corners.at(i) is .Some(v) { if v.is_null() { "0" } else { v.encode() } } else { "0" }
+            values.push(move value)
+        }
+        if present { out.push_str(",\"rad\":[${std.text.join(values,",")}]") }
+    }
 }

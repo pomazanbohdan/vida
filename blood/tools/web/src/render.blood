@@ -6,15 +6,123 @@ fn number(n: std.json.DocNode, key: str, fallback: u64) -> u64 {
 }
 
 fn styles(n: std.json.DocNode) -> str {
-    let .Some(s) = n.get("style") else { return "" }
+    let s = n.get("style") ?? n
+    let css = layout_styles(n,s)
+    let pattern = vida.ir.text(n,"pattern")
+    if pattern == "heading" || (pattern != "field" && vida.ir.text(s,"ta") == "CENTER") {
+        css = "${css}text-align:center;"
+    }
+    if n.get("action").is_some() || pattern == "field" {
+        let size = vida.ir.TOUCH_SIZE
+        css = "${css}min-inline-size:${size}px;min-block-size:${size}px;overflow-wrap:anywhere;"
+    }
+    box_styles(s,mut css)
+    if vida.ir.text(s,"sh") == "FILL" { css = "${css}--fill-x:1;" }
+    if vida.ir.text(s,"sv") == "FILL" { css = "${css}--fill-y:1;" }
+    css
+}
+
+@derive(std.Json)
+struct Page { id: str, title: str, sheet: bool, groups: u32, role: u32, nodes: Vec<Element> }
+
+@derive(std.Json)
+struct Element {
+    key: str, params: str, toggle: bool, checked: bool, role: str, labelKey: str, notice: str, pattern: str, kit: str, label: str, target: str, back: bool, css: str, text: str, glyph: str, children: u64, row: bool,
+}
+
+fn opens_screen(k: str) -> bool { k == "navigate" || k == "sheet" }
+
+test "heading alignment does not change form field alignment" {
+    let heading = std.json.Doc.parse(r#"{"pattern":"heading"}"#)?
+    let field = std.json.Doc.parse(r#"{"pattern":"field","style":{"ta":"CENTER"}}"#)?
+    let subtitle = std.json.Doc.parse(r#"{"pattern":"copy","style":{"ta":"CENTER"}}"#)?
+    assert styles(heading.root()).contains("text-align:center")
+    assert styles(subtitle.root()).contains("text-align:center")
+    assert !styles(field.root()).contains("text-align:center")
+}
+
+test "touch floors cover unstyled controls without separating decorative copy" {
+    let group = std.json.Doc.parse(r#"{"children":[{"pattern":"field"},{"pattern":"action"}],"style":{"g":2}}"#)?
+    let action = std.json.Doc.parse(r#"{"action":{"type":"back"}}"#)?
+    let copy = std.json.Doc.parse(r#"{"pattern":"copy","style":{"g":2,"fs":11}}"#)?
+    assert styles(group.root()).contains("gap:8px")
+    assert styles(action.root()).contains("min-block-size:48px")
+    assert styles(copy.root()).contains("gap:2px;font-size:14px")
+}
+
+test "IR keeps palette, radii and vertical fill" {
+    let doc = std.json.Doc.parse(r#"{"style":{"bg":"var(--accent)","rad":[22,22,6,6],"sv":"FILL"}}"#)?
+    let css = styles(doc.root())
+    assert css.contains("background:var(--accent)") && css.contains("border-radius: 22px 22px 6px 6px")
+    assert css.contains("--fill-y:1") && !css.contains("--fill-x:1")
+}
+
+fn link_label(label: str, target: str) -> str {
+    if target.is_empty() { return label.clone() }
+    std.text.strip_prefix(label,"$target ") ?? label.clone()
+}
+
+// Preorder with child counts lets the host materialize only the visible screen.
+fn flatten(n: std.json.DocNode, messages: std.json.DocNode, mut nodes: Vec<Element>) {
+    let kit = vida.ir.text(n,"kit")
+    let target = ""
+    let toggle = false
+    let notice = ""
+    let back = false
+    if n.get("action") is .Some(a) {
+        let k = vida.ir.text(a,"type")
+        toggle = k == "toggle"
+        if k == "toast" { notice = vida.ir.text(a,"value") }
+        back = k == "back"
+        if opens_screen(k) { target = vida.ir.text(a,"to") }
+    }
+    let text = ""
+    if n.get("text") is .Some(t) { text = vida.ir.message(t,messages) ?? "" }
+    let glyph = if kit == "icon" { vida.ir.text(n,"icon") } else { "" }
+    let count: u64 = 0
+    if n.get("children") is .Some(children) { count = children.len() }
+    let key = if n.get("text") is .Some(t) { vida.ir.text(t,"key") } else { "" }
+    let params = ""
+    if n.get("text") is .Some(t) {
+        if t.get("args") is .Some(a) { params = a.encode() }
+    }
+    nodes.push(Element { key: move key, params: move params, notice: move notice,
+        labelKey: vida.ir.text(n,"labelKey"), toggle, role: vida.ir.text(n,"role"), checked: if n.get("checked") is .Some(c) { c.as_bool() ?? false } else { false },
+        pattern: vida.ir.text(n,"pattern"), kit: move kit, label: link_label(vida.ir.text(n,"label"),target), target: move target, back: back,
+        css: styles(n), text: move text, glyph: move glyph, children: count,
+        row: if n.get("style") is .Some(style) { vida.ir.text(style,"d") == "row" } else { false },
+    })
+    if n.get("children") is .Some(children) {
+        for i in 0..count {
+            if children.at(i) is .Some(child) { flatten(child,messages,mut nodes) }
+        }
+    }
+}
+
+test "preorder keeps labels as data and preserves navigation" {
+    let doc = std.json.Doc.parse("{\"kit\":\"box\",\"children\":[{\"kit\":\"button\",\"label\":\"<x>\",\"action\":{\"type\":\"sheet\",\"to\":\"ACT-01\"}},{\"kit\":\"button\",\"action\":{\"type\":\"back\"}}]}")?
+    let nodes = Vec.new<Element>()
+    flatten(doc.root(),doc.root(),mut nodes)
+    assert nodes.len() == 3 && nodes[0].children == 2
+    assert nodes[1].label == "<x>" && nodes[1].target == "ACT-01"
+    assert nodes[2].back
+}
+
+fn layout_styles(n: std.json.DocNode, s: std.json.DocNode) -> str {
     let dir = if vida.ir.text(s,"d") == "row" { "row" } else { "column" }
     let gap = number(s,"g",0)
-    let font = number(s,"fs",15)
+    if gap < vida.ir.TOUCH_GAP && vida.ir.action_group(n) { gap = vida.ir.TOUCH_GAP }
+    let font = number(s,"fs",vida.ir.LABEL_SIZE)
+    if font < vida.ir.DETAIL_SIZE { font = vida.ir.DETAIL_SIZE }
     let weight = number(s,"fw",400)
     let align = if vida.ir.text(s,"ai") == "CENTER" { "center" } else { "stretch" }
     let jc = vida.ir.text(s,"jc")
     let justify = if jc == "CENTER" { "center" } else if jc == "MAX" { "flex-end" } else if jc == "SPACE_BETWEEN" { "space-between" } else { "flex-start" }
     let css = "flex-direction:$dir;gap:${gap}px;font-size:${font}px;font-weight:$weight;align-items:$align;justify-content:$justify;"
+    css
+}
+
+fn box_styles(s: std.json.DocNode, mut css: str) {
     if s.get("p") is .Some(p) {
         css = "${css}padding:"
         for i in 0..4 {
@@ -36,65 +144,4 @@ fn styles(n: std.json.DocNode) -> str {
         }
         css = "${css};"
     }
-    if vida.ir.text(s,"sh") == "FILL" { css = "${css}--fill-x:1;" }
-    if vida.ir.text(s,"sv") == "FILL" { css = "${css}--fill-y:1;" }
-    css
-}
-
-@derive(std.Json)
-struct Page { id: str, title: str, sheet: bool, groups: u32, role: u32, nodes: Vec<Element> }
-
-@derive(std.Json)
-struct Element {
-    kit: str, label: str, target: str, back: bool, css: str, text: str, glyph: str, children: u64, row: bool,
-}
-
-fn opens_screen(k: str) -> bool { k == "navigate" || k == "sheet" }
-
-test "IR keeps palette, radii and vertical fill" {
-    let doc = std.json.Doc.parse(r#"{"style":{"bg":"var(--accent)","rad":[22,22,6,6],"sv":"FILL"}}"#)?
-    let css = styles(doc.root())
-    assert css.contains("background:var(--accent)") && css.contains("border-radius: 22px 22px 6px 6px")
-    assert css.contains("--fill-y:1") && !css.contains("--fill-x:1")
-}
-
-fn link_label(label: str, target: str) -> str {
-    if target.is_empty() { return label.clone() }
-    std.text.strip_prefix(label,"$target ") ?? label.clone()
-}
-
-// Preorder with child counts lets the host materialize only the visible screen.
-fn flatten(n: std.json.DocNode, messages: std.json.DocNode, mut nodes: Vec<Element>) {
-    let kit = vida.ir.text(n,"kit")
-    let target = ""
-    let back = false
-    if n.get("action") is .Some(a) {
-        let k = vida.ir.text(a,"type")
-        back = k == "back"
-        if opens_screen(k) { target = vida.ir.text(a,"to") }
-    }
-    let text = ""
-    if n.get("text") is .Some(t) { text = vida.ir.message(t,messages) ?? "" }
-    let glyph = if kit == "icon" { vida.ir.text(n,"icon") } else { "" }
-    let count: u64 = 0
-    if n.get("children") is .Some(children) { count = children.len() }
-    nodes.push(Element {
-        kit: move kit, label: link_label(vida.ir.text(n,"label"),target), target: move target, back: back,
-        css: styles(n), text: move text, glyph: move glyph, children: count,
-        row: if n.get("style") is .Some(style) { vida.ir.text(style,"d") == "row" } else { false },
-    })
-    if n.get("children") is .Some(children) {
-        for i in 0..count {
-            if children.at(i) is .Some(child) { flatten(child,messages,mut nodes) }
-        }
-    }
-}
-
-test "preorder keeps labels as data and preserves navigation" {
-    let doc = std.json.Doc.parse("{\"kit\":\"box\",\"children\":[{\"kit\":\"button\",\"label\":\"<x>\",\"action\":{\"type\":\"sheet\",\"to\":\"ACT-01\"}},{\"kit\":\"button\",\"action\":{\"type\":\"back\"}}]}")?
-    let nodes = Vec.new<Element>()
-    flatten(doc.root(),doc.root(),mut nodes)
-    assert nodes.len() == 3 && nodes[0].children == 2
-    assert nodes[1].label == "<x>" && nodes[1].target == "ACT-01"
-    assert nodes[2].back
 }

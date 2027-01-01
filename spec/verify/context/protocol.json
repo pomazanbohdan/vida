@@ -1,0 +1,12 @@
+{
+ "base":"62fe89dab32a65ddcbf72665a46a1faf5c9716e0",
+ "task":"Fix vd spec ids. A prototype containing a previously retired screen ID must fail before either output is written. Keep valid gaps and new IDs working. Make a minimal change to blood/tools/spec/src/ids.blood only. Tests are supplied externally.",
+ "conditions":{"A":"full tracked text, root + blood instructions and skill catalog injected","B":"project instructions and domain docs only, no skill markdown, research or materials","C":"minimal root only, no other markdown"},
+ "minimal":"# VIDA\n\nВигляд і переходи визначає design/screens/vida.fig, безпеку, права й дані — spec/features/. Суперечність фіксуй як дефект.\n",
+ "order":"BCACABABC",
+ "seeds":[101,202,303],
+ "worker":"qe-gl-262k, independent stateless chat, Git tree read-only, exact replacements, temperature 0.6",
+ "score":{"existing package tests":2,"reject retired first":2,"reject retired after new id":2,"allow adjacent and different prefix":2,"blind independent judge for scope and maintainability":2},
+ "cut":"Compare B-C then A-best smaller by median. Require >=2 gain for larger. Apply to discretionary agent context for this task. Do not destroy product contracts, third party licenses, human records or unrelated tools. No inference on individual unopened files.",
+ "failure":"Invalid patch or compilation scores zero. Transport failure retries same seed. No worker sees tests outside base, history, scores or other answers."
+}

@@ -26,6 +26,43 @@ priv fn apply(code: str, dry: bool, force: bool, base: str) -> u8 needs { std.sy
     if !result.is_null() { std.sys.Stdio.write_out("${result.encode()}\n")? }
     if over.len() > 0 { std.sys.Stdio.write_out("Не вміщується: ${std.text.join(strings(over),", ")}\n")? }
     if dry { std.sys.Stdio.write_out("dry: не записано\n")?; return 0 }
+    write_design(fig,mirror,base,sync,original,previous,next)?
+}
+
+fn edit(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio, std.sys.Clock } fails { std.sys.IoError, std.Malformed } {
+    let steps = Vec.new<str>()
+    let dry = false
+    let force = false
+    for arg in args {
+        if arg == "--dry" && !dry { dry = true; continue }
+        if arg == "--force" && !force { force = true; continue }
+        if arg.starts_with("-") { return 2 }
+        if arg.ends_with(".ts") { return err("OpenPencil приймає JavaScript. Передайте файл .js")? }
+        let body = std.sys.Fs.read_text(relative(arg))?
+        let name = std.path.file_name_in(std.path.host_flavor(),arg) ?? return 2
+        steps.push("try { __results.push(await (async()=>{\n$body\n})() ?? null) } catch (err) { throw new Error(${std.json.encode(name)} + ': ' + String(err)) }")
+    }
+    if steps.is_empty() { return 2 }
+    let lib = std.sys.Fs.read_text("../design/tools/lib.js")?
+    let code = "$lib\nconst __results=[]\n${std.text.join(steps,"\n")}\nreturn {result:__results.length===1?__results[0]:__results,over:finish()}"
+    apply_script(code,dry,force)?
+}
+
+priv fn apply_script(code: str, dry: bool, force: bool) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio, std.sys.Clock } fails { std.sys.IoError } {
+    let dir = "${std.sys.temp_dir()}/vida-tools"
+    std.sys.Fs.make_dir_all(dir)?
+    let base = "$dir/vida-${std.sys.Process.pid()}-${std.sys.Clock.now()}"
+    if std.sys.Fs.exists("$base.fig")? { return err("Тимчасовий файл уже існує")? }
+    let status = apply(code,dry,force,base) catch {
+        std.sys.IoError { .. } => err("Помилка обробки файлів макета. Перевірте $dir")?,
+        std.Malformed { .. } => err("Некоректне кодування OpenPencil")?,
+        std.json.Bad { .. } => err("Некоректний JSON OpenPencil")?,
+    }
+    if std.sys.Fs.exists("$base.fig")? { std.sys.Fs.remove("$base.fig")? }
+    status
+}
+
+fn write_design(fig: str, mirror: str, base: str, sync: bool, original: Vec<u8>, previous: Vec<u8>, next: Vec<u8>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
     if std.sys.Fs.read(fig)? != original || (sync && std.sys.Fs.read(mirror)? != previous) {
         return err("Макет змінився під час виконання. Запис скасовано.")?
     }
@@ -49,33 +86,4 @@ priv fn apply(code: str, dry: bool, force: bool, base: str) -> u8 needs { std.sy
     }
     std.sys.Stdio.write_out("Записано. Бекап $backup\n")?
     0
-}
-
-fn edit(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio, std.sys.Clock } fails { std.sys.IoError, std.Malformed } {
-    let steps = Vec.new<str>()
-    let dry = false
-    let force = false
-    for arg in args {
-        if arg == "--dry" && !dry { dry = true; continue }
-        if arg == "--force" && !force { force = true; continue }
-        if arg.starts_with("-") { return 2 }
-        if arg.ends_with(".ts") { return err("OpenPencil приймає JavaScript. Передайте файл .js")? }
-        let body = std.sys.Fs.read_text(relative(arg))?
-        let name = std.path.file_name_in(std.path.host_flavor(),arg) ?? return 2
-        steps.push("try { __results.push(await (async()=>{\n$body\n})() ?? null) } catch (err) { throw new Error(${std.json.encode(name)} + ': ' + String(err)) }")
-    }
-    if steps.is_empty() { return 2 }
-    let lib = std.sys.Fs.read_text("../design/tools/lib.js")?
-    let code = "$lib\nconst __results=[]\n${std.text.join(steps,"\n")}\nreturn {result:__results.length===1?__results[0]:__results,over:finish()}"
-    let dir = "${std.sys.temp_dir()}/vida-tools"
-    std.sys.Fs.make_dir_all(dir)?
-    let base = "$dir/vida-${std.sys.Process.pid()}-${std.sys.Clock.now()}"
-    if std.sys.Fs.exists("$base.fig")? { return err("Тимчасовий файл уже існує")? }
-    let status = apply(code,dry,force,base) catch {
-        std.sys.IoError { .. } => err("Помилка обробки файлів макета. Перевірте $dir")?,
-        std.Malformed { .. } => err("Некоректне кодування OpenPencil")?,
-        std.json.Bad { .. } => err("Некоректний JSON OpenPencil")?,
-    }
-    if std.sys.Fs.exists("$base.fig")? { std.sys.Fs.remove("$base.fig")? }
-    status
 }

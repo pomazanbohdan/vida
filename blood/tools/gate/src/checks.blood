@@ -7,13 +7,71 @@ fn tool(tree: Tree, name: str, args: Vec<str>) -> std.sys.Command {
     cmd
 }
 
-fn checks(tree: Tree, base: str, push: bool) needs { std.sys.Process, std.sys.Env } fails { std.sys.IoError, Rejected, regex.Refused, std.Malformed } {
+fn checks(tree: Tree, base: str, push: bool) needs { std.sys.Process, std.sys.Fs } fails { std.sys.IoError, Rejected, regex.Refused, std.Malformed, std.json.Bad } {
     test_rules(tree,base)?
+    let _ = shared_gate(tree,false)?
     for op in ["check","lint","test"] {
         let cmd = command(tree,"blood",[op.clone(),"--frozen"])
         cmd.cwd = join(tree.root,"blood")
         let label = if op == "check" { "C1 типи" } else if op == "lint" { "C2 lint" } else { "C4 Blood" }
-        let _ = run(label,cmd)?
+        if op == "test" { cmd.args.push("--json") }
+        let report = run(label,cmd)?
+        if op == "test" { require_tests(report)? }
     }
+    let _ = quality(tree,base,if !push && tree.env is .Some(_) { .Focused } else { .Full })?
     if push { let _ = run("P1 verify",tool(tree,"verify",["verify"]))? }
+}
+
+fn counter(root: std.json.DocNode, key: str) -> u64 fails { Rejected } {
+    if root.get(key) is .Some(node) && node.as_u64() is .Some(value) { return value }
+    fail Rejected { message: "C4 Blood missing $key" }
+}
+
+fn require_tests(report: str) fails { Rejected, std.json.Bad } {
+    let doc = std.json.Doc.parse(report)?
+    let root = doc.root()
+    let picked = counter(root,"picked")?
+    let ran = counter(root,"executed")?
+    let cached = counter(root,"cached")?
+    if picked == 0 || picked != counter(root,"passed")? || ran+cached != picked {
+        fail Rejected { message: "C4 Blood incomplete selection: picked=$picked executed=$ran cached=$cached" }
+    }
+    for key in ["failed","refused","skipped"] {
+        if counter(root,key)? != 0 { fail Rejected { message: "C4 Blood $key" } }
+    }
+}
+
+test "G8 rejects an empty selection and accepts verified cache hits" {
+    for n in [0u64,1] {
+        let report = "{\"picked\":$n,\"passed\":$n,\"executed\":0,\"cached\":$n,\"failed\":0,\"refused\":0,\"skipped\":0}"
+        let accepted = try { require_tests(report)?; true } catch {
+            Rejected { .. } => false,
+            e => fail e,
+        }
+        assert accepted == (n == 1)
+    }
+}
+
+test "G8 rejects skipped refused failed and inconsistent reports" {
+    let good = "{\"picked\":1,\"passed\":1,\"executed\":1,\"cached\":0,\"failed\":0,\"refused\":0,\"skipped\":0}"
+    require_tests(good)?
+    for field in ["failed","refused","skipped","cached","executed"] {
+        let report = std.text.replace(good,"\"$field\":0","\"$field\":1")
+        if field == "executed" { report = std.text.replace(good,"\"executed\":1","\"executed\":0") }
+        let blocked = try { require_tests(report)?; false } catch {
+            Rejected { .. } => true,
+            e => fail e,
+        }
+        assert blocked
+    }
+}
+
+test "G8 rejects missing fields and truncated JSON" {
+    for report in ["{}","{\"picked\":1","{\"picked\":1}"] {
+        let blocked = try { require_tests(report)?; false } catch {
+            Rejected { .. } => true,
+            std.json.Bad { .. } => true,
+        }
+        assert blocked
+    }
 }

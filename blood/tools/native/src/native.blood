@@ -36,7 +36,7 @@ fn stage_app(dir: str, src: str, code: str, files: [str]) needs { std.sys.Fs } f
     put_file("$dir/kit/generated.blood",code)?
 }
 
-fn desktop(code: str) -> bool needs { std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+fn desktop(code: str) -> bool needs { std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
     let dir = "../build/native/windows"
     stage_app(dir,"apps/desktop/windows",code,["package.blood","main.blood","main_tests.blood"])?
     if !stage_dep(dir,"mysbryce/oxy","99cca4ea03a394a5c1cd25d42b9535db0156aeac",["pkg/oxy","LICENSE-MIT"])? { return false }
@@ -47,29 +47,46 @@ fn desktop(code: str) -> bool needs { std.sys.Fs, std.sys.Process, std.sys.Stdio
     put_file("$dir/workspace.blood",r#"Workspace { members: ["app","kit","pkg/oxy","pkg/oxy/style","pkg/oxy/native"] }"#)?
     std.sys.Fs.make_dir_all("../build/apps/windows")?
     std.sys.Fs.copy_file("$dir/LICENSE-MIT","../build/apps/windows/LICENSE-Oxy")?
-    exec_at(dir,"blood",["pkg","lock"])? && exec_at(dir,"blood",["test","vida.ui","vida.desktop","--engine","native","-k","welcome"])? &&
+    exec_at(dir,"blood",["pkg","lock"])? && native_quality(dir,false)? && exec_at(dir,"blood",["test","vida.ui","vida.desktop","--engine","native","-k","welcome"])? &&
         exec_at(dir,"blood",["build","vida.desktop.main","--target","windows-x64","-o","../../apps/windows/VIDA.exe"])?
 }
 
 pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
+    if args.len() == 1 && args[0] == "deliver" { return deliver("android",.Retry)? }
     let first = args.get(0) ?? "all"
     let target = if first.starts_with("-") { "all" } else { first.clone() }
     if args.contains("--help") || args.contains("-h") {
-        std.sys.Stdio.write_out("vd native [windows|android|all]\nONB-01 з UI IR → build/apps/windows/VIDA.exe та build/apps/android/VIDA-debug.apk. Типово обидва. Перший запуск завантажує фіксовані ревізії з GitHub.\n")?
+        std.sys.Stdio.write_out("vd routes [FROM [TO]] · маршрути збірки\nvd native [windows|android|all]\nONB-01 з UI IR → build/apps/windows/VIDA.exe та build/apps/android/VIDA-debug.apk. Типово обидва. Перший запуск завантажує фіксовані ревізії з GitHub.\n")?
+        std.sys.Stdio.write_out(DELIVERY_HELP)?
         std.sys.Stdio.write_out(vida.tools.exporter.MODE_HELP)?
         return 0
     }
-    if target != "windows" && target != "android" && target != "all" { return 2 }
+    if !valid_target(target) { return 2 }
     let start = if args.is_empty() || first.starts_with("-") { 0u64 } else { 1u64 }
-    if vida.tools.exporter.generate_with(true,args.slice(start,args.len()))? != 0 { return 1 }
-    let doc = std.json.Doc.parse(std.sys.Fs.read_text("../build/ui/vida-v1.json")?)?
+    let data = ""
+    let options = Vec.new<str>()
+    for arg in args.slice(start,args.len()) { if arg != "--no-delivery" { options.push(arg.clone()) } }
+    if vida.tools.exporter.convert(true,options,mut data)? != 0 { return 1 }
+    let result = build_ir(data,target,args.contains("on"))?
+    if result != 0 { return result }
+    deliver(target,if args.contains("--no-delivery") { .Skip } else { .Auto })?
+}
+
+pub fn build_ir(data: str, target: str, backend: bool) -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error } {
+    if !vida.design.check_icons()? { return 1 }
+    if !valid_target(target) { return 2 }
+    if !exec_at("..","git",["-c","alias.vida-review=!bash .githooks/ui-review","vida-review","check"])? { return 1 }
+    let doc = std.json.Doc.parse(data)?
     let palette = std.json.Doc.parse(std.sys.Fs.read_text("../design/system/palettes.json")?)?
     let welcome = welcome_source(doc.root())
     let colors = palette_source(palette.root())
     if welcome.is_empty() || colors.is_empty() { std.sys.Stdio.write_out("ONB-01: unsupported IR, palette, routes or messages\n")?; return 1 }
-    let backend = args.contains("on")
-    let code = "$welcome${colors}pub const BACKEND_REQUIRED: bool = $backend\n"
+    let pages = pages_source(doc.root(),vida.tools.exporter.translations()?)?
+    if pages.is_empty() { return 1 }
+    let code = "$welcome${colors}${pages}pub const BACKEND_REQUIRED: bool = $backend\n"
     if target != "android" && !desktop(code)? { return 1 }
     if target != "windows" && !android(code)? { return 1 }
     0
 }
+
+fn valid_target(target: str) -> bool { target == "windows" || target == "android" || target == "all" }

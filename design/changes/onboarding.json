@@ -1,0 +1,12 @@
+[
+ {"op":"move","id":"ONB-02","page":"04","title":"Ім’я та фото"},
+ {"op":"move","id":"ONB-03","page":"02","title":"Захист відновлення · помилка збереження"},
+ {"op":"move","id":"ONB-04","page":"07","title":"Компоненти особистого простору"},
+ {"op":"merge","id":"ONB-05","page":"07","into":"ONB-04","title":"Відновлення відкладено"},
+ {"op":"move","id":"ONB-06","page":"20","title":"Імпорт контактів"},
+ {"op":"move","id":"ONB-07","page":"22","title":"Робота у фоні Android"},
+ {"op":"merge","id":"ONB-08","page":"22","into":"ONB-07","title":"Підвищена доступність"},
+ {"op":"retire","id":"ONB-09","page":"22","title":"Системний запит Android"},
+ {"op":"merge","id":"ONB-10","page":"22","into":"ONB-07","title":"Дозвіл не надано"},
+ {"op":"move","id":"ONB-11","page":"02","title":"Несумісна версія файлу"}
+]

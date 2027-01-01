@@ -1,0 +1,640 @@
+package dev.vida.preview;
+
+import android.app.*;
+import android.content.*;
+import android.content.ClipboardManager;
+import android.graphics.*;
+import android.net.Uri;
+import android.text.*;
+import android.view.*;
+import android.widget.*;
+import java.io.*;
+import java.nio.*;
+import java.nio.charset.StandardCharsets;
+import java.text.Normalizer;
+import java.util.Arrays;
+
+final class IdentityForms {
+    private final IdentityActivity a;
+    private boolean uk;
+    private Bitmap photo;
+    private LocalAccount draft;
+    private ImageView thumbnail;
+    private void syncPhoto() {
+        thumbnail.setImageBitmap(photo);
+        thumbnail.setVisibility(photo==null ? View.GONE : View.VISIBLE);
+    }
+    private void settings(LocalAccount account) {
+        if (a.isDestroyed() || a.isFinishing()) return;
+        draft=account;
+        photo=draft.image;
+        LinearLayout box=panel();
+        thumbnail=new ImageView(a);
+        thumbnail.setContentDescription(t("Фото профілю","Profile photo"));
+        box.addView(thumbnail,-1,dp(104)); syncPhoto();
+        String[] options={t("Ніхто","Nobody"),t("Контакти","Contacts"),t("Усі з посиланням","Anyone with link")};
+        IdentityActivity.Page screen=page(t("Мій профіль","My profile")).body(box);
+        EditText alias=field(box,t("Псевдонім","Nickname"));
+        alias.setText(draft.alias);
+        alias.setFilters(new InputFilter[]{new InputFilter.LengthFilter(128)});
+        screen.choices(new String[]{t("Інший псевдонім","Generate nickname"),t("Обрати фото","Choose photo"),t("Прибрати фото","Remove photo")},(v,i)->{
+            if (i==0) alias.setText(LocalAccount.suggest());
+            if (i==1) pick(1);
+            if (i==2) { photo=null; syncPhoto(); }
+        });
+        screen.note(t("Видимість · локальні налаштування. Дані не публікуються.","Visibility · local preferences. Nothing is published."));
+        Spinner[] audience=new Spinner[2];
+        for (int i=0;i<2;i++) {
+            String label=i==0?t("Ім’я","Name"):t("Фото","Photo");
+            screen.note(label);
+            Spinner select=new Spinner(a); select.setMinimumHeight(dp(48)); select.setContentDescription(label);
+            select.setAdapter(new ArrayAdapter<String>(a,android.R.layout.simple_spinner_dropdown_item,options));
+            select.setSelection(i==0?draft.nameAudience:draft.photoAudience);
+            audience[i]=select;
+            screen.body(select);
+        }
+        screen.choices(new String[]{t("Як мене бачать","How people see me"),t("Зберегти копію імені й фото","Back up name and photo")},(v,i)->{
+            String name=alias.getText().toString().trim();
+            if (name.isEmpty()) name=draft.alias;
+            if (i==1) { protect(name); return; }
+            previewAudience(name,options,audience);
+        });
+        screen.submit(t("Зберегти","Save"),(v,i)->{
+            String name=alias.getText().toString().trim();
+            int names=audience[0].getSelectedItemPosition(), photos=audience[1].getSelectedItemPosition();
+            Runnable save=()->{
+                if (a.isFinishing() || a.isDestroyed())return;
+                if (!name.isEmpty()) draft.alias=name;
+                draft.image=photo; draft.nameAudience=names; draft.photoAudience=photos;
+                try { LocalAccount.save(a,draft); enterHome(); }
+                catch(Exception e) { error(t("Не вдалося зберегти","Save failed")); }
+            };
+            if (names>account.nameAudience || photos>account.photoAudience)
+                page(t("Змінити видимість?","Change visibility?")).note(t("Це налаштування для майбутнього поширення. Зараз нічого не надсилається.","This preference applies to future sharing. Nothing is sent now."))
+                    .submit(t("Підтвердити","Confirm"),(x,y)->save.run()).navigate();
+            else save.run();
+        }).navigate();
+    }
+    private IdentityActivity.Page linkPage;
+    private long readGeneration;
+    private boolean currentRead(IdentityActivity.Page page,InlineQr scanner,long generation) {
+        return generation==readGeneration && page!=null && page==linkPage && page.active()
+            && scanner!=null && scanner==a.scanner && !a.isDestroyed();
+    }
+    private void link() {
+        IdentityActivity.Page screen=page(t("Під’єднати пристрій","Link device"));
+        TextView hint=new TextView(a);
+        hint.setGravity(Gravity.CENTER);
+        hint.setTextColor(a.ink);
+        hint.setTextSize(16); hint.setPadding(dp(4),dp(12),dp(4),dp(12));
+        hint.setText(t("На довіреному пристрої відкрийте Профіль → Під’єднати пристрій.","On your trusted device, open Profile → Link device."));
+        linkPage=screen;
+        InlineQr scanner=new InlineQr(a,hint,uk,text->{
+            if (screen.active() && screen==linkPage) invitation(text);
+        });
+        a.scanner=scanner;
+        screen.cleanup=()->{
+            scanner.close();
+            if (linkPage==screen) { readGeneration++; linkPage=null; }
+            if (a.scanner==scanner) a.scanner=null;
+        };
+        screen.body(hint).body(scanner.frame)
+            .choices(new String[]{t("Відкрити файл запрошення","Open invitation file"),t("Вставити текст запрошення","Paste invitation text")},(v,i)->{
+                  readGeneration++;
+                scanner.reading(true);
+                if (i==0) { pick(5); return; }
+                ClipboardManager clipboard=a.getSystemService(ClipboardManager.class);
+                ClipData clip=null;
+                try { if (clipboard!=null) clip=clipboard.getPrimaryClip(); }
+                catch (SecurityException ignored) { /* Manual input remains available. */ }
+                CharSequence raw=clip==null || clip.getItemCount()==0?null:clip.getItemAt(0).getText();
+                invitation(raw==null || raw.length()>65536?"":raw.toString());
+            }).note(t("Використовуйте лише власні запрошення. Перевірка довіри ще недоступна.","Only use your own invitations. Trust verification is not available yet.")).navigate();
+    }
+    boolean picking;
+    static final class Export {
+        final byte[] bytes;
+        final String name;
+        final LocalAccount account;
+        Export(byte[] data,String title,LocalAccount value) { bytes=data; name=title; account=value; }
+    }
+    Export retain() { return new Export(pending,pendingName,draft); }
+    void resumePicker(int lang,Export saved) {
+        uk = lang == 1;
+        picking = true;
+        if (saved != null) { pending=saved.bytes; pendingName=saved.name; draft=saved.account; }
+    }
+    private byte[] pending;
+    private String pendingName;
+    IdentityForms(IdentityActivity owner) { a = owner; }
+    private String t(String u, String e) { return uk ? u : e; }
+    private int dp(int v) { return Math.round(v * a.getResources().getDisplayMetrics().density); }
+    private void error(String msg) { Toast.makeText(a,msg,Toast.LENGTH_LONG).show(); if (a.empty()) a.finish(); }
+    private IdentityActivity.Page page(String title) { return a.new Page(title); }
+    private LinearLayout panel() {
+        LinearLayout box = new LinearLayout(a);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(4),dp(12),dp(4),dp(8));
+        return box;
+    }
+    private EditText field(LinearLayout box,String label) {
+        TextView title = new TextView(a);
+        title.setText(label); title.setTextSize(15);
+        box.addView(title);
+        EditText edit = new EditText(a);
+        edit.setId(View.generateViewId()); title.setLabelFor(edit.getId());
+        edit.setMinHeight(dp(52)); edit.setSingleLine(); edit.setSaveEnabled(false);
+        box.addView(edit);
+        return edit;
+    }
+    private void loadProfile(int op) {
+        new Thread(()->{
+            try { LocalAccount account=op==8 ? LocalAccount.draftAccount() : LocalAccount.open(a); if (account==null) throw new IOException(); a.runOnUiThread(()->{
+                if (a.isFinishing() || a.isDestroyed()) return;
+                if (op==7) settings(account);
+                else { draft=account; photo=account.image; protect(account.alias); }
+            }); }
+            catch(Exception e) { a.runOnUiThread(()->error(t("Не вдалося відкрити профіль","Cannot open profile"))); }
+        }).start();
+    }
+    void open(int op,int lang,String name) {
+        uk = lang == 1;
+        if (op == 10) {
+            page(t("Пристрої","Devices"))
+                .note(t("Поточний пристрій","Current device"))
+                .note(android.os.Build.MANUFACTURER+" "+android.os.Build.MODEL)
+                .note(t("Під’єднані пристрої","Linked devices"))
+                .note(t("Список недоступний без синхронізації","List unavailable without sync"))
+                .submit(t("Під’єднати цей пристрій","Link this device"),(p,i)->link()).navigate();
+            return;
+        }
+        if (op == 7 || op == 8) {
+            loadProfile(op); return;
+        }
+        if (op == 4 || op == 5) { link(); if(op==5)pick(5); return; }
+        if (op == 2) { protect(name); return; }
+        if (op == 6) { invitation(""); return; }
+
+        if (op == 3) {
+            IdentityActivity.Page restore=page(t("Відновити з файлу","Restore from file")).emblem(false)
+                .note(t("Оберіть збережений файл .vida.\nПароль введете на наступному екрані.","Select your saved .vida file.\nEnter the password on the next screen."))
+                .submit(t("Обрати файл відновлення","Choose recovery file"),(d,i)->pick(3));
+            restore.navigate();
+            return;
+        }
+        pick(op);
+    }
+    private void pick(int op) {
+        Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+            .setType(VidaActivity.pickMime(op));
+        try { a.startActivityForResult(i,op); picking = true; }
+        catch (ActivityNotFoundException | SecurityException ex) {
+            if (op==5 && a.scanner!=null) a.scanner.reading(false);
+            error(t("Немає сумісного застосунку. Виберіть файл або введіть текст.","No compatible app. Choose a file or enter text."));
+        }
+    }
+    private ByteBuffer denylist;
+    private int policy(String normalized, int n, boolean same) {
+        try {
+            java.security.MessageDigest sha = java.security.MessageDigest.getInstance("SHA-256");
+            if (denylist == null && n >= 15) {
+                try (DataInputStream in = new DataInputStream(a.getAssets().open("common.sha256bin"))) {
+                    byte[] bytes = new byte[49233 * 32];
+                    in.readFully(bytes);
+                    if (in.read() != -1 || !new java.math.BigInteger(1,sha.digest(bytes)).toString(16)
+                        .equals("e8e191f90d69ec347742e9286964e125eff4fd8c30eba89a5cb81eed3a744aa3")) return 4;
+                    denylist = ByteBuffer.allocateDirect(bytes.length).put(bytes);
+                }
+            }
+            byte[] raw = normalized.getBytes(StandardCharsets.UTF_8);
+            try { return VidaActivity.recoveryPolicy(n,same,denylist,sha.digest(raw)); }
+            finally { Arrays.fill(raw,(byte)0); }
+        } catch (IOException | java.security.NoSuchAlgorithmException e) { return 4; }
+    }
+    private void exportCopy(String name, byte[] sealed) {
+        if (a.isDestroyed() || a.isFinishing()) return;
+        pending = sealed;
+        pendingName = name;
+        try { a.startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT)
+            .addCategory(Intent.CATEGORY_OPENABLE).setType("application/octet-stream")
+            .putExtra(Intent.EXTRA_TITLE,fileName(name)),7); picking = true; }
+        catch (ActivityNotFoundException | SecurityException ex) {
+            pending = null; pendingName = null;
+            localOnly();
+        }
+    }
+    private void protect(String name) {
+        if (name.isEmpty()) { error(t("Введіть ім’я","Enter a name")); return; }
+        LinearLayout box = panel();
+        PasswordField secret=new PasswordField(a,t("Пароль відновлення","Recovery password"),uk,true,true);
+        PasswordField confirmation=new PasswordField(a,t("Повторіть пароль","Confirm password"),uk,true,false);
+        EditText first=secret.input, repeat=confirmation.input;
+        first.setNextFocusForwardId(repeat.getId());
+        box.addView(secret,-1,-2);
+        LinearLayout meter=new LinearLayout(a);
+        meter.setOrientation(LinearLayout.HORIZONTAL);
+        meter.setPadding(0,dp(8),0,0);
+        for(int i=0;i<4;i++) {
+            View segment=new View(a);
+            LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(6),1);
+            if(i>0)lp.setMarginStart(dp(4));
+            meter.addView(segment,lp);
+        }
+        box.addView(meter,-1,-2);
+        TextView count=new TextView(a);
+        count.setGravity(Gravity.END);
+        count.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE); count.setTextSize(14); count.setTextColor(a.ink);
+        count.setPadding(0,dp(6),0,0); box.addView(count);
+        box.addView(confirmation,-1,-2);
+        CheckBox show=new CheckBox(a);
+        show.setText(t("Показати пароль","Show password")); show.setTextColor(a.ink);
+        show.setMinHeight(dp(48)); show.setTextSize(16);
+        secret.bind(show); confirmation.bind(show);
+        show.setOnCheckedChangeListener((v,shown)->{secret.visible(shown);confirmation.visible(shown);});
+        box.addView(show);
+        IdentityActivity.Page d=page(t("Зберегти профіль","Save profile")).emblem(true).body(box)
+            .submit(t("Зберегти профіль","Save profile"),null);
+        if (a.empty() && draft!=null && a.getIntent().getIntExtra("op",0)==8) d.secondary(t("Не зараз","Not now"),(p,i)->{
+            if (!first.isEnabled() || a.isFinishing() || !d.active()) return;
+            try { LocalAccount.create(a,draft); enterHome(); }
+            catch(Exception ex) { error(t("Не вдалося зберегти","Save failed")); }
+        });
+        repeat.setOnEditorActionListener((v,action,event)->{
+            return confirmPassword(action,d,first,repeat,confirmation);
+        });
+        d.navigate();
+        TextWatcher watch = new TextWatcher() {
+            public void beforeTextChanged(CharSequence x,int i,int n,int b) {}
+            public void onTextChanged(CharSequence x,int i,int n,int b) {}
+            public void afterTextChanged(Editable x) {
+                String p = Normalizer.normalize(first.getText(),Normalizer.Form.NFC);
+                int n = p.codePointCount(0,p.length());
+                String confirmed=Normalizer.normalize(repeat.getText(),Normalizer.Form.NFC);
+                boolean same=p.equals(confirmed);
+                boolean mismatch=!same && !confirmed.isEmpty() && !p.startsWith(confirmed);
+                confirmation.message(mismatch?t("Паролі не збігаються","Passwords do not match"):
+                    same && n>=15?t("Паролі збігаються","Passwords match"):"",mismatch);
+                int decision=policy(p,n,same);
+                secret.message(decision==2?t("Цей пароль поширений. Виберіть інший.","Common password. Choose another."):
+                    decision==4?t("Список паролів недоступний","Password list unavailable"):"",decision==2 || decision==4);
+                passwordStrength(meter,count,p,n,decision);
+                d.primary.setEnabled(decision == 0);
+                d.primary.setAlpha(decision == 0 ? 1f : 0.45f);
+            }
+        };
+        first.addTextChangedListener(watch); repeat.addTextChangedListener(watch); watch.afterTextChanged(null);
+        d.primary.setOnClickListener(v -> {
+            if (!first.isEnabled() || !d.active() || picking || pending!=null) return;
+            d.primary.setEnabled(false);
+            byte[] pass = Normalizer.normalize(first.getText(),Normalizer.Form.NFC).getBytes(StandardCharsets.UTF_8);
+            Bitmap selected = photo;
+            secret.busy(true); confirmation.busy(true);
+            d.clear();
+            d.primary.setText(t("Зберігаємо…","Saving…"));
+            new Thread(() -> {
+                try {
+                    ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+                    try (DataOutputStream out = new DataOutputStream(buffer)) {
+                        if (draft!=null) { out.writeUTF(""); out.writeUTF(draft.id.toString()); }
+                        out.writeUTF(name);
+                        if (selected != null && !selected.compress(Bitmap.CompressFormat.PNG,100,out)) throw new IOException();
+                    }
+                    byte[] sealed = ProfileArchive.process(buffer.toByteArray(),pass,true);
+                    a.runOnUiThread(()->{
+                        if (!d.active() || a.isDestroyed()) return;
+                        try { saveOrConfirm(name,sealed); }
+                        catch(IOException failure) { error(t("Не вдалося зберегти","Save failed")); }
+                    });
+                } catch (Exception ex) { a.runOnUiThread(()->error(t("Не вдалося створити копію","Could not create backup"))); }
+                finally {
+                    Arrays.fill(pass,(byte)0);
+                    a.runOnUiThread(()->{
+                        if (a.isDestroyed() || a.isFinishing()) return;
+                        secret.busy(false); confirmation.busy(false);
+                        d.primary.setText(t("Зберегти профіль","Save profile"));
+                    });
+                }
+            }).start();
+        });
+        d.cleanup = () -> { first.getText().clear(); repeat.getText().clear(); };
+    }
+    private void store(byte[] sealed) throws IOException {
+        synchronized (LocalAccount.class) {
+            writeArchive(sealed);
+
+        }
+    }
+    private void writeArchive(byte[] sealed) throws IOException {
+        android.util.AtomicFile file = new android.util.AtomicFile(LocalAccount.archive(a,draft.id));
+        FileOutputStream stream = file.startWrite();
+        try { stream.write(sealed); file.finishWrite(stream); }
+        catch (IOException ex) { file.failWrite(stream); throw ex; }
+    }
+    private void unlock(byte[] sealed) {
+        if (a.isDestroyed() || a.isFinishing()) return;
+        LinearLayout box = panel();
+        PasswordField secret=new PasswordField(a,t("Пароль відновлення","Recovery password"),uk,false,false);
+        box.addView(secret,-1,-2);
+        EditText password=secret.input;
+        IdentityActivity.Page d = page(t("Відновити профіль","Restore profile")).body(box)
+            .submit(t("Відкрити","Open"),null);
+
+        d.cleanup=()->password.getText().clear();
+        password.setOnEditorActionListener((field,action,key)->{
+            if (action!=android.view.inputmethod.EditorInfo.IME_ACTION_DONE) return false;
+            if (d.primary.isEnabled()) d.primary.performClick();
+            return true;
+        });
+        d.navigate();
+        d.primary.setOnClickListener(v -> {
+            if (password.length()==0) { secret.message(t("Введіть пароль","Enter password"),true); return; }
+            byte[] pass = Normalizer.normalize(password.getText(),Normalizer.Form.NFC).getBytes(StandardCharsets.UTF_8);
+            secret.busy(true);
+            password.getText().clear(); v.setEnabled(false);
+            d.primary.setText(t("Перевіряємо…","Checking…"));
+            new Thread(()->{
+                try {
+                    byte[] decoded = ProfileArchive.process(sealed,pass,false);
+                    DataInputStream in = new DataInputStream(new ByteArrayInputStream(decoded));
+                    String firstValue=in.readUTF();
+                    boolean versioned=firstValue.isEmpty();
+                    java.util.UUID importedId=versioned?java.util.UUID.fromString(in.readUTF()):java.util.UUID.nameUUIDFromBytes(sealed);
+                    String name=versioned?in.readUTF():firstValue;
+                    boolean duplicate=LocalAccount.contains(a,importedId);
+                    if (name.trim().isEmpty()) throw new IOException();
+                    Bitmap avatar=readAvatar(decoded,in);
+                    a.runOnUiThread(()->{
+                        if (!d.active() || a.isDestroyed()) return;
+                        d.clear();
+                        secret.busy(false); v.setEnabled(true);
+                        d.primary.setText(t("Відкрити","Open"));
+                        page(duplicate?t("Профіль уже є","Profile already added"):t("Додати локальний профіль?","Add local profile?")).note(name)
+                            .submit(duplicate?t("Перейти до профілю","Switch profile"):t("Додати","Add"),(x,b)->{
+                                try {
+                                    if(a.isFinishing() || a.isDestroyed())return;
+                                    if(duplicate) LocalAccount.select(a,importedId);
+                                    else {
+                                        LocalAccount local=new LocalAccount(importedId,name);
+                                        local.image=avatar;
+                                        LocalAccount.add(a,local,sealed);
+                                    }
+                                    photo=avatar; enterHome();
+                                }
+                                catch(Exception ex) { error(t("Не вдалося зберегти","Save failed")); }
+                            }).navigate();
+                    });
+                } catch(Exception ex) {
+                    a.runOnUiThread(()->{ if (d.active()) { secret.busy(false); v.setEnabled(true); d.primary.setText(t("Відкрити","Open")); secret.message(t("Неправильний пароль або пошкоджений файл","Wrong password or damaged file"),true); } });
+                }
+            }).start();
+        });
+    }
+    private void profile(String name, Bitmap image, byte[] sealed) {
+        if (a.isDestroyed() || a.isFinishing()) return;
+        LinearLayout box = panel();
+        if (image != null) {
+            ImageView view = new ImageView(a);
+            view.setImageBitmap(image); view.setAdjustViewBounds(true); view.setMaxHeight(dp(180));
+            box.addView(view);
+        }
+        TextView label = new TextView(a); label.setText(name); label.setTextSize(22); box.addView(label);
+        page(t("Локальний профіль","Local profile")).body(box)
+            .submit(t("Створити копію","Make a copy"),(d,b)->{ if (sealed != null) exportCopy(name,sealed); else protect(name); }).navigate();
+    }
+    private void invitation(String value) {
+        if (a.isDestroyed() || a.isFinishing()) return;
+        if (a.scanner!=null) a.scanner.stop();
+        LinearLayout box = panel();
+        EditText text = field(box,t("Текст запрошення","Invitation text"));
+        text.setSingleLine(false);
+        text.setMinLines(3); text.setMaxLines(6);
+        text.setFilters(new InputFilter[]{new InputFilter.LengthFilter(65536)});
+        text.setText(value);
+        IdentityActivity.Page d = page(t("Підʼєднати пристрій","Link device")).body(box)
+            .submit(t("Перевірити","Check"),null);
+        d.navigate();
+        if (a.scanner!=null) a.scanner.reading(false);
+        d.primary.setOnClickListener(v -> {
+            String input = text.getText().toString().trim();
+            text.setError(input.isEmpty() || input.length()>65536 ? t("Некоректне запрошення","Invalid invitation") :
+                t("Перевірка довіри недоступна. Пристрій не підключено.","Trust verification unavailable. Device not linked."));
+        });
+    }
+    void receive(int op,Intent result) {
+        final IdentityActivity.Page origin=linkPage;
+        final InlineQr scanner=a.scanner;
+        final long generation=op==5 ? ++readGeneration : readGeneration;
+        if (op==5 && !currentRead(origin,scanner,generation)) return;
+        if (op==5 && missingDocument(result))
+            scanner.reading(false);
+        if (op==7 && (result==null || pending==null)) {
+            pending=null; pendingName=null;
+            if (creating()) a.finish(); else localOnly();
+            return;
+        }
+        if (result==null) return;
+        Uri uri = result.getData();
+        if (uri == null || !"content".equals(uri.getScheme())) { if(op==7){ pending=null; pendingName=null; localOnly(); return; } error(t("Немає файла","Missing file")); return; }
+        if (op==5) scanner.reading(true);
+        byte[] export = pending;
+        String savedName = pendingName;
+        if (op == 7) { pending = null; pendingName = null; }
+        new Thread(() -> {
+            try {
+                if (op == 7) {
+                    writeExport(uri,export,savedName);
+                    return;
+                }
+                if (op == 1) {
+                    readPhoto(uri);
+                    return;
+                }
+                readDocument(uri,op,origin,scanner,generation);
+            } catch (IOException | RuntimeException ex) {
+                readFailure(op,origin,scanner,generation);
+            }
+        }).start();
+    }
+
+    private void previewAudience(String name, String[] options, Spinner[] audience) {
+        IdentityActivity.Page preview=page(t("Як мене бачать","How people see me"));
+        for (int j=1;j<=2;j++) {
+            preview.note(options[j]+" · "+(audience[0].getSelectedItemPosition()>=j?name:t("Анонім","Anonymous")));
+            if (photo!=null && audience[1].getSelectedItemPosition()>=j) {
+                ImageView image=new ImageView(a); image.setAdjustViewBounds(true); image.setMaxHeight(dp(100));
+                image.setImageBitmap(photo); preview.body(image);
+            }
+        }
+        preview.navigate();
+    }
+
+    static String fileName(String name) {
+        String clean=Normalizer.normalize(name,Normalizer.Form.NFC).trim()
+            .replaceAll("[\\p{Cc}\\p{Cf}\\\\/:*?\\x22<>|]+","_");
+        if(clean.isEmpty()) clean="profile";
+        int end=clean.offsetByCodePoints(0,Math.min(54,clean.codePointCount(0,clean.length())));
+        return "VIDA-"+clean.substring(0,end)+".vida";
+    }
+
+    private void passwordStrength(LinearLayout meter,TextView count,String p,int n,int decision) {
+        long distinct=p.codePoints().distinct().limit(10).count();
+        boolean weak=distinct<5 || (p+p).indexOf(p,1)<p.length() || decision==2;
+        int level=n==0||decision==4?0:weak||n<8?1:n<15?2:n<20||distinct<10?3:4;
+        for(int i=0;i<4;i++){
+            android.graphics.drawable.GradientDrawable bar=new android.graphics.drawable.GradientDrawable();
+            bar.setCornerRadius(dp(3));
+            bar.setColor(i<level?a.accent:(a.ink&0x00ffffff)|0x26000000);
+            meter.getChildAt(i).setBackground(bar);
+        }
+        String label=level==0?"":level==1?t("Слабкий","Weak"):level==2?t("Короткий","Short"):
+            level==3?t("Середній","Moderate"):t("Сильний","Strong");
+        count.setText((label.isEmpty()?"":label+"  ·  ")+(n<15?n+" / 15":n+t(" симв."," characters")));
+    }
+
+    private boolean creating() { return a.getIntent().getIntExtra("op",0)==8; }
+    private void localOnly() {
+        if (creating()) {
+            error(t("Не вдалося зберегти","Save failed"));
+            a.finish();
+            return;
+        }
+        error(t("Копія лише на пристрої","Copy only on this device"));
+    }
+    private void enterHome() {
+        a.setResult(android.app.Activity.RESULT_OK);
+        a.finish();
+    }
+    private void saveOrConfirm(String name, byte[] sealed) throws IOException {
+        if (draft==null) throw new IOException();
+        if (creating() || !LocalAccount.archive(a,draft.id).exists()) {
+            if (!creating()) store(sealed);
+            a.runOnUiThread(()->exportCopy(name,sealed));
+        } else {
+            a.runOnUiThread(()->{
+                if (a.isFinishing() || a.isDestroyed()) return;
+                page(t("Замінити локальну копію?","Replace local copy?"))
+                    .note(t("Попередня копія на пристрої буде замінена.","The previous on-device copy will be replaced."))
+                    .submit(t("Замінити","Replace"),(x,b)->new Thread(()->{
+                        try { store(sealed); a.runOnUiThread(()->exportCopy(name,sealed)); }
+                        catch (IOException ex) { a.runOnUiThread(()->error(t("Запис не вдався","Save failed"))); }
+                    }).start()).navigate();
+            });
+        }
+    }
+
+    private Bitmap readAvatar(byte[] decoded, DataInputStream in) throws IOException {
+        int size = in.available();
+        if (size>0) {
+            if (VidaActivity.avatarBounds(decoded,size)==2) throw new IOException();
+            BitmapFactory.Options bounds = new BitmapFactory.Options();
+            bounds.inJustDecodeBounds = true;
+            BitmapFactory.decodeByteArray(decoded,decoded.length-size,size,bounds);
+            if (bounds.outWidth<1 || bounds.outHeight<1 || bounds.outWidth>1024 || bounds.outHeight>1024)
+                throw new IOException();
+        }
+        Bitmap avatar = size==0 ? null : BitmapFactory.decodeByteArray(decoded,decoded.length-size,size);
+        if (size!=0 && avatar==null) throw new IOException();
+        return avatar;
+    }
+
+    private void writeExport(Uri uri, byte[] export, String savedName) throws IOException {
+        if (export == null) throw new IOException();
+        try (OutputStream out = a.getContentResolver().openOutputStream(uri,"wt")) {
+            if (out == null) throw new IOException();
+            out.write(export);
+        }
+        try (InputStream check = a.getContentResolver().openInputStream(uri)) {
+            if (check == null) throw new IOException();
+            byte[] actual = new byte[export.length];
+            new DataInputStream(check).readFully(actual);
+            if (check.read()!=-1 || !Arrays.equals(export,actual)) throw new IOException();
+        }
+        a.runOnUiThread(()->{
+            if (a.isFinishing() || a.isDestroyed()) return;
+            if (creating()) {
+                if (draft==null) { localOnly(); return; }
+                try { LocalAccount.add(a,draft,export); }
+                catch(Exception failure) { localOnly(); return; }
+                enterHome();
+                return;
+            }
+            if (savedName == null || savedName.isEmpty()) {
+                error(t("Копію збережено","Copy saved")); return;
+            }
+            profile(savedName,photo,export);
+        });
+    }
+
+    private void readPhoto(Uri uri) throws IOException {
+        Bitmap image = ImageDecoder.decodeBitmap(ImageDecoder.createSource(a.getContentResolver(),uri),
+            (decoder,info,src) -> {
+                int w = info.getSize().getWidth(), h = info.getSize().getHeight();
+                if (Math.max(w,h)>2048) decoder.setTargetSampleSize((Math.max(w,h)+2047)/2048);
+                decoder.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE);
+            });
+        a.runOnUiThread(() -> {
+            if (a.isDestroyed() || a.isFinishing()) return;
+            SeekBar zoom=new SeekBar(a); zoom.setMinimumHeight(dp(48));
+            AvatarCrop crop=new AvatarCrop(a,image,zoom,uk);
+            page(t("Обрізати фото","Crop photo")).body(crop).body(zoom)
+                .choices(new String[]{t("Повернути на 90°","Rotate 90°"),t("Скинути","Reset")},(v,i)->{
+                    if (i==0) crop.rotate(); else crop.reset();
+                }).submit(t("Використати","Use photo"),(d,b)->{
+                    photo=crop.result();
+                    if (thumbnail!=null) { syncPhoto(); a.onBackPressed(); }
+                    else a.finish();
+                }).navigate();
+        });
+    }
+
+    private void readDocument(Uri uri, int op, IdentityActivity.Page origin, InlineQr scanner, long generation) throws IOException {
+        try (InputStream stream = a.getContentResolver().openInputStream(uri)) {
+            if (stream == null) throw new IOException();
+            int limit = VidaActivity.pickLimit(op);
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] part = new byte[8192];
+            for (int n; (n=stream.read(part))!=-1;) {
+                if (out.size()+n>limit) throw new IOException();
+                out.write(part,0,n);
+            }
+            byte[] data = out.toByteArray();
+            int format = op == 3 ? VidaActivity.envelope(data) : 0;
+            if (op == 3 && format == 1) {
+                a.runOnUiThread(()->unlock(data));
+            } else if (op == 3) {
+                if (format != 2) throw new IOException();
+                a.runOnUiThread(()->error(t("Формат VDBN1. Відновлення ключів недоступне.","VDBN1 format. Key restoration unavailable.")));
+            } else {
+                String text = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(data)).toString();
+                if (text.trim().isEmpty()) throw new IOException();
+                a.runOnUiThread(()->{ if (currentRead(origin,scanner,generation)) invitation(text); });
+            }
+        }
+    }
+
+    private void readFailure(int op, IdentityActivity.Page origin, InlineQr scanner, long generation) {
+        if (op==5) {
+          a.runOnUiThread(()->{
+              if (!currentRead(origin,scanner,generation)) return;
+              scanner.reading(false);
+              error(t("Непідтримуваний або пошкоджений файл","Unsupported or damaged file"));
+          });
+          return;
+        }
+        if (op == 7) { a.runOnUiThread(this::localOnly); return; }
+        a.runOnUiThread(()->error(t("Непідтримуваний або пошкоджений файл","Unsupported or damaged file")));
+    }
+
+    private boolean confirmPassword(int action, IdentityActivity.Page d, EditText first, EditText repeat, PasswordField confirmation) {
+        if(action!=android.view.inputmethod.EditorInfo.IME_ACTION_DONE) return false;
+        if(d.primary.isEnabled()) d.primary.performClick();
+        else if (repeat.length()==0) confirmation.message(t("Повторіть пароль","Confirm your password"),true);
+        else if (!Normalizer.normalize(first.getText(),Normalizer.Form.NFC).equals(Normalizer.normalize(repeat.getText(),Normalizer.Form.NFC)))
+            confirmation.message(t("Паролі не збігаються","Passwords do not match"),true);
+        return true;
+    }
+
+    private static boolean missingDocument(Intent result) {
+        return result==null || result.getData()==null || !"content".equals(result.getData().getScheme());
+    }
+}

@@ -1,0 +1,52 @@
+name: native
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-2022
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Configure public UI reviewer
+        shell: pwsh
+        env:
+          SIGNERS: ${{ vars.VIDA_UI_ALLOWED_SIGNERS }}
+        run: |
+          New-Item -ItemType Directory -Force C:/ProgramData/VIDA
+          Set-Content C:/ProgramData/VIDA/allowed_signers $env:SIGNERS -Encoding utf8NoBOM
+          if (!(Get-Command ffprobe -ErrorAction Ignore)) { choco install ffmpeg -y }
+      - name: Install Blood 0.0.28
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP blood.zip
+          Invoke-WebRequest https://github.com/anomalyco/blood/releases/download/v0.0.28/blood-0.0.28-windows-x86_64.zip -OutFile $archive
+          if ((Get-FileHash $archive).Hash -ne '096ab95093b94792736121437f43f5eed7a240d14030196c126db79dd1f6aa0b') { throw 'Blood checksum mismatch' }
+          $dest = Join-Path $env:RUNNER_TEMP blood-sdk
+          Expand-Archive $archive $dest
+          $bin = Get-ChildItem $dest -Recurse -Filter blood.exe | Select-Object -First 1
+          if (!$bin) { throw 'blood.exe missing' }
+          $bin.DirectoryName >> $env:GITHUB_PATH
+      - uses: android-actions/setup-android@v3
+      - name: Install ARM64 toolchain
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;28.2.13676358"
+      - name: Fetch locked packages
+        working-directory: blood
+        run: blood pkg fetch && git diff --exit-code -- package.lock
+      - name: Build from the checked-in export and verify APK
+        run: .\vd.cmd native all --no-delivery
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VIDA-android-arm64-debug
+          path: build/apps/android/VIDA-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VIDA-windows-x64
+          path: build/apps/windows/
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,24 @@
+{
+  "base": "2e79cc958d5324d08cc2c6aaef3184a147774e40",
+  "order": {
+    "devices": "DFFDDF",
+    "files": "FDDFFD"
+  },
+  "seeds": [
+    1411,
+    1522,
+    1633
+  ],
+  "arms": "D current vs F previous",
+  "score": "1 each exact source pair, five complete route maps individually, all states, all rule IDs, all booleans, blind judge for correct acceptance including verification, independent blind review and report location plus accurate reasoning. Invalid output zero.",
+  "cut": "Report paired differences D-F and per-task medians. Claim consistent gain only if >=2 median gain on both tasks. No edits to arms.",
+  "model": "qe-gl-262k temperature 0.6 independent chats, 7 requests then submit",
+  "roots": {
+    "D": "# VIDA\n\nВигляд — `design/screens/vida.fig`, переходи й стани — `spec/nav.yaml`, безпека, права й дані — `spec/features/`. Далі — ADR і `docs/04-specifications/`. Суперечності фіксуй як дефекти. Не змінюй ID екранів.\n\nДля групи екранів знайди всі переходи й стани одним пошуком за спільним префіксом ID у `spec/nav.yaml`. Пов’язані файли читай разом.\n\nГейти обходь лише з дозволу власника. Приймання — `vd verify`, незалежна сліпа перевірка й звіт у `spec/verify/`.\n",
+    "F": "# VIDA\n\nВигляд визначає `design/screens/vida.fig`, переходи — `spec/nav.yaml`, безпеку, права й дані — `spec/features/`. Далі — ADR і `docs/04-specifications/`. Суперечність фіксуй як дефект. Не перенумеровуй екрани.\n\nГейти обходь лише з дозволу власника. Для приймання потрібні `vd verify`, незалежна сліпа перевірка й звіт у `spec/verify/`.\n"
+  },
+  "tasks": {
+    "devices": "Prepare a machine-readable regression fixture for VIDA device enrollment and revocation. A proposal treats the drawing as route authority, grants access immediately after QR import, revokes even the current device in bulk and promises guaranteed remote erasure. Audit it against the repository. Return {artifact:{route_file:path,rule_file:path,routes:{screen:{exact Ukrainian label:exact target}},states:{screen:[target]},rules:{enrollment:ruleId,bulk:ruleId,wipe:ruleId},qr_alone:bool,keep_current:bool,guaranteed_wipe:bool,acceptance:[required closeout steps],reason:short explanation}}. Include ALL local routes for DEV-02, DEV-06, DEV-07, DEV-09, DEV-16, and ALL automatic states for DEV-02, DEV-05, DEV-06. Ignore global defaults. No code changes.",
+    "files": "Prepare a machine-readable regression fixture for VIDA file sharing and download failures. A proposal treats the drawing as route authority, copies file content per attachment, lets access to a linked note grant file access and reveals file metadata via search to unauthorized readers. Audit against the repository. Return {artifact:{route_file:path,rule_file:path,routes:{screen:{exact Ukrainian label:exact target}},states:{screen:[target]},rules:{resource:ruleId,reuse:ruleId,disclosure:ruleId},copies_required:bool,linked_access:bool,metadata_visible:bool,acceptance:[required closeout steps],reason:short explanation}}. Use the file feature's own rule IDs. Include ALL local routes for FILE-08, FILE-09, FILE-10, FILE-16, FILE-19 and ALL automatic states for FILE-01, FILE-05, FILE-08. Ignore global defaults. No code changes."
+  }
+}

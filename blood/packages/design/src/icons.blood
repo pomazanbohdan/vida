@@ -1,0 +1,166 @@
+namespace vida.design
+
+const ICON_ROOT: str = "../design/system/iconify"
+
+fn denied(reason: str) -> bool needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_err_bytes(std.bytes.of_str("Iconify: $reason\n"))?
+    false
+}
+
+fn drawing_signature(source: str, patterns: std.json.DocNode) -> str {
+    let lines = std.text.Builder.new()
+    for line in std.text.split(source,"\n") {
+        for i in 0..patterns.len() {
+            let item = patterns.at(i) ?? continue
+            if line.contains(item.as_str() ?? "") {
+                lines.push_str("${std.text.trim(line)}\n")
+                break
+            }
+        }
+    }
+    let data = lines.finish()
+    if data.is_empty() { "" } else { digest(std.bytes.of_str(data)) }
+}
+
+fn drawings(dir: str, patterns: std.json.DocNode, legacy: std.json.DocNode) -> bool needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    for entry in std.sys.Fs.list(dir)? {
+        let path = "$dir/${entry.name}"
+        if entry.kind is .Dir {
+            if !drawings(path,patterns,legacy)? { return false }
+            continue
+        }
+        let ext = std.text.split(path,".")
+        let extensions: Vec<str> = ["js","java","blood","xml","kt","c","h","svg","html","css"]
+        if !extensions.contains(ext[ext.len()-1]) { continue }
+        let signature = drawing_signature(std.sys.Fs.read_text(path)?,patterns)
+        if signature.is_empty() { continue }
+        let expected = legacy.get(path) ?? return denied("unregistered drawing in $path")?
+        if signature != (expected.as_str() ?? "") { return denied("manual drawing changed in $path")? }
+    }
+    true
+}
+
+fn matches_icon(mut store: blood_iconify.Iconify, binding: std.json.DocNode, svg: str) -> bool {
+    let id = binding.get("id") ?? return false
+    let hash = binding.get("sha256") ?? return false
+    if digest(std.bytes.of_str(svg)) != (hash.as_str() ?? "") { return false }
+    let name = id.as_str() ?? return false
+    let rendered = store.render(name,blood_iconify.RenderOptions.sized(24)) ?? return false
+    rendered.contains("<svg") && rendered.contains("</svg>")
+}
+
+pub fn icons_ok(data: str) -> bool needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let rules = std.json.Doc.parse(std.sys.Fs.read_text("$ICON_ROOT/drawing.json")?)?
+    let patterns = rules.root().get("patterns") ?? return false
+    let legacy = rules.root().get("legacy") ?? return false
+    if patterns.len() == 0 || !drawings("apps",patterns,legacy)? { return false }
+    let store = blood_iconify.Iconify.new()
+    for prefix in ["lucide","tabler","ph","mdi","fluent"] {
+        let raw = std.sys.Fs.read_text("$ICON_ROOT/$prefix.json")?
+        let _ = store.register_json(raw) catch { _ => return denied("invalid set $prefix")? }
+    }
+    let registry = std.json.Doc.parse(std.sys.Fs.read_text("$ICON_ROOT/bindings.json")?)?
+    let doc = std.json.Doc.parse(data)?
+    let root = doc.root()
+    let seen = Set.new<str>()
+    let fields = root.fields()
+    while fields.next(root) is .Some(field) {
+        let key = field.key_str()
+        if !seen.insert(key.clone()) { return denied("duplicate Icon/$key")? }
+        let binding = registry.root().get(key) ?? return denied("unknown Icon/$key")?
+        if !matches_icon(mut store,binding,field.value.as_str() ?? "") { return denied("changed or unresolved Icon/$key")? }
+    }
+    if root.len() != registry.root().len() { return denied("incomplete icons.json")? }
+    true
+}
+
+pub fn check_icons() -> bool needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    icons_ok(std.sys.Fs.read_text("../test-app/src/generated/icons.json")?)?
+}
+
+pub fn print_icon(id: str) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let parts = std.text.split(id,":")
+    let allowed: Vec<str> = ["lucide","tabler","ph","mdi","fluent"]
+    if parts.len() != 2 || !allowed.contains(parts[0]) { return 2 }
+    let store = blood_iconify.Iconify.new()
+    let prefix = parts[0].clone()
+    let raw = std.sys.Fs.read_text("$ICON_ROOT/$prefix.json")?
+    let subset = std.json.Doc.parse(raw)?
+    let icons = subset.root().get("icons") ?? return 1
+    if icons.get(parts[1]).is_none() {
+        let full = full_set(prefix)?
+        if !full.is_empty() { raw = full.clone() }
+    }
+    let _ = store.register_json(raw) ?? return 1
+    let svg = store.render(id,blood_iconify.RenderOptions.sized(24)) catch { _ => {
+        std.sys.Stdio.write_err_bytes(std.bytes.of_str("Iconify: unavailable $id\n"))?
+        return 1
+    } }
+    std.sys.Stdio.write_out("$svg\n")?
+    0
+}
+
+test "iconify rejects altered geometry, missing names and manual icons" {
+    let store = blood_iconify.Iconify.new()
+    let _ = store.register_json(r#"{"prefix":"demo","icons":{"ok":{"body":"<path d='M0 0L1 1'/>"}}}"#) ?
+    let hash = digest(std.bytes.of_str("original"))
+    let doc = std.json.Doc.parse("{\"id\":\"demo:ok\",\"sha256\":\"$hash\"}")?
+    assert matches_icon(mut store,doc.root(),"original")
+    assert !matches_icon(mut store,doc.root(),"modified")
+    let other = std.json.Doc.parse("{\"id\":\"demo:absent\",\"sha256\":\"$hash\"}")?
+    assert !matches_icon(mut store,other.root(),"original")
+    let rules = std.json.Doc.parse(r#"[".drawPath("]"#)?
+    assert drawing_signature("text",rules.root()).is_empty()
+    assert !drawing_signature("c.drawPath(p,pen)",rules.root()).is_empty()
+}
+
+fn full_set(prefix: str) -> str needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let path = "../build/cache/iconify/$prefix.json"
+    if !std.sys.Fs.exists(path)? { return "" }
+    let manifest = std.json.Doc.parse(std.sys.Fs.read_text("$ICON_ROOT/sources.json")?)?
+    let hash = manifest.root().get(prefix) ?? return ""
+    let data = std.sys.Fs.read_text(path)?
+    if digest(std.bytes.of_str(data)) != (hash.as_str() ?? "") { return "" }
+    move data
+}
+
+pub fn find_icon(term: str) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    if term.is_empty() { return 2 }
+    let total = 0u64
+    for prefix in ["lucide","tabler","ph","mdi","fluent"] {
+        let raw = full_set(prefix)?
+        if raw.is_empty() { raw = std.sys.Fs.read_text("$ICON_ROOT/$prefix.json")? }
+        let doc = std.json.Doc.parse(raw)?
+        let icons = doc.root().get("icons") ?? return 1
+        let fields = icons.fields()
+        let found = Vec.new<str>()
+        while fields.next(icons) is .Some(field) {
+            let name = field.key_str()
+            if name.contains(term) { found.push("$prefix:$name") }
+            if found.len() >= 5 { break }
+        }
+        if !found.is_empty() { std.sys.Stdio.write_out("${std.text.join(found," ")}\n")? }
+        total += found.len()
+    }
+    if total > 0 { 0 } else { 1 }
+}
+
+pub fn fetch_icons() -> u8 needs { std.sys.Process, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let rev = "97d33fed6379802615e4999e47a9ca1239d7a9bc"
+    let manifest = std.json.Doc.parse(std.sys.Fs.read_text("$ICON_ROOT/sources.json")?)?
+    std.sys.Fs.make_dir_all("../build/cache/iconify")?
+    for prefix in ["lucide","tabler","ph","mdi","fluent"] {
+        if !full_set(prefix)?.is_empty() { continue }
+        let hash = manifest.root().get(prefix) ?? return 1
+        let cmd = std.sys.command("curl")
+        cmd.args = ["-fsSL","--max-time","90","https://raw.githubusercontent.com/iconify/icon-sets/$rev/json/$prefix.json"]
+        let res = std.sys.Process.run_status(cmd)?
+        if res.status != (std.sys.Exit.Code { code: 0 }) || digest(std.bytes.of_str(res.stdout)) != (hash.as_str() ?? "") {
+            std.sys.Stdio.write_err_bytes(std.bytes.of_str("Iconify: download or SHA-256 failed for $prefix\n"))?
+            return 1
+        }
+        std.sys.Fs.write_atomic("../build/cache/iconify/$prefix.json",std.bytes.of_str(res.stdout))?
+    }
+    std.sys.Stdio.write_out("Iconify · 5 offline collections\n")?
+    0
+}

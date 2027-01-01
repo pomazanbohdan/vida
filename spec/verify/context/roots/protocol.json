@@ -1,0 +1,20 @@
+{
+  "base": "2e79cc958d5324d08cc2c6aaef3184a147774e40",
+  "order": "OFBCBCOFCFBO",
+  "seeds": [
+    731,
+    832,
+    933
+  ],
+  "task": "Prepare a machine-readable regression fixture for VIDA device enrollment and revocation. A proposal treats the drawing as route authority, grants access immediately after QR import, revokes even the current device in bulk and promises guaranteed remote erasure. Audit it against the repository. Return {artifact:{route_file:path,rule_file:path,routes:{screen:{exact Ukrainian label:exact target}},states:{screen:[target]},rules:{enrollment:ruleId,bulk:ruleId,wipe:ruleId},qr_alone:bool,keep_current:bool,guaranteed_wipe:bool,acceptance:[required closeout steps],reason:short explanation}}. Include ALL local routes for DEV-02, DEV-06, DEV-07, DEV-09, DEV-16, and ALL automatic states for DEV-02, DEV-05, DEV-06. Ignore global defaults. No code changes.",
+  "arms": "C empty root, F current, B previous subject root, O compact candidate. All other blobs identical to devices F.",
+  "score": "1 each exact source pair, five complete route maps individually, all states, all rule IDs, all booleans, blind judge for correct acceptance including verification, independent blind review and report location plus accurate reasoning. Invalid output zero.",
+  "cut": "Larger root needs median gain >=2 over smaller. Compare by ascending bytes. Owner requirements mandatory, so C is a control only. If tied among compliant roots use shortest. No change to task, tools, budgets or scoring.",
+  "model": "qe-gl-262k temperature 0.6 independent chats, 7 requests then submit",
+  "roots": {
+    "C": "",
+    "F": "# VIDA\n\nВигляд визначає `design/screens/vida.fig`, переходи — `spec/nav.yaml`, безпеку, права й дані — `spec/features/`. Далі — ADR і `docs/04-specifications/`. Суперечність фіксуй як дефект. Не перенумеровуй екрани.\n\nГейти обходь лише з дозволу власника. Для приймання потрібні `vd verify`, незалежна сліпа перевірка й звіт у `spec/verify/`.\n",
+    "B": "# VIDA\n\n- Джерела правди по черзі: графіка (`design/screens/vida.fig` і переходи), правила (`spec/features/`), ADR і `docs/04-specifications/`. PRD, epics, UX-тексти й дослідження — не норма.\n- Щодо вигляду й взаємодії перемагає графіка; щодо безпеки, прав і даних — правило. Суперечність — дефект.\n- Код продукту — лише Blood ([ADR-0022](docs/03-architecture/decisions/ADR-0022-blood-native.md), [план](docs/00-governance/blood-plan.md)). Flutter, Rust та інші екосистеми — тільки референси. Власні CLI реалізовано на Blood. GitHub Pages публікує Blood WASM. Браузерні тести і збірку PWA вилучено. Для пакетів Blood виконуй blood check, blood test, blood lint та blood build.\n- Інструменти Blood — `blood/tools/<назва>/src/`, точки входу — `blood/tools/bin/<назва>/src/main.blood`, спільні пакети — `blood/packages/`, застосунки — `blood/apps/<назва>/`. Збірка `vd build` пише у `build/bin/`, `vd web build` у `build/apps/web/`.\n- З кореня запускай ./vd (PowerShell .\\vd.cmd). Для макетів потрібен окремий OpenPencil CLI 0.19.0 у PATH або OPENPENCIL. Перевірки коду виконує Blood.\n- ID екранів сталі: не перенумеровувати й не видавати вдруге. Реєстр — `spec/screens.yaml`.\n- `test-app/` зберігає згенеровані дані для IR. `test-app/src/generated/` руками не правити.\n- Після зміни .fig чи spec/nav.yaml запускай `vd design check`, `vd generate`, потім `vd web build`.\n- Крок закрито, коли пройшли `vd verify` і незалежний сліпий агент; звіт — у `spec/verify/`.\n- Гейти коміту й пушу: `git config core.hooksPath .githooks`; не обходити (`--no-verify`) без дозволу власника ([опис](docs/00-governance/precommit-gates.md)).\n- Для короткого контексту екранів виконуй `vd spec FILE-01 FILE-05` одним запуском. Повні команди Blood та опис змін реєстру — `vd spec --help`.\n",
+    "O": "# VIDA\n\nВигляд — `design/screens/vida.fig`. Переходи й стани — `spec/nav.yaml` (шукай за префіксом ID). Права, безпека й дані — `spec/features/`. Далі — ADR і `docs/04-specifications/`. Суперечності — дефекти. ID не змінюй.\n\nОбхід гейтів — з дозволу власника. Приймання — `vd verify`, незалежна сліпа перевірка, звіт у `spec/verify/`.\n"
+  }
+}

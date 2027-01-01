@@ -1,0 +1,38 @@
+namespace vida.tools.native
+
+pub const DELIVERY_HELP: str = "Перевіряє хеш APK, локальну адресу та vd verify незалежно від змін Git. Автодоставка нового APK через Taildrop після успішної збірки Android. Локальна ціль у %LOCALAPPDATA%/VIDA/poco.txt. --no-delivery пропускає відправлення. vd native deliver повторює спробу без збірки.\n"
+
+@derive(Copy)
+pub enum Delivery { Skip, Auto, Retry }
+
+pub fn deliver(target: str, mode: Delivery) -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    if mode is .Skip || (target != "all" && target != "android") || std.sys.Env.var("CI").is_some() { return 0 }
+    let base = std.sys.Env.var("LOCALAPPDATA") ?? ""
+    let cfg = "$base/VIDA/poco.txt"
+    if base.is_empty() || !std.sys.Fs.exists(cfg)? {
+        if mode is .Auto { return 0 }
+        std.sys.Stdio.write_out("Немає локальної цілі Taildrop: $cfg\n")?
+        return 2
+    }
+    let address = std.text.trim(std.sys.Fs.read_text(cfg)?)
+    if !address.starts_with("100.") || address.contains(":") { return 2 }
+    let dir = "../build/apps/android"
+    let data = std.sys.Fs.read("$dir/VIDA-debug.apk")?
+    let hash = std.crypto.sha256(data[0..data.len()])
+    let id = std.enc.hex_str(hash[0..hash.len()])
+    let receipt = "$dir/taildrop.sent"
+    let stamp = "$address $id"
+    if (std.sys.Fs.read_text(receipt) ?? "") == stamp {
+        std.sys.Stdio.write_out("Taildrop · APK уже доставлено\n")?
+        return 0
+    }
+    if !exec_at("..","git",["-c","alias.vida-review=!bash .githooks/ui-review","vida-review","deliver",address.clone(),id.clone()])? { return 1 }
+    let name = "VIDA-${std.text.upper(std.enc.hex_str(hash[0..5]))}.apk"
+    if !(exec_at(dir,"tailscale",["file","cp","--name",name.clone(),"VIDA-debug.apk","$address:"]) ?? false) {
+        std.sys.Stdio.write_err_bytes(std.bytes.of_str("APK зібрано, Taildrop не підтвердив доставку. Повторити: vd native deliver\n"))?
+        return 1
+    }
+    std.sys.Fs.write_atomic(receipt,std.bytes.of_str(stamp))?
+    std.sys.Stdio.write_out("Taildrop · $name → $address\n")?
+    0
+}

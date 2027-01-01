@@ -26,9 +26,13 @@ rules:
   - {path: "spec/features/**", fate: norm, note: "Статус кожного правила визначає файл функції"}
   - {path: "spec/**", fate: keep}
   - {path: "blood/**", fate: keep}
+  - {path: "app/**", fate: keep, note: "Android Studio module"}
+  - {path: "gradle/**", fate: keep, note: "Gradle wrapper and dependency versions"}
+  - {path: "{gradlew,gradlew.bat,build.gradle.kts,settings.gradle.kts,gradle.properties}", fate: keep}
   - {path: "test-app/**", fate: keep}
   - {path: ".github/**", fate: keep}
   - {path: ".githooks/**", fate: keep}
+  - {path: ".ui-review/**", fate: keep, note: "Погоджені порівняння UI та відокремлені підписи власника"}
   - {path: ".agents/**", fate: keep}
   - {path: "{AGENTS.md,README.md,LICENSE,CONTRIBUTING.md,work.md,vd,vd.cmd,.gitignore,.gitattributes,skills-lock.json}", fate: keep}
   - {path: "LICENSES/**", fate: keep}

@@ -1,0 +1,31 @@
+namespace vida.ir
+
+// Resolve behavior once during export, before any platform renderer runs.
+pub fn pattern(kit: str) -> str {
+    for entry in [
+        ["box","flow"], ["block","flow"],
+        ["text","copy"], ["message","copy"],
+        ["icon","glyph"],
+        ["button","action"], ["fab","action"], ["icon-button","action"], ["space-switcher","action"],
+        ["checkbox","choice"], ["radio","choice"], ["switch","choice"], ["choice-card","choice"],
+        ["input","field"], ["textarea","field"], ["select","field"], ["composer","field"], ["editor","field"], ["color-picker","field"], ["date-picker","field"],
+        ["list-tile","item"], ["task-row","item"], ["project-row","item"], ["sheet-row","item"], ["attachment-tile","item"],
+        ["note-card","card"], ["task-card","card"], ["project-card","card"], ["call-participant","card"], ["call-identity","card"],
+        ["header","heading"], ["section-header","heading"], ["sheet-title","heading"],
+        ["alert","status"], ["badge","status"], ["message-status","status"], ["stat","status"], ["progress","status"],
+        ["tabs","strip"], ["toolbar","strip"], ["segmented","strip"], ["pagination","strip"], ["action-bar","strip"], ["bottom-nav","strip"], ["dock","strip"],
+        ["event-chip","chip"], ["filter-chip","chip"], ["reaction-chip","chip"],
+        ["sidebar","panel"], ["space-rail","panel"], ["board-column","panel"],
+        ["time-grid","canvas"], ["call-stage","canvas"],
+        ["card-grid","grid"], ["stats","grid"],
+        ["sheet","dialog"]
+    ] {
+        if entry[0] == kit { return entry[1].clone() }
+    }
+    ""
+}
+
+test "unregistered kits require a pattern" {
+    assert pattern("new-kit").is_empty()
+    assert pattern("input") == "field" && pattern("switch") == "choice"
+}

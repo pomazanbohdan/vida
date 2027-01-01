@@ -2,8 +2,8 @@ namespace vida.tools.gate
 
 pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Env, std.sys.Clock, std.sys.Process } fails { std.sys.IoError } {
     let name = args.get(0) ?? "--help"
-    if name == "--help" || name == "-h" || (name == "selftest" && args.contains("--help")) {
-        std.sys.Stdio.write_out("vd gate КОМАНДА\npre-commit  Перевірити індекс Git, тести й дані UI.\ncommit-msg ФАЙЛ  Перевірити підпис коміту.\npre-push [REMOTE]  Перевірити вихідні коміти зі stdin та їхні знімки.\nci [BASE]  Перевірити підписи, типи, lint, тести й зібрати WASM.\nselftest [--case ID]  Перевірити гейти в ізольованому клоні HEAD. Сценарії: ${std.text.join(cases()," ")}.\n")?
+    if name == "--help" || name == "-h" || ((name == "shared" || name == "selftest" || name == "quality") && args.contains("--help")) {
+        std.sys.Stdio.write_out("vd gate КОМАНДА\nshared [--audit]  SH1 Межі пакетів і дублікати між платформами. --audit показує короткі збіги.\nquality [refresh]  CC ≤ 15 (Blood, native, Lizard 1.21.0), CRAP і мутації identity. refresh оновлює ліміти після зменшення.\nui --help  Порівняння й погодження власника.\npre-commit  Перевірити пошук бібліотек (spec/verify/library-decisions.md), індекс Git, тести й дані UI.\ncommit-msg ФАЙЛ  Перевірити підпис коміту.\npre-push [REMOTE]  Перевірити вихідні коміти зі stdin та їхні знімки.\nci BASE  Вкажіть наявний базовий коміт. Перевірити підписи, типи, lint, тести, виконати audit й зібрати WASM.\nselftest [--case ID]  Перевірити гейти в ізольованому клоні HEAD. Сценарії: ${std.text.join(cases()," ")}.\n")?
         return 0
     }
     let start = std.sys.Clock.now()
@@ -15,23 +15,52 @@ pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.
         regex.Refused { .. } => "Некоректний вираз перевірки",
     }
     if !message.is_empty() { std.sys.Stdio.write_err_bytes(std.bytes.of_str("✗ $message\n"))?; return 1 }
-    if name != "commit-msg" { std.sys.Stdio.write_out("✓ $name ${(std.sys.Clock.now()-start)/1000000} мс\n")? }
+    if name != "commit-msg" && name != "ui" { std.sys.Stdio.write_out("✓ $name ${(std.sys.Clock.now()-start)/1000000} мс\n")? }
     0
 }
 
 fn dispatch(name: str, args: Vec<str>) needs { std.sys.Process, std.sys.Env, std.sys.Fs, std.sys.Stdio, std.sys.Clock } fails { std.sys.IoError, Rejected, regex.Refused, std.Malformed, std.json.Bad } {
     if name == "commit-msg" && args.len() == 2 { signoff(Tree { root: "..", env: .None },args[1])?; return }
     let root = here()?
+    if name == "shared" && (args.len() == 1 || (args.len() == 2 && args[1] == "--audit")) { std.sys.Stdio.write_out(shared_gate(root,args.len() == 2)?)?; return }
+    if review_command(root,name,args)? { return }
     if name == "pre-commit" && args.len() == 1 { pre_commit(root)?; return }
     if name == "pre-push" && args.len() <= 2 { pre_push(root,args.get(1) ?? "origin")?; return }
     if name == "selftest" && (args.len() == 1 || (args.len() == 3 && args[1] == "--case")) { selftest(root,args.get(2) ?? "")?; return }
     if name == "ci" && args.len() <= 2 {
-        let rev = args.get(1) ?? ""
-        let base = if known(root,rev)? { rev.clone() } else { "" }
+        let base = ci_base(root,args.get(1) ?? "")?
+        let tip = std.text.trim_end(git(root,["rev-parse","HEAD"])?)
+        let _ = git(root,["-c","alias.vida-review=!bash .githooks/ui-review","vida-review","range",base.clone(),tip.clone()])?
         signed_history(root,base)?
+        forbid(git(root,["diff","--no-renames","--name-only","-z",base.clone(),"HEAD"])?,git(root,["diff","-U0","--no-color",base.clone(),"HEAD"])?)?
+        if !git(root,["status","--porcelain","--untracked-files=all","--","blood/apps","blood/packages"])?.is_empty() {
+            fail Rejected { message: "SH1 CI requires clean apps and packages" }
+        }
         checks(root,base,false)?
+        generated(root)?
+        let _ = run("C6 audit",tool(root,"verify",["audit"]))?
         let _ = run("Blood WASM",tool(root,"web",[]))?
         return
     }
     fail Rejected { message: "vd gate --help" }
+}
+
+fn review_command(root: Tree, name: str, args: Vec<str>) -> bool needs { std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, Rejected, std.json.Bad, std.Malformed, regex.Refused } {
+    if name == "quality" && (args.len() == 1 || (args.len() == 2 && args[1] == "refresh")) {
+        std.sys.Stdio.write_out(quality(root,"HEAD",if args.len() == 2 { .Refresh } else { .Full })?)?
+        return true
+    }
+    if name == "ui" {
+        let argv: Vec<str> = ["-c","alias.vida-review=!bash .githooks/ui-review","vida-review"]
+        for arg in args.slice(1,args.len()) { argv.push(if arg == "--help" || arg == "-h" { "help" } else { arg.clone() }) }
+        std.sys.Stdio.write_out(git(root,argv)?)?
+        return true
+    }
+    false
+}
+
+fn ci_base(tree: Tree, rev: str) -> str needs { std.sys.Process } fails { std.sys.IoError, Rejected } {
+    if rev.is_empty() { fail Rejected { message: "vd gate ci BASE — вкажіть базовий коміт" } }
+    if !known(tree,rev)? { fail Rejected { message: "vd gate ci BASE — невідомий коміт $rev" } }
+    std.text.trim_end(git(tree,["rev-parse","--verify","$rev^{commit}"])?)
 }

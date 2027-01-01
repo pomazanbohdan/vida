@@ -62,7 +62,7 @@ fn link_data(link: std.json.DocNode) -> str {
     let fields = link.fields()
     while fields.next(link) is .Some(field) {
         let key = field.key_str()
-        if key != "r" { pairs.push("${quote(key)}:${field.value.encode()}") }
+        if key != "r" && key != "sourceRect" { pairs.push("${quote(key)}:${field.value.encode()}") }
     }
     std.text.join(pairs,",")
 }
@@ -106,13 +106,17 @@ fn attach(rects: Vec<Rect>, page: std.json.DocNode, proto: std.json.DocNode) -> 
             continue
         }
         let data = link_data(link)
+        let source = link.get("sourceRect")
+        let target = if source is .Some(box) { bounds(box) ?? return .None } else { r }
         // Reverse preorder, excluding the screen itself. Each node owns at most one link.
         for i in 1..zones.len() {
             let index = zones.len()-i
-            if !matches(zones[index],r) || result.owner.contains(index) { continue }
+            let candidate = if source.is_some() { rects[index] } else { zones[index] }
+            if !matches(candidate,target) || result.owner.contains(index) { continue }
             result.owner.insert(index,attributes(link,page,proto,data))
             break
         } else {
+            if source.is_some() { return .None }
             result.hot.push("{$data,\"r\":${raw.encode()}}")
         }
     }

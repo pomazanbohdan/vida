@@ -45,10 +45,17 @@ pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.
         return 0
     }
     let quiet = args.contains("-q") || args.contains("--quiet")
+    let data = ""
+    if vida.tools.exporter.convert(true,args,mut data)? != 0 { return 1 }
+    build_ir(data,quiet)?
+}
+
+pub fn build_ir(source: str, quiet: bool) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Process } fails { std.sys.IoError, std.json.Bad, std.Malformed, yaml.Error } {
+    if !vida.design.check_icons()? { return 1 }
+    if !run("git",["-c","alias.vida-review=!bash .githooks/ui-review","vida-review","check"],false)? { return 1 }
     let dir = "../build/apps/web"
     std.sys.Fs.make_dir_all(dir)?
-    if vida.tools.exporter.generate_with(true,args)? != 0 { return 1 }
-    let doc = std.json.Doc.parse(std.sys.Fs.read_text("../build/ui/vida-v1.json")?)?
+    let doc = std.json.Doc.parse(source)?
     let issue = vida.ir.validate(doc.root())
     if !issue.is_empty() {
         std.sys.Stdio.write_err_bytes(std.bytes.of_str("$issue\n"))?
@@ -57,6 +64,9 @@ pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.
     if !run("blood",["build","vida.runtime","--target","wasm32-unknown-unknown","--emit","cdylib","--frozen","-o","$dir/vida-runtime.wasm"],quiet)? { return 1 }
     let mode = if doc.root().get("conversion") is .Some(m) { m.encode() } else { r#"{"backendRequired":false,"emptyPages":[]}"# }
     std.sys.Fs.write_atomic("$dir/conversion.json",std.bytes.of_str(mode))?
+    let locales = vida.tools.exporter.translations()?
+    if locales.is_empty() { return 1 }
+    std.sys.Fs.write_atomic("$dir/locales.json",std.bytes.of_str(locales))?
     let count = package_web(doc.root(),dir)?
     if count == 0 {
         std.sys.Stdio.write_err_bytes(std.bytes.of_str("Немає екранів або ONB-01\n"))?

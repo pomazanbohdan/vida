@@ -1,18 +1,97 @@
 name: ci
-# Гейти без макета: docs/00-governance/precommit-gates.md
 on:
   push:
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   gate:
     runs-on: ubuntu-latest
+    outputs:
+      paths: ${{ steps.scope.outputs.paths }}
+      publish: ${{ steps.scope.outputs.publish }}
+      native: ${{ steps.scope.outputs.native }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: ./.github/actions/blood
-      - run: ./vd gate ci "$BASE"
+      - name: Verify owner approval before running candidate tools
+        id: approval
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          SIGNERS: ${{ vars.VIDA_UI_ALLOWED_SIGNERS }}
+          PIN: ${{ vars.VIDA_UI_GATE_SHA256 }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then
+            if [[ "$GITHUB_REF" == refs/heads/main ]]; then
+              BASE=$(git rev-parse HEAD^)
+            else
+              BASE=$(git merge-base origin/main HEAD)
+            fi
+          fi
+          [[ "$BASE" =~ ^[0-9a-f]{40}$ ]] && git cat-file -e "$BASE^{commit}" || exit 1
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          sudo install -d -m 755 /etc/vida
+          printf '%s\n' "$SIGNERS" | sudo tee /etc/vida/allowed_signers >/dev/null
+          if ! git show "$BASE:.githooks/ui-review" > "$RUNNER_TEMP/ui-review"; then
+            [[ "$PIN" =~ ^[0-9a-f]{64}$ ]]
+            cp .githooks/ui-review "$RUNNER_TEMP/ui-review"
+            echo "$PIN  $RUNNER_TEMP/ui-review" | sha256sum -c -
+          fi
+          bash "$RUNNER_TEMP/ui-review" ci "$BASE" "$GITHUB_SHA"
+      - name: Test approval policy in a disposable repository
+        run: |
+          bash .githooks/ui-review-test "$RUNNER_TEMP/ui-review"
+          if ! cmp -s "$RUNNER_TEMP/ui-review" .githooks/ui-review; then
+            bash .githooks/ui-review-test
+          fi
+      - id: scope
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          BASE: ${{ steps.approval.outputs.base }}
+        run: |
+          set -eu
+          common=(blood/packages blood/tools blood/workspace.blood blood/package.lock design/screens design/prototypes/screens.json design/system test-app/src/generated spec/l10n spec/ui spec/data spec/screens.yaml spec/nav.yaml spec/states.yaml .github/actions/blood .github/workflows/ci.yml vd vd.cmd)
+          web=("${common[@]}" blood/apps/web design/prototypes/fonts LICENSES .github/workflows/pages.yml)
+          echo "paths=${web[*]}" >> "$GITHUB_OUTPUT"
+          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            exit 1
+          fi
+          changed() {
+            git diff --quiet "$BASE" HEAD -- "$@" && return 1
+            [[ $? == 1 ]] || exit 1
+          }
+          if changed "${web[@]}"; then
+            echo 'publish=true' >> "$GITHUB_OUTPUT"
+          fi
+          if changed "${common[@]}" blood/apps/mobile blood/apps/desktop .github/workflows/native.yml; then
+            echo 'native=true' >> "$GITHUB_OUTPUT"
+          fi
+      - run: pipx install lizard==1.21.0
+      - uses: ./.github/actions/blood
+      - run: /usr/bin/timeout -k 5 180 bash .githooks/quality-test
+      - run: ./vd gate ci "$BASE"
+        env:
+          BASE: ${{ steps.approval.outputs.base }}
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.scope.outputs.publish == 'true'
+        with:
+          path: build/apps/web
+  pages:
+    needs: gate
+    if: needs.gate.outputs.publish == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      paths: ${{ needs.gate.outputs.paths }}
+  native:
+    needs: gate
+    if: needs.gate.outputs.native == 'true'
+    uses: ./.github/workflows/native.yml

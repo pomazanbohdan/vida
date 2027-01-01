@@ -14,17 +14,23 @@ fn save(path: str, content: str, check: bool) -> bool needs { std.sys.Fs } fails
 
 pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Env, std.sys.Process } fails { std.sys.IoError, std.Malformed, std.json.Bad, regex.Refused } {
     if args.contains("--help") || args.contains("-h") {
-        std.sys.Stdio.write_out("vd generate [--check] [--refresh] [-q]\nЗібрати екрани з vida.fig і переходів прототипу через OpenPencil.\n--check  Звірити всі файли без зміни test-app/src/generated.\n--refresh  Прочитати .fig заново й оновити кеш.\n-q, --quiet  Лише помилки.\n")?
+        std.sys.Stdio.write_out("vd generate [--icons | --check | --sync-source | --refresh] [-q]\n--fetch-icons  Завантажити повні набори з перевіркою SHA-256.\n--find-icon TERM  Знайти до 5 назв на набір.\n--icon SET:NAME  SVG для OpenPencil із локального набору.\n--icons  Перевірити іконки й ручне малювання без експорту.\nЗібрати екрани з vida.fig і переходів прототипу через OpenPencil.\n--check  Звірити всі файли без зміни test-app/src/generated.\n--sync-source  Оновити лише хеш джерел після повного збігу даних і погодження UI.\n--refresh  Прочитати .fig заново й оновити кеш.\n-q, --quiet  Лише помилки.\n")?
+        return 0
+    }
+    if args.len() == 1 && args[0] == "--fetch-icons" { return vida.design.fetch_icons()? }
+    if args.len() == 2 && args[0] == "--find-icon" { return vida.design.find_icon(args[1])? }
+    if args.len() == 2 && args[0] == "--icon" { return vida.design.print_icon(args[1])? }
+    if args.len() == 1 && args[0] == "--icons" {
+        if !vida.design.check_icons()? { return 1 }
+        std.sys.Stdio.write_out("Iconify OK · lucide tabler ph mdi fluent\n")?
         return 0
     }
     let quiet = args.contains("-q") || args.contains("--quiet")
-    let check = args.contains("--check")
+    let sync = args.contains("--sync-source")
+    let check = args.contains("--check") || sync
     let refresh = args.contains("--refresh")
-    let expected: u64 = 0
-    if quiet { expected += 1 }
-    if check { expected += 1 }
-    if refresh { expected += 1 }
-    if expected != args.len() { std.sys.Stdio.write_err_bytes(std.bytes.of_str("vd generate --help\n"))?; return 2 }
+    let status = validate_flags(args)?
+    if status != 0 { return status }
     let custom = std.os.env("OPENPENCIL") ?? ""
     let cacheable = custom.is_empty() && (std.os.env("VIDA_NOCACHE") ?? "").is_empty()
     let hash = vida.design.extraction_key()?
@@ -33,26 +39,27 @@ pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.
     let cache = "../build/cache/vida-openpencil.json"
     let stamp = "../build/cache/vida-openpencil.sha256"
     let receipt = "../build/cache/vida-generated.sha256"
-    if cacheable && !refresh && !check && (std.sys.Fs.read_text(receipt) ?? "") == (vida.design.hash_file("$root/index.json") ?? "-") && (vida.design.current(root,key) ?? false) {
+    if !refresh && !check && cacheable && fresh(root,receipt,key) {
+        if !vida.design.check_icons()? { return 1 }
         if !quiet { std.sys.Stdio.write_out("Без змін · test-app/src/generated\n")? }
         return 0
     }
-    let saved = if cacheable && !refresh { std.sys.Fs.read_text(stamp) ?? "" } else { "" }
-    let data = if saved.starts_with(hash) { std.sys.Fs.read_text(cache) ?? "" } else { "" }
-    let cached = !data.is_empty() && saved == "$hash${vida.design.digest(std.bytes.of_str(data))}"
-    if !cached { data = vida.design.read_fig("tools/generate/read.js",custom)? }
-    if data.is_empty() { return reject("OpenPencil не повернув екрани")? }
-    let raw = std.json.Doc.parse(data)?
-    let proto = std.json.Doc.parse(std.sys.Fs.read_text("../design/prototypes/screens.json")?)?
-    let issue = "Некоректна відповідь OpenPencil"
-    let .Some(out) = build(raw.root(),proto.root(),mut issue)? else { return reject(issue)? }
-    if cacheable && !cached {
-        std.sys.Fs.make_dir_all("../build/cache")?
-        std.sys.Fs.write_atomic(cache,std.bytes.of_str(data))?
-        let stamp_value = "$hash${vida.design.digest(std.bytes.of_str(data))}"
-        std.sys.Fs.write_atomic(stamp,std.bytes.of_str(stamp_value))?
+    let opts = Inputs { cache: cache, stamp: stamp, hash: hash, custom: custom, cacheable: cacheable, refresh: refresh }
+    let out = load_output(opts)?
+    let .Some(output) = out else { return 1 }
+    let .Some(images) = output.files.lookup("icons.json") else { return 1 }
+    if !vida.design.icons_ok(images)? { return 1 }
+    let status = reconcile_sections(root,output,check)?
+    if status != 0 { return status }
+    let saved_output = save_files(root,output,key,receipt,Flags { check: check, cacheable: cacheable, sync })?
+    if saved_output != 0 { return saved_output }
+    if !quiet {
+        std.sys.Stdio.write_out("Екрани ${output.screens} · переходи ${output.attached} · прозорі зони ${output.overlays} · значки ${output.icons}\n")?
     }
-    out.files.insert("palettes.json",std.sys.Fs.read_text("../design/system/palettes.json")?)
+    0
+}
+
+fn reconcile_sections(root: str, out: Output, check: bool) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
     if !check { std.sys.Fs.make_dir_all("$root/screens")? }
     if std.sys.Fs.exists("$root/screens")? {
         for file in std.sys.Fs.list("$root/screens")? {
@@ -65,6 +72,15 @@ pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.
             std.sys.Fs.remove("$root/screens/$name")?
         }
     }
+    0
+}
+
+@derive(Copy)
+struct Flags { check: bool, cacheable: bool, sync: bool }
+
+fn save_files(root: str, out: Output, key: str, receipt: str, flags: Flags) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let check = flags.check
+    let cacheable = flags.cacheable
     let hashes = Vec.new<str>()
     for name in vida.design.file_list(out.sections) {
         let .Some(content) = out.files.get_view(name) else { return 1 }
@@ -74,12 +90,122 @@ pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.
     let digest = vida.design.digest(std.bytes.of_str(std.text.join(hashes,"")))
     let manifest = vida.design.Manifest { source: key.clone(), screens: out.screens, sections: out.sections.clone(), content: move digest }
     let index = "${std.json.encode(manifest)}\n"
-    if !save("$root/index.json",index,check)? { return reject("Застарілий index.json")? }
+    if flags.sync && !same_manifest(std.sys.Fs.read_text("$root/index.json")?,manifest) { return reject("Змінився вміст index.json")? }
+    if !save("$root/index.json",index,check && !flags.sync)? { return reject("Застарілий index.json")? }
     if cacheable {
         let _ = save(receipt,vida.design.digest(std.bytes.of_str(index)),false)?
     }
-    if !quiet {
-        std.sys.Stdio.write_out("Екрани ${out.screens} · переходи ${out.attached} · прозорі зони ${out.overlays} · значки ${out.icons}\n")?
-    }
     0
+}
+
+struct Inputs { cache: str, stamp: str, hash: str, custom: str, cacheable: bool, refresh: bool }
+
+fn load_output(opts: Inputs) -> Option<Output> needs { std.sys.Fs, std.sys.Stdio, std.sys.Process } fails { std.sys.IoError, std.Malformed, std.json.Bad, regex.Refused } {
+    let cache = opts.cache
+    let stamp = opts.stamp
+    let hash = opts.hash
+    let custom = opts.custom
+    let cacheable = opts.cacheable
+    let refresh = opts.refresh
+    let saved = if cacheable && !refresh { std.sys.Fs.read_text(stamp) ?? "" } else { "" }
+    let data = if saved.starts_with(hash) { std.sys.Fs.read_text(cache) ?? "" } else { "" }
+    let cached = !data.is_empty() && saved == "$hash${vida.design.digest(std.bytes.of_str(data))}"
+    if !cached { data = vida.design.read_fig("tools/generate/read.js",custom)? }
+    if data.is_empty() { let _ = reject("OpenPencil не повернув екрани")?; return .None }
+    let raw = std.json.Doc.parse(data)?
+    if !source_icons(raw.root())? { return .None }
+    let proto = std.json.Doc.parse(std.sys.Fs.read_text("../design/prototypes/screens.json")?)?
+    let issue = "Некоректна відповідь OpenPencil"
+    let .Some(out) = build(raw.root(),proto.root(),mut issue)? else { let _ = reject(issue)?; return .None }
+    if cacheable && !cached {
+        std.sys.Fs.make_dir_all("../build/cache")?
+        std.sys.Fs.write_atomic(cache,std.bytes.of_str(data))?
+        let stamp_value = "$hash${vida.design.digest(std.bytes.of_str(data))}"
+        std.sys.Fs.write_atomic(stamp,std.bytes.of_str(stamp_value))?
+    }
+    out.files.insert("palettes.json",std.sys.Fs.read_text("../design/system/palettes.json")?)
+    .Some(move out)
+}
+
+fn validate_flags(args: Vec<str>) -> u8 needs { std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
+    let quiet = args.contains("-q") || args.contains("--quiet")
+    let check = args.contains("--check")
+    let refresh = args.contains("--refresh")
+    let sync = args.contains("--sync-source")
+    if sync && (check || refresh) { return 2 }
+    if !check || refresh {
+        let guard = std.sys.command("git")
+        guard.args = ["-c","alias.vida-review=!bash .githooks/ui-review","vida-review","derived"]
+        guard.stderr = .Inherit
+        if std.sys.Process.run_status(guard)?.status != (std.sys.Exit.Code { code: 0 }) { return 1 }
+    }
+    let expected: u64 = 0
+    if quiet { expected += 1 }
+    if check || sync { expected += 1 }
+    if refresh { expected += 1 }
+    if expected != args.len() { std.sys.Stdio.write_err_bytes(std.bytes.of_str("vd generate --help\n"))?; return 2 }
+    0
+}
+
+fn same_manifest(current: str, expected: vida.design.Manifest) -> bool {
+    let old = std.json.decode<vida.design.Manifest>(current) catch { std.json.Bad { .. } => return false, }
+    if current != "${std.json.encode(old)}\n" { return false }
+    old.source = expected.source.clone()
+    std.json.encode(old) == std.json.encode(expected)
+}
+
+test "metadata sync refuses changed screens, extra fields and malformed manifests" {
+    let expected = vida.design.Manifest { source: "new", screens: 1, sections: ["ONB"], content: "same" }
+    let old = std.text.replace(std.json.encode(expected),"new","old")
+    assert same_manifest("$old\n",expected)
+    assert !same_manifest(std.text.replace("$old\n","same","other"),expected)
+    assert !same_manifest(std.text.replace("$old\n","ONB","RCV"),expected)
+    assert !same_manifest(std.text.replace("$old\n","1","2"),expected)
+    assert !same_manifest(std.text.replace("$old\n","{","{\"extra\":1,"),expected)
+    assert !same_manifest("{}",expected)
+}
+
+fn fresh(root: str, receipt: str, key: str) -> bool needs { std.sys.Fs } {
+    (std.sys.Fs.read_text(receipt) ?? "") == (vida.design.hash_file("$root/index.json") ?? "-") && (vida.design.current(root,key) ?? false)
+}
+
+fn source_icons(root: std.json.DocNode) -> bool needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let variants = std.json.Doc.parse(std.sys.Fs.read_text("../design/system/iconify/variants.json")?)?
+    let screens = root.get("screens") ?? return false
+    let icons = root.get("icons") ?? return false
+    let checked = Set.new<str>()
+    for i in 0..screens.len() {
+        let screen = screens.at(i) ?? return false
+        let issue = source_issue(screen,icons,variants.root(),mut checked)
+        if !issue.is_empty() {
+            let _ = reject("Iconify: ${vida.ir.text(screen,"name")} · $issue")?
+            return false
+        }
+    }
+    true
+}
+
+fn source_issue(node: std.json.DocNode, icons: std.json.DocNode, variants: std.json.DocNode, mut checked: Set<str>) -> str {
+    if vida.ir.text(node,"type") == "VECTOR" { return "unbound vector" }
+    if node.get("svg") is .Some(ref) {
+        let id = ref.as_str() ?? return "invalid SVG reference"
+        let key = vida.ir.text(node,"icon")
+        if key.is_empty() { key = "~${vida.ir.text(node,"name")}" }
+        if !checked.insert("$key/$id") { return "" }
+        let allowed = variants.get(key) ?? return "unknown component $key"
+        let data = vida.ir.text(icons,id)
+        let hash = vida.design.digest(std.bytes.of_str(data))
+        for i in 0..allowed.len() {
+            let value = allowed.at(i) ?? continue
+            if (value.as_str() ?? "") == hash { return "" }
+        }
+        return "unapproved SVG $key"
+    }
+    let children = node.get("children") ?? return ""
+    for i in 0..children.len() {
+        let child = children.at(i) ?? return "invalid child"
+        let issue = source_issue(child,icons,variants,mut checked)
+        if !issue.is_empty() { return issue.clone() }
+    }
+    ""
 }

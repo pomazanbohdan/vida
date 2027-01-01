@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# Run against a disposable, dependency-free identity package. No build cache or source writes in the checkout.
+set -euo pipefail
+export LC_ALL=C
+dir=$(mktemp -d)
+trap 'rm -rf -- "$dir"' EXIT
+cp blood/packages/identity/*.blood "$dir/"
+cd "$dir"
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
+blood test --frozen --engine vm >control 2>&1 || { cat control; exit 1; }
+grep -Eq 'executed=[1-9][0-9]* .*failed=0 skipped=0 refused=0' control
+probe() {
+  local file=$1 fn=$2 title=$3 cc=$4
+  # Restricted to straight statements and single-line guards. Refuse unfamiliar syntax.
+  awk -v fn="$fn" '
+    $0 ~ "^pub fn " fn "\\(" { inside=1; found++ }
+    /^}/ && inside { inside=0 }
+    inside && !/^pub fn/ {
+      if (/^ *$/ || /^ *\/\//) { print; next }
+      if (!/^    (if .* \{ return .* \}|let .*|[a-z0-9_]+)$/) exit 2
+      print "    let _ = vida_probe_" ++n "()"
+    }
+    { print }
+    END {
+      if (found!=1 || inside || !n) exit 2
+      for(i=1;i<=n;i++) print "fn vida_probe_" i "() -> u32 { 1 }"
+      print n >"count"
+    }' "$file" >instrumented
+  cp "$file" original
+  cp instrumented "$file"
+  blood test --frozen --engine vm --trace "vida.identity.$title" >trace 2>&1 || { tail trace; exit 1; }
+  cp original "$file"
+  grep -q 'pass cases=' trace
+  awk -v name="$fn" -v cc="$cc" -v n="$(cat count)" '
+    /TraceKind.Call vida.identity:vida.identity.vida_probe_[0-9]+$/ { hit[$NF]=1 }
+    END {
+      for(i in hit) k++
+      score=cc+cc*cc*(1-k/n)^3
+      printf "%s lines %d/%d CRAP %.2f\n",name,k,n,score
+      if (!k || k!=n || cc<1 || score>=6) exit 1
+    }' trace
+}
+mutate() {
+  local file=$1 expr=$2 test=$3
+  cp "$file" original
+  sed "$expr" original >"$file"
+  if cmp -s original "$file"; then echo "stale mutation $expr"; exit 1; fi
+  if blood test --frozen --engine vm >result 2>&1; then echo "survived $expr"; exit 1; fi
+  awk -v title="vida.identity.$test (" '
+    /^vida[.]identity[.]/ { target = index($0,title)==1 }
+    /fail cases=.*assertion_failed/ && target { killed=1 }
+    END { exit !killed }
+  ' result && grep -q 'failed=1 skipped=0 refused=0' result || { tail result; exit 1; }
+  cp original "$file"
+}
+policy='recovery policy fails closed without imposing composition or maximum length'
+avatar='avatar clamps both edges after pan, zoom and quarter turn'
+probe recovery.blood recovery_policy "$policy" "$1"
+probe avatar.blood avatar_axis "$avatar" "$2"
+mutate recovery.blood 's/count < 15/count <= 15/' "$policy"
+mutate recovery.blood 's/if !matches/if matches/' "$policy"
+mutate avatar.blood 's/let radius = side \/ 2.0/let radius = side \/ 3.0/' "$avatar"
+echo 'C9 identity 3/3 mutations killed'

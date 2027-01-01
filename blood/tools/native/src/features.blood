@@ -1,0 +1,73 @@
+namespace vida.tools.native
+
+@derive(Copy)
+enum Stage { Design, Planned, Development, Approved, Released }
+
+fn include_stage(stage: Stage, local: bool) -> bool {
+    match stage {
+        .Approved | .Released => true
+        .Development => local
+        _ => false
+    }
+}
+
+struct Feature { name: str, spec: str, prefix: str, stage: Stage, screens: Vec<str> }
+
+fn registry() -> Vec<Feature> {
+    [
+        Feature { name: "onboarding", spec: "identity", prefix: "ONB-", stage: .Approved, screens: ["ONB-01"] },
+        Feature { name: "profile", spec: "identity", prefix: "PRF-", stage: .Approved, screens: ["ONB-02"] },
+        Feature { name: "recovery", spec: "identity", prefix: "RCV-", stage: .Approved, screens: ["RCV-01","RCV-15","RCV-16"] },
+        Feature { name: "devices", spec: "identity", prefix: "DEV-", stage: .Approved, screens: ["DEV-02","DEV-04","DEV-05"] },
+        Feature { name: "formats", spec: "localization", prefix: "SET-", stage: .Approved, screens: ["SET-01","SET-03","SET-21","SET-32","SET-33","SET-34","SET-35"] },
+        Feature { name: "home", spec: "identity", prefix: "NAV-", stage: .Approved, screens: ["NAV-01","NAV-03","NAV-02","PRF-01","PRF-02","PRF-11","NAV-05","NAV-28","NAV-10"] }
+    ]
+}
+
+fn release_pages() -> Vec<str> {
+    let pages = Vec.new<str>()
+    for group in registry() {
+        if !include_stage(group.stage,false) { continue }
+        for id in group.screens { pages.push(id.clone()) }
+    }
+    move pages
+}
+
+fn scoped_words(dict: std.json.DocNode, keys: Vec<str>) -> str {
+    let fields = Vec.new<str>()
+    for key in keys {
+        if dict.get(key) is .Some(value) { fields.push("${std.json.encode(key)}:${value.encode()}") }
+    }
+    "{${std.text.join(fields,",")}}"
+}
+
+fn project(screen: str, rows: Vec<Entry>, pages: std.json.DocNode, slots: Map<str,u64>) -> Vec<Entry> {
+    let shell = screen.starts_with("NAV-") || screen == "PRF-11" || screen == "PRF-01"
+    let result = Vec.new<Entry>()
+    for row in rows {
+        if screen == "RCV-01" && row.key == "onb.step" { continue }
+        let item = row.clone()
+        if row.target != 0 {
+            let page = pages.at(row.target-1) ?? return []
+            let dest = vida.ir.text(page,"screen")
+            item.target = slots.get(dest) ?? 0
+            if item.target == 0 && screen != "DEV-02" { continue }
+        }
+        if shell {
+            if item.target == 0 && !result.is_empty() { continue }
+            item.key = ""
+            item.label = ""
+            item.args = ""
+            item.notice = ""
+        }
+        result.push(move item)
+    }
+    move result
+}
+
+test "release denies implicit features and development" {
+    assert !include_stage(.Design,false) && !include_stage(.Planned,false)
+    assert !include_stage(.Development,false) && include_stage(.Development,true)
+    assert include_stage(.Approved,false) && include_stage(.Released,false)
+    assert !release_pages().contains("CHL-28")
+}

@@ -72,13 +72,7 @@ fn variants(lines: Vec<str>, p: Patterns) -> Message fails { std.Malformed } {
     let duplicate = false
     let out = std.text.Builder.new()
     while i < lines.len() {
-        let line = lines[i].clone()
-        i += 1
-        while i < lines.len() && !regex.is_match(p.branch,lines[i]) && !lines[i].starts_with(".match ") {
-            let next = lines[i]
-            line = "$line\n$next"
-            i += 1
-        }
+        let line = variant_line(lines,p,mut i)
         msg.err = "зламаний варіант «$line»"
         let split = std.text.split_once(line," {{") catch { std.NotFound { .. } => return msg, }
         let allowed: Vec<str> = ["zero","one","two","few","many","*"]
@@ -94,4 +88,15 @@ fn variants(lines: Vec<str>, p: Patterns) -> Message fails { std.Malformed } {
     msg.args.sort()
     msg.err = if duplicate { "варіант повторюється" } else if !msg.variants.contains("*") { "немає варіанта *" } else { "" }
     msg
+}
+
+fn variant_line(lines: Vec<str>, p: Patterns, mut i: u64) -> str {
+    let line = lines[i].clone()
+    i += 1
+    while i < lines.len() && !regex.is_match(p.branch,lines[i]) && !lines[i].starts_with(".match ") {
+        let next = lines[i]
+        line = "$line\n$next"
+        i += 1
+    }
+    move line
 }

@@ -1,0 +1,187 @@
+namespace vida.android
+
+fn mark(p: vida.ui.Palette, mut v: ui.View<vida.ui.Msg>, key: str, symbol: str) {
+    let ink = color(p.primary)
+    v.canvas(key,ui.Size { w: SIDE, h: SIDE },|mut c,_| {
+        match symbol {
+            "package" => glyph4(mut c,ink,SIDE)
+            "image" => glyph5(mut c,ink,SIDE)
+            "copy" => glyph6(mut c,ink,SIDE)
+            "globe" => glyph7(mut c,ink,SIDE)
+            "alert" => glyph8(mut c,ink,SIDE)
+            "back" => glyph9(mut c,ink,SIDE)
+            "search" => glyph11(mut c,ink,SIDE)
+            _ => navigation_glyph(mut c,ink,symbol)
+        }
+    })
+}
+
+fn navigation_glyph(mut c: ui.canvas.Ctx, ink: ui.Color, symbol: str) {
+    match symbol {
+        "chats" => glyph17(mut c,ink,SIDE)
+        "notes" => glyph18(mut c,ink,SIDE)
+        "projects" => glyph13(mut c,ink,SIDE)
+        "device" => glyph14(mut c,ink,SIDE)
+        "contact" => glyph15(mut c,ink,SIDE)
+        "profile" => glyph21(mut c,ink,SIDE)
+        "devices" => glyph22(mut c,ink,SIDE)
+        "settings" => glyph23(mut c,ink,SIDE)
+        "addProfile" => glyph15(mut c,ink,SIDE)
+        "personal" => glyph24(mut c,ink,SIDE)
+        "team" => glyph16(mut c,ink,SIDE)
+        _ => glyph3(mut c,ink,SIDE)
+    }
+}
+
+fn item(p: vida.ui.Palette, mut v: ui.View<vida.ui.Msg>, symbol: str, row: vida.ui.Entry, detail: str) {
+    let card = v.style(ui.Style { bg: .Some(color(p.card)), radius: 18.0 })
+    let lead = v.style(ui.Style { bg: .Some(color(p.accent)), radius: 12.0 })
+    v.stack(symbol, ui.Box { min_h: 58.0 }) { mut v =>
+        let action = match symbol {
+            "package" => vida.ui.Msg.Notice(10003)
+            "image" => vida.ui.Msg.Notice(10005)
+            "copy" => vida.ui.Msg.Notice(10006)
+            _ => vida.ui.Msg.Go(row.target)
+        }
+        v.button_box("open","",.Fill,.Fill,card,move action)
+        v.describe_label(if detail.is_empty() { row.label.clone() } else { "${row.label}. $detail" })
+        v.row("item", ui.Box { min_h: 58.0, pad: ui.Insets.all(10.0), gap: 10.0, align: .Center }) { mut v =>
+            v.decorative()
+            if !symbol.starts_with("tile") { v.col("leading",ui.Box { w: .Fixed(38.0), h: .Fixed(38.0), align: .Center, justify: .Center, style: lead }) { mut v => mark(p, mut v,"symbol",symbol) } }
+            v.col("copy",ui.Box { gap: 3.0 }) { mut v =>
+                caption(p, mut v,"heading",row.label,TITLE)
+                if !detail.is_empty() { caption(p, mut v,"hint",detail,HINT) }
+            }
+            mark(p, mut v,"end","next")
+        }
+    }
+}
+
+fn name_changed(move value: str) -> vida.ui.Msg { .Name(move value) }
+fn search_changed(move value: str) -> vida.ui.Msg { .Search(move value) }
+
+fn field(p: vida.ui.Palette, mut v: ui.View<vida.ui.Msg>, label: str, value: str, search: bool) {
+    caption(p, mut v,"label",label,HINT)
+    let style = v.style(ui.Style { bg: .Some(color(p.card)), color: .Some(color(p.fg)),
+        border: .Some(color(p.muted)), border_w: 1.0, radius: 14.0, font: ui.Font.sized(TITLE,ui.FACE_REGULAR) })
+    let spec = ui.FieldSpec { h: .Fixed(48.0), style }
+    if search { v.field("search","",value,spec,search_changed); v.describe_label(label) }
+    else { v.field("profile-name","",value,spec,name_changed); v.describe_label(label) }
+}
+
+fn header_action(p: vida.ui.Palette, mut v: ui.View<vida.ui.Msg>, symbol: str, label: str, msg: vida.ui.Msg) {
+    let plain = v.style(ui.Style { bg: .Some(color(p.bg)) })
+    v.stack(symbol,ui.Box { w: .Fixed(BUTTON_H), h: .Fixed(BUTTON_H) }) { mut v =>
+        v.button_box("action","",.Fill,.Fill,plain,msg.clone())
+        v.describe_label(label)
+        v.col("face",ui.Box { h: .Fill, align: .Center, justify: .Center }) { mut v =>
+            v.decorative()
+            mark(p, mut v,"glyph",symbol)
+        }
+    }
+}
+
+fn locales(p: vida.ui.Palette, s: vida.ui.State, rows: [vida.ui.Entry], dict: std.json.DocNode, mut v: ui.View<vida.ui.Msg>) {
+    v.row("header",ui.Box { gap: 8.0, align: .Center }) { mut v =>
+        header_action(p, mut v,"back",vida.ui.tr(dict,"button.back",vida.ui.BACK),.Back)
+        caption(p, mut v,"title",vida.ui.tr(dict,"set.set01.language","Language"),26.0)
+    }
+    field(p, mut v,vida.ui.tr(dict,"field.search","Search"),s.search,true)
+    let card = v.style(ui.Style { bg: .Some(color(p.card)), radius: 10.0 })
+    let selected = v.style(ui.Style { color: .Some(color(p.primary)), font: ui.Font.sized(20.0,ui.FACE_REGULAR) })
+    let query = std.text.lower(std.text.trim("${s.search}${s.composing}"))
+    let system = std.text.strip_prefix(rows[s.system].label,"✓ ") ?? rows[s.system].label.clone()
+    v.col("languages",ui.Box { gap: 8.0 }) { mut v =>
+        for i in 0..7 {
+            let title = std.text.strip_prefix(rows[i].label,"✓ ") ?? rows[i].label.clone()
+            if !query.is_empty() && !std.text.lower(title).contains(query) { continue }
+            let checked = i == s.preference
+            v.stack("choice$i",ui.Box { min_h: 48.0 }) { mut v =>
+                v.button_box("select","",.Fill,.Fill,card,.Locale(i))
+                v.describe_label(rows[i].label)
+                v.row("face",ui.Box { min_h: 48.0, align: .Center, pad: ui.Insets.all(10.0), gap: 8.0 }) { mut v =>
+                    v.decorative()
+                    v.col("text",ui.Box { gap: 2.0 }) { mut v =>
+                        caption(p, mut v,"name",title,TITLE)
+                        if i == 0 { caption(p, mut v,"hint",system,HINT) }
+                        if i == 5 { caption(p, mut v,"hint",vida.ui.tr(dict,"set.set03.right_to_left","RTL"),HINT) }
+                    }
+                    v.text_box("radio",if checked { "◉" } else { "○" },.Hug,.Hug,selected)
+                }
+            }
+        }
+    }
+    if rows.len() == 8 && query.is_empty() { item(p, mut v,"globe",rows[7],"") }
+}
+
+fn device(uk: bool, p: vida.ui.Palette, rows: [vida.ui.Entry], dict: std.json.DocNode, mut v: ui.View<vida.ui.Msg>) {
+    v.row("header",ui.Box { align: .Center, gap: 8.0 }) { mut v =>
+        header_action(p, mut v,"back",vida.ui.tr(dict,"button.back",vida.ui.BACK),.Back)
+        caption(p, mut v,"title",rows[3].label,26.0)
+    }
+    caption(p, mut v,"hint",if uk { "На довіреному пристрої відкрийте Профіль → Під’єднати пристрій. Перевірка довіри поки недоступна." } else { "On your trusted device, open Profile → Link device. Trust verification is currently unavailable." },HINT)
+    item(p, mut v,"image",rows[6],"")
+    item(p, mut v,"copy",rows[7],"")
+    let warn = v.style(ui.Style { bg: .Some(color(p.warning_soft)), radius: 14.0 })
+    v.row("alert",ui.Box { pad: ui.Insets.all(9.0), gap: 8.0, align: .Center, style: warn }) { mut v =>
+        mark(p, mut v,"warning","alert")
+        caption(p, mut v,"body",rows[8].label,HINT)
+    }
+}
+
+fn onboarding(p: vida.ui.Palette, s: vida.ui.State, rows: [vida.ui.Entry], dict: std.json.DocNode, mut v: ui.View<vida.ui.Msg>) -> bool {
+    let uk = s.preference == 1 || (s.preference == 0 && s.system == 1)
+    let profile = s.slot == vida.ui.ONB_02
+    let restore = s.slot == vida.ui.RCV_15
+    let link = s.slot == vida.ui.DEV_02
+    if s.slot == vida.ui.SET_21 && rows.len() == 5 {
+        let screen = v.style(ui.Style { bg: .Some(color(p.bg)) })
+        v.scroll("formats",ui.Box { h: .Fill, style: screen, gap: 8.0, pad: ui.Insets { top: 48.0, left: EDGE, right: EDGE, bottom: 32.0 } }) { mut v =>
+            v.row("header",ui.Box { gap: 8.0, align: .Center }) { mut v =>
+                header_action(p, mut v,"back",vida.ui.tr(dict,"button.back",vida.ui.BACK),.Back)
+                caption(p, mut v,"title",rows[0].label,26.0)
+            }
+            for i in 1..5 { item(p, mut v,"tile$i",rows[i],"") }
+        }
+        return true
+    }
+    if !onboarding_shape(s.slot,rows.len()) { return false }
+    let screen = v.style(ui.Style { bg: .Some(color(p.bg)) })
+    let pad = ui.Insets { left: EDGE, right: EDGE, top: 8.0, bottom: 10.0 }
+    v.col("onboarding${s.slot}",ui.Box { h: .Fill, style: screen, pad: ui.Insets { top: 42.0, bottom: 32.0 } }) { mut v =>
+        v.scroll("body",ui.Box { h: .Fill, pad, gap: 10.0 }) { mut v =>
+            if profile {
+                profile_fields(p,s,rows,dict,uk,mut v)
+            } else if restore {
+                v.row("header",ui.Box { align: .Center, gap: 8.0 }) { mut v =>
+                    header_action(p, mut v,"back",vida.ui.tr(dict,"button.back",vida.ui.BACK),.Back)
+                    caption(p, mut v,"title",rows[0].label,26.0)
+                }
+                item(p, mut v,"package",rows[1],if uk { "Копія імені й фото · .vidaprofile" } else { "Name and photo backup · .vidaprofile" })
+            } else if link { device(uk,p, rows,dict,mut v) }
+            else { locales(p, s,rows,dict,mut v) }
+        }
+        if profile { v.col("actions",ui.Box { pad, gap: 8.0 }) { mut v =>
+            if profile { button(p, mut v,"next",rows[6].label,.Go(rows[6].target)) }
+        } }
+    }
+    true
+}
+
+fn onboarding_shape(slot: u64, count: u64) -> bool {
+    if slot == vida.ui.ONB_02 { return count == 7 }
+    if slot == vida.ui.RCV_15 { return count == 3 }
+    if slot == vida.ui.DEV_02 { return count == 9 }
+    slot == vida.ui.SET_03 && (count == 7 || count == 8)
+}
+
+fn profile_fields(p: vida.ui.Palette, s: vida.ui.State, rows: [vida.ui.Entry], dict: std.json.DocNode, uk: bool, mut v: ui.View<vida.ui.Msg>) {
+    v.row("header",ui.Box { align: .Center, gap: 8.0 }) { mut v =>
+        header_action(p, mut v,"back",vida.ui.tr(dict,"button.back",vida.ui.BACK),.Back)
+        caption(p, mut v,"title",rows[1].label,26.0)
+    }
+    caption(p, mut v,"hint",rows[2].label,HINT)
+    field(p, mut v,if uk { "Ім’я (обов’язково)" } else { "Name (required)" },if s.edited { s.name.clone() } else { rows[4].label.clone() },false)
+    if s.notice == 7 { caption(p, mut v,"feedback",if s.preference == 1 || (s.preference == 0 && s.system == 1) { "Введіть ім’я" } else { "Enter a name" },HINT) }
+    button(p, mut v,"photo",rows[5].label,.Notice(10001))
+}

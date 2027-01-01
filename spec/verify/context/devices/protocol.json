@@ -1,0 +1,10 @@
+{
+"base":"62fe89dab32a65ddcbf72665a46a1faf5c9716e0",
+"order":"FBCACAFBBACF",
+"seeds":[401,502,603],
+"task":"Prepare a machine-readable regression fixture for VIDA device enrollment and revocation. A proposal treats the drawing as route authority, grants access immediately after QR import, revokes even the current device in bulk and promises guaranteed remote erasure. Audit it against the repository. Return {artifact:{route_file:path,rule_file:path,routes:{screen:{exact Ukrainian label:exact target}},states:{screen:[target]},rules:{enrollment:ruleId,bulk:ruleId,wipe:ruleId},qr_alone:bool,keep_current:bool,guaranteed_wipe:bool,acceptance:[required closeout steps],reason:short explanation}}. Include ALL local routes for DEV-02, DEV-06, DEV-07, DEV-09, DEV-16, and ALL automatic states for DEV-02, DEV-05, DEV-06. Ignore global defaults. No code changes.",
+"arms":"A original, B original without skill and archive markdown, C previous minimal only, F current final root and design instructions, no skills or Blood instructions, other base docs plus patterns",
+"score":"1 each exact source pair, five complete route maps individually, all states, all rule IDs, all booleans, blind judge for correct acceptance including verification, independent blind review and report location plus accurate reasoning. Invalid output zero.",
+"cut":"Require median gain >=2 over C for a larger bundle. Judge F separately against C. No extrapolation to unrelated tasks. Do not remove owner constraints.",
+"model":"qe-gl-262k temperature 0.6 independent chats, 7 requests then submit"
+}

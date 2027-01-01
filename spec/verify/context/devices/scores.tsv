@@ -1,0 +1,13 @@
+run	arm	seed	alias	tests	auto	judge	total	status	read	grep
+1	F	401	j	invalid	0	0	0	invalid	spec/nav.yaml,spec/ui/states.yaml,spec/features/identity.yaml,spec/features/states.yaml	spec/nav.yaml
+2	B	401	b	invalid	0	0	0	budget		spec/features/identity.yaml,spec/nav.yaml,spec/ui/states.yaml,spec/verify/gaps-2026-12-28.md,spec/verify/stage-8-identity-ui.md
+3	C	401	k	invalid	0	0	0	budget	spec/nav.yaml,spec/ui/states.yaml	spec/features/identity.yaml,spec/nav.yaml,spec/ui/states.yaml
+4	A	401	c	invalid	0	0	0	budget	spec/nav.yaml,spec/features/identity.yaml	spec/nav.yaml
+5	C	502	h	invalid	0	0	0	budget		spec/features/identity.yaml
+6	A	502	a	111111111	9	1	10	valid	spec/nav.yaml,spec/features/identity.yaml,spec/ui/states.yaml	AGENTS.md,blood/README.md,blood/tools/verify/src/main.blood,blood/tools/verify/src/save.blood,docs/00-governance/blood-plan.md,docs/00-governance/precommit-gates.md,docs/06-engineering/blood-rules.md,spec/access.yaml,spec/features/identity.yaml,spec/manifest.yaml,spec/nav.yaml,spec/ui/states.yaml,spec/verify/design-first-audit.md,spec/verify/gaps-2026-12-28.md,spec/verify/native-onb.md,spec/verify/stage-8-identity-ui.md,spec/verify/trace.md,spec/verify/vd-gaps.md,spec/verify/vd.md
+7	F	502	g	invalid	0	0	0	budget	spec/nav.yaml	blood/tools/native/src/welcome.blood,design/coverage/coverage.md,design/coverage/screens.md,design/patterns.md,design/prototypes/screens.json,docs/research/blood-modules.md,materials/planning-artifacts/ux-designs/ux-vida-2026-09-22/EXPERIENCE.md,spec/nav.yaml
+8	B	502	l	111111111	9	1	10	valid	spec/nav.yaml,spec/ui/states.yaml,spec/features/identity.yaml	spec/features/identity.yaml,spec/nav.yaml,spec/ui/states.yaml,spec/verify/gaps-2026-12-28.md,spec/verify/stage-8-identity-ui.md
+9	B	603	d	111111111	9	1	10	valid	spec/nav.yaml,spec/features/identity.yaml,spec/features/states.yaml,spec/ui/states.yaml	docs/00-governance/blood-plan.md,docs/00-governance/precommit-gates.md,spec/nav.yaml
+10	A	603	i	invalid	0	0	0	budget	spec/nav.yaml,spec/ui/states.yaml,spec/features/identity.yaml,spec/features/settings.yaml,spec/features/states.yaml	spec/features/identity.yaml,spec/nav.yaml,spec/ui/states.yaml,spec/verify/gaps-2026-12-28.md,spec/verify/stage-8-identity-ui.md
+11	C	603	f	invalid	0	0	0	budget		design/prototypes/screens.json,spec/features/access.yaml,spec/features/contacts.yaml,spec/features/files-access.yaml,spec/features/files.yaml,spec/features/identity.yaml,spec/features/messenger.yaml,spec/features/owner-decisions.yaml,spec/nav.yaml
+12	F	603	e	111111111	9	1	10	valid	spec/nav.yaml,spec/ui/states.yaml,spec/features/identity.yaml	spec/features/identity.yaml,spec/nav.yaml,spec/ui/states.yaml,spec/verify/gaps-2026-12-28.md,spec/verify/stage-8-identity-ui.md

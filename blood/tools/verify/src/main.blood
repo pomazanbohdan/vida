@@ -42,31 +42,45 @@ pub fn run_cli(raw: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Std
     let quiet = false
     let limit: u64 = 0
     if !vida.cli.parse(raw,mut args,mut quiet,mut limit) { return 2 }
-    if args.contains("--help") || args.contains("-h") {
+    if help_requested(args) {
         std.sys.Stdio.write_out("vd verify [--fast] [-q] [-n N] [--json]\nПерезбирає прототип, перевіряє специфікації, дані UI й еталон.\n--fast  Пропустити еталон у verify.\nvd audit [-q] [-n N] | --json\nПеревіряє маніфест, доступ, ID, правила, кейси, переклади, поведінку, заглушки й реєстр за наявним прототипом.\n-q, --quiet  Приховати успіх.\n-n, --limit N  Показати перші N проблем.\n--json  Усі проблеми, лічильники й джерела. Без -q та -n.\nvd verify  Перезібрати прототип і виконати повну перевірку.\n")?
         return 0
     }
     let json = args.contains("--json")
     let project = (args.get(0) ?? "") == "verify"
     let fast = args.contains("--fast")
-    if (json && (quiet || limit > 0)) || (fast && !project) { return 2 }
+    if !valid_flags(args,json,quiet,limit,fast,project) { return 2 }
+    let sources = Vec.new<str>()
+    let issues = Vec.new<str>()
+    if project { verify_export(mut issues) }
+    verify_inventory(mut sources,mut issues)
+    let totals = verify_contracts(mut issues)
+    if project && !fast { verify_baseline(mut issues) }
+    return emit_report(json,quiet,limit,sources,issues,totals)?
+}
+
+priv fn valid_flags(args: Vec<str>, json: bool, quiet: bool, limit: u64, fast: bool, project: bool) -> bool {
+    if (json && (quiet || limit > 0)) || (fast && !project) { return false }
     let seen = Set.new<str>()
     for arg in args {
-        if (arg != "--fast" && arg != "--json" && arg != (if project { "verify" } else { "audit" })) || !seen.insert(arg.clone()) { return 2 }
+        if (arg != "--fast" && arg != "--json" && arg != (if project { "verify" } else { "audit" })) || !seen.insert(arg.clone()) { return false }
     }
-    let sources = Vec.new<str>()
+    true
+}
+
+fn verify_export(mut issues: Vec<str>) needs { std.sys.Fs, std.sys.Process, std.sys.Env, std.sys.Stdio } {
+    prepare(mut issues) catch {
+        std.sys.IoError { .. } => issues.push("збірка: помилка читання файлів або запуску процесу"),
+        std.Malformed { .. } => issues.push("граф: некоректне кодування"),
+        std.json.Bad { .. } => issues.push("граф: некоректний JSON OpenPencil"),
+        yaml.Error { .. } => issues.push("граф: некоректний spec/nav.yaml"),
+        regex.Refused { .. } => issues.push("збірка: помилка регулярного виразу"),
+    }
+    if !(current_export() ?? false) { issues.push("експорт: test-app/src/generated застарів: vd generate") }
+}
+
+fn verify_inventory(mut sources: Vec<str>, mut issues: Vec<str>) needs { std.sys.Fs, std.sys.Process } {
     let missing = Vec.new<str>()
-    let issues = Vec.new<str>()
-    if project {
-        prepare(mut issues) catch {
-            std.sys.IoError { .. } => issues.push("збірка: помилка читання файлів або запуску процесу"),
-            std.Malformed { .. } => issues.push("граф: некоректне кодування"),
-            std.json.Bad { .. } => issues.push("граф: некоректний JSON OpenPencil"),
-            yaml.Error { .. } => issues.push("граф: некоректний spec/nav.yaml"),
-            regex.Refused { .. } => issues.push("збірка: помилка регулярного виразу"),
-        }
-        if !(current_export() ?? false) { issues.push("експорт: test-app/src/generated застарів: vd generate") }
-    }
     try {
         let inventory = vida.audit.repo.inventory(mut sources,mut missing)?
         if inventory.is_none() { issues.push("маніфест: непідтримане правило spec/manifest.yaml") }
@@ -78,6 +92,12 @@ pub fn run_cli(raw: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Std
         yaml.Error { line, .. } => issues.push("маніфест: spec/manifest.yaml, рядок $line"),
     }
     for file in missing { issues.push("маніфест: немає долі: $file") }
+}
+
+@derive(Copy)
+struct AuditTotals { features: u64, screens: u64, rules: u64 }
+
+fn verify_contracts(mut issues: Vec<str>) -> AuditTotals needs { std.sys.Fs, std.sys.Stdio } {
     navigation(mut issues)
     let screens = Set.new<str>()
     let access = vida.audit.access.verify(mut screens) ?? .None
@@ -93,27 +113,41 @@ pub fn run_cli(raw: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Std
     let features = vida.audit.spec.verify(screens,cases,mut rules,mut issues) ?? 0
     if features == 0 || rules.is_empty() { issues.push("правила: перевірте id і rules у spec/features") }
     if screens.is_empty() { issues.push("ID: немає екранів прототипу") }
+    verify_translations(mut issues)
+    verify_ledger(features,rules,screens,cases,mut issues)
+    AuditTotals { features: features, screens: screens.len(), rules: rules.len() }
+}
+
+fn verify_translations(mut issues: Vec<str>) needs { std.sys.Fs, std.sys.Stdio } {
     let translations = Vec.new<str>()
     let count: u64 = 0
     let keys: u64 = 0
     if (vida.audit.l10n.audit([],mut translations,mut count,mut keys) ?? 2) != 0 { issues.push("переклади: некоректні каталоги spec/l10n") }
     for item in translations { issues.push("переклади: $item") }
+}
+
+fn verify_ledger(features: u64, rules: Set<str>, screens: Set<str>, cases: Set<str>, mut issues: Vec<str>) needs { std.sys.Fs, std.sys.Stdio } {
     let units = Vec.new<str>()
     if features > 0 && !screens.is_empty() && !cases.is_empty() {
         if (vida.audit.units.verify(rules,screens,cases,mut units) ?? 1) != 0 { issues.push("реєстр: перевірку spec/ledger перервано, перевірте YAML і файли джерел") }
     } else { issues.push("реєстр: неможливо звірити цілі без правил, екранів або кейсів") }
     for item in units { issues.push("реєстр: $item") }
-    if project && !fast {
-        baseline(mut issues) catch {
-            std.sys.IoError { .. } => issues.push("еталон: перевірте файли spec/baseline"),
-            std.Malformed { .. } => issues.push("еталон: некоректне кодування"),
-            std.json.Bad { .. } => issues.push("еталон: некоректний JSON"),
-        }
+}
+
+fn verify_baseline(mut issues: Vec<str>) needs { std.sys.Fs, std.sys.Process, std.sys.Env, std.sys.Stdio } {
+    baseline(mut issues) catch {
+        std.sys.IoError { .. } => issues.push("еталон: перевірте файли spec/baseline"),
+        std.Malformed { .. } => issues.push("еталон: некоректне кодування"),
+        std.json.Bad { .. } => issues.push("еталон: некоректний JSON"),
     }
+}
+
+priv fn emit_report(json: bool, quiet: bool, limit: u64, sources: Vec<str>, issues: Vec<str>, totals: AuditTotals) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let features = totals.features
     if json {
-        std.sys.Stdio.write_out("{\"sources\":${std.json.encode(sources)},\"issues\":${std.json.encode(issues)},\"screens\":${screens.len()},\"features\":$features,\"rules\":${rules.len()}}\n")?
+        std.sys.Stdio.write_out("{\"sources\":${std.json.encode(sources)},\"issues\":${std.json.encode(issues)},\"screens\":${totals.screens},\"features\":$features,\"rules\":${totals.rules}}\n")?
     } else if !issues.is_empty() { vida.cli.diagnostics(issues,"",limit)? }
-    else if !quiet { std.sys.Stdio.write_out("OK: функцій $features, правил ${rules.len()}, екранів ${screens.len()}\n")? }
+    else if !quiet { std.sys.Stdio.write_out("OK: функцій $features, правил ${totals.rules}, екранів ${totals.screens}\n")? }
     if issues.is_empty() { return 0 }
     1
 }

@@ -1,6 +1,7 @@
 Package {
     name: "vida.desktop"
     entry: "vida.desktop.main"
+    ffi: .Some { value: Ffi { symbols: ["GetUserDefaultUILanguage"], windows: Link { libs: ["kernel32"] } } }
     deps: [
         Dep { name: "vida.ui" }
         Dep { name: "oxy", allow_ffi: true }

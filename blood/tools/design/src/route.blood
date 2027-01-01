@@ -55,26 +55,7 @@ fn patch_routes(text: str, id: str, changes: std.json.DocNode) -> Option<str> fa
         r.values.insert(move key,move target)
     }
     let value = encoded(r)
-    let out = Vec.new<str>()
-    let inside = false
-    let changed = false
-    let cr = if text.contains("\r\n") { "\r" } else { "" }
-    for line in std.text.split(text,"\n") {
-        if inside && !line.starts_with(" ") && !line.starts_with("#") && !std.text.trim(line).is_empty() { inside = false }
-        if inside && line.starts_with("  $id: ") {
-            if changed || !std.text.trim(line).ends_with("}") { return .None }
-            out.push("  $id: $value$cr")
-            changed = true
-            continue
-        }
-        out.push(line.clone())
-        if line == "routes:" || line == "routes:\r" {
-            inside = true
-            if !r.found { out.push("  $id: $value$cr"); changed = true }
-        }
-    }
-    if !changed { return .None }
-    let next = std.text.join(out,"\n")
+    let .Some(next) = replace_route(text,id,value,r.found) else { return .None }
     let check = routes(yaml.parse(next)?,id) ?? return .None
     if !check.found || encoded(check) != value { return .None }
     .Some(move next)
@@ -97,4 +78,28 @@ fn route(args: Vec<str>) -> u8 needs { std.sys.Stdio, std.sys.Fs } fails { std.s
     let result = routes(yaml.parse(next)?,id) ?? return 1
     std.sys.Stdio.write_out("$id: ${encoded(result)}\n")?
     0
+}
+
+fn replace_route(text: str, id: str, value: str, found: bool) -> Option<str> {
+    let out = Vec.new<str>()
+    let inside = false
+    let changed = false
+    let cr = if text.contains("\r\n") { "\r" } else { "" }
+    for line in std.text.split(text,"\n") {
+        if inside && !line.starts_with(" ") && !line.starts_with("#") && !std.text.trim(line).is_empty() { inside = false }
+        if inside && line.starts_with("  $id: ") {
+            if changed || !std.text.trim(line).ends_with("}") { return .None }
+            out.push("  $id: $value$cr")
+            changed = true
+            continue
+        }
+        out.push(line.clone())
+        if line == "routes:" || line == "routes:\r" {
+            inside = true
+            if !found { out.push("  $id: $value$cr"); changed = true }
+        }
+    }
+    if !changed { return .None }
+    let next = std.text.join(out,"\n")
+    .Some(move next)
 }

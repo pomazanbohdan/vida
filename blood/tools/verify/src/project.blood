@@ -23,7 +23,7 @@ fn prepare(mut issues: Vec<str>) needs { std.sys.Process, std.sys.Env, std.sys.F
     if !success(r) { issues.push("git diff: ${excerpt("${r.stdout}${r.stderr}",800)}") }
 }
 
-fn current_export() -> bool needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+pub fn current_export() -> bool needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
     let key = vida.design.generation_key(vida.design.extraction_key()?)?
     vida.design.current("../test-app/src/generated",key)?
 }

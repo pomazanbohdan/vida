@@ -1,0 +1,104 @@
+namespace vida.tools.exporter
+
+// Rule numbers refer to UI UX Pro Max ux-guidelines and app-interface.
+// A rule's owner is not a pass. Only evidence from that stage can close it.
+@derive(std.Json)
+struct RuleGroup { group: str, ux: Vec<u64>, app: Vec<u64> }
+
+const RULES: str = r#"[{"group":"navigation","ux":[1,2,3,4,5,6,45,88,105],"app":[9,10,11,12]},{"group":"motion","ux":[7,8,9,11,12,13,14,99,108,119],"app":[23,24,25]},{"group":"layout","ux":[15,16,17,18,19,20,21,64,65,68,69,70,71,112,115],"app":[28]},{"group":"interaction","ux":[22,23,24,25,26,27,28,29,30,31,41,66,100,101,102,103,104],"app":[6,7,8,30,31]},{"group":"feedback","ux":[10,32,33,34,35,44,61,78,79,80,81,82,83,90,109,118],"app":[4,13,14,15]},{"group":"visual","ux":[36,37,67,72,73,74,76,77,84,110,111,113,116],"app":[26,27,29]},{"group":"semantics","ux":[38,39,40,42,43,114,117],"app":[1,2,3,5]},{"group":"performance","ux":[46,47,48,49,50,51,52,53,75,97],"app":[20,21,22]},{"group":"forms","ux":[54,55,56,57,58,59,60,62,63,89,106,107],"app":[16,17,18,19,32]},{"group":"content","ux":[85,86,87,91,92],"app":[]},{"group":"specialized","ux":[93,94,95,96,98],"app":[]}]"#
+
+test "UX rule inventory has no gaps or duplicates" {
+    let ux = Set.new<u64>()
+    let app = Set.new<u64>()
+    let groups = std.json.decode<Vec<RuleGroup>>(RULES)?
+    for g in groups {
+        for id in g.ux { assert id > 0 && id <= 119 && ux.insert(id) }
+        for id in g.app { assert id > 0 && id <= 32 && app.insert(id) }
+    }
+    assert ux.len() == 119 && app.len() == 32
+}
+
+@derive(std.Json)
+struct Review {
+    screen: str
+    elements: u64 = 0
+    interactions: u64 = 0
+    missingName: Vec<str> = []
+    rawText: u64 = 0
+    smallType: u64 = 0
+    nestedActions: u64 = 0
+    nativeReview: Vec<str> = []
+    webReview: Vec<str> = []
+}
+
+fn inspect(n: std.json.DocNode, nested: bool, mut review: Review) -> bool {
+    review.elements += 1
+    let named = inspect_label(n,mut review)
+    let kind = if n.get("action") is .Some(a) { vida.ir.text(a,"type") } else { "" }
+    let active = !kind.is_empty() && kind != "none"
+    if n.get("children") is .Some(children) {
+        for i in 0..children.len() {
+            if children.at(i) is .Some(c) {
+                let child = inspect(c,nested || active,mut review)
+                named = named || child
+            }
+        }
+    }
+    if active {
+        review.interactions += 1
+        if nested { review.nestedActions += 1 }
+        let id = vida.ir.text(n,"id")
+        if !named && kind != "back" { review.missingName.push(id.clone()) }
+        if needs_review(kind) {
+            review.nativeReview.push("$id $kind")
+            if kind != "toggle" { review.webReview.push("$id $kind") }
+        }
+    }
+    named
+}
+
+fn audit_ui(root: std.json.DocNode, quiet: bool) needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let .Some(screens) = root.get("screens") else { return }
+    let reports = Vec.new<Review>()
+    let count: u64 = 0
+    let missing: u64 = 0
+    for i in 0..screens.len() {
+        let .Some(page) = screens.at(i) else { continue }
+        let .Some(tree) = page.get("root") else { continue }
+        let report = Review { screen: vida.ir.text(page,"screen") }
+        let _ = inspect(tree,false,mut report)
+        count += report.elements
+        missing += report.missingName.len()
+        reports.push(move report)
+    }
+    let path = "../build/ui/ux.json"
+    let data = "{\"rules\":$RULES,\"screens\":${std.json.encode(reports)}}"
+
+    if (std.sys.Fs.read_text(path) ?? "") != data { std.sys.Fs.write_atomic(path,std.bytes.of_str(data))? }
+    if !quiet { std.sys.Stdio.write_out("UI · $count елементів · без підпису $missing → build/ui/ux.json\n")? }
+}
+
+test "UX review distinguishes unlabeled, localized, nested and unsupported actions" {
+    let doc = std.json.Doc.parse(r#"{"id":"row","action":{"type":"navigate"},"children":[{"id":"more","labelKey":"nav.more","action":{"type":"row-menu"}},{"id":"blank","action":{"type":"toggle"}}]}"#)?
+    let r = Review { screen: "ABC-01" }
+    let _ = inspect(doc.root(),false,mut r)
+    assert r.elements == 3 && r.nestedActions == 2
+    assert r.missingName.len() == 1 && r.missingName[0] == "blank"
+    assert r.nativeReview.len() == 2 && r.webReview.len() == 1
+}
+
+fn inspect_label(n: std.json.DocNode, mut review: Review) -> bool {
+    let named = !vida.ir.text(n,"label").is_empty() || !vida.ir.text(n,"labelKey").is_empty()
+    if n.get("text") is .Some(t) {
+        if t.get("raw").is_some() { review.rawText += 1 }
+        named = named || !vida.ir.text(t,"key").is_empty() || !vida.ir.text(t,"raw").is_empty()
+        if n.get("style") is .Some(style) && style.get("fs") is .Some(size) && (size.as_u64() ?? 16) < 14 {
+            review.smallType += 1
+        }
+    }
+    named
+}
+
+fn needs_review(kind: str) -> bool {
+    kind != "navigate" && kind != "sheet" && kind != "back" && kind != "toast"
+}

@@ -1,54 +1,311 @@
 namespace vida.android
 
-fn caption(mut v: ui.View<vida.ui.Msg>, key: str, text: str, size: f32) {
-    let rgb = if key == "heading" { vida.ui.FG } else if key == "brand" { vida.ui.PRIMARY } else { vida.ui.MUTED }
-    let style = v.style(ui.Style { color: .Some(ui.Color.from_rgb(rgb, 1.0)), font: ui.Font.sized(size, ui.FACE_SEMIBOLD) })
+fn color(rgb: u32) -> ui.Color { ui.Color.from_rgb(rgb, 1.0) }
+
+fn caption(p: vida.ui.Palette, mut v: ui.View<vida.ui.Msg>, key: str, text: str, size: f32) {
+    let hint = key == "hint" || key.starts_with("body")
+    let style = v.style(ui.Style {
+        color: .Some(color(if hint { p.muted } else { p.fg })),
+        text_align: if key.starts_with("title") { .Some(.Center) } else { .None },
+        font: ui.Font.sized(size, if hint { ui.FACE_REGULAR } else { ui.FACE_SEMIBOLD })
+    })
     v.text_box(key, text, .Fill, .Hug, style)
 }
 
-fn button(mut v: ui.View<vida.ui.Msg>, key: str, title: str, msg: vida.ui.Msg) {
-    let bg = if msg == .Continue { vida.ui.PRIMARY } else if msg == .Language { vida.ui.BG } else { vida.ui.ACCENT }
-    let fg = if msg == .Continue { vida.ui.ON_PRIMARY } else if msg == .Language { vida.ui.PRIMARY } else { vida.ui.FG }
-    let style = v.style(ui.Style {
-        color: .Some(ui.Color.from_rgb(fg, 1.0)), bg: .Some(ui.Color.from_rgb(bg, 1.0)),
-        radius: if msg == .Continue { 24.0 } else { 16.0 }, font: ui.Font.sized(15.0, ui.FACE_SEMIBOLD)
+fn button(p: vida.ui.Palette, mut v: ui.View<vida.ui.Msg>, key: str, title: str, msg: vida.ui.Msg) {
+    let primary = msg is .Go(_)
+    let outline = !primary && msg is .Notice(_)
+    let fill = v.style(ui.Style { bg: .Some(color(if primary { p.primary } else if outline { p.card } else { p.bg })), radius: BUTTON_R,
+        border_w: if outline { 1.0 } else { 0.0 }, border: .Some(color(p.muted)) })
+    let text = v.style(ui.Style {
+        color: .Some(color(if primary { p.on_primary } else { p.primary })),
+        font: ui.Font.sized(TITLE, ui.FACE_SEMIBOLD), text_align: .Some(.Center)
     })
-    v.button_box(key, title, .Fill, .Fixed { pt: 48.0 }, style, msg)
+    v.stack(key, ui.Box { min_h: BUTTON_H }) { mut v =>
+        v.button_box("action", "", .Fill, .Fill, fill, msg.clone())
+        v.describe_label(title)
+        v.col("label", ui.Box { h: .Fill, justify: .Center, align: .Center }) { mut v =>
+            v.decorative()
+            v.text_box("text", title, .Fill, .Hug, text)
+        }
+    }
 }
 
-fn tile(mut v: ui.View<vida.ui.Msg>, key: str, title: str, hint: str, msg: vida.ui.Msg) {
-    let bg = if msg == .Create { vida.ui.ACCENT } else { vida.ui.CARD }
-    v.stack(key, ui.Box { w: .Fill, h: .Fixed { pt: 84.0 } }) { mut v =>
-        let fill = v.style(ui.Style { bg: .Some(ui.Color.from_rgb(bg, 1.0)), radius: 16.0 })
-        v.button_box("action", "", .Fill, .Fill, fill, msg)
+fn icon(mut v: ui.View<vida.ui.Msg>, key: str, msg: vida.ui.Msg, ink: ui.Color) {
+    v.canvas(key, ui.Size { w: SIDE, h: SIDE }, |mut c, _| {
+        match msg {
+            .Create => glyph0(mut c, ink, SIDE)
+            .Restore => glyph1(mut c, ink, SIDE)
+            .Link => glyph2(mut c, ink, SIDE)
+            _ => glyph3(mut c, ink, SIDE)
+        }
+    })
+}
+
+fn tile(p: vida.ui.Palette, mut v: ui.View<vida.ui.Msg>, key: str, title: str, hint: str, msg: vida.ui.Msg) {
+    let active = false
+    let ink = color(if active { p.primary } else { p.muted })
+    let h = if msg == .Create { HEIGHT0 } else if msg == .Restore { HEIGHT1 } else { HEIGHT2 }
+    let corners = match msg {
+        .Create => ui.CornerRadii { tl: R0_0, tr: R0_1, br: R0_2, bl: R0_3 }
+        .Restore => ui.CornerRadii { tl: R1_0, tr: R1_1, br: R1_2, bl: R1_3 }
+        _ => ui.CornerRadii { tl: R2_0, tr: R2_1, br: R2_2, bl: R2_3 }
+    }
+    let fill = v.style(ui.Style { bg: .Some(color(if active { p.accent } else { p.card })), radii: .Some(corners) })
+    let lead = v.style(ui.Style { bg: .Some(color(if active { p.card } else { p.accent })), radius: LEAD_RADIUS })
+    v.stack(key, ui.Box { min_h: h }) { mut v =>
+        v.button_box("action", "", .Fill, .Fill, fill, msg.clone())
         v.describe_label("$title. $hint")
-        let pad = v.style(ui.Style { pad: ui.Insets.all(12.0) })
-        v.row("face", ui.Box { w: .Fill, h: .Fill, style: pad, gap: 10.0, align: .Center }) { mut v =>
+        v.row("face", ui.Box { min_h: h, pad: ui.Insets { left: LEFT, right: RIGHT, top: ROW_PAD, bottom: ROW_PAD }, gap: ROW_GAP, align: .Center }) { mut v =>
             v.decorative()
-            v.text("lead", vida.ui.leading(msg), ui.StyleId.none())
-            v.col("copy", ui.Box { w: .Fill, gap: 2.0 }) { mut v =>
-                caption(mut v, "heading", title, 15.0)
-                caption(mut v, "hint", hint, 13.0)
+            v.col("lead", ui.Box { w: .Fixed(LEAD), h: .Fixed(LEAD), style: lead, align: .Center, justify: .Center }) { mut v =>
+                icon(mut v, "symbol", msg, ink)
             }
-            v.text("arrow", vida.ui.TRAILING, ui.StyleId.none())
+            v.col("copy", ui.Box { gap: COPY_GAP }) { mut v =>
+                caption(p, mut v, "heading", title, TITLE)
+                caption(p, mut v, "hint", hint, HINT)
+            }
+            icon(mut v, "arrow", .Back, ink)
         }
     }
 }
 
 fn draw(s: vida.ui.State, mut v: ui.View<vida.ui.Msg>) {
-    let style = v.style(ui.Style { bg: .Some(ui.Color.from_rgb(vida.ui.BG, 1.0)), pad: ui.Insets.all(16.0) })
-    v.scroll("welcome", ui.Box { w: .Fill, h: .Fill, gap: 12.0, style }) { mut v =>
-        caption(mut v, "brand", vida.ui.BRAND, 13.0)
-        caption(mut v, "heading", vida.ui.heading(s), 26.0)
-        if s.page == .Back {
-            caption(mut v, "intro", vida.ui.INTRO, 14.0)
-            tile(mut v, "create", vida.ui.CREATE, vida.ui.CREATE_HINT, .Create)
-            tile(mut v, "restore", vida.ui.RESTORE, vida.ui.RESTORE_HINT, .Restore)
-            tile(mut v, "link", vida.ui.LINK, vida.ui.LINK_HINT, .Link)
-            button(mut v, "next", vida.ui.NEXT, .Continue)
-            button(mut v, "language", vida.ui.LANGUAGE, .Language)
+    let p = vida.ui.palette(s)
+    let data = vida.ui.dictionary(s)
+    let doc = std.json.Doc.parse(data) ?? return
+    let dict = doc.root()
+    let rows = vida.ui.rows(s,dict)
+    if shell_slot(s.slot) {
+        profile_shell(p,s,mut v)
+        return
+    }
+    if onboarding(p, s,rows,dict,mut v) { return }
+    let adding = s.slot == vida.ui.PRF_11
+    let home = s.slot == vida.ui.ONB_01 || adding
+    if adding {
+        let start = vida.ui.State { slot: vida.ui.ONB_01 }
+        rows = vida.ui.rows(start,dict)
+    }
+    let style = v.style(ui.Style { bg: .Some(color(p.bg)) })
+    let bar = BUTTON_H + 2.0 * BAR_PAD
+    let centered = home && v.height() >= 96.0 + 2.0 * bar + HEIGHT0 + HEIGHT1 + HEIGHT2 + 60.0
+    let bars = ui.Insets { top: if centered { 48.0 + bar } else { 48.0 }, bottom: 48.0 }
+    let pad = ui.Insets { left: EDGE, right: EDGE, top: TOP }
+    v.col("welcome", ui.Box { h: .Fill, style, pad: bars }) { mut v =>
+        if home && rows.len() == 7 {
+            let box = ui.Box { h: .Fill, gap: GROUP_GAP, pad, justify: .Center }
+            if centered {
+                v.col("choices",box) { mut v => choices(p, rows,s,mut v) }
+            } else {
+                v.scroll("compact",ui.Box { h: .Fill, gap: GROUP_GAP, pad }) { mut v => choices(p, rows,s,mut v) }
+            }
         } else {
-            button(mut v, "back", vida.ui.BACK, .Back)
+            v.scroll("page${s.slot}", ui.Box { h: .Fill, gap: 12.0, pad }) { mut v =>
+                page_rows(p,s,rows,mut v)
+            }
+        }
+        v.col("actions", ui.Box { pad: ui.Insets.all(BAR_PAD) }) { mut v =>
+            if home && !adding { button(p, mut v,"language",vida.ui.tr(dict,"onb.onb01.language",vida.ui.LANGUAGE),.Language) }
+            else { button(p, mut v,"back",vida.ui.tr(dict,"button.back",vida.ui.BACK),.Back) }
+        }
+    }
+}
+
+fn choices(p: vida.ui.Palette, rows: [vida.ui.Entry], s: vida.ui.State, mut v: ui.View<vida.ui.Msg>) {
+    let lang = if s.preference == 0 { s.system } else { s.preference }
+    let create = if lang == 1 { "Створити новий профіль" } else { rows[0].label }
+    let restore = if lang == 1 { "Відновити з файлу" } else { rows[2].label }
+    let link = if lang == 1 { "Під’єднати цей пристрій" } else { rows[4].label }
+    if s.slot == vida.ui.PRF_11 { caption(p,mut v,"titleAdd",if lang == 1 { "Додати профіль" } else { "Add profile" },26.0) }
+    tile(p, mut v,"create",create,rows[1].label,.Create)
+    tile(p, mut v,"restore",restore,rows[3].label,.Restore)
+    tile(p, mut v,"link",link,rows[5].label,.Link)
+}
+
+fn page_rows(p: vida.ui.Palette, s: vida.ui.State, rows: [vida.ui.Entry], mut v: ui.View<vida.ui.Msg>) {
+    for i in 0..rows.len() {
+        let row = rows[i]
+        if !row.notice.is_empty() {
+            button(p, mut v,"notice$i",row.label,.Notice(i+1))
+            if s.notice == i+1 { caption(p, mut v,"feedback",row.notice,HINT) }
+        }
+        else if row.pattern == "item-detail" { continue }
+        else if row.pattern == "item" && row.target != 0 {
+            let detail = if i+1 < rows.len() && rows[i+1].pattern == "item-detail" { rows[i+1].label.clone() } else { "" }
+            item(p, mut v,"tile$i",row,detail)
+        }
+        else if row.target != 0 { button(p, mut v,"go$i",row.label,.Go(row.target)) }
+        else if row.pattern == "field" || row.pattern == "card" || row.pattern == "status" {
+            let card = v.style(ui.Style { bg: .Some(color(p.card)), radius: 12.0 })
+            v.col("card$i",ui.Box { min_h: 48.0, pad: ui.Insets.all(12.0), style: card }) { mut v =>
+                caption(p, mut v,"value",row.label,TITLE)
+            }
+        } else if row.pattern == "heading" { caption(p, mut v,"title$i",row.label,22.0) }
+        else if row.emphasis { caption(p, mut v,"text$i",row.label,TITLE) }
+        else { caption(p, mut v,"body$i",row.label,HINT) }
+    }
+}
+
+
+fn shell_slot(id: u64) -> bool {
+    id == vida.ui.NAV_01 || id == vida.ui.NAV_28 || id == vida.ui.NAV_02 ||
+    id == vida.ui.NAV_03 || id == vida.ui.NAV_05 || id == vida.ui.NAV_10 || id == vida.ui.PRF_01
+}
+
+fn profile_shell(p: vida.ui.Palette, s: vida.ui.State, mut v: ui.View<vida.ui.Msg>) {
+    let uk = s.preference == 1 || (s.preference == 0 && s.system == 1)
+    let home = s.slot == vida.ui.NAV_01 || s.slot == vida.ui.NAV_28
+    let paper = v.style(ui.Style { bg: .Some(color(p.bg)) })
+    let accounts = std.json.decode<Vec<vida.ui.AccountItem>>(s.catalog) ?? []
+    let personal = if uk { "Особистий простір" } else { "Personal space" }
+    v.col("shell",ui.Box { h: .Fill, style: paper, pad: ui.Insets { top: 48.0, bottom: 40.0, left: EDGE, right: EDGE } }) { mut v =>
+        if home {
+            v.col("actions",ui.Box { h: .Fill, justify: .Center, gap: 8.0 }) { mut v =>
+                shell_row(p,mut v,"profile",if uk { "Профіль" } else { "Profile" },vida.ui.PRF_02)
+                shell_row(p,mut v,"devices",if uk { "Пристрої" } else { "Devices" },vida.ui.PRF_01)
+            }
+            dock(p,accounts,uk,mut v)
+        } else if s.slot == vida.ui.NAV_03 && accounts.len() <= 3 && v.height() >= 640.0 {
+            v.col("sheet",ui.Box { h: .Fill, justify: .End, gap: 10.0 }) { mut v =>
+                profile_panel(p,s,accounts,uk,personal,mut v)
+                button(p,mut v,"back",if uk { "Назад" } else { "Back" },.Back)
+            }
+        } else {
+            v.scroll("panel",ui.Box { h: .Fill, gap: 10.0 }) { mut v =>
+                profile_panel(p,s,accounts,uk,personal,mut v)
+            }
+            button(p,mut v,"back",if uk { "Назад" } else { "Back" },.Back)
+        }
+    }
+}
+
+fn profile_panel(p: vida.ui.Palette, s: vida.ui.State, accounts: [vida.ui.AccountItem], uk: bool, personal: str, mut v: ui.View<vida.ui.Msg>) {
+    let sheet = s.slot == vida.ui.NAV_03
+    if sheet || s.slot == vida.ui.NAV_02 {
+        profile_choices(p,s,accounts,uk,personal,sheet,mut v)
+        if sheet { return }
+    }
+    if s.slot == vida.ui.PRF_01 {
+        if !accounts.is_empty() { caption(p,mut v,"titleName",accounts[0].label,26.0) }
+        button(p,mut v,"edit",if uk { "Мій профіль" } else { "My profile" },.Go(vida.ui.PRF_02))
+        button(p,mut v,"link",if uk { "Під’єднати цей пристрій" } else { "Link this device" },.Link)
+        return
+    }
+    if s.slot == vida.ui.NAV_10 {
+        caption(p,mut v,"titleAccess",if uk { "Простір недоступний" } else { "Space unavailable" },26.0)
+        button(p,mut v,"personal",personal,.Go(vida.ui.NAV_01))
+        return
+    }
+    button(p,mut v,"add",if uk { "+ Додати профіль" } else { "+ Add profile" },.Go(vida.ui.PRF_11))
+}
+
+fn profile_choices(p: vida.ui.Palette, s: vida.ui.State, accounts: [vida.ui.AccountItem], uk: bool, personal: str, sheet: bool, mut v: ui.View<vida.ui.Msg>) {
+        if sheet {
+            let add = v.style(ui.Style { bg: .Some(color(p.card)), radius: 24.0, color: .Some(color(p.fg)), font: ui.Font.sized(24.0,ui.FACE_REGULAR) })
+            v.row("header",ui.Box { align: .Center, gap: 8.0 }) { mut v =>
+                caption(p,mut v,"spaces",if uk { "Простори" } else { "Spaces" },18.0)
+                v.button_box("addProfile","+",.Fixed(48.0),.Fixed(48.0),add,.Go(vida.ui.PRF_11))
+                v.describe_label(if uk { "Додати профіль" } else { "Add profile" })
+            }
+        }
+        caption(p,mut v,"title",if uk { "Профілі" } else { "Profiles" },if sheet { 14.0 } else { 26.0 })
+        let current = if sheet { s.preview } else { 0u64 }
+        if sheet && accounts.len() <= 3 {
+            v.row("people",ui.Box { gap: 8.0 }) { mut v =>
+                profile_buttons(p,accounts,current,mut v)
+            }
+        } else { profile_buttons(p,accounts,current,mut v) }
+        if sheet {
+            caption(p,mut v,"bodySpace",if uk { "Простір" } else { "Space" },14.0)
+            if current < accounts.len() { shell_row(p,mut v,"personal",if current == 0 { "✓ $personal" } else { personal.clone() },vida.ui.NAV_01) }
+        } else {
+            button(p,mut v,"manage",if uk { "Керувати активним профілем" } else { "Manage active profile" },.Go(vida.ui.PRF_02))
+        }
+}
+
+fn profile_buttons(p: vida.ui.Palette, accounts: [vida.ui.AccountItem], current: u64, mut v: ui.View<vida.ui.Msg>) {
+    for i in 0..accounts.len() {
+        let selected = i == current
+        let name = accounts[i].label.clone()
+        let face = v.style(ui.Style { bg: .Some(color(if selected { p.primary } else { p.accent })), radius: 24.0 })
+        let ink = v.style(ui.Style { color: .Some(color(if selected { p.on_primary } else { p.fg })), text_align: .Some(.Center), font: ui.Font.sized(14.0,ui.FACE_SEMIBOLD) })
+        let label = v.style(ui.Style { color: .Some(color(p.fg)), text_align: .Some(.Center), font: ui.Font.sized(13.0,ui.FACE_REGULAR) })
+        let hit = v.style(ui.Style { bg: .Some(color(p.bg)) })
+        v.stack("profile$i",ui.Box { w: .Fill, min_h: 76.0 }) { mut v =>
+            v.button_box("select","",.Fill,.Fill,hit,.Notice(20000+i))
+            v.describe_label(if selected { "✓ $name" } else { name.clone() })
+            v.col("person",ui.Box { align: .Center, gap: 4.0 }) { mut v =>
+                v.decorative()
+                v.col("avatar",ui.Box { w: .Fixed(48.0), h: .Fixed(48.0), justify: .Center, style: face }) { mut v =>
+                    v.text_box("initials",initials(name),.Fill,.Hug,ink)
+                }
+                v.text_box("name",name,.Fill,.Hug,label)
+            }
+        }
+    }
+}
+
+fn shell_row(p: vida.ui.Palette, mut v: ui.View<vida.ui.Msg>, symbol: str, label: str, target: u64) {
+    let row = vida.ui.Entry { pattern: "row", key: "", args: "", notice: "", label: label.clone(), target, emphasis: false }
+    item(p,mut v,symbol,row,"")
+}
+
+fn initials(label: str) -> str {
+    let result = std.text.Builder.new()
+    let count = 0u64
+    for part in std.text.split(label," ") {
+        if part.is_empty() { continue }
+        for ch in part.chars() { result.push_char(ch); break }
+        count += 1
+        if count == 2 { break }
+    }
+    std.text.upper(result.finish())
+}
+
+fn dock(p: vida.ui.Palette, accounts: [vida.ui.AccountItem], uk: bool, mut v: ui.View<vida.ui.Msg>) {
+    let card = v.style(ui.Style { bg: .Some(color(p.card)), radius: 32.0 })
+    let avatar = v.style(ui.Style { bg: .Some(color(p.primary)), radius: 14.0 })
+    let ink = v.style(ui.Style { color: .Some(color(p.on_primary)), text_align: .Some(.Center), font: ui.Font.sized(12.0,ui.FACE_SEMIBOLD) })
+    let text = v.style(ui.Style { color: .Some(color(p.fg)), text_align: .Some(.Center), font: ui.Font.sized(12.0,ui.FACE_REGULAR) })
+    let name = if accounts.is_empty() { "" } else { accounts[0].label.clone() }
+    let space = if uk { "Особистий" } else { "Personal" }
+    let settings = if uk { "Налаштування" } else { "Settings" }
+    let targets = dock_targets()
+    let symbols: Vec<str> = ["chats","notes","projects"]
+    let labels: Vec<str> = if uk { ["Чати","Нотатки","Проєкти"] } else { ["Chats","Notes","Projects"] }
+    let compact = targets[0] != 0 || targets[1] != 0 || targets[2] != 0
+    v.row("dock",ui.Box { h: .Fixed(64.0), justify: .Center, gap: 12.0 }) { mut v =>
+        for i in 0..targets.len() {
+            if targets[i] == 0 { continue }
+            v.stack("app$i",ui.Box { w: .Fill, h: .Fixed(64.0) }) { mut v =>
+                v.button_box("open","",.Fill,.Fill,card,.Go(targets[i]))
+                v.describe_label(labels[i])
+                v.col("face",ui.Box { h: .Fill, justify: .Center, align: .Center }) { mut v =>
+                    v.decorative()
+                    mark(p,mut v,"icon",symbols[i])
+                }
+            }
+        }
+        v.stack("settings",ui.Box { w: if compact { .Fill } else { .Fixed(134.0) }, h: .Fixed(64.0) }) { mut v =>
+            v.button_box("open","",.Fill,.Fill,card,.Go(vida.ui.PRF_02))
+            v.describe_label("$settings · $name")
+            v.col("face",ui.Box { h: .Fill, justify: .Center, align: .Center, gap: 4.0 }) { mut v =>
+                v.decorative()
+                mark(p,mut v,"gear","settings")
+                if !compact { v.text_box("title",settings,.Fill,.Hug,text) }
+            }
+        }
+        v.stack("switcher",ui.Box { w: .Fixed(72.0), h: .Fixed(64.0) }) { mut v =>
+            v.button_box("open","",.Fill,.Fill,card,.Go(vida.ui.NAV_03))
+            v.describe_label("$name · $space")
+            v.col("face",ui.Box { h: .Fill, justify: .Center, align: .Center, gap: 4.0 }) { mut v =>
+                v.decorative()
+                v.col("avatar",ui.Box { w: .Fixed(28.0), h: .Fixed(28.0), justify: .Center, style: avatar }) { mut v =>
+                    v.text_box("initials",initials(name),.Fill,.Hug,ink)
+                }
+                v.text_box("space",space,.Fill,.Hug,text)
+            }
         }
     }
 }

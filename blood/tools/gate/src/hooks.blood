@@ -2,8 +2,10 @@ namespace vida.tools.gate
 
 fn pre_commit(tree: Tree) needs { std.sys.Fs, std.sys.Stdio, std.sys.Process, std.sys.Clock, std.sys.Env } fails { std.sys.IoError, Rejected, regex.Refused, std.Malformed, std.json.Bad } {
     let paths = git(tree,["diff","--cached","--name-only","--diff-filter=ACMR","-z"])?
+    library_review(tree,paths)?
     forbid(paths,git(tree,["diff","--cached","-U0","--no-color"])?)?
     let _ = git(tree,["diff","--cached","--check"])?
+    let _ = git(tree,["-c","alias.vida-review=!bash .githooks/ui-review","vida-review","index"])?
     snapshot(tree,"",if known(tree,"HEAD")? { "HEAD" } else { "" })?
 }
 
@@ -22,12 +24,16 @@ fn pre_push(tree: Tree, remote: str) needs { std.sys.Fs, std.sys.Stdio, std.sys.
         let old = parts[3]
         if zeros(oid) || !seen.insert("$oid/$old") { continue }
         let base = if known(tree,old)? { old.clone() } else { "" }
+        if zeros(old) {
+            base = std.text.trim_end(git(tree,["merge-base","refs/remotes/$remote/main",oid.clone()])?)
+        }
         let names: Vec<str> = ["log","-m","--no-renames","--name-only","-z","--format=","--diff-filter=AM",oid.clone(),"--not"]
         let log: Vec<str> = ["log","-m","-p","-U0","--no-color","--format=commit %H",oid.clone(),"--not"]
         if !base.is_empty() { names.push(base.clone()); log.push(base.clone()) }
         names.push("--remotes=$remote")
         log.push("--remotes=$remote")
         forbid(git(tree,names)?,git(tree,log)?)?
+        let _ = git(tree,["-c","alias.vida-review=!bash .githooks/ui-review","vida-review","range",base.clone(),oid.clone()])?
         snapshot(tree,oid,base)?
     }
 }

@@ -1,0 +1,10 @@
+query-v2 test scope=reaching
+vida.audit.spec.registry rejects a retired ID after a new high water mark (depth 0, Direct) native
+  fail cases=1: blood failure: assert failed in vida.audit.spec:vida.audit.spec.registry rejects a retired ID after a new high water mark (tools/spec/src/retirement_tests.blood:16)
+
+  rerun: blood test 'vida.audit.spec.registry rejects a retired ID after a new high water mark' --engine native
+vida.audit.spec.registry rejects a retired ID even when it is the only screen (depth 0, Direct) native
+  fail cases=1: blood failure: assert failed in vida.audit.spec:vida.audit.spec.registry rejects a retired ID even when it is the only screen (tools/spec/src/retirement_tests.blood:8)
+
+  rerun: blood test 'vida.audit.spec.registry rejects a retired ID even when it is the only screen' --engine native
+listed=0 picked=11 executed=11 passed=9 failed=2 skipped=0 refused=0

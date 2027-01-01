@@ -37,7 +37,7 @@ state:
   recovery: RCV-01/02/04 показують RCV-05, RCV-04 або RCV-06 залежно від зробленого
   contacts_import: під час першого запуску CON-01 замінюється на ONB-07
 appearance: тема світла/темна/як у системі; палітри з design/system/palettes.json; зменшення руху вимикає анімації
-touch_target: не менше 44×44
+touch_target: 44×44 типово. INF-15 зберігає межі двох рядків 366×32. RCV-10 розділяє стрілку й мережу. TASK-08 обрізає картки до видимої ширини. SPC-05 і CON-09 виносять обрізану дію під макет. sourceRect зберігає прив’язку до компонента.
 more:
   row_menu: кнопка «…» у рядку відкриває меню цього рядка
   create_order: меню «+» ставить пункт поточного розділу першим
@@ -47,9 +47,9 @@ more:
   transitions: шторка виїжджає знизу; екран зсувається вбік за напрямком переходу
   sheet_backdrop: тло шторки веде назад
 source_sha:
-  design/prototypes/tools/template.html: "44ad265894"
-  design/prototypes/tools/dump-screens.js: "127338806d"
+  design/prototypes/tools/template.html: "4e9d1392eb"
+  design/prototypes/tools/dump-screens.js: "658f8d056c"
   blood/tools/graph/src/graph.blood: "1277ebae7e"
-  blood/tools/graph/src/links.blood: "41c023afdc"
+  blood/tools/graph/src/links.blood: "bc646a1f99"
   blood/tools/graph/src/nav.blood: "6e6c35c7d0"
   blood/tools/graph/src/svg.blood: "f5bec2247b"

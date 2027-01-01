@@ -1,0 +1,11 @@
+--- a/ids.blood
++++ b/ids.blood
+@@ -35,7 +35,7 @@
+     let fields = screens.fields()
+     while fields.next(screens) is .Some(entry) {
+         let id = entry.key_str()
+-        if !record(id,mut issued) || present.contains(id) { return .None }
++        if retired.contains(id) || !record(id,mut issued) || present.contains(id) { return .None }
+         let _ = present.insert(move id)
+     }
+     let prefixes = issued.keys()

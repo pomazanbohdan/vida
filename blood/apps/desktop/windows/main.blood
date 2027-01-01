@@ -1,14 +1,14 @@
 namespace vida.desktop
 
-const WINDOW: oxy.Window = oxy.Window { id: "vida-preview", title: "VIDA", width: 440.0, height: 760.0 }
+const WINDOW: oxy.Window = oxy.Window { id: "vida-preview", color_scheme: .System, title: "VIDA", width: 440.0, height: 760.0 }
 fn style() -> oxy.style.Sheet {
-    let brand = ".brand { color: ${vida.ui.PRIMARY_CSS}; font-size: 13px }"
-    let heading = "h1 { color: ${vida.ui.FG_CSS}; font-size: 26px }"
-    let hint = ".hint { font-size: 14px; color: ${vida.ui.MUTED_CSS} }"
-    let tile_style = ".tile { height: 76px; gap: 10px; background: ${vida.ui.CARD_CSS}; color: ${vida.ui.FG_CSS}; border-radius: 16px } .create { background: ${vida.ui.ACCENT_CSS} } .copy { flex-direction: column; gap: 2px }"
-    let next = ".next { background: ${vida.ui.PRIMARY_CSS}; color: ${vida.ui.ON_PRIMARY_CSS}; border-radius: 24px }"
-    let lang = ".language { background: ${vida.ui.BG_CSS}; color: ${vida.ui.PRIMARY_CSS} }"
-    oxy.style.sheet("$brand $heading $hint $tile_style $next $lang")
+    let heading = "h1 { color: var(--vida-fg); font-size: 26px; text-align: center }"
+    let hint = ".hint { font-size: 14px; color: var(--vida-muted) }"
+    let tile_style = ".tile { height: 76px; gap: 10px; background: var(--vida-card); color: var(--vida-fg); border-radius: 16px } .create { background: var(--vida-accent) } .copy { flex-direction: column; gap: 2px }"
+    let home = ".home { flex-direction: column; justify-content: center; height: 760px; gap: 4px }"
+    let lang = ".language { background: var(--vida-bg); color: var(--vida-primary) }"
+    let controls = "body, .home, .page { background: var(--vida-bg); color: var(--vida-fg) } button { min-height: 48px; background: var(--vida-card); color: var(--vida-fg) } .page { flex-direction: column; gap: 12px; padding: 16px } .field, .card, .status { background: var(--vida-card); border-radius: 12px; padding: 12px }"
+    oxy.style.sheet("${vida.ui.COLOR_SCHEMES} $controls $heading $hint $tile_style $home $lang")
 }
 
 fn tile(o: oxy.native.Build<vida.ui.Msg>, title: str, hint: str, msg: vida.ui.Msg) -> oxy.native.Element<vida.ui.Msg> {
@@ -16,25 +16,51 @@ fn tile(o: oxy.native.Build<vida.ui.Msg>, title: str, hint: str, msg: vida.ui.Ms
     o.button("", .{ ariaLabel: title.clone(), className: classes })
         .child(o.span(vida.ui.leading(msg)))
         .child(o.div(.{ className: "copy" }, [o.span(title), o.span(hint).className("hint")]))
-        .child(o.span(vida.ui.TRAILING)).onClick(msg)
+        .child(o.span(vida.ui.TRAILING)).onClick(msg.clone())
 }
 
 fn view(s: vida.ui.State, o: oxy.native.Build<vida.ui.Msg>) -> oxy.native.Element<vida.ui.Msg> {
-    if s.page != .Back {
-        return o.div(.{}, [o.h1(vida.ui.heading(s)), o.button(vida.ui.BACK).onClick(.Back)])
+    let data = vida.ui.dictionary(s)
+    let doc = std.json.Doc.parse(data) ?? return o.span("VIDA")
+    let dict = doc.root()
+    let rows = vida.ui.rows(s,dict)
+    if s.slot == vida.ui.ONB_01 && rows.len() == 7 {
+        return o.div(.{className: "home"}, [
+            tile(o,rows[0].label,rows[1].label,.Create),
+            tile(o,rows[2].label,rows[3].label,.Restore),
+            tile(o,rows[4].label,rows[5].label,.Link),
+            o.button(rows[6].label).className("language").onClick(.Language),
+        ])
     }
-    o.div(.{}, [
-        o.p(vida.ui.BRAND).className("brand"),
-        o.h1(vida.ui.TAGLINE),
-        o.p(vida.ui.INTRO).className("hint"),
-        tile(o, vida.ui.CREATE, vida.ui.CREATE_HINT, .Create),
-        tile(o, vida.ui.RESTORE, vida.ui.RESTORE_HINT, .Restore),
-        tile(o, vida.ui.LINK, vida.ui.LINK_HINT, .Link),
-        o.button(vida.ui.NEXT).className("next").onClick(.Continue),
-        o.button(vida.ui.LANGUAGE).className("language").onClick(.Language),
-    ])
+    let page = o.div(.{className: "page"},[o.button(vida.ui.tr(dict,"button.back",vida.ui.BACK)).onClick(.Back)])
+    for i in 0..rows.len() {
+        let row = rows[i]
+        if s.slot == vida.ui.SET_03 && i < 7 { page = page.child(o.button(row.label).onClick(.Locale(row.target))) }
+        else if !row.notice.is_empty() {
+            page = page.child(o.button(row.label).onClick(.Notice(i+1)))
+            if s.notice == i+1 { page = page.child(o.span(row.notice)) }
+        }
+        else if row.pattern == "item-detail" { continue }
+        else if row.target != 0 && i+1 < rows.len() && rows[i+1].pattern == "item-detail" {
+            page = page.child(o.button("${row.label} — ${rows[i+1].label}").onClick(.Go(row.target)))
+        }
+        else if row.target != 0 { page = page.child(o.button(row.label).onClick(.Go(row.target))) }
+        else if row.pattern == "heading" { page = page.child(o.h1(row.label)) }
+        else { page = page.child(o.span(row.label).className(row.pattern)) }
+    }
+    move page
+}
+
+extern service WindowsLocale {
+    fn current() -> u16 = "GetUserDefaultUILanguage"
+}
+
+fn system_language() -> u64 needs { WindowsLocale } {
+    match WindowsLocale.current() & 1023 {
+        34 => 1, 7 => 3, 10 => 4, 1 => 5, 4 => 6, _ => 2
+    }
 }
 
 pub fn main() fails { oxy.Error } {
-    provide { oxy.native.Host } { oxy.native.run(WINDOW, vida.ui.State {}, vida.ui.update, view, style())? }
+    provide { oxy.native.Host, WindowsLocale } { oxy.native.run(WINDOW, vida.ui.State { system: system_language() }, vida.ui.update, view, style())? }
 }

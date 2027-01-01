@@ -15,7 +15,7 @@ fn page(node: std.json.DocNode, id: str, cfg: Layout, table: Lookup, mut report:
     let links = hot.elems()
     while links.next(hot) is .Some(link) {
         let .Some(rect) = link.get("r") else { issue = "$id — немає координат дії"; return "" }
-        hotspots.push("{\"rect\":${rect.encode()},${link_fields(link,cfg.routes,mut issue)}}")
+        hotspots.push("{\"rect\":${rect.encode()},${link_fields(link,cfg.routes,cfg.empty.contains(id),mut issue)}}")
     }
     let .Some(states) = node.get("states") else { issue = "$id — немає states"; return "" }
     let variants = Vec.new<str>()
@@ -36,6 +36,18 @@ pub fn generate(quiet: bool) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { s
 }
 
 pub fn generate_with(quiet: bool, args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
+    let data = ""
+    convert(quiet,args,mut data)?
+}
+
+pub fn validate_modes(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, yaml.Error } {
+    let .Some(cfg) = layout()? else { return reject("Перевірте реєстр екранів, компоненти та списки demo.yaml")? }
+    let problem = modes(args,cfg.active,mut cfg.empty)
+    if !problem.is_empty() { return reject(problem)? }
+    0
+}
+
+pub fn convert(quiet: bool, args: Vec<str>, mut data: str) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
     let .Some(cfg) = layout()? else { return reject("Перевірте реєстр екранів, компоненти та списки demo.yaml")? }
     let problem = modes(args,cfg.active,mut cfg.empty)
     if !problem.is_empty() { return reject(problem)? }
@@ -49,8 +61,55 @@ pub fn generate_with(quiet: bool, args: Vec<str>) -> u8 needs { std.sys.Fs, std.
     if !issues.is_empty() { return reject("${issues[0]} (усього ${issues.len()}, докладно — vd l10n)")? }
     let table = lookup(catalog)?
     let counts = stats()
-    let dir = "../test-app/src/generated/screens"
     let pages = Map.new<str,str>()
+    let loaded = load_pages(cfg,table,mut report,mut counts,mut pages)?
+    if loaded != 0 { return loaded }
+    if !counts.lost.is_empty() { return reject("Написи без ключа (${counts.lost.len()}) — ${counts.lost[0]}")? }
+    let ids = cfg.active.clone()
+    ids.sort()
+    let rows = Vec.new<str>()
+    for id in ids {
+        let .Some(body) = pages.remove(id) else { return reject("Немає екрана $id")? }
+        rows.push(move body)
+    }
+    let source = "[${std.text.join(rows,",")}]"
+    let mode = conversion_mode(args,ids,cfg)
+    let web = "{\"version\":1,${mode}\"active\":${std.json.encode(cfg.active)},\"kits\":${std.json.encode(cfg.components.kits)},\"messages\":${table.messages},\"screens\":$source}"
+    for kit in cfg.components.kits {
+        if vida.ir.pattern(kit).is_empty() { return reject("Немає правила UI для $kit")? }
+    }
+    let parsed = std.json.Doc.parse(web)?
+    let problem = vida.ir.validate(parsed.root())
+    if !problem.is_empty() { return reject(problem)? }
+    audit_ui(parsed.root(),quiet)?
+    let status = vida.audit.states.finish_export(mut report,cfg.routes.known,source,quiet)?
+    if status != 0 { return status }
+    data = move web
+    let file = "../build/ui/vida-v1.json"
+    if (std.sys.Fs.read_text(file) ?? "") != data { std.sys.Fs.write_atomic(file,std.bytes.of_str(data))? }
+    if !quiet { report_counts(counts,ids.len())? }
+    0
+}
+
+pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
+    if args.contains("-h") || args.contains("--help") {
+        std.sys.Stdio.write_out("vd ir [-q]\nПеревірити екрани, переклади та сценарії. Записати ux.json (аудит UI за екраном), ir.json, vida-v1.json, стани й прогрес у build/ui/.\n-q, --quiet  Лише помилки.\n")?
+        std.sys.Stdio.write_out(MODE_HELP)?
+        return 0
+    }
+    let quiet = args.contains("-q") || args.contains("--quiet")
+    generate_with(quiet,args)?
+}
+
+fn report_counts(counts: Stats, size: u64) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let off = Vec.new<str>()
+    for key in counts.order { off.push("$key × ${counts.off.get(key) ?? 0}") }
+    if !off.is_empty() { std.sys.Stdio.write_out("поза шкалою токенів — ${std.text.join(off,", ")}\n")? }
+    std.sys.Stdio.write_out("IR · $size екранів · ${counts.keyed} текстів із ключем, ${counts.raw} без ключа → build/ui/ir.json\n")?
+}
+
+fn load_pages(cfg: Layout, table: Lookup, mut report: vida.audit.states.Export, mut counts: Stats, mut pages: Map<str,str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let dir = "../test-app/src/generated/screens"
     for file in std.sys.Fs.list(dir)? {
         if !file.name.ends_with(".json") { continue }
         let doc = std.json.Doc.parse(std.sys.Fs.read_text("$dir/${file.name}")?)?
@@ -66,39 +125,13 @@ pub fn generate_with(quiet: bool, args: Vec<str>) -> u8 needs { std.sys.Fs, std.
             pages.insert(move id,move body)
         }
     }
-    if !counts.lost.is_empty() { return reject("Написи без ключа (${counts.lost.len()}) — ${counts.lost[0]}")? }
-    let ids = cfg.active.clone()
-    ids.sort()
-    let rows = Vec.new<str>()
-    for id in ids {
-        let .Some(body) = pages.remove(id) else { return reject("Немає екрана $id")? }
-        rows.push(move body)
-    }
-    let source = "[${std.text.join(rows,",")}]"
+    0
+}
+
+fn conversion_mode(args: Vec<str>, ids: Vec<str>, cfg: Layout) -> str {
     let backend = args.contains("on")
     let empty = Vec.new<str>()
     for id in ids { if cfg.empty.contains(id) { empty.push(id.clone()) } }
     let mode = if backend || !empty.is_empty() { "\"conversion\":{\"backendRequired\":$backend,\"emptyPages\":${std.json.encode(empty)}}," } else { "" }
-    let web = "{\"version\":1,${mode}\"active\":${std.json.encode(cfg.active)},\"kits\":${std.json.encode(cfg.components.kits)},\"messages\":${table.messages},\"screens\":$source}"
-    let status = vida.audit.states.finish_export(mut report,cfg.routes.known,source,quiet)?
-    if status != 0 { return status }
-    let file = "../build/ui/vida-v1.json"
-    if (std.sys.Fs.read_text(file) ?? "") != web { std.sys.Fs.write_atomic(file,std.bytes.of_str(web))? }
-    if !quiet {
-        let off = Vec.new<str>()
-        for key in counts.order { off.push("$key × ${counts.off.get(key) ?? 0}") }
-        if !off.is_empty() { std.sys.Stdio.write_out("поза шкалою токенів — ${std.text.join(off,", ")}\n")? }
-        std.sys.Stdio.write_out("IR · ${ids.len()} екранів · ${counts.keyed} текстів із ключем, ${counts.raw} без ключа → build/ui/ir.json\n")?
-    }
-    0
-}
-
-pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
-    if args.contains("-h") || args.contains("--help") {
-        std.sys.Stdio.write_out("vd ir [-q]\nПеревірити екрани, переклади та сценарії. Записати ir.json, vida-v1.json, стани й прогрес у build/ui/.\n-q, --quiet  Лише помилки.\n")?
-        std.sys.Stdio.write_out(MODE_HELP)?
-        return 0
-    }
-    let quiet = args.contains("-q") || args.contains("--quiet")
-    generate_with(quiet,args)?
+    mode
 }

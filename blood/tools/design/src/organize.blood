@@ -1,0 +1,44 @@
+namespace vida.tools.design
+
+pub fn organizes(name: str) -> bool {
+    name == "move" || name == "merge" || name == "retire"
+}
+
+fn safe_plan(name: str) -> bool {
+    if name.is_empty() { return false }
+    for byte in std.bytes.of_str(name) {
+        if !((byte >= 48 && byte <= 57) || (byte >= 97 && byte <= 122) || byte == 45 || byte == 95) { return false }
+    }
+    true
+}
+
+fn approved_plan(name: str, op: str) -> bool needs { std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
+    let cmd = std.sys.command("git")
+    cmd.args = ["-C","..","-c","alias.vida-review=!bash .githooks/ui-review","vida-review","organize",name.clone(),op.clone()]
+    let output = std.sys.Process.run_status(cmd)?
+    if output.status == (std.sys.Exit.Code { code: 0 }) { return true }
+    std.sys.Stdio.write_err_bytes(std.bytes.of_str(output.stderr))?
+    false
+}
+
+pub fn organize(op: str, args: Vec<str>) -> u8 needs { std.sys.Clock, std.sys.Fs, std.sys.Env, std.sys.Stdio, std.sys.Process } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    if args.is_empty() || args.contains("--help") || args.contains("-h") {
+        std.sys.Stdio.write_out("vd $op PLAN [--apply] · design/changes/PLAN.json · preview by default. move relocates a batch, merge groups states, retire preserves reference IDs.\n")?
+        return 0
+    }
+    let name = args[0]
+    if !safe_plan(name) || args.len() > 2 { return 2 }
+    let write = args.len() == 2
+    if write && args[1] != "--apply" { return 2 }
+    let doc = std.json.Doc.parse(std.sys.Fs.read_text("../design/changes/$name.json")?)?
+    let plan = doc.root()
+    if !plan.is_array() || plan.len() == 0 { return 2 }
+    let adapter = std.sys.Fs.read_text("../design/tools/reorganize.js")?
+    let code = "const plan=${plan.encode()},operation=${std.json.encode(op)};\n$adapter"
+    if write && !approved_plan(name,op)? { return 1 }
+    apply_script(code,!write,false)?
+}
+
+test "design operation paths cannot escape the plans directory" {
+    assert safe_plan("onboarding") && !safe_plan("../other") && !safe_plan("")
+}

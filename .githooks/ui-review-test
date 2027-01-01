@@ -1,0 +1,160 @@
+#!/usr/bin/env bash
+set -euo pipefail
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
+cp "${1:-.githooks/ui-review}" "$tmp/fixture"
+cd "$tmp"
+# Replace only the trust anchor in the disposable copy. Production has no override.
+sed -i '/^case .*uname/a trust="$PWD/signers"' fixture
+git init -q
+git config user.name test
+git config user.email test@example.invalid
+mkdir design .ui-review build
+mkdir design/prototypes design/screens
+echo red > design/screens/vida.fig
+printf '{\n"ONB-01":{},\n"ONB-02":{}\n}\n' > design/prototypes/screens.json
+echo old > design/page
+echo 'test "$1" = verify && test -f passed' > vd
+mkdir -p blood/tools/native/src spec/baseline spec/ui-approvals/ONB-01
+cat > blood/tools/native/src/features.blood <<'REG'
+fn registry() -> Vec<Feature> {
+    [
+        Feature { name: "test", spec: "test", prefix: "ONB-", stage: .Approved, screens: ["ONB-01"] }
+    ]
+}
+REG
+echo '{"key":"ONB-01","png":"abc"}' > spec/baseline/screens.jsonl
+git add design vd blood spec
+git commit -qm base
+base=$(git rev-parse HEAD)
+gate() { bash fixture "$@"; }
+deny() { if gate "$@" >out 2>&1; then echo "unexpected success $*" >&2; exit 1; fi; }
+deny check
+echo "$base" > .ui-review/base
+echo new > design/page
+deny check
+git add design
+deny index
+deny range '' "$base"
+ssh-keygen -q -t ed25519 -N '' -f key
+echo "vida-owner $(cat key.pub)" > signers
+sign() {
+  gate "$1" "${@:2}" > "$1"
+  ssh-keygen -q -Y sign -f key -n "vida-ui-$1" "$1"
+  cp "$1.sig" .ui-review/
+  git add .ui-review
+}
+echo 'item design/page' > .ui-review/paths
+echo 'item design/prototypes/screens.json' >> .ui-review/paths
+for color in red blue; do
+  ffmpeg -v error -f lavfi -i "color=$color:s=200x320" -threads 1 -frames:v 1 "$color.png"
+done
+deny preview item red.png blue.png
+mkdir bin
+cat > bin/openpencil <<'EOF'
+#!/usr/bin/env bash
+if [[ $4 == *"const failures="* ]]; then echo '{"frames":1,"issues":[]}'; exit 0; fi
+base64 < "$(cat "$2").png" | tr -d '\n'
+EOF
+chmod +x bin/openpencil
+export PATH="$PWD/bin:$PATH"
+echo blue > .ui-review/proposed.fig
+(export HOME="$tmp/absent"; deny preview item ONB-01 .ui-review/proposed.fig)
+gate preview item ONB-01 .ui-review/proposed.fig
+cp build/review/item.max-ui .ui-review/
+cp build/review/item.source .ui-review/
+echo 'item design/screens/vida.fig' >> .ui-review/paths
+cp .ui-review/proposed.fig design/screens/vida.fig
+cp build/review/*.png .ui-review/
+echo "item ONB-01/guest $(sha256sum .ui-review/item.png | cut -d' ' -f1) update label only" > .ui-review/scope
+if grep -q '^page_gate()' fixture; then
+deny pages
+d=spec/ui-approvals/ONB-01
+cp blue.png "$d/android.png"
+cp .ui-review/item.max-ui "$d/max-ui"
+echo "reviewed owner-approved fixture-123 $(sha256sum spec/baseline/screens.jsonl | cut -d' ' -f1) $({ echo "ONB-01 $(git ls-tree -r HEAD -- blood/apps/mobile/android blood/packages/ui blood/tools/native/src | sha256sum | cut -d' ' -f1)"; cat "$d/android.png" "$d/max-ui"; } | sha256sum | cut -d' ' -f1)" > "$d/receipt"
+gate pages
+mkdir -p blood/apps/mobile/android
+echo changed > blood/apps/mobile/android/view.blood
+deny pages
+rm blood/apps/mobile/android/view.blood
+cp red.png "$d/android.png"
+deny pages
+cp blue.png "$d/android.png"
+sed -i s/abc/xyz/ spec/baseline/screens.jsonl
+deny pages
+git restore spec/baseline/screens.jsonl
+sed -i s/owner-approved/pending/ "$d/receipt"
+deny pages
+sed -i s/pending/owner-approved/ "$d/receipt"
+for f in receipt android.png max-ui; do echo "item $d/$f" >> .ui-review/paths; done
+git add spec
+fi
+gate check
+sign plan
+echo altered >> .ui-review/item.max-ui
+deny check
+git restore .ui-review/item.max-ui
+echo red > .ui-review/proposed.fig
+deny check
+git restore .ui-review/proposed.fig
+deny authorize
+if grep -q '^page_gate()' fixture; then mv spec/ui-approvals saved-approvals; fi
+git add -u spec
+git restore --staged --worktree --source=HEAD design/page design/screens/vida.fig
+gate authorize
+if [[ -d saved-approvals ]]; then mv saved-approvals spec/ui-approvals; fi
+git add spec
+cp .ui-review/proposed.fig design/screens/vida.fig
+git add design/screens/vida.fig
+echo new > design/page
+git add design/page
+cp red.png .ui-review/item.after.png
+deny check
+git restore .ui-review/item.after.png
+sed -i 's/"ONB-02":{}/"ONB-02":{"x":1}/' design/prototypes/screens.json
+deny check
+git restore design/prototypes/screens.json
+sed -i 's/"ONB-01":{}/"ONB-01":{"x":1}/' design/prototypes/screens.json
+git add design/prototypes/screens.json
+gate check
+gate index
+deny ci "$base" "$(git commit-tree "$(git write-tree)" -p "$base" -m unsigned)"
+sign candidate
+gate index
+echo extra > design/other
+deny check
+rm design/other
+echo changed >> .ui-review/item.png
+deny check
+git restore --worktree .ui-review/item.png
+echo changed >> design/page
+git add design
+deny ci "$base" "$(git commit-tree "$(git write-tree)" -p "$base" -m altered)"
+echo new > design/page
+git add design
+git commit -qm candidate
+bad=$(git commit-tree "$base^{tree}" -p "$base" -m no-approval)
+fixed=$(git commit-tree "HEAD^{tree}" -p "$bad" -m repaired)
+if grep -q '^page_gate()' fixture; then deny range "$base" "$fixed"; fi
+gate range "$base" "$(git rev-parse HEAD)"
+gate ci "$base" "$(git rev-parse HEAD)"
+mkdir -p build/apps/android
+apk=build/apps/android/VIDA-debug.apk
+echo apk > "$apk"
+id=$(sha256sum "$apk" | cut -d' ' -f1)
+deny deliver 100.1.2.3 "$id"
+export LOCALAPPDATA="$tmp/local"
+mkdir -p "$LOCALAPPDATA/VIDA"
+echo 100.1.2.3 > "$LOCALAPPDATA/VIDA/poco.txt"
+deny deliver 100.1.2.3 "$id"
+touch passed
+mkdir -p .githooks
+echo unrelated > .githooks/commit-msg
+rm -f .ui-review/candidate.sig
+gate deliver 100.1.2.3 "$id"
+deny deliver 100.1.2.4 "$id"
+echo modified >> "$apk"
+deny deliver 100.1.2.3 "$id"
+echo 'PASS UI approval: clean, missing, range, plan, scope, image, tree, release, recipient, APK'

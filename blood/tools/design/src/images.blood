@@ -12,6 +12,33 @@ fn images(single: bool, args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Proce
     let path = ""
     let flag = if single { "-o" } else { "--out" }
     let refresh = false
+    if image_args(args,flag,single,mut path,mut ids,mut refresh) != 0 { return 2 }
+    if path.is_empty() { path = if single { "${std.sys.temp_dir()}/vida-tools/shot.png" } else { "${std.sys.temp_dir()}/vida-png" } }
+    let dest = relative(path)
+    let lib = if single { std.sys.Fs.read_text("../design/tools/lib.js")? } else { "" }
+    let slot = if single { "shot" } else { "export" }
+    let adapter = std.sys.Fs.read_text("tools/design/images.js")?
+    let code = "$lib\nconst single=$single, ids=${std.json.encode(ids)};\n$adapter"
+    let data = cached(slot,code,refresh)? ?? return 1
+    let doc = std.json.Doc.parse(data)?
+    if single {
+        return save_single(doc.root(),data,ids.len(),path,dest,refresh)?
+    }
+    let items = doc.root().get("images") ?? return 1
+    if items.len() == 0 { return err("Жодного екрана для сторінок ${std.text.join(ids,", ")}")? }
+    std.sys.Fs.make_dir_all(dest)?
+    let it = items.elems()
+    while it.next(items) is .Some(pair) {
+        let key = (pair.at(0) ?? return 1).as_str() ?? return 1
+        if !vida.ir.valid_id(std.text.strip_prefix(key,"dark-") ?? key) { return err("Невідомий ID $key")? }
+        let encoded = (pair.at(1) ?? return 1).as_str() ?? return 1
+        if save_png("$dest/$key.png",encoded)?.is_none() { return err("Некоректний PNG $key")? }
+    }
+    std.sys.Stdio.write_out("${items.len()} PNG -> $path\n")?
+    0
+}
+
+priv fn image_args(args: Vec<str>, flag: str, single: bool, mut path: str, mut ids: Vec<str>, mut refresh: bool) -> u8 {
     let i: u64 = 0
     while i < args.len() {
         let arg = args[i]
@@ -29,44 +56,26 @@ fn images(single: bool, args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Proce
         i += 1
     }
     if single && ids.is_empty() { return 2 }
-    if path.is_empty() { path = if single { "${std.sys.temp_dir()}/vida-tools/shot.png" } else { "${std.sys.temp_dir()}/vida-png" } }
-    let dest = relative(path)
-    let lib = if single { std.sys.Fs.read_text("../design/tools/lib.js")? } else { "" }
-    let slot = if single { "shot" } else { "export" }
-    let adapter = std.sys.Fs.read_text("tools/design/images.js")?
-    let code = "$lib\nconst single=$single, ids=${std.json.encode(ids)};\n$adapter"
-    let data = cached(slot,code,refresh)? ?? return 1
-    let doc = std.json.Doc.parse(data)?
-    if single {
-        let cacheable = (std.os.env("OPENPENCIL") ?? "").is_empty() && (std.os.env("VIDA_NOCACHE") ?? "").is_empty()
-        let stamp = "../build/cache/vida-design-png.sha256"
-        let key = if cacheable { "${vida.design.digest(std.bytes.of_str(data))}-${ids.len()}-${vida.design.hash_file("tools/design/src/images.blood")?}" } else { "" }
-        let saved = if cacheable && !refresh { std.sys.Fs.read_text(stamp) ?? "" } else { "" }
-        if !saved.is_empty() && saved.starts_with(key) && saved == "$key:${vida.design.hash_file(dest) ?? "-"}" {
-            std.sys.Stdio.write_out("$path\n")?
-            return 0
-        }
-        let encoded = vida.ir.text(doc.root(),"png")
-        let parent = std.path.parent_in(std.path.host_flavor(),dest) ?? return 2
-        std.sys.Fs.make_dir_all(parent)?
-        let .Some(hash) = save_png(dest,encoded)? else { return err("Некоректний PNG")? }
-        if cacheable {
-            let value = "$key:$hash"
-            std.sys.Fs.write_atomic(stamp,std.bytes.of_str(value))?
-        }
+    0
+}
+
+fn save_single(root: std.json.DocNode, data: str, count: u64, path: str, dest: str, refresh: bool) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let cacheable = (std.os.env("OPENPENCIL") ?? "").is_empty() && (std.os.env("VIDA_NOCACHE") ?? "").is_empty()
+    let stamp = "../build/cache/vida-design-png.sha256"
+    let key = if cacheable { "${vida.design.digest(std.bytes.of_str(data))}-${count}-${vida.design.hash_file("tools/design/src/images.blood")?}" } else { "" }
+    let saved = if cacheable && !refresh { std.sys.Fs.read_text(stamp) ?? "" } else { "" }
+    if !saved.is_empty() && saved.starts_with(key) && saved == "$key:${vida.design.hash_file(dest) ?? "-"}" {
         std.sys.Stdio.write_out("$path\n")?
         return 0
     }
-    let items = doc.root().get("images") ?? return 1
-    if items.len() == 0 { return err("Жодного екрана для сторінок ${std.text.join(ids,", ")}")? }
-    std.sys.Fs.make_dir_all(dest)?
-    let it = items.elems()
-    while it.next(items) is .Some(pair) {
-        let key = (pair.at(0) ?? return 1).as_str() ?? return 1
-        if !vida.ir.valid_id(std.text.strip_prefix(key,"dark-") ?? key) { return err("Невідомий ID $key")? }
-        let encoded = (pair.at(1) ?? return 1).as_str() ?? return 1
-        if save_png("$dest/$key.png",encoded)?.is_none() { return err("Некоректний PNG $key")? }
+    let encoded = vida.ir.text(root,"png")
+    let parent = std.path.parent_in(std.path.host_flavor(),dest) ?? return 2
+    std.sys.Fs.make_dir_all(parent)?
+    let .Some(hash) = save_png(dest,encoded)? else { return err("Некоректний PNG")? }
+    if cacheable {
+        let value = "$key:$hash"
+        std.sys.Fs.write_atomic(stamp,std.bytes.of_str(value))?
     }
-    std.sys.Stdio.write_out("${items.len()} PNG -> $path\n")?
-    0
+    std.sys.Stdio.write_out("$path\n")?
+    return 0
 }

@@ -1,0 +1,96 @@
+namespace vida.tools.native
+
+// Only numbers can enter the generated Blood source. OpenPencil emits absolute M/L/C/Z.
+fn decimal(value: str) -> str {
+    let digits = std.text.strip_prefix(value,"-") ?? value
+    let parts = std.text.split(digits,".")
+    if parts.len() > 2 || digits.len() > 16 { return "" }
+    for part in parts {
+        if part.is_empty() { return "" }
+        for b in std.bytes.of_str(part) { if b < 48 || b > 57 { return "" } }
+    }
+    if parts.len() == 1 { "$value.0" } else { value.clone() }
+}
+
+fn attr(data: str, prefix: str, suffix: str) -> str {
+    let p = std.text.split(data,prefix)
+    if p.len() != 2 { return "" }
+    std.text.split(p[1],suffix)[0].clone()
+}
+
+fn vector(svg: str) -> str {
+    let bounds = std.text.split(attr(svg,"viewBox=\"0 0 ","\"")," ")
+    if bounds.len() != 2 || bounds[0] != bounds[1] { return "" }
+    let size = decimal(bounds[0])
+    if size.is_empty() || size == "0.0" { return "" }
+    let paths = std.text.split(svg,"<path ")
+    if paths.len() < 2 { return "" }
+    let out = std.text.Builder.new()
+    out.push_str("    let scale: f32 = side / $size\n")
+    let translation = ""
+    for i in 1..paths.len() {
+        let prefix = paths[i-1]
+        if prefix.contains("</g>") { translation = "" }
+        if prefix.contains("translate(") { translation = attr(prefix,"translate(",")") }
+        let offset = std.text.split(translation,",")
+        if offset.len() != 2 { return "" }
+        let dx = decimal(std.text.trim(offset[0]))
+        let dy = decimal(std.text.trim(offset[1]))
+        let width = decimal(attr(paths[i],"stroke-width=\"","\""))
+        if dx.is_empty() || dy.is_empty() || width.is_empty() { return "" }
+        out.push_str("    let pen$i = ui.canvas.StrokeStyle { ink, caps: ui.CAP_ROUND, width: $width * scale }\n")
+        if !draw_path(paths[i],dx,dy,i,mut out) { return "" }
+    }
+    out.finish()
+}
+
+test "vector input cannot insert code" {
+    assert decimal("-0.12") == "-0.12"
+    assert decimal("1);").is_empty()
+    assert vector("<svg/>").is_empty()
+}
+
+fn draw_path(path: str, dx: str, dy: str, i: u64, mut out: std.text.Builder) -> bool {
+    let data = attr(path,"d=\"","\"")
+    for op in ["M","L","C","Z"] { data = std.text.replace(data,op," $op ") }
+    let tokens = std.text.split(std.text.trim(data)," ")
+    let j: u64 = 0
+    let point = ""
+    let start = ""
+    while j < tokens.len() {
+        let op = tokens[j]
+        j += 1
+        if op == "Z" {
+            if start.is_empty() { return false }
+            if point != start { out.push_str("    c.line($point,$start,pen$i)\n") }
+            point = start.clone()
+            continue
+        }
+        if !point_command(op) { return false }
+        let count = if op == "C" { 3u64 } else { 1u64 }
+        if j + 2 * count > tokens.len() { return false }
+        let pts = path_points(tokens,j,count,dx,dy)
+        if pts.is_empty() { return false }
+        j += count * 2
+        if op == "M" { start = pts[0].clone() }
+        else if point.is_empty() { return false }
+        else if op == "L" { out.push_str("    c.line($point,${pts[0]},pen$i)\n") }
+        else { out.push_str("    c.cubic_bezier($point,${std.text.join(pts,",")},pen$i)\n") }
+        point = pts[count-1].clone()
+    }
+    if point.is_empty() { return false }
+    true
+}
+
+fn path_points(tokens: Vec<str>, j: u64, count: u64, dx: str, dy: str) -> Vec<str> {
+    let pts = Vec.new<str>()
+    for k in 0..count {
+        let x = decimal(tokens[j + 2*k])
+        let y = decimal(tokens[j + 2*k + 1])
+        if x.is_empty() || y.is_empty() { return [] }
+        pts.push("ui.canvas.Pt.new(($dx + ($x))*scale,($dy + ($y))*scale)")
+    }
+    pts
+}
+
+fn point_command(op: str) -> bool { op == "M" || op == "L" || op == "C" }

@@ -44,30 +44,8 @@ fn groups(data: std.json.DocNode, demo: yaml.Doc, scenarios: std.json.DocNode) -
     for id in details {
         if id != "FILE-05" { denied.push(id.clone()) }
     }
-    let .Some(text) = data.get("textForms") else { return .None }
-    let .Some(extra) = data.get("extraFields") else { return .None }
-    if !text.is_object() || !extra.is_object() { return .None }
-    let forms = Vec.new<str>()
-    let fields = text.fields()
-    while fields.next(text) is .Some(f) {
-        if extra.get(f.key_str()).is_none() { forms.push(f.key_str()) }
-    }
-    let more = extra.fields()
-    while more.next(extra) is .Some(f) { forms.push(f.key_str()) }
-    for key in ["editingForms","additionalForms"] {
-        let .Some(items) = data.get(key) else { return .None }
-        let .Some(ids) = strings(items) else { return .None }
-        for id in ids {
-            if key != "editingForms" || extra.get(id).is_none() { forms.push(id.clone()) }
-        }
-    }
-    let invalid = Vec.new<str>()
-    for id in forms {
-        if text.get(id) is .Some(form) {
-            if vida.ir.text(form,"error").is_empty() { continue }
-        }
-        invalid.push(id.clone())
-    }
+    let .Some(pair) = form_groups(data) else { return .None }
+    let (forms,invalid) = pair
     let out = Map.new<str,Vec<str>>()
     out.insert("lists",move lists)
     out.insert("searchPages",move search)
@@ -136,4 +114,32 @@ fn bindings(data: std.json.DocNode, demo: yaml.Doc, known: Set<str>, mut registr
         }
     }
     ""
+}
+
+fn form_groups(data: std.json.DocNode) -> Option<(Vec<str>,Vec<str>)> {
+    let .Some(text) = data.get("textForms") else { return .None }
+    let .Some(extra) = data.get("extraFields") else { return .None }
+    if !text.is_object() || !extra.is_object() { return .None }
+    let forms = Vec.new<str>()
+    let fields = text.fields()
+    while fields.next(text) is .Some(f) {
+        if extra.get(f.key_str()).is_none() { forms.push(f.key_str()) }
+    }
+    let more = extra.fields()
+    while more.next(extra) is .Some(f) { forms.push(f.key_str()) }
+    for key in ["editingForms","additionalForms"] {
+        let .Some(items) = data.get(key) else { return .None }
+        let .Some(ids) = strings(items) else { return .None }
+        for id in ids {
+            if key != "editingForms" || extra.get(id).is_none() { forms.push(id.clone()) }
+        }
+    }
+    let invalid = Vec.new<str>()
+    for id in forms {
+        if text.get(id) is .Some(form) {
+            if vida.ir.text(form,"error").is_empty() { continue }
+        }
+        invalid.push(id.clone())
+    }
+    .Some((move forms,move invalid))
 }

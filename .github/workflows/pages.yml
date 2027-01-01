@@ -1,16 +1,17 @@
 name: pages
 on:
-  push:
-    branches: [main]
-    paths: ["blood/**", "design/screens/**", "design/prototypes/screens.json", "test-app/**", "spec/**", ".github/actions/blood/**", "vd", "vd.cmd", ".github/workflows/pages.yml"]
-  workflow_dispatch:
+  workflow_call:
+    inputs:
+      paths:
+        required: true
+        type: string
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -19,16 +20,19 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: ./.github/actions/blood
-      # CI не читає .fig: test-app/src/generated закомічено
-      # Гейт збирає модуль Blood та дані екранів
-      - run: ./vd gate ci "$BASE"
+      - id: current
         env:
-          BASE: ${{ github.event.before }}
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: build/apps/web
+          WEB_PATHS: ${{ inputs.paths }}
+        run: |
+          set -eu
+          read -ra paths <<< "$WEB_PATHS"
+          git fetch --depth=1 origin refs/heads/main
+          if git diff --quiet HEAD FETCH_HEAD -- "${paths[@]}"; then
+            echo 'current=true' >> "$GITHUB_OUTPUT"
+          else
+            [[ $? == 1 ]] || exit 1
+            echo 'Skipped stale Web build'
+          fi
       - id: deploy
+        if: steps.current.outputs.current == 'true'
         uses: actions/deploy-pages@v4

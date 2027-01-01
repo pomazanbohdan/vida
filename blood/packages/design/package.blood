@@ -1,1 +1,1 @@
-Package { name: "vida.design" }
+Package { name: "vida.design", deps: [Dep { name: "blood_iconify", source: .Git { url: "https://github.com/vinny/blood-iconify.git", rev: "fe974db720d80db8b6bbc37ee728f5faf6493bf0" } }] }

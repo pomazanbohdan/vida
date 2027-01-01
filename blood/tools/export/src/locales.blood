@@ -1,0 +1,22 @@
+namespace vida.tools.exporter
+
+pub fn translations() -> str needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error } {
+    let locales = Vec.new<str>()
+    for lang in ["uk","en","de","es-419","ar","zh-Hans"] {
+        let doc = load("l10n/$lang")?
+        let .Some(root) = doc.root_id() else { return "" }
+        let pairs = Vec.new<str>()
+        let cursor = doc.first_child(root)
+        while cursor is .Some(k) {
+            let .Some(key) = doc.as_str(k) else { return "" }
+            let .Some(v) = doc.next_child(root,k) else { return "" }
+            cursor = doc.next_child(root,v)
+            let value = scalar(doc,v,"text")
+            if !value.is_empty() && !value.starts_with(".input ") {
+                pairs.push("${std.json.encode(key)}:${std.json.encode(value)}")
+            }
+        }
+        locales.push("\"$lang\":{${std.text.join(pairs,",")}}")
+    }
+    "{${std.text.join(locales,",")}}"
+}

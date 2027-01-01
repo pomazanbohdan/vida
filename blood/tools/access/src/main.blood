@@ -32,28 +32,7 @@ fn check(g: Graph, policy: Policy, rooms: Rooms) -> Vec<str> {
             }
         }
         if start.space.is_empty() { continue }
-        let seen = Set.new<str>()
-        let _ = seen.insert(id.clone())
-        let todo = Vec.new<Step>()
-        todo.push(Step { id: id.clone(), path: id.clone(), depth: 1, own: own_room(id,"",rooms) })
-        let i: u64 = 0
-        while i < todo.len() {
-            let step = todo.get(i) catch { std.NotFound { .. } => break, }
-            i += 1
-            let .Some(node) = g.nodes.get_view(step.id) else { continue }
-            for edge in node.edges {
-                if edge.switched || redirect(step.own,edge.target,rooms).is_some() { continue }
-                if !seen.insert(edge.target.clone()) { continue }
-                let .Some(next) = g.nodes.get_view(edge.target) else { continue }
-                if !next.space.is_empty() {
-                    if next.space != start.space && entered.insert("${start.space} ${step.id}>${edge.target}") {
-                        report("${step.path}>${edge.target}","чужий простір: ${start.space} → ${next.space}",policy,mut result)
-                    }
-                } else if step.depth < 99 && !policy.shared.contains(edge.target) {
-                    todo.push(Step { id: edge.target.clone(), path: "${step.path}>${edge.target}", depth: step.depth+1, own: own_room(edge.target,step.own,rooms) })
-                }
-            }
-        }
+        check_space(id,start,g,policy,rooms,mut entered,mut result)
     }
     for known in policy.debt {
         if !result.paid.contains(known.name) { result.issues.push("${known.name}: дефекту вже немає, прибрати з debt") }
@@ -71,29 +50,10 @@ pub fn run_cli(raw: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { 
         return 0
     }
     let mode = args.get(0) ?? ""
-    if (mode != "--graph" && args.len() > 1) || (mode == "--json" && (quiet || limit > 0)) || (mode == "--graph" && quiet) || (mode != "" && mode != "--json" && mode != "--graph") { return 2 }
+    if invalid_mode(mode,args,quiet,limit) { return 2 }
     let .Some(data) = load()? else { return 2 }
     if mode == "--graph" {
-        let selected = Set.new<str>()
-        for i in 1..args.len() {
-            let key = std.text.upper(args[i])
-            if !data.g.nodes.contains(key) {
-                std.sys.Stdio.write_err_bytes(std.bytes.of_str("Невідомий ID $key\n"))?
-                return 2
-            }
-            let _ = selected.insert(move key)
-        }
-        let shown: u64 = 0
-        for id in data.g.order {
-            if !selected.is_empty() && !selected.contains(id) { continue }
-            if limit > 0 && shown >= limit { break }
-            shown += 1
-            let .Some(node) = data.g.nodes.get_view(id) else { return 2 }
-            let targets = Vec.new<str>()
-            for edge in node.edges { targets.push(edge.target.clone()) }
-            std.sys.Stdio.write_out("[${std.json.encode(id)},${std.json.encode(node.space)},${std.json.encode(targets)}]\n")?
-        }
-        return 0
+        return show_graph(data,args,limit)?
     }
     let issues = check(data.g,data.policy,data.rooms)
     if mode == "--json" { std.sys.Stdio.write_out("${std.json.encode(issues)}\n")? }
@@ -130,4 +90,56 @@ pub fn verify(mut ids: Set<str>) -> Option<Vec<str>> needs { std.sys.Fs, std.sys
     let .Some(data) = load()? else { return .None }
     for id in data.g.order { let _ = ids.insert(id.clone()) }
     .Some(check(data.g,data.policy,data.rooms))
+}
+
+fn invalid_mode(mode: str, args: Vec<str>, quiet: bool, limit: u64) -> bool {
+    (mode != "--graph" && args.len() > 1) || (mode == "--json" && (quiet || limit > 0)) || (mode == "--graph" && quiet) || (mode != "" && mode != "--json" && mode != "--graph")
+}
+
+fn show_graph(data: Audit, args: Vec<str>, limit: u64) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let selected = Set.new<str>()
+    for i in 1..args.len() {
+        let key = std.text.upper(args[i])
+        if !data.g.nodes.contains(key) {
+            std.sys.Stdio.write_err_bytes(std.bytes.of_str("Невідомий ID $key\n"))?
+            return 2
+        }
+        let _ = selected.insert(move key)
+    }
+    let shown: u64 = 0
+    for id in data.g.order {
+        if !selected.is_empty() && !selected.contains(id) { continue }
+        if limit > 0 && shown >= limit { break }
+        shown += 1
+        let .Some(node) = data.g.nodes.get_view(id) else { return 2 }
+        let targets = Vec.new<str>()
+        for edge in node.edges { targets.push(edge.target.clone()) }
+        std.sys.Stdio.write_out("[${std.json.encode(id)},${std.json.encode(node.space)},${std.json.encode(targets)}]\n")?
+    }
+    return 0
+}
+
+fn check_space(id: str, start: Screen, g: Graph, policy: Policy, rooms: Rooms, mut entered: Set<str>, mut result: Findings) {
+    let seen = Set.new<str>()
+    let _ = seen.insert(id.clone())
+    let todo = Vec.new<Step>()
+    todo.push(Step { id: id.clone(), path: id.clone(), depth: 1, own: own_room(id,"",rooms) })
+    let i: u64 = 0
+    while i < todo.len() {
+        let step = todo.get(i) catch { std.NotFound { .. } => break, }
+        i += 1
+        let .Some(node) = g.nodes.get_view(step.id) else { continue }
+        for edge in node.edges {
+            if edge.switched || redirect(step.own,edge.target,rooms).is_some() { continue }
+            if !seen.insert(edge.target.clone()) { continue }
+            let .Some(next) = g.nodes.get_view(edge.target) else { continue }
+            if !next.space.is_empty() {
+                if next.space != start.space && entered.insert("${start.space} ${step.id}>${edge.target}") {
+                    report("${step.path}>${edge.target}","чужий простір: ${start.space} → ${next.space}",policy,mut result)
+                }
+            } else if step.depth < 99 && !policy.shared.contains(edge.target) {
+                todo.push(Step { id: edge.target.clone(), path: "${step.path}>${edge.target}", depth: step.depth+1, own: own_room(edge.target,step.own,rooms) })
+            }
+        }
+    }
 }

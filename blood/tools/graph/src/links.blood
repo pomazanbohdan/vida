@@ -42,29 +42,34 @@ fn links(frame: std.json.DocNode, id: str, nav: Nav, indexes: Map<str,u64>, stat
             if (k == "msg") != message { continue }
             let label = vida.ir.text(h,"l")
             let rect = (h.get("r") ?? return .None).encode()
+            if h.get("sourceRect") is .Some(source) { rect = "$rect,\"sourceRect\":${source.encode()}" }
             let kind = std.json.encode(k)
             if k == "input" || k == "field" || k == "area" || k == "md" {
                 rows.push("{\"r\":$rect,\"to\":\"\",\"k\":$kind,\"v\":${std.json.encode(label)}}")
                 exit = true
                 continue
             }
-            let toggle = k == "row" && indexes.contains(label)
-            let to = destination(nav,id,k,label,toggle,mut graph.used)
-            if to.is_empty() {
-                if k != "icon" && k != "seg" && k != "nav" { let _ = graph.idle.insert("$id\t$k\t$label") }
-                continue
-            }
-            if to == id { continue }
-            if to != "toggle" { exit = true }
-            let target = tail(to)
-            if graph.ids.contains(target) { edges.push(move target) }
-            let a = if action(to) || to.starts_with("toast:") { ",\"a\":${std.json.encode(label)}" } else { "" }
-            let t = if toggle { ",\"t\":${indexes.get(label) ?? 0}" } else { "" }
-            rows.push("{\"r\":$rect,\"to\":${std.json.encode(to)},\"k\":$kind$a$t}")
+            if append_link(id,k,label,nav,rect,kind,indexes,mut graph,mut edges,mut rows) { exit = true }
         }
     }
     graph.count += rows.len()
     if !exit { graph.dead.push(id.clone()) }
     graph.edges.insert(id.clone(),move edges)
     .Some(move rows)
+}
+
+fn append_link(id: str, k: str, label: str, nav: Nav, rect: str, kind: str, indexes: Map<str,u64>, mut graph: Graph, mut edges: Vec<str>, mut rows: Vec<str>) -> bool {
+    let toggle = k == "row" && indexes.contains(label)
+    let to = destination(nav,id,k,label,toggle,mut graph.used)
+    if to.is_empty() {
+        if k != "icon" && k != "seg" && k != "nav" { let _ = graph.idle.insert("$id\t$k\t$label") }
+        return false
+    }
+    if to == id { return false }
+    let target = tail(to)
+    if graph.ids.contains(target) { edges.push(move target) }
+    let a = if action(to) || to.starts_with("toast:") { ",\"a\":${std.json.encode(label)}" } else { "" }
+    let t = if toggle { ",\"t\":${indexes.get(label) ?? 0}" } else { "" }
+    rows.push("{\"r\":$rect,\"to\":${std.json.encode(to)},\"k\":$kind$a$t}")
+    to != "toggle"
 }

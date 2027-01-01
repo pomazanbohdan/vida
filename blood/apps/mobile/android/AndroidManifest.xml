@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="dev.vida.preview" android:versionCode="1" android:versionName="0.1-dev">
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
     <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35" />
     <uses-feature
         android:name="android.hardware.vulkan.version"
@@ -8,12 +11,16 @@
         android:required="true" />
     <application
         android:label="VIDA"
-        android:hasCode="false"
+        android:hasCode="true"
+        android:enableOnBackInvokedCallback="false"
         android:extractNativeLibs="true"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        android:theme="@style/VidaTheme">
+        <activity android:name="dev.vida.preview.IdentityActivity"
+            android:exported="false" android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize|navigation" />
         <activity
-            android:name="android.app.NativeActivity"
-            android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize|uiMode|density|locale|layoutDirection|fontScale|navigation"
+            android:name="dev.vida.preview.VidaActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize|uiMode|density|fontScale|navigation"
             android:exported="true"
             android:launchMode="singleTask"
             android:screenOrientation="unspecified">

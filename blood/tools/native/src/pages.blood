@@ -1,0 +1,272 @@
+namespace vida.tools.native
+
+@derive(std.Json)
+struct Entry { pattern: str, key: str, args: str, notice: str, label: str, target: u64, emphasis: bool }
+
+fn collect(n: std.json.DocNode, parent: str, messages: std.json.DocNode, ids: Map<str,u64>, mut rows: Vec<Entry>) {
+    let start = rows.len()
+    let own = vida.ir.text(n,"pattern")
+    let pattern = if own == "flow" || own == "copy" || own == "glyph" { parent.clone() } else { own.clone() }
+    collect_text(n,pattern,messages,mut rows)
+    if n.get("children") is .Some(children) {
+        for i in 0..children.len() {
+            if children.at(i) is .Some(item) { collect(item,pattern,messages,ids,mut rows) }
+        }
+    }
+    let .Some(a) = n.get("action") else { return }
+    let target = resolve_action(a,ids,start,mut rows)
+    if target == 0 { return }
+    let to = vida.ir.text(a,"to")
+    attach_target(n,own,pattern,to,target,start,mut rows)
+
+}
+
+// Bind semantic slots before lowering to the compact native array.
+// Refuse ambiguous bindings instead of sending an action to a different page.
+fn bind(screen: str, rows: [Entry], ids: Map<str,u64>) -> Vec<Entry> {
+    let keys = screen_keys(screen)
+    let result = Vec.new<Entry>()
+    if screen != "SET-03" && screen != "SET-21" && keys.len() != rows.len() { return [] }
+    for key in keys {
+        let before = result.len()
+        for row in rows {
+            if row.key != key { continue }
+            let dest = destination(screen,key)
+            if !valid_entry(row,key,dest,ids) { return [] }
+            result.push(row.clone())
+        }
+        if result.len() != before + 1 { return [] }
+    }
+    move result
+}
+
+test "formats include one title and four destinations, never sync or static example values" {
+    let ids = Map.new<str,u64>()
+    let rows = Vec.new<Entry>()
+    for key in ["nav.activity_sync","status.online","set.set03.formats","set.set21.date_time_and_units","set.set21.metric"] {
+        rows.push(Entry { key: key.clone(), label: "", pattern: "heading", target: 0, args: "", notice: "", emphasis: false })
+    }
+    let n = 32u64
+    for key in ["field.date","set.set21.time","set.set21.first_day_of_week","set.set21.units"] {
+        ids.insert("SET-$n",n)
+        rows.push(Entry { key: key.clone(), label: "", pattern: "item", target: n, args: "", notice: "", emphasis: false })
+        n += 1
+    }
+    let result = bind("SET-21",rows,ids)
+    assert result.len() == 5 && result[0].target == 0
+    for i in 1..5 { assert result[i].target == i+31 }
+    rows[5].target = 0
+    assert bind("SET-21",rows,ids).is_empty()
+}
+
+test "language binding never requires or copies a network status" {
+    let ids = Map.new<str,u64>()
+    ids.insert("SET-21",12)
+    let rows = Vec.new<Entry>()
+    rows.push(Entry { key: "set.set03.formats", label: "", pattern: "item", target: 12, args: "", notice: "", emphasis: false })
+    assert bind("SET-03",rows,ids).len() == 1
+    for key in ["status.online","nav.activity_sync"] {
+        rows.push(Entry { key: key.clone(), label: "", pattern: "item", target: 42, args: "", notice: "", emphasis: false })
+    }
+    let options = bind("SET-03",rows,ids)
+    assert options.len() == 1 && options[0].key == "set.set03.formats"
+}
+
+test "reordered tiles retain their targets and invalid bindings fail closed" {
+    let ids = Map.new<str,u64>()
+    ids.insert("RCV-16",10)
+    let rows = Vec.new<Entry>()
+    for key in ["rcv.vida_file_you_saved","rcv.choose_recovery_file","rcv.restore_profile"] {
+        rows.push(Entry { key: key.clone(), label: "", pattern: "item", target: if rows.len() == 1 { 10 } else { 0 }, args: "", notice: "", emphasis: false })
+    }
+    let ordered = bind("RCV-15",rows,ids)
+    assert ordered.len() == 3 && ordered[0].key == "rcv.restore_profile" && ordered[1].target == 10
+    rows[1].target = 12
+    assert bind("RCV-15",rows,ids).is_empty()
+    rows[1].target = 10
+    rows[2].key = "rcv.vida_file_you_saved"
+    assert bind("RCV-15",rows,ids).is_empty()
+}
+
+fn literal(json: str) -> str {
+    let safe = std.text.replace(json,"\"#","\"\\u0023")
+    "r#\"$safe\"#"
+}
+
+fn pages_source(root: std.json.DocNode, locales: str) -> str needs { std.sys.Fs, std.sys.Stdio } fails { std.json.Bad, std.sys.IoError, std.Malformed } {
+    let graph = Vec.new<Route>()
+    let code = render_pages(root,locales,mut graph)?
+    if code.is_empty() { return "" }
+    let design = std.json.Doc.parse(std.sys.Fs.read_text("../design/prototypes/screens.json")?)?
+    if !edges_ok(design.root(),graph)? { return "" }
+    if report_groups("drift","",design.root(),graph)? != 0 { return "" }
+    cache_routes(graph)?
+    move code
+}
+
+fn cache_routes(graph: Vec<Route>) needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Fs.write_atomic("../build/ui/routes.json",std.bytes.of_str(std.json.encode(graph)))?
+}
+
+fn render_pages(root: std.json.DocNode, locales: str, mut graph: Vec<Route>) -> str needs { std.sys.Stdio } fails { std.json.Bad, std.sys.IoError } {
+    let .Some(pages) = root.get("screens") else { return "" }
+    let .Some(messages) = root.get("messages") else { return "" }
+    let ids = Map.new<str,u64>()
+    for i in 0..pages.len() {
+        let .Some(page) = pages.at(i) else { return "" }
+        ids.insert(vida.ir.text(page,"screen"),i+1)
+    }
+    let selected = release_pages()
+    let slots = Map.new<str,u64>()
+    for i in 0..selected.len() {
+        let name = selected[i]
+        if (slots.get(name) ?? 0) != 0 || (ids.get(name) ?? 0) == 0 { return "" }
+        slots.insert(name.clone(),i+1)
+    }
+    let keys: Vec<str> = ["button.back","set.set01.language","field.search","set.set03.right_to_left","set.set03.same_as_phone","onb.onb01.language"]
+    let code = std.text.Builder.new()
+    for name in ["ONB-01","ONB-02","RCV-01","RCV-15","DEV-02","SET-01","SET-03","SET-21","NAV-01","PRF-02","NAV-02","NAV-03","NAV-05","NAV-10","NAV-28","PRF-01","PRF-11"] {
+        let slot = slots.get(name) ?? 0
+        if slot == 0 { return "" }
+        code.push_str("pub const ${std.text.replace(name,"-","_")}: u64 = ${slot}u64\n")
+    }
+    code.push_str("pub const COUNT: u64 = ${selected.len()}u64\nconst PAGES: [str; ${selected.len()}] = [\n")
+    for name in selected {
+        let screen = name.clone()
+        let rows = release_rows(name,pages,messages,ids,slots)?
+        graph.push(route_record(screen,rows,selected))
+        if rows.is_empty() {
+            std.sys.Stdio.write_out("Empty release screen $screen\n")?
+            return ""
+        }
+        collect_keys(rows,mut keys)
+        code.push_str("    ${literal(std.json.encode(rows))},\n")
+    }
+    code.push_str("]\npub fn page_data(id: u64) -> str {\n    if id == 0 || id > COUNT { return \"[]\" }\n    PAGES[id-1].clone()\n}\npub fn words(lang: u64) -> str {\n    match lang {\n")
+    let doc = std.json.Doc.parse(locales)?
+    let names: Vec<str> = ["uk","en","de","es-419","ar","zh-Hans"]
+    for i in 0..names.len() {
+        let .Some(dict) = doc.root().get(names[i]) else { return "" }
+        code.push_str("        ${i+1} => ${literal(scoped_words(dict,keys))}\n")
+    }
+    code.push_str("        _ => \"{}\"\n    }\n}\n")
+    if !scope_ok(graph,keys.len()) { return "" }
+    code.finish()
+}
+
+fn collect_text(n: std.json.DocNode, pattern: str, messages: std.json.DocNode, mut rows: Vec<Entry>) {
+    if n.get("text") is .Some(t) {
+        let label = vida.ir.message(t,messages) ?? ""
+        let key = vida.ir.text(t,"key")
+        let args = if t.get("args") is .Some(a) { a.encode() } else { "" }
+        let emphasis = false
+        if n.get("style") is .Some(s) {
+            if s.get("fw") is .Some(w) { emphasis = (w.as_u64() ?? 400) >= 600 }
+        }
+        if !label.is_empty() || pattern == "field" { rows.push(Entry { pattern: pattern.clone(), key: move key, args: move args, notice: "", label: move label, target: 0, emphasis }) }
+    }
+}
+
+fn attach_target(n: std.json.DocNode, own: str, pattern: str, to: str, target: u64, start: u64, mut rows: Vec<Entry>) {
+    if rows.len() > start && rows[start].target == 0 {
+        rows[start].target = target
+        if own == "item" && rows.len() == start + 2 && rows[start+1].target == 0 && rows[start+1].notice.is_empty() && rows[start+1].pattern == "item" {
+            rows[start+1].pattern = "item-detail"
+        }
+    } else {
+        let raw = vida.ir.text(n,"label")
+        let label = std.text.strip_prefix(raw,"$to ") ?? raw.clone()
+        rows.push(Entry { pattern: pattern.clone(), key: if to == "NAV-06" { "nav.activity_sync" } else { vida.ir.text(n,"labelKey") }, args: "", notice: "", label: if label.is_empty() { to.clone() } else { label.clone() }, target, emphasis: true })
+    }
+}
+
+fn resolve_action(a: std.json.DocNode, ids: Map<str,u64>, start: u64, mut rows: Vec<Entry>) -> u64 {
+    let kind = vida.ir.text(a,"type")
+    if kind == "back" { while rows.len() > start { let _ = rows.pop() ?? return 0 }; return 0 }
+    if kind == "toast" && rows.len() > start {
+        rows[start].notice = vida.ir.text(a,"value")
+        return 0
+    }
+    if kind != "navigate" && kind != "sheet" { return 0 }
+    let to = vida.ir.text(a,"to")
+    let target = ids.get(to) ?? 0
+    if target == 0 { return 0 }
+    for i in start..rows.len() {
+        if rows[i].target == target { return 0 }
+    }
+    target
+}
+
+fn screen_keys(screen: str) -> Vec<str> {
+    let keys: Vec<str> = match screen {
+        "ONB-01" => ["onb.onb01.create","onb.onb01.create_hint","onb.onb01.restore","onb.onb01.restore_hint","onb.onb01.link","onb.onb01.link_hint","onb.onb01.language"]
+        "ONB-02" => ["onb.step","onb.onb02.title","onb.onb02.hint","field.name","","button.add_photo","button.next"]
+        "DEV-02" => ["onb.onb11.header","nav.activity_sync","status.online","dev.link_device","dev.qr_profile_link_path","chat.chl09.scan_qr","dev.open_invite_file","dev.paste_invite_text","dev.only_own_invite"]
+        "RCV-15" => ["rcv.restore_profile","rcv.choose_recovery_file","rcv.vida_file_you_saved"]
+        "SET-03" => ["set.set03.formats"]
+        "SET-21" => ["set.set03.formats","field.date","set.set21.time","set.set21.first_day_of_week","set.set21.units"]
+        _ => []
+    }
+    keys
+}
+
+fn destination(screen: str, key: str) -> str {
+    let dest = match key {
+        "onb.onb01.create" => "RCV-01"
+        "onb.onb01.restore" => "RCV-15"
+        "onb.onb01.link" => "DEV-02"
+        "onb.onb01.language" => "SET-03"
+        "button.next" => "RCV-01"
+        "rcv.choose_recovery_file" => "RCV-16"
+        "nav.activity_sync" => "NAV-06"
+        "chat.chl09.scan_qr" | "dev.open_invite_file" => "DEV-05"
+        "dev.paste_invite_text" => "DEV-04"
+        _ => format_destination(screen,key)
+    }
+    dest
+}
+
+fn format_destination(screen: str, key: str) -> str {
+    match key {
+    "set.set03.formats" => if screen == "SET-21" { "" } else { "SET-21" }
+    "field.date" => "SET-32"
+    "set.set21.time" => "SET-33"
+    "set.set21.first_day_of_week" => "SET-34"
+    "set.set21.units" => "SET-35"
+        _ => ""
+    }
+}
+
+fn valid_entry(row: Entry, key: str, dest: str, ids: Map<str,u64>) -> bool {
+    if !dest.is_empty() && (row.target == 0 || row.target != (ids.get(dest) ?? 0)) { return false }
+    if dest.is_empty() && row.target != 0 { return false }
+    if (key == "" || key == "field.name") && row.pattern != "field" { return false }
+    if key == "button.add_photo" && row.notice.is_empty() { return false }
+    true
+}
+
+
+fn release_rows(name: str, pages: std.json.DocNode, messages: std.json.DocNode, ids: Map<str,u64>, slots: Map<str,u64>) -> Vec<Entry> needs { std.sys.Stdio } fails { std.sys.IoError } {
+        let index = ids.get(name) ?? return []
+        let .Some(page) = pages.at(index-1) else { return [] }
+        let .Some(tree) = page.get("root") else { return [] }
+        let rows = Vec.new<Entry>()
+        collect(tree,"copy",messages,ids,mut rows)
+        let screen = vida.ir.text(page,"screen")
+        if screen == "ONB-01" || screen == "ONB-02" || screen == "RCV-15" || screen == "DEV-02" || screen == "SET-03" || screen == "SET-21" {
+            let ordered = bind(screen,rows,ids)
+            if ordered.is_empty() {
+                std.sys.Stdio.write_out("$screen: check required component keys, field roles and navigation targets\n")?
+                return []
+            }
+            rows = move ordered
+        }
+        project(screen,rows,pages,slots)
+}
+
+fn collect_keys(rows: Vec<Entry>, mut keys: Vec<str>) {
+        for row in rows {
+            if !row.key.is_empty() && !keys.contains(row.key) { keys.push(row.key.clone()) }
+            if !row.notice.is_empty() { keys.push("${row.key}.notice") }
+        }
+}

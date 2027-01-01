@@ -55,11 +55,7 @@ fn consistent(r: Report, known: Set<str>, registry: Registry, examples: Vec<Exam
     for row in r.pending { if !ids.insert(row.id.clone()) { return false } }
     if ids.len() != known.len() || missing+r.covered != r.required { return false }
     for id in known.items_view() { if !ids.contains(id) { return false } }
-    for key in r.order {
-        let .Some(count) = r.states.get_view(key) else { return false }
-        let actual = pairs.remove(key) ?? Vec.new<str>()
-        if std.json.encode(actual) != std.json.encode(count.missing) { return false }
-    }
+    if !matching_pairs(r,mut pairs) { return false }
     let registered: u64 = 0
     for item in examples { registered += item.anchors.len() }
     pairs.is_empty() && registry.registered == registered
@@ -82,4 +78,13 @@ pub fn finish_export(mut report: Export, known: Set<str>, source: str, quiet: bo
     let code = capture(source,known,examples,quiet)?
     if code != 0 { return code }
     emit_progress(r,registry,"--brief",0,quiet)?
+}
+
+fn matching_pairs(r: Report, mut pairs: Map<str,Vec<str>>) -> bool {
+    for key in r.order {
+        let .Some(count) = r.states.get_view(key) else { return false }
+        let actual = pairs.remove(key) ?? Vec.new<str>()
+        if std.json.encode(actual) != std.json.encode(count.missing) { return false }
+    }
+    true
 }

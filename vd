@@ -1,4 +1,9 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/blood"
+if [ -x ../build/toolchain28/bin/blood.exe ]; then export PATH="$(cd ../build/toolchain28/bin && pwd):$PATH"; fi
+case "$(blood --version)" in
+  "blood 0.0.28 "*) ;;
+  *) echo "VIDA requires Blood 0.0.28 in PATH or build/toolchain28/bin" >&2; exit 1 ;;
+esac
 exec blood run --slot vd --frozen vida.vd.main -- "$@"

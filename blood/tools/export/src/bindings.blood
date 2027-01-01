@@ -1,7 +1,7 @@
 namespace vida.tools.exporter
 
 struct Rows { paths: Map<str,str>, seen: Set<str>, titles: Set<str> }
-struct Parent { path: str, name: str, absolute: bool, skip: bool }
+struct Parent { path: str, name: str, absolute: bool, skip: bool, dock: bool = false, remove_rail: bool = false }
 
 fn related(path: str, field: str) -> str {
     let base = std.text.strip_suffix(path,"title") catch { std.NotFound { .. } => return path.clone(), }
@@ -14,12 +14,7 @@ fn detail(screen: str, field: str, context: Parent) -> str {
     if parent == "Meta" && path.starts_with("chats.") && path != "chats.sofiia.title" { return related(path,"time") }
     if field == "Body" && path.starts_with("notes.") && path != "notes.archive.title" && path != "notes.recipes.title" { return related(path,"body") }
     if field == "Time" && path.starts_with("events.") && path != "events.birthday.title" { return related(path,"time") }
-    if field == "Коли · список" && path.starts_with("tasks.") && !(screen == "TASK-24" && path == "tasks.print-call.title") { return related(path,"meta") }
-    if field == "Subtitle" && screen == "CON-01" {
-        if path == "contacts.petro.name" { return "contacts.petro.company" }
-        if path == "contacts.council.name" { return "contacts.council.department" }
-    }
-    ""
+    extra_detail(screen,field,path)
 }
 
 fn binding(screen: str, field: str, parent: Parent, mut rows: Rows, mut issue: str) -> str {
@@ -29,4 +24,13 @@ fn binding(screen: str, field: str, parent: Parent, mut rows: Rows, mut issue: s
         return parent.path.clone()
     }
     detail(screen,field,parent)
+}
+
+fn extra_detail(screen: str, field: str, path: str) -> str {
+    if field == "Коли · список" && path.starts_with("tasks.") && !(screen == "TASK-24" && path == "tasks.print-call.title") { return related(path,"meta") }
+    if field == "Subtitle" && screen == "CON-01" {
+        if path == "contacts.petro.name" { return "contacts.petro.company" }
+        if path == "contacts.council.name" { return "contacts.council.department" }
+    }
+    ""
 }

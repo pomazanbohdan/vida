@@ -50,32 +50,14 @@ fn collect_screens(mode: str, cfg: Scope, mut known: Set<str>, mut screens: Vec<
 }
 
 pub fn run_cli(raw: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Clock } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
-    if raw.contains("--help") || raw.contains("-h") || raw.is_empty() {
-        if (raw.get(0) ?? "") == "preview" || (raw.get(0) ?? "") == "scan" {
-            std.sys.Stdio.write_out(scan_help())?
-            return 0
-        }
-        if (raw.get(0) ?? "") == "progress" {
-            std.sys.Stdio.write_out(progress_help())?
-            return 0
-        }
-        std.sys.Stdio.write_out("vd classify [status | prepare | check] [-q] [-n N]\nstatus   Кількість нерозібраних екранів і розміри пакетів без запису.\nprepare  До трьох пакетів build/ui/muse-*.txt за розділами. Відповідь агента — поруч у .json.\ncheck    Звіряє всі відповіді та оновлює build/ui/proposals.json лише після повної перевірки.\n-q, --quiet  Без повідомлень про успіх.\n-n, --limit N  Для status додати до N ID. На склад пакетів не впливає.\n")?
-        return 0
-    }
+    if raw.contains("--help") || raw.contains("-h") || raw.is_empty() { return usage(raw)? }
     let args = Vec.new<str>()
     let quiet = false
     let limit: u64 = 0
     if !vida.cli.parse(raw,mut args,mut quiet,mut limit) { return 2 }
     let mode = args.get(0) ?? ""
     let option = args.get(1) ?? ""
-    if mode == "preview" {
-        if args.len() > 2 || (option != "" && option != "--watch") || (limit > 0 && quiet) { return 2 }
-    } else if mode == "scan" {
-        if args.len() != 1 || limit > 0 { return 2 }
-    } else if mode == "progress" {
-        if args.len() > 2 || (option != "" && option != "--brief" && option != "--summary" && option != "--all" && option != "--json") { return 2 }
-        if (option != "" && (quiet || limit > 0)) || (quiet && limit > 0) { return 2 }
-    } else if args.len() != 1 || (mode != "prepare" && mode != "check" && mode != "status") || (limit > 0 && (mode != "status" || quiet)) { return 2 }
+    if !valid_options(mode,option,args.len(),limit,quiet) { return 2 }
     let cfg = config()
     let spec = yaml.parse(std.sys.Fs.read_text("../spec/ui/states.yaml")?) catch {
         yaml.Error { line, .. } => return error("Некоректний states.yaml, рядок $line")?,
@@ -92,18 +74,37 @@ pub fn run_cli(raw: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.C
     if !issue.is_empty() { return error(issue)? }
     if mode == "preview" { return preview(known,option,limit,quiet)? }
     if mode == "progress" || mode == "scan" {
-        let registry = Registry { rows: Map.new<str,Vec<Binding>>(), registered: 0 }
-        let examples = Vec.new<Example>()
-        let problem = examples_for(known,mut registry,mut examples)?
-        if !problem.is_empty() { return error(problem)? }
-        if mode == "scan" {
-            let source = std.sys.Stdio.read_all_bytes(std.u64.MAX)?.to_str()?
-            let code = capture(source,known,examples,quiet)?
-            if code != 0 { return code }
-        }
-        screens.sort_by_key(|s| s.id.clone())
-        return progress(screens,known,cfg,if mode == "scan" { "--brief" } else { option.clone() },limit,quiet,registry)?
+        return report_progress(mode,option,limit,quiet,cfg,known,mut screens)?
     }
+    classify(known,cfg,mode,quiet,limit,mut descriptions)?
+}
+
+fn usage(raw: Vec<str>) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    if (raw.get(0) ?? "") == "preview" || (raw.get(0) ?? "") == "scan" {
+        std.sys.Stdio.write_out(scan_help())?
+        return 0
+    }
+    if (raw.get(0) ?? "") == "progress" {
+        std.sys.Stdio.write_out(progress_help())?
+        return 0
+    }
+    std.sys.Stdio.write_out("vd classify [status | prepare | check] [-q] [-n N]\nstatus   Кількість нерозібраних екранів і розміри пакетів без запису.\nprepare  До трьох пакетів build/ui/muse-*.txt за розділами. Відповідь агента — поруч у .json.\ncheck    Звіряє всі відповіді та оновлює build/ui/proposals.json лише після повної перевірки.\n-q, --quiet  Без повідомлень про успіх.\n-n, --limit N  Для status додати до N ID. На склад пакетів не впливає.\n")?
+    return 0
+}
+
+fn valid_options(mode: str, option: str, size: u64, limit: u64, quiet: bool) -> bool {
+    if mode == "preview" { return size <= 2 && (option == "" || option == "--watch") && !(limit > 0 && quiet) }
+    if mode == "scan" { return size == 1 && limit == 0 }
+    if mode == "progress" { return progress_options(option,size,limit,quiet) }
+    size == 1 && (mode == "prepare" || mode == "check" || mode == "status") && (limit == 0 || (mode == "status" && !quiet))
+}
+
+fn progress_options(option: str, size: u64, limit: u64, quiet: bool) -> bool {
+    if size > 2 || (quiet && limit > 0) { return false }
+    option == "" || (!quiet && limit == 0 && (option == "--brief" || option == "--summary" || option == "--all" || option == "--json"))
+}
+
+fn classify(known: Set<str>, cfg: Scope, mode: str, quiet: bool, limit: u64, mut descriptions: Map<str,str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
     let pending = Vec.new<str>()
     for id in known.items_view() {
         if !cfg.types.contains(id) && !cfg.separate.contains(id) { pending.push(id.clone()) }
@@ -129,6 +130,10 @@ pub fn run_cli(raw: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.C
         }
         return 0
     }
+    process_batches(parts,mode,quiet,mut descriptions)?
+}
+
+fn process_batches(parts: Vec<Batch>, mode: str, quiet: bool, mut descriptions: Map<str,str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
     if mode == "prepare" { std.sys.Fs.make_dir_all("../build/ui")? }
     else if !std.sys.Fs.exists("../build/ui")? { return error("Спершу виконайте prepare")? }
     let result = Vec.new<str>()
@@ -158,11 +163,28 @@ pub fn run_cli(raw: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.C
             if !issue.is_empty() { return error("$path.json — $issue")? }
         }
     }
-    if mode == "check" {
-        let body = std.text.join(result,",")
-        let output = std.json.format_pretty("[$body]")?
-        std.sys.Fs.write_atomic("../build/ui/proposals.json",std.bytes.of_str(output))?
-        if !quiet { std.sys.Stdio.write_out("Пропозицій ${result.len()} потребують уточнення $review\n")? }
-    }
+    if mode == "check" { return proposals(result,review,quiet)? }
     0
+}
+
+fn proposals(result: Vec<str>, review: u64, quiet: bool) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.json.Bad } {
+    let body = std.text.join(result,",")
+    let output = std.json.format_pretty("[$body]")?
+    std.sys.Fs.write_atomic("../build/ui/proposals.json",std.bytes.of_str(output))?
+    if !quiet { std.sys.Stdio.write_out("Пропозицій ${result.len()} потребують уточнення $review\n")? }
+    0
+}
+
+fn report_progress(mode: str, option: str, limit: u64, quiet: bool, cfg: Scope, known: Set<str>, mut screens: Vec<Screen>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let registry = Registry { rows: Map.new<str,Vec<Binding>>(), registered: 0 }
+    let examples = Vec.new<Example>()
+    let problem = examples_for(known,mut registry,mut examples)?
+    if !problem.is_empty() { return error(problem)? }
+    if mode == "scan" {
+        let source = std.sys.Stdio.read_all_bytes(std.u64.MAX)?.to_str()?
+        let code = capture(source,known,examples,quiet)?
+        if code != 0 { return code }
+    }
+    screens.sort_by_key(|s| s.id.clone())
+    return progress(screens,known,cfg,if mode == "scan" { "--brief" } else { option.clone() },limit,quiet,registry)?
 }

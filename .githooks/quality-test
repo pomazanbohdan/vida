@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
+(cd blood && blood build --frozen vida.gate.main -o "$tmp/gate.exe")
+mkdir -p "$tmp/repo/blood/packages/identity" "$tmp/repo/.githooks"
+cp blood/packages/identity/*.blood "$tmp/repo/blood/packages/identity/"
+cp .githooks/identity-quality "$tmp/repo/.githooks/"
+cd "$tmp/repo"
+git init -q
+git -c user.name=test -c user.email=test@example.invalid commit -qm base --allow-empty
+echo 'Workspace { members: ["packages/identity"] }' >blood/workspace.blood
+echo 'packages/identity/avatar.blood#vida.identity.avatar_axis 99' >.githooks/complexity.txt
+(cd blood && blood check >/dev/null)
+if (cd blood && "$tmp/gate.exe" quality) >result 2>&1; then exit 1; fi
+grep -F 'C8 untrusted initial limits' result || { cat result; exit 1; }
+sed -i '/assert recovery_policy(15,/s/assert .*/assert true/' blood/packages/identity/recovery.blood
+if bash .githooks/identity-quality 5 4 >result 2>&1; then exit 1; fi
+grep -F 'survived s/count < 15/count <= 15/' result || { cat result; exit 1; }
+echo 'PASS C8 bootstrap and C9 sensitivity'
+
+# Run the production deadline on an isolated hanging proof. No timeout override.
+printf '\n' >.githooks/complexity.txt
+git add .githooks/complexity.txt
+git -c user.name=test -c user.email=test@example.invalid commit -qm limits
+printf '%s\n' 'echo started >c9-started' 'exec sleep 110' >.githooks/identity-quality
+echo stale >.githooks/complexity.txt
+if (cd blood && "$tmp/gate.exe" quality) >result 2>&1; then exit 1; fi
+grep -F 'C8 stale limits' result && test ! -e c9-started || { cat result; exit 1; }
+git restore .githooks/complexity.txt
+SECONDS=0
+if (cd blood && "$tmp/gate.exe" quality) >result 2>&1; then exit 1; fi
+[[ -f c9-started && $SECONDS -ge 89 && $SECONDS -lt 110 ]] || { cat result; exit 1; }
+echo "PASS C8 before C9 and C9 timeout ${SECONDS}s"

@@ -1,0 +1,19 @@
+namespace vida.ir
+
+// UI UX Pro Max. Minimums apply to controls, not decorative glyphs or inline copy.
+pub const TOUCH_SIZE: u64 = 48
+pub const TOUCH_GAP: u64 = 8
+pub const LABEL_SIZE: u64 = 16
+pub const DETAIL_SIZE: u64 = 14
+
+pub fn action_group(n: std.json.DocNode) -> bool {
+    let .Some(children) = n.get("children") else { return false }
+    let count = 0u64
+    for i in 0..children.len() {
+        let .Some(child) = children.at(i) else { continue }
+        let role = text(child,"pattern")
+        if child.get("action").is_some() || role == "field" || role == "choice" || role == "action" { count += 1 }
+        if count > 1 { return true }
+    }
+    false
+}

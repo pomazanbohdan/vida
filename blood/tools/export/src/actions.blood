@@ -17,8 +17,14 @@ fn action(to: str, routes: Routes, mut issue: str) -> str {
     let pair = std.text.split_once(to,":") catch {
         std.NotFound { .. } => { issue = "невідома дія «$to»"; return "" },
     }
-    let kind = pair.before
-    let value = pair.after
+    return parameter_action(pair.before,pair.after,to,routes,mut issue)
+}
+
+fn parameter_action(kind: str, value: str, to: str, routes: Routes, mut issue: str) -> str {
+    if kind == "sheet" && vida.ir.valid_id(value) {
+        issue = "Вікно $value потребує прямого переходу"
+        return ""
+    }
     if kind == "toast" || kind == "theme" || kind == "palette" || kind == "sheet" {
         let name = if kind == "sheet" { "create-menu" } else { kind.clone() }
         return "{\"type\":\"$name\",\"value\":${quote(value)}}"
@@ -27,6 +33,20 @@ fn action(to: str, routes: Routes, mut issue: str) -> str {
         let enabled = kind != "unmark"
         return "{\"type\":\"set\",\"flag\":${quote(value)},\"value\":$enabled}"
     }
+    completion(kind,value,to,routes,mut issue)
+}
+
+fn link_fields(link: std.json.DocNode, routes: Routes, empty: bool, mut issue: str) -> str {
+    let act = action(vida.ir.text(link,"to"),routes,mut issue)
+    let src = Vec.new<str>()
+    src.push("\"kind\":${quote(vida.ir.text(link,"k"))}")
+    if link.get("a") is .Some(v) { src.push("\"arg\":${v.encode()}") }
+    if (!empty || vida.ir.text(link,"k") != "field") && link.get("v") is .Some(v) { src.push("\"value\":${v.encode()}") }
+    if link.get("t") is .Some(v) { src.push("\"toggle\":${v.encode()}") }
+    "\"action\":$act,\"source\":{${std.text.join(src,",")}}"
+}
+
+fn completion(kind: str, value: str, to: str, routes: Routes, mut issue: str) -> str {
     if kind == "done" || kind == "undo" {
         let parts = std.text.split(value,">")
         let target = parts.get(1) ?? ""
@@ -47,14 +67,4 @@ fn action(to: str, routes: Routes, mut issue: str) -> str {
     }
     issue = "невідома дія «$to»"
     ""
-}
-
-fn link_fields(link: std.json.DocNode, routes: Routes, mut issue: str) -> str {
-    let act = action(vida.ir.text(link,"to"),routes,mut issue)
-    let src = Vec.new<str>()
-    src.push("\"kind\":${quote(vida.ir.text(link,"k"))}")
-    if link.get("a") is .Some(v) { src.push("\"arg\":${v.encode()}") }
-    if link.get("v") is .Some(v) { src.push("\"value\":${v.encode()}") }
-    if link.get("t") is .Some(v) { src.push("\"toggle\":${v.encode()}") }
-    "\"action\":$act,\"source\":{${std.text.join(src,",")}}"
 }

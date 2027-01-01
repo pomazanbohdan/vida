@@ -1,0 +1,851 @@
+page	screen	i	j	kindA	kindB	width	height	toggleA	toggleB	sameTarget	classification
+03	NAV-01	8	9	nav	nav	1	52			False	edge
+03	NAV-03	1	2	button	persona	44	3			False	edge
+03	NAV-03	2	3	persona	row	366	4			False	edge
+03	NAV-06	2	3	row	more	44	44			False	nested
+03	NAV-06	4	5	row	more	44	44			False	nested
+03	NAV-06	6	7	row	more	44	44			False	nested
+03	NAV-06	8	9	row	more	44	44			False	nested
+03	NAV-06	10	11	row	more	44	44			False	nested
+03	NAV-06	12	13	row	more	44	44			False	nested
+03	NAV-06	14	15	row	more	44	44			False	nested
+03	NAV-10	5	6	nav	nav	1	52			True	edge
+03	NAV-12	9	10	nav	nav	1	52			False	edge
+03	NAV-23	7	8	nav	nav	1	52			False	edge
+03	NAV-28	6	7	nav	nav	1	52			True	edge
+04	PRF-01	8	9	nav	nav	1	52			False	edge
+04	PRF-12	1	2	row	row	366	4	0	1	True	edge
+04	PRF-12	2	3	row	row	366	4	1	2	True	edge
+04	PRF-12	3	4	row	row	366	4	2	3	True	edge
+04	PRF-13	1	2	row	row	366	4	0	1	True	edge
+06	SPC-36	2	3	row	row	366	1	1	2	True	edge
+06	SPC-41	9	10	nav	nav	1	52			False	edge
+06	SPC-46	10	11	nav	nav	1	52			False	edge
+06	SPC-50	1	2	row	row	366	1	0	1	True	edge
+06	SPC-50	2	3	row	row	366	1	1	2	True	edge
+06	SPC-52	6	7	row	row	366	1	2	3	True	edge
+06	SPC-55	3	4	row	row	366	1	0	1	True	edge
+06	SPC-55	4	5	row	row	366	4	1	2	True	edge
+06	SPC-56	3	4	row	row	366	4	0	1	True	edge
+06	SPC-56	4	5	row	row	366	4	1	2	True	edge
+06	SPC-56	5	6	row	row	366	4	2	3	True	edge
+06	SPC-68	1	2	row	row	366	4	0	1	True	edge
+06	SPC-69	1	2	row	row	366	4	0	1	True	edge
+06	SPC-69	2	3	row	row	366	4	1	2	True	edge
+06	SPC-69	3	4	row	row	366	4	2	3	True	edge
+06	SPC-69	4	5	row	row	366	4	3	4	True	edge
+06	SPC-93	1	2	row	row	366	4	0	1	True	edge
+06	SPC-93	2	3	row	row	366	4	1	2	True	edge
+06	SPC-93	3	4	row	row	366	1	2	3	True	edge
+07	APP-02	1	2	icon	icon	37	1			False	edge
+07	APP-02	2	3	icon	icon	1	44			False	edge
+07	APP-04	1	2	icon	icon	37	1			False	edge
+07	APP-04	2	3	icon	icon	1	44			False	edge
+08	CHL-01	0	1	icon	icon	7	13			False	edge
+08	CHL-01	0	2	icon	icon	38	13			False	edge
+08	CHL-01	1	2	icon	icon	1	44			False	edge
+08	CHL-01	2	3	icon	icon	1	44			False	edge
+08	CHL-01	7	8	seg	seg	2	44			False	edge
+08	CHL-01	10	11	row	more	44	44			False	nested
+08	CHL-01	12	13	row	more	44	44			False	nested
+08	CHL-01	14	15	row	more	44	44			False	nested
+08	CHL-01	16	17	row	more	44	44			False	nested
+08	CHL-01	18	19	row	more	44	44			False	nested
+08	CHL-01	21	22	nav	nav	1	52			False	edge
+08	CHL-02	0	1	icon	icon	7	13			False	edge
+08	CHL-02	0	2	icon	icon	38	13			False	edge
+08	CHL-02	1	2	icon	icon	1	44			False	edge
+08	CHL-02	2	3	icon	icon	1	44			False	edge
+08	CHL-02	7	8	seg	seg	2	44			False	edge
+08	CHL-02	10	11	row	more	44	44			False	nested
+08	CHL-02	12	13	row	more	44	44			False	nested
+08	CHL-02	15	16	nav	nav	1	52			False	edge
+08	CHL-03	0	1	icon	icon	7	13			False	edge
+08	CHL-03	0	2	icon	icon	38	13			False	edge
+08	CHL-03	1	2	icon	icon	1	44			False	edge
+08	CHL-03	2	3	icon	icon	1	44			False	edge
+08	CHL-03	7	8	seg	seg	2	44			False	edge
+08	CHL-03	9	10	row	more	44	44			False	nested
+08	CHL-03	11	12	row	more	44	44			False	nested
+08	CHL-03	14	15	nav	nav	1	52			False	edge
+08	CHL-04	0	1	icon	icon	7	13			False	edge
+08	CHL-04	0	2	icon	icon	38	13			False	edge
+08	CHL-04	1	2	icon	icon	1	44			False	edge
+08	CHL-04	2	3	icon	icon	1	44			False	edge
+08	CHL-04	7	8	seg	seg	2	44			False	edge
+08	CHL-04	9	10	row	more	44	44			False	nested
+08	CHL-04	12	13	nav	nav	1	52			False	edge
+08	CHL-05	0	1	icon	icon	7	13			False	edge
+08	CHL-05	0	2	icon	icon	38	13			False	edge
+08	CHL-05	1	2	icon	icon	1	44			False	edge
+08	CHL-05	2	3	icon	icon	1	44			False	edge
+08	CHL-05	9	10	row	more	44	44			False	nested
+08	CHL-05	11	12	row	more	44	44			False	nested
+08	CHL-05	14	15	nav	nav	1	52			False	edge
+08	CHL-11	4	5	row	row	366	4	0	1	True	edge
+08	CHL-11	5	6	row	row	366	4	1	2	True	edge
+08	CHL-11	7	8	row	row	366	4	3	4	True	edge
+08	CHL-11	8	9	row	row	366	4	4	5	True	edge
+08	CHL-12	3	4	row	row	366	4	0	1	True	edge
+08	CHL-12	5	6	row	row	366	4	2	3	True	edge
+08	CHL-12	6	7	row	row	366	4	3	4	True	edge
+08	CHL-18	8	9	input	icon	2	44			False	edge
+08	CHL-18	8	10	input	icon	2	44			False	edge
+08	CHL-20	3	4	row	row	366	4	0	1	True	edge
+08	CHL-20	5	6	row	row	366	4	2	3	True	edge
+08	CHL-20	6	7	row	row	366	4	3	4	True	edge
+08	CHL-26	0	1	icon	icon	7	13			False	edge
+08	CHL-26	0	2	icon	icon	38	13			False	edge
+08	CHL-26	1	2	icon	icon	1	44			False	edge
+08	CHL-26	2	3	icon	icon	1	44			False	edge
+08	CHL-26	7	8	seg	seg	2	44			False	edge
+08	CHL-26	10	11	row	more	44	44			False	nested
+08	CHL-26	12	13	row	more	44	44			False	nested
+08	CHL-26	14	15	row	more	44	44			False	nested
+08	CHL-26	16	17	row	more	44	44			False	nested
+08	CHL-26	18	19	row	more	44	44			False	nested
+08	CHL-26	22	23	nav	nav	1	52			False	edge
+08	CHL-28	0	1	icon	icon	7	13			False	edge
+08	CHL-28	0	2	icon	icon	38	13			False	edge
+08	CHL-28	1	2	icon	icon	1	44			False	edge
+08	CHL-28	2	3	icon	icon	1	44			False	edge
+08	CHL-28	5	6	row	more	44	44			False	nested
+08	CHL-28	7	8	row	more	44	44			False	nested
+08	CHL-28	9	10	row	more	44	44			False	nested
+08	CHL-28	12	13	nav	nav	1	52			False	edge
+09	CHN-21	1	2	row	row	366	1	0	1	True	edge
+09	CHN-21	2	3	row	row	366	1	1	2	True	edge
+09	MSG-01	0	10	msg	link	270	44			False	nested
+09	MSG-01	0	11	msg	button	2	36			False	edge
+09	MSG-01	1	11	msg	button	44	3			False	edge
+09	MSG-01	1	13	msg	button	290	10			False	edge
+09	MSG-01	2	13	msg	button	290	10			False	edge
+09	MSG-01	2	14	msg	link	270	44			False	nested
+09	MSG-01	2	15	msg	button	2	36			False	edge
+09	MSG-01	3	15	msg	button	44	3			False	edge
+09	MSG-01	3	17	msg	button	290	9			False	edge
+09	MSG-01	4	6	icon	button	33	7			False	edge
+09	MSG-01	5	7	icon	icon	39	2			False	edge
+09	MSG-01	12	13	button	button	44	18			False	edge
+09	MSG-01	16	17	button	button	44	17			False	edge
+09	MSG-01	18	19	input	icon	2	44			False	edge
+09	MSG-01	18	20	input	icon	2	44			False	edge
+09	MSG-02	1	10	msg	button	290	10			False	edge
+09	MSG-02	2	10	msg	button	290	10			False	edge
+09	MSG-02	2	11	msg	button	2	36			False	edge
+09	MSG-02	3	11	msg	button	44	3			False	edge
+09	MSG-02	3	13	msg	button	290	9			False	edge
+09	MSG-02	4	6	icon	button	33	7			False	edge
+09	MSG-02	5	7	icon	icon	39	2			False	edge
+09	MSG-02	9	10	button	button	44	18			False	edge
+09	MSG-02	12	13	button	button	44	17			False	edge
+09	MSG-02	14	15	input	icon	2	44			False	edge
+09	MSG-02	14	16	input	icon	2	44			False	edge
+09	MSG-03	0	10	msg	link	270	44			False	nested
+09	MSG-03	0	11	msg	button	2	36			False	edge
+09	MSG-03	1	11	msg	button	44	3			False	edge
+09	MSG-03	1	13	msg	button	290	10			False	edge
+09	MSG-03	2	13	msg	button	290	10			False	edge
+09	MSG-03	2	14	msg	link	270	44			False	nested
+09	MSG-03	2	15	msg	button	2	36			False	edge
+09	MSG-03	3	15	msg	button	44	3			False	edge
+09	MSG-03	3	17	msg	button	290	9			False	edge
+09	MSG-03	4	6	icon	button	33	7			False	edge
+09	MSG-03	5	7	icon	icon	39	2			False	edge
+09	MSG-03	12	13	button	button	44	18			False	edge
+09	MSG-03	16	17	button	button	44	17			False	edge
+09	MSG-03	18	19	input	icon	2	44			False	edge
+09	MSG-03	18	20	input	icon	2	44			False	edge
+09	MSG-05	1	2	row	row	366	1	0	1	True	edge
+09	MSG-05	2	3	row	row	366	1	1	2	True	edge
+09	MSG-06	0	8	msg	button	290	9			False	edge
+09	MSG-06	1	3	icon	button	33	7			False	edge
+09	MSG-06	2	4	icon	icon	39	2			False	edge
+09	MSG-06	7	8	button	button	44	17			False	edge
+09	MSG-06	8	9	button	card	372	9			False	edge
+09	MSG-06	9	10	card	button	44	36			False	edge
+09	MSG-06	11	12	input	icon	2	44			False	edge
+09	MSG-06	11	13	input	icon	2	44			False	edge
+09	MSG-08	0	10	msg	link	270	44			False	nested
+09	MSG-08	0	11	msg	button	2	36			False	edge
+09	MSG-08	1	11	msg	button	44	3			False	edge
+09	MSG-08	1	13	msg	button	290	10			False	edge
+09	MSG-08	2	13	msg	button	290	10			False	edge
+09	MSG-08	2	14	msg	link	270	44			False	nested
+09	MSG-08	2	15	msg	button	2	36			False	edge
+09	MSG-08	3	15	msg	button	44	3			False	edge
+09	MSG-08	3	17	msg	button	290	9			False	edge
+09	MSG-08	4	6	icon	button	33	7			False	edge
+09	MSG-08	5	7	icon	icon	39	2			False	edge
+09	MSG-08	12	13	button	button	44	18			False	edge
+09	MSG-08	16	17	button	button	44	17			False	edge
+09	MSG-09	0	10	msg	link	270	44			False	nested
+09	MSG-09	0	11	msg	button	2	36			False	edge
+09	MSG-09	1	11	msg	button	44	3			False	edge
+09	MSG-09	1	13	msg	button	290	10			False	edge
+09	MSG-09	2	13	msg	button	290	10			False	edge
+09	MSG-09	2	14	msg	link	270	44			False	nested
+09	MSG-09	2	15	msg	button	2	36			False	edge
+09	MSG-09	3	15	msg	button	44	3			False	edge
+09	MSG-09	3	17	msg	button	290	9			False	edge
+09	MSG-09	4	6	icon	button	33	7			False	edge
+09	MSG-09	5	7	icon	icon	39	2			False	edge
+09	MSG-09	12	13	button	button	44	18			False	edge
+09	MSG-09	16	17	button	button	44	17			False	edge
+09	MSG-09	20	21	input	icon	2	44			False	edge
+09	MSG-09	20	22	input	icon	2	44			False	edge
+09	MSG-13	0	8	msg	button	290	9			False	edge
+09	MSG-13	1	3	icon	button	33	7			False	edge
+09	MSG-13	2	4	icon	icon	39	2			False	edge
+09	MSG-13	7	8	button	button	44	17			False	edge
+09	MSG-13	11	12	input	icon	2	44			False	edge
+09	MSG-13	11	13	input	icon	2	44			False	edge
+09	MSG-19	1	10	msg	button	290	10			False	edge
+09	MSG-19	2	10	msg	button	290	10			False	edge
+09	MSG-19	2	11	msg	button	2	36			False	edge
+09	MSG-19	3	11	msg	button	44	3			False	edge
+09	MSG-19	3	13	msg	button	290	9			False	edge
+09	MSG-19	4	6	icon	button	33	7			False	edge
+09	MSG-19	5	7	icon	icon	39	2			False	edge
+09	MSG-19	9	10	button	button	44	18			False	edge
+09	MSG-19	12	13	button	button	44	17			False	edge
+09	MSG-19	14	15	input	icon	2	44			False	edge
+09	MSG-19	14	16	input	icon	2	44			False	edge
+09	MSG-26	0	9	msg	link	270	44			False	nested
+09	MSG-26	0	10	msg	button	2	36			False	edge
+09	MSG-26	1	10	msg	button	44	3			False	edge
+09	MSG-26	1	12	msg	button	290	10			False	edge
+09	MSG-26	2	12	msg	button	290	10			False	edge
+09	MSG-26	2	13	msg	link	250	48			False	nested
+09	MSG-26	2	15	msg	button	290	9			False	edge
+09	MSG-26	3	5	icon	button	33	7			False	edge
+09	MSG-26	4	6	icon	icon	39	2			False	edge
+09	MSG-26	11	12	button	button	44	18			False	edge
+09	MSG-26	16	17	input	icon	2	44			False	edge
+09	MSG-26	16	18	input	icon	2	44			False	edge
+09	MSG-29	0	9	msg	link	270	44			False	nested
+09	MSG-29	0	10	msg	button	2	36			False	edge
+09	MSG-29	1	10	msg	button	44	3			False	edge
+09	MSG-29	1	12	msg	button	290	9			False	edge
+09	MSG-29	2	12	msg	button	290	9			False	edge
+09	MSG-29	2	13	msg	link	270	44			False	nested
+09	MSG-29	2	14	msg	button	2	36			False	edge
+09	MSG-29	3	5	icon	button	33	7			False	edge
+09	MSG-29	4	6	icon	icon	39	2			False	edge
+09	MSG-29	11	12	button	button	44	17			False	edge
+09	MSG-29	15	16	input	icon	2	44			False	edge
+09	MSG-29	15	17	input	icon	2	44			False	edge
+09	MSG-31	0	9	msg	link	270	44			False	nested
+09	MSG-31	0	10	msg	button	2	36			False	edge
+09	MSG-31	1	10	msg	button	44	3			False	edge
+09	MSG-31	1	12	msg	button	290	9			False	edge
+09	MSG-31	2	12	msg	button	290	9			False	edge
+09	MSG-31	2	13	msg	link	270	58			False	nested
+09	MSG-31	2	14	msg	button	2	44			False	edge
+09	MSG-31	3	5	icon	button	33	7			False	edge
+09	MSG-31	4	6	icon	icon	39	2			False	edge
+09	MSG-31	11	12	button	button	44	17			False	edge
+09	MSG-31	15	16	input	icon	2	44			False	edge
+09	MSG-31	15	17	input	icon	2	44			False	edge
+09	MSG-33	0	9	msg	link	270	44			False	nested
+09	MSG-33	0	10	msg	button	2	36			False	edge
+09	MSG-33	1	10	msg	button	44	3			False	edge
+09	MSG-33	1	12	msg	button	290	9			False	edge
+09	MSG-33	2	12	msg	button	290	9			False	edge
+09	MSG-33	2	13	msg	link	270	44			False	nested
+09	MSG-33	2	14	msg	button	2	36			False	edge
+09	MSG-33	3	5	icon	button	33	7			False	edge
+09	MSG-33	4	6	icon	icon	39	2			False	edge
+09	MSG-33	11	12	button	button	44	17			False	edge
+09	MSG-33	15	16	input	icon	2	44			False	edge
+09	MSG-33	15	17	input	icon	2	44			False	edge
+09	MSG-34	0	9	msg	link	270	44			False	nested
+09	MSG-34	0	10	msg	button	2	36			False	edge
+09	MSG-34	1	10	msg	button	44	3			False	edge
+09	MSG-34	1	12	msg	button	290	9			False	edge
+09	MSG-34	2	12	msg	button	290	9			False	edge
+09	MSG-34	2	13	msg	link	270	58			False	nested
+09	MSG-34	2	14	msg	button	2	44			False	edge
+09	MSG-34	3	5	icon	button	33	7			False	edge
+09	MSG-34	4	6	icon	icon	39	2			False	edge
+09	MSG-34	11	12	button	button	44	17			False	edge
+09	MSG-34	15	16	input	icon	2	44			False	edge
+09	MSG-34	15	17	input	icon	2	44			False	edge
+09	MSG-35	0	9	msg	link	270	44			False	nested
+09	MSG-35	0	10	msg	button	2	36			False	edge
+09	MSG-35	1	10	msg	button	44	3			False	edge
+09	MSG-35	1	12	msg	button	290	10			False	edge
+09	MSG-35	2	12	msg	button	290	10			False	edge
+09	MSG-35	2	13	msg	link	250	48			False	nested
+09	MSG-35	2	15	msg	button	290	9			False	edge
+09	MSG-35	3	5	icon	button	33	7			False	edge
+09	MSG-35	4	6	icon	icon	39	2			False	edge
+09	MSG-35	11	12	button	button	44	18			False	edge
+09	MSG-35	16	17	input	icon	2	44			False	edge
+09	MSG-35	16	18	input	icon	2	44			False	edge
+09	MSG-44	0	10	msg	link	270	44			False	nested
+09	MSG-44	0	11	msg	button	2	36			False	edge
+09	MSG-44	1	11	msg	button	44	3			False	edge
+09	MSG-44	1	13	msg	button	290	10			False	edge
+09	MSG-44	2	13	msg	button	290	10			False	edge
+09	MSG-44	2	14	msg	link	270	44			False	nested
+09	MSG-44	2	15	msg	button	2	36			False	edge
+09	MSG-44	3	15	msg	button	44	3			False	edge
+09	MSG-44	3	17	msg	button	290	9			False	edge
+09	MSG-44	4	6	icon	button	33	7			False	edge
+09	MSG-44	5	7	icon	icon	39	2			False	edge
+09	MSG-44	12	13	button	button	44	18			False	edge
+09	MSG-44	16	17	button	button	44	17			False	edge
+09	MSG-44	18	19	input	icon	2	44			False	edge
+09	MSG-44	18	20	input	icon	2	44			False	edge
+09	MSG-49	0	12	msg	link	270	44			False	nested
+09	MSG-49	0	13	msg	button	2	36			False	edge
+09	MSG-49	1	13	msg	button	44	3			False	edge
+09	MSG-49	1	15	msg	button	290	10			False	edge
+09	MSG-49	2	15	msg	button	290	10			False	edge
+09	MSG-49	2	16	msg	link	270	44			False	nested
+09	MSG-49	2	17	msg	button	2	36			False	edge
+09	MSG-49	3	17	msg	button	44	3			False	edge
+09	MSG-49	3	19	msg	button	290	9			False	edge
+09	MSG-49	4	6	icon	button	33	7			False	edge
+09	MSG-49	5	7	icon	icon	39	2			False	edge
+09	MSG-49	14	15	button	button	44	18			False	edge
+09	MSG-49	18	19	button	button	44	17			False	edge
+09	MSG-49	20	21	input	icon	2	44			False	edge
+09	MSG-49	20	22	input	icon	2	44			False	edge
+09	MSG-50	0	10	msg	link	270	44			False	nested
+09	MSG-50	0	11	msg	button	2	36			False	edge
+09	MSG-50	1	11	msg	button	44	3			False	edge
+09	MSG-50	1	13	msg	button	290	10			False	edge
+09	MSG-50	2	13	msg	button	290	10			False	edge
+09	MSG-50	2	14	msg	link	270	44			False	nested
+09	MSG-50	2	15	msg	button	2	36			False	edge
+09	MSG-50	3	15	msg	button	44	3			False	edge
+09	MSG-50	3	17	msg	button	290	9			False	edge
+09	MSG-50	4	6	icon	button	33	7			False	edge
+09	MSG-50	5	7	icon	icon	39	2			False	edge
+09	MSG-50	12	13	button	button	44	18			False	edge
+09	MSG-50	16	17	button	button	44	17			False	edge
+09	MSG-50	18	19	input	icon	2	44			False	edge
+09	MSG-50	18	20	input	icon	2	44			False	edge
+09	MSG-52	1	10	msg	button	290	9			False	edge
+09	MSG-52	2	10	msg	button	290	9			False	edge
+09	MSG-52	2	11	msg	button	2	36			False	edge
+09	MSG-52	3	11	msg	button	44	3			False	edge
+09	MSG-52	3	13	msg	button	290	9			False	edge
+09	MSG-52	4	6	icon	button	33	7			False	edge
+09	MSG-52	5	7	icon	icon	39	2			False	edge
+09	MSG-52	9	10	button	button	44	17			False	edge
+09	MSG-52	12	13	button	button	44	17			False	edge
+09	MSG-52	14	15	input	icon	2	44			False	edge
+09	MSG-52	14	16	input	icon	2	44			False	edge
+09	MSG-54	1	6	msg	button	44	44			False	nested
+09	MSG-54	2	7	msg	button	44	3			False	edge
+09	MSG-54	3	8	msg	button	44	44			False	nested
+09	MSG-54	10	11	input	icon	2	44			False	edge
+09	MSG-54	10	12	input	icon	2	44			False	edge
+09	MSG-56	1	11	msg	button	290	10			False	edge
+09	MSG-56	2	11	msg	button	290	10			False	edge
+09	MSG-56	2	12	msg	button	2	36			False	edge
+09	MSG-56	3	12	msg	button	44	3			False	edge
+09	MSG-56	3	14	msg	button	290	9			False	edge
+09	MSG-56	4	6	icon	button	33	7			False	edge
+09	MSG-56	5	7	icon	icon	39	2			False	edge
+09	MSG-56	10	11	button	button	44	18			False	edge
+09	MSG-56	13	14	button	button	44	17			False	edge
+09	MSG-56	15	16	input	icon	2	44			False	edge
+09	MSG-56	15	17	input	icon	2	44			False	edge
+09	MSG-60	1	8	msg	button	290	10			False	edge
+09	MSG-60	2	8	msg	button	290	10			False	edge
+09	MSG-60	2	9	msg	button	2	36			False	edge
+09	MSG-60	3	9	msg	button	44	3			False	edge
+09	MSG-60	3	11	msg	button	290	9			False	edge
+09	MSG-60	4	6	icon	button	33	7			False	edge
+09	MSG-60	7	8	button	button	44	18			False	edge
+09	MSG-60	10	11	button	button	44	17			False	edge
+09	MSG-61	1	8	msg	button	290	10			False	edge
+09	MSG-61	2	8	msg	button	290	10			False	edge
+09	MSG-61	2	9	msg	button	2	36			False	edge
+09	MSG-61	3	9	msg	button	44	3			False	edge
+09	MSG-61	3	11	msg	button	290	9			False	edge
+09	MSG-61	4	6	icon	button	33	7			False	edge
+09	MSG-61	7	8	button	button	44	18			False	edge
+09	MSG-61	10	11	button	button	44	17			False	edge
+09	MSG-62	1	8	msg	button	290	10			False	edge
+09	MSG-62	2	8	msg	button	290	10			False	edge
+09	MSG-62	2	9	msg	button	2	36			False	edge
+09	MSG-62	3	9	msg	button	44	3			False	edge
+09	MSG-62	3	11	msg	button	290	9			False	edge
+09	MSG-62	4	6	icon	button	33	7			False	edge
+09	MSG-62	7	8	button	button	44	18			False	edge
+09	MSG-62	10	11	button	button	44	17			False	edge
+09	MSG-63	0	4	msg	button	2	36			False	edge
+09	MSG-63	1	5	msg	button	2	36			False	edge
+09	MSG-63	6	7	input	icon	2	44			False	edge
+09	MSG-63	6	8	input	icon	2	44			False	edge
+09	MSG-64	0	4	msg	button	2	36			False	edge
+09	MSG-64	1	5	msg	button	2	36			False	edge
+09	MSG-64	6	7	input	icon	2	44			False	edge
+09	MSG-64	6	8	input	icon	2	44			False	edge
+09	MSG-65	0	4	msg	button	2	36			False	edge
+09	MSG-65	1	5	msg	button	2	36			False	edge
+09	MSG-65	6	7	input	icon	2	44			False	edge
+09	MSG-65	6	8	input	icon	2	44			False	edge
+09	MSG-66	0	5	msg	button	2	36			False	edge
+09	MSG-66	1	6	msg	button	2	36			False	edge
+09	MSG-66	7	8	input	icon	2	44			False	edge
+09	MSG-66	7	9	input	icon	2	44			False	edge
+10	ACT-04	0	9	msg	link	270	44			False	nested
+10	ACT-04	0	10	msg	button	2	36			False	edge
+10	ACT-04	1	10	msg	button	44	3			False	edge
+10	ACT-04	1	12	msg	button	290	10			False	edge
+10	ACT-04	2	12	msg	button	290	10			False	edge
+10	ACT-04	2	13	msg	link	270	44			False	nested
+10	ACT-04	2	14	msg	button	2	36			False	edge
+10	ACT-04	3	14	msg	button	44	3			False	edge
+10	ACT-04	3	16	msg	button	290	9			False	edge
+10	ACT-04	5	6	icon	icon	39	2			False	edge
+10	ACT-04	11	12	button	button	44	18			False	edge
+10	ACT-04	15	16	button	button	44	17			False	edge
+10	ACT-04	18	19	input	icon	2	44			False	edge
+10	ACT-04	18	20	input	icon	2	44			False	edge
+10	ACT-05	0	9	msg	link	270	44			False	nested
+10	ACT-05	0	10	msg	button	2	36			False	edge
+10	ACT-05	1	10	msg	button	44	3			False	edge
+10	ACT-05	1	12	msg	button	290	10			False	edge
+10	ACT-05	2	12	msg	button	290	10			False	edge
+10	ACT-05	2	13	msg	link	270	44			False	nested
+10	ACT-05	2	14	msg	button	2	36			False	edge
+10	ACT-05	3	14	msg	button	44	3			False	edge
+10	ACT-05	3	16	msg	button	290	9			False	edge
+10	ACT-05	5	6	icon	icon	39	2			False	edge
+10	ACT-05	11	12	button	button	44	18			False	edge
+10	ACT-05	15	16	button	button	44	17			False	edge
+10	ACT-05	18	19	input	icon	2	44			False	edge
+10	ACT-05	18	20	input	icon	2	44			False	edge
+10	ACT-06	0	7	msg	link	270	44			False	nested
+10	ACT-06	0	8	msg	button	2	36			False	edge
+10	ACT-06	1	8	msg	button	44	3			False	edge
+10	ACT-06	1	10	msg	button	290	10			False	edge
+10	ACT-06	2	10	msg	button	290	10			False	edge
+10	ACT-06	2	11	msg	link	270	44			False	nested
+10	ACT-06	2	12	msg	button	2	36			False	edge
+10	ACT-06	3	12	msg	button	44	3			False	edge
+10	ACT-06	3	14	msg	button	290	9			False	edge
+10	ACT-06	9	10	button	button	44	18			False	edge
+10	ACT-06	13	14	button	button	44	17			False	edge
+10	ACT-08	1	2	row	row	366	1	0	1	True	edge
+10	ACT-08	2	3	row	row	366	1	1	2	True	edge
+10	ACT-08	3	4	row	row	366	1	2	3	True	edge
+10	ACT-09	1	2	row	row	366	4	0	1	True	edge
+10	ACT-09	2	3	row	row	366	4	1	2	True	edge
+11	INF-03	1	2	row	row	366	1	0	1	True	edge
+11	INF-03	2	3	row	row	366	1	1	2	True	edge
+11	INF-03	3	4	row	row	366	1	2	3	True	edge
+11	INF-04	1	2	row	row	366	1	0	1	True	edge
+11	INF-04	2	3	row	row	366	1	1	2	True	edge
+11	INF-04	3	4	row	row	366	1	2	3	True	edge
+11	INF-10	0	10	msg	link	270	44			False	nested
+11	INF-10	0	11	msg	button	2	36			False	edge
+11	INF-10	1	11	msg	button	44	3			False	edge
+11	INF-10	1	13	msg	button	290	10			False	edge
+11	INF-10	2	13	msg	button	290	10			False	edge
+11	INF-10	2	14	msg	link	270	44			False	nested
+11	INF-10	2	15	msg	button	2	36			False	edge
+11	INF-10	3	15	msg	button	44	3			False	edge
+11	INF-10	3	17	msg	button	290	9			False	edge
+11	INF-10	4	6	icon	button	33	7			False	edge
+11	INF-10	5	7	icon	icon	39	2			False	edge
+11	INF-10	12	13	button	button	44	18			False	edge
+11	INF-10	16	17	button	button	44	17			False	edge
+11	INF-10	18	19	input	icon	2	44			False	edge
+11	INF-10	18	20	input	icon	2	44			False	edge
+11	INF-11	1	7	msg	button	290	10			False	edge
+11	INF-11	2	7	msg	button	290	10			False	edge
+11	INF-11	3	8	msg	button	290	9			False	edge
+11	INF-11	4	6	icon	button	33	7			False	edge
+11	INF-11	5	6	icon	button	44	7			False	edge
+11	INF-17	2	3	row	row	366	4	0	1	True	edge
+11	INF-20	3	4	row	row	366	4	0	1	True	edge
+11	INF-20	4	5	row	row	366	4	1	2	True	edge
+11	INF-20	5	6	row	row	366	4	2	3	True	edge
+11	INF-20	7	8	row	row	366	4	4	5	True	edge
+11	INF-20	8	9	row	row	366	4	5	6	True	edge
+11	INF-26	2	3	row	row	366	4	0	1	True	edge
+11	INF-26	3	4	row	row	366	4	1	2	True	edge
+11	INF-26	5	6	row	row	366	4	3	4	True	edge
+11	INF-26	6	7	row	row	366	4	4	5	True	edge
+11	INF-26	7	8	row	row	366	4	5	6	True	edge
+11	INF-26	8	9	row	row	366	4	6	7	True	edge
+12	CHN-01	0	2	icon	button	33	7			False	edge
+12	CHN-01	1	2	icon	button	38	7			False	edge
+12	CHN-03	0	5	msg	button	2	36			False	edge
+12	CHN-03	1	6	msg	button	2	36			False	edge
+12	CHN-03	7	8	input	icon	2	44			False	edge
+12	CHN-03	7	9	input	icon	2	44			False	edge
+12	CHN-05	0	7	msg	link	270	44			False	nested
+12	CHN-05	0	8	msg	button	2	36			False	edge
+12	CHN-05	1	8	msg	button	44	3			False	edge
+12	CHN-05	1	10	msg	button	290	10			False	edge
+12	CHN-05	2	10	msg	button	290	10			False	edge
+12	CHN-05	2	11	msg	link	270	44			False	nested
+12	CHN-05	2	12	msg	button	2	36			False	edge
+12	CHN-05	3	12	msg	button	44	3			False	edge
+12	CHN-05	3	14	msg	button	290	9			False	edge
+12	CHN-05	4	6	icon	button	33	7			False	edge
+12	CHN-05	5	6	icon	button	44	7			False	edge
+12	CHN-05	9	10	button	button	44	18			False	edge
+12	CHN-05	13	14	button	button	44	17			False	edge
+12	CHN-05	15	16	input	icon	2	44			False	edge
+12	CHN-05	15	17	input	icon	2	44			False	edge
+12	CHN-06	8	9	nav	nav	1	52			False	edge
+12	CHN-09	0	2	icon	button	33	7			False	edge
+12	CHN-09	1	2	icon	button	38	7			False	edge
+12	CHN-15	2	3	row	row	366	4	0	1	True	edge
+12	CHN-15	3	4	row	row	366	4	1	2	True	edge
+12	CHN-19	2	3	row	row	366	4	0	1	True	edge
+13	FRM-01	0	2	icon	button	33	7			False	edge
+13	FRM-01	1	3	icon	icon	39	2			False	edge
+13	FRM-01	10	11	nav	nav	1	52			False	edge
+13	FRM-02	1	2	icon	icon	39	2			False	edge
+13	FRM-02	9	10	nav	nav	1	52			False	edge
+13	FRM-03	1	2	icon	icon	7	2			False	edge
+13	FRM-03	1	3	icon	icon	38	2			False	edge
+13	FRM-03	2	3	icon	icon	1	44			False	edge
+13	FRM-03	3	4	icon	icon	1	44			False	edge
+13	FRM-03	15	16	nav	nav	1	52			False	edge
+13	FRM-04	1	2	icon	icon	39	2			False	edge
+13	FRM-04	8	9	nav	nav	1	52			False	edge
+13	FRM-09	1	2	row	row	366	1	0	1	True	edge
+13	FRM-09	2	3	row	row	366	1	1	2	True	edge
+13	FRM-19	2	3	row	row	366	4	0	1	True	edge
+13	FRM-22	1	2	icon	icon	39	2			False	edge
+13	FRM-22	7	8	nav	nav	1	52			False	edge
+14	CALL-01	1	2	control	icon	44	44			True	same-action
+14	CALL-01	3	4	control	icon	44	44			True	same-action
+14	CALL-01	5	6	control	icon	44	44			True	same-action
+14	CALL-02	1	2	control	icon	44	44			True	same-action
+14	CALL-02	3	4	control	icon	44	44			True	same-action
+14	CALL-02	5	6	control	icon	44	44			True	same-action
+14	CALL-02	7	8	control	icon	44	44			True	same-action
+14	CALL-03	1	2	control	icon	44	44			True	same-action
+14	CALL-03	3	4	control	icon	44	44			True	same-action
+14	CALL-03	5	6	control	icon	44	44			True	same-action
+14	CALL-03	7	8	control	icon	44	44			True	same-action
+14	CALL-03	9	10	control	icon	44	44			True	same-action
+14	CALL-04	1	2	control	icon	44	44			True	same-action
+14	CALL-04	3	4	control	icon	44	44			True	same-action
+14	CALL-04	5	6	control	icon	44	44			True	same-action
+14	CALL-04	7	8	control	icon	44	44			True	same-action
+14	CALL-04	9	10	control	icon	44	44			True	same-action
+14	CALL-08	2	3	control	icon	44	44			True	same-action
+14	CALL-08	4	5	control	icon	44	44			True	same-action
+14	CALL-08	6	7	control	icon	44	44			True	same-action
+14	CALL-08	8	9	control	icon	44	44			True	same-action
+14	CALL-08	10	11	control	icon	44	44			True	same-action
+14	CALL-08	12	13	control	icon	44	44			True	same-action
+14	CALL-09	1	2	control	icon	44	44			True	same-action
+14	CALL-09	3	4	control	icon	44	44			True	same-action
+14	CALL-09	5	6	control	icon	44	44			True	same-action
+14	CALL-09	7	8	control	icon	44	44			True	same-action
+14	CALL-09	9	10	control	icon	44	44			True	same-action
+14	CALL-09	11	12	control	icon	44	44			True	same-action
+14	CALL-12	1	2	control	icon	44	44			True	same-action
+14	CALL-12	3	4	control	icon	44	44			True	same-action
+14	CALL-12	5	6	control	icon	44	44			True	same-action
+14	CALL-12	7	8	control	icon	44	44			True	same-action
+14	CALL-12	9	10	control	icon	44	44			True	same-action
+14	CALL-18	3	4	control	icon	44	44			True	same-action
+14	CALL-18	5	6	control	icon	44	44			True	same-action
+14	CALL-22	2	3	control	icon	44	44			True	same-action
+14	CALL-22	4	5	control	icon	44	44			True	same-action
+14	CALL-22	6	7	control	icon	44	44			True	same-action
+14	CALL-22	8	9	control	icon	44	44			True	same-action
+14	CALL-22	10	11	control	icon	44	44			True	same-action
+14	CALL-22	12	13	control	icon	44	44			True	same-action
+14	CALL-23	1	2	control	icon	44	44			True	same-action
+14	CALL-23	3	4	control	icon	44	44			True	same-action
+14	CALL-23	5	6	control	icon	44	44			True	same-action
+14	CALL-26	1	2	control	icon	44	44			True	same-action
+14	CALL-26	3	4	control	icon	44	44			True	same-action
+14	CALL-26	5	6	control	icon	44	44			True	same-action
+14	CALL-26	7	8	control	icon	44	44			True	same-action
+14	CALL-26	9	10	control	icon	44	44			True	same-action
+15	NOTE-01	0	1	icon	icon	37	13			False	edge
+15	NOTE-01	1	2	icon	icon	1	44			False	edge
+15	NOTE-01	5	6	seg	seg	3	44			False	edge
+15	NOTE-02	0	1	icon	icon	37	13			False	edge
+15	NOTE-02	1	2	icon	icon	1	44			False	edge
+15	NOTE-02	5	6	seg	seg	3	44			False	edge
+15	NOTE-02	16	17	nav	nav	1	52			False	edge
+15	NOTE-05	3	4	row	row	366	4	0	1	True	edge
+15	NOTE-11	1	2	icon	icon	39	2			False	edge
+15	NOTE-12	0	5	msg	button	2	36			False	edge
+15	NOTE-12	1	6	msg	button	2	36			False	edge
+15	NOTE-12	7	8	input	icon	2	44			False	edge
+15	NOTE-12	7	9	input	icon	2	44			False	edge
+15	NOTE-13	2	3	row	row	366	4	0	1	True	edge
+15	NOTE-18	1	2	row	row	366	4	0	1	True	edge
+15	NOTE-18	2	3	row	row	366	4	1	2	True	edge
+15	NOTE-21	1	2	icon	icon	39	1			False	edge
+15	NOTE-39	1	2	row	row	366	4	0	1	True	edge
+15	NOTE-39	2	3	row	row	366	4	1	2	True	edge
+15	NOTE-39	3	4	row	row	366	4	2	3	True	edge
+15	NOTE-51	1	2	icon	icon	39	2			False	edge
+15	NOTE-54	0	1	icon	icon	37	13			False	edge
+15	NOTE-54	1	2	icon	icon	1	44			False	edge
+15	NOTE-54	5	6	seg	seg	3	44			True	edge
+15	NOTE-55	1	2	icon	icon	39	1			False	edge
+16	TASK-01	0	1	icon	icon	39	13			False	edge
+16	TASK-01	5	6	seg	seg	3	44			False	edge
+16	TASK-03	3	4	row	row	366	4	0	1	True	edge
+16	TASK-06	1	2	icon	icon	38	2			False	edge
+16	TASK-06	2	3	icon	icon	1	44			False	edge
+16	TASK-06	4	5	row	control	44	44			False	nested
+16	TASK-06	6	7	row	control	44	44			False	nested
+16	TASK-06	8	9	row	control	44	44			False	nested
+16	TASK-06	10	11	row	control	44	44			False	nested
+16	TASK-06	12	13	row	control	44	44			False	nested
+16	TASK-06	15	16	nav	nav	1	52			False	edge
+16	TASK-08	1	2	icon	icon	38	2			False	edge
+16	TASK-08	2	3	icon	icon	1	44			False	edge
+16	TASK-08	9	10	nav	nav	1	52			False	edge
+16	TASK-09	6	7	row	row	366	4	0	1	True	edge
+16	TASK-11	1	2	row	row	366	4	0	1	True	edge
+16	TASK-11	2	3	row	row	366	4	1	2	True	edge
+16	TASK-12	4	5	row	row	366	1	3	4	True	edge
+16	TASK-13	1	2	row	row	366	4	0	1	True	edge
+16	TASK-17	1	2	icon	icon	39	2			False	edge
+16	TASK-17	8	9	nav	nav	1	52			False	edge
+16	TASK-42	1	2	icon	icon	38	1			False	edge
+16	TASK-42	2	3	icon	icon	1	44			False	edge
+16	TASK-42	15	16	nav	nav	1	52			False	edge
+16	TASK-43	1	2	icon	icon	38	1			False	edge
+16	TASK-43	2	3	icon	icon	1	44			False	edge
+16	TASK-43	7	8	nav	nav	1	52			False	edge
+16	TASK-54	2	3	row	row	366	4	0	1	True	edge
+16	TASK-54	3	4	row	row	366	4	1	2	True	edge
+16	TASK-60	3	4	row	row	366	4	0	1	True	edge
+16	TASK-60	4	5	row	row	366	4	1	2	True	edge
+16	TASK-67	3	4	row	row	366	4	0	1	True	edge
+16	TASK-69	1	2	row	row	366	1	0	1	True	edge
+16	TASK-74	3	4	row	row	366	4	0	1	True	edge
+16	TASK-74	4	5	row	row	366	4	1	2	True	edge
+16	TASK-79	1	2	icon	icon	36	1			False	edge
+16	TASK-79	2	3	icon	icon	1	44			False	edge
+16	TASK-79	9	10	nav	nav	1	52			False	edge
+16	TASK-84	3	4	nav	nav	1	52			False	edge
+16	TASK-85	3	4	nav	nav	1	52			False	edge
+16	TASK-86	4	5	nav	nav	1	52			False	edge
+16	TASK-89	6	7	row	row	366	4	0	1	True	edge
+16	TASK-90	1	2	row	row	366	4	0	1	True	edge
+16	TASK-90	2	3	row	row	366	4	1	2	True	edge
+16	TASK-90	3	4	row	row	366	4	2	3	True	edge
+18	TASK-22	1	2	icon	icon	7	1			False	edge
+18	TASK-22	1	3	icon	icon	37	1			False	edge
+18	TASK-22	3	4	icon	icon	1	44			False	edge
+18	TASK-22	6	7	seg	seg	2	44			False	edge
+18	TASK-22	8	9	row	control	44	44			False	nested
+18	TASK-22	10	11	row	control	44	44			False	nested
+18	TASK-22	12	13	row	control	44	44			False	nested
+18	TASK-22	14	15	row	control	44	44			False	nested
+18	TASK-22	16	17	row	control	44	44			False	nested
+18	TASK-23	1	2	icon	icon	7	1			False	edge
+18	TASK-23	1	3	icon	icon	37	1			False	edge
+18	TASK-23	3	4	icon	icon	1	44			False	edge
+18	TASK-23	6	7	seg	seg	2	44			False	edge
+18	TASK-23	8	9	row	control	44	44			False	nested
+18	TASK-23	10	11	row	control	44	44			False	nested
+18	TASK-23	14	15	nav	nav	1	52			False	edge
+18	TASK-24	1	2	icon	icon	7	1			False	edge
+18	TASK-24	1	3	icon	icon	37	1			False	edge
+18	TASK-24	3	4	icon	icon	1	44			False	edge
+18	TASK-24	8	9	row	control	44	44			False	nested
+18	TASK-24	10	11	row	control	44	44			False	nested
+18	TASK-24	12	13	row	control	44	44			False	nested
+18	TASK-24	14	15	row	control	44	44			False	nested
+18	TASK-24	18	19	nav	nav	1	52			False	edge
+18	TASK-25	1	2	icon	icon	7	1			False	edge
+18	TASK-25	1	3	icon	icon	37	1			False	edge
+18	TASK-25	3	4	icon	icon	1	44			False	edge
+18	TASK-25	5	6	row	control	44	44			False	nested
+18	TASK-25	7	8	row	control	44	44			False	nested
+18	TASK-25	9	10	row	control	44	44			False	nested
+18	TASK-25	14	15	nav	nav	1	52			False	edge
+18	TASK-27	5	6	row	row	366	4	0	1	True	edge
+18	TASK-27	6	7	row	row	366	4	1	2	True	edge
+18	TASK-27	8	9	row	row	366	4	3	4	True	edge
+18	TASK-27	9	10	row	row	366	4	4	5	True	edge
+18	TASK-28	2	3	row	control	44	44			False	nested
+18	TASK-28	4	5	row	control	44	44			False	nested
+18	TASK-28	6	7	row	control	44	44			False	nested
+18	TASK-31	1	2	row	row	366	4	0	1	True	edge
+18	TASK-31	2	3	row	row	366	4	1	2	True	edge
+18	TASK-31	3	4	row	row	366	4	2	3	True	edge
+18	TASK-32	2	3	row	row	366	4	1	2	True	edge
+18	TASK-33	1	2	row	row	366	4	0	1	True	edge
+18	TASK-33	2	3	row	row	366	4	1	2	True	edge
+18	TASK-33	3	4	row	row	366	4	2	3	True	edge
+18	TASK-34	3	4	row	row	366	4	0	1	True	edge
+18	TASK-34	4	5	row	row	366	4	1	2	True	edge
+18	TASK-36	2	3	row	control	44	44			False	nested
+18	TASK-36	4	5	row	control	44	44			False	nested
+18	TASK-37	2	3	row	control	44	44			False	nested
+18	TASK-37	4	5	row	control	44	44			False	nested
+18	TASK-37	6	7	row	control	44	44			False	nested
+18	TASK-37	8	9	row	control	44	44			False	nested
+18	TASK-38	2	3	row	row	366	4	0	1	True	edge
+18	TASK-39	2	3	row	control	44	44			False	nested
+18	TASK-39	4	5	row	control	44	44			False	nested
+18	TASK-39	6	7	row	control	44	44			False	nested
+18	TASK-92	3	4	icon	icon	1	44			False	edge
+18	TASK-92	8	9	nav	nav	1	52			False	edge
+19	CAL-01	1	2	icon	icon	7	1			False	edge
+19	CAL-01	1	3	icon	icon	37	1			False	edge
+19	CAL-01	3	4	icon	icon	1	44			False	edge
+19	CAL-01	8	9	button	card	44	19			False	edge
+19	CAL-01	9	10	card	card	50	24			True	same-action
+19	CAL-01	18	19	nav	nav	1	52			False	edge
+19	CAL-02	1	2	icon	icon	7	1			False	edge
+19	CAL-02	1	3	icon	icon	37	1			False	edge
+19	CAL-02	3	4	icon	icon	1	44			False	edge
+19	CAL-02	13	14	nav	nav	1	52			False	edge
+19	CAL-03	1	2	icon	icon	7	1			False	edge
+19	CAL-03	1	3	icon	icon	37	1			False	edge
+19	CAL-03	3	4	icon	icon	1	44			False	edge
+19	CAL-03	12	13	nav	nav	1	52			False	edge
+19	CAL-04	1	2	icon	icon	7	1			False	edge
+19	CAL-04	1	3	icon	icon	37	1			False	edge
+19	CAL-04	3	4	icon	icon	1	44			False	edge
+19	CAL-04	11	12	nav	nav	1	52			False	edge
+19	CAL-05	1	2	icon	icon	7	1			False	edge
+19	CAL-05	1	3	icon	icon	37	1			False	edge
+19	CAL-05	3	4	icon	icon	1	44			False	edge
+19	CAL-05	5	7	button	card	14	2			False	edge
+19	CAL-05	6	7	button	card	58	2			False	edge
+19	CAL-05	15	16	nav	nav	1	52			False	edge
+19	CAL-06	6	7	row	row	366	4	0	1	True	edge
+19	CAL-06	7	8	row	row	366	4	1	2	True	edge
+19	CAL-11	1	2	row	row	366	4	0	1	True	edge
+19	CAL-11	2	3	row	row	366	4	1	2	True	edge
+19	CAL-11	3	4	row	row	366	4	2	3	True	edge
+19	CAL-11	4	5	row	row	366	4	3	4	True	edge
+19	CAL-11	5	6	row	row	366	4	4	5	True	edge
+19	CAL-12	7	8	row	row	366	4	0	1	True	edge
+19	CAL-12	8	9	row	row	366	4	1	2	True	edge
+19	CAL-13	1	2	row	row	366	4	0	1	True	edge
+19	CAL-13	2	3	row	row	366	4	1	2	True	edge
+19	CAL-16	2	3	row	row	366	4	0	1	True	edge
+19	CAL-16	3	4	row	row	366	4	1	2	True	edge
+19	CAL-18	1	2	row	row	366	4	0	1	True	edge
+19	CAL-18	2	3	row	row	366	4	1	2	True	edge
+19	CAL-29	1	2	row	row	366	4	0	1	True	edge
+19	CAL-29	2	3	row	row	366	4	1	2	True	edge
+19	CAL-29	3	4	row	row	366	4	2	3	True	edge
+19	CAL-30	1	2	row	row	366	4	0	1	True	edge
+19	CAL-30	2	3	row	row	366	4	1	2	True	edge
+19	CAL-30	3	4	row	row	366	4	2	3	True	edge
+19	CAL-31	1	2	row	row	366	4	0	1	True	edge
+19	CAL-31	2	3	row	row	366	4	1	2	True	edge
+19	CAL-31	3	4	row	row	366	4	2	3	True	edge
+19	CAL-32	1	2	row	row	366	4	0	1	True	edge
+19	CAL-32	2	3	row	row	366	4	1	2	True	edge
+19	CAL-32	3	4	row	row	366	4	2	3	True	edge
+19	CAL-32	4	5	row	row	366	4	3	4	True	edge
+19	CAL-32	5	6	row	row	366	4	4	5	True	edge
+19	CAL-32	6	7	row	row	366	4	5	6	True	edge
+20	CON-01	1	2	icon	icon	7	2			False	edge
+20	CON-01	1	3	icon	icon	38	2			False	edge
+20	CON-01	2	3	icon	icon	1	44			False	edge
+20	CON-01	3	4	icon	icon	1	44			False	edge
+20	CON-01	7	8	seg	seg	3	44			False	edge
+20	CON-01	14	15	nav	nav	1	52			False	edge
+20	CON-03	3	4	row	row	366	4	0	1	True	edge
+20	CON-09	1	2	icon	icon	39	2			False	edge
+20	CON-35	1	2	icon	icon	7	2			False	edge
+20	CON-35	1	3	icon	icon	38	2			False	edge
+20	CON-35	2	3	icon	icon	1	44			False	edge
+20	CON-35	3	4	icon	icon	1	44			False	edge
+20	CON-35	7	8	seg	seg	3	44			False	edge
+20	CON-35	13	14	nav	nav	1	52			False	edge
+20	CON-42	1	2	icon	icon	39	2			False	edge
+21	FILE-01	1	2	icon	icon	7	2			False	edge
+21	FILE-01	1	3	icon	icon	38	2			False	edge
+21	FILE-01	2	3	icon	icon	1	44			False	edge
+21	FILE-01	3	4	icon	icon	1	44			False	edge
+21	FILE-01	7	8	seg	seg	3	44			False	edge
+21	FILE-01	9	10	row	more	44	44			False	nested
+21	FILE-01	11	12	row	more	44	44			False	nested
+21	FILE-01	13	14	row	more	44	44			False	nested
+21	FILE-01	15	16	row	more	44	44			False	nested
+21	FILE-01	17	18	row	more	44	44			False	nested
+21	FILE-01	20	21	nav	nav	1	52			False	edge
+21	FILE-03	3	4	row	row	366	4	0	1	True	edge
+21	FILE-05	1	2	icon	icon	39	2			False	edge
+22	SET-03	3	4	row	row	366	1	0	1	True	edge
+22	SET-03	4	5	row	row	366	4	1	2	True	edge
+22	SET-03	5	6	row	row	366	1	2	3	True	edge
+22	SET-03	6	7	row	row	366	1	3	4	False	edge
+22	SET-03	7	8	row	row	366	4	4	5	True	edge
+22	SET-14	4	5	row	row	366	4	2	3	True	edge
+22	SET-14	5	6	row	row	366	4	3	4	True	edge
+22	SET-28	1	2	row	row	366	4	0	1	True	edge
+22	SET-28	2	3	row	row	366	4	1	2	True	edge
+22	SET-28	3	4	row	row	366	4	2	3	True	edge
+22	SET-29	1	2	row	row	366	4	0	1	True	edge
+22	SET-29	2	3	row	row	366	4	1	2	True	edge
+22	SET-29	3	4	row	row	366	4	2	3	True	edge
+22	SET-30	1	2	row	row	366	4	0	1	True	edge
+22	SET-30	2	3	row	row	366	4	1	2	True	edge
+22	SET-30	3	4	row	row	366	4	2	3	True	edge
+22	SET-32	1	2	row	row	366	4	0	1	True	edge
+22	SET-32	2	3	row	row	366	4	1	2	True	edge
+22	SET-32	3	4	row	row	366	4	2	3	True	edge
+22	SET-33	1	2	row	row	366	4	0	1	True	edge
+22	SET-34	1	2	row	row	366	4	0	1	True	edge
+22	SET-34	2	3	row	row	366	4	1	2	True	edge
+22	SET-35	1	2	row	row	366	4	0	1	True	edge
+23	BKP-18	1	2	row	row	366	1	0	1	True	edge
+23	BKP-18	2	3	row	row	366	4	1	2	True	edge
+23	BKP-20	1	2	row	row	366	1	0	1	True	edge
+24	DATA-19	1	2	row	row	366	1	0	1	False	edge
+24	DATA-20	2	3	row	row	366	4	0	1	True	edge
+24	DATA-20	4	5	row	row	366	4	2	3	True	edge
+24	DATA-21	1	2	row	row	366	4	0	1	True	edge
+24	DATA-21	2	3	row	row	366	4	1	2	True	edge
+24	DATA-21	3	4	row	row	366	4	2	3	True	edge
+24	DATA-21	4	5	row	row	366	4	3	4	True	edge
+24	DATA-21	5	6	row	row	366	4	4	5	True	edge
+24	DATA-23	1	2	row	row	366	4	0	1	True	edge
+24	DATA-23	2	3	row	row	366	4	1	2	True	edge
+24	DATA-23	3	4	row	row	366	4	2	3	True	edge
+24	DATA-24	1	2	row	row	366	4	0	1	True	edge
+24	DATA-24	2	3	row	row	366	4	1	2	True	edge
+24	DATA-24	3	4	row	row	366	4	2	3	True	edge
+24	DATA-24	4	5	row	row	366	4	3	4	True	edge
+25	WIN-01	1	2	space	icon	41	44			True	same-action
+25	WIN-01	3	4	nav	icon	44	44			True	same-action
+25	WIN-01	5	6	nav	icon	44	44			True	same-action
+25	WIN-01	7	8	nav	icon	44	44			True	same-action
+25	WIN-01	9	10	nav	icon	44	44			True	same-action
+25	WIN-01	11	12	nav	icon	44	44			True	same-action
+25	WIN-01	13	14	nav	icon	44	44			True	same-action
+25	WIN-01	15	16	nav	icon	44	44			True	same-action
+25	WIN-02	1	2	space	icon	41	44			True	same-action
+25	WIN-02	3	4	nav	icon	44	44			True	same-action
+25	WIN-02	5	6	nav	icon	44	44			True	same-action
+25	WIN-02	7	8	nav	icon	44	44			True	same-action
+25	WIN-02	9	10	nav	icon	44	44			True	same-action
+25	WIN-02	11	12	nav	icon	44	44			True	same-action
+25	WIN-02	13	14	nav	icon	44	44			True	same-action
+25	WIN-02	15	16	nav	icon	44	44			True	same-action
+25	WIN-02	18	19	icon	icon	8	44			False	edge
+25	WIN-03	1	2	space	icon	41	44			True	same-action
+25	WIN-03	3	4	nav	icon	44	44			True	same-action
+25	WIN-03	5	6	nav	icon	44	44			True	same-action
+25	WIN-03	7	8	nav	icon	44	44			True	same-action
+25	WIN-03	9	10	nav	icon	44	44			True	same-action
+25	WIN-03	11	12	nav	icon	44	44			True	same-action
+25	WIN-03	13	14	nav	icon	44	44			True	same-action
+25	WIN-03	15	16	nav	icon	44	44			True	same-action
+25	WIN-03	23	24	row	icon	44	44			True	same-action

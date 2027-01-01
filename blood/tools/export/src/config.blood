@@ -12,6 +12,16 @@ fn scalar(doc: yaml.Doc, node: yaml.NodeId, field: str) -> str {
     doc.as_str(id) ?? ""
 }
 
+fn requires_window(id: str) -> bool {
+    id.starts_with("ONB-") || id.starts_with("RCV-") || id == "DEV-02"
+}
+
+test "identity windows cannot become intermediate sheets" {
+    assert requires_window("ONB-02") && requires_window("RCV-01")
+    assert requires_window("RCV-16") && requires_window("DEV-02")
+    assert !requires_window("DEV-16")
+}
+
 fn sequence(doc: yaml.Doc, name: str) -> Vec<str> {
     let out = Vec.new<str>()
     let .Some(root) = doc.root_id() else { return out }
@@ -32,6 +42,7 @@ fn components(doc: yaml.Doc, group: str, mut kits: Vec<str>) -> Map<str,str> {
         let kit = scalar(doc,id,"kit")
         if !kits.contains(kit) { kits.push(kit.clone()) }
         let props = Vec.new<str>()
+        props.push("\"pattern\":${quote(vida.ir.pattern(kit))}")
         for k in ["kit","variant","state"] {
             let value = scalar(doc,id,k)
             if !value.is_empty() { props.push("\"$k\":${quote(value)}") }
@@ -64,26 +75,8 @@ pub fn token_scale() -> Map<str,Vec<str>> needs { std.sys.Fs } fails { std.sys.I
 }
 
 fn layout() -> Option<Layout> needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error } {
-    let ids = load("screens")?
-    let .Some(root) = ids.root_id() else { return .None }
-    let .Some(map) = ids.get(root,"issued") else { return .None }
-    let retired = sequence(ids,"retired")
-    let active = Vec.new<str>()
-    let routes = Routes { known: Set.new<str>(), sheets: Set.new<str>() }
-    for i in 0..(ids.child_count(map)/2) {
-        let .Some(k) = ids.at(map,i*2) else { return .None }
-        let .Some(v) = ids.at(map,i*2+1) else { return .None }
-        let .Some(prefix) = ids.as_str(k) else { return .None }
-        let .Some(count) = ids.as_u64(v) else { return .None }
-        if count > 999 { return .None }
-        for n in 1..(count+1) {
-            let id = if n < 10 { "$prefix-0$n" } else { "$prefix-$n" }
-            if retired.contains(id) { continue }
-            if !routes.known.insert(id.clone()) { return .None }
-            active.push(move id)
-        }
-    }
-    for id in sequence(load("nav")?,"sheets") { let _ = routes.sheets.insert(id.clone()) }
+    let .Some(pair) = issued_routes()? else { return .None }
+    let (routes,active) = pair
     let doc = load("ui/components")?
     let kits: Vec<str> = ["box","text","icon"]
     let fig = components(doc,"fig",mut kits)
@@ -121,4 +114,31 @@ fn layout() -> Option<Layout> needs { std.sys.Fs } fails { std.sys.IoError, std.
         data_paths(tasks,t,"tasks.${scalar(tasks,t,"id")}",mut values,mut samples)
     }
     .Some(Layout { routes: move routes, active: move active, components: move registry, lists: move lists, values: move values, samples: move samples, scale: move scale })
+}
+
+fn issued_routes() -> Option<(Routes,Vec<str>)> needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error } {
+    let ids = load("screens")?
+    let .Some(root) = ids.root_id() else { return .None }
+    let .Some(map) = ids.get(root,"issued") else { return .None }
+    let retired = sequence(ids,"retired")
+    let active = Vec.new<str>()
+    let routes = Routes { known: Set.new<str>(), sheets: Set.new<str>() }
+    for i in 0..(ids.child_count(map)/2) {
+        let .Some(k) = ids.at(map,i*2) else { return .None }
+        let .Some(v) = ids.at(map,i*2+1) else { return .None }
+        let .Some(prefix) = ids.as_str(k) else { return .None }
+        let .Some(count) = ids.as_u64(v) else { return .None }
+        if count > 999 { return .None }
+        for n in 1..(count+1) {
+            let id = if n < 10 { "$prefix-0$n" } else { "$prefix-$n" }
+            if retired.contains(id) { continue }
+            if !routes.known.insert(id.clone()) { return .None }
+            active.push(move id)
+        }
+    }
+    for id in sequence(load("nav")?,"sheets") {
+        if requires_window(id) { return .None }
+        let _ = routes.sheets.insert(id.clone())
+    }
+    .Some((move routes,move active))
 }

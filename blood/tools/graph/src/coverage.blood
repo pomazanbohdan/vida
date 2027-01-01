@@ -44,21 +44,7 @@ fn coverage(text: str, ids: Set<str>) -> Map<str,Vec<str>> fails { std.Malformed
         if spec.is_empty() || !line.starts_with("|") { continue }
         let inline = heading(line)
         let source = if inline.is_empty() { spec.clone() } else { inline.clone() }
-        let data = std.bytes.of_str(line)
-        let spans = regex.find_all(pattern,line)
-        for i in 0..spans.len() {
-            let s = spans.get(i)
-            if s.hi < data.len() && data[s.hi] >= 48 && data[s.hi] <= 57 { continue }
-            let id = data[s.lo..s.hi].to_str()?
-            if s.lo > 0 && data[s.lo-1] == 45 { continue }
-            if i > 0 {
-                let previous = spans.get(i-1)
-                if data[previous.hi..s.lo].to_str()? == "–" {
-                    span(data[previous.lo..previous.hi].to_str()?,id,source,ids,mut index)
-                }
-            }
-            record(id,source,ids,mut index)
-        }
+        record_line(line,source,pattern,ids,mut index)?
     }
     move index
 }
@@ -81,4 +67,22 @@ test "coverage expands live IDs only, including ranges starting at a retired ID"
     for id in ["SET-32","SET-33","SET-34","APP-01"] { let _ = ids.insert(id.clone()) }
     let index = coverage("## Доповнення\n| REQ-APP-01 | SET-31–SET-34 |\n",ids)?
     assert index.len() == 3 && index.contains("SET-33") && !index.contains("APP-01")
+}
+
+fn record_line(line: str, source: str, pattern: regex.Matcher, ids: Set<str>, mut index: Map<str,Vec<str>>) fails { std.Malformed } {
+    let data = std.bytes.of_str(line)
+    let spans = regex.find_all(pattern,line)
+    for i in 0..spans.len() {
+        let s = spans.get(i)
+        if s.hi < data.len() && data[s.hi] >= 48 && data[s.hi] <= 57 { continue }
+        let id = data[s.lo..s.hi].to_str()?
+        if s.lo > 0 && data[s.lo-1] == 45 { continue }
+        if i > 0 {
+            let previous = spans.get(i-1)
+            if data[previous.hi..s.lo].to_str()? == "–" {
+                span(data[previous.lo..previous.hi].to_str()?,id,source,ids,mut index)
+            }
+        }
+        record(id,source,ids,mut index)
+    }
 }

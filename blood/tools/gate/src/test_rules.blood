@@ -13,17 +13,7 @@ fn strip_literals(source: str) -> str fails { std.Malformed } {
         if !comment && b != 34 && b != 39 && b != 96 { pos += 1; continue }
         out.push_str(data[last..pos].to_str()?)
         out.push_str("\"\"")
-        pos += 1
-        if comment { pos += 1 }
-        while pos < data.len() {
-            let c = data[pos]
-            if comment && next == 47 && c == 10 { break }
-            pos += 1
-            if comment {
-                if next == 42 && c == 42 && pos < data.len() && data[pos] == 47 { pos += 1; break }
-            } else if c == b || (c == 10 && b != 96) { break }
-            else if c == 92 && pos < data.len() { pos += 1 }
-        }
+        pos = literal_end(data,pos,b,next,comment)
         last = pos
     }
     out.push_str(data[last..data.len()].to_str()?)
@@ -62,14 +52,18 @@ fn blood_tests(tree: Tree, base: str) -> u64 needs { std.sys.Process } fails { s
     n
 }
 
-fn test_rules(tree: Tree, base: str) needs { std.sys.Process, std.sys.Env } fails { std.sys.IoError, Rejected, regex.Refused, std.Malformed } {
+fn test_rules(tree: Tree, base: str) needs { std.sys.Process } fails { std.sys.IoError, Rejected, regex.Refused, std.Malformed } {
     let calls = matcher("\\b(test|it)(\\.each)?\\(")?
     let current = blood_tests(tree,"")?
+    let foreign = foreign_sources()?
     for path in std.text.split(git(tree,["ls-files","-z"])?,"\0") {
+        if !product_source(path,foreign) { fail Rejected { message: "ADR-0022: $path — реалізація має бути на Blood" } }
         if !test_path(path) { continue }
         fail Rejected { message: "C3 тести: замініть $path тестом Blood" }
     }
-    if base.is_empty() || enabled("VIDA_TESTS_OK") { return }
+    if base.is_empty() { return }
+    let changes = git(tree,["diff","--cached","--no-color","--no-renames","-U0",base.clone(),"--","blood/*.blood"])?
+    preserve_tests(changes)?
     let before = blood_tests(tree,base)?
     for path in std.text.split(git(tree,["ls-tree","-r","-z","--name-only",base.clone()])?,"\0") {
         if !test_path(path) { continue }
@@ -79,8 +73,96 @@ fn test_rules(tree: Tree, base: str) needs { std.sys.Process, std.sys.Env } fail
     if current < before { fail Rejected { message: "C3 тести: тестів стало менше $before → $current" } }
 }
 
+fn foreign_sources() -> regex.Matcher fails { regex.Refused } {
+    matcher("^(blood|tools|app|apps|test-app|src|packages)/.*\\.(rs|dart|ts|tsx|js|jsx|mjs|cjs|py|java|kt|kts|swift|go|c|cpp|cs|sh|ps1|cmd|vue|svelte|php|rb|cc|cxx|h|hpp|m|mm|lua|scala)$")?
+}
+
+fn product_source(path: str, foreign: regex.Matcher) -> bool {
+    if !regex.is_match(foreign,std.text.lower(path)) { return true }
+    for adapter in ["apps/mobile/android/ime.h","apps/mobile/android/locale.h","apps/mobile/android/AvatarCrop.java","apps/mobile/android/IdentityActivity.java","apps/mobile/android/IdentityForms.java","apps/mobile/android/InlineQr.java","apps/mobile/android/LocalAccount.java","apps/mobile/android/PasswordField.java","apps/mobile/android/ProfileArchive.java","apps/mobile/android/ProfileArchiveTest.java","apps/mobile/android/QrDecoder.java","apps/mobile/android/QrDecoderTest.java","apps/mobile/android/VidaActivity.java","apps/web/host/browser.js","apps/web/host/sw.js","tools/design/images.js","tools/design/index.js","tools/generate/read.js","tools/verify/snapshot.js"] {
+        if path == "blood/$adapter" { return true }
+    }
+    false
+}
+
+test "ADR-0022 excludes foreign sources except existing host adapters" {
+    let foreign = foreign_sources()?
+    for path in ["blood/apps/android/host/src/Main.java","blood/apps/mobile/android/Other.h","blood/apps/mobile/android/Other.java","blood/apps/mobile/view.dart","blood/packages/ui/src/lib.RS","blood/tools/bin/demo/src/main.ts","blood/apps/web/host/new.js","tools/a.py","test-app/app.ts","app/main.dart","blood/apps/android/App.java","blood/packages/host/A.java","blood/tools/x.ps1"] {
+        assert !product_source(path,foreign)
+    }
+    for path in ["blood/apps/mobile/android/IdentityActivity.java","blood/apps/web/host/browser.js","blood/tools/verify/snapshot.js","blood/packages/ui/main.blood","design/tools/lib.js","blood/apps/mobile/android/ime.h","blood/apps/mobile/android/locale.h"] {
+        assert product_source(path,foreign)
+    }
+}
+
 test "C3 ignores comments, quoted calls and methods" {
     let code = strip_literals("test('a',()=>{}) // test.skip()\n/* it() */ obj.test(); it.each([1]); \"test()\"")?
     assert !code.contains("skip")
     assert count_cases(code,matcher("\\b(test|it)(\\.each)?\\(")?) == 2
+}
+
+fn preserve_tests(diff: str) fails { Rejected, regex.Refused } {
+    let decl = matcher("^[+-]\\s*test\\s+\"")?
+    let file = ""
+    let removed = Map.new<str,u64>()
+    let added = Map.new<str,u64>()
+    for line in std.text.split(diff,"\n") {
+        if line.starts_with("diff --git ") { file = line.clone(); continue }
+        let name = test_marker(line,file,decl)
+        if name.is_empty() { continue }
+        if line.starts_with("-") { removed.insert(name.clone(),(removed.get(name) ?? 0)+1) }
+        else { added.insert(name.clone(),(added.get(name) ?? 0)+1) }
+    }
+    for name in removed.keys() {
+        if (removed.get(name) ?? 0) > (added.get(name) ?? 0) { fail Rejected { message: "C3 тести: зник $name" } }
+    }
+}
+
+test "C3 unrelated replacement cannot mask deletion" {
+    preserve_tests("-test \"a\" {\n+test \"a\" {")?
+    let blocked = try { preserve_tests("-test \"a\" {\n+test \"b\" {")?; false } catch {
+        Rejected { .. } => true,
+        e => fail e,
+    }
+    assert blocked
+}
+
+fn test_marker(line: str, file: str, decl: regex.Matcher) -> str {
+    if regex.is_match(decl,line) {
+        let title = std.text.split(line,"\"")[1]
+        return "$file test $title"
+    }
+    if !line.starts_with("-") && !line.starts_with("+") { return "" }
+    let statement = std.text.trim(std.text.strip_prefix(line,"-") ?? std.text.strip_prefix(line,"+") ?? "")
+    if statement.starts_with("assert ") { return "$file $statement" }
+    ""
+}
+
+test "C3 rejects assertion loss and cross-file substitutions" {
+    for diff in ["-    assert valid\n+    assert true","-    assert valid\n+    // removed","diff --git a/x b/x\n-test \"x\" {\ndiff --git a/y b/y\n+test \"x\" {"] {
+        let blocked = try { preserve_tests(diff)?; false } catch {
+            Rejected { .. } => true,
+            e => fail e,
+        }
+        assert blocked
+    }
+}
+
+fn literal_end(data: [u8], start: u64, b: u8, next: u8, comment: bool) -> u64 {
+    let pos = start
+    pos += if comment { 2 } else { 1 }
+    while pos < data.len() {
+        let c = data[pos]
+        if comment && next == 47 && c == 10 { break }
+        pos += 1
+        if comment {
+            if ends_comment(data,pos,next,c) { pos += 1; break }
+        } else if c == b || (c == 10 && b != 96) { break }
+        else if c == 92 && pos < data.len() { pos += 1 }
+    }
+    pos
+}
+
+fn ends_comment(data: [u8], pos: u64, next: u8, c: u8) -> bool {
+    next == 42 && c == 42 && pos < data.len() && data[pos] == 47
 }

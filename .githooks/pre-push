@@ -1,3 +1,8 @@
 #!/bin/sh
 cd "$(git rev-parse --show-toplevel)/blood" || exit 1
+if [ -x ../build/toolchain28/bin/blood.exe ]; then export PATH="$(cd ../build/toolchain28/bin && pwd):$PATH"; fi
+case "$(blood --version)" in
+  "blood 0.0.28 "*) ;;
+  *) echo "VIDA requires Blood 0.0.28 in PATH or build/toolchain28/bin" >&2; exit 1 ;;
+esac
 exec blood run --slot git-gate --frozen vida.gate.main -- pre-push "$1"

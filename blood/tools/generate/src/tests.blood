@@ -1,5 +1,15 @@
 namespace vida.tools.generate
 
+test "reviewed hit keeps original component and refuses orphan action" {
+    let doc = std.json.Doc.parse(r#"{"w":390,"h":844,"links":[{"r":[12,844,366,48],"sourceRect":[12,830,366,58],"to":"SPC-08","k":"row"}]}"#)?
+    let root = Rect { x: 0.0, y: 0.0, w: 390.0, h: 844.0 }
+    let row = Rect { x: 12.0, y: 830.0, w: 366.0, h: 58.0 }
+    let result = attach([root,row],doc.root(),doc.root()) ?? { assert false; return }
+    assert result.hot.is_empty()
+    assert (result.owner.get(1) ?? "") == r#","l":{"to":"SPC-08","k":"row"}"#
+    assert attach([root],doc.root(),doc.root()).is_none()
+}
+
 test "hit targets expand around center, clip to the screen and allow two pixels" {
     let r = Rect { x: 0.0, y: 60.0, w: 14.0, h: 20.0 }
     assert coords(zone(r,38.0,80.0)) == "[0,36,38,44]"
@@ -54,4 +64,14 @@ test "incomplete or duplicate source screens cannot replace the generated data" 
     assert build(duplicate.root(),proto.root(),mut issue)?.is_none()
     assert issue.contains("AAA-01")
     assert build(missing.root(),proto.root(),mut issue)?.is_none()
+}
+
+test "every source variant is checked before the final symbol wins" {
+    let raw = std.json.Doc.parse(r#"{"svg":"a","icon":"Icon/user"}"#)?
+    let icons = std.json.Doc.parse(r#"{"a":"bad","b":"good"}"#)?
+    let rules = std.json.Doc.parse(r#"{"Icon/user":["invalid"]}"#)?
+    let seen = Set.new<str>()
+    assert !source_issue(raw.root(),icons.root(),rules.root(),mut seen).is_empty()
+    let loose = std.json.Doc.parse(r#"{"type":"VECTOR"}"#)?
+    assert !source_issue(loose.root(),icons.root(),rules.root(),mut seen).is_empty()
 }

@@ -1,0 +1,599 @@
+{
+  "Icon/activity 20 muted": [
+    "ee94f93a51df662b5c807aa6f581ed8ca3b6ea508a7132517a0280745a4ded88"
+  ],
+  "Icon/activity 22 muted": [
+    "569360a27191d0822fe037088b8abd7172dae55de0f75e40152af8d6f3ccc0f0"
+  ],
+  "Icon/archive 22 muted": [
+    "011aae00e73e5b6e6decdba60611b17c5b928b91e6f8ccc8bd50eb2344422246"
+  ],
+  "Icon/arrow-left 22 ink": [
+    "179d4bfc8bc06760d8356581fb9851c678ea498c7c58701d7a936484ea6a3958"
+  ],
+  "Icon/at-sign 20 accent": [
+    "e3feb422d44ebb917186ed0b2558d990ad6241c6b87b5199fe8069330a5ddabf"
+  ],
+  "Icon/badge 22 muted": [
+    "ef6c2ed53587d32685241500710160f203ab528448dbbdb429c0ceed162205dc"
+  ],
+  "Icon/badge-check 22 muted": [
+    "7faba86d31b641095eb9c0f737303690e363691deea469383a855515478c4a32"
+  ],
+  "Icon/ban 22 muted": [
+    "4e9420d21064cd1ab2be2b9a6b5993f1adb54c4e91d1a291473688ba75dacb48"
+  ],
+  "Icon/battery-medium 22 accent": [
+    "227edcf505e7c6df8bdcd5b7366cd624af0a1aec0dd7d6fc37a01f0d0d4be449"
+  ],
+  "Icon/bell 22 muted": [
+    "7d5ff94b21482541b9b7a5edadd235b64d812aaf1e92d17f50423baa045477a7"
+  ],
+  "Icon/bold 22 ink": [
+    "27a0d27c319d6900a7453dbdef7087805aa6a2a60a19f198ba027787ab7bbcff"
+  ],
+  "Icon/bot 22 muted": [
+    "346e43aa0a9e2cddfccb3fe389b6e3209ec7d53195ac6d989a778ef15be936ab"
+  ],
+  "Icon/calendar 18 accent": [
+    "788a9dbd7cfc0acbf225820f3accb34525e523797ff0264939cbf21be30d5652"
+  ],
+  "Icon/calendar 20 muted": [
+    "a4950b7354628e49c7731af56a76e2a22405c6e3138cb41e635b4a6b31deef8c"
+  ],
+  "Icon/calendar 22 muted": [
+    "38bede32ca989ce315a2e76c0a211825ca793b40c5d92030529e291d586cbd7d"
+  ],
+  "Icon/check 18 accent": [
+    "0562619f1dceb343b054aec5a8e618fe934eab708e67d48f061a9c9b2a4d9200"
+  ],
+  "Icon/check 20 accent": [
+    "ab6804510eb57eef3e1b0617da5044f0b874af8dae0c1b139e265f2b71762217"
+  ],
+  "Icon/check 22 muted": [
+    "61774e7ca2b07a03fc8a0670062694e5c60c2c76dc663edcf5d1392ddeea923a"
+  ],
+  "Icon/check-check 22 muted": [
+    "46ccc0c0ef8e786edf7c8b858ec2daa9e30b8b82867858ef27de8cffb31c7f05"
+  ],
+  "Icon/chevron-down 14 muted": [
+    "5ea3ade5852ddf61dd324d0bbb5843f69a3a202316927fa89f07d0985ef0e21d"
+  ],
+  "Icon/chevron-down 18 muted": [
+    "6327c8333be49b6f262b5b29817f62db4b985ccec5b00dc282c6f6b28cd0a0e7"
+  ],
+  "Icon/chevron-left 22 ink": [
+    "98efd84269d4c012994838de62c48c7f3c4602d4a4f6bd42cb87e949e9c5eb51"
+  ],
+  "Icon/chevron-right 14 muted": [
+    "9a369c6ba20e1d14faf28dd181a256d43967bd8168ae29439858346538fe6349"
+  ],
+  "Icon/chevron-right 18 accent": [
+    "f0a1c6e3841bdfae791f9dcc0b299f0b90f5c5fc3a3c9ed053572b032535eb9a"
+  ],
+  "Icon/chevron-right 18 muted": [
+    "6cd629fc224329d8cb1a1b39b53797e25e1b5191944a15202ca13b3f6bfad677"
+  ],
+  "Icon/chevron-right 20 accent": [
+    "07c7481aa42c63e0a546d0e80ca586e093d2ba18ba51355e975699bc5bdb4fa7"
+  ],
+  "Icon/chevron-right 20 muted": [
+    "6828508df7ee2793528e4ed4bcf608204b1bc213cbf4f858b2f0f4986484e635"
+  ],
+  "Icon/chevrons-up-down 14 muted": [
+    "98f9694b566fdc0039674b5cdc03342b1cbf6beefe7a7c9bc8371b9b27a0efc9"
+  ],
+  "Icon/circle 20 muted": [
+    "eadc7441a5787ff398f7d2b399e169287b4d56aa9e3290c743bbc888efca1dcb"
+  ],
+  "Icon/circle-alert 22 muted": [
+    "e6822bcd79bcaa2c6b1256507e74774b7d771e19b9149fb10799414b320ef952"
+  ],
+  "Icon/circle-check 20 accent": [
+    "6c44ddd4c3dce86ab78d15af683dba74aaaddfda8cbac978775d3304a88e689a"
+  ],
+  "Icon/circle-check 22 muted": [
+    "2f77378ec417f1e8ad172e0f55b5a2d38ac7d6bda70c2e2e54716080062af284"
+  ],
+  "Icon/circle-user 22 accent": [
+    "32f2ed7fd6afb81932002d1d2e16d6dcfaf3d5f7c3d6b8a0cb8100b043933b48"
+  ],
+  "Icon/circle-user 56 muted": [
+    "6e541c889fff5da4a01fcfa1cdc2e5452fc21c8a541d0db01f9c1a422046334b"
+  ],
+  "Icon/circle-user 64 accent": [
+    "a9a3f97e707782201e0be7e29f0691e76299f50ae07f8e114e7d0b7771db9fb1"
+  ],
+  "Icon/circle-user 96 accent": [
+    "b899661b39add3c2fc0b6430b66018fb4714fc9926666c5eb3bb67b1eb9b05d5"
+  ],
+  "Icon/circle-x 18 danger": [
+    "8598db62407154baa70f1e562367b6a02ba58bef849cf9665d755241eddbc053"
+  ],
+  "Icon/clock 22 accent": [
+    "179a1794d3061daaf43b0f2aeba745c7833629dc1a23d353a1ed6e5dab7ed0ac"
+  ],
+  "Icon/clock 22 muted": [
+    "53df10379a2fc841a5b09391a7852e17a0848841624b49ac5a7a40e37bd75900"
+  ],
+  "Icon/columns-3 20 accent": [
+    "bff82429e83b200dc3a694bb6377884188788e3a8293856bf15abbf18e5f6f2f"
+  ],
+  "Icon/contact 20 muted": [
+    "87b78325385bb241354ae78f83e09f5656d1a2357ce6401939947c091d0bca0f"
+  ],
+  "Icon/contact 22 muted": [
+    "3faac0af0239e65a564a134b17bb2db6a0adbb58dc2bb59ea600c395ce9e8f53"
+  ],
+  "Icon/copy 22 muted": [
+    "5292c0decec4447b99674a4ff513e8f7233991fd7e47c24e42881a81793c4c10"
+  ],
+  "Icon/crown 22 muted": [
+    "a125281bd349a916e4192429e1f347bcac9933713344d6b4dbf4fd79c5005516"
+  ],
+  "Icon/database 22 muted": [
+    "f773bf5f436a260c7ab93c9520d853afac00932ec903c3ccd59764d8863f5d3a"
+  ],
+  "Icon/download 18 muted": [
+    "939ab0704b8557055c247a3956b11593e9eb5a7c304d5bd03422dd28df29a505"
+  ],
+  "Icon/download 20 muted": [
+    "f91b115f76bf6c243c46edbccfcd135c45d2173498afd21491da5fc2d4d31943"
+  ],
+  "Icon/download 22 muted": [
+    "d7efa017c4084d111872a2be71b7c6025b67753bf4ff4f40c5078770e3e95188"
+  ],
+  "Icon/ellipsis 22 accent": [
+    "8741b485aaaad48f16b32cbc39a55b8a559bdeb36695b063e27636491c82f6cf"
+  ],
+  "Icon/ellipsis 22 ink": [
+    "e0421032bb2485deb00966315bfb0dd7c982b016bdd1145d27a53a5850ef157a"
+  ],
+  "Icon/ellipsis 22 muted": [
+    "9d11c90b887300559f6640ce71dadfcb7de545e6b6449d83ef6e3749e5892ce6"
+  ],
+  "Icon/eraser 20 accent": [
+    "ff20c086950bc633def8efd086341eb733a7bfecbc724316c5ca6442c14f90d1"
+  ],
+  "Icon/eye 20 muted": [
+    "0e1a953f758250719a73e98862ed4d9f744dd911fcf406e6fac5e63133750404"
+  ],
+  "Icon/eye-off 18 muted": [
+    "229e7b1778367555e8dd00e6e4aabd6b0d7d8d27c2fd5be36317ca85e1e4afc5"
+  ],
+  "Icon/file 18 accent": [
+    "a9f219e1e7fd8cbc11042b0b3b446d33cf1b3794722733944110c0cfe863157f"
+  ],
+  "Icon/file 20 muted": [
+    "188edf5c2767eed17ce6d86622939b0c60ec016760be5143b817164db7a932b7"
+  ],
+  "Icon/file 22 accent": [
+    "c345e50b9d67b48d269ea9eb8d9e428014553236e43a110d79f82f8d6a2d53ec"
+  ],
+  "Icon/file 22 muted": [
+    "f4e2b579f93774c102cf7f5ec9d69fa136eb46a859cadc883a2f6c33070f4d05"
+  ],
+  "Icon/file-image 22 muted": [
+    "6646b514e5b54b4f90771563ba008402dbf8747fbe44cc4eed6c863841493e8a"
+  ],
+  "Icon/file-plus 22 muted": [
+    "81637ad9693d7f75ba294528657803ce1da9973496db46e037bc520124b32c06"
+  ],
+  "Icon/file-spreadsheet 22 accent": [
+    "2ce8a8edb70a5e8ecfe6eddd3702f3e64cba7fcabff42e7716f9f17912bb5e22"
+  ],
+  "Icon/file-text 20 accent": [
+    "1d91f9bf6c30df821be735917f27307e037edc9b2c6bda5da32d868a6506eca5"
+  ],
+  "Icon/file-text 20 muted": [
+    "f09c7cd3a79fc275b526bc579d9920dfd0c463973e2471ac58ce666208fb852d"
+  ],
+  "Icon/file-text 22 muted": [
+    "e1b5cf4a4c743c2aacbfe7dcc9e05a542320cf59c0b54176d7258ec42e602b7e"
+  ],
+  "Icon/file-video 22 muted": [
+    "51b219d3fff4042fb3bff9c2d5bef7215aa7542fe7295e0e089bf1e267076a5d"
+  ],
+  "Icon/fingerprint 22 muted": [
+    "cf05a7f929aa275e89f936b3216bcbc6234d24ba67af39f6a25d56ec160d6567"
+  ],
+  "Icon/folder 20 muted": [
+    "5f368047ea57399715b865c4f0f66c957f8ac58fa006a336ad48284053db953a"
+  ],
+  "Icon/folder 22 muted": [
+    "d054e168c4a57afd1c7e2cf95af0ab33af06dbbabae5b3cd91e750248f95d10b"
+  ],
+  "Icon/folder-kanban 20 accent": [
+    "0f87c08ea44eaf39a5bfcde17db80701d2809d4e31cb2ce6c7759d8c97202dcb"
+  ],
+  "Icon/folder-kanban 20 muted": [
+    "a255d93caf4eb49ee04d30c1e82abc3e01ff5e2f69ffc390fe7ff1f5b828d2a2"
+  ],
+  "Icon/folder-kanban 22 accent": [
+    "7e6cfb75ed81285a086b07ad6e55c146a78d34ec48d37559c75aa7736ad7818a"
+  ],
+  "Icon/folder-kanban 22 muted": [
+    "2f2da3e0d56c5ee8cb74c116964b07b6227cb7466aad0531dbf34cac2264d4bc"
+  ],
+  "Icon/folder-plus 22 accent": [
+    "a4b1df5f43c8cd96898ed8e67f1930c0916aeef008563b083fa00178d6149690"
+  ],
+  "Icon/gavel 22 muted": [
+    "734a3dd289c25a0e536ab572dd9dfdfd1a3101b034ce49bd12972a4af3c57d65"
+  ],
+  "Icon/git-compare 18 warn": [
+    "77379acb4e3072f5ec82fba5e080ca10fda16440ec0e7d85402e0b652a125999"
+  ],
+  "Icon/git-compare 20 muted": [
+    "aaab0e86632a59454874ed7672cf1e196557b0f972020469e603212529e7bfe6"
+  ],
+  "Icon/git-compare 22 accent": [
+    "dfc7ceda20bf9bd3ce9d146d1f9fa99d06a4a0792fb2c5e3182bf239cb9b3418"
+  ],
+  "Icon/git-merge 22 muted": [
+    "8accb6318cd822eb9f433422b4c99468e0d19c2e487a162c02e172bbe774b25e"
+  ],
+  "Icon/globe 20 muted": [
+    "9aeb99a7ebde2e58a5f8a0e61200bad7c760bd2fe7ea5ba1daf935e1b5819b4e"
+  ],
+  "Icon/globe 22 muted": [
+    "61744380e1a8eb27ad2fc4537f7c4a2d8f150f9c619f0ea606d3791965f2b5c9"
+  ],
+  "Icon/hard-drive 14 muted": [
+    "f73bddf347b44ba2165e29ec936a816236122698c37487abfeb8c21d85fcd280"
+  ],
+  "Icon/hard-drive 20 muted": [
+    "1aa3c9166d0e5a07e5beb8815aa6b7a965ab87b8d194e5776eec18805c5ab247"
+  ],
+  "Icon/heading 22 ink": [
+    "b2cc07e3aad3dad20a6338ae8b11a7a87ddfb8631752bcf632ebd403f9019cf8"
+  ],
+  "Icon/highlighter 20 accent": [
+    "76d80b3f475d3484a1731d9dfcd448cabe4b8eb457725333b235501bff650c15"
+  ],
+  "Icon/history 18 muted": [
+    "fef92c07bce6d2f0c708d084009c29aed308710193753ad320ad3fa9085e310f"
+  ],
+  "Icon/history 20 ink": [
+    "316baf6559a76d4024399c17d141f2999c0bc09e8f2818e2d61b48aee048e27a"
+  ],
+  "Icon/hourglass 22 muted": [
+    "9f986d0873ad77dd5d6d622162f378663758e64745f3fe5f6f477ffe7a1fd0cf"
+  ],
+  "Icon/id-card 22 muted": [
+    "a537b88dd0191f922804beeb17928d5b2350a23835f98ea789354f376247d24f"
+  ],
+  "Icon/image 18 accent": [
+    "bc578c166bb4627b0acabd44553d70e125e690ee06d606b5a37792f6f9748d8e"
+  ],
+  "Icon/image 64 accent": [
+    "89ffe1e7c614a8969ad15304f10aa0e452ae10bf504173a45e227ac5c8260656"
+  ],
+  "Icon/import 22 muted": [
+    "59879f2000b60aeb16477a47a3d69371662a74eb692b8d11bfbb24bcf85d8cfd"
+  ],
+  "Icon/info 18 muted": [
+    "620becabe859f6ac9291e817bc4ed258252801a1dc27eb36693c1d06315618c8"
+  ],
+  "Icon/italic 22 ink": [
+    "9f6a1af4656fc1d4aca0dd2842280bd0278d892a34215439b1e4acbcdfc27ff4"
+  ],
+  "Icon/key-round 22 muted": [
+    "053f4eb0a4952aacd4d07c4b4491772d7500558305086ca4d364b668abaa0a35"
+  ],
+  "Icon/languages 22 muted": [
+    "fd93b149b44a10c7936274757548ec1a9d1843daad19777983228ec4133b06c1"
+  ],
+  "Icon/layers 22 muted": [
+    "23e6107146af4540e2c6726133fda56f3b5feab87e772f78897a99c8e406368b"
+  ],
+  "Icon/layout-grid 22 muted": [
+    "daa9b59bedbb4432b50425b9b8075c82028899031b5f9ea6d7d30b65686a0b08"
+  ],
+  "Icon/link 22 ink": [
+    "fd1e0f05b65c529e9aa5734fd3bd13ce8b44fa06f4b1e1ea7aeb840b0149cfcd"
+  ],
+  "Icon/link 22 muted": [
+    "a1bf0f90bb33f7ccf0b89f735074853217907b40bf7d727930444fff874944fa"
+  ],
+  "Icon/list 22 ink": [
+    "e741a76b6e0d62d19bc5f932e7c099797254fbec87597552eaef1502c01651a8"
+  ],
+  "Icon/list 22 muted": [
+    "ebe07933e3ad25f199a36ec18e6254239e1f4215bd1a9e7c81418f021a583c68"
+  ],
+  "Icon/list-checks 22 ink": [
+    "6b20b46dd7d80435f676c29063c8a1aa9eb5e0542cd596a51adf74e969e54186"
+  ],
+  "Icon/list-tree 22 muted": [
+    "d85132f57735513a1362310421c75bad293d5f24ae1004c45d59193f6a9325b7"
+  ],
+  "Icon/lock 18 muted": [
+    "1abd5b54cc0d4cac90632e2bf1934081dbc0fee7865553c37ee69de1e47fdb3d"
+  ],
+  "Icon/lock 18 warn": [
+    "7fec0b7e52bb31718d858b306b26601c989122ed1af513ceee5f7319a227d33a"
+  ],
+  "Icon/lock 22 accent": [
+    "9f28819d7658c74250a64036fd46dc9a7e88a3686fda8dca21b2d911e3f4a776"
+  ],
+  "Icon/lock 22 muted": [
+    "ec0a5a110bce62a5eb2a9cbe25420cb9d3f6a94dce998cabf443695f39fc687f"
+  ],
+  "Icon/lock 48 warn": [
+    "e3c3064798292e1918f61e3fbde5ea58175901ab5eeaaee2066243e10a5ddb2b"
+  ],
+  "Icon/mail 22 muted": [
+    "71a9a3f32ef39409266d52fe71ae8cf742d6db5e5dba1e7b09697ab3367d9876"
+  ],
+  "Icon/map-pin 22 muted": [
+    "fed0e3aa227f76ed6f85df54f4c20ebc69cc034b64f6b7154e7f670dd5031c0f"
+  ],
+  "Icon/message-circle 20 accent": [
+    "ce81ee3f33f07b87b8da20d6b7a2b1362d929f72c869c8ad18bb45e02b3a9db7"
+  ],
+  "Icon/message-circle 20 muted": [
+    "751913df1067e492d96f5394927dfa4c4c0ec85ab711e02c14c4ee1edae2647f"
+  ],
+  "Icon/message-circle 22 accent": [
+    "a064c7c0eb463cec9a101f75241fcfa20d423f9e4d8e1b716bfe6a791f846ee6"
+  ],
+  "Icon/message-circle 22 ink": [
+    "3acea26228c1c29d67ea03c5b79cbf971ca470c057350248860ed38d02f6fe6e"
+  ],
+  "Icon/message-circle 22 muted": [
+    "a93cdac24395b15bada0c7147c6cb6ced1f2696454f191c6b6e5bc2561050ba5"
+  ],
+  "Icon/message-circle 24 ink": [
+    "310cd94eadfa67add31eb7af11658ce1195f4029c3ede6040512c70923c10e8c"
+  ],
+  "Icon/message-square 22 muted": [
+    "67de63b4e468dee85a504569b97c31150469ced49dfe6fb68318da9261cc592f"
+  ],
+  "Icon/mic 20 accent": [
+    "51f53e172a56f1e5360f47366ed265305c61289f460a69c458145537ff42d3ba"
+  ],
+  "Icon/mic 22 accent": [
+    "f91501dfa3aa27a43ab3ccca8aed608102c9006f94e38f9b4d5e39f77340531f"
+  ],
+  "Icon/mic 24 ink": [
+    "305667dbb0f2827f858a23a7e94816f7ac7589e37a2e699d35a4ba6c4362d847"
+  ],
+  "Icon/monitor 22 muted": [
+    "dc3e8d96e461dc486b1a0a6cc84a2950c9d766b1178073962c2c0b26faa10850"
+  ],
+  "Icon/monitor-smartphone 22 muted": [
+    "a57d7f758719b5f84780ec8c3e7b6fee28c7e61716d6fd5822d3acebb294901b"
+  ],
+  "Icon/moon 22 muted": [
+    "80f89ae150357cce5204027b77c5d3ecf418e706470cc3346a9fc40d058d6c03"
+  ],
+  "Icon/notebook-pen 22 muted": [
+    "b79673fc7a25ffc7bf392bab8c4d485b5402f2598f6404432c605f7dbf74e624"
+  ],
+  "Icon/notebook-pen 48 accent": [
+    "8442eadf68bdcff596bfbbbc8bcceec0362b45b5c6c0682f2e458a0b183515c7"
+  ],
+  "Icon/notebook-text 20 accent": [
+    "58064942ef18941897d0629891022b2f2d190b412a2981ec14242985b02b2410"
+  ],
+  "Icon/notebook-text 20 muted": [
+    "861d10f2f8ba4e435ab676ac97507620b61cf16b2f6e833928e65bf50da63677"
+  ],
+  "Icon/notebook-text 22 accent": [
+    "8855eb2d77ad854c35c4a077b88802322de3712cb6750d8584d0907cf8b6f486"
+  ],
+  "Icon/notebook-text 22 muted": [
+    "fed2a6f8d10ed35db2ea5a206c464901703d61f797eb36c659bea78355348b7a"
+  ],
+  "Icon/package 22 muted": [
+    "8f6c193b619a791946b7a44e8a71a3ea39e014167667ef266204a2333af0b569"
+  ],
+  "Icon/package-plus 22 muted": [
+    "ca6c1d466ee0356daeb78c096f0805ce763eb290ded0116cacebe13b92d03ac9"
+  ],
+  "Icon/paperclip 20 muted": [
+    "bf0786b5b473083eec27ad6b36613804e2ad66a55a67319e801f3023fd0d0967"
+  ],
+  "Icon/paperclip 22 ink": [
+    "b8255991846c91f9b85cf9e4eea70e54d9a31f9a6dcaf07f2fc87f871d90c0c3"
+  ],
+  "Icon/paperclip 22 muted": [
+    "aef9cb7edaf4904578fa877c907413e0c75a2bc28671f4a52ea6770fafa01a41"
+  ],
+  "Icon/pencil 22 accent": [
+    "f97fbd846c87de41bf48c79b51f7976fa910d41bb805e14245b4dde37e3be487"
+  ],
+  "Icon/pencil 22 ink": [
+    "692b5f597c9d93d4ee78738510d436474042604fad45fb7a1a214fe7d8b1a2e0"
+  ],
+  "Icon/pencil 22 muted": [
+    "0f2dd3957d1be2ea0bd8979c159d00f43e7103388f61a4959e6157b49702d394"
+  ],
+  "Icon/phone 22 ink": [
+    "85fb3b7ed71eb6efadb6015e47a7145d97df6d1306e80886ca08cebf25d3613d"
+  ],
+  "Icon/phone 22 muted": [
+    "b0ed7ad85a89b241fd81c38a961a089971d8b04f92ce3d8399ca2e577a7858ef"
+  ],
+  "Icon/phone-off 24 danger": [
+    "2a6ef19a3603be44cd69d195e14cf8c347c7e29df9856fbcbf169c0e5935dba1"
+  ],
+  "Icon/phone-off 24 onAccent": [
+    "9e4c28b66273c739931453e8c839fa523631fa28544560a704a4d488afd1d502"
+  ],
+  "Icon/phone-off 56 danger": [
+    "478a29152bbb8edacf7a51770737f203854cef8e3a486b910d4c91b59ba2ed0a"
+  ],
+  "Icon/pin 18 accent": [
+    "f9cd033c4352d60f93ac8b7859990aa9917320dfebd53cef7f584533f0b54a60"
+  ],
+  "Icon/pin 20 muted": [
+    "eb0dc62d067003a0975c7c7c76eb56d95e603a21d24e1c030c7022ea9fb6e71f"
+  ],
+  "Icon/pin 22 muted": [
+    "fe80681d2c9f8004a8d9835a4408dc736a1d10ab999327fa15fc7e4af315c756"
+  ],
+  "Icon/play 18 accent": [
+    "e54909e77bd27f8ea26ae7484dd57a7d473b237cd40239849c8aeadee5697e83"
+  ],
+  "Icon/plus 18 muted": [
+    "0b2966f7bb16d4c7947a730ec1f043e4c9e56f8236ebe899fca0a06372f64cc9"
+  ],
+  "Icon/plus 22 ink": [
+    "cc3e767a546b6d4df26e7154b3e7f26fa5667cc0d5e0e5613e840ce6ace676a7"
+  ],
+  "Icon/radio 22 muted": [
+    "9024c73a277f383bd9c6a760740f39da35a1c5d8742bb2b506c0ee6bc3060fd0"
+  ],
+  "Icon/refresh-cw 18 warn": [
+    "62e6c3a3be7d2a069f000d8c31c69f4e98a20d45c0359e5a91bc8171c1c78297"
+  ],
+  "Icon/refresh-cw 22 muted": [
+    "93d533bb93472022e5d0574b8ee4a530d44a1847538fd69119025111187edc04"
+  ],
+  "Icon/repeat 22 muted": [
+    "f0216cb6713d3c2d77da8557b46c8422363c0453ec82ef2e0886c40089249505"
+  ],
+  "Icon/route 18 warn": [
+    "53bcde9b44c88c332f97d88fefda0eede6688d618604fa9b6d52d2e866b325cb"
+  ],
+  "Icon/route 22 muted": [
+    "f43e97544c55e97edcc4baf48071535bebf0ad5a626dcb05dee5636dd678c459"
+  ],
+  "Icon/scan-qr-code 20 accent": [
+    "4e153953917f0bc69f1fe9e3b64ceb7a37ca9e9b20629ed2fb37995d8fab0bc9"
+  ],
+  "Icon/search 22 ink": [
+    "0bb9a5b01e44b54cedaf55955a7d0fa661b9763ec0af6aab813f78707369ad9a"
+  ],
+  "Icon/search 22 muted": [
+    "0f61a2819e658642b50c2c3c7d7f9283ecdddfec9fa9e0ce054c06b6d58342c1"
+  ],
+  "Icon/send 22 muted": [
+    "083dcd9adea73b6d7d37f9b9c670a9b37f128e9f29a7f465bc7250861ebfbcaf"
+  ],
+  "Icon/settings 20 muted": [
+    "892dd06da30bb45a0e9b97e76084a0f6127347eff26bf371f227640a9bb15053"
+  ],
+  "Icon/settings 22 muted": [
+    "93d16d0bbfdaf1d82bf3e5c591ce11bf0a782956751f51590fa0a6d9d379e603"
+  ],
+  "Icon/share-2 20 ink": [
+    "90e90f0fb9a30152824ea1e18e9124b6848e20cae9e4b23cbb59da161947c822"
+  ],
+  "Icon/share-2 22 ink": [
+    "086a6f4f2ce760f4d7318c950990fb4a3cdf75114142437a651259207eb1c13d"
+  ],
+  "Icon/shield 18 muted": [
+    "89a63b5318bf1d46e813963ae9a9eb475edda5bc46d55b816bc1f0aefa695c55"
+  ],
+  "Icon/shield-check 18 muted": [
+    "e77e7b5d136ec7455d19fe19f50bb0c4fd8dd07a5f2f90544d597f34fd07f86e"
+  ],
+  "Icon/sliders-horizontal 20 accent": [
+    "8105babbeabd956ea9b730380c39833185f50e0bff0eede9a14b5021e55112d7"
+  ],
+  "Icon/smartphone 20 muted": [
+    "169ded3066e457f6b0bf6303571b6a59821397d6fb2eeeb03e5f30432ef358c9"
+  ],
+  "Icon/smartphone 22 muted": [
+    "68310c60c456b327375eacabee5f435aefbd5c427e6d95019d8d92310d5e41a5"
+  ],
+  "Icon/square 20 muted": [
+    "fe93b415ccdd6e29cf64dd32ce5c3b36e290bccf9aec83e11bdb616582cf8d3a"
+  ],
+  "Icon/square-check-big 18 accent": [
+    "1a6d7cd4fd4099207808c5e10792a67cb7fcb6a65a91f43a9f71c9bfef4cabef"
+  ],
+  "Icon/square-check-big 20 accent": [
+    "d067448bd7c8a69f4aa2c806a13c69c37f9b97082fe86298497aa4cdf5cca96e"
+  ],
+  "Icon/square-check-big 20 muted": [
+    "6608e2e688305af158ee64dc08a851ba24fa809b11c5d20f3e577edf2a40bccb"
+  ],
+  "Icon/square-check-big 22 muted": [
+    "fc4c60ce59f7e6bc796f5b7851e144d8e5336fd8ff4366d6a27f6c4071dbc243"
+  ],
+  "Icon/square-pen 22 ink": [
+    "e016d95dccf18f007d30a1035aa10ab08ca78daf6f9c95b803f59244565b79f0"
+  ],
+  "Icon/stethoscope 22 muted": [
+    "f6c290b09d21de15723e0d6396eda27bcc42303f86107a91e4c3fab869b51923"
+  ],
+  "Icon/sun 22 muted": [
+    "8912d5dc7ed196c25357137741db6496559416c00cce3219b674bcec2a4750fe"
+  ],
+  "Icon/sun-moon 22 muted": [
+    "96685ff9a3fc9716ed7a7eddcc434838e27927c76ac1ad5d3d47387f9cdceb8b"
+  ],
+  "Icon/trash-2 20 accent": [
+    "7b53055837075ef8d7fdf0852e92389129e6fe2ea07c48cd49f1be551f7dba65"
+  ],
+  "Icon/triangle-alert 18 warn": [
+    "3bb38a9a5bed4d3ea2f3581b11c7b1218411a511ab303f35b42b3999f97b3bb6"
+  ],
+  "Icon/triangle-alert 22 accent": [
+    "32345645d7004da2e97d0f1e480109efb58a3cd0598da38094644a5dd2c5c097"
+  ],
+  "Icon/user 22 accent": [
+    "92a6456dc2afdf565173455b082c46881c2e52bfe82709b6e39038ad9c0a5fe3"
+  ],
+  "Icon/user 22 muted": [
+    "fb4bb43939415773cff85465b62b2476b4f6fe3328b326131c8e735c724878e0"
+  ],
+  "Icon/user-plus 22 accent": [
+    "8a6323d30971c0c9e48fefff19e2c5141bcd6eb9a6cf2cdedec5e27f956cf7f9"
+  ],
+  "Icon/user-round 22 muted": [
+    "fc87166832f940ed4d8876c17f8dd227b2cdb0c3f9848649532c620b499bcc07"
+  ],
+  "Icon/user-x 22 destructive": [
+    "819b34ac2e47a49bee6333c13531d642ab67a1dedc38a4effc52fe2c7b6b365f"
+  ],
+  "Icon/user-x 22 muted": [
+    "90a16225770ec207413f3332ebbeae15cf1356ed74870c9cd5c559736b5da902"
+  ],
+  "Icon/users 22 ink": [
+    "bac0f3563e4d0fd247a151a14556715284a302279c48fab2680e8b568216f53e"
+  ],
+  "Icon/users 22 muted": [
+    "16d3ede3f2c7bb558af7917d0fde9b6ca3048210fe87100726708e4be5949e0f"
+  ],
+  "Icon/video 22 ink": [
+    "2fe4c65cd09b354fcf7e9ecb77d22ed34f53c9d616627995b0cad2d5616180ac"
+  ],
+  "Icon/video 24 ink": [
+    "52433697fbc0910d2947a668e6856fddd6b991ec20ae0215be9f501b9ddf2131"
+  ],
+  "Icon/video 24 onAccent": [
+    "edce1342c0c421826e8592821ba9752caa44a3c9e887d9ab407697bef9925d50"
+  ],
+  "Icon/volume-2 24 ink": [
+    "81dc76d3598f9240ea601a148d8c4a91b87c4b387c097d3680574c79610d6014"
+  ],
+  "Icon/wifi 14 muted": [
+    "9cf53415b3ea57dac3207f81d21fb440203b1abcc7f4faae58913191200e7bea"
+  ],
+  "Icon/wifi 16 muted": [
+    "3cf452f8773af2599ca44e1c51fc56c0a079a97ffc2fc6bac0d12618565663bc"
+  ],
+  "Icon/wifi-off 14 muted": [
+    "88ea5a7b3c1576fa48473559401fed5450e1ede452db61e48c2128f7ac459670"
+  ],
+  "Icon/wifi-off 18 muted": [
+    "b959d2257a8b9a7d80f2693f96d28ca1e8964b8ecd1c8a6741b8f1361d114e75"
+  ],
+  "Icon/wifi-off 18 warn": [
+    "14a569d3f91eb883a65f6769f110ff94e0a777151bb4a7b341286101742c4cc2"
+  ],
+  "Icon/x 18 muted": [
+    "e0980d7f6638784c7edb5f93259e230ba7349bc76cb958e6e0cfd8ff682a2882"
+  ],
+  "Icon/x 20 muted": [
+    "4ae7ba9545aa7dcb31f6e89f8dfb11e0dc5126e1eb57bf02f1a1286ed4e3442c"
+  ],
+  "~Frame": [
+    "5be947b293d5ff6499e034639814c9e7a402c386aebdd32aafeab86fbff97e7d"
+  ]
+}

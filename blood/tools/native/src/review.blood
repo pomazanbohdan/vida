@@ -1,0 +1,262 @@
+namespace vida.tools.native
+
+pub fn registry_command(name: str) -> bool {
+    match name {
+        "inspect" | "impact" | "cleanup" | "drift" | "sync" => true
+        _ => false
+    }
+}
+
+fn registry_help(name: str) -> str {
+    match name {
+        "impact" => "Reverse dependencies in the native graph, including indirect links."
+        "cleanup" => "Design-only screens by feature. all / 02 / issues checks every section, one page or errors only. overlaps lists all intersecting hit pairs by page, including nested controls. Read only."
+        "drift" => "Recompute native routes from local IR. Fail on missing screens, bindings or stale cache."
+        "sync" => "Validate the entire native graph and atomically refresh routes.json from local IR. vd sync --refresh also regenerates IR after UI checks."
+        _ => "Feature, spec, design title and native links. Use vd routes FROM TO for a shortest path."
+    }
+}
+
+fn chosen(group: Feature, query: str) -> bool {
+    query.is_empty() || query == group.name || group.screens.contains(query)
+}
+
+fn affected(graph: Vec<Route>, targets: Vec<str>) -> Vec<str> {
+    let result = targets.clone()
+    let i = 0u64
+    while i < result.len() {
+        let target = result[i].clone()
+        for row in graph {
+            if row.links.contains(target) && !result.contains(row.id) { result.push(row.id.clone()) }
+        }
+        i += 1
+    }
+    move result
+}
+
+fn candidates(root: std.json.DocNode, prefix: str, active: Vec<str>) -> Vec<str> {
+    let result = Vec.new<str>()
+    let fields = root.fields()
+    while fields.next(root) is .Some(f) {
+        let id = f.key_str()
+        if prefix == "ONB-" && !vida.ir.text(f.value,"page").starts_with("01 ") { continue }
+        if id.starts_with(prefix) && !active.contains(id) { result.push(id.clone()) }
+    }
+    move result
+}
+
+fn trace_index(trace: str) -> Map<str,str> {
+    let index = Map.new<str,str>()
+    for line in std.text.split(trace,"\n") {
+        let parts = std.text.split(line,"\t")
+        if parts.len() >= 6 { index.insert(parts[0].clone(),line.clone()) }
+    }
+    move index
+}
+
+fn evidence(group: Feature, trace: Map<str,str>, id: str, spec: str) -> str {
+    let owner = group.spec.clone()
+    let line = trace.get(id) ?? return ""
+    let fields = std.text.split(line,"\t")
+    if fields.len() < 6 { return "" }
+    if fields[1] == "layout" { return layout_evidence(id,fields[5]) }
+    let grouped = fields[1] == "group"
+    let refs = if grouped { fields[3].clone() } else { fields[2].clone() }
+    for link in std.text.split(refs,",") {
+        if link.starts_with("$owner/") && bound_rule(link,id,spec,grouped) { return refs.clone() }
+    }
+    ""
+}
+
+fn layout_evidence(id: str, design: str) -> str {
+    if (id == "NAV-01" || id == "NAV-03") && design.starts_with("first-run") { return "layout/first-run" }
+    ""
+}
+
+fn check_group(trace: Map<str,str>, group: Feature, root: std.json.DocNode, graph: Vec<Route>, query: str, verbose: bool) -> bool needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let file = "spec/features/${group.spec}.yaml"
+    let spec = std.sys.Fs.read_text("../$file")?
+    let ok = true
+    for id in group.screens {
+        let .Some(screen) = root.get(id) else { std.sys.Stdio.write_out("missing design $id\n")?; ok = false; continue }
+        let proof = evidence(group,trace,id,spec)
+        if proof.is_empty() { std.sys.Stdio.write_out("missing $id in trace or $file\n")?; ok = false }
+        if !verbose || (query != group.name && !query.is_empty() && query != id) { continue }
+        let title = vida.ir.text(screen,"name")
+        for row in graph {
+            if row.id == id { std.sys.Stdio.write_out("${group.name} $title → ${std.text.join(row.links,",")} $proof\n")? }
+        }
+    }
+    ok
+}
+
+fn report_groups(name: str, query: str, root: std.json.DocNode, graph: Vec<Route>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    if !placement_ok(root)? { return 1 }
+    let trace = trace_index(std.sys.Fs.read_text("../spec/trace.tsv")?)
+    let found = false
+    let ok = true
+    for group in registry() {
+        if !chosen(group,query) { continue }
+        found = true
+        if name == "cleanup" {
+            let ids = candidates(root,group.prefix,release_pages())
+            std.sys.Stdio.write_out("${group.name} design-only ${ids.len()} ${std.text.join(ids,",")}\n")?
+        } else if name == "impact" {
+            let targets = group.screens.clone()
+            if group.screens.contains(query) { targets = [query.clone()] }
+            std.sys.Stdio.write_out("${group.name} affected ${std.text.join(affected(graph,targets),",")}\n")?
+        } else if !check_group(trace,group,root,graph,query,name == "inspect")? { ok = false }
+    }
+    if !found { std.sys.Stdio.write_out("Unknown feature or release ID $query\n")?; return 2 }
+    if !ok { return 1 }
+    0
+}
+
+fn fresh_routes(mut graph: Vec<Route>) -> bool needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error } {
+    let data = std.sys.Fs.read_text("../build/ui/vida-v1.json")?
+    let doc = std.json.Doc.parse(data)?
+    let code = render_pages(doc.root(),vida.tools.exporter.translations()?,mut graph)?
+    !code.is_empty()
+}
+
+pub fn review(name: str, args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error } {
+    if args.contains("--help") || args.contains("-h") {
+        std.sys.Stdio.write_out("vd $name [feature|ID] · ${registry_help(name)}\nonboarding profile recovery devices formats home\n")?
+        return 0
+    }
+    if args.len() > 1 { return 2 }
+    let query = args.get(0) ?? ""
+    let design = std.json.Doc.parse(std.sys.Fs.read_text("../design/prototypes/screens.json")?)?
+    if name == "cleanup" && query == "overlaps" { return overlap_report(design.root())? }
+    if name == "cleanup" && (query == "all" || query == "issues" || query.len() == 2) {
+        return section_report(design.root(),query,trace_index(std.sys.Fs.read_text("../spec/trace.tsv")?))?
+    }
+    let cache = std.sys.Fs.read_text("../build/ui/routes.json") ?? ""
+    let graph = Vec.new<Route>()
+    let validate = name == "drift" || name == "sync"
+    if validate {
+        if !fresh_routes(mut graph)? { std.sys.Stdio.write_out("Invalid IR or registry\n")?; return 1 }
+    } else if name != "cleanup" {
+        if cache.is_empty() { std.sys.Stdio.write_out("Run vd sync\n")?; return 1 }
+        graph = std.json.decode<Vec<Route>>(cache)?
+    }
+    if validate {
+        if !edges_ok(design.root(),graph)? { return 1 }
+    }
+    let status = report_groups(name,query,design.root(),graph)?
+    if status != 0 { return status }
+    if !valid_scope(name,query,design.root(),graph)? { return 1 }
+    finish_review(name,graph,cache)?
+}
+
+fn finish_review(name: str, graph: Vec<Route>, cache: str) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    if name != "drift" && name != "sync" { return 0 }
+    if std.json.encode(graph) != cache {
+        if name == "drift" { std.sys.Stdio.write_out("Stale routes.json → vd sync\n")?; return 1 }
+        cache_routes(graph)?
+    }
+    std.sys.Stdio.write_out("OK ${graph.len()} native screens\n")?
+    0
+}
+
+test "impact includes cycles once and skips unrelated screens" {
+    let graph: Vec<Route> = [Route { id: "A", links: ["B"] },Route { id: "B", links: ["A"] },Route { id: "C", links: [] }]
+    assert affected(graph,["B"]) == ["B","A"]
+}
+
+fn design_edges(screen: std.json.DocNode, id: str, active: Vec<str>) -> Vec<str> {
+    let links = screen.get("links") ?? return []
+    let result = Vec.new<str>()
+    for i in 0..links.len() {
+        let item = links.at(i) ?? continue
+        let dest = vida.ir.text(item,"to")
+        // The device card uses the scanner directly. File reselection runs in the Android picker.
+        if id == "RCV-16" && dest == "RCV-15" { continue }
+        if active.contains(dest) && !result.contains(dest) { result.push(dest.clone()) }
+    }
+    move result
+}
+
+fn edges_ok(root: std.json.DocNode, graph: Vec<Route>) -> bool needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let active = release_pages()
+    for row in graph {
+        let screen = root.get(row.id) ?? return false
+        let expected = design_edges(screen,row.id,active)
+        let actual = row.links.clone()
+        actual.sort()
+        expected.sort()
+        if expected != actual {
+            std.sys.Stdio.write_out("drift ${row.id} design=${std.text.join(expected,",")} native=${std.text.join(actual,",")}\n")?
+            return false
+        }
+    }
+    true
+}
+
+test "design projection excludes nonrelease links and keeps workspace switcher" {
+    let doc = std.json.Doc.parse(r#"{"links":[{"to":"NAV-03"},{"to":"CHL-28"},{"to":"back"}]}"#)?
+    assert design_edges(doc.root(),"NAV-01",release_pages()) == ["NAV-03"]
+}
+
+fn valid_scope(name: str, query: str, root: std.json.DocNode, graph: Vec<Route>) -> bool needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    if (name != "sync" && name != "drift") || query.is_empty() { return true }
+    report_groups(name,"",root,graph)? == 0
+}
+
+fn bound_rule(link: str, id: str, spec: str, grouped: bool) -> bool {
+    if !grouped && !link.ends_with("@approved") { return false }
+    let parts = std.text.split(link,"/")
+    if parts.len() != 2 { return false }
+    let key = std.text.split(parts[1],"@")[0].clone()
+    let tag = if grouped { "$key: [" } else { "- {id: $key," }
+    for line in std.text.split(spec,"\n") {
+        if !std.text.trim(line).starts_with(tag) { continue }
+        let lists = std.text.split(line,"[")
+        if lists.len() < 2 { return false }
+        let values = std.text.split(lists[lists.len()-1],"]")
+        for token in std.text.split(values[0],",") {
+            if std.text.trim(token) == id { return true }
+        }
+    }
+    false
+}
+
+test "unrelated mentions cannot satisfy a trace link" {
+    let spec = "  onboarding: [ONB-01, ONB-02]\n  - {id: R1, text: ONB-01, screens: [ONB-02]}"
+    assert bound_rule("identity/onboarding","ONB-01",spec,true)
+    assert !bound_rule("identity/R1@approved","ONB-01",spec,false)
+    assert bound_rule("identity/R1@approved","ONB-02",spec,false)
+    assert !bound_rule("identity/R1@draft","ONB-02",spec,false)
+}
+
+fn placement_ok(root: std.json.DocNode) -> bool needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let data = std.sys.Fs.read_text("../design/changes/onboarding.json")?
+    let doc = std.json.Doc.parse(data) ?? return false
+    let plan = doc.root()
+    if plan.len() != 10 { return false }
+    for i in 0..plan.len() {
+        let step = plan.at(i) ?? return false
+        let id = vida.ir.text(step,"id")
+        let node = root.get(id) ?? return false
+        if !matches_step(node,step) {
+            std.sys.Stdio.write_out("Placement drift $id\n")?
+            return false
+        }
+    }
+    let first = root.get("ONB-01") ?? return false
+    vida.ir.text(first,"page").starts_with("01 ")
+}
+
+fn matches_step(node: std.json.DocNode, step: std.json.DocNode) -> bool {
+    let page = vida.ir.text(step,"page")
+    let id = vida.ir.text(step,"id")
+    let title = vida.ir.text(step,"title")
+    let into = vida.ir.text(step,"into")
+    let prefix = match vida.ir.text(step,"op") {
+        "move" => ""
+        "merge" => "Стан $into · "
+        "retire" => "Довідка ОС · "
+        _ => return false
+    }
+    vida.ir.text(node,"page").starts_with("$page ") && vida.ir.text(node,"name") == "$id $prefix$title"
+}

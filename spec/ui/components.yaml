@@ -5,11 +5,12 @@ native:
   windows:
     pages: [ONB-01]
     file: apps/desktop/windows/main.blood
-    symbols: {box: "o.div(", text: "o.p(", icon: "vida.ui.leading(", list-tile: "fn tile(", button: "o.button(", action-bar: "vida.ui.NEXT"}
+    symbols: {box: "o.div(", text: "o.span(", icon: "vida.ui.leading(", list-tile: "fn tile(", button: "o.button(", action-bar: "vida.ui.LANGUAGE"}
   android:
-    pages: [ONB-01]
+    pages: [ONB-01, ONB-02, RCV-15, DEV-02, SET-03]
+    parts: [apps/mobile/android/onboarding.blood]
     file: apps/mobile/android/view.blood
-    symbols: {box: "v.col(", text: "v.text_box(", icon: "vida.ui.leading(", list-tile: "fn tile(", button: "fn button(", action-bar: "vida.ui.NEXT"}
+    symbols: {box: "v.col(", text: "v.text_box(", icon: "v.canvas(", list-tile: "fn tile(", button: "fn button(", action-bar: "vida.ui.LANGUAGE", input: "v.field(", header: "fn header_action(", radio: ".Locale(i)", alert: "p.warning_soft"}
 fig:
   Header: {kit: header}
   "Sheet title": {kit: sheet-title, ref: shadcn_ui ShadSheet}

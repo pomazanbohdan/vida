@@ -1,6 +1,6 @@
 namespace vida.tools.exporter
 
-pub const MODE_HELP: str = "--data demo|empty  Наповнення всіх сторінок (типово demo).\n--empty ID / --demo ID  Виняток для екрана, опцію можна повторити.\n--backend off|on  Типово off. on додає контракт бекенду. Сам адаптер ще не реалізований.\n"
+pub const MODE_HELP: str = "--data demo|empty  Наповнення всіх сторінок (типово empty).\n--empty ID / --demo ID  Виняток для екрана, опцію можна повторити.\n--backend off|on  Типово off. on додає контракт бекенду. Сам адаптер ще не реалізований.\n"
 
 fn modes(args: Vec<str>, active: Vec<str>, mut empty: Set<str>) -> str {
     let overrides = Map.new<str,bool>()
@@ -10,12 +10,12 @@ fn modes(args: Vec<str>, active: Vec<str>, mut empty: Set<str>) -> str {
     while i < args.len() {
         let flag = args[i]
         i += 1
-        if flag == "-q" || flag == "--quiet" { continue }
+        if quiet_flag(flag) { continue }
         if i >= args.len() { return "Потрібне значення $flag" }
         let value = args[i]
         i += 1
-        if flag == "--data" && data.is_empty() && (value == "demo" || value == "empty") { data = value.clone() }
-        else if flag == "--backend" && backend.is_empty() && (value == "off" || value == "on") { backend = value.clone() }
+        if flag == "--data" && valid_mode(value,data,["demo","empty"]) { data = value.clone() }
+        else if flag == "--backend" && valid_mode(value,backend,["off","on"]) { backend = value.clone() }
         else if flag == "--empty" || flag == "--demo" {
             if !active.contains(value) { return "Немає екрана $value" }
             if overrides.contains(value) { return "Повторний режим для $value" }
@@ -24,9 +24,20 @@ fn modes(args: Vec<str>, active: Vec<str>, mut empty: Set<str>) -> str {
     }
 
     for id in active {
-        if overrides.get(id) ?? (data == "empty") { let _ = empty.insert(id.clone()) }
+        if overrides.get(id) ?? (data != "demo") { let _ = empty.insert(id.clone()) }
     }
     ""
+}
+
+test "demo content requires explicit opt-in" {
+    let ids: Vec<str> = ["ONB-02","RCV-16"]
+    let empty = Set.new<str>()
+    assert modes([],ids,mut empty).is_empty() && empty.len() == 2
+    let single = Set.new<str>()
+    assert modes(["--demo","ONB-02"],ids,mut single).is_empty()
+    assert single.contains("RCV-16") && !single.contains("ONB-02")
+    let demo = Set.new<str>()
+    assert modes(["--data","demo"],ids,mut demo).is_empty() && demo.len() == 0
 }
 
 test "screen data choices override the default independent of order" {
@@ -39,3 +50,9 @@ test "screen data choices override the default independent of order" {
     assert modes(["--backend","on"],active,mut empty).is_empty()
     assert !modes(["--backend","other"],active,mut empty).is_empty()
 }
+
+fn valid_mode(value: str, previous: str, allowed: Vec<str>) -> bool {
+    previous.is_empty() && allowed.contains(value)
+}
+
+fn quiet_flag(flag: str) -> bool { flag == "-q" || flag == "--quiet" }

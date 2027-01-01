@@ -1,0 +1,101 @@
+namespace vida.vd
+
+fn outputs(target: str) -> Vec<str> {
+    let paths = Vec.new<str>()
+    if target == "web" || target == "all" { paths.push("web/vida-runtime.wasm") }
+    if target == "windows" || target == "all" { paths.push("windows/VIDA.exe") }
+    if target == "android" || target == "all" { paths.push("android/VIDA-debug.apk") }
+    move paths
+}
+
+fn diagnostic(out: str, err: str) -> str {
+    let lines = std.text.split(std.text.trim_end(if err.is_empty() { out } else { err }),"\n")
+    let start = if lines.len() > 10 { lines.len() - 10 } else { 0u64 }
+    "${std.text.join(lines.slice(start,lines.len()),"\n")}\n"
+}
+
+fn app(args: Vec<str>) -> u8 needs { std.sys.Clock, std.sys.Fs, std.sys.Stdio, std.sys.Env, std.sys.Process } fails { std.sys.IoError, std.sys.Nonzero, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
+    if args.contains("--help") || args.contains("-h") {
+        std.sys.Stdio.write_out("vd app [web|android|windows|all] [--check] [--verify] [--verbose] [-q]\nТипово all. Застарілий експорт → design check + generate. Одна конвертація для всіх цілей.\n--check  Перевірити макет навіть для свіжого експорту.\n--verify  Додатково виконати vd verify без зміни еталонів.\n--verbose  Показати журнали. -q, --quiet  Лише помилки.\nРезультат у build/apps/ · Android debug ARM64, Windows EXE, Web WASM.\n")?
+        std.sys.Stdio.write_out(vida.tools.native.DELIVERY_HELP)?
+        std.sys.Stdio.write_out(vida.tools.exporter.MODE_HELP)?
+        return 0
+    }
+    let first = args.get(0) ?? "all"
+    let target = if first.starts_with("-") { "all" } else { first.clone() }
+    let paths = outputs(target)
+    let verbose = args.contains("--verbose")
+    let quiet = args.contains("-q") || args.contains("--quiet")
+    if paths.is_empty() || (quiet && verbose) {
+        std.sys.Stdio.write_err_bytes(std.bytes.of_str("vd app --help\n"))?
+        return 2
+    }
+    let options = Vec.new<str>()
+    let start = if first.starts_with("-") || args.is_empty() { 0u64 } else { 1u64 }
+    let switches: Vec<str> = ["--check","--verify","--verbose","--quiet","-q","--no-delivery"]
+    for flag in args.slice(start,args.len()) {
+        if !switches.contains(flag) { options.push(flag.clone()) }
+    }
+    if !verbose {
+        let status = run_child(target,args,options)?
+        if status != 0 { return status }
+    } else {
+        let status = compile_app(target,args,options)?
+        if status != 0 { return status }
+    }
+    finish_app(target,args,paths,quiet)?
+}
+
+test "app selects only requested artifacts" {
+    assert outputs("android") == ["android/VIDA-debug.apk"]
+    assert outputs("all").len() == 3
+    assert outputs("unknown").is_empty()
+}
+
+test "app reports errors without successful build logs" {
+    assert diagnostic("ok\n","failure\n") == "failure\n"
+    assert !diagnostic("old\n1\n2\n3\n4\n5\n6\n7\n8\n9\nfailed\n","").contains("old")
+}
+
+fn run_child(target: str, args: Vec<str>, options: Vec<str>) -> u8 needs { std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
+    let cmd = std.sys.command(std.sys.Process.self_path()?)
+    cmd.args = ["app",target.clone(),"--verbose","--no-delivery"]
+    for option in options { std.sys.arg(mut cmd,option) }
+    if args.contains("--check") { std.sys.arg(mut cmd,"--check") }
+    if args.contains("--verify") { std.sys.arg(mut cmd,"--verify") }
+    let res = std.sys.Process.run_status(cmd)?
+    if res.status != (std.sys.Exit.Code { code: 0 }) {
+        let detail = diagnostic(res.stdout,res.stderr)
+        std.sys.Stdio.write_err_bytes(std.bytes.of_str(detail))?
+        return if res.status is .Code { code } { code } else { 1u8 }
+    }
+    0
+}
+
+fn compile_app(target: str, args: Vec<str>, options: Vec<str>) -> u8 needs { std.sys.Clock, std.sys.Fs, std.sys.Stdio, std.sys.Env, std.sys.Process } fails { std.sys.IoError, std.sys.Nonzero, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
+    if !options.is_empty() && vida.tools.exporter.validate_modes(options)? != 0 { return 2 }
+    if args.contains("--check") || !(vida.audit.verify.current_export() ?? false) {
+        if vida.tools.design.run_cli(["check"])? != 0 { return 1 }
+    }
+    if vida.tools.generate.run_cli([])? != 0 { return 1 }
+    let data = ""
+    if vida.tools.exporter.convert(false,options,mut data)? != 0 { return 1 }
+    if target == "web" || target == "all" {
+        if vida.tools.web.build_ir(data,false)? != 0 { return 1 }
+    }
+    if target != "web" && vida.tools.native.build_ir(data,target,options.contains("on"))? != 0 { return 1 }
+    if args.contains("--verify") && vida.audit.verify.run_cli(["verify"])? != 0 { return 1 }
+    0
+}
+
+fn finish_app(target: str, args: Vec<str>, paths: Vec<str>, quiet: bool) -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let delivery = vida.tools.native.deliver(target,if args.contains("--no-delivery") { .Skip } else { .Auto })?
+    if delivery != 0 { return delivery }
+    if !quiet {
+        for path in paths {
+            let size = std.sys.Fs.read("../build/apps/$path")?.len()
+            std.sys.Stdio.write_out("build/apps/$path · $size B\n")?
+        }
+    }
+    0
+}

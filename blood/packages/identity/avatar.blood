@@ -1,0 +1,18 @@
+namespace vida.identity
+
+// Source-pixel coordinates. The same bounds apply to the preview and exported avatar.
+pub fn avatar_axis(extent: f64, side: f64, center: f64) -> f64 {
+    if side >= extent { return extent / 2.0 }
+    let radius = side / 2.0
+    if center < radius { return radius }
+    if center > extent - radius { return extent - radius }
+    center
+}
+
+test "avatar clamps both edges after pan, zoom and quarter turn" {
+    assert avatar_axis(800.0,600.0,-50.0) == 300.0
+    assert avatar_axis(800.0,600.0,960.0) == 500.0
+    assert avatar_axis(600.0,600.0,120.0) == 300.0
+    assert avatar_axis(600.0,100.0,120.0) == 120.0
+    assert avatar_axis(1.0,1.0,0.0) == 0.5
+}

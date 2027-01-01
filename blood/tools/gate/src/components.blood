@@ -1,0 +1,150 @@
+namespace vida.tools.gate
+
+fn native_sources() -> Vec<str> {
+    let files = Vec.new<str>()
+    for file in ["apps/mobile/android/onboarding.blood","apps/mobile/android/view.blood","apps/mobile/android/surface.blood","apps/desktop/windows/main.blood","apps/desktop/windows/main_tests.blood","packages/ui/welcome.blood"] {
+        files.push("blood/$file")
+    }
+    move files
+}
+
+// Reviewed native map inputs. A change requires both platform maps before renewing these IDs.
+fn native_proof(tree: Tree) needs { std.sys.Process } fails { std.sys.IoError, Rejected } {
+    let args: Vec<str> = ["hash-object","--"]
+    for path in native_sources() { args.push(path.clone()) }
+    let actual = std.text.split(std.text.trim(git(tree,args)?),"\n")
+    let expected: Vec<str> = [
+        "17453a27bb0ea1bc699dfdc2033803543296ce6e",
+        "3288ed7715b957b99441b63cc69730e9ad2751b5",
+        "ee0f4e74e80f004648ec2e438911e87a601b45f1",
+        "567d409dbb3304a5766233e584b976e1866974cb",
+        "8e817b939f11cb66ca6d36d4f070843b49a0f477",
+        "fde482dd17602a2aa922a336b1063898d71d7691"
+    ]
+    if actual != expected { fail Rejected { message: "C8 native sources changed. Verify Android and Windows app/kit maps before renewing native_proof." } }
+}
+
+fn adapter(path: str) -> bool {
+    for suffix in [".java",".kt",".kts",".c",".h",".cpp",".hpp",".js",".mjs",".ts",".tsx",".jsx",".rs",".swift",".go",".py"] {
+        if path.ends_with(suffix) { return true }
+    }
+    false
+}
+
+fn component_files(tree: Tree, mapped: Set<str>) -> Vec<str> needs { std.sys.Process, std.sys.Fs } fails { std.sys.IoError, Rejected, std.Malformed, std.json.Bad } {
+    let files = Vec.new<str>()
+    let tests = compiled_tests(tree)?
+    let native = native_sources()
+    let staged = false
+    let list = git(tree,["ls-files","-z","--cached","--others","--exclude-standard"])?
+    for path in std.text.split(list,"\0") {
+        if path.is_empty() || path.starts_with(".agents/") || path.starts_with(".claude/") { continue }
+        if adapter(std.text.lower(path)) { files.push(path.clone()); continue }
+        if native.contains(path) { staged = true; continue }
+        if !path.ends_with(".blood") || mapped.contains(path) || tests.contains(path) { continue }
+        let source = strip_literals(std.sys.Fs.read_text(join(tree.root,path))?)?
+        if source.contains("fn ") || source.contains("layer ") {
+            fail Rejected { message: "C8 outside compiler map: $path" }
+        }
+    }
+    if staged { native_proof(tree)? }
+    move files
+}
+
+fn adapter_rows(csv: str, files: Vec<str>, mut violations: Vec<str>) -> u64 fails { Rejected } {
+    let seen = Set.new<str>()
+    let count = 0u64
+    for line in std.text.split(csv,"\n") {
+        if std.text.trim(line).is_empty() { continue }
+        let cols = std.text.split(line,"\",\"")
+        if cols.len() < 4 { fail Rejected { message: "C8 malformed Lizard CSV" } }
+        let fields = std.text.split(cols[0],",")
+        let cc = std.num.parse_u64(fields.get(1) ?? "") ?? 0
+        let path = std.text.replace(cols[1],"\\","/")
+        if cc == 0 || !files.contains(path) { fail Rejected { message: "C8 invalid metric $path" } }
+        let _ = seen.insert(path.clone())
+        if cc > 15 { violations.push("$path#${cols[2]} $cc") }
+        count += 1
+    }
+    for file in files {
+        if !seen.contains(file) && !file.ends_with(".gradle.kts") { fail Rejected { message: "C8 no functions: $file" } }
+    }
+    count
+}
+
+fn check_declarations(file: str, source: str, csv: str) fails { Rejected, regex.Refused } {
+    let js = matcher(r#"^\s*(export\s+)?(async\s+)?(function\s+|fun\s+)[a-zA-Z_$][a-zA-Z0-9_$]*\s*\("#)?
+    let method = matcher(r#"^\s*((public|private|protected|final|static|synchronized|native|inline)\s+)*[a-zA-Z_][a-zA-Z0-9_<>.\[\]*]*\s+[a-zA-Z_][a-zA-Z0-9_]*\s*\([^;]*\)\s*(throws [^{]+)?\s*\{"#)?
+    let lines = covered_lines(file,csv,std.text.split(source,"\n").len())?
+    check_lines(file,source,lines,js,method)?
+}
+
+fn covered_lines(file: str, csv: str, limit: u64) -> Set<str> fails { Rejected } {
+    let lines = Set.new<str>()
+    for row in std.text.split(csv,"\n") {
+        if !std.text.replace(row,"\\","/").contains("\",\"$file\",\"") { continue }
+        let parts = std.text.split(row,",")
+        if parts.len() < 2 { fail Rejected { message: "C8 invalid row" } }
+        let start = std.num.parse_u64(parts[parts.len()-2]) ?? 0
+        let end = std.num.parse_u64(std.text.trim(parts[parts.len()-1])) ?? 0
+        if start == 0 || end < start || end > limit { fail Rejected { message: "C8 invalid range $file $start..$end" } }
+        for i in start..(end+1) { let _ = lines.insert("$i") }
+    }
+    move lines
+}
+
+fn check_lines(file: str, source: str, lines: Set<str>, js: regex.Matcher, method: regex.Matcher) fails { Rejected } {
+    let n = 0u64
+    for line in std.text.split(source,"\n") {
+        n += 1
+        if lines.contains("$n") || std.text.trim(line).starts_with("return ") { continue }
+        if regex.is_match(js,line) || (!file.ends_with(".js") && regex.is_match(method,line)) { fail Rejected { message: "C8 Lizard missed declaration $file:$n" } }
+    }
+}
+
+test "a measured sibling cannot hide a missing declaration" {
+    let csv = r#"1,1,4,0,1,"a@1@x.js","x.js","a","a()",1,1"#
+    check_declarations("x.js","function a() {}",csv)?
+    let missed = try { check_declarations("x.js","function a() {}\nfunction b() {}",csv)?; false } catch { Rejected { .. } => true, _ => ? }
+    assert missed
+}
+
+fn component_quality(tree: Tree, mapped: Set<str>) -> str needs { std.sys.Fs, std.sys.Process } fails { std.sys.IoError, Rejected, std.Malformed, std.json.Bad, regex.Refused } {
+    let files = component_files(tree,mapped)?
+    if files.is_empty() { return "" }
+    let version = run("C8 Lizard",command(tree,"lizard",["--version"]))?
+    if std.text.trim(version) != "1.21.0" { fail Rejected { message: "C8 requires lizard 1.21.0" } }
+    let args: Vec<str> = ["--csv","--"]
+    for file in files { args.push(file.clone()) }
+    let data = run("C8 Lizard",command(tree,"lizard",args))?
+    let violations = Vec.new<str>()
+    for file in files { check_declarations(file,std.sys.Fs.read_text(join(tree.root,file))?,data)? }
+    let count = adapter_rows(data,files,mut violations)?
+    if !violations.is_empty() { fail Rejected { message: "C8 adapters CC > 15\n${std.text.join(violations,"\n")}" } }
+    "C8 adapters · $count functions · ${files.len()} files\n"
+}
+
+test "adapter CC rejects 16, includes 15, detects missing files" {
+    let issues = Vec.new<str>()
+    let csv = r#"1,15,4,0,1,"a@1@x.js","x.js","a","a()",1,1
+1,16,4,0,1,"b@2@x.js","x.js","b","b()",2,2"#
+    assert adapter_rows(csv,["x.js"],mut issues)? == 2
+    assert issues == ["x.js#b 16"]
+    let missing = try { let _ = adapter_rows(csv,["x.js","other.java"],mut issues)?; false } catch { Rejected { .. } => true, }
+    assert missing
+}
+
+// Blood omits test-only modules from production hotspots. Require compiler discovery.
+fn compiled_tests(tree: Tree) -> Set<str> needs { std.sys.Process } fails { std.sys.IoError, Rejected, std.json.Bad } {
+    let cmd = command(tree,"blood",["--frozen","--json","map","--kind","test","--all"])
+    cmd.cwd = join(tree.root,"blood")
+    let doc = std.json.Doc.parse(run("C8 test inventory",cmd)?)?
+    let root = doc.root()
+    let it = root.elems()
+    let paths = Set.new<str>()
+    while it.next(root) is .Some(item) {
+        let file = std.text.replace(text(item,"file"),"\\","/")
+        if file.ends_with("/tests.blood") || file.ends_with("_tests.blood") { let _ = paths.insert("blood/$file") }
+    }
+    move paths
+}

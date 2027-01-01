@@ -16,17 +16,7 @@ fn plant(tree: Tree, name: str) needs { std.sys.Fs, std.sys.Process } fails { st
     let probe = join(tree.root,"blood/tools/gate/src/probe.blood")
     let nav = "spec/nav.yaml"
     if name == "clean" { return }
-    if name == "secret" {
-        std.sys.Fs.write_atomic(probe,std.bytes.of_str("// test secret \"ghp_${std.text.repeat("a1",18)}\";\n"))?
-    } else if name == "path" { std.sys.Fs.write_atomic(join(tree.root,".env"),std.bytes.of_str("A=1\n"))? }
-    else if name == "type" || name == "lint" || name == "comment" {
-        let body = if name == "type" { "fn invalid() -> u64 { false }" }
-            else if name == "lint" { "fn probe() { try { let _ = std.text.split_once(\"a\",\"b\")? } catch { _ => {}, } }" }
-            else { "// @skip in a comment" }
-        std.sys.Fs.write_atomic(probe,std.bytes.of_str("namespace vida.tools.gate\n$body\n"))?
-    } else if name == "delete-blood" { std.sys.Fs.remove(join(tree.root,progress))? }
-    else if name == "skip" { change(tree,progress,"\ntest ","\n@skip(\"probe\")\ntest ")? }
-    else if name == "access" { change(tree,"blood/tools/access/src/main.blood","move result.issues","Vec.new<str>()")? }
+    if source_probe(tree,name,progress,probe)? { }
     else if name == "route" || name == "partial" {
         let good = std.sys.Fs.read_text(join(tree.root,nav))?
         change(tree,nav,"\"Зберегти\":\"done:Межу","\"Зберегти неіснуючу межу\":\"done:Межу")?
@@ -48,6 +38,23 @@ fn plant(tree: Tree, name: str) needs { std.sys.Fs, std.sys.Process } fails { st
     } else if name == "label" {
         change(tree,"spec/l10n/data.yaml","\"Олена Коваль\",","")?
     } else { fail Rejected { message: "Невідомий сценарій $name" } }
+    std.sys.Fs.write_atomic(join(tree.root,"spec/verify/library-decisions.md"),std.bytes.of_str("- selftest $name | blood-index search testing | none | refactor | isolated gate fixture\n"))?
     let _ = git(tree,["add","-A","--","blood","design","spec","test-app"])?
     if name == "path" { let _ = git(tree,["add","-f","--",".env"])? }
+}
+
+fn source_probe(tree: Tree, name: str, progress: str, probe: str) -> bool needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, Rejected } {
+    if name == "secret" {
+        std.sys.Fs.write_atomic(probe,std.bytes.of_str("// test secret \"ghp_${std.text.repeat("a1",18)}\";\n"))?
+    } else if name == "path" { std.sys.Fs.write_atomic(join(tree.root,".env"),std.bytes.of_str("A=1\n"))? }
+    else if name == "type" || name == "lint" || name == "comment" {
+        let body = if name == "type" { "fn invalid() -> u64 { false }" }
+            else if name == "lint" { "fn probe() { try { let _ = std.text.split_once(\"a\",\"b\")? } catch { _ => {}, } }" }
+            else { "// @skip in a comment" }
+        std.sys.Fs.write_atomic(probe,std.bytes.of_str("namespace vida.tools.gate\n$body\n"))?
+    } else if name == "delete-blood" { std.sys.Fs.remove(join(tree.root,progress))? }
+    else if name == "skip" { change(tree,progress,"\ntest ","\n@skip(\"probe\")\ntest ")? }
+    else if name == "access" { change(tree,"blood/tools/access/src/main.blood","move result.issues","Vec.new<str>()")? }
+    else { return false }
+    true
 }

@@ -1,4 +1,4 @@
 Package { name: "vida.tools.native", deps: [
-    Dep { name: "vida.ir" }, Dep { name: "vida.tools.exporter" },
+    Dep { name: "vida.design" }, Dep { name: "vida.ir" }, Dep { name: "vida.tools.exporter" },
     Dep { name: "yaml", source: .Blood }, Dep { name: "regex", source: .Blood }
 ] }

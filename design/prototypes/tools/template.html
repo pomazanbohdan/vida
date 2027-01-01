@@ -39,7 +39,7 @@ main{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;
 .hints #stage a{outline:2px dashed var(--primary);background:#8883}
 </style></head><body>
 <header><button id="back" title="Назад (Esc)" aria-label="Назад">←</button><button id="home" title="На початок" aria-label="На початок">⌂</button><button id="reload" title="Перечитати файли прототипу (R)">⟳ Оновити</button><select id="states" aria-label="Стани екрана" hidden></select><button id="theme">Тема</button><select id="palette" aria-label="Палітра"></select><button id="hint" title="Показати зони кліку (H)">Зони</button><span class="br"></span><button id="prev" title="Попередній екран (←)" aria-label="Попередній екран">‹</button><select id="pick" aria-label="Екран"></select><button id="next" title="Наступний екран (→)" aria-label="Наступний екран">›</button></header>
-<main><div id="stage"></div></main>
+<main style="flex-direction:column"><div id="stage"></div><div id="below"></div></main>
 <script>
 /*DATA*/
 // sandbox-переглядачі забороняють sessionStorage
@@ -191,7 +191,16 @@ function variant(id){
 function show(){
   const id=current(), s=SCREENS[variant(id)], box=document.querySelector('main');
   $('states').hidden=!s.states.length; // впливає на висоту шапки, тому до вимірювання
-  const k=Math.min((box.clientWidth-16)/s.w,(box.clientHeight-16)/s.h,1), st=$('stage');
+  const below=$('below'), extras=s.links.filter(l=>l.r[1]>=s.h);
+  below.replaceChildren(...extras.map(l=>{
+    const button=document.createElement('button');
+    button.textContent=({'SPC-08':'Видалити простір','CON-31':'Хто має доступ'})[l.to]??SCREENS[l.to].name;
+    button.style.cssText='width:100%;min-height:48px;margin-top:5px;display:block';
+    button.onclick=()=>go(l.to);
+    return button
+  }));
+  const k=Math.min((box.clientWidth-16)/s.w,(box.clientHeight-16-extras.length*53)/s.h,1), st=$('stage');
+  below.style.width=s.w*k+'px';
   st.style.width=s.w*k+'px'; st.style.height=s.h*k+'px';
   document.body.classList.toggle('dark',dark());
   PALETTES.palettes[palette][dark()?'dark':'light'].forEach((c,i)=>document.documentElement.style.setProperty('--'+PALETTES.tokens[i],c));
@@ -202,7 +211,7 @@ function show(){
     const d=document.createElement('div'); d.innerHTML=g.svg; const [x,y,w,h]=g.r; d.setAttribute('aria-hidden','true')
     Object.assign(d.style,{position:'absolute',pointerEvents:'none',left:x/s.w*100+'%',top:y/s.h*100+'%',width:w/s.w*100+'%',height:h/s.h*100+'%'})
     Object.assign(d.firstElementChild.style,{width:'100%',height:'100%',display:'block'}); return [d]})
-  st.replaceChildren(img,...flips,...s.links.map(l=>{
+  st.replaceChildren(img,...flips,...s.links.filter(l=>l.r[1]<s.h).map(l=>{
     if(l.k==='input'||l.k==='field') return live(l,s,id);
     if(l.k==='area') return editor(l,s,id);
     if(l.k==='md') return format(l,s);

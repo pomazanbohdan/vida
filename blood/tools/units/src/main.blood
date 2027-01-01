@@ -12,25 +12,38 @@ pub fn run_cli(input: Vec<str>) -> u8 needs { std.sys.Stdio, std.sys.Fs } fails 
     if args.is_empty() { return 2 }
     if quiet { return 2 }
     let count = args.contains("--count")
-    if count && args.len() == 3 && args[1] == "--count" { return 2 }
-    if count && (limit > 0 || args.len() < 2 || args.len() > 3) { return 2 }
+    if invalid_count(args,count,limit) { return 2 }
     let p = patterns()?
     let file = args.get(0) ?? ""
     if file == "--check" || file == "--all" {
         if limit > 0 || args.len() != 1 { return 2 }
-        let dump = file == "--all"
-        let raw = if dump { "{\"rules\":[],\"cases\":[],\"screens\":[]}" } else { std.sys.Stdio.read_all_bytes(16777216)?.to_str()? }
-        let doc = std.json.Doc.parse(raw)?
-        let .Some(rules) = read_set(doc.root(),"rules") else { return 2 }
-        let .Some(cases) = read_set(doc.root(),"cases") else { return 2 }
-        let .Some(screens) = read_set(doc.root(),"screens") else { return 2 }
-        let ids = Targets { rules: move rules, cases: move cases, screens: move screens }
-        let issues = Vec.new<str>()
-        if audit(p,ids,dump,mut issues)? != 0 { return 1 }
-        if !dump { std.sys.Stdio.write_out("${std.json.encode(issues)}\n")? }
-        if !issues.is_empty() { return 1 }
-        return 0
+        return ledger_cli(p,file)?
     }
+    return file_cli(p,file,args,count,limit)?
+}
+
+fn invalid_count(args: Vec<str>, count: bool, limit: u64) -> bool {
+    if count && args.len() == 3 && args[1] == "--count" { return true }
+    if count && (limit > 0 || args.len() < 2 || args.len() > 3) { return true }
+    false
+}
+
+fn ledger_cli(p: Patterns, file: str) -> u8 needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error } {
+    let dump = file == "--all"
+    let raw = if dump { "{\"rules\":[],\"cases\":[],\"screens\":[]}" } else { std.sys.Stdio.read_all_bytes(16777216)?.to_str()? }
+    let doc = std.json.Doc.parse(raw)?
+    let .Some(rules) = read_set(doc.root(),"rules") else { return 2 }
+    let .Some(cases) = read_set(doc.root(),"cases") else { return 2 }
+    let .Some(screens) = read_set(doc.root(),"screens") else { return 2 }
+    let ids = Targets { rules: move rules, cases: move cases, screens: move screens }
+    let issues = Vec.new<str>()
+    if audit(p,ids,dump,mut issues)? != 0 { return 1 }
+    if !dump { std.sys.Stdio.write_out("${std.json.encode(issues)}\n")? }
+    if !issues.is_empty() { return 1 }
+    return 0
+}
+
+fn file_cli(p: Patterns, file: str, args: Vec<str>, count: bool, limit: u64) -> u8 needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
     if (count && args[args.len()-1] != "--count") || (!count && args.len() > 2) || file.starts_with("-") { return 2 }
     let section = if count && args.len() == 2 { "" } else { args.get(1) ?? "" }
     let source = std.sys.Fs.read_text("../$file") catch {

@@ -11,9 +11,9 @@ div{--fill-x:0;--fill-y:0}
 [data-kit=list-tile]>div:first-of-type:has(.symbol){width:40px;height:40px;flex-shrink:0}
 div{display:flex;position:relative;min-width:0;overflow-wrap:anywhere}
 div>a{position:absolute;inset:0;z-index:1;border-radius:12px}
-:is(a,button):focus-visible{outline:3px solid #175495;outline-offset:-3px;box-shadow:inset 0 0 0 5px white;z-index:2}
-div>a:hover{background:#186cb914}
-main>a{display:block;padding:12px;color:#175495}
+:is(a,button):focus-visible{outline:3px solid var(--primary);outline-offset:-3px;box-shadow:inset 0 0 0 5px var(--background);z-index:2}
+.notice{position:fixed;inset:auto 16px 24px;margin:auto;max-width:480px;background:var(--foreground);color:var(--background);padding:16px;border-radius:12px;z-index:4}
+main>a{display:block;padding:12px;color:var(--primary)}
 span{min-width:20px;text-align:center}
 [data-kit=button],[data-kit=list-tile]{min-height:44px}
 [data-kit=button]{color:var(--primary)}
@@ -24,6 +24,70 @@ span{min-width:20px;text-align:center}
 dialog{position:fixed;inset:auto 0 0;margin:0 auto;padding:0;border:none;border-radius:24px 24px 0 0;width:min(100%,430px)}
 dialog::backdrop{background:#14203370}
 dialog main{min-height:0}
-dialog>button{width:44px;height:44px;background:white;border:0;font-size:24px}
+dialog>button{width:44px;height:44px;color:var(--foreground);background:var(--background);border:0;font-size:24px}
 #view{display:block}
-div>button[data-back]{display:block;position:absolute;inset:0;z-index:1;cursor:pointer;background:none;border:0}
+div>button:is([data-back],[data-notice],[data-toggle]){display:block;position:absolute;inset:0;z-index:1;cursor:pointer;background:none;border:0}
+/* Adapt the exported layout by component, preserving the order of actions. */
+#view>main{min-height:100dvh;display:flex;flex-direction:column}
+#view>main>div{min-height:0;flex:1}
+#view>main[data-screen=ONB-01]>div::before{content:"";flex:0 1 calc(60px + var(--hit) / 3)}
+button{color:inherit;font:inherit;cursor:pointer}
+.auto-back,.languages button{padding:12px 18px;border:0;min-height:48px;color:var(--primary);background:transparent;text-align:start;font-weight:600;border-radius:14px}
+.auto-back{align-self:flex-start}
+.languages{flex-direction:column;padding:0 16px;gap:4px}
+.languages [aria-pressed=true]{background:var(--accent)}
+.languages [aria-pressed=true]::after{content:"✓";float:inline-end}
+main h1{padding-inline:16px;font-size:1.5rem}
+:is([data-kit=icon-button],[data-kit=sheet-row],[data-kit=radio],[data-kit=checkbox],[data-kit=switch]):has(>a,>button){min-block-size:44px;min-inline-size:44px}
+[data-kit=icon],.symbol{flex-shrink:0}
+:is([data-kit=tabs],[data-kit=toolbar],[data-kit=segmented],[data-kit=time-grid]){overflow-x:auto}
+[data-kit=board-column]{min-width:min(280px,80vw)}
+div:has(>[data-kit=board-column]){overflow-x:auto}
+:is(a,button){touch-action:manipulation}
+:is(a,button):active{background-color:color-mix(in srgb,var(--primary) 16%,transparent)}
+@media(hover:hover){
+  :is(.auto-back,.languages button,div>button:is([data-back],[data-notice],[data-toggle]),div>a):hover{background-color:color-mix(in srgb,var(--primary) 10%,transparent)}
+}
+@media(prefers-reduced-motion:no-preference){
+  :is(a,button){transition:background-color 140ms ease}
+}
+@media(min-width:640px){
+  #view>main{max-width:720px}
+  #view>main:is([data-screen^=ONB-],[data-screen=SET-03],[data-screen=SET-21],[data-screen^=RCV-]){max-width:540px}
+  dialog{inset:0;margin:auto;max-height:85dvh;width:min(540px,92vw);border-radius:24px}
+  dialog main{max-width:none}
+  [data-kit=card-grid]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+}
+#view>main:has([data-kit=sidebar],[data-kit=space-rail],[data-kit=board-column]){max-width:1440px}
+[data-kit=sidebar]{flex:0 0 clamp(220px,22vw,320px)}
+[data-kit=space-rail]{flex:0 0 72px}
+@media(max-width:799px){
+  div[data-row]:has(>[data-kit=sidebar]){flex-direction:column!important}
+  [data-kit=sidebar]{flex-basis:auto}
+}
+:root{--hit:44px;color-scheme:light dark}
+@media(pointer:coarse){:root{--hit:48px}}
+#view{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#view>main{min-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+main:focus{outline:none}
+main a,main button{scroll-margin-block:12px}
+div[data-pattern]:has(>a,>button),main>a,dialog>button{min-width:var(--hit);min-height:var(--hit)}
+[data-pattern=heading]{text-wrap:balance}
+[data-pattern=copy]{line-height:1.42;overflow-wrap:anywhere;font-size:max(0.875rem,var(--type-size,1rem))!important}
+[data-pattern=field]{min-height:var(--hit);border-radius:12px}
+[data-pattern=flow]:has(>[data-pattern=glyph]:only-child>a){min-width:var(--hit)}
+input{min-width:0;width:100%;min-height:var(--hit);background:var(--card);color:var(--foreground);border:1px solid var(--input);border-radius:12px;padding-inline:12px;font:inherit;font-size:1rem}
+input:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+[data-pattern=chip]{flex-shrink:0}
+[data-pattern=flow][data-row]:has(>[data-pattern=chip]){flex-wrap:wrap}
+[data-pattern=strip],[data-pattern=canvas]{overflow:auto;scroll-padding-inline:8px}
+[data-pattern=glyph]:has(>a,>button){align-items:center!important;justify-content:center!important}
+[data-pattern=copy]:has(>a,>button){justify-content:center!important}
+div>button[data-toggle][aria-checked=true]{box-shadow:inset 0 0 0 2px var(--primary);border-radius:12px}
+div>button[data-toggle][aria-checked=true]::after{content:"✓";position:absolute;inset-inline-end:4px;top:2px;color:var(--primary);background:var(--background);border-radius:50%}
+@media(forced-colors:active){.symbol{background:CanvasText;forced-color-adjust:none} :is(a,button):focus-visible{outline-color:Highlight}}
+
+#view>main[data-screen=SET-21]{display:flex;flex-direction:column;gap:8px;padding:16px}
+main[data-screen=SET-21]>header{display:flex;align-items:center;gap:8px}
+main[data-screen=SET-21]>header h1{font-size:1.625rem;margin:0;padding:0}
+#view>main[data-screen=SET-21]>[data-kit=list-tile]{min-height:56px;flex:0 0 auto}

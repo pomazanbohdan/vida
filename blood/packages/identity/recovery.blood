@@ -1,0 +1,72 @@
+namespace vida.identity
+
+// Sorted SHA-256 records. No password text crosses the platform boundary.
+pub fn common_lookup(records: [u8], digest: [u8]) -> u32 {
+    if digest.len() != 32 || records.len() % 32 != 0 || records.len() < 3000 * 32 { return 2 }
+    let lo = 0u64
+    let hi = records.len() / 32
+    while lo < hi {
+        let mid = lo + (hi - lo) / 2
+        let i = 0u64
+        while i < 32 && records[mid * 32 + i] == digest[i] { i += 1 }
+        if i == 32 { return 1 }
+        if records[mid * 32 + i] < digest[i] { lo = mid + 1 } else { hi = mid }
+    }
+    0
+}
+
+// Host supplies NFC code point count and exact local denylist lookup.
+// 0 accepted, 1 too short, 2 common, 3 confirmation mismatch, 4 unavailable.
+pub fn recovery_policy(count: u32, matches: bool, lookup: u32) -> u32 {
+    if count < 15 { return 1 }
+    if lookup == 1 { return 2 }
+    if lookup != 0 { return 4 }
+    if !matches { return 3 }
+    0
+}
+
+test "recovery policy fails closed without imposing composition or maximum length" {
+    assert recovery_policy(14,true,0) == 1
+    assert recovery_policy(15,true,1) == 2
+    assert recovery_policy(15,false,0) == 3
+    assert recovery_policy(128,true,2) == 4
+    assert recovery_policy(128,true,0) == 0
+    assert recovery_policy(15,true,0) == 0
+}
+
+// Only classifies the envelope. Authenticity requires successful decryption.
+pub fn envelope(data: [u8]) -> u32 {
+    if data.len() < 62 || data[0] != 86 || data[1] != 68 { return 0 }
+    if data[2] == 80 && data[3] == 70 && data[4] == 1 && data.len() <= 4194304 { return 1 }
+    if data.len() < 82 || data.len() > 4194386 || data[2] != 66 || data[3] != 78 || data[4] != 49 || data[5] != 1 { return 0 }
+    let length = data[62].to_u64() + 256 * data[63].to_u64() + 65536 * data[64].to_u64() + 16777216 * data[65].to_u64()
+    if length == data.len() - 66 { 2 } else { 0 }
+}
+
+test "distinguish local archive and controller, reject wrong lengths and versions" {
+    let data = [0u8; 82]
+    assert envelope(data) == 0
+    data[0] = 86; data[1] = 68; data[2] = 80; data[3] = 70; data[4] = 1
+    assert envelope(data) == 1
+    data[2] = 66; data[3] = 78; data[4] = 49; data[5] = 1
+    assert envelope(data) == 0
+    data[62] = 16
+    assert envelope(data) == 2
+    data[5] = 2
+    assert envelope(data) == 0
+}
+
+test "sorted lookup checks both boundaries and rejects an incomplete index" {
+    let records = [1u8; 96000]
+    let key = [1u8; 32]
+    records[0] = 0
+    records[95999] = 2
+    assert common_lookup(records,key) == 1
+    key[0] = 0
+    assert common_lookup(records,key) == 1
+    key[0] = 1; key[31] = 2
+    assert common_lookup(records,key) == 1
+    key[31] = 3
+    assert common_lookup(records,key) == 0
+    assert common_lookup(key,key) == 2
+}

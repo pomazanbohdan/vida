@@ -78,6 +78,7 @@ fn snapshot(root: Tree, oid: str, base: str) needs { std.sys.Process, std.sys.Cl
         shared(root,tree,true)?
         checks(tree,base,!oid.is_empty())?
         if oid.is_empty() { generated(tree)? }
+        else { let _ = run("C5 Iconify",tool(tree,"generate",["--icons"]))? }
     } catch {
         e => {
             cleanup_failed(root,tree,tmp,linking)?

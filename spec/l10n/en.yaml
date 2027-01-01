@@ -67,8 +67,6 @@ filter.author: {text: "Author"}
 filter.type: {text: "Type"}
 segment.list: {text: "List"}
 date.today: {text: "Today"}
-onb.onb01.tagline: {text: "Your spaces on your devices"}
-onb.onb01.intro: {text: "Chats, notes and projects work without a central server."}
 onb.onb01.create: {text: "Create a new profile"}
 onb.onb01.create_hint: {text: "Independent of other accounts"}
 onb.onb01.restore: {text: "Restore an existing profile"}
@@ -89,6 +87,7 @@ onb.step_android: {text: "STEP {$n} OF 5 · ANDROID ONLY"}
 onb.onb02.title: {text: "How others will see you"}
 onb.onb02.hint: {text: "People you share your profile with will see these fields."}
 button.add_photo: {text: "Add photo"}
+button.add_photo.notice: {text: "The photo picker will open"}
 button.back: {text: "Back"}
 onb.onb03.header: {text: "Not saved"}
 onb.onb03.title: {text: "Profile not created"}
@@ -106,7 +105,7 @@ onb.onb04.contacts_hint: {text: "People's cards"}
 onb.onb05.body: {text: "Recovery is postponed: if you lose the device, access cannot be restored."}
 onb.onb05.setup: {text: "Set up now"}
 onb.onb06.title: {text: "Add contacts?"}
-onb.onb06.body: {text: "Pick people from your phone. The Contacts module turns on only in your personal space."}
+onb.onb06.body: {text: "The Contacts module turns on only in your personal space."}
 onb.onb06.pick: {text: "Choose from phone"}
 button.skip: {text: "Skip"}
 onb.onb07.title: {text: "Stay connected more often?"}
@@ -119,7 +118,6 @@ onb.onb08.allow: {text: "Allow and turn on"}
 onb.onb08.keep: {text: "Keep standard mode"}
 onb.onb09.header: {text: "ANDROID SYSTEM DIALOG"}
 onb.onb09.title: {text: "Allow VIDA to send notifications?"}
-onb.onb09.note: {text: "Android shows this dialog, not VIDA."}
 button.allow: {text: "Allow"}
 button.dont_allow: {text: "Don't allow"}
 onb.onb10.title: {text: "Standard mode stays on"}
@@ -1465,7 +1463,6 @@ rcv.keep_as_is: {text: "Keep as is"}
 rcv.read_back_and_opened_from_location: {text: "Read back and opened from the save location"}
 rcv.verified_copy: {text: "Verified copy"}
 rcv.recovery_not_configured: {text: "Recovery isn't set up"}
-rcv.recovery_heading: {text: "RECOVERY"}
 rcv.restore_profile: {text: "Restore profile"}
 rcv.file_selected: {text: "File selected"}
 rcv.file_did_not_open: {text: "The file didn't open. No data was opened. Check the password or choose another file."}
@@ -1759,7 +1756,6 @@ web.development_upper: {text: "DEVELOPMENT"}
 web.community_menu: {text: "Community menu"}
 web.channel_general: {text: "# General"}
 web.write_to_channel: {text: "Write to “{$name}”"}
-web.choose_invite_method: {text: "Choose how to pass the invitation."}
 web.scan_qr_camera: {text: "Scan QR with camera"}
 win.activity: {text: "Activity"}
 win.device_online: {text: "Device online"}
@@ -2839,3 +2835,5 @@ fmt.gb: {text: "{$gb} GB"}
 fmt.date_time: {text: "{$date}, {$time}"}
 fmt.month: {text: "{$month}"}
 fmt.duration: {text: "{$h} h {$m} min"}
+nav.devices: {text: "Devices"}
+rcv.save_profile: {text: "Save profile"}

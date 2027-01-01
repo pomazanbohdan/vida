@@ -14,6 +14,15 @@ fn native_hosts(doc: yaml.Doc) -> Vec<NativeHost> needs { std.sys.Fs } fails { s
         let path = doc.as_str(file) ?? ""
         if !path.starts_with("apps/") || path.contains("..") || !path.ends_with(".blood") { continue }
         let source = if std.sys.Fs.exists(path)? { std.sys.Fs.read_text(path)? } else { "" }
+        if doc.get(host,"parts") is .Some(parts) {
+            for i in 0..doc.child_count(parts) {
+                let .Some(id) = doc.at(parts,i) else { continue }
+                let part = doc.as_str(id) ?? ""
+                if part.starts_with("apps/") && !part.contains("..") && part.ends_with(".blood") && std.sys.Fs.exists(part)? {
+                    source = "$source\n${std.sys.Fs.read_text(part)?}"
+                }
+            }
+        }
         let .Some(ids) = doc.get(host,"pages") else { continue }
         let .Some(map) = doc.get(host,"symbols") else { continue }
         let pages: Vec<str> = []

@@ -43,14 +43,7 @@ fn paragraph(input: str, p: Patterns, mut result: Vec<str>) fails { std.Malforme
 }
 
 fn extract(markdown: str, section: str, p: Patterns) -> Option<Vec<str>> fails { std.Malformed } {
-    let body = std.text.replace(markdown,"\r","")
-    if body.starts_with("---\n") {
-        let rest = std.text.strip_prefix(body,"---\n") ?? ""
-        if rest.contains("\n---\n") {
-            let parts = std.text.splitn(rest,"\n---\n",2)
-            body = parts.get(1) ?? ""
-        }
-    }
+    let body = markdown_body(markdown)
     let rows = std.text.split(body,"\n")
     let result = Vec.new<str>()
     let code = false
@@ -62,19 +55,13 @@ fn extract(markdown: str, section: str, p: Patterns) -> Option<Vec<str>> fails {
         if line.is_empty() { continue }
         if !code {
             if regex.find(p.heading,line) is .Some(h) {
-                if line == section {
-                    found = true
-                    level = h.hi - 1
-                } else if h.hi - 1 <= level { level = 0 }
-                if (section.is_empty() || level > 0) && regex.is_match(p.identifier,line) {
-                    result.push(move line)
-                }
+                record_heading(line,section,h.hi-1,p,mut level,mut found,mut result)
                 continue
             }
         }
         if !section.is_empty() && level == 0 { continue }
         if line.starts_with("|") {
-            if regex.is_match(p.separator,line) || regex.is_match(p.separator,std.text.trim(rows.get(i+1) ?? "")) { continue }
+            if table_header(line,rows.get(i+1) ?? "",p) { continue }
         }
         if code || regex.is_match(p.item,line) { result.push(move line) }
         else { paragraph(line,p,mut result)? }
@@ -97,4 +84,30 @@ test "tables, fenced examples and heading depth" {
     let result = extract(input,"## Test",p)? ?? Vec.new<str>()
     assert std.text.join(result,";") == "| 1 | 2 |;## Code. More.;1. One. Two."
     assert extract(input,"## Missing",p)?.is_none()
+}
+
+fn table_header(line: str, next: str, p: Patterns) -> bool {
+    regex.is_match(p.separator,line) || regex.is_match(p.separator,std.text.trim(next))
+}
+
+fn markdown_body(markdown: str) -> str {
+    let body = std.text.replace(markdown,"\r","")
+    if body.starts_with("---\n") {
+        let rest = std.text.strip_prefix(body,"---\n") ?? ""
+        if rest.contains("\n---\n") {
+            let parts = std.text.splitn(rest,"\n---\n",2)
+            body = parts.get(1) ?? ""
+        }
+    }
+    move body
+}
+
+fn record_heading(line: str, section: str, depth: u64, p: Patterns, mut level: u64, mut found: bool, mut result: Vec<str>) {
+    if line == section {
+        found = true
+        level = depth
+    } else if depth <= level { level = 0 }
+    if (section.is_empty() || level > 0) && regex.is_match(p.identifier,line) {
+        result.push(line.clone())
+    }
 }

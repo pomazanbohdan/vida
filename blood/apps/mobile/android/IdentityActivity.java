@@ -1,0 +1,220 @@
+package dev.vida.preview;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Bundle;
+import android.view.*;
+import android.widget.*;
+import java.util.ArrayDeque;
+
+// Each navigation entry owns an opaque content tree. Only the current tree is attached.
+public final class IdentityActivity extends Activity {
+    private final ArrayDeque<Page> history = new ArrayDeque<>();
+    private IdentityForms forms;
+    int paper, ink, accent;
+    private boolean uk;
+    boolean foreground;
+    InlineQr scanner;
+    @Override protected void onResume() {
+        super.onResume(); foreground=true;
+        if (scanner!=null && scanner.isAttachedToWindow()) scanner.start();
+    }
+    @Override protected void onPause() {
+        foreground=false;
+        if (scanner!=null) scanner.stop();
+        super.onPause();
+    }
+    @Override public void onRequestPermissionsResult(int code,String[] perms,int[] results) {
+        super.onRequestPermissionsResult(code,perms,results);
+        if (code==91 && scanner!=null) scanner.start();
+    }
+
+    @Override protected void onCreate(Bundle saved) {
+        boolean dark = (getResources().getConfiguration().uiMode & 48) == 32;
+        setTheme(dark ? android.R.style.Theme_Material_NoActionBar : android.R.style.Theme_Material_Light_NoActionBar);
+        super.onCreate(saved);
+        if (!VidaActivity.nativeReady) {
+            startActivity(new Intent(this,VidaActivity.class));
+            finish();
+            return;
+        }
+        paper = dark ? 0xff0c1514 : 0xfff7faf9;
+        ink = dark ? 0xffe6eeee : 0xff102120;
+        accent = dark ? 0xff55c2c8 : 0xff10696e;
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        getWindow().setStatusBarColor(paper);
+        getWindow().setNavigationBarColor(paper);
+        if (!dark) getWindow().getDecorView().setSystemUiVisibility(0x2010);
+        Intent i = getIntent();
+        int lang = i.getIntExtra("lang",1);
+        uk = lang == 1;
+        forms = new IdentityForms(this);
+        int op = i.getIntExtra("op",0);
+        String name = i.getStringExtra("name");
+        if (saved != null && saved.getBoolean("picker")) {
+            if (op==4) forms.open(op,lang,name);
+            forms.resumePicker(lang,(IdentityForms.Export)getLastNonConfigurationInstance());
+        } else {
+            forms.open(op,lang,name);
+        }
+    }
+    @Override public Object onRetainNonConfigurationInstance() {
+        return forms == null ? null : forms.retain();
+    }
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        if (forms != null) out.putBoolean("picker",forms.picking);
+    }
+    @Override protected void onStop() {
+        super.onStop();
+        if (isFinishing()) while (!history.isEmpty()) history.pop().clear();
+    }
+    @Override protected void onActivityResult(int request,int result,Intent data) {
+        super.onActivityResult(request,result,data);
+        if (forms != null) {
+            forms.picking = false;
+            forms.receive(request,result == RESULT_OK ? data : null);
+        }
+        if (result != RESULT_OK && history.isEmpty()) finish();
+    }
+    @Override public void onBackPressed() {
+        if (!history.isEmpty()) history.pop().clear();
+        if (history.isEmpty()) finish(); else mount(history.peek());
+    }
+    @Override protected void onDestroy() {
+        while (!history.isEmpty()) history.pop().clear();
+        super.onDestroy();
+    }
+    private void mount(Page page) {
+        setContentView(page.root);
+        setTitle(page.title);
+        page.root.sendAccessibilityEvent(android.view.accessibility.AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED);
+    }
+    void replaceRoot() { while (!history.isEmpty()) history.pop().clear(); }
+    boolean empty() { return history.isEmpty(); }
+    int dp(int n) { return Math.round(n*getResources().getDisplayMetrics().density); }
+    interface Action { void run(Page page, int index); }
+    final class Page {
+        final String title;
+        final LinearLayout root = column(), content = column();
+        final Button primary = button("",true);
+        Runnable cleanup;
+        LinearLayout column() {
+            LinearLayout box = new LinearLayout(IdentityActivity.this);
+            box.setOrientation(LinearLayout.VERTICAL);
+            return box;
+        }
+        Button button(String label,boolean main) {
+            Button b = new Button(IdentityActivity.this);
+            b.setText(label); b.setAllCaps(false); b.setTextSize(17);
+            b.setTextColor(main ? paper : accent);
+            b.setMinHeight(dp(52));
+            if (main) {
+                GradientDrawable bg = new GradientDrawable();
+                bg.setColor(accent); bg.setCornerRadius(dp(28));
+                b.setBackground(new android.graphics.drawable.RippleDrawable(
+                    android.content.res.ColorStateList.valueOf(0x33000000),bg,null));
+            } else b.setBackgroundResource(android.R.drawable.list_selector_background);
+            return b;
+        }
+        Page(String text) {
+            title = text;
+            root.setBackgroundColor(paper);
+            root.setOnApplyWindowInsetsListener((v,insets)->{
+                v.setPadding(insets.getSystemWindowInsetLeft()+dp(16),insets.getSystemWindowInsetTop(),
+                        insets.getSystemWindowInsetRight()+dp(16),insets.getSystemWindowInsetBottom());
+                return insets;
+            });
+            LinearLayout head = new LinearLayout(IdentityActivity.this);
+            head.setGravity(Gravity.CENTER_VERTICAL);
+            Button back = button("←",false);
+            back.setTextSize(26); back.setPadding(0,0,0,0);
+            back.setContentDescription(uk ? "Назад" : "Back");
+            back.setOnClickListener(v->onBackPressed());
+            head.addView(back,dp(52),dp(52));
+            TextView label = new TextView(IdentityActivity.this);
+            label.setText(title); label.setTextSize(26); label.setTextColor(ink);
+            label.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); label.setAccessibilityHeading(true);
+            root.addView(head,-1,-2);
+            ScrollView body = new ScrollView(IdentityActivity.this);
+            body.setFillViewport(true);
+            content.setGravity(Gravity.CENTER);
+            content.setPadding(dp(8),dp(16),dp(8),dp(24));
+            body.addView(content,new FrameLayout.LayoutParams(-1,-2,Gravity.CENTER_HORIZONTAL));
+            body.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->{
+                int width=Math.min(dp(496),r-l);
+                ViewGroup.LayoutParams size=content.getLayoutParams();
+                if (width>0 && size.width!=width) {
+                    size.width=width;
+                    content.post(()->content.setLayoutParams(size));
+                }
+            });
+            label.setGravity(Gravity.CENTER);
+            label.setPadding(0,dp(12),0,dp(8));
+            content.addView(label,-1,-2);
+            root.addView(body,new LinearLayout.LayoutParams(-1,0,1));
+        }
+        Page body(View view) { content.addView(view,-1,-2); return this; }
+        Page emblem(boolean shield) {
+            View icon=new View(IdentityActivity.this) {
+                @Override protected void onDraw(android.graphics.Canvas c) {
+                    c.scale(getWidth()/64f,getHeight()/64f);
+                    android.graphics.Paint p=new android.graphics.Paint(1);
+                    p.setColor(accent); p.setAlpha(28); c.drawCircle(32,32,32,p);
+                    p.setAlpha(255); p.setStrokeWidth(2.4f); p.setStyle(android.graphics.Paint.Style.STROKE);
+                    p.setStrokeJoin(android.graphics.Paint.Join.ROUND);
+                    android.graphics.Path line=new android.graphics.Path();
+                    if (shield) {
+                        line.moveTo(32,16); line.lineTo(45,21); line.cubicTo(45,36,45,40,32,48);
+                        line.cubicTo(19,40,19,36,19,21); line.close();
+                        line.moveTo(26,32); line.lineTo(30,36); line.lineTo(38,27);
+                    } else {
+                        line.moveTo(21,17); line.lineTo(35,17); line.lineTo(43,25); line.lineTo(43,47); line.lineTo(21,47); line.close();
+                        line.moveTo(35,17); line.lineTo(35,25); line.lineTo(43,25);
+                        line.moveTo(26,32); line.lineTo(38,32); line.moveTo(26,38); line.lineTo(38,38);
+                    }
+                    c.drawPath(line,p);
+                }
+            };
+            int size=dp(shield?64:80);
+            content.addView(icon,0,new LinearLayout.LayoutParams(size,size));
+            return this;
+        }
+        Page note(String text) {
+            TextView label = new TextView(IdentityActivity.this);
+            label.setText(text); label.setTextSize(16); label.setTextColor(ink);
+            label.setGravity(Gravity.CENTER);
+            label.setPadding(dp(8),dp(16),dp(8),dp(16));
+            return body(label);
+        }
+        Page choices(String[] items,Action action) {
+            for (int i=0;i<items.length;i++) {
+                int index=i;
+                Button b=button(items[i],false);
+                b.setOnClickListener(v->action.run(this,index));
+                LinearLayout.LayoutParams layout=new LinearLayout.LayoutParams(-1,-2);
+                layout.topMargin=dp(8);
+                content.addView(b,layout);
+            }
+            return this;
+        }
+        Page secondary(String text,Action action) {
+            Button b=button(text,false); b.setOnClickListener(v->action.run(this,0));
+            return body(b);
+        }
+        Page submit(String text,Action action) {
+            primary.setText(text);
+            if (action!=null) primary.setOnClickListener(v->action.run(this,0));
+            LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(-1,-2);
+            params.topMargin=dp(20);
+            content.addView(primary,params); return this;
+        }
+        void navigate() {
+            if (isFinishing() || isDestroyed()) return;
+            history.push(this); mount(this);
+        }
+        boolean active() { return !isFinishing() && history.peek()==this; }
+        void clear() { if (cleanup!=null) cleanup.run(); }
+    }
+}

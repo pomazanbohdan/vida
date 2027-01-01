@@ -1,6 +1,7 @@
 # Вигадані дані демо. Це не переклади: імена, повідомлення й назви файлів не локалізуються.
 # Вузли зі зразками поза прив'язаними списками. Стабільні шляхи UI IR.
 demoOnly:
+  - RCV-16/Content/Row recovery-bundle.vida
   - NOTE-46/Header/Frame/text
   - NOTE-46/Header/text[1]
   - NOTE-46/Content/Group

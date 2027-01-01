@@ -92,6 +92,29 @@ pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Pr
     let terms = Vec.new<str>()
     let limit: u64 = 0
     let pending = false
+    if parse_terms(args,update,mut limit,mut terms,mut pending)? != 0 { return 2 }
+    if !update && (args[0] != "search" || terms.is_empty() || pending) {
+        usage()?
+        return 2
+    }
+    if limit == 0 { limit = 20 }
+    use_index(update,quiet,terms,limit,brief)?
+}
+
+test "reject truncated and unrelated indexes" {
+    let valid = "name: awesome-blood\ntotal_entries: 1\npackages:\n- name: ui\n  repo: example\n"
+    assert packages(yaml.parse(valid)?).is_some()
+    assert packages(yaml.parse(std.text.replace(valid, ": 1", ": 2"))?).is_none()
+    assert packages(yaml.parse("name: unrelated")?).is_none()
+    assert packages(yaml.parse("name: awesome-blood\ntotal_entries: 1\npackages: [{name: ui}]")?).is_none()
+}
+
+test "all words must match across fields" {
+    assert matches("Tools UI.Android", ["android", "tools"])
+    assert !matches("tools", ["android", "tools"])
+}
+
+priv fn parse_terms(args: Vec<str>, update: bool, mut limit: u64, mut terms: Vec<str>, mut pending: bool) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
     for i in 1..args.len() {
         let arg = args[i]
         if pending {
@@ -112,14 +135,18 @@ pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Pr
             if !term.is_empty() { terms.push(move term) }
         }
     }
-    if !update && (args[0] != "search" || terms.is_empty() || pending) {
-        usage()?
-        return 2
-    }
-    if limit == 0 { limit = 20 }
+    0
+}
+
+fn cache_dir() -> str needs { std.sys.Env } {
     let home = std.sys.Env.var_non_empty("HOME") ?? "."
     let base = std.sys.Env.var_non_empty("LOCALAPPDATA") ?? std.sys.Env.var_non_empty("XDG_CACHE_HOME") ?? "$home/.cache"
     let dir = std.sys.Env.var_non_empty("BLOOD_INDEX_DIR") ?? "$base/awesome-blood"
+    move dir
+}
+
+priv fn use_index(update: bool, quiet: bool, terms: Vec<str>, limit: u64, brief: bool) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
+    let dir = cache_dir()
     let path = "$dir/index.yaml"
     let data = if update { download() ?? "" } else { std.sys.Fs.read_text(path) ?? "" }
     if data.is_empty() {
@@ -143,17 +170,4 @@ pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Pr
         }
     }
     0
-}
-
-test "reject truncated and unrelated indexes" {
-    let valid = "name: awesome-blood\ntotal_entries: 1\npackages:\n- name: ui\n  repo: example\n"
-    assert packages(yaml.parse(valid)?).is_some()
-    assert packages(yaml.parse(std.text.replace(valid, ": 1", ": 2"))?).is_none()
-    assert packages(yaml.parse("name: unrelated")?).is_none()
-    assert packages(yaml.parse("name: awesome-blood\ntotal_entries: 1\npackages: [{name: ui}]")?).is_none()
-}
-
-test "all words must match across fields" {
-    assert matches("Tools UI.Android", ["android", "tools"])
-    assert !matches("tools", ["android", "tools"])
 }

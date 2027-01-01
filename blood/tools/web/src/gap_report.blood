@@ -115,6 +115,30 @@ pub fn gaps(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Pro
     let json = args.contains("--json")
     let save = args.contains("--export")
     if save && json { return gap_error("Виберіть --json або --export")? }
+    let parsed = parse_gap_args(args,mut ids,mut filter,mut limit)?
+    if parsed != 0 { return parsed }
+    let key = vida.design.generation_key(vida.design.extraction_key()?)?
+    if !vida.design.current("../test-app/src/generated",key)? { return gap_error("Дані UI застаріли. Виконайте vd generate")? }
+    let status = vida.tools.exporter.generate(true)?
+    if status != 0 { return status }
+    let doc = std.json.Doc.parse(std.sys.Fs.read_text("../build/ui/vida-v1.json")?)?
+    let progress = std.json.Doc.parse(std.sys.Fs.read_text("../build/ui/progress.json")?)?
+    let .Some(pages) = doc.root().get("screens") else { return gap_error("Немає screens")? }
+    let all = collect_reviews(pages,progress.root(),vida.tools.exporter.token_scale()?)
+    let registry = yaml.parse(std.sys.Fs.read_text("../spec/ui/components.yaml")?)?
+    let hosts = native_hosts(registry)?
+    if hosts.len() != 2 { return gap_error("components.yaml: native.windows / native.android")? }
+    let minimum = minimum_touch()?
+    if minimum == 0 { return 1 }
+    let icons = std.json.Doc.parse(std.sys.Fs.read_text("../test-app/src/generated/icons.json")?)?
+    let bounds = touch_report(minimum)?
+    let selected = Vec.new<Review>()
+    if select_reviews(all,ids,filter,icons.root(),hosts,mut bounds,mut selected)? != 0 { return 1 }
+    let options = GapReport { json: json, save: save, limit: limit, filter: filter, targeted: !ids.is_empty() }
+    output_gaps(selected,minimum,key,options)?
+}
+
+fn parse_gap_args(args: Vec<str>, mut ids: Vec<str>, mut filter: str, mut limit: u64) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
     let i: u64 = 0
     while i < args.len() {
         let arg = args[i]
@@ -130,36 +154,16 @@ pub fn gaps(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Pro
         else if arg != "--json" && arg != "--export" { return gap_error("Невідомий аргумент $arg · vd gaps --help")? }
         i += 1
     }
-    let key = vida.design.generation_key(vida.design.extraction_key()?)?
-    if !vida.design.current("../test-app/src/generated",key)? { return gap_error("Дані UI застаріли. Виконайте vd generate")? }
-    let status = vida.tools.exporter.generate(true)?
-    if status != 0 { return status }
-    let doc = std.json.Doc.parse(std.sys.Fs.read_text("../build/ui/vida-v1.json")?)?
-    let progress = std.json.Doc.parse(std.sys.Fs.read_text("../build/ui/progress.json")?)?
-    let .Some(pages) = doc.root().get("screens") else { return gap_error("Немає screens")? }
-    let all = collect_reviews(pages,progress.root(),vida.tools.exporter.token_scale()?)
-    let registry = yaml.parse(std.sys.Fs.read_text("../spec/ui/components.yaml")?)?
-    let hosts = native_hosts(registry)?
-    if hosts.len() != 2 { return gap_error("components.yaml: native.windows / native.android")? }
-    let platform = yaml.parse(std.sys.Fs.read_text("../spec/ui/platforms.yaml")?)?
-    let .Some(root) = platform.root_id() else { return gap_error("platforms.yaml")? }
-    let .Some(touch) = platform.get(root,"min_touch") else { return gap_error("min_touch")? }
-    let minimum = platform.as_u64(touch) ?? 0
-    if minimum == 0 { return gap_error("min_touch")? }
-    let icons = std.json.Doc.parse(std.sys.Fs.read_text("../test-app/src/generated/icons.json")?)?
-    let bounds = touch_report(minimum)?
-    let seen = Set.new<str>()
-    let selected = Vec.new<Review>()
-    for row in all {
-        if !ids.is_empty() && !ids.contains(row.id) { continue }
-        let _ = seen.insert(row.id.clone())
-        let item = row.clone()
-        resolve_icons(mut item,icons.root())
-        for host in hosts { native_gaps(host,mut item) }
-        for hit in bounds.remove(row.id) ?? Vec.new<Finding>() { item.findings.push(hit.clone()) }
-        if matches_gap(item,filter) { selected.push(move item) }
-    }
-    for id in ids { if !seen.contains(id) { return gap_error("Немає екрана $id")? } }
+    0
+}
+
+struct GapReport { json: bool, save: bool, limit: u64, filter: str, targeted: bool }
+
+fn output_gaps(selected: Vec<Review>, minimum: u64, key: str, opts: GapReport) -> u8 needs { std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error } {
+    let json = opts.json
+    let save = opts.save
+    let filter = opts.filter
+    let limit = opts.limit
     let totals = tally(selected)
     if json || save {
         let modules = "null"
@@ -180,6 +184,30 @@ pub fn gaps(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Pro
         std.sys.Stdio.write_out("build/ui/gaps.json · ${selected.len()} екранів\n")?
         return 0
     }
-    show_gaps(selected,totals,limit,!ids.is_empty() || !filter.is_empty())?
+    show_gaps(selected,totals,limit,opts.targeted || !filter.is_empty())?
+    0
+}
+
+fn minimum_touch() -> u64 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, yaml.Error } {
+    let platform = yaml.parse(std.sys.Fs.read_text("../spec/ui/platforms.yaml")?)?
+    let .Some(root) = platform.root_id() else { let _ = gap_error("platforms.yaml")?; return 0 }
+    let .Some(touch) = platform.get(root,"min_touch") else { let _ = gap_error("min_touch")?; return 0 }
+    let minimum = platform.as_u64(touch) ?? 0
+    if minimum == 0 { let _ = gap_error("min_touch")?; return 0 }
+    minimum
+}
+
+fn select_reviews(all: Vec<Review>, ids: Vec<str>, filter: str, icons: std.json.DocNode, hosts: Vec<NativeHost>, mut bounds: Map<str,Vec<Finding>>, mut selected: Vec<Review>) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let seen = Set.new<str>()
+    for row in all {
+        if !ids.is_empty() && !ids.contains(row.id) { continue }
+        let _ = seen.insert(row.id.clone())
+        let item = row.clone()
+        resolve_icons(mut item,icons)
+        for host in hosts { native_gaps(host,mut item) }
+        for hit in bounds.remove(row.id) ?? Vec.new<Finding>() { item.findings.push(hit.clone()) }
+        if matches_gap(item,filter) { selected.push(move item) }
+    }
+    for id in ids { if !seen.contains(id) { return gap_error("Немає екрана $id")? } }
     0
 }

@@ -3,3 +3,8 @@ node_modules/
 __pycache__/
 test-app/dist/
 .claude/
+
+# Local Android Studio state and machine-specific SDK paths
+/.gradle/
+/.idea/
+/local.properties

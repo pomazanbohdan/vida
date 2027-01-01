@@ -5,6 +5,30 @@ pub fn text(n: std.json.DocNode, key: str) -> str {
     v.as_str() ?? ""
 }
 
+fn has_continue(n: std.json.DocNode) -> bool {
+    if n.get("text") is .Some(t) && text(t,"key") == "button.continue" { return true }
+    if n.get("children") is .Some(children) {
+        for i in 0..children.len() {
+            if children.at(i) is .Some(c) && has_continue(c) { return true }
+        }
+    }
+    false
+}
+
+// Reject only a repeated destination. A form may still need an explicit submit.
+fn check_choices(n: std.json.DocNode, mut direct: Set<str>, mut next: Set<str>) {
+    if n.get("action") is .Some(a) && text(a,"type") == "navigate" {
+        let kit = text(n,"kit")
+        if kit == "list-tile" || kit == "choice-card" { direct.insert(text(a,"to")) }
+        if kit == "button" && has_continue(n) { next.insert(text(a,"to")) }
+    }
+    if n.get("children") is .Some(children) {
+        for i in 0..children.len() {
+            if children.at(i) is .Some(c) { check_choices(c,mut direct,mut next) }
+        }
+    }
+}
+
 fn action(a: std.json.DocNode, ids: Set<str>, sheets: Set<str>) -> bool {
     let kind = text(a, "type")
     if kind == "confirm" {
@@ -17,6 +41,10 @@ fn action(a: std.json.DocNode, ids: Set<str>, sheets: Set<str>) -> bool {
     if kind == "navigate" || kind == "sheet" {
         return sheets.contains(text(a,"to")) == (kind == "sheet")
     }
+    local_action(a,kind)
+}
+
+fn local_action(a: std.json.DocNode, kind: str) -> bool {
     if kind == "set" {
         let .Some(value) = a.get("value") else { return false }
         return value.is_bool() && !text(a,"flag").is_empty()
@@ -87,8 +115,6 @@ pub fn validate(root: std.json.DocNode) -> str {
     if !messages.is_object() { return "invalid messages" }
     let ids = Set.new<str>()
     let kits = Set.new<str>()
-    let seen = Set.new<str>()
-    let nodes = Set.new<str>()
     if !collect(active, mut ids) || !collect(components, mut kits) { return "invalid registry" }
     if !screens.is_array() || screens.len() != ids.len() { return "screen count mismatch" }
     let sheets = Set.new<str>()
@@ -99,26 +125,28 @@ pub fn validate(root: std.json.DocNode) -> str {
             let _ = sheets.insert(text(s,"screen"))
         }
     }
+    validate_screens(screens,ids,sheets,kits,messages)
+}
+
+fn validate_screens(screens: std.json.DocNode, ids: Set<str>, sheets: Set<str>, kits: Set<str>, messages: std.json.DocNode) -> str {
+    let seen = Set.new<str>()
+    let nodes = Set.new<str>()
     for i in 0..screens.len() {
         let .Some(s) = screens.at(i) else { return "missing screen" }
         let id = text(s,"screen")
         if !valid_id(id) || !ids.contains(id) || seen.contains(id) { return "invalid screen $id" }
         let .Some(tree) = s.get("root") else { return "missing root $id" }
         if text(tree,"id") != id { return "wrong root $id" }
+        let direct = Set.new<str>()
+        let next = Set.new<str>()
+        check_choices(tree,mut direct,mut next)
+        for dest in next.items_view() {
+            if direct.contains(dest) { return "duplicate Continue $id -> $dest" }
+        }
         let issue = visit(tree, ids, sheets, kits, messages, mut nodes)
         if !issue.is_empty() { return issue }
-        let .Some(states) = s.get("states") else { return "missing states $id" }
-        let .Some(hot) = s.get("hotspots") else { return "missing hotspots $id" }
-        if !states.is_array() || !hot.is_array() { return "invalid arrays $id" }
-        for j in 0..states.len() {
-            let .Some(state) = states.at(j) else { return "missing state $id" }
-            if !ids.contains(state.as_str() ?? "") { return "unknown state $id" }
-        }
-        for j in 0..hot.len() {
-            let .Some(h) = hot.at(j) else { return "missing hotspot $id" }
-            let .Some(a) = h.get("action") else { return "missing action $id" }
-            if !action(a, ids, sheets) { return "invalid hotspot $id" }
-        }
+        let links = validate_links(s,id,ids,sheets)
+        if !links.is_empty() { return links }
         let _ = seen.insert(move id)
     }
     ""
@@ -140,4 +168,29 @@ test "validate version, paths, nested actions, references and duplicate nodes" {
     ] {
         assert !validate(std.json.Doc.parse(broken)?.root()).is_empty()
     }
+}
+
+test "Continue only conflicts with a direct choice to the same destination" {
+    let d = std.json.Doc.parse(r#"{"children":[{"kit":"choice-card","action":{"type":"navigate","to":"ABC-01"}},{"kit":"button","children":[{"text":{"key":"button.continue"}}],"action":{"type":"navigate","to":"ABC-01"}}]}"#)?
+    let direct = Set.new<str>()
+    let next = Set.new<str>()
+    check_choices(d.root(),mut direct,mut next)
+    assert direct.contains("ABC-01") && next.contains("ABC-01")
+    assert !next.contains("ABC-02")
+}
+
+fn validate_links(s: std.json.DocNode, id: str, ids: Set<str>, sheets: Set<str>) -> str {
+    let .Some(states) = s.get("states") else { return "missing states $id" }
+    let .Some(hot) = s.get("hotspots") else { return "missing hotspots $id" }
+    if !states.is_array() || !hot.is_array() { return "invalid arrays $id" }
+    for j in 0..states.len() {
+        let .Some(state) = states.at(j) else { return "missing state $id" }
+        if !ids.contains(state.as_str() ?? "") { return "unknown state $id" }
+    }
+    for j in 0..hot.len() {
+        let .Some(h) = hot.at(j) else { return "missing hotspot $id" }
+        let .Some(a) = h.get("action") else { return "missing action $id" }
+        if !action(a, ids, sheets) { return "invalid hotspot $id" }
+    }
+    ""
 }

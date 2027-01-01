@@ -1,0 +1,42 @@
+namespace vida.tools.gate
+
+fn needs_library_review(paths: str) -> bool {
+    for path in std.text.split(paths,"\0") {
+        if path.starts_with(".agents/") || path.starts_with(".claude/") { continue }
+        if path.ends_with(".blood") || adapter(std.text.lower(path)) || path.starts_with("spec/features/") { return true }
+    }
+    false
+}
+
+fn library_record(line: str) -> bool {
+    if !line.starts_with("+- ") { return false }
+    let fields = std.text.split(line," | ")
+    if fields.len() != 5 || std.text.trim(fields[0]) == "+-" { return false }
+    for field in fields { if std.text.trim(field).is_empty() { return false } }
+    if !fields[1].starts_with("blood-index search ") || std.text.trim(fields[1]) == "blood-index search" { return false }
+    if std.text.trim(fields[4]).len() < 12 { return false }
+    let choice = std.text.trim(fields[3])
+    if choice == "own" || choice == "refactor" { return true }
+    choice.starts_with("use ") && choice.len() > 4 && fields[2] != "none"
+}
+
+fn library_review(tree: Tree, paths: str) needs { std.sys.Process } fails { std.sys.IoError, Rejected } {
+    if !needs_library_review(paths) { return }
+    let log = "spec/verify/library-decisions.md"
+    let diff = git(tree,["diff","--cached","--no-ext-diff","--no-textconv","-U0","--",log.clone()])?
+    for line in std.text.split(diff,"\n") {
+        if library_record(line) { return }
+    }
+    fail Rejected { message: "C10 Додай до індексу новий запис у $log\n- функція | blood-index search запит | кандидати або none | use пакет / own / refactor | обґрунтування" }
+}
+
+test "library review requires a new staged decision and a query" {
+    assert needs_library_review("docs/a.md\0blood/apps/x.blood\0")
+    assert !needs_library_review("docs/a.md\0.agents/tool.js\0")
+    assert library_record("+- scan | blood-index search qr | qr | use qr | native QR decoding")
+    assert library_record("+- clamp | blood-index search clamp | none | own | single expression")
+    assert !library_record("+-  | blood-index search qr | qr | use qr | native QR decoding")
+    assert !library_record("- scan | blood-index search qr | qr | use qr | native QR decoding")
+    assert !library_record("+- scan | blood-index search  | none | own | single expression")
+    assert !library_record("+- scan | blood-index search qr | none | use qr | native QR decoding")
+}

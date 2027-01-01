@@ -28,15 +28,7 @@ fn build(raw: std.json.DocNode, proto: std.json.DocNode, mut error: str) -> Opti
         let body = tree(node,rects,links,mut pos,mut store)
         attached += links.owner.len()
         zones += links.hot.len()
-        let .Some(variants) = page.get("states") else { return .None }
-        if !variants.is_array() { return .None }
-        let states = Vec.new<str>()
-        let items = variants.elems()
-        while items.next(variants) is .Some(item) {
-            let .Some(child) = item.as_str() else { return .None }
-            let title = if proto.get(child) is .Some(other) { vida.ir.text(other,"name") } else { child.clone() }
-            states.push("[${quote(child)},${quote(title)}]")
-        }
+        let .Some(states) = page_states(page,proto) else { return .None }
         let title = quote(vida.ir.text(page,"name"))
         let prefix = std.text.split(id,"-")[0].clone()
         let entries = groups.remove(prefix) ?? Vec.new<str>()
@@ -50,15 +42,7 @@ fn build(raw: std.json.DocNode, proto: std.json.DocNode, mut error: str) -> Opti
         let .Some(entries) = groups.remove(prefix) else { return .None }
         files.insert("screens/s-$prefix.json","{${std.text.join(entries,",")}}")
     }
-    let svg = svg_rules()?
-    let images = Vec.new<str>()
-    for name in store.icon_order {
-        error = "Немає SVG для $name"
-        let .Some(source) = store.icons.lookup(name) else { return .None }
-        let image = normalize(vida.ir.text(icons,source),name,svg)?
-        if image.is_empty() { return .None }
-        images.push("${quote(name)}:${quote(image)}")
-    }
+    let .Some(images) = icon_entries(store,icons,mut error)? else { return .None }
     let controls = Vec.new<str>()
     for name in store.control_order {
         let .Some(value) = store.controls.remove(name) else { return .None }
@@ -68,4 +52,30 @@ fn build(raw: std.json.DocNode, proto: std.json.DocNode, mut error: str) -> Opti
     files.insert("icons.json","{${std.text.join(images,",")}}")
     error = ""
     .Some(Output { sections: move prefixes, files: move files, screens: ids.len(), attached: attached, overlays: zones, icons: images.len() })
+}
+
+fn page_states(page: std.json.DocNode, proto: std.json.DocNode) -> Option<Vec<str>> {
+    let .Some(variants) = page.get("states") else { return .None }
+    if !variants.is_array() { return .None }
+    let states = Vec.new<str>()
+    let items = variants.elems()
+    while items.next(variants) is .Some(item) {
+        let .Some(child) = item.as_str() else { return .None }
+        let title = if proto.get(child) is .Some(other) { vida.ir.text(other,"name") } else { child.clone() }
+        states.push("[${quote(child)},${quote(title)}]")
+    }
+    .Some(move states)
+}
+
+fn icon_entries(store: Assets, icons: std.json.DocNode, mut error: str) -> Option<Vec<str>> fails { regex.Refused, std.Malformed } {
+    let svg = svg_rules()?
+    let images = Vec.new<str>()
+    for name in store.icon_order {
+        error = "Немає SVG для $name"
+        let .Some(source) = store.icons.lookup(name) else { return .None }
+        let image = normalize(vida.ir.text(icons,source),name,svg)?
+        if image.is_empty() { return .None }
+        images.push("${quote(name)}:${quote(image)}")
+    }
+    .Some(move images)
 }

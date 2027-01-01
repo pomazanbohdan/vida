@@ -28,28 +28,8 @@ fn read_scope(doc: yaml.Doc, mut cfg: Scope) -> str {
     if !(doc.kind(kinds) is .Map) || !(doc.kind(rules) is .Map) { return "Некоректні kinds або rules" }
     let .Some(groups) = doc.get(root,"scope") else { return "Немає scope" }
     if !(doc.kind(groups) is .Seq) { return "Некоректний scope" }
-    for i in 0..doc.child_count(groups) {
-        let .Some(g) = doc.at(groups,i) else { return "Некоректна група" }
-        let types = names(doc,g,"types")
-        let ids = names(doc,g,"screens")
-        if types.is_empty() || ids.is_empty() { return "Порожня група states.yaml" }
-        for kind in types {
-            if !cfg.rules.contains(kind) {
-                let states = names(doc,rules,kind)
-                if states.is_empty() { return "Невідоме правило $kind" }
-                for value in states {
-                    if doc.get(kinds,value).is_none() { return "Невідомий стан $value" }
-                }
-                cfg.rules.insert(kind.clone(),move states)
-            }
-            for id in ids {
-                let assigned = cfg.types.remove(id) ?? Vec.new<str>()
-                if assigned.contains(kind) { return "Повтор типу $id $kind" }
-                assigned.push(kind.clone())
-                cfg.types.insert(id.clone(),move assigned)
-            }
-        }
-    }
+    let problem = assign_groups(doc,groups,kinds,rules,mut cfg)
+    if !problem.is_empty() { return problem }
     if doc.get(root,"standalone") is .Some(other) {
         if !(doc.kind(other) is .Seq) { return "Некоректний standalone" }
         for i in 0..doc.child_count(other) {
@@ -80,6 +60,32 @@ fn scope_error(cfg: Scope, known: Set<str>) -> str {
     }
     for id in cfg.separate.keys_view() {
         if !known.contains(id) { return "Невідомий екран standalone $id" }
+    }
+    ""
+}
+
+fn assign_groups(doc: yaml.Doc, groups: yaml.NodeId, kinds: yaml.NodeId, rules: yaml.NodeId, mut cfg: Scope) -> str {
+    for i in 0..doc.child_count(groups) {
+        let .Some(g) = doc.at(groups,i) else { return "Некоректна група" }
+        let types = names(doc,g,"types")
+        let ids = names(doc,g,"screens")
+        if types.is_empty() || ids.is_empty() { return "Порожня група states.yaml" }
+        for kind in types {
+            if !cfg.rules.contains(kind) {
+                let states = names(doc,rules,kind)
+                if states.is_empty() { return "Невідоме правило $kind" }
+                for value in states {
+                    if doc.get(kinds,value).is_none() { return "Невідомий стан $value" }
+                }
+                cfg.rules.insert(kind.clone(),move states)
+            }
+            for id in ids {
+                let assigned = cfg.types.remove(id) ?? Vec.new<str>()
+                if assigned.contains(kind) { return "Повтор типу $id $kind" }
+                assigned.push(kind.clone())
+                cfg.types.insert(id.clone(),move assigned)
+            }
+        }
     }
     ""
 }

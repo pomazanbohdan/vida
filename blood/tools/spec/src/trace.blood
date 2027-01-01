@@ -20,16 +20,7 @@ fn add_link(mut index: Map<str,Vec<str>>, id: str, value: str) {
 fn feature_links(f: Feature, mut out: Links, mut issues: Vec<str>) needs { std.sys.Fs } fails { std.sys.IoError } {
     let .Some(root) = f.doc.root_id() else { return }
     let status = field(f.doc,root,"status")
-    let docs = Vec.new<str>()
-    if f.doc.get(root,"contracts") is .Some(seq) {
-        if !(f.doc.kind(seq) is .Seq) { issues.push("${f.id}: contracts має бути списком") }
-        for name in list(f.doc,seq) {
-            if name.is_empty() || name.contains("/") || name.contains("\\") || name.contains("..") || !std.sys.Fs.exists("../docs/04-specifications/$name.md")? {
-                issues.push("${f.id}: немає технічного опису $name")
-            }
-            docs.push(name.clone())
-        }
-    }
+    let docs = contracts(f,root,mut issues)?
     if f.doc.get(root,"screens") is .Some(groups) {
         for i in 0..(f.doc.child_count(groups)/2) {
             let .Some(k) = f.doc.at(groups,i*2) else { continue }
@@ -127,14 +118,7 @@ pub fn trace(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { s
     let text = trace_text(rows)
     let hits: u64 = 0
     let missing: u64 = 0
-    for row in rows {
-        let gap = row.contains("\tunlinked\t")
-        if gap { missing += 1 }
-        if (q == "--gaps" && gap) || (!q.is_empty() && (row.starts_with("$q\t") || row.contains("/$q@"))) {
-            std.sys.Stdio.write_out("$row\n")?
-            hits += 1
-        }
-    }
+    show_links(rows,q,mut hits,mut missing)?
     if !q.is_empty() && q != "--write" && q != "--gaps" {
         if hits == 0 { std.sys.Stdio.write_err_bytes(std.bytes.of_str("Немає зв’язків для $q\n"))?; return 1 }
         return 0
@@ -159,4 +143,29 @@ test "trace distinguishes variants from approvals and catches missing targets" {
     assert rows[0].starts_with("AAA-01\tdirect\tfoo/R1@review")
     assert rows[1].starts_with("AAA-02\tvariant\t—\t—\tAAA-01")
     assert rows[2].contains("\tunlinked\t") && rows[3].contains("\tlayout\t")
+}
+
+fn contracts(f: Feature, root: yaml.NodeId, mut issues: Vec<str>) -> Vec<str> needs { std.sys.Fs } fails { std.sys.IoError } {
+    let docs = Vec.new<str>()
+    if f.doc.get(root,"contracts") is .Some(seq) {
+        if !(f.doc.kind(seq) is .Seq) { issues.push("${f.id}: contracts має бути списком") }
+        for name in list(f.doc,seq) {
+            if name.is_empty() || name.contains("/") || name.contains("\\") || name.contains("..") || !std.sys.Fs.exists("../docs/04-specifications/$name.md")? {
+                issues.push("${f.id}: немає технічного опису $name")
+            }
+            docs.push(name.clone())
+        }
+    }
+    move docs
+}
+
+fn show_links(rows: Vec<str>, q: str, mut hits: u64, mut missing: u64) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    for row in rows {
+        let gap = row.contains("\tunlinked\t")
+        if gap { missing += 1 }
+        if (q == "--gaps" && gap) || (!q.is_empty() && (row.starts_with("$q\t") || row.contains("/$q@"))) {
+            std.sys.Stdio.write_out("$row\n")?
+            hits += 1
+        }
+    }
 }

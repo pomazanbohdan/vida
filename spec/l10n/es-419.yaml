@@ -67,8 +67,6 @@ filter.author: {text: "Autor", source: "5fda23", state: machine}
 filter.type: {text: "Tipo", source: "3deb74", state: machine}
 segment.list: {text: "Lista", source: "a1fffa", state: machine}
 date.today: {text: "Hoy", source: "24345a", state: machine}
-onb.onb01.tagline: {text: "Tus espacios en tus dispositivos", source: "484219", state: machine}
-onb.onb01.intro: {text: "Los chats, notas y proyectos funcionan sin un servidor central.", source: "f1e38f", state: machine}
 onb.onb01.create: {text: "Crear un perfil nuevo", source: "2037ab", state: machine}
 onb.onb01.create_hint: {text: "Independiente de otras cuentas", source: "43cd37", state: machine}
 onb.onb01.restore: {text: "Restaurar un perfil existente", source: "ea02e8", state: machine}
@@ -89,6 +87,7 @@ onb.step_android: {text: "PASO {$n} DE 5 · SOLO ANDROID", source: "a38436", sta
 onb.onb02.title: {text: "Cómo te verán", source: "8a5e0e", state: machine}
 onb.onb02.hint: {text: "Verán estos campos las personas con quienes compartas tu perfil.", source: "690c83", state: machine}
 button.add_photo: {text: "Añadir foto", source: "d14349", state: machine}
+button.add_photo.notice: {text: "Se abrirá el selector de fotos", source: "ba672c", state: machine}
 button.back: {text: "Atrás", source: "b52b36", state: machine}
 onb.onb03.header: {text: "No guardado", source: "3d5640", state: machine}
 onb.onb03.title: {text: "No se creó el perfil", source: "0d255a", state: machine}
@@ -106,7 +105,7 @@ onb.onb04.contacts_hint: {text: "Fichas de personas", source: "e4b372", state: m
 onb.onb05.body: {text: "Recuperación pospuesta: si pierdes el dispositivo, no podrás recuperar el acceso.", source: "101f96", state: machine}
 onb.onb05.setup: {text: "Configurar ahora", source: "ab6d6d", state: machine}
 onb.onb06.title: {text: "¿Añadir contactos?", source: "f95860", state: machine}
-onb.onb06.body: {text: "Elige personas del teléfono. El módulo Contactos solo se activa en tu espacio personal.", source: "5ee8ec", state: machine}
+onb.onb06.body: {text: "El módulo Contactos solo se activa en tu espacio personal.", source: "7b8b2a", state: machine}
 onb.onb06.pick: {text: "Elegir del teléfono", source: "631184", state: machine}
 button.skip: {text: "Omitir", source: "3da474", state: machine}
 onb.onb07.title: {text: "¿Estar conectado más a menudo?", source: "752123", state: machine}
@@ -119,7 +118,6 @@ onb.onb08.allow: {text: "Permitir y activar", source: "1a22eb", state: machine}
 onb.onb08.keep: {text: "Mantener el modo normal", source: "524c24", state: machine}
 onb.onb09.header: {text: "DIÁLOGO DEL SISTEMA ANDROID", source: "1a4f79", state: machine}
 onb.onb09.title: {text: "¿Permitir que VIDA envíe notificaciones?", source: "11becd", state: machine}
-onb.onb09.note: {text: "Este cuadro lo muestra Android, no VIDA.", source: "d7789c", state: machine}
 button.allow: {text: "Permitir", source: "3ad0e3", state: machine}
 button.dont_allow: {text: "No permitir", source: "63da96", state: machine}
 onb.onb10.title: {text: "Sigue el modo normal", source: "382257", state: machine}
@@ -1465,7 +1463,6 @@ rcv.keep_as_is: {text: "Dejar así", source: "35aa9f", state: machine}
 rcv.read_back_and_opened_from_location: {text: "Se volvió a leer y abrir desde la ubicación de guardado", source: "514266", state: machine}
 rcv.verified_copy: {text: "Copia verificada", source: "fbb70b", state: machine}
 rcv.recovery_not_configured: {text: "La recuperación no está configurada", source: "024492", state: machine}
-rcv.recovery_heading: {text: "RECUPERACIÓN", source: "b668d9", state: machine}
 rcv.restore_profile: {text: "Restaurar perfil", source: "28b160", state: machine}
 rcv.file_selected: {text: "Archivo seleccionado", source: "efca39", state: machine}
 rcv.file_did_not_open: {text: "El archivo no se abrió. No se abrieron datos. Verifica la contraseña o elige otro archivo.", source: "388849", state: machine}
@@ -1759,7 +1756,6 @@ web.development_upper: {text: "DESARROLLO", source: "4bf9f8", state: machine}
 web.community_menu: {text: "Menú de la comunidad", source: "af3edc", state: machine}
 web.channel_general: {text: "# General", source: "2eb070", state: machine}
 web.write_to_channel: {text: "Escribir en «{$name}»", source: "bea411", state: machine}
-web.choose_invite_method: {text: "Elige cómo pasar la invitación.", source: "fbe03c", state: machine}
 web.scan_qr_camera: {text: "Escanear QR con la cámara", source: "d1c9c3", state: machine}
 win.activity: {text: "Actividad", source: "81c0d9", state: machine}
 win.device_online: {text: "Dispositivo en línea", source: "5b9f7c", state: machine}
@@ -2839,3 +2835,5 @@ fmt.gb: {text: "{$gb} GB", source: "2f957a", state: machine}
 fmt.date_time: {text: "{$date}, {$time}", source: "aff612", state: machine}
 fmt.month: {text: "{$month}", source: "63fbdb", state: machine}
 fmt.duration: {text: "{$h} h {$m} min", source: "9a5a30", state: machine}
+nav.devices: {text: "Dispositivos", source: "df485c", state: machine}
+rcv.save_profile: {text: "Guardar perfil", source: "f597c0", state: machine}

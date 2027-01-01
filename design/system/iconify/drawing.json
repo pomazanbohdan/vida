@@ -1,0 +1,31 @@
+{
+  "patterns": [
+    ".drawPath(",
+    ".drawLine(",
+    ".drawCircle(",
+    ".canvas(",
+    ".bezierCurveTo(",
+    "<svg",
+    "<vector ",
+    ".moveTo(",
+    ".lineTo(",
+    ".cubicTo(",
+    ".quadTo(",
+    ".cubic_bezier(",
+    ".strokePath(",
+    "new Path(",
+    ".drawArc(",
+    ".drawOval(",
+    "Path2D(",
+    "data:image/svg"
+  ],
+  "legacy": {
+    "apps/web/host/browser.js": "cc53b709b7f3378063a14e5fac8c855ee10be0561e1a00aa78f37b25611b4125",
+    "apps/mobile/android/AvatarCrop.java": "f6e701ad4c1d424791855b19b19124b3fc69818727d7be0009d53f128c728998",
+    "apps/mobile/android/IdentityActivity.java": "56086a7884a8e4020667f41f55785b2f0dfecc118020626bb0fa4e2445bc3170",
+    "apps/mobile/android/InlineQr.java": "dac2d0c6af442bbe9d95026f33b49ddbbb298699d8d7b491e178188708f61047",
+    "apps/mobile/android/onboarding.blood": "0af80874a1fb024c4fd6fac59b7c2a31ca2e0542ecae63fb560c446ba22c9425",
+    "apps/mobile/android/PasswordField.java": "71eb6f1a5cdf09785b94cb5104cb967ad7412ccf88e27ffe70243fe42ec54683",
+    "apps/mobile/android/view.blood": "0e1e760d72d637474997cfdb40ce2ecb35fc60c2ea7730be29bdb1a196d48a0a"
+  }
+}

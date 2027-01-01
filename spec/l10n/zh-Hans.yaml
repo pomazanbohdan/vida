@@ -67,8 +67,6 @@ filter.author: {text: "作者", source: "5fda23", state: machine}
 filter.type: {text: "类型", source: "3deb74", state: machine}
 segment.list: {text: "列表", source: "a1fffa", state: machine}
 date.today: {text: "今天", source: "24345a", state: machine}
-onb.onb01.tagline: {text: "你的空间，在你的设备上", source: "484219", state: machine}
-onb.onb01.intro: {text: "聊天、笔记和项目无需中央服务器即可使用。", source: "f1e38f", state: machine}
 onb.onb01.create: {text: "创建新身份", source: "2037ab", state: machine}
 onb.onb01.create_hint: {text: "独立于其他账户", source: "43cd37", state: machine}
 onb.onb01.restore: {text: "恢复现有身份", source: "ea02e8", state: machine}
@@ -89,6 +87,7 @@ onb.step_android: {text: "第 {$n} 步，共 5 步 · 仅限 Android", source: "
 onb.onb02.title: {text: "他人眼中的你", source: "8a5e0e", state: machine}
 onb.onb02.hint: {text: "你向其公开身份的人会看到这些内容。", source: "690c83", state: machine}
 button.add_photo: {text: "添加照片", source: "d14349", state: machine}
+button.add_photo.notice: {text: "将打开照片选择器", source: "ba672c", state: machine}
 button.back: {text: "返回", source: "b52b36", state: machine}
 onb.onb03.header: {text: "未保存", source: "3d5640", state: machine}
 onb.onb03.title: {text: "未能创建身份", source: "0d255a", state: machine}
@@ -106,7 +105,7 @@ onb.onb04.contacts_hint: {text: "人物名片", source: "e4b372", state: machine
 onb.onb05.body: {text: "恢复设置已推迟：设备丢失后将无法找回访问权限。", source: "101f96", state: machine}
 onb.onb05.setup: {text: "立即设置", source: "ab6d6d", state: machine}
 onb.onb06.title: {text: "添加联系人？", source: "f95860", state: machine}
-onb.onb06.body: {text: "从手机中选择联系人。“联系人”模块仅在个人空间启用。", source: "5ee8ec", state: machine}
+onb.onb06.body: {text: "“联系人”模块仅在个人空间启用。", source: "7b8b2a", state: machine}
 onb.onb06.pick: {text: "从手机选择", source: "631184", state: machine}
 button.skip: {text: "跳过", source: "3da474", state: machine}
 onb.onb07.title: {text: "要更频繁地保持连接吗？", source: "752123", state: machine}
@@ -119,7 +118,6 @@ onb.onb08.allow: {text: "允许并启用", source: "1a22eb", state: machine}
 onb.onb08.keep: {text: "保留普通模式", source: "524c24", state: machine}
 onb.onb09.header: {text: "ANDROID 系统窗口", source: "1a4f79", state: machine}
 onb.onb09.title: {text: "允许 VIDA 发送通知吗？", source: "11becd", state: machine}
-onb.onb09.note: {text: "此窗口由 Android 显示，而非 VIDA。", source: "d7789c", state: machine}
 button.allow: {text: "允许", source: "3ad0e3", state: machine}
 button.dont_allow: {text: "不允许", source: "63da96", state: machine}
 onb.onb10.title: {text: "仍为普通模式", source: "382257", state: machine}
@@ -1465,7 +1463,6 @@ rcv.keep_as_is: {text: "保持原样", source: "35aa9f", state: machine}
 rcv.read_back_and_opened_from_location: {text: "已从保存位置重新读取并打开", source: "514266", state: machine}
 rcv.verified_copy: {text: "已验证副本", source: "fbb70b", state: machine}
 rcv.recovery_not_configured: {text: "恢复设置未配置", source: "024492", state: machine}
-rcv.recovery_heading: {text: "恢复", source: "b668d9", state: machine}
 rcv.restore_profile: {text: "恢复个人资料", source: "28b160", state: machine}
 rcv.file_selected: {text: "已选择文件", source: "efca39", state: machine}
 rcv.file_did_not_open: {text: "文件未打开。没有打开任何数据。请检查密码或选择其他文件。", source: "388849", state: machine}
@@ -1759,7 +1756,6 @@ web.development_upper: {text: "开发", source: "4bf9f8", state: machine}
 web.community_menu: {text: "社区菜单", source: "af3edc", state: machine}
 web.channel_general: {text: "# 综合", source: "2eb070", state: machine}
 web.write_to_channel: {text: "在“{$name}”中写消息", source: "bea411", state: machine}
-web.choose_invite_method: {text: "选择如何传递邀请。", source: "fbe03c", state: machine}
 web.scan_qr_camera: {text: "用相机扫描二维码", source: "d1c9c3", state: machine}
 win.activity: {text: "活动", source: "81c0d9", state: machine}
 win.device_online: {text: "设备在线", source: "5b9f7c", state: machine}
@@ -2839,3 +2835,5 @@ fmt.gb: {text: "{$gb} GB", source: "2f957a", state: machine}
 fmt.date_time: {text: "{$date} {$time}", source: "aff612", state: machine}
 fmt.month: {text: "{$month}", source: "63fbdb", state: machine}
 fmt.duration: {text: "{$h} 小时 {$m} 分钟", source: "9a5a30", state: machine}
+nav.devices: {text: "设备", source: "df485c", state: machine}
+rcv.save_profile: {text: "保存个人资料", source: "f597c0", state: machine}

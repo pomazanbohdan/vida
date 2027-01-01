@@ -80,6 +80,20 @@ fn validate(ids: Vec<str>, root: std.json.DocNode, mut result: Vec<str>, mut rev
     if !root.is_object() { return "Очікується об’єкт" }
     let choices = Map.new<str,Vec<str>>()
     for id in ids { choices.insert(id.clone(),Vec.new<str>()) }
+    let problem = read_choices(root,mut choices)
+    if !problem.is_empty() { return problem }
+    for id in ids {
+        let types = choices.remove(id) ?? Vec.new<str>()
+        if types.is_empty() { return "Пропуск $id" }
+        if types.len() > 1 && (types.contains("review") || types.contains("other")) { return "Суперечність $id" }
+        if types.contains("review") { review += 1 }
+        types.sort()
+        result.push("{\"id\":${std.json.encode(id)},\"types\":${std.json.encode(types)}}")
+    }
+    ""
+}
+
+fn read_choices(root: std.json.DocNode, mut choices: Map<str,Vec<str>>) -> str {
     let fields = root.fields()
     let allowed: Vec<str> = ["list","form","detail","search","other","review"]
     while fields.next(root) is .Some(f) {
@@ -94,14 +108,6 @@ fn validate(ids: Vec<str>, root: std.json.DocNode, mut result: Vec<str>, mut rev
             types.push(kind.clone())
             choices.insert(move id,move types)
         }
-    }
-    for id in ids {
-        let types = choices.remove(id) ?? Vec.new<str>()
-        if types.is_empty() { return "Пропуск $id" }
-        if types.len() > 1 && (types.contains("review") || types.contains("other")) { return "Суперечність $id" }
-        if types.contains("review") { review += 1 }
-        types.sort()
-        result.push("{\"id\":${std.json.encode(id)},\"types\":${std.json.encode(types)}}")
     }
     ""
 }
