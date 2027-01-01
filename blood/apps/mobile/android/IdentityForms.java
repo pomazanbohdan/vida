@@ -171,13 +171,6 @@ final class IdentityForms {
         if (op == 2) { protect(name); return; }
         if (op == 6) { invitation(""); return; }
 
-        if (op == 3) {
-            IdentityActivity.Page restore=page(t("web.restore_from_file")).emblem(false)
-                .note(t("prf.app_select_recovery_file"))
-                .submit(t("rcv.choose_recovery_file"),(d,i)->pick(3));
-            restore.navigate();
-            return;
-        }
         pick(op);
     }
     private void pick(int op) {

@@ -154,14 +154,13 @@ fn onboarding(p: vida.ui.Palette, s: vida.ui.State, rows: [vida.ui.Entry], dict:
     v.col("onboarding${s.slot}",ui.Box { h: .Fill, style: screen, pad: ui.Insets { top: 42.0, bottom: 32.0 } }) { mut v =>
         v.scroll("body",ui.Box { h: .Fill, pad, gap: 10.0 }) { mut v =>
             if restore {
-                v.row("header",ui.Box { align: .Center, gap: 8.0 }) { mut v =>
-                    header_action(p, mut v,"back",vida.ui.tr(dict,"button.back",vida.ui.BACK),.Back)
-                    caption(p, mut v,"title",rows[0].label,26.0)
-                }
-                item(p, mut v,"package",rows[1],vida.ui.tr(dict,"prf.app_backup_name_photo_file","Name and photo backup · .vida"))
+                caption(p, mut v,"heading",rows[0].label,26.0)
+                item(p, mut v,"package",rows[1],vida.ui.tr(dict,"rcv.vida_file_you_saved","The .vida file you saved"))
             } else if link { device(p, rows,dict,mut v) }
             else { locales(p, s,rows,dict,mut v) }
         }
+        // At startup after a lost profile there is nowhere to go back to.
+        if restore && s.depth > 0 { button(p, mut v,"back",vida.ui.tr(dict,"button.back",vida.ui.BACK),.Back) }
     }
     true
 }
