@@ -1,5 +1,11 @@
-#!/usr/bin/env bash
-# The gate is Blood code (blood/tools/review); this only starts it.
-set -euo pipefail
-cd "$(git rev-parse --show-toplevel)/blood"
+#!/bin/sh
+# The gate is Blood code (blood/tools/review); this only starts it with the pinned compiler.
+cd "$(git rev-parse --show-toplevel)/blood" || exit 1
+. ../.toolchain
+sdk="../build/toolchain${VERSION##*.}/bin"
+if [ -x "$sdk/blood.exe" ]; then export PATH="$(cd "$sdk" && pwd):$PATH"; fi
+case "$(blood --version)" in
+  "blood $VERSION "*) ;;
+  *) echo "VIDA requires Blood $VERSION in PATH or $sdk" >&2; exit 1 ;;
+esac
 exec blood run --slot ui-review --frozen vida.review.main -- "$@"
