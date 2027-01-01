@@ -2837,3 +2837,78 @@ fmt.month: {text: "{$month}", source: "63fbdb", state: machine}
 fmt.duration: {text: "{$h} Std. {$m} Min.", source: "9a5a30", state: machine}
 nav.devices: {text: "Geräte", source: "df485c", state: machine}
 rcv.save_profile: {text: "Profil speichern", source: "f597c0", state: machine}
+prf.invite_address: {text: "Einladungsadresse", source: "a07f70", state: machine}
+prf.scan_new: {text: "QR-Code auf dem neuen Gerät scannen", source: "a424d3", state: machine}
+nav.current_profile_label: {text: "Aktuelles Profil", source: "323e02", state: machine}
+prf.app_avatar_frame: {text: "Avatar-Ausschnitt", source: "c54f3c", state: machine}
+prf.app_photo_zoom: {text: "Fotozoom", source: "a25d18", state: machine}
+prf.app_profile_photo: {text: "Profilfoto", source: "33f385", state: machine}
+prf.app_anyone_with_link: {text: "Alle mit Link", source: "256709", state: machine}
+prf.app_nickname: {text: "Spitzname", source: "ce2bd9", state: machine}
+prf.app_generate_nickname: {text: "Anderer Spitzname", source: "8897a6", state: machine}
+prf.app_choose_photo: {text: "Foto auswählen", source: "4a7ede", state: machine}
+prf.app_remove_photo: {text: "Foto entfernen", source: "c8f5ed", state: machine}
+prf.app_visibility_local: {text: "Sichtbarkeit · lokale Einstellungen. Nichts wird veröffentlicht.", source: "9bdabc", state: machine}
+prf.app_name: {text: "Name", source: "709a23", state: machine}
+prf.app_backup_name_photo: {text: "Kopie von Name und Foto speichern", source: "1cfcd3", state: machine}
+prf.app_save_failed: {text: "Speichern fehlgeschlagen", source: "0a4444", state: machine}
+prf.app_change_visibility: {text: "Sichtbarkeit ändern?", source: "588e09", state: machine}
+prf.app_future_sharing: {text: "Diese Einstellung gilt für späteres Teilen. Jetzt wird nichts gesendet.", source: "da1c6d", state: machine}
+prf.app_link_device: {text: "Gerät verknüpfen", source: "1ca532", state: machine}
+prf.app_open_devices_hint: {text: "Öffne auf deinem vertrauenswürdigen Gerät „Geräte“.", source: "e7bc74", state: machine}
+prf.app_own_invites_only: {text: "Verwende nur eigene Einladungen. Die Vertrauensprüfung ist noch nicht verfügbar.", source: "7e7166", state: machine}
+prf.app_cannot_open_profile: {text: "Profil kann nicht geöffnet werden", source: "30a76d", state: machine}
+prf.app_select_recovery_file: {text: "Wähle deine gespeicherte .vida-Datei.\nDas Passwort gibst du auf dem nächsten Bildschirm ein.", source: "7f65a6", state: machine}
+prf.app_no_compatible_app: {text: "Keine passende App. Wähle eine Datei oder gib Text ein.", source: "8d45c8", state: machine}
+prf.app_enter_name: {text: "Name eingeben", source: "7e5fe9", state: machine}
+prf.app_passwords_differ: {text: "Passwörter stimmen nicht überein", source: "d69c3b", state: machine}
+prf.app_passwords_match: {text: "Passwörter stimmen überein", source: "5e0655", state: machine}
+prf.app_common_password: {text: "Häufiges Passwort. Wähle ein anderes.", source: "e6fda6", state: machine}
+prf.app_password_list_unavailable: {text: "Passwortliste nicht verfügbar", source: "214853", state: machine}
+prf.app_saving: {text: "Wird gespeichert…", source: "56a228", state: machine}
+prf.app_backup_failed: {text: "Kopie konnte nicht erstellt werden", source: "aa29ce", state: machine}
+prf.app_checking: {text: "Wird geprüft…", source: "820d60", state: machine}
+prf.app_profile_exists: {text: "Profil bereits vorhanden", source: "e76cf3", state: machine}
+prf.app_add_local_profile: {text: "Lokales Profil hinzufügen?", source: "9e4354", state: machine}
+prf.app_switch_profile: {text: "Zum Profil wechseln", source: "6f3751", state: machine}
+prf.app_wrong_password: {text: "Falsches Passwort oder beschädigte Datei", source: "70cef9", state: machine}
+prf.app_local_profile: {text: "Lokales Profil", source: "52e2b3", state: machine}
+prf.app_invite_qr: {text: "Einladungs-QR-Code", source: "c5b438", state: machine}
+prf.app_qr_error: {text: "QR-Fehler", source: "9361da", state: machine}
+prf.app_expires_in: {text: "Läuft ab in", source: "0a49c3", state: machine}
+prf.app_invite_expired: {text: "Einladung abgelaufen", source: "dbd76a", state: machine}
+prf.app_no_share_target: {text: "Keine App zum Teilen", source: "13aeb9", state: machine}
+prf.app_no_file_manager: {text: "Kein Dateimanager", source: "d3e0f3", state: machine}
+prf.app_write_failed: {text: "Schreiben fehlgeschlagen", source: "0a4444", state: machine}
+prf.app_invalid_invite: {text: "Ungültige Einladung", source: "f47b38", state: machine}
+prf.app_trust_unavailable: {text: "Vertrauensprüfung nicht verfügbar. Gerät nicht verknüpft.", source: "f469d9", state: machine}
+prf.app_missing_file: {text: "Datei fehlt", source: "1df0dc", state: machine}
+prf.app_anonymous: {text: "Anonym", source: "9bed51", state: machine}
+prf.app_weak: {text: "Schwach", source: "8bfada", state: machine}
+prf.app_short: {text: "Kurz", source: "0fe7d8", state: machine}
+prf.app_strong: {text: "Stark", source: "cf8468", state: machine}
+prf.app_characters: {text: "Zeichen", source: "aa908a", state: machine}
+prf.app_backup_not_saved: {text: "Kopie nicht gespeichert. Versuche es erneut.", source: "500581", state: machine}
+prf.app_copy_on_device_only: {text: "Kopie nur auf diesem Gerät", source: "3111f9", state: machine}
+prf.app_replace_local_copy: {text: "Lokale Kopie ersetzen?", source: "5a07df", state: machine}
+prf.app_old_copy_replaced: {text: "Die bisherige Kopie auf dem Gerät wird ersetzt.", source: "7cfab1", state: machine}
+prf.app_replace: {text: "Ersetzen", source: "a7cf7b", state: machine}
+prf.app_copy_saved: {text: "Kopie gespeichert", source: "56fd65", state: machine}
+prf.app_crop_photo: {text: "Foto zuschneiden", source: "93c698", state: machine}
+prf.app_rotate: {text: "Um 90° drehen", source: "eaa1ae", state: machine}
+prf.app_reset: {text: "Zurücksetzen", source: "44c57a", state: machine}
+prf.app_use_photo: {text: "Verwenden", source: "a75e1e", state: machine}
+prf.app_vdbn_unavailable: {text: "VDBN1-Format. Schlüsselwiederherstellung nicht verfügbar.", source: "10e71e", state: machine}
+prf.app_unsupported_file: {text: "Nicht unterstützte oder beschädigte Datei", source: "c63d82", state: machine}
+prf.app_qr_scanner: {text: "QR-Scanner", source: "b6d887", state: machine}
+prf.app_scan_hint: {text: "Öffne auf deinem vertrauenswürdigen Gerät Profil → Gerät verknüpfen. Richte die Kamera auf den QR-Code.", source: "1700b3", state: machine}
+prf.app_camera_unavailable: {text: "Kamera nicht verfügbar. Füge eine Einladung ein oder öffne eine Datei.", source: "f4f014", state: machine}
+prf.app_hide_password: {text: "Passwort verbergen", source: "e40123", state: machine}
+prf.app_profile_unavailable: {text: "Profil nicht verfügbar", source: "a71ecd", state: machine}
+prf.app_link_this_device: {text: "Dieses Gerät verknüpfen", source: "bf5e5c", state: machine}
+prf.app_space_unavailable: {text: "Bereich nicht verfügbar", source: "c29b2e", state: machine}
+prf.app_add_profile_plus: {text: "+ Profil hinzufügen", source: "ef0429", state: machine}
+prf.app_manage_active_profile: {text: "Aktives Profil verwalten", source: "bbb94d", state: machine}
+prf.app_name_and_photo: {text: "Name und Foto", source: "4d17ec", state: machine}
+prf.app_link_hint: {text: "Öffne auf deinem vertrauenswürdigen Gerät Profil → Gerät verknüpfen. Die Vertrauensprüfung ist noch nicht verfügbar.", source: "ffe89a", state: machine}
+prf.app_backup_name_photo_file: {text: "Kopie von Name und Foto · .vida", source: "d0ec13", state: machine}

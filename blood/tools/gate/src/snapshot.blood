@@ -47,7 +47,7 @@ fn checkout(root: Tree, tree: Tree, index: str, oid: str) needs { std.sys.Proces
     } else {
         let _ = git(tree,["read-tree",oid.clone()])?
     }
-    let _ = git(tree,["-c","core.autocrlf=false","checkout-index","-a","-f"])?
+    let _ = git(tree,["-c","core.autocrlf=false","checkout-index","-u","-a","-f"])?
     if std.sys.Fs.exists(join(tree.root,"node_modules"))? || std.sys.Fs.exists(join(tree.root,"build"))? { fail Rejected { message: "C0 заборонені шляхи в індексі" } }
     std.sys.Fs.make_dir_all(join(root.root,"build/cache"))?
     std.sys.Fs.make_dir_all(join(tree.root,"build"))?

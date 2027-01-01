@@ -16,15 +16,14 @@ struct Feature { name: str, spec: str, prefix: str, stage: Stage, screens: Vec<s
 fn registry() -> Vec<Feature> {
     [
         Feature { name: "onboarding", spec: "identity", prefix: "ONB-", stage: .Approved, screens: ["ONB-01"] },
-        Feature { name: "profile", spec: "identity", prefix: "PRF-", stage: .Approved, screens: ["ONB-02"] },
         Feature { name: "recovery", spec: "identity", prefix: "RCV-", stage: .Approved, screens: ["RCV-01","RCV-15","RCV-16"] },
         Feature { name: "devices", spec: "identity", prefix: "DEV-", stage: .Approved, screens: ["DEV-02","DEV-04","DEV-05"] },
         Feature { name: "formats", spec: "localization", prefix: "SET-", stage: .Approved, screens: ["SET-01","SET-03","SET-21","SET-32","SET-33","SET-34","SET-35"] },
-        Feature { name: "home", spec: "identity", prefix: "NAV-", stage: .Approved, screens: ["NAV-01","NAV-03","NAV-02","PRF-01","PRF-02","PRF-11","NAV-05","NAV-28","NAV-10"] }
+        Feature { name: "home", spec: "identity", prefix: "NAV-", stage: .Approved, screens: ["NAV-01","NAV-03","NAV-02","PRF-01","PRF-02","PRF-11","NAV-28","NAV-10"] }
     ]
 }
 
-fn release_pages() -> Vec<str> {
+pub fn release_pages() -> Vec<str> {
     let pages = Vec.new<str>()
     for group in registry() {
         if !include_stage(group.stage,false) { continue }
@@ -33,7 +32,7 @@ fn release_pages() -> Vec<str> {
     move pages
 }
 
-fn scoped_words(dict: std.json.DocNode, keys: Vec<str>) -> str {
+pub fn scoped_words(dict: std.json.DocNode, keys: Vec<str>) -> str {
     let fields = Vec.new<str>()
     for key in keys {
         if dict.get(key) is .Some(value) { fields.push("${std.json.encode(key)}:${value.encode()}") }

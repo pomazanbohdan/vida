@@ -103,10 +103,10 @@ pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Pr
 
 test "reject truncated and unrelated indexes" {
     let valid = "name: awesome-blood\ntotal_entries: 1\npackages:\n- name: ui\n  repo: example\n"
-    assert packages(yaml.parse(valid)?).is_some()
-    assert packages(yaml.parse(std.text.replace(valid, ": 1", ": 2"))?).is_none()
-    assert packages(yaml.parse("name: unrelated")?).is_none()
-    assert packages(yaml.parse("name: awesome-blood\ntotal_entries: 1\npackages: [{name: ui}]")?).is_none()
+    assert packages(yaml.Doc.parse(valid)?).is_some()
+    assert packages(yaml.Doc.parse(std.text.replace(valid, ": 1", ": 2"))?).is_none()
+    assert packages(yaml.Doc.parse("name: unrelated")?).is_none()
+    assert packages(yaml.Doc.parse("name: awesome-blood\ntotal_entries: 1\npackages: [{name: ui}]")?).is_none()
 }
 
 test "all words must match across fields" {
@@ -153,7 +153,7 @@ priv fn use_index(update: bool, quiet: bool, terms: Vec<str>, limit: u64, brief:
         if update { return error("Download failed. Cache unchanged.")? }
         return error("Cannot read $path. Run blood-index update first.")?
     }
-    let doc = yaml.parse(data) catch {
+    let doc = yaml.Doc.parse(data) catch {
         yaml.Error { line, .. } => return error("Invalid YAML at line $line. Cache unchanged.")?,
     }
     let .Some(items) = packages(doc) else {

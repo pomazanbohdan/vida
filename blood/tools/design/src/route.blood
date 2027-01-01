@@ -45,7 +45,7 @@ fn describe(doc: yaml.Doc, id: str) -> Option<str> {
 
 fn patch_routes(text: str, id: str, changes: std.json.DocNode) -> Option<str> fails { yaml.Error } {
     if !changes.is_object() { return .None }
-    let r = routes(yaml.parse(text)?,id) ?? return .None
+    let r = routes(yaml.Doc.parse(text)?,id) ?? return .None
     let fields = changes.fields()
     while fields.next(changes) is .Some(f) {
         let key = f.key_str()
@@ -56,7 +56,7 @@ fn patch_routes(text: str, id: str, changes: std.json.DocNode) -> Option<str> fa
     }
     let value = encoded(r)
     let .Some(next) = replace_route(text,id,value,r.found) else { return .None }
-    let check = routes(yaml.parse(next)?,id) ?? return .None
+    let check = routes(yaml.Doc.parse(next)?,id) ?? return .None
     if !check.found || encoded(check) != value { return .None }
     .Some(move next)
 }
@@ -67,7 +67,7 @@ fn route(args: Vec<str>) -> u8 needs { std.sys.Stdio, std.sys.Fs } fails { std.s
     let text = std.sys.Fs.read_text(path)?
     let id = args[0]
     if args.len() == 1 {
-        let .Some(line) = describe(yaml.parse(text)?,id) else { return err("Перевірте ID та маршрути $id")? }
+        let .Some(line) = describe(yaml.Doc.parse(text)?,id) else { return err("Перевірте ID та маршрути $id")? }
         std.sys.Stdio.write_out("$line\n")?
         return 0
     }
@@ -75,7 +75,7 @@ fn route(args: Vec<str>) -> u8 needs { std.sys.Stdio, std.sys.Fs } fails { std.s
     let .Some(next) = patch_routes(text,id,changes.root())? else { return err("$id: потрібні однорядкові маршрути та JSON зі значеннями string або null")? }
     if std.sys.Fs.read_text(path)? != text { return err("nav.yaml змінився під час редагування")? }
     if text != next { std.sys.Fs.write_atomic(path,std.bytes.of_str(next))? }
-    let result = routes(yaml.parse(next)?,id) ?? return 1
+    let result = routes(yaml.Doc.parse(next)?,id) ?? return 1
     std.sys.Stdio.write_out("$id: ${encoded(result)}\n")?
     0
 }

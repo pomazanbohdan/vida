@@ -26,7 +26,7 @@ vd native deliver повторює невдалу передачу без ком
 
 ## Перше нативне вікно
 
-На Windows запустіть `.\vd.cmd native` для обох цілей або додайте `windows` чи `android`. Потрібні Blood 0.0.28, Git, tar, Clang і Windows SDK. Для Android використано JDK 21, ANDROID_HOME, SDK 35, Build Tools 35.0.0 і NDK 28.2.13676358. Перший запуск отримує фіксовані ревізії Oxy та Blood з GitHub. Робочі копії й локальний тестовий ключ залишаються у `build/native/`.
+На Windows запустіть `.\vd.cmd native` для обох цілей або додайте `windows` чи `android`. Потрібні Blood (версія в `../.toolchain`), Git, tar, Clang і Windows SDK. Для Android використано JDK 21 і ANDROID_HOME; версії SDK, Build Tools та NDK — у `../.toolchain`. Перший запуск отримує фіксовані ревізії Oxy та Blood з GitHub. Робочі копії й локальний тестовий ключ залишаються у `build/native/`.
 
 Результати — `build/apps/windows/VIDA.exe` та `build/apps/android/VIDA-debug.apk`. Окремо `vd web build` збирає WASM. [Структура, перевірки й обмеження](../spec/verify/native-onb.md).
 
@@ -42,7 +42,7 @@ Web-версія VIDA використовує спільне ядро наві�
 
 ## vd з кореня репозиторію
 
-Потрібні Git і Blood 0.0.28. Спершу виконайте `blood pkg fetch --frozen` у blood/. У PowerShell викликайте `.\vd.cmd --help`, на Linux і macOS — `./vd --help`. Далі `vd` позначає цей запуск. Оболонки переходять до свого каталогу blood і передають аргументи нативному CLI. Для частих запусків зберіть `vd build vd --release` і викликайте `build/bin/vd` з кореня. Бінарник знаходить корінь із вкладених каталогів через Git. Команди збірки та гейти викликають компілятор. Після зміни коду повторіть збірку.
+Потрібні Git і Blood 0.0.29. Спершу виконайте `blood pkg fetch --frozen` у blood/. У PowerShell викликайте `.\vd.cmd --help`, на Linux і macOS — `./vd --help`. Далі `vd` позначає цей запуск. Оболонки переходять до свого каталогу blood і передають аргументи нативному CLI. Для частих запусків зберіть `vd build vd --release` і викликайте `build/bin/vd` з кореня. Бінарник знаходить корінь із вкладених каталогів через Git. Команди збірки та гейти викликають компілятор. Після зміни коду повторіть збірку.
 
 Команди, які читають .fig, потребують окремо встановленого OpenPencil CLI 0.19.0. Додайте openpencil у PATH або вкажіть абсолютний шлях у OPENPENCIL. Після оновлення CLI змініть packages/design/openpencil.version і повторіть vd generate. Для CI й Web достатньо закомічених даних.
 
@@ -71,7 +71,7 @@ Web-версія VIDA використовує спільне ядро наві�
 
 ## Публікація WebAssembly
 
-З каталогу `blood/` виконайте `blood run --frozen vida.web.main`. Потрібні Blood 0.0.28, Clang і wasm-ld. Для запуску з кореня є `vd web build`. Опція `-q` прибирає звіт про успіх. Довідка доступна з `--help`.
+З каталогу `blood/` виконайте `blood run --frozen vida.web.main`. Потрібні Blood 0.0.29, Clang і wasm-ld. Для запуску з кореня є `vd web build`. Опція `-q` прибирає звіт про успіх. Довідка доступна з `--help`.
 
 GitHub Pages публікує лише `build/apps/web`. Стала оболонка завантажує `vida-runtime.wasm` і `screens.json` відносно свого каталогу. Сторінку відкривати через HTTP. [Головний екран](https://pomazanbohdan.github.io/vida/) та [приклад прямого переходу](https://pomazanbohdan.github.io/vida/#FILE-01). Скрипт sw.js знімає реєстрацію попереднього воркера. Нові клієнти воркер не встановлюють.
 

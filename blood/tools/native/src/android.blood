@@ -43,29 +43,66 @@ test "identity screens require a centered scrollable heading and actions" {
     assert !centered_pages(std.text.replace(sample,"body.setFillViewport(true)",""))
 }
 
-fn android(code: str) -> bool needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+fn identity_layout(src: str) -> bool needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    if centered_pages(std.sys.Fs.read_text("$src/IdentityActivity.java")?) { return true }
+    std.sys.Stdio.write_err_bytes(std.bytes.of_str("Identity pages require the centered, scrollable shared layout\n"))?
+    false
+}
+
+// Build tools folder and platform jar, or nothing when the SDK or a version pin is missing.
+fn sdk_paths() -> Vec<str> needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let paths = Vec.new<str>()
+    let sdk = std.sys.Env.var("ANDROID_HOME") ?? std.sys.Env.var("ANDROID_SDK_ROOT") ?? ""
+    let build_tools = pinned("ANDROID_BUILD_TOOLS")?
+    let api = pinned("ANDROID_PLATFORM")?
+    if sdk.is_empty() || build_tools.is_empty() || api.is_empty() {
+        std.sys.Stdio.write_out("Set ANDROID_HOME (versions are listed in .toolchain)\n")?
+        return move paths
+    }
+    paths.push("$sdk/build-tools/$build_tools")
+    paths.push("$sdk/platforms/android-$api/android.jar")
+    move paths
+}
+
+fn android(code: str, sources: str) -> bool needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error } {
     let dir = "../build/native/android"
     let src = "apps/mobile/android"
     if !window_tree(src)? { return false }
-    if !centered_pages(std.sys.Fs.read_text("$src/IdentityActivity.java")?) {
-        std.sys.Stdio.write_err_bytes(std.bytes.of_str("Identity pages require the centered, scrollable shared layout\n"))?
-        return false
-    }
-    let sdk = std.sys.Env.var("ANDROID_HOME") ?? std.sys.Env.var("ANDROID_SDK_ROOT") ?? ""
-    if sdk.is_empty() { std.sys.Stdio.write_out("Set ANDROID_HOME (SDK 35, Build Tools 35.0.0, NDK r28c)\n")?; return false }
-    let tools = "$sdk/build-tools/35.0.0"
+    if !identity_layout(src)? { return false }
+    let paths = sdk_paths()?
+    if paths.len() != 2 { return false }
+    let tools = paths[0].clone()
     let output = "../../apps/android/VIDA-debug.apk"
     if !stage_android(dir,src,code)? { return false }
     if !check_profile_kit(dir)? || !adapt_host(dir,src)? { return false }
+    if !java_tables(dir,src)? { return false }
     std.sys.Fs.make_dir_all("$dir/identity")?
-    for file in ["package.blood","recovery.blood","avatar.blood"] { std.sys.Fs.copy_file("packages/identity/$file","$dir/identity/$file")? }
+    for file in ["package.blood","recovery.blood","avatar.blood","invite.blood"] { std.sys.Fs.copy_file("packages/identity/$file","$dir/identity/$file")? }
     put_file("$dir/workspace.blood",r#"Workspace { members: ["app","kit","identity","qr","intl/pkg/i18n","system/pkg/os","storage","encoder"] }"#)?
     if !exec_at(dir,"blood",["pkg","lock"])? || !native_quality(dir,true)? ||
        !exec_at(dir,"blood",["build","vida.android","--target","android-arm64","--emit","cdylib","-o","files/lib/arm64-v8a/libvida.so"])? { return false }
     if !android_deps(dir)? { return false }
-    if !package_android(dir,tools,sdk)? { return false }
+    if !java_tests(dir,src)? { return false }
+    if !package_android(dir,tools,paths[1].clone(),sources)? { return false }
     sign_android(dir,tools,output)?
 
+}
+
+// Versions live in .toolchain at the repository root. Empty when the name is missing.
+fn pinned(name: str) -> str needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    for line in std.text.split(std.sys.Fs.read_text("../.toolchain")?,"\n") {
+        if line.starts_with("$name=") { return std.text.trim(std.text.split(line,"=")[1]) }
+    }
+    ""
+}
+
+// The archive and QR decoders are plain Java, so their tests run on the build host.
+fn java_tests(dir: str, src: str) -> bool needs { std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Fs.make_dir_all("$dir/java-tests")?
+    let from = "../../../blood/$src"
+    exec_at(dir,"javac",["-encoding","utf-8","-nowarn","-classpath","bc.jar;qr.jar","-d","java-tests","$from/ProfileArchive.java","$from/ProfileArchiveTest.java","$from/QrDecoder.java","$from/QrDecoderTest.java"])? &&
+    exec_at(dir,"java",["-cp","java-tests;bc.jar;qr.jar","dev.vida.preview.ProfileArchiveTest"])? &&
+    exec_at(dir,"java",["-cp","java-tests;bc.jar;qr.jar","dev.vida.preview.QrDecoderTest"])?
 }
 
 fn adapt_host(dir: str, src: str) -> bool needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
@@ -90,26 +127,54 @@ fn adapt_host(dir: str, src: str) -> bool needs { std.sys.Fs } fails { std.sys.I
     if !with_header.contains(config) || !with_header.contains("*config;") { return false }
     let fields = std.text.replace(with_header,"*config;","*config;\n    bool vida_dark;")
     let responsive = std.text.replace(fields,config,"$config\n    host->vida_dark = host->config && AConfiguration_getUiModeNight(host->config) == ACONFIGURATION_UI_MODE_NIGHT_YES;\n    vida_bind_theme(host);")
-    let host_source = std.text.replace(responsive,event,"$themed_event\n    if (req >> 24) { vida_action(host, req); req &= 0x000fffffu; }\n    if (req & BLOOD_ANDROID_REQ_SNAPSHOT) { uint8_t choice = 0; if (blood_android_snapshot(handle, &choice, 1) == 1) vida_locale_save(host->activity, choice); }")
+    let host_source = std.text.replace(responsive,event,"$themed_event\n    if (req >> 24) { vida_action(host, req); req &= 0x000fffffu; }\n    if (req & BLOOD_ANDROID_REQ_SNAPSHOT) { uint8_t choice[VIDA_SETTINGS]; if (blood_android_snapshot(handle, choice, VIDA_SETTINGS) == VIDA_SETTINGS) vida_locale_save(host->activity, choice); }")
     let keyboard = "static bool blood_android_jni_keyboard(ANativeActivity *activity, JNIEnv *env, bool show) {"
     if !host_source.contains(keyboard) { return false }
     let ime = std.sys.Fs.read_text("$src/ime.h")?
     let bridged = std.text.replace(host_source,keyboard,"$ime\n$keyboard\n    if (vida_keyboard(activity, env, show)) return true;")
-    put_file(host,std.text.replace(bridged,"uint64_t h = $entry","char lang[2] = {0}; if (host->config) AConfiguration_getLanguage(host->config, lang);\n        uint8_t pref = 0; bool use_pref = vida_locale_load(host->activity, &pref);\n        size_t count=0; uint8_t *list=vida_catalog(host->activity,use_pref ? pref : (ss_len==1 ? ss[0] : 0),&count); uint64_t h = blood_android_open(list,count, (vida_profile_status(host->activity) << 16) | ((uint32_t)(uint8_t)lang[0] << 8) | (uint8_t)lang[1], $night); free(list);"))?
+    put_file(host,std.text.replace(bridged,"uint64_t h = $entry","char lang[2] = {0}; if (host->config) AConfiguration_getLanguage(host->config, lang);\n        uint8_t saved[VIDA_SETTINGS] = {0}; if (!vida_locale_load(host->activity, saved)) saved[0] = ss_len==1 ? ss[0] : 0;\n        size_t count=0; uint8_t *list=vida_catalog(host->activity,saved,&count); uint64_t h = blood_android_open(list,count, (vida_profile_status(host->activity) << 16) | ((uint32_t)(uint8_t)lang[0] << 8) | (uint8_t)lang[1], $night); free(list);"))?
     true
 }
 
-fn stage_libraries(dir: str) -> bool needs { std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
+// blood-i18n targets the decimal API removed in Blood 0.0.29. Only adapt the extracted copy.
+fn adapt_intl(dir: str) needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    for name in ["number.blood","number_parse.blood","number_parts.blood","number_range.blood","../tests/conformance_mf2_tests.blood"] {
+        let path = "$dir/$name"
+        let old = std.sys.Fs.read_text(path)?
+        let new = std.text.replace(std.text.replace(old,"round_dp_with(","round_dp("),"Decimal.parse_bytes(","Decimal.parse(")
+        if new != old { put_file(path,new)? }
+    }
+}
+
+fn stage_libraries(dir: str) -> bool needs { std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
     std.sys.Fs.make_dir_all("$dir/qr")?
     std.sys.Fs.make_dir_all("$dir/intl")?
     if !stage_dep("$dir/qr","Xxcreepz/blood-qr","df5391aa9b251b64542738bac9e8c0643bf265c0",["package.blood","bits.blood","find.blood","LICENSE"])? { return false }
     if !stage_dep("$dir/intl","FernandoX7/blood-i18n","1bc364bb8ac85bc705f9261c4dd553ac90b092f9",["pkg/i18n","LICENSE"])? { return false }
+    adapt_intl("$dir/intl/pkg/i18n/number")?
     for folder in ["system","storage","encoder"] { std.sys.Fs.make_dir_all("$dir/$folder")? }
     if !stage_dep("$dir/system","willsmanley/blood-os","5e5443d6d4f25cf2b229558c795cc032a312f3d8",["pkg/os","LICENSE"])? { return false }
     if !stage_dep("$dir/storage","vinny/blood-android-fs","6194d04404c157a3d121357c114ef40c757b00fe",["package.blood","src","native","LICENSE"])? { return false }
     if !stage_dep("$dir/encoder","mcxen/blood-qrcode","28dd03392efdb91aa073d36fd2697b5ec1e3629c",["package.blood","qrcode.blood","LICENSE"])? { return false }
     for name in ["qr","intl","system","storage","encoder"] { std.sys.Fs.copy_file("$dir/$name/LICENSE","$dir/files/assets/licenses/$name.txt")? }
     true
+}
+
+// package.lock is the one place that pins the Blood revision; pkg/ui is staged from the same one.
+fn blood_rev(lock: str) -> str {
+    let ours = false
+    for line in std.text.split(lock,"\n") {
+        let text = std.text.trim(line)
+        if text.starts_with("url: ") { ours = text.contains("github.com/anomalyco/blood.git") }
+        if ours && text.starts_with("commit: ") { return std.text.split(text,"\"")[1].clone() }
+    }
+    ""
+}
+
+test "the staged pkg/ui follows the Blood commit in the lock" {
+    let lock = "url: \"x/other.git\"\ncommit: \"a\"\n  url: \"https://github.com/anomalyco/blood.git\"\n  commit: \"b\"\n"
+    assert blood_rev(lock) == "b"
+    assert blood_rev("url: \"x/other.git\"\ncommit: \"a\"").is_empty()
 }
 
 fn stage_android(dir: str, src: str, code: str) -> bool needs { std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
@@ -120,7 +185,8 @@ fn stage_android(dir: str, src: str, code: str) -> bool needs { std.sys.Fs, std.
     let layout = android_layout(page,svg.root())
     if layout.is_empty() { std.sys.Stdio.write_err_bytes(std.bytes.of_str("ONB-01: invalid geometry or SVG\n"))?; return false }
     put_file("$dir/app/layout.blood",layout)?
-    if !stage_dep(dir,"anomalyco/blood","c3b7430d145ebedb7248e0b92a86780d14c8c211",["pkg/ui","LICENSE","THIRD-PARTY-NOTICES.md","UNICODE-LICENSE.txt"])? { return false }
+    let rev = blood_rev(std.sys.Fs.read_text("package.lock")?)
+    if rev.is_empty() || !stage_dep(dir,"anomalyco/blood",rev,["pkg/ui","LICENSE","THIRD-PARTY-NOTICES.md","UNICODE-LICENSE.txt"])? { return false }
     for path in ["app/android/host","app/mac","files/assets/licenses","files/lib/arm64-v8a","../../apps/android"] {
         std.sys.Fs.make_dir_all("$dir/$path")?
     }
@@ -161,14 +227,16 @@ fn android_deps(dir: str) -> bool needs { std.sys.Fs, std.sys.Process, std.sys.S
     true
 }
 
-priv fn package_android(dir: str, tools: str, sdk: str) -> bool needs { std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
-    let platform = "$sdk/platforms/android-35/android.jar"
+priv fn package_android(dir: str, tools: str, platform: str, sources: str) -> bool needs { std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
     put_file("$dir/keep.pro","-keep class dev.vida.preview.** { *; }\n-dontwarn org.bouncycastle.**\n-dontoptimize\n")?
-    std.sys.Fs.make_dir_all("$dir/classes")?
-    if !exec_at(dir,"javac",["--release","8","-classpath","$platform;bc.jar;qr.jar","-d","classes","../../../blood/apps/mobile/android/VidaActivity.java","../../../blood/apps/mobile/android/IdentityActivity.java","../../../blood/apps/mobile/android/IdentityForms.java","../../../blood/apps/mobile/android/ProfileArchive.java","../../../blood/apps/mobile/android/InlineQr.java","../../../blood/apps/mobile/android/QrDecoder.java","../../../blood/apps/mobile/android/LocalAccount.java","../../../blood/apps/mobile/android/AvatarCrop.java","../../../blood/apps/mobile/android/PasswordField.java"])? ||
-       !exec_at(dir,"jar",["cf","activity.jar","-C","classes","dev"])? ||
-       !exec_at(dir,"java",["-cp","$tools/lib/d8.jar","com.android.tools.r8.R8","--pg-conf","keep.pro","--min-api","28","--lib",platform,"activity.jar","bc.jar","qr.jar"])? ||
-       !exec_at(dir,"$tools/aapt.exe",["package","-f","-M","app/AndroidManifest.xml","-S","../../../blood/apps/mobile/android/res","-I","$sdk/platforms/android-35/android.jar","-F","unsigned.apk"])? ||
+    // A folder per source fingerprint: classes of removed files never reach the next APK, and nothing is deleted.
+    if sources.is_empty() { return false }
+    let classes = "classes-$sources"
+    std.sys.Fs.make_dir_all("$dir/$classes")?
+    if !exec_at(dir,"javac",["--release","8","-classpath","$platform;bc.jar;qr.jar","-d",classes.clone(),"../../../blood/apps/mobile/android/VidaActivity.java","../../../blood/apps/mobile/android/IdentityActivity.java","../../../blood/apps/mobile/android/IdentityForms.java","../../../blood/apps/mobile/android/ProfileArchive.java","../../../blood/apps/mobile/android/InlineQr.java","../../../blood/apps/mobile/android/QrDecoder.java","../../../blood/apps/mobile/android/LocalAccount.java","../../../blood/apps/mobile/android/AvatarCrop.java","../../../blood/apps/mobile/android/PasswordField.java"])? ||
+       !exec_at(dir,"jar",["cf","activity.jar","-C",classes.clone(),"dev"])? ||
+       !exec_at(dir,"java",["-cp","$tools/lib/d8.jar","com.android.tools.r8.R8","--pg-conf","keep.pro","--min-api","28","--lib",platform.clone(),"activity.jar","bc.jar","qr.jar"])? ||
+       !exec_at(dir,"$tools/aapt.exe",["package","-f","-M","app/AndroidManifest.xml","-S","../../../blood/apps/mobile/android/res","-I",platform.clone(),"-F","unsigned.apk"])? ||
        !exec_at(dir,"jar",["u0f","unsigned.apk","classes.dex","-C","files","lib","-C","files","assets"])? ||
        !exec_at(dir,"$tools/zipalign.exe",["-f","-P","16","4","unsigned.apk","aligned.apk"])? { return false }
     true

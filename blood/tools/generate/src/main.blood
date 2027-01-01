@@ -12,20 +12,35 @@ fn save(path: str, content: str, check: bool) -> bool needs { std.sys.Fs } fails
     true
 }
 
+fn unchanged(quiet: bool) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, regex.Refused } {
+    if !vida.design.check_icons()? { return 1 }
+    if !quiet { std.sys.Stdio.write_out("Без змін · test-app/src/generated\n")? }
+    0
+}
+
+fn wants_quiet(args: Vec<str>) -> bool { args.contains("-q") || args.contains("--quiet") }
+
+fn icon_command(args: Vec<str>) -> bool {
+    let name = args.get(0) ?? ""
+    (args.len() == 1 && (name == "--fetch-icons" || name == "--icons")) || (args.len() == 2 && (name == "--find-icon" || name == "--icon"))
+}
+
+fn run_icon(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Env, std.sys.Process } fails { std.sys.IoError, std.Malformed, std.json.Bad, regex.Refused } {
+    if args[0] == "--fetch-icons" { return vida.design.fetch_icons()? }
+    if args[0] == "--find-icon" { return vida.design.find_icon(args[1])? }
+    if args[0] == "--icon" { return vida.design.print_icon(args[1])? }
+    if !vida.design.check_icons()? { return 1 }
+    std.sys.Stdio.write_out("Iconify OK · lucide tabler ph mdi fluent\n")?
+    0
+}
+
 pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Env, std.sys.Process } fails { std.sys.IoError, std.Malformed, std.json.Bad, regex.Refused } {
     if args.contains("--help") || args.contains("-h") {
         std.sys.Stdio.write_out("vd generate [--icons | --check | --sync-source | --refresh] [-q]\n--fetch-icons  Завантажити повні набори з перевіркою SHA-256.\n--find-icon TERM  Знайти до 5 назв на набір.\n--icon SET:NAME  SVG для OpenPencil із локального набору.\n--icons  Перевірити іконки й ручне малювання без експорту.\nЗібрати екрани з vida.fig і переходів прототипу через OpenPencil.\n--check  Звірити всі файли без зміни test-app/src/generated.\n--sync-source  Оновити лише хеш джерел після повного збігу даних і погодження UI.\n--refresh  Прочитати .fig заново й оновити кеш.\n-q, --quiet  Лише помилки.\n")?
         return 0
     }
-    if args.len() == 1 && args[0] == "--fetch-icons" { return vida.design.fetch_icons()? }
-    if args.len() == 2 && args[0] == "--find-icon" { return vida.design.find_icon(args[1])? }
-    if args.len() == 2 && args[0] == "--icon" { return vida.design.print_icon(args[1])? }
-    if args.len() == 1 && args[0] == "--icons" {
-        if !vida.design.check_icons()? { return 1 }
-        std.sys.Stdio.write_out("Iconify OK · lucide tabler ph mdi fluent\n")?
-        return 0
-    }
-    let quiet = args.contains("-q") || args.contains("--quiet")
+    if icon_command(args) { return run_icon(args)? }
+    let quiet = wants_quiet(args)
     let sync = args.contains("--sync-source")
     let check = args.contains("--check") || sync
     let refresh = args.contains("--refresh")
@@ -39,11 +54,7 @@ pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.
     let cache = "../build/cache/vida-openpencil.json"
     let stamp = "../build/cache/vida-openpencil.sha256"
     let receipt = "../build/cache/vida-generated.sha256"
-    if !refresh && !check && cacheable && fresh(root,receipt,key) {
-        if !vida.design.check_icons()? { return 1 }
-        if !quiet { std.sys.Stdio.write_out("Без змін · test-app/src/generated\n")? }
-        return 0
-    }
+    if !refresh && !check && cacheable && fresh(root,receipt,key) { return unchanged(quiet)? }
     let opts = Inputs { cache: cache, stamp: stamp, hash: hash, custom: custom, cacheable: cacheable, refresh: refresh }
     let out = load_output(opts)?
     let .Some(output) = out else { return 1 }

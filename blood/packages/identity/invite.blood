@@ -1,0 +1,64 @@
+namespace vida.identity
+
+// A rendezvous reference only. It never carries credentials or grants access.
+pub const INVITE_TTL_MS: u64 = 300000u64
+const INVITE_HEAD: str = "vida://invite/v1/"
+
+pub fn invite_address(nonce: [u8], now_ms: u64) -> str {
+    if nonce.len() != 32 { return "" }
+    let token = std.enc.base64_str(nonce,.UrlNoPad)
+    "$INVITE_HEAD${now_ms + INVITE_TTL_MS}/$token"
+}
+
+fn url_index(byte: u8) -> Option<u8> {
+    if byte >= 65u8 && byte <= 90u8 { return .Some(byte - 65u8) }
+    if byte >= 97u8 && byte <= 122u8 { return .Some(byte - 97u8 + 26u8) }
+    if byte >= 48u8 && byte <= 57u8 { return .Some(byte - 48u8 + 52u8) }
+    if byte == 45u8 { return .Some(62u8) }
+    if byte == 95u8 { return .Some(63u8) }
+    .None
+}
+
+// 32 bytes are 43 characters, and the last one carries only four bits.
+fn canonical_token(token: [u8]) -> bool {
+    if token.len() != 43 { return false }
+    let last: u8 = 0u8
+    for byte in token {
+        let .Some(value) = url_index(byte) else { return false }
+        last = value
+    }
+    last % 4u8 == 0u8
+}
+
+// 13 digits, or zero.
+fn expiry(text: [u8]) -> u64 {
+    if text.len() != 13 { return 0u64 }
+    let value: u64 = 0u64
+    for byte in text {
+        if byte < 48u8 || byte > 57u8 { return 0u64 }
+        value = value * 10u64 + (byte - 48u8).to_u64()
+    }
+    value
+}
+
+pub fn invite_valid(address: str, now_ms: u64) -> bool {
+    if !address.starts_with(INVITE_HEAD) { return false }
+    let parts = std.text.split(std.text.replace(address,INVITE_HEAD,""),"/")
+    if parts.len() != 2 { return false }
+    let expires = expiry(std.bytes.of_str(parts[0]))
+    expires > now_ms && expires <= now_ms + INVITE_TTL_MS && canonical_token(std.bytes.of_str(parts[1]))
+}
+
+test "invitations expire, stay canonical and differ by nonce" {
+    let now = 1700000000000u64
+    let zero: [u8;32] = [0u8;32]
+    let full: [u8;32] = [255u8;32]
+    let one = invite_address(zero[0..32],now)
+    assert invite_valid(one,now)
+    assert !invite_valid(one,now + INVITE_TTL_MS)
+    assert !invite_valid("$one/",now)
+    assert !invite_valid(std.text.replace(one,"v1","v2"),now)
+    assert invite_valid(invite_address(full[0..32],now),now)
+    assert one != invite_address(full[0..32],now)
+    assert !invite_valid("vida://invite/v1/1700000000001/${std.text.repeat("B",43)}",now)
+}

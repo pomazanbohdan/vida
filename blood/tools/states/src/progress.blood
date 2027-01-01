@@ -3,7 +3,7 @@ namespace vida.audit.states
 fn examples_for(known: Set<str>, mut registry: Registry, mut examples: Vec<Example>) -> str needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
     let source = std.sys.Fs.read_text("../spec/ui/fixtures/scenarios.json")?
     let data = std.json.Doc.parse(source)?
-    let demo = yaml.parse(std.sys.Fs.read_text("../spec/ui/fixtures/demo.yaml")?) catch {
+    let demo = yaml.Doc.parse(std.sys.Fs.read_text("../spec/ui/fixtures/demo.yaml")?) catch {
         yaml.Error { line, .. } => return "Некоректний demo.yaml, рядок $line",
         _ => ?,
     }

@@ -88,9 +88,24 @@ public final class ProfileRegression extends Instrumentation {
             && !LocalAccount.archive(c,draft.id).exists(),"cancel leaves previous active");
     }
     private LocalAccount accountFor(Context c)throws Exception{context=c;return account();}
+    private void invites()throws Exception{
+        String token=VidaActivity.inviteAddress(System.currentTimeMillis());
+        long now=System.currentTimeMillis();
+        check(VidaActivity.inviteValid(token,now),"fresh invitation");
+        check(!VidaActivity.inviteValid(token,now+300000L),"expired invitation");
+        check(!VidaActivity.inviteValid(token+"/",now),"malformed invitation");
+        check(!token.equals(VidaActivity.inviteAddress(System.currentTimeMillis())),"distinct invitations");
+        Intent send=token.share();
+        check(Intent.ACTION_SEND.equals(send.getAction()) && "text/plain".equals(send.getType()) &&
+            token.address.equals(send.getStringExtra(Intent.EXTRA_TEXT)),"share exact address");
+        android.graphics.Bitmap qr=token.bitmap(420);
+        byte[] frame=new byte[420*420];
+        for(int y=0;y<420;y++)for(int x=0;x<420;x++)frame[y*420+x]=(byte)qr.getPixel(x,y);
+        check(token.address.equals(QrDecoder.decode(frame,420,420)),"QR round trip");
+    }
     public void onStart(){
         Bundle result=new Bundle();
-        try { storage(); cancellation();
+        try { storage(); cancellation(); invites();
             check(IdentityForms.fileName("Anon-123456").equals("VIDA-Anon-123456.vida"),"generated name");
             check(IdentityForms.fileName(" Марта ").equals("VIDA-Марта.vida"),"renamed profile");
             check(IdentityForms.fileName("a/b:c").equals("VIDA-a_b_c.vida"),"safe document title");

@@ -13,6 +13,28 @@ import java.nio.charset.StandardCharsets;
 // The Vulkan scene owns the caret and value. This view only bridges the system IME.
 public final class VidaActivity extends NativeActivity {
     static boolean nativeReady;
+    // Logic and tables live in Blood; these only move bytes across JNI.
+    static String text(int language,String key) {
+        byte[] value=textNative(language,key.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        return value==null?key:new String(value,java.nio.charset.StandardCharsets.UTF_8);
+    }
+    static int color(boolean dark,String token) {
+        int value=colorNative(dark,token.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        if(value==0)throw new IllegalStateException(token);
+        return value;
+    }
+    static String inviteAddress(long now) {
+        byte[] nonce=new byte[32];
+        new java.security.SecureRandom().nextBytes(nonce);
+        return new String(inviteAddressNative(nonce,now),java.nio.charset.StandardCharsets.UTF_8);
+    }
+    static boolean inviteValid(String value,long now) {
+        return inviteValidNative(value.getBytes(java.nio.charset.StandardCharsets.UTF_8),now);
+    }
+    private static native byte[] textNative(int language,byte[] key);
+    private static native int colorNative(boolean dark,byte[] token);
+    private static native byte[] inviteAddressNative(byte[] nonce,long now);
+    private static native boolean inviteValidNative(byte[] address,long now);
     static native String pickMime(int op);
     static native int pickLimit(int op);
     static native int avatarBounds(byte[] data,int size);
@@ -29,7 +51,7 @@ public final class VidaActivity extends NativeActivity {
             recreate();
         } catch(Exception e){
             switching=false;
-            android.widget.Toast.makeText(this,language==1?"Профіль недоступний":"Profile unavailable",android.widget.Toast.LENGTH_LONG).show();
+            android.widget.Toast.makeText(this,text(language,"prf.app_profile_unavailable"),android.widget.Toast.LENGTH_LONG).show();
         }
     }
     @Override protected void onActivityResult(int request,int result,android.content.Intent data) {
@@ -38,6 +60,11 @@ public final class VidaActivity extends NativeActivity {
     }
     private void identity(int op, int language, byte[] name) {
         if(switching || isFinishing() || isDestroyed())return;
+        if(op==12) {
+            try { startActivity(new android.content.Intent(android.provider.Settings.ACTION_DISPLAY_SETTINGS)); }
+            catch(android.content.ActivityNotFoundException ex) { startActivity(new android.content.Intent(android.provider.Settings.ACTION_SETTINGS)); }
+            return;
+        }
         switching=true;
         if(op==9){switchProfile(name,language);return;}
         startActivityForResult(new android.content.Intent(this,IdentityActivity.class)

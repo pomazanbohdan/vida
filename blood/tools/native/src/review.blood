@@ -119,6 +119,18 @@ fn fresh_routes(mut graph: Vec<Route>) -> bool needs { std.sys.Fs, std.sys.Stdio
     !code.is_empty()
 }
 
+// drift and sync rebuild and check the graph. Other reports read the cache that sync wrote.
+fn load_graph(name: str, cache: str, design: std.json.DocNode, mut graph: Vec<Route>) -> bool needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error } {
+    if name == "drift" || name == "sync" {
+        if !fresh_routes(mut graph)? { std.sys.Stdio.write_out("Invalid IR or registry\n")?; return false }
+        return edges_ok(design,graph)?
+    }
+    if name == "cleanup" { return true }
+    if cache.is_empty() { std.sys.Stdio.write_out("Run vd sync\n")?; return false }
+    graph = std.json.decode<Vec<Route>>(cache)?
+    true
+}
+
 pub fn review(name: str, args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error } {
     if args.contains("--help") || args.contains("-h") {
         std.sys.Stdio.write_out("vd $name [feature|ID] · ${registry_help(name)}\nonboarding profile recovery devices formats home\n")?
@@ -133,16 +145,7 @@ pub fn review(name: str, args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio
     }
     let cache = std.sys.Fs.read_text("../build/ui/routes.json") ?? ""
     let graph = Vec.new<Route>()
-    let validate = name == "drift" || name == "sync"
-    if validate {
-        if !fresh_routes(mut graph)? { std.sys.Stdio.write_out("Invalid IR or registry\n")?; return 1 }
-    } else if name != "cleanup" {
-        if cache.is_empty() { std.sys.Stdio.write_out("Run vd sync\n")?; return 1 }
-        graph = std.json.decode<Vec<Route>>(cache)?
-    }
-    if validate {
-        if !edges_ok(design.root(),graph)? { return 1 }
-    }
+    if !load_graph(name,cache,design.root(),mut graph)? { return 1 }
     let status = report_groups(name,query,design.root(),graph)?
     if status != 0 { return status }
     if !valid_scope(name,query,design.root(),graph)? { return 1 }

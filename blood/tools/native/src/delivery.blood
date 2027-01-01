@@ -5,6 +5,60 @@ pub const DELIVERY_HELP: str = "Перевіряє хеш APK, локальну 
 @derive(Copy)
 pub enum Delivery { Skip, Auto, Retry }
 
+const RECEIPT: str = "../build/apps/android/VIDA-debug.apk.sources"
+
+fn digest(data: [u8]) -> str {
+    let hash = std.crypto.sha256(data)
+    std.enc.hex_str(hash[0..hash.len()])
+}
+
+// Git hashes the inputs: see .githooks/sources-id. Empty when it fails.
+pub fn sources_id() -> str needs { std.sys.Process } fails { std.sys.IoError } {
+    let cmd = std.sys.command("git")
+    cmd.cwd = ".."
+    for arg in ["-c","alias.vida-sources=!bash .githooks/sources-id","vida-sources"] { std.sys.arg(mut cmd,arg) }
+    let res = std.sys.Process.run_status(cmd)?
+    if !(res.status is .Code { code: 0 }) { return "" }
+    std.text.trim(res.stdout)
+}
+
+// Sources are read before the build, so an edit made during it also voids the receipt.
+fn write_receipt(sources: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let data = std.sys.Fs.read("../build/apps/android/VIDA-debug.apk")?
+    std.sys.Fs.write_atomic(RECEIPT,std.bytes.of_str("$sources ${digest(data[0..data.len()])}"))?
+}
+
+fn built_from(receipt: str, sources: str, apk: str) -> bool {
+    !sources.is_empty() && receipt == "$sources $apk"
+}
+
+fn receipt_matches(apk: str) -> bool needs { std.sys.Fs, std.sys.Process } fails { std.sys.IoError } {
+    built_from(std.sys.Fs.read_text(RECEIPT) ?? "",sources_id()?,apk)
+}
+
+test "delivery refuses changed sources, a replaced APK or a missing receipt" {
+    assert built_from("s a","s","a")
+    assert !built_from("s a","t","a")
+    assert !built_from("s a","s","b")
+    assert !built_from("","s","a")
+    assert !built_from(" a","","a")
+}
+
+// The APK is read and matched again: the checks above take long enough for an edit.
+fn send(dir: str, address: str, name: str) -> bool needs { std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
+    let apk = std.sys.Fs.read("$dir/VIDA-debug.apk")?
+    let now = std.crypto.sha256(apk[0..apk.len()])
+    if !receipt_matches(std.enc.hex_str(now[0..now.len()]))? {
+        std.sys.Stdio.write_out("Джерела або APK змінилися під час перевірок. Зберіть знову: vd native android\n")?
+        return false
+    }
+    if !(exec_at(dir,"tailscale",["file","cp","--name",name.clone(),"VIDA-debug.apk","$address:"]) ?? false) {
+        std.sys.Stdio.write_err_bytes(std.bytes.of_str("APK зібрано, Taildrop не підтвердив доставку. Повторити: vd native deliver\n"))?
+        return false
+    }
+    true
+}
+
 pub fn deliver(target: str, mode: Delivery) -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
     if mode is .Skip || (target != "all" && target != "android") || std.sys.Env.var("CI").is_some() { return 0 }
     let base = std.sys.Env.var("LOCALAPPDATA") ?? ""
@@ -20,6 +74,10 @@ pub fn deliver(target: str, mode: Delivery) -> u8 needs { std.sys.Fs, std.sys.En
     let data = std.sys.Fs.read("$dir/VIDA-debug.apk")?
     let hash = std.crypto.sha256(data[0..data.len()])
     let id = std.enc.hex_str(hash[0..hash.len()])
+    if !receipt_matches(id.clone())? {
+        std.sys.Stdio.write_out("APK не відповідає поточним джерелам. Зберіть знову: vd native android\n")?
+        return 1
+    }
     let receipt = "$dir/taildrop.sent"
     let stamp = "$address $id"
     if (std.sys.Fs.read_text(receipt) ?? "") == stamp {
@@ -27,11 +85,10 @@ pub fn deliver(target: str, mode: Delivery) -> u8 needs { std.sys.Fs, std.sys.En
         return 0
     }
     if !exec_at("..","git",["-c","alias.vida-review=!bash .githooks/ui-review","vida-review","deliver",address.clone(),id.clone()])? { return 1 }
+    // Delivery needs the same complexity gate as vd ship.
+    if !exec_at(".","blood",["run","--slot","git-gate","--frozen","vida.gate.main","--","quality"])? { return 1 }
     let name = "VIDA-${std.text.upper(std.enc.hex_str(hash[0..5]))}.apk"
-    if !(exec_at(dir,"tailscale",["file","cp","--name",name.clone(),"VIDA-debug.apk","$address:"]) ?? false) {
-        std.sys.Stdio.write_err_bytes(std.bytes.of_str("APK зібрано, Taildrop не підтвердив доставку. Повторити: vd native deliver\n"))?
-        return 1
-    }
+    if !send(dir,address,name.clone())? { return 1 }
     std.sys.Fs.write_atomic(receipt,std.bytes.of_str(stamp))?
     std.sys.Stdio.write_out("Taildrop · $name → $address\n")?
     0

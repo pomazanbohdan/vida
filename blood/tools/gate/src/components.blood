@@ -14,12 +14,12 @@ fn native_proof(tree: Tree) needs { std.sys.Process } fails { std.sys.IoError, R
     for path in native_sources() { args.push(path.clone()) }
     let actual = std.text.split(std.text.trim(git(tree,args)?),"\n")
     let expected: Vec<str> = [
-        "17453a27bb0ea1bc699dfdc2033803543296ce6e",
-        "3288ed7715b957b99441b63cc69730e9ad2751b5",
-        "ee0f4e74e80f004648ec2e438911e87a601b45f1",
+        "9bb9905b0ea02cf696453c816f72ffe2cce28158",
+        "2676bd889dc9e3e6375caa2e9ad75f74f7f371b3",
+        "45c3e42ba91fffaf39e1ea0aff26e8d277608640",
         "567d409dbb3304a5766233e584b976e1866974cb",
-        "8e817b939f11cb66ca6d36d4f070843b49a0f477",
-        "fde482dd17602a2aa922a336b1063898d71d7691"
+        "bd38115df9d7091be59603e978e935b3346b9f50",
+        "71edafa9dc1796f37a23d8cfcb34ef3ffef73b43"
     ]
     if actual != expected { fail Rejected { message: "C8 native sources changed. Verify Android and Windows app/kit maps before renewing native_proof." } }
 }
@@ -109,11 +109,24 @@ test "a measured sibling cannot hide a missing declaration" {
     assert missed
 }
 
+fn lizard_pin(source: str) -> str {
+    for line in std.text.split(source,"\n") {
+        if line.starts_with("LIZARD_VERSION=") { return std.text.trim(std.text.split(line,"=")[1]) }
+    }
+    ""
+}
+
+test "the lizard version comes from the toolchain file" {
+    assert lizard_pin("VERSION=1\nLIZARD_VERSION=1.21.0\n") == "1.21.0"
+    assert lizard_pin("VERSION=1\n").is_empty()
+}
+
 fn component_quality(tree: Tree, mapped: Set<str>) -> str needs { std.sys.Fs, std.sys.Process } fails { std.sys.IoError, Rejected, std.Malformed, std.json.Bad, regex.Refused } {
     let files = component_files(tree,mapped)?
     if files.is_empty() { return "" }
     let version = run("C8 Lizard",command(tree,"lizard",["--version"]))?
-    if std.text.trim(version) != "1.21.0" { fail Rejected { message: "C8 requires lizard 1.21.0" } }
+    let pin = lizard_pin(std.sys.Fs.read_text(join(tree.root,".toolchain"))?)
+    if pin.is_empty() || std.text.trim(version) != pin { fail Rejected { message: "C8 requires the lizard version from .toolchain" } }
     let args: Vec<str> = ["--csv","--"]
     for file in files { args.push(file.clone()) }
     let data = run("C8 Lizard",command(tree,"lizard",args))?

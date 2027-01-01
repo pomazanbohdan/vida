@@ -2837,3 +2837,78 @@ fmt.month: {text: "{$month}", source: "63fbdb", state: reviewed}
 fmt.duration: {text: "{$h} год {$m} хв", source: "9a5a30", state: reviewed}
 nav.devices: {text: "Пристрої", source: "df485c", state: machine}
 rcv.save_profile: {text: "Зберегти профіль", source: "f597c0", state: machine}
+prf.invite_address: {text: "Адреса запрошення", source: "a07f70", state: machine}
+prf.scan_new: {text: "На новому пристрої відскануйте QR-код", source: "a424d3", state: machine}
+nav.current_profile_label: {text: "Поточний профіль", source: "323e02", state: machine}
+prf.app_avatar_frame: {text: "Кадр аватара", source: "c54f3c", state: machine}
+prf.app_photo_zoom: {text: "Масштаб фото", source: "a25d18", state: machine}
+prf.app_profile_photo: {text: "Фото профілю", source: "33f385", state: machine}
+prf.app_anyone_with_link: {text: "Усі з посиланням", source: "256709", state: machine}
+prf.app_nickname: {text: "Псевдонім", source: "ce2bd9", state: machine}
+prf.app_generate_nickname: {text: "Інший псевдонім", source: "8897a6", state: machine}
+prf.app_choose_photo: {text: "Обрати фото", source: "4a7ede", state: machine}
+prf.app_remove_photo: {text: "Прибрати фото", source: "c8f5ed", state: machine}
+prf.app_visibility_local: {text: "Видимість · локальні налаштування. Дані не публікуються.", source: "9bdabc", state: machine}
+prf.app_name: {text: "Ім’я", source: "709a23", state: machine}
+prf.app_backup_name_photo: {text: "Зберегти копію імені й фото", source: "1cfcd3", state: machine}
+prf.app_save_failed: {text: "Не вдалося зберегти", source: "0a4444", state: machine}
+prf.app_change_visibility: {text: "Змінити видимість?", source: "588e09", state: machine}
+prf.app_future_sharing: {text: "Це налаштування для майбутнього поширення. Зараз нічого не надсилається.", source: "da1c6d", state: machine}
+prf.app_link_device: {text: "Під’єднати пристрій", source: "1ca532", state: machine}
+prf.app_open_devices_hint: {text: "На довіреному пристрої відкрийте «Пристрої».", source: "e7bc74", state: machine}
+prf.app_own_invites_only: {text: "Використовуйте лише власні запрошення. Перевірка довіри ще недоступна.", source: "7e7166", state: machine}
+prf.app_cannot_open_profile: {text: "Не вдалося відкрити профіль", source: "30a76d", state: machine}
+prf.app_select_recovery_file: {text: "Оберіть збережений файл .vida.\nПароль введете на наступному екрані.", source: "7f65a6", state: machine}
+prf.app_no_compatible_app: {text: "Немає сумісного застосунку. Виберіть файл або введіть текст.", source: "8d45c8", state: machine}
+prf.app_enter_name: {text: "Введіть ім’я", source: "7e5fe9", state: machine}
+prf.app_passwords_differ: {text: "Паролі не збігаються", source: "d69c3b", state: machine}
+prf.app_passwords_match: {text: "Паролі збігаються", source: "5e0655", state: machine}
+prf.app_common_password: {text: "Цей пароль поширений. Виберіть інший.", source: "e6fda6", state: machine}
+prf.app_password_list_unavailable: {text: "Список паролів недоступний", source: "214853", state: machine}
+prf.app_saving: {text: "Зберігаємо…", source: "56a228", state: machine}
+prf.app_backup_failed: {text: "Не вдалося створити копію", source: "aa29ce", state: machine}
+prf.app_checking: {text: "Перевіряємо…", source: "820d60", state: machine}
+prf.app_profile_exists: {text: "Профіль уже є", source: "e76cf3", state: machine}
+prf.app_add_local_profile: {text: "Додати локальний профіль?", source: "9e4354", state: machine}
+prf.app_switch_profile: {text: "Перейти до профілю", source: "6f3751", state: machine}
+prf.app_wrong_password: {text: "Неправильний пароль або пошкоджений файл", source: "70cef9", state: machine}
+prf.app_local_profile: {text: "Локальний профіль", source: "52e2b3", state: machine}
+prf.app_invite_qr: {text: "QR-код запрошення", source: "c5b438", state: machine}
+prf.app_qr_error: {text: "Помилка QR-коду", source: "9361da", state: machine}
+prf.app_expires_in: {text: "Діє ще", source: "0a49c3", state: machine}
+prf.app_invite_expired: {text: "Строк дії запрошення минув", source: "dbd76a", state: machine}
+prf.app_no_share_target: {text: "Немає застосунку для поширення", source: "13aeb9", state: machine}
+prf.app_no_file_manager: {text: "Немає файлового менеджера", source: "d3e0f3", state: machine}
+prf.app_write_failed: {text: "Запис не вдався", source: "0a4444", state: machine}
+prf.app_invalid_invite: {text: "Некоректне запрошення", source: "f47b38", state: machine}
+prf.app_trust_unavailable: {text: "Перевірка довіри недоступна. Пристрій не підключено.", source: "f469d9", state: machine}
+prf.app_missing_file: {text: "Немає файла", source: "1df0dc", state: machine}
+prf.app_anonymous: {text: "Анонім", source: "9bed51", state: machine}
+prf.app_weak: {text: "Слабкий", source: "8bfada", state: machine}
+prf.app_short: {text: "Короткий", source: "0fe7d8", state: machine}
+prf.app_strong: {text: "Сильний", source: "cf8468", state: machine}
+prf.app_characters: {text: "симв.", source: "aa908a", state: machine}
+prf.app_backup_not_saved: {text: "Копію не збережено. Спробуйте ще раз.", source: "500581", state: machine}
+prf.app_copy_on_device_only: {text: "Копія лише на пристрої", source: "3111f9", state: machine}
+prf.app_replace_local_copy: {text: "Замінити локальну копію?", source: "5a07df", state: machine}
+prf.app_old_copy_replaced: {text: "Попередня копія на пристрої буде замінена.", source: "7cfab1", state: machine}
+prf.app_replace: {text: "Замінити", source: "a7cf7b", state: machine}
+prf.app_copy_saved: {text: "Копію збережено", source: "56fd65", state: machine}
+prf.app_crop_photo: {text: "Обрізати фото", source: "93c698", state: machine}
+prf.app_rotate: {text: "Повернути на 90°", source: "eaa1ae", state: machine}
+prf.app_reset: {text: "Скинути", source: "44c57a", state: machine}
+prf.app_use_photo: {text: "Використати", source: "a75e1e", state: machine}
+prf.app_vdbn_unavailable: {text: "Формат VDBN1. Відновлення ключів недоступне.", source: "10e71e", state: machine}
+prf.app_unsupported_file: {text: "Непідтримуваний або пошкоджений файл", source: "c63d82", state: machine}
+prf.app_qr_scanner: {text: "Сканер QR", source: "b6d887", state: machine}
+prf.app_scan_hint: {text: "На довіреному пристрої відкрийте Профіль → Під’єднати пристрій. Наведіть камеру на QR-код.", source: "1700b3", state: machine}
+prf.app_camera_unavailable: {text: "Камера недоступна. Вставте текст або відкрийте файл запрошення.", source: "f4f014", state: machine}
+prf.app_hide_password: {text: "Приховати пароль", source: "e40123", state: machine}
+prf.app_profile_unavailable: {text: "Профіль недоступний", source: "a71ecd", state: machine}
+prf.app_link_this_device: {text: "Під’єднати цей пристрій", source: "bf5e5c", state: machine}
+prf.app_space_unavailable: {text: "Простір недоступний", source: "c29b2e", state: machine}
+prf.app_add_profile_plus: {text: "+ Додати профіль", source: "ef0429", state: machine}
+prf.app_manage_active_profile: {text: "Керувати активним профілем", source: "bbb94d", state: machine}
+prf.app_name_and_photo: {text: "Ім’я і фото", source: "4d17ec", state: machine}
+prf.app_link_hint: {text: "На довіреному пристрої відкрийте Профіль → Під’єднати пристрій. Перевірка довіри поки недоступна.", source: "ffe89a", state: machine}
+prf.app_backup_name_photo_file: {text: "Копія імені й фото · .vida", source: "d0ec13", state: machine}

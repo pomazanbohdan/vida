@@ -1,0 +1,149 @@
+MaxUI-v1 RCV-01 4337ad2230c2908521115845cc9bb3469d7ffda9fdade614ef5fd4b5eecc9db1 2ceb12fee48490285dfc3c0659528ada05fb1ebfd3c7ab296a09f72347d2a9d9 d28442d61c310b49c054a4ea736f89fb3008beebdbbc38c4b3a540b8f7fadf23
+## UI Pro Max Search Results
+**Domain:** ux | **Query:** mobile navigation spacing touch targets
+**Source:** ux-guidelines.csv | **Found:** 4 results
+
+### Result 1
+- **Category:** Touch
+- **Issue:** Touch Spacing
+- **Platform:** Mobile
+- **Description:** Adjacent touch targets need adequate spacing
+- **Do:** Minimum 8px gap between touch targets
+- **Don't:** Tightly packed clickable elements
+- **Code Example Good:** gap-2 between buttons
+- **Code Example Bad:** gap-0 or gap-1
+- **Severity:** Medium
+
+### Result 2
+- **Category:** Responsive
+- **Issue:** Touch Friendly
+- **Platform:** Web
+- **Description:** Mobile layouts need touch-sized targets
+- **Do:** Increase touch targets on mobile
+- **Don't:** Same tiny buttons on mobile
+- **Code Example Good:** Larger buttons on mobile
+- **Code Example Bad:** Desktop-sized targets on mobile
+- **Severity:** High
+
+### Result 3
+- **Category:** Touch
+- **Issue:** Touch Target Size
+- **Platform:** Mobile
+- **Description:** Touch target guidance depends on platform and web context
+- **Do:** Use 44pt on iOS and 48dp on Android; for web use the separate WCAG Target Size rule
+- **Don't:** Treat one unit or minimum as universal across platforms
+- **Code Example Good:** iOS 44pt; Android 48dp; Web 24 CSS px plus WCAG exceptions
+- **Code Example Bad:** w-6 h-6 buttons
+- **Severity:** High
+
+### Result 4
+- **Category:** Touch
+- **Issue:** Pull to Refresh
+- **Platform:** Mobile
+- **Description:** Accidental refresh is frustrating
+- **Do:** Disable where not needed
+- **Don't:** Enable by default everywhere
+- **Code Example Good:** overscroll-behavior: contain
+- **Code Example Bad:** Default overscroll
+- **Severity:** Low
+
+## UI Pro Max Search Results
+**Domain:** ux | **Query:** accessibility contrast focus forms error feedback
+**Source:** ux-guidelines.csv | **Found:** 4 results
+
+### Result 1
+- **Category:** Accessibility
+- **Issue:** Focus Appearance
+- **Platform:** Web
+- **Description:** WCAG 2.2 AAA defines minimum area and contrast for focus indicators
+- **Do:** Use an indicator at least as large as a 2 CSS px perimeter with 3:1 state contrast
+- **Don't:** Present this enhanced AAA criterion as an AA requirement or use a thin low-contrast outline
+- **Code Example Good:** outline: 2px solid currentColor; outline-offset: 2px
+- **Code Example Bad:** box-shadow: 0 0 1px low-contrast
+- **Severity:** Medium
+
+### Result 2
+- **Category:** Accessibility
+- **Issue:** Error Messages
+- **Platform:** All
+- **Description:** Error messages must be announced
+- **Do:** Use aria-live or role=alert for errors
+- **Don't:** Visual-only error indication
+- **Code Example Good:** role='alert'
+- **Code Example Bad:** Red border only
+- **Severity:** High
+
+### Result 3
+- **Category:** Forms
+- **Issue:** Error Placement
+- **Platform:** All
+- **Description:** Each invalid field needs an inline error connected to that field
+- **Do:** Show a specific error below the input and reference it with aria-describedby
+- **Don't:** Show only a top-level error without identifying each invalid field
+- **Code Example Good:** <input aria-describedby="email-error"><p id="email-error">Enter an email address</p>
+- **Code Example Bad:** Red border or summary only
+- **Severity:** High
+
+### Result 4
+- **Category:** Forms / Accessibility
+- **Issue:** Focusable Error Summary
+- **Platform:** Web
+- **Description:** An error summary for failed validation complements inline field errors and must be easy to find by keyboard and screen reader users
+- **Do:** Place it at the top of the form; move focus to its heading or container after failed submit; link each item to its invalid field; retain inline errors
+- **Don't:** Replace inline errors with a visual-only summary or move focus on every blur
+- **Code Example Good:** <div role="alert" tabindex="-1" aria-labelledby="error-title"><h2 id="error-title">There is a problem</h2><a href="#email">Enter an email address</a></div>
+- **Code Example Bad:** Toast only with no field links or focus target
+- **Severity:** High
+
+## UI Pro Max Search Results
+**Domain:** ux | **Query:** layout alignment responsive safe area
+**Source:** ux-guidelines.csv | **Found:** 4 results
+
+### Result 1
+- **Category:** Accessibility
+- **Issue:** Focus Appearance
+- **Platform:** Web
+- **Description:** WCAG 2.2 AAA defines minimum area and contrast for focus indicators
+- **Do:** Use an indicator at least as large as a 2 CSS px perimeter with 3:1 state contrast
+- **Don't:** Present this enhanced AAA criterion as an AA requirement or use a thin low-contrast outline
+- **Code Example Good:** outline: 2px solid currentColor; outline-offset: 2px
+- **Code Example Bad:** box-shadow: 0 0 1px low-contrast
+- **Severity:** Medium
+
+### Result 2
+- **Category:** Responsive
+- **Issue:** Horizontal Scroll
+- **Platform:** Web
+- **Description:** Avoid horizontal scrolling
+- **Do:** Ensure content fits viewport width
+- **Don't:** Content wider than viewport
+- **Code Example Good:** max-w-full overflow-x-hidden
+- **Code Example Bad:** Horizontal scrollbar on mobile
+- **Severity:** High
+
+### Result 3
+- **Category:** Responsive
+- **Issue:** Viewport Meta
+- **Platform:** Web
+- **Description:** Set viewport for mobile devices
+- **Do:** Use width=device-width initial-scale=1
+- **Don't:** Missing or incorrect viewport
+- **Code Example Good:** <meta name='viewport'...>
+- **Code Example Bad:** No viewport meta tag
+- **Severity:** High
+
+### Result 4
+- **Category:** Responsive
+- **Issue:** Table Handling
+- **Platform:** Web
+- **Description:** Tables can overflow on mobile
+- **Do:** Use horizontal scroll or card layout
+- **Don't:** Wide tables breaking layout
+- **Code Example Good:** overflow-x-auto wrapper
+- **Code Example Bad:** Table overflows viewport
+- **Severity:** Medium
+
+{
+  "frames": 1,
+  "issues": []
+}

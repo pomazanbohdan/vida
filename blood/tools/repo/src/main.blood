@@ -80,17 +80,17 @@ pub fn run_cli(raw: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.P
 }
 
 test "first match, boundaries, alternatives and unknown syntax" {
-    let doc = yaml.parse("rules:\n- {path: docs/x, fate: archive}\n- {path: docs/**, fate: norm}\n- {path: '{a,b}', fate: keep}")?
+    let doc = yaml.Doc.parse("rules:\n- {path: docs/x, fate: archive}\n- {path: docs/**, fate: norm}\n- {path: '{a,b}', fate: keep}")?
     let rules = parse(doc) ?? Vec.new<Rule>()
     assert fate_of(rules,"docs/x") == "archive"
     assert fate_of(rules,"docs/a/b") == "norm"
     assert fate_of(rules,"docs2/b") == ""
     assert fate_of(rules,"b") == "keep"
-    assert parse(yaml.parse("rules: [{path: 'a/*.ts', fate: norm}]")?).is_none()
+    assert parse(yaml.Doc.parse("rules: [{path: 'a/*.ts', fate: norm}]")?).is_none()
 }
 
 pub fn inventory(mut sources: Vec<str>, mut missing: Vec<str>) -> Option<u64> needs { std.sys.Fs, std.sys.Process } fails { std.sys.IoError, std.sys.Nonzero, std.Malformed, yaml.Error } {
-    let doc = yaml.parse(std.sys.Fs.read_text("../spec/manifest.yaml")?)?
+    let doc = yaml.Doc.parse(std.sys.Fs.read_text("../spec/manifest.yaml")?)?
     let .Some(rules) = parse(doc) else { return .None }
     let cmd = std.sys.command("git")
     cmd.args = ["-C","..","ls-files","-z","--cached","--others","--exclude-standard"]

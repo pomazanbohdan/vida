@@ -16,13 +16,13 @@ final class AvatarCrop extends View {
     private int turns;
     private boolean moving;
 
-    AvatarCrop(IdentityActivity owner, Bitmap source, SeekBar control, boolean uk) {
+    AvatarCrop(IdentityActivity owner, Bitmap source, SeekBar control) {
         super(owner);
         density=getResources().getDisplayMetrics().density;
         original=image=source;
         slider=control;
-        setContentDescription(uk ? "Кадр аватара" : "Avatar frame");
-        slider.setContentDescription(uk ? "Масштаб фото" : "Photo zoom");
+        setContentDescription(VidaActivity.text(owner.lang,"prf.app_avatar_frame"));
+        slider.setContentDescription(VidaActivity.text(owner.lang,"prf.app_photo_zoom"));
         slider.setMax(700);
         slider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             public void onStartTrackingTouch(SeekBar bar) {}

@@ -19,12 +19,21 @@ jobs:
           New-Item -ItemType Directory -Force C:/ProgramData/VIDA
           Set-Content C:/ProgramData/VIDA/allowed_signers $env:SIGNERS -Encoding utf8NoBOM
           if (!(Get-Command ffprobe -ErrorAction Ignore)) { choco install ffmpeg -y }
-      - name: Install Blood 0.0.28
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install OpenPencil
+        shell: pwsh
+        run: npm install -g "@open-pencil/cli@$((Get-Content blood/packages/design/openpencil.version -Raw).Trim())"
+      - name: Install Blood
         shell: pwsh
         run: |
+          $pin = Get-Content .toolchain -Raw | ConvertFrom-StringData
+          $version = $pin.VERSION
           $archive = Join-Path $env:RUNNER_TEMP blood.zip
-          Invoke-WebRequest https://github.com/anomalyco/blood/releases/download/v0.0.28/blood-0.0.28-windows-x86_64.zip -OutFile $archive
-          if ((Get-FileHash $archive).Hash -ne '096ab95093b94792736121437f43f5eed7a240d14030196c126db79dd1f6aa0b') { throw 'Blood checksum mismatch' }
+          Invoke-WebRequest "https://github.com/anomalyco/blood/releases/download/v$version/blood-$version-windows-x86_64.zip" -OutFile $archive
+          if ((Get-FileHash $archive).Hash -ne $pin.WINDOWS_SHA256) { throw 'Blood checksum mismatch' }
           $dest = Join-Path $env:RUNNER_TEMP blood-sdk
           Expand-Archive $archive $dest
           $bin = Get-ChildItem $dest -Recurse -Filter blood.exe | Select-Object -First 1
@@ -32,7 +41,10 @@ jobs:
           $bin.DirectoryName >> $env:GITHUB_PATH
       - uses: android-actions/setup-android@v3
       - name: Install ARM64 toolchain
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;28.2.13676358"
+        shell: pwsh
+        run: |
+          $pin = Get-Content .toolchain -Raw | ConvertFrom-StringData
+          sdkmanager "platforms;android-$($pin.ANDROID_PLATFORM)" "build-tools;$($pin.ANDROID_BUILD_TOOLS)" "ndk;$($pin.ANDROID_NDK)"
       - name: Fetch locked packages
         working-directory: blood
         run: blood pkg fetch && git diff --exit-code -- package.lock

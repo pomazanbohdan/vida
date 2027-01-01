@@ -92,7 +92,7 @@ fn matrix(features: Vec<Feature>, mut issues: Vec<str>) -> Vec<str> needs { std.
     }
     let out = links()
     for f in features { feature_links(f,mut out,mut issues)? }
-    add_variants(yaml.parse(std.sys.Fs.read_text("../spec/nav.yaml")?)?,mut out)
+    add_variants(yaml.Doc.parse(std.sys.Fs.read_text("../spec/nav.yaml")?)?,mut out)
     trace_rows(out,std.sys.Fs.read_text("../design/coverage/screens.md")?,mut issues)
 }
 
@@ -136,7 +136,7 @@ test "trace distinguishes variants from approvals and catches missing targets" {
     add_link(mut idx.direct,"AAA-01","foo/R1@review")
     add_link(mut idx.groups,"AAA-01","foo/start")
     add_link(mut idx.direct,"AAA-09","foo/R2@review")
-    add_variants(yaml.parse("states: {AAA-01: [AAA-02], AAA-04: [AAA-03]}")?,mut idx)
+    add_variants(yaml.Doc.parse("states: {AAA-01: [AAA-02], AAA-04: [AAA-03]}")?,mut idx)
     let issues = Vec.new<str>()
     let rows = trace_rows(idx,"| AAA-02 | Two | a | — |\n| AAA-01 | One | a | x |\n| AAA-03 | Three | a | — |\n| AAA-04 | Four | a | § test |",mut issues)
     assert rows.len() == 4 && issues.len() == 1 && issues[0].contains("AAA-09")

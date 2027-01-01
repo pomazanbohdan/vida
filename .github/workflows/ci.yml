@@ -6,9 +6,10 @@ on:
 permissions:
   contents: read
 jobs:
-  gate:
+  approval:
     runs-on: ubuntu-latest
     outputs:
+      base: ${{ steps.approval.outputs.base }}
       paths: ${{ steps.scope.outputs.paths }}
       publish: ${{ steps.scope.outputs.publish }}
       native: ${{ steps.scope.outputs.native }}
@@ -35,6 +36,7 @@ jobs:
           echo "base=$BASE" >> "$GITHUB_OUTPUT"
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg
+          npm install -g "@open-pencil/cli@$(cat blood/packages/design/openpencil.version)"
           sudo install -d -m 755 /etc/vida
           printf '%s\n' "$SIGNERS" | sudo tee /etc/vida/allowed_signers >/dev/null
           if ! git show "$BASE:.githooks/ui-review" > "$RUNNER_TEMP/ui-review"; then
@@ -55,7 +57,7 @@ jobs:
           BASE: ${{ steps.approval.outputs.base }}
         run: |
           set -eu
-          common=(blood/packages blood/tools blood/workspace.blood blood/package.lock design/screens design/prototypes/screens.json design/system test-app/src/generated spec/l10n spec/ui spec/data spec/screens.yaml spec/nav.yaml spec/states.yaml .github/actions/blood .github/workflows/ci.yml vd vd.cmd)
+          common=(blood/packages blood/tools blood/workspace.blood blood/package.lock design/screens design/prototypes/screens.json design/system test-app/src/generated spec/l10n spec/ui spec/data spec/screens.yaml spec/nav.yaml spec/states.yaml .github/actions/blood .github/workflows/ci.yml vd vd.cmd .toolchain LICENSES)
           web=("${common[@]}" blood/apps/web design/prototypes/fonts LICENSES .github/workflows/pages.yml)
           echo "paths=${web[*]}" >> "$GITHUB_OUTPUT"
           if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
@@ -65,33 +67,52 @@ jobs:
             git diff --quiet "$BASE" HEAD -- "$@" && return 1
             [[ $? == 1 ]] || exit 1
           }
-          if changed "${web[@]}"; then
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] || changed "${web[@]}"; then
             echo 'publish=true' >> "$GITHUB_OUTPUT"
           fi
-          if changed "${common[@]}" blood/apps/mobile blood/apps/desktop .github/workflows/native.yml; then
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] || changed "${common[@]}" blood/apps/mobile blood/apps/desktop .github/workflows/native.yml; then
             echo 'native=true' >> "$GITHUB_OUTPUT"
           fi
-      - run: pipx install lizard==1.21.0
+      - name: Require reviewed release pages
+        if: steps.scope.outputs.publish == 'true'
+        run: bash .githooks/ui-review pages
+  gate:
+    needs: approval
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Configure verification
+        env:
+          SIGNERS: ${{ vars.VIDA_UI_ALLOWED_SIGNERS }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          sudo install -d -m 755 /etc/vida
+          printf '%s\n' "$SIGNERS" | sudo tee /etc/vida/allowed_signers >/dev/null
+      - run: . ./.toolchain && pipx install "lizard==$LIZARD_VERSION"
+      - run: npm install -g "@open-pencil/cli@$(cat blood/packages/design/openpencil.version)"
       - uses: ./.github/actions/blood
       - run: /usr/bin/timeout -k 5 180 bash .githooks/quality-test
       - run: ./vd gate ci "$BASE"
         env:
-          BASE: ${{ steps.approval.outputs.base }}
+          BASE: ${{ needs.approval.outputs.base }}
       - uses: actions/upload-pages-artifact@v3
-        if: steps.scope.outputs.publish == 'true'
+        if: needs.approval.outputs.publish == 'true'
         with:
           path: build/apps/web
   pages:
-    needs: gate
-    if: needs.gate.outputs.publish == 'true'
+    needs: [approval, gate, native]
+    if: always() && needs.approval.outputs.publish == 'true' && needs.gate.result == 'success' && (needs.native.result == 'success' || needs.approval.outputs.native != 'true')
     permissions:
       contents: read
       pages: write
       id-token: write
     uses: ./.github/workflows/pages.yml
     with:
-      paths: ${{ needs.gate.outputs.paths }}
+      paths: ${{ needs.approval.outputs.paths }}
   native:
-    needs: gate
-    if: needs.gate.outputs.native == 'true'
+    needs: approval
+    if: needs.approval.outputs.native == 'true'
     uses: ./.github/workflows/native.yml

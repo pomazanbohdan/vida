@@ -42,6 +42,37 @@ pub fn avatar_side(width: f32, height: f32, zoom: f32) -> f32 {
     (if width < height { width } else { height }) / zoom
 }
 
+// Returns the bytes written, or zero when the buffer is too small.
+fn give(value: str, mut out: [u8]) -> u64 {
+    let bytes = std.bytes.of_str(value)
+    if bytes.len() > out.len() { return 0 }
+    for i in 0..bytes.len() { out[i] = bytes[i] }
+    bytes.len()
+}
+
+@export("vida_invite_address")
+pub fn java_invite_address(nonce: [u8], now_ms: u64, mut out: [u8]) -> u64 {
+    give(vida.identity.invite_address(nonce,now_ms),mut out)
+}
+
+@export("vida_invite_valid")
+pub fn java_invite_valid(address: [u8], now_ms: u64) -> u32 {
+    let text = address.to_str() catch { _ => return 0 }
+    if vida.identity.invite_valid(text,now_ms) { 1 } else { 0 }
+}
+
+@export("vida_text")
+pub fn java_text_bytes(lang: u32, key: [u8], mut out: [u8]) -> u64 {
+    let name = key.to_str() catch { _ => return 0 }
+    give(java_text(lang,name),mut out)
+}
+
+@export("vida_color")
+pub fn java_color_value(dark: bool, token: [u8]) -> u32 {
+    let name = token.to_str() catch { _ => return 0 }
+    java_color(dark,name)
+}
+
 @export("vida_qr_read")
 pub fn qr_read(gray: [u8], edge: u64, mut out: [u8]) -> u64 {
     if edge < 21 || edge > 2048 || gray.len() != edge * edge { return 0 }
@@ -71,7 +102,6 @@ fn identity_route(dest: u64) -> u32 {
     if dest == vida.ui.PRF_01 { return 10 }
     if dest == vida.ui.PRF_02 { return 7 }
     if dest == vida.ui.DEV_02 { return 4 }
-    if dest == vida.ui.ONB_02 { return 8 }
     0
 }
 
@@ -91,13 +121,8 @@ priv fn on(mut state: vida.ui.State, move msg: vida.ui.Msg, move cmds: ui.Cmds<v
         let op = identity_route(dest)
         if op != 0 { state.request = op; return move cmds }
     }
-    if msg is .Notice(id) && id >= 10001 && id <= 10007 {
+    if msg is .Notice(id) && id >= 10001 && id <= 10012 {
         state.request = id.to_u32() - 10000u32
-        return move cmds
-    }
-    if state.slot == vida.ui.ONB_02 && msg is .Go(_) {
-        if std.text.trim(state.name).is_empty() { state.notice = 7 }
-        else { state.request = 2 }
         return move cmds
     }
     vida.ui.update(mut state, move msg)
@@ -112,12 +137,23 @@ fn at_root(state: vida.ui.State) -> bool {
     state.depth == 0 && (state.slot == vida.ui.ONB_01 || state.slot == vida.ui.NAV_01 || state.slot == vida.ui.RCV_15)
 }
 
+// Persisted settings: language followed by the four format choices.
+const SETTINGS: u64 = 5u64
+
+fn settings_changed(preference: u64, formats: [u64; 4], after: vida.ui.State) -> bool {
+    for i in 0..4 { if formats[i] != after.formats[i] { return true } }
+    preference != after.preference
+}
+
 @export("blood_android_open")
 pub fn open_surface(snapshot: [u8], code: u32, dark: bool) -> u64 {
     let initial = vida.ui.State { system: system_language(code & 65535), dark, slot: startup_slot(code >> 16) }
     if snapshot.len() > 0 && snapshot[0] <= 6 { initial.preference = snapshot[0].to_u64() }
-    if snapshot.len() > 1 && initial.slot == vida.ui.NAV_01 {
-        initial.catalog = snapshot[1..snapshot.len()].to_str() ?? "[]"
+    if snapshot.len() >= SETTINGS {
+        for i in 0..4 { initial.formats[i] = vida.ui.format_option(i,snapshot[i+1].to_u64()) }
+    }
+    if snapshot.len() > SETTINGS && initial.slot == vida.ui.NAV_01 {
+        initial.catalog = snapshot[SETTINGS..snapshot.len()].to_str() ?? "[]"
     }
     let session = Session {
         surface: ui.android.Surface.new<vida.ui.Msg>(128u64, if dark { .Dark } else { .Light }),
@@ -148,6 +184,7 @@ pub fn event(handle: u64, kind: u32, mods: u32, a: i32, b: i32, now: u64, reduce
         session.surface.inner.window.invalidate()
     }
     let preference = session.state.preference
+    let formats = session.state.formats
     let ev = ui.engine.HostEvent { kind, mods, a, b, t_ns: now }
     let back = (kind == ui.android.EV_BACK || (kind == 7 && a == 27)) && !at_root(session.state)
     if kind == 0x56494441 {
@@ -161,7 +198,7 @@ pub fn event(handle: u64, kind: u32, mods: u32, a: i32, b: i32, now: u64, reduce
         session.surface.frame_with(session.state, handle, draw)
     }
     let editing = ui.engine.focused_single_field(session.surface.inner.window).is_some()
-    let flags = session.surface.requests(if editing { 1u32 } else { 0u32 }, preference != session.state.preference)
+    let flags = session.surface.requests(if editing { 1u32 } else { 0u32 }, settings_changed(preference,formats,session.state))
     if !at_root(session.state) { flags = flags | ui.android.REQ_BACK }
     if session.state.request != 0 {
         let lang = if session.state.preference == 0 { session.state.system } else { session.state.preference }
@@ -178,15 +215,16 @@ pub fn snapshot_surface(handle: u64, mut out: [u8]) -> u64 {
         .Some(value) => move value
         .None => { return 0u64 }
     }
-    let size = if out.len() > 1 {
+    let size = if out.len() == SETTINGS {
+        out[0] = session.state.preference.to_u8()
+        for i in 0..4 { out[i+1] = session.state.formats[i].to_u8() }
+        SETTINGS
+    } else if out.len() > 1 {
         let bytes = std.bytes.of_str(std.text.trim(session.state.name))
         if bytes.len() <= out.len() {
             for i in 0..bytes.len() { out[i] = bytes[i] }
             bytes.len()
         } else { 0u64 }
-    } else if out.len() > 0 {
-        out[0] = session.state.preference.to_u8()
-        1u64
     } else { 0u64 }
     std.hot.box_put(handle, move session)
     size

@@ -51,7 +51,7 @@ fn check_feature(f: Feature, screens: Set<str>, cases: Set<str>, mut owners: Map
 }
 
 pub fn verify(screens: Set<str>, cases: Set<str>, mut rules: Set<str>, mut issues: Vec<str>) -> u64 needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error } {
-    let ok = try { check_registry(yaml.parse(std.sys.Fs.read_text("../spec/screens.yaml")?)?,screens,mut issues) } catch { std.sys.IoError { .. } => false, std.Malformed { .. } => false, yaml.Error { .. } => false, }
+    let ok = try { check_registry(yaml.Doc.parse(std.sys.Fs.read_text("../spec/screens.yaml")?)?,screens,mut issues) } catch { std.sys.IoError { .. } => false, std.Malformed { .. } => false, yaml.Error { .. } => false, }
     if !ok { issues.push("ID: некоректний spec/screens.yaml (issued, retired)") }
     let .Some(features) = read_features()? else { return 0 }
     let owners = Map.new<str,str>()
@@ -78,12 +78,12 @@ test "retired and unissued IDs fail independently" {
     let _ = present.insert("ABC-01")
     let _ = present.insert("ABC-02")
     let issues = Vec.new<str>()
-    assert check_registry(yaml.parse("issued: {ABC: 1}\nretired: [ABC-01]\n")?,present,mut issues)
+    assert check_registry(yaml.Doc.parse("issued: {ABC: 1}\nretired: [ABC-01]\n")?,present,mut issues)
     assert issues.len() == 2
 }
 
 test "rule duplicates and missing links are all reported once" {
-    let f = Feature { id: "A", file: "a.yaml", doc: yaml.parse("screens: {base: [ABC-01]}\ncases: [A-F1]\nrules: [{id: R}, {id: R, screens: [ABC-01]}]\n")? }
+    let f = Feature { id: "A", file: "a.yaml", doc: yaml.Doc.parse("screens: {base: [ABC-01]}\ncases: [A-F1]\nrules: [{id: R}, {id: R, screens: [ABC-01]}]\n")? }
     let owners = Map.new<str,str>()
     let issues = Vec.new<str>()
     let screens = Set.new<str>()

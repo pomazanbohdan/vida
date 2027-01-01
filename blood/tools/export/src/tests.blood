@@ -21,6 +21,10 @@ test "sheet, confirmation and unknown destinations" {
     let _ = routes.sheets.insert("AAA-02")
     let issue = ""
     assert action("AAA-02",routes,mut issue) == "{\"type\":\"sheet\",\"to\":\"AAA-02\"}"
+    assert action("system:share",routes,mut issue) == "{\"type\":\"system\",\"value\":\"share\"}"
+    assert action("system:save",routes,mut issue) == "{\"type\":\"system\",\"value\":\"save\"}"
+    let unsupported = ""
+    assert action("system:other",routes,mut unsupported).is_empty() && !unsupported.is_empty()
     let invalid = ""
     assert action("sheet:AAA-01",routes,mut invalid).is_empty() && !invalid.is_empty()
     let nested = action("confirm:Видалити?|Видалити|done:Видалено>AAA-01",routes,mut issue)

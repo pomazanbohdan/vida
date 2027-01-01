@@ -15,8 +15,8 @@ test "a malformed middle branch is not swallowed into a multiline variant" {
 
 test "UI keeps source order and text but takes scopes only from the base" {
     let p = patterns()?
-    let .Some(base) = catalog(yaml.parse("a: {text: First, screens: [CHL]}\nb: {text: Second}")?,true,p)? else { assert false; return }
-    let .Some(uk) = catalog(yaml.parse("b: {text: Другий, screens: [MSG]}\na: {text: Перший}")?,false,p)? else { assert false; return }
+    let .Some(base) = catalog(yaml.Doc.parse("a: {text: First, screens: [CHL]}\nb: {text: Second}")?,true,p)? else { assert false; return }
+    let .Some(uk) = catalog(yaml.Doc.parse("b: {text: Другий, screens: [MSG]}\na: {text: Перший}")?,false,p)? else { assert false; return }
     let entries = project(base,uk)
     assert entries.len() == 2
     assert entries[0].key == "b" && entries[0].text == "Другий" && entries[0].screens.is_empty()
@@ -26,8 +26,8 @@ test "UI keeps source order and text but takes scopes only from the base" {
 
 fn defects(original: str, translated: str) -> str fails { std.Malformed, regex.Refused, yaml.Error } {
     let p = patterns()?
-    let .Some(base) = catalog(yaml.parse(original)?,true,p)? else { return "invalid base" }
-    let .Some(uk) = catalog(yaml.parse(translated)?,false,p)? else { return "invalid translation" }
+    let .Some(base) = catalog(yaml.Doc.parse(original)?,true,p)? else { return "invalid base" }
+    let .Some(uk) = catalog(yaml.Doc.parse(translated)?,false,p)? else { return "invalid translation" }
     let issues = Vec.new<str>()
     let demo = Vec.new<str>()
     let cfg = Fixed { names: Vec.new<str>(), numbers: Map.new<str,Vec<str>>() }
@@ -60,7 +60,7 @@ test "locale categories and wildcard are independently required" {
 }
 
 test "fixture dates counts and names fail while constants and arguments pass" {
-    let .Some(cfg) = fixed(yaml.parse("names: [Маяк]\nnumbers: {a.limit: [\"100\"]}")?) else { assert false; return }
+    let .Some(cfg) = fixed(yaml.Doc.parse("names: [Маяк]\nnumbers: {a.limit: [\"100\"]}")?) else { assert false; return }
     let p = patterns()?
     let demo = Vec.new<str>()
     baked("a.limit","До 100 МБ",cfg,p,mut demo)?
@@ -73,11 +73,11 @@ test "fixture dates counts and names fail while constants and arguments pass" {
 }
 
 test "UI exceptions and scope metadata require sequences" {
-    let locales = yaml.parse("done: [ONB]")?
-    let data = yaml.parse("screens: [SET-22]\nliterals: [VIDA]")?
+    let locales = yaml.Doc.parse("done: [ONB]")?
+    let data = yaml.Doc.parse("screens: [SET-22]\nliterals: [VIDA]")?
     let .Some(ui) = ui_catalog(locales,data,[]) else { assert false; return }
     assert ui.done[0] == "ONB" && ui.literals[0] == "VIDA" && ui.screens[0] == "SET-22"
-    assert ui_catalog(locales,yaml.parse("literals: [VIDA]")?,[]).is_none()
-    assert ui_catalog(yaml.parse("done: ONB")?,data,[]).is_none()
-    assert catalog(yaml.parse("a: {text: text, screens: CHL}")?,true,patterns()?)?.is_none()
+    assert ui_catalog(locales,yaml.Doc.parse("literals: [VIDA]")?,[]).is_none()
+    assert ui_catalog(yaml.Doc.parse("done: ONB")?,data,[]).is_none()
+    assert catalog(yaml.Doc.parse("a: {text: text, screens: CHL}")?,true,patterns()?)?.is_none()
 }

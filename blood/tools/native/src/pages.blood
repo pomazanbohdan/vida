@@ -7,6 +7,11 @@ fn collect(n: std.json.DocNode, parent: str, messages: std.json.DocNode, ids: Ma
     let start = rows.len()
     let own = vida.ir.text(n,"pattern")
     let pattern = if own == "flow" || own == "copy" || own == "glyph" { parent.clone() } else { own.clone() }
+    // A radio option closes its sheet with "back". It is a choice, not a back button.
+    if vida.ir.text(n,"role") == "radio" {
+        collect_option(n,messages,mut rows)
+        return
+    }
     collect_text(n,pattern,messages,mut rows)
     if n.get("children") is .Some(children) {
         for i in 0..children.len() {
@@ -19,6 +24,30 @@ fn collect(n: std.json.DocNode, parent: str, messages: std.json.DocNode, ids: Ma
     let to = vida.ir.text(a,"to")
     attach_target(n,own,pattern,to,target,start,mut rows)
 
+}
+
+fn collect_option(n: std.json.DocNode, messages: std.json.DocNode, mut rows: Vec<Entry>) {
+    let texts = Vec.new<Entry>()
+    collect_children(n,messages,mut texts)
+    let key = if texts.is_empty() { "" } else { texts[0].key.clone() }
+    let label = if texts.is_empty() { vida.ir.text(n,"label") } else { texts[0].label.clone() }
+    rows.push(Entry { pattern: "option", key: move key, args: "", notice: "", label: move label, target: 0, emphasis: false })
+}
+
+fn collect_children(n: std.json.DocNode, messages: std.json.DocNode, mut rows: Vec<Entry>) {
+    collect_text(n,"copy",messages,mut rows)
+    let .Some(children) = n.get("children") else { return }
+    for i in 0..children.len() {
+        if children.at(i) is .Some(item) { collect_children(item,messages,mut rows) }
+    }
+}
+
+test "radio options survive their closing action" {
+    let doc = std.json.Doc.parse(r#"{"role":"radio","label":"26.12.2026","action":{"type":"back"},"children":[{"text":{"raw":""}}]}"#)?
+    let ids = Map.new<str,u64>()
+    let rows = Vec.new<Entry>()
+    collect(doc.root(),"copy",doc.root(),ids,mut rows)
+    assert rows.len() == 1 && rows[0].pattern == "option" && rows[0].label == "26.12.2026"
 }
 
 // Bind semantic slots before lowering to the compact native array.
@@ -123,9 +152,9 @@ fn render_pages(root: std.json.DocNode, locales: str, mut graph: Vec<Route>) -> 
         if (slots.get(name) ?? 0) != 0 || (ids.get(name) ?? 0) == 0 { return "" }
         slots.insert(name.clone(),i+1)
     }
-    let keys: Vec<str> = ["button.back","set.set01.language","field.search","set.set03.right_to_left","set.set03.same_as_phone","onb.onb01.language"]
+    let keys: Vec<str> = ["button.back","set.set01.language","field.search","set.set03.right_to_left","set.set03.same_as_phone","onb.onb01.language","nav.chats","nav.notes","nav.projects","nav.add_profile","list.personal","prf.profile","nav.devices","prf.my_profile","prf.app_link_this_device","prf.app_space_unavailable","prf.app_add_profile_plus","nav.spaces","nav.profiles","nav.space","prf.app_manage_active_profile","nav.current_profile_label","set.set01.settings","prf.app_name_and_photo","set.set01.theme","set.set01.system_default","rcv.save_profile","prf.app_link_hint","prf.app_backup_name_photo_file"]
     let code = std.text.Builder.new()
-    for name in ["ONB-01","ONB-02","RCV-01","RCV-15","DEV-02","SET-01","SET-03","SET-21","NAV-01","PRF-02","NAV-02","NAV-03","NAV-05","NAV-10","NAV-28","PRF-01","PRF-11"] {
+    for name in selected {
         let slot = slots.get(name) ?? 0
         if slot == 0 { return "" }
         code.push_str("pub const ${std.text.replace(name,"-","_")}: u64 = ${slot}u64\n")
@@ -144,7 +173,7 @@ fn render_pages(root: std.json.DocNode, locales: str, mut graph: Vec<Route>) -> 
     }
     code.push_str("]\npub fn page_data(id: u64) -> str {\n    if id == 0 || id > COUNT { return \"[]\" }\n    PAGES[id-1].clone()\n}\npub fn words(lang: u64) -> str {\n    match lang {\n")
     let doc = std.json.Doc.parse(locales)?
-    let names: Vec<str> = ["uk","en","de","es-419","ar","zh-Hans"]
+    let names = vida.tools.exporter.locale_codes()
     for i in 0..names.len() {
         let .Some(dict) = doc.root().get(names[i]) else { return "" }
         code.push_str("        ${i+1} => ${literal(scoped_words(dict,keys))}\n")
@@ -200,7 +229,6 @@ fn resolve_action(a: std.json.DocNode, ids: Map<str,u64>, start: u64, mut rows: 
 fn screen_keys(screen: str) -> Vec<str> {
     let keys: Vec<str> = match screen {
         "ONB-01" => ["onb.onb01.create","onb.onb01.create_hint","onb.onb01.restore","onb.onb01.restore_hint","onb.onb01.link","onb.onb01.link_hint","onb.onb01.language"]
-        "ONB-02" => ["onb.step","onb.onb02.title","onb.onb02.hint","field.name","","button.add_photo","button.next"]
         "DEV-02" => ["onb.onb11.header","nav.activity_sync","status.online","dev.link_device","dev.qr_profile_link_path","chat.chl09.scan_qr","dev.open_invite_file","dev.paste_invite_text","dev.only_own_invite"]
         "RCV-15" => ["rcv.restore_profile","rcv.choose_recovery_file","rcv.vida_file_you_saved"]
         "SET-03" => ["set.set03.formats"]
@@ -216,7 +244,6 @@ fn destination(screen: str, key: str) -> str {
         "onb.onb01.restore" => "RCV-15"
         "onb.onb01.link" => "DEV-02"
         "onb.onb01.language" => "SET-03"
-        "button.next" => "RCV-01"
         "rcv.choose_recovery_file" => "RCV-16"
         "nav.activity_sync" => "NAV-06"
         "chat.chl09.scan_qr" | "dev.open_invite_file" => "DEV-05"
@@ -253,7 +280,7 @@ fn release_rows(name: str, pages: std.json.DocNode, messages: std.json.DocNode, 
         let rows = Vec.new<Entry>()
         collect(tree,"copy",messages,ids,mut rows)
         let screen = vida.ir.text(page,"screen")
-        if screen == "ONB-01" || screen == "ONB-02" || screen == "RCV-15" || screen == "DEV-02" || screen == "SET-03" || screen == "SET-21" {
+        if screen == "ONB-01" || screen == "RCV-15" || screen == "DEV-02" || screen == "SET-03" || screen == "SET-21" {
             let ordered = bind(screen,rows,ids)
             if ordered.is_empty() {
                 std.sys.Stdio.write_out("$screen: check required component keys, field roles and navigation targets\n")?

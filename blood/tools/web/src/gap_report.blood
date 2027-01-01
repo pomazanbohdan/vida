@@ -7,7 +7,7 @@ struct Count { key: str, occurrences: u64, screens: u64 }
 struct Manual { id: str, why: str }
 
 fn manual_gaps() -> Vec<Manual> needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error } {
-    let doc = yaml.parse(std.sys.Fs.read_text("../spec/ui/gaps.yaml")?)?
+    let doc = yaml.Doc.parse(std.sys.Fs.read_text("../spec/ui/gaps.yaml")?)?
     let out = Vec.new<Manual>()
     let root = doc.root_id() ?? return out
     let features = doc.get(root,"features") ?? return out
@@ -125,7 +125,7 @@ pub fn gaps(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Pro
     let progress = std.json.Doc.parse(std.sys.Fs.read_text("../build/ui/progress.json")?)?
     let .Some(pages) = doc.root().get("screens") else { return gap_error("Немає screens")? }
     let all = collect_reviews(pages,progress.root(),vida.tools.exporter.token_scale()?)
-    let registry = yaml.parse(std.sys.Fs.read_text("../spec/ui/components.yaml")?)?
+    let registry = yaml.Doc.parse(std.sys.Fs.read_text("../spec/ui/components.yaml")?)?
     let hosts = native_hosts(registry)?
     if hosts.len() != 2 { return gap_error("components.yaml: native.windows / native.android")? }
     let minimum = minimum_touch()?
@@ -189,7 +189,7 @@ fn output_gaps(selected: Vec<Review>, minimum: u64, key: str, opts: GapReport) -
 }
 
 fn minimum_touch() -> u64 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, yaml.Error } {
-    let platform = yaml.parse(std.sys.Fs.read_text("../spec/ui/platforms.yaml")?)?
+    let platform = yaml.Doc.parse(std.sys.Fs.read_text("../spec/ui/platforms.yaml")?)?
     let .Some(root) = platform.root_id() else { let _ = gap_error("platforms.yaml")?; return 0 }
     let .Some(touch) = platform.get(root,"min_touch") else { let _ = gap_error("min_touch")?; return 0 }
     let minimum = platform.as_u64(touch) ?? 0

@@ -109,7 +109,7 @@ fn read_features() -> Option<Vec<Feature>> needs { std.sys.Fs } fails { std.sys.
     for e in std.sys.Fs.list("../spec/features")? {
         if !e.name.ends_with(".yaml") { continue }
         let file = "spec/features/${e.name}"
-        let doc = yaml.parse(std.sys.Fs.read_text("../$file")?)?
+        let doc = yaml.Doc.parse(std.sys.Fs.read_text("../$file")?)?
         let .Some(root) = doc.root_id() else { return .None }
         let id = field(doc,root,"id")
         if id.is_empty() || doc.get(root,"rules").is_none() { return .None }

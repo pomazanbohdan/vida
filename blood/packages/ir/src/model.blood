@@ -45,6 +45,10 @@ fn action(a: std.json.DocNode, ids: Set<str>, sheets: Set<str>) -> bool {
 }
 
 fn local_action(a: std.json.DocNode, kind: str) -> bool {
+    if kind == "system" {
+        let value = text(a,"value")
+        return value == "share" || value == "save"
+    }
     if kind == "set" {
         let .Some(value) = a.get("value") else { return false }
         return value.is_bool() && !text(a,"flag").is_empty()

@@ -101,7 +101,7 @@ test "standalone screens cannot inflate coverage or overlap scope" {
     cfg.separate.insert("XXX-99","menu")
     assert scope_error(cfg,sample_ids()).contains("standalone")
     for ids in ["AAA-01","AAA-02, AAA-02"] {
-        let doc = yaml.parse("kinds: {empty: {}}\nrules: {list: [empty]}\nexceptions: {}\nscope: [{types: [list], screens: [AAA-01]}]\nstandalone: [{reason: menu, screens: [$ids]}]")?
+        let doc = yaml.Doc.parse("kinds: {empty: {}}\nrules: {list: [empty]}\nexceptions: {}\nscope: [{types: [list], screens: [AAA-01]}]\nstandalone: [{reason: menu, screens: [$ids]}]")?
         let fresh = config()
         assert read_scope(doc,mut fresh).contains("standalone")
     }
@@ -116,7 +116,7 @@ test "scenarios cannot classify an unassigned screen" {
 test "unsupported exceptions and unknown states block coverage" {
     for ex in ["{}","{AAA-01: {}}"] {
         let cfg = config()
-        let doc = yaml.parse("exceptions: $ex\nkinds: {}\nrules: {list: [empty]}\nscope: [{types: [list], screens: [AAA-01]}]")?
+        let doc = yaml.Doc.parse("exceptions: $ex\nkinds: {}\nrules: {list: [empty]}\nscope: [{types: [list], screens: [AAA-01]}]")?
         let issue = read_scope(doc,mut cfg)
         if ex == "{}" { assert issue.contains("Невідомий стан") }
         else { assert issue.contains("винятків") }

@@ -14,6 +14,17 @@
 
 [Документація](docs/README.md) · [Дослідження](research/README.md) · [Проєктні матеріали](materials/README.md)
 
+## Збірка застосунку
+
+З кореня у PowerShell — `.\vd.cmd app all --verify`. На Linux для Web — `./vd app web`. Обгортка компілює CLI через Blood. Для зміненого макета потрібен OpenPencil CLI 0.19.0. Команда звіряє експорт, виконує одну конвертацію для вибраних платформ і показує розміри файлів у `build/apps/`.
+
+- `vd app android` — підписаний debug APK для ARM64. Потрібні Windows, JDK, Android SDK, Build Tools і NDK версій із `.toolchain` та ANDROID_HOME.
+- `vd app windows` — EXE x64 з перевіркою переходів.
+- `vd app web --empty NOTE-46 --backend off` — WASM з однією порожньою сторінкою.
+- `--check` примусово перевіряє макет. `--verify` звіряє еталони. `-q` приховує успіхи. `--verbose` показує всі кроки. Інші опції — `vd app --help`.
+
+Після push у main CI публікує перевірений Web на Pages за зміни вхідних файлів. Для нативних змін Actions зберігає APK і EXE на 7 днів. Кожен чистий runner створює новий debug-ключ Android. Оновлення поверх іншого підпису може бути недоступне. Ручний запуск обох збірок — Actions → ci → Run workflow на main.
+
 ## Ліцензії
 
 Код — MIT, документи й макети — CC BY 4.0: [LICENSES](LICENSES/README.md). Внески — [CONTRIBUTING](CONTRIBUTING.md).

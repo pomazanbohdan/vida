@@ -79,11 +79,13 @@ fn compile_app(target: str, args: Vec<str>, options: Vec<str>) -> u8 needs { std
     }
     if vida.tools.generate.run_cli([])? != 0 { return 1 }
     let data = ""
+    // Taken before the export is read, so a later edit cannot be stamped onto this build.
+    let sources = vida.tools.native.sources_id()?
     if vida.tools.exporter.convert(false,options,mut data)? != 0 { return 1 }
     if target == "web" || target == "all" {
         if vida.tools.web.build_ir(data,false)? != 0 { return 1 }
     }
-    if target != "web" && vida.tools.native.build_ir(data,target,options.contains("on"))? != 0 { return 1 }
+    if target != "web" && vida.tools.native.build_ir(data,target,options.contains("on"),sources)? != 0 { return 1 }
     if args.contains("--verify") && vida.audit.verify.run_cli(["verify"])? != 0 { return 1 }
     0
 }

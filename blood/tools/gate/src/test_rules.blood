@@ -63,14 +63,15 @@ fn test_rules(tree: Tree, base: str) needs { std.sys.Process } fails { std.sys.I
     }
     if base.is_empty() { return }
     let changes = git(tree,["diff","--cached","--no-color","--no-renames","-U0",base.clone(),"--","blood/*.blood"])?
-    preserve_tests(changes)?
+    let log = git(tree,["diff","--cached","--no-color","--no-renames","-U0",base.clone(),"--","spec/verify/test-changes.md"])?
+    let excused = preserve_tests(changes,log)?
     let before = blood_tests(tree,base)?
     for path in std.text.split(git(tree,["ls-tree","-r","-z","--name-only",base.clone()])?,"\0") {
         if !test_path(path) { continue }
         let code = strip_literals(git(tree,["show","$base:$path"])?)?
         before += count_cases(code,calls)
     }
-    if current < before { fail Rejected { message: "C3 тести: тестів стало менше $before → $current" } }
+    if current + excused < before { fail Rejected { message: "C3 тести: тестів стало менше $before → $current" } }
 }
 
 fn foreign_sources() -> regex.Matcher fails { regex.Refused } {
@@ -101,46 +102,94 @@ test "C3 ignores comments, quoted calls and methods" {
     assert count_cases(code,matcher("\\b(test|it)(\\.each)?\\(")?) == 2
 }
 
-fn preserve_tests(diff: str) fails { Rejected, regex.Refused } {
+// A removed or changed test passes only with a reason added by the same change:
+// "- path | test \"title\" or assert statement | reason" in spec/verify/test-changes.md.
+fn reasons(log: str) -> Map<str,bool> {
+    let out = Map.new<str,bool>()
+    for line in std.text.split(log,"\n") {
+        let parts = std.text.split(std.text.strip_prefix(line,"+- ") ?? "","|")
+        if parts.len() < 3 || std.text.trim(parts[parts.len()-1]).is_empty() { continue }
+        let item: Vec<str> = []
+        for i in 1..parts.len()-1 { item.push(parts[i].clone()) }
+        let path = std.text.trim(parts[0])
+        let what = std.text.trim(std.text.join(item,"|"))
+        out.insert("$path | $what",true)
+    }
+    out
+}
+
+// Returns how many test declarations were removed with a reason.
+fn preserve_tests(diff: str, log: str) -> u64 fails { Rejected, regex.Refused } {
     let decl = matcher("^[+-]\\s*test\\s+\"")?
     let file = ""
     let removed = Map.new<str,u64>()
     let added = Map.new<str,u64>()
     for line in std.text.split(diff,"\n") {
-        if line.starts_with("diff --git ") { file = line.clone(); continue }
+        if line.starts_with("diff --git ") {
+            let sides = std.text.split(line," b/")
+            file = sides[sides.len()-1].clone()
+            continue
+        }
         let name = test_marker(line,file,decl)
         if name.is_empty() { continue }
         if line.starts_with("-") { removed.insert(name.clone(),(removed.get(name) ?? 0)+1) }
         else { added.insert(name.clone(),(added.get(name) ?? 0)+1) }
     }
+    unexplained(removed,added,reasons(log))?
+}
+
+fn unexplained(removed: Map<str,u64>, added: Map<str,u64>, allowed: Map<str,bool>) -> u64 fails { Rejected } {
+    let excused: u64 = 0
+    let missing: Vec<str> = []
     for name in removed.keys() {
-        if (removed.get(name) ?? 0) > (added.get(name) ?? 0) { fail Rejected { message: "C3 тести: зник $name" } }
+        let gone = removed.get(name) ?? 0
+        let back = added.get(name) ?? 0
+        if gone <= back { continue }
+        if !(allowed.get(name) ?? false) { missing.push("- $name | причина") }
+        else if name.contains(" | test \"") { excused += gone - back }
     }
+    if !missing.is_empty() {
+        fail Rejected { message: "C3 тести: зник тест. Поверніть його або додайте в spec/verify/test-changes.md:\n${std.text.join(missing,"\n")}" }
+    }
+    excused
 }
 
 test "C3 unrelated replacement cannot mask deletion" {
-    preserve_tests("-test \"a\" {\n+test \"a\" {")?
-    let blocked = try { preserve_tests("-test \"a\" {\n+test \"b\" {")?; false } catch {
+    preserve_tests("-test \"a\" {\n+test \"a\" {","")?
+    let blocked = try { preserve_tests("-test \"a\" {\n+test \"b\" {","")?; false } catch {
         Rejected { .. } => true,
         e => fail e,
     }
     assert blocked
 }
 
+test "C3 accepts only a reasoned removal of the named test" {
+    let diff = "diff --git a/x b/x\n-test \"a\" {\n-    assert valid || other"
+    let both = "+- x | test \"a\" | screen removed\n+- x | assert valid || other | screen removed"
+    assert preserve_tests(diff,both)? == 1
+    for log in ["+- x | test \"a\" | screen removed","+- y | test \"a\" | r\n+- y | assert valid || other | r","+- x | test \"a\" | \n+- x | assert valid || other | "," - x | test \"a\" | old\n - x | assert valid || other | old"] {
+        let blocked = try { preserve_tests(diff,log)?; false } catch {
+            Rejected { .. } => true,
+            e => fail e,
+        }
+        assert blocked
+    }
+}
+
 fn test_marker(line: str, file: str, decl: regex.Matcher) -> str {
     if regex.is_match(decl,line) {
         let title = std.text.split(line,"\"")[1]
-        return "$file test $title"
+        return "$file | test \"$title\""
     }
     if !line.starts_with("-") && !line.starts_with("+") { return "" }
     let statement = std.text.trim(std.text.strip_prefix(line,"-") ?? std.text.strip_prefix(line,"+") ?? "")
-    if statement.starts_with("assert ") { return "$file $statement" }
+    if statement.starts_with("assert ") { return "$file | $statement" }
     ""
 }
 
 test "C3 rejects assertion loss and cross-file substitutions" {
     for diff in ["-    assert valid\n+    assert true","-    assert valid\n+    // removed","diff --git a/x b/x\n-test \"x\" {\ndiff --git a/y b/y\n+test \"x\" {"] {
-        let blocked = try { preserve_tests(diff)?; false } catch {
+        let blocked = try { preserve_tests(diff,"")?; false } catch {
             Rejected { .. } => true,
             e => fail e,
         }

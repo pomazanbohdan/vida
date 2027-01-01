@@ -6,7 +6,7 @@ fn invalid(reason: str) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } 
 }
 
 fn load(tag: str) -> yaml.Doc needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error } {
-    yaml.parse(std.sys.Fs.read_text("../spec/l10n/$tag.yaml")?)?
+    yaml.Doc.parse(std.sys.Fs.read_text("../spec/l10n/$tag.yaml")?)?
 }
 
 pub fn run_cli(raw: Vec<str>) -> u8 needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error, regex.Refused } {

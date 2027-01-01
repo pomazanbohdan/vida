@@ -21,6 +21,9 @@ fn action(to: str, routes: Routes, mut issue: str) -> str {
 }
 
 fn parameter_action(kind: str, value: str, to: str, routes: Routes, mut issue: str) -> str {
+    if kind == "system" && (value == "share" || value == "save") {
+        return "{\"type\":\"system\",\"value\":${quote(value)}}"
+    }
     if kind == "sheet" && vida.ir.valid_id(value) {
         issue = "Вікно $value потребує прямого переходу"
         return ""

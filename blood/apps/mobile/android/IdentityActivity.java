@@ -12,8 +12,8 @@ import java.util.ArrayDeque;
 public final class IdentityActivity extends Activity {
     private final ArrayDeque<Page> history = new ArrayDeque<>();
     private IdentityForms forms;
-    int paper, ink, accent;
-    private boolean uk;
+    int paper, ink, accent, card, muted, danger, lang;
+    boolean dark;
     boolean foreground;
     InlineQr scanner;
     @Override protected void onResume() {
@@ -31,7 +31,7 @@ public final class IdentityActivity extends Activity {
     }
 
     @Override protected void onCreate(Bundle saved) {
-        boolean dark = (getResources().getConfiguration().uiMode & 48) == 32;
+        dark = (getResources().getConfiguration().uiMode & 48) == 32;
         setTheme(dark ? android.R.style.Theme_Material_NoActionBar : android.R.style.Theme_Material_Light_NoActionBar);
         super.onCreate(saved);
         if (!VidaActivity.nativeReady) {
@@ -39,16 +39,19 @@ public final class IdentityActivity extends Activity {
             finish();
             return;
         }
-        paper = dark ? 0xff0c1514 : 0xfff7faf9;
-        ink = dark ? 0xffe6eeee : 0xff102120;
-        accent = dark ? 0xff55c2c8 : 0xff10696e;
+        paper = VidaActivity.color(dark,"background");
+        ink = VidaActivity.color(dark,"foreground");
+        accent = VidaActivity.color(dark,"primary");
+        card = VidaActivity.color(dark,"card");
+        muted = VidaActivity.color(dark,"mutedForeground");
+        danger = VidaActivity.color(dark,"destructive");
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         getWindow().setStatusBarColor(paper);
         getWindow().setNavigationBarColor(paper);
         if (!dark) getWindow().getDecorView().setSystemUiVisibility(0x2010);
         Intent i = getIntent();
-        int lang = i.getIntExtra("lang",1);
-        uk = lang == 1;
+        lang = i.getIntExtra("lang",1);
+        getWindow().getDecorView().setLayoutDirection(lang == 5 ? android.view.View.LAYOUT_DIRECTION_RTL : android.view.View.LAYOUT_DIRECTION_LTR);
         forms = new IdentityForms(this);
         int op = i.getIntExtra("op",0);
         String name = i.getStringExtra("name");
@@ -130,7 +133,7 @@ public final class IdentityActivity extends Activity {
             head.setGravity(Gravity.CENTER_VERTICAL);
             Button back = button("←",false);
             back.setTextSize(26); back.setPadding(0,0,0,0);
-            back.setContentDescription(uk ? "Назад" : "Back");
+            back.setContentDescription(VidaActivity.text(lang,"button.back"));
             back.setOnClickListener(v->onBackPressed());
             head.addView(back,dp(52),dp(52));
             TextView label = new TextView(IdentityActivity.this);

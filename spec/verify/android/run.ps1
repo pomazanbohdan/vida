@@ -19,12 +19,12 @@ try {
 $java=Get-ChildItem "$root/blood/apps/mobile/android" -Filter *.java |Where-Object { $_.Name -notlike "*Test.java" } |ForEach-Object FullName
 javac -encoding UTF-8 --release 8 -classpath "$android;$src/bc.jar;$src/qr.jar" -d classes $java "$PSScriptRoot/ProfileRegression.java"
 jar cf regression.jar -C classes .
-java -cp "$bt/lib/d8.jar" com.android.tools.r8.D8 --min-api 28 --lib $android regression.jar
+java -cp "$bt/lib/d8.jar" com.android.tools.r8.D8 --min-api 28 --lib $android regression.jar "$src/qr.jar"
 & "$bt/aapt.exe" package -f -M AndroidManifest.xml -I $android -F test.apk
 jar u0f test.apk classes.dex
 java -jar "$bt/lib/apksigner.jar" sign --ks "$src/debug.keystore" --ks-pass pass:android --out signed.apk test.apk
 & "$sdk/platform-tools/adb.exe" -s $Serial install -r signed.apk
 $result=& "$sdk/platform-tools/adb.exe" -s $Serial shell am instrument -w dev.vida.regression/dev.vida.preview.ProfileRegression
 $result
-if(!($result -match 'result=PASS 11')){throw 'Profile regression failed'}
+if(!($result -match 'result=PASS 17')){throw 'Profile regression failed'}
 } finally {Pop-Location}

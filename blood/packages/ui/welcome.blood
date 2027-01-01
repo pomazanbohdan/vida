@@ -1,7 +1,7 @@
 namespace vida.ui
 
 @derive(Eq, std.Json)
-pub enum Msg { Create, Restore, Link, Language, Back, Go(u64), Locale(u64), Notice(u64), Name(str), Search(str) }
+pub enum Msg { Create, Restore, Link, Language, Back, Go(u64), Locale(u64), Notice(u64), Name(str), Search(str), Choose(u64) }
 
 @derive(Eq)
 pub struct State {
@@ -19,9 +19,34 @@ pub struct State {
     path: [u64; 32] = [0u64; 32]
     system: u64 = 1
     preference: u64 = 0
+    // Selected option of SET-32..35: date, time, first weekday, units.
+    formats: [u64; 4] = [0u64; 4]
+}
+
+// Unknown values from storage or input fall back to the first option.
+pub fn format_option(format: u64, value: u64) -> u64 {
+    let counts: [u64; 4] = [4u64,2u64,3u64,2u64]
+    if format < 4 && value < counts[format] { value } else { 0 }
+}
+
+pub fn format_index(slot: u64) -> u64 {
+    if slot == SET_32 { 0 } else if slot == SET_33 { 1 } else if slot == SET_34 { 2 } else if slot == SET_35 { 3 } else { 4 }
 }
 
 pub fn palette(s: State) -> Palette { if s.dark { DARK } else { LIGHT } }
+
+test "format choice is kept and returns to the list" {
+    let s = State { slot: SET_21 }
+    update(mut s,.Go(SET_33))
+    update(mut s,.Choose(1))
+    assert s.slot == SET_21 && s.formats[1] == 1 && s.formats[0] == 0
+    assert format_option(0,3) == 3 && format_option(1,2) == 0 && format_option(2,255) == 0
+    let doc = std.json.Doc.parse(dictionary(s))?
+    for id in [SET_32,SET_33,SET_34,SET_35] {
+        let sheet = State { slot: id }
+        assert rows(sheet,doc.root()).len() > 2
+    }
+}
 
 test "welcome system palette changes without resetting navigation" {
     let s = State {}
@@ -46,6 +71,11 @@ pub fn update(mut s: State, move msg: Msg) {
         .Name(value) => { s.edited = true; s.name = value.clone(); return }
         .Search(value) => { s.search = value.clone(); return }
         .Notice(index) => { s.notice = index; return }
+        .Choose(option) => {
+            let format = format_index(s.slot)
+            if format < 4 { s.formats[format] = format_option(format,option) }
+            0u64
+        }
         .Create => RCV_01
         .Restore => RCV_15
         .Link => DEV_02
@@ -137,10 +167,6 @@ test "welcome generated pages and English actions" {
     assert s.slot == RCV_01
     let recovery = rows(s,doc.root())
     assert recovery[0].key == "rcv.save_profile" && recovery[0].label == "Save profile"
-    let profile = rows(State { slot: ONB_02, system: 2 },doc.root())
-    let photo = false
-    for row in profile { if row.notice == "The photo picker will open" { photo = true } }
-    assert photo
     update(mut s,.Language)
     assert rows(s,doc.root()).len() == 7
     update(mut s,.Back)

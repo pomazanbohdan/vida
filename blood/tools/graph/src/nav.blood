@@ -73,7 +73,7 @@ fn action(to: str) -> bool {
 
 fn valid_target(to: str, ids: Set<str>) -> bool {
     if action(to) { let id = tail(to); return id == to || ids.contains(id) }
-    if to == "back" || ids.contains(to) { return true }
+    if to == "back" || to == "system:share" || to == "system:save" || ids.contains(to) { return true }
     for prefix in ["toast:","theme:","palette:","set:","mark:","unmark:","sheet:"] {
         if to.starts_with(prefix) { return true }
     }

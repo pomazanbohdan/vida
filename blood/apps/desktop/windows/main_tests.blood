@@ -3,7 +3,7 @@ namespace vida.desktop
 test "native welcome routes" {
     provide { oxy.native.Host } {
         oxy.native.check(WINDOW, vida.ui.State {}, vida.ui.update, view, [
-            .See(vida.ui.CREATE), .Click(vida.ui.CREATE), .See("Захистіть відновлення"), .Click(vida.ui.BACK),
+            .See(vida.ui.CREATE), .Click(vida.ui.CREATE), .See("Зберегти профіль"), .Click(vida.ui.BACK),
             .Click(vida.ui.RESTORE), .See("Відновити профіль"), .Click(vida.ui.BACK),
             .Click(vida.ui.LINK), .See("Новий пристрій"), .Click(vida.ui.BACK),
             .Click(vida.ui.LANGUAGE), .See("English"), .Click(vida.ui.BACK), .See(vida.ui.CREATE)

@@ -11,7 +11,7 @@ fn sample() -> Rooms {
 
 test "foreign routes, read-only exits and stale debt" {
     let source = "spaces: {}\nowns: {}\nswitches: {'*>NAV-03': OK}\nshared: []\nreadonly: {гість: {screens: [G-01], may: ['toast:*']}}\ndebt: {'A-01>Z-99': old}"
-    let .Some(policy) = parse(yaml.parse(source)?)? else { assert false; return }
+    let .Some(policy) = parse(yaml.Doc.parse(source)?)? else { assert false; return }
     let data = Map.new<str,Layout>()
     for id in ["A-01","B-01","G-01","NAV-03"] {
         let space = if id == "A-01" { "особистий" } else if id == "G-01" { "" } else { "команда" }
@@ -27,7 +27,7 @@ test "foreign routes, read-only exits and stale debt" {
 }
 
 test "space depends on unambiguous text above the header boundary" {
-    let .Some(policy) = parse(yaml.parse("spaces: {а: '^А$', б: '^Б$'}\nowns: {}\nswitches: {}\nshared: []\nreadonly: {}\ndebt: {}")?)? else { assert false; return }
+    let .Some(policy) = parse(yaml.Doc.parse("spaces: {а: '^А$', б: '^Б$'}\nowns: {}\nswitches: {}\nshared: []\nreadonly: {}\ndebt: {}")?)? else { assert false; return }
     let doc = std.json.Doc.parse("{\"ch\":[{\"t\":\"А\",\"r\":[0,10]},{\"t\":\"Б\",\"r\":[0,140]}]}")?
     let both = std.json.Doc.parse("{\"ch\":[{\"t\":\"А\",\"r\":[0,10]},{\"t\":\"Б\",\"r\":[0,10]}]}")?
     assert layout(doc.root(),"TEST-01",policy,sample()).space == "а"

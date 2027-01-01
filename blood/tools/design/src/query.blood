@@ -87,7 +87,7 @@ fn query(op: str, raw: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Process, std
     if op == "find" { lines = find(screens,values[0],ids,limit) }
     else if op == "icons" { lines = icons(doc.root().get("icons") ?? return 1,values.get(0) ?? "",limit) }
     else {
-        let nav = yaml.parse(std.sys.Fs.read_text("../spec/nav.yaml")?)?
+        let nav = yaml.Doc.parse(std.sys.Fs.read_text("../spec/nav.yaml")?)?
         for id in values {
             if !show(screens,id,mut lines) { return err("Немає екрана $id")? }
         }

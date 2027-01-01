@@ -108,7 +108,7 @@ fn check_sources(sources: Map<str,str>, complete: Set<str>, mut problems: Vec<st
 }
 
 fn audit_file(path: str, p: Patterns, ids: Targets, dump: bool, mut index: LedgerIndex, mut problems: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, yaml.Error } {
-    let doc = yaml.parse(std.sys.Fs.read_text("../$path")?)?
+    let doc = yaml.Doc.parse(std.sys.Fs.read_text("../$path")?)?
     let .Some(root) = doc.root_id() else { return malformed(path,mut problems) }
     let .Some(inputs) = doc.get(root,"sources") else { return malformed(path,mut problems) }
     let .Some(entries) = doc.get(root,"entries") else { return malformed(path,mut problems) }

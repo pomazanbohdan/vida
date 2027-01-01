@@ -1,0 +1,127 @@
+namespace vida.tools.native
+
+// Java screens read texts and colors from Blood tables generated out of spec/l10n and palettes.json.
+fn quoted(value: str) -> str {
+    std.text.replace(std.json.encode(value),"$","\\$")
+}
+
+// A key missing from the catalog stops the build.
+fn known_keys(src: str, texts: std.json.DocNode) -> bool needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let .Some(english) = texts.get("en") else { return false }
+    for entry in std.sys.Fs.list(src)? {
+        if !entry.name.ends_with(".java") { continue }
+        for key in java_keys(std.sys.Fs.read_text("$src/${entry.name}")?) {
+            if english.get(key).is_some() { continue }
+            std.sys.Stdio.write_err_bytes(std.bytes.of_str("${entry.name}: немає тексту $key у spec/l10n\n"))?
+            return false
+        }
+    }
+    true
+}
+
+// Every quoted literal of a Java source that names a catalog entry, including keys chosen by a condition.
+fn used_keys(source: str, english: std.json.DocNode, mut keys: Vec<str>) {
+    let parts = std.text.split(source,"\"")
+    for part in parts {
+        if part.contains(".") && english.get(part).is_some() && !keys.contains(part) { keys.push(part.clone()) }
+    }
+}
+
+// Data tables with one lookup each: generated code stays within the complexity limit.
+// Language numbers follow the catalog order, starting at 1. English answers an unknown one.
+fn text_table(keys: Vec<str>, texts: std.json.DocNode, codes: Vec<str>) -> str {
+    let names = Vec.new<str>()
+    let values = Vec.new<str>()
+    for key in keys {
+        names.push(quoted(key))
+        for code in codes { values.push(quoted(translated(texts,code,key))) }
+    }
+    let width = codes.len()
+    "const TEXT_KEYS: [str;${names.len()}] = [${std.text.join(names,",")}]\nconst TEXTS: [str;${values.len()}] = [${std.text.join(values,",")}]\n\npub fn java_text(lang: u32, key: str) -> str {\n    let column: u64 = if lang >= 1 && lang <= $width { lang.to_u64() - 1 } else { 1 }\n    for row in 0..${names.len()}u64 {\n        if TEXT_KEYS[row] == key { return TEXTS[row * $width + column].clone() }\n    }\n    \"\"\n}\n"
+}
+
+fn translated(texts: std.json.DocNode, code: str, key: str) -> str {
+    let value = entry(texts,code,key)
+    if value.is_empty() { entry(texts,"en",key) } else { value }
+}
+
+fn entry(texts: std.json.DocNode, code: str, key: str) -> str {
+    let .Some(catalog) = texts.get(code) else { return "" }
+    let .Some(node) = catalog.get(key) else { return "" }
+    (node.as_str() ?? "").clone()
+}
+
+fn strings(node: std.json.DocNode) -> Vec<str> {
+    let out = Vec.new<str>()
+    for i in 0..node.len() {
+        let .Some(item) = node.at(i) else { return Vec.new<str>() }
+        out.push((item.as_str() ?? "").clone())
+    }
+    move out
+}
+
+fn palette_mode(palette: std.json.DocNode, mode: str) -> Vec<str> {
+    let .Some(chosen_name) = palette.get("default") else { return Vec.new<str>() }
+    let name = chosen_name.as_str() ?? ""
+    let .Some(all) = palette.get("palettes") else { return Vec.new<str>() }
+    let .Some(chosen) = all.get(name) else { return Vec.new<str>() }
+    let .Some(colors) = chosen.get(mode) else { return Vec.new<str>() }
+    strings(colors)
+}
+
+// ARGB values; zero for an unknown token. Empty output stops the build.
+fn color_table(palette: std.json.DocNode) -> str {
+    let .Some(list) = palette.get("tokens") else { return "" }
+    let tokens = strings(list)
+    let day = palette_mode(palette,"light")
+    let night = palette_mode(palette,"dark")
+    if tokens.is_empty() || day.len() != tokens.len() || night.len() != tokens.len() { return "" }
+    let names = Vec.new<str>()
+    let light = Vec.new<str>()
+    let dim = Vec.new<str>()
+    for i in 0..tokens.len() {
+        if !day[i].starts_with("#") || !night[i].starts_with("#") { return "" }
+        names.push(quoted(tokens[i]))
+        light.push("0xff${std.text.replace(day[i],"#","")}u32")
+        dim.push("0xff${std.text.replace(night[i],"#","")}u32")
+    }
+    let count = names.len()
+    "const COLOR_KEYS: [str;$count] = [${std.text.join(names,",")}]\nconst LIGHT: [u32;$count] = [${std.text.join(light,",")}]\nconst DARK: [u32;$count] = [${std.text.join(dim,",")}]\n\npub fn java_color(dark: bool, token: str) -> u32 {\n    for i in 0..${count}u64 {\n        if COLOR_KEYS[i] == token { return if dark { DARK[i] } else { LIGHT[i] } }\n    }\n    0u32\n}\n"
+}
+
+fn java_tables(dir: str, src: str) -> bool needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error } {
+    let texts = vida.tools.exporter.translations()?
+    if texts.is_empty() { return false }
+    let doc = std.json.Doc.parse(texts)?
+    if !known_keys(src,doc.root())? { return false }
+    let .Some(english) = doc.root().get("en") else { return false }
+    let keys = Vec.new<str>()
+    for entry in std.sys.Fs.list(src)? {
+        if entry.name.ends_with(".java") { used_keys(std.sys.Fs.read_text("$src/${entry.name}")?,english,mut keys) }
+    }
+    keys.sort()
+    let palette = std.json.Doc.parse(std.sys.Fs.read_text("../design/system/palettes.json")?)?
+    let colors = color_table(palette.root())
+    if keys.is_empty() || colors.is_empty() { return false }
+    put_file("$dir/app/texts.blood","namespace vida.android\n\n${text_table(keys,doc.root(),vida.tools.exporter.locale_codes())}\n$colors")?
+    true
+}
+
+// Catalog keys are the only quoted literals shaped like `prefix.name` passed to t() or text().
+fn java_keys(source: str) -> Vec<str> {
+    let keys = Vec.new<str>()
+    for line in std.text.split(source,"\n") {
+        for marker in ["t(\"","lang,\"","language,\""] {
+            let parts = std.text.split(line,marker)
+            for i in 1..parts.len() {
+                let key = std.text.split(parts[i],"\"")[0]
+                if key.contains(".") && !key.contains(" ") { keys.push(key.clone()) }
+            }
+        }
+    }
+    move keys
+}
+
+test "Java catalog keys are found in every call shape" {
+    assert java_keys("x(t(\"a.b\"),VidaActivity.text(o.lang,\"c.d\"),text(language,\"e.f\"))") == ["a.b","c.d","e.f"]
+}

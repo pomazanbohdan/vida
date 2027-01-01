@@ -2837,3 +2837,78 @@ fmt.month: {text: "{$month}"}
 fmt.duration: {text: "{$h} h {$m} min"}
 nav.devices: {text: "Devices"}
 rcv.save_profile: {text: "Save profile"}
+prf.invite_address: {text: "Invitation address"}
+prf.scan_new: {text: "Scan the QR code on your new device"}
+nav.current_profile_label: {text: "Current profile"}
+prf.app_avatar_frame: {text: "Avatar frame"}
+prf.app_photo_zoom: {text: "Photo zoom"}
+prf.app_profile_photo: {text: "Profile photo"}
+prf.app_anyone_with_link: {text: "Anyone with link"}
+prf.app_nickname: {text: "Nickname"}
+prf.app_generate_nickname: {text: "Generate nickname"}
+prf.app_choose_photo: {text: "Choose photo"}
+prf.app_remove_photo: {text: "Remove photo"}
+prf.app_visibility_local: {text: "Visibility · local preferences. Nothing is published."}
+prf.app_name: {text: "Name"}
+prf.app_backup_name_photo: {text: "Back up name and photo"}
+prf.app_save_failed: {text: "Save failed"}
+prf.app_change_visibility: {text: "Change visibility?"}
+prf.app_future_sharing: {text: "This preference applies to future sharing. Nothing is sent now."}
+prf.app_link_device: {text: "Link device"}
+prf.app_open_devices_hint: {text: "On your trusted device, open Devices."}
+prf.app_own_invites_only: {text: "Only use your own invitations. Trust verification is not available yet."}
+prf.app_cannot_open_profile: {text: "Cannot open profile"}
+prf.app_select_recovery_file: {text: "Select your saved .vida file.\nEnter the password on the next screen."}
+prf.app_no_compatible_app: {text: "No compatible app. Choose a file or enter text."}
+prf.app_enter_name: {text: "Enter a name"}
+prf.app_passwords_differ: {text: "Passwords do not match"}
+prf.app_passwords_match: {text: "Passwords match"}
+prf.app_common_password: {text: "Common password. Choose another."}
+prf.app_password_list_unavailable: {text: "Password list unavailable"}
+prf.app_saving: {text: "Saving…"}
+prf.app_backup_failed: {text: "Could not create backup"}
+prf.app_checking: {text: "Checking…"}
+prf.app_profile_exists: {text: "Profile already added"}
+prf.app_add_local_profile: {text: "Add local profile?"}
+prf.app_switch_profile: {text: "Switch profile"}
+prf.app_wrong_password: {text: "Wrong password or damaged file"}
+prf.app_local_profile: {text: "Local profile"}
+prf.app_invite_qr: {text: "Invitation QR code"}
+prf.app_qr_error: {text: "QR error"}
+prf.app_expires_in: {text: "Expires in"}
+prf.app_invite_expired: {text: "Invitation expired"}
+prf.app_no_share_target: {text: "No share target"}
+prf.app_no_file_manager: {text: "No file picker"}
+prf.app_write_failed: {text: "Save failed"}
+prf.app_invalid_invite: {text: "Invalid invitation"}
+prf.app_trust_unavailable: {text: "Trust verification unavailable. Device not linked."}
+prf.app_missing_file: {text: "Missing file"}
+prf.app_anonymous: {text: "Anonymous"}
+prf.app_weak: {text: "Weak"}
+prf.app_short: {text: "Short"}
+prf.app_strong: {text: "Strong"}
+prf.app_characters: {text: "characters"}
+prf.app_backup_not_saved: {text: "Backup not saved. Try again."}
+prf.app_copy_on_device_only: {text: "Copy only on this device"}
+prf.app_replace_local_copy: {text: "Replace local copy?"}
+prf.app_old_copy_replaced: {text: "The previous on-device copy will be replaced."}
+prf.app_replace: {text: "Replace"}
+prf.app_copy_saved: {text: "Copy saved"}
+prf.app_crop_photo: {text: "Crop photo"}
+prf.app_rotate: {text: "Rotate 90°"}
+prf.app_reset: {text: "Reset"}
+prf.app_use_photo: {text: "Use photo"}
+prf.app_vdbn_unavailable: {text: "VDBN1 format. Key restoration unavailable."}
+prf.app_unsupported_file: {text: "Unsupported or damaged file"}
+prf.app_qr_scanner: {text: "QR scanner"}
+prf.app_scan_hint: {text: "On your trusted device, open Profile → Link device. Aim at its QR code."}
+prf.app_camera_unavailable: {text: "Camera unavailable. Paste an invitation or open a file."}
+prf.app_hide_password: {text: "Hide password"}
+prf.app_profile_unavailable: {text: "Profile unavailable"}
+prf.app_link_this_device: {text: "Link this device"}
+prf.app_space_unavailable: {text: "Space unavailable"}
+prf.app_add_profile_plus: {text: "+ Add profile"}
+prf.app_manage_active_profile: {text: "Manage active profile"}
+prf.app_name_and_photo: {text: "Name and photo"}
+prf.app_link_hint: {text: "On your trusted device, open Profile → Link device. Trust verification is currently unavailable."}
+prf.app_backup_name_photo_file: {text: "Name and photo backup · .vida"}

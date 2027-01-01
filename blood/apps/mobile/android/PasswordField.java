@@ -15,17 +15,15 @@ final class PasswordField extends LinearLayout {
     private final IdentityActivity host;
     private final LinearLayout outline;
     private final Eye eye;
-    private final boolean uk;
     private final int muted, danger;
     private boolean invalid;
     private final Runnable conceal=()->visible(false);
 
-    PasswordField(IdentityActivity a,String label,boolean ukrainian,boolean creating,boolean next) {
+    PasswordField(IdentityActivity a,String label,boolean creating,boolean next) {
         super(a);
-        host=a; uk=ukrainian;
-        boolean dark=Color.red(a.paper)<128;
-        muted=dark?0xffabbdbb:0xff526563;
-        danger=dark?0xffffb4ab:0xffa52320;
+        host=a;
+                muted=a.muted;
+        danger=a.danger;
         setOrientation(VERTICAL);
         setPadding(0,a.dp(16),0,0);
         TextView title=new TextView(a);
@@ -76,7 +74,7 @@ final class PasswordField extends LinearLayout {
     private void frame() {
         GradientDrawable shape=new GradientDrawable();
         shape.setCornerRadius(host.dp(14));
-        shape.setColor(Color.red(host.paper)<128?0xff151e20:Color.WHITE);
+        shape.setColor(host.card);
         shape.setStroke(host.dp(invalid||input.hasFocus()?2:1),invalid?danger:input.hasFocus()?host.accent:muted);
         outline.setBackground(shape);
     }
@@ -89,7 +87,7 @@ final class PasswordField extends LinearLayout {
         int start=input.getSelectionStart(),end=input.getSelectionEnd();
         input.setTransformationMethod(show?null:PasswordTransformationMethod.getInstance());
         if(start>=0 && end>=0) input.setSelection(start,end);
-        eye.setContentDescription(show?(uk?"Приховати пароль":"Hide password"):(uk?"Показати пароль":"Show password"));
+        eye.setContentDescription(show?(VidaActivity.text(host.lang,"prf.app_hide_password")):(VidaActivity.text(host.lang,"bkp.show_password")));
         eye.invalidate();
         if(show) postDelayed(conceal,10000);
     }

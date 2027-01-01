@@ -19,29 +19,35 @@ pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.
     0
 }
 
+fn ci_gate(root: Tree, args: Vec<str>) needs { std.sys.Process, std.sys.Env, std.sys.Fs, std.sys.Stdio, std.sys.Clock } fails { std.sys.IoError, Rejected, regex.Refused, std.Malformed, std.json.Bad } {
+    let base = ci_base(root,args.get(1) ?? "")?
+    let tip = std.text.trim_end(git(root,["rev-parse","HEAD"])?)
+    let _ = git(root,["-c","alias.vida-review=!bash .githooks/ui-review","vida-review","range",base.clone(),tip.clone()])?
+    signed_history(root,base)?
+    forbid(git(root,["diff","--no-renames","--name-only","-z",base.clone(),"HEAD"])?,git(root,["diff","-U0","--no-color",base.clone(),"HEAD"])?)?
+    if !git(root,["status","--porcelain","--untracked-files=all","--","blood/apps","blood/packages"])?.is_empty() {
+        fail Rejected { message: "SH1 CI requires clean apps and packages" }
+    }
+    checks(root,base,false)?
+    generated(root)?
+    let _ = run("C6 audit",tool(root,"verify",["audit"]))?
+    let _ = run("Blood WASM",tool(root,"web",[]))?
+}
+
+fn hook_command(root: Tree, name: str, args: Vec<str>) -> bool needs { std.sys.Process, std.sys.Env, std.sys.Fs, std.sys.Stdio, std.sys.Clock } fails { std.sys.IoError, Rejected, regex.Refused, std.Malformed, std.json.Bad } {
+    if name == "pre-commit" && args.len() == 1 { pre_commit(root)?; return true }
+    if name == "pre-push" && args.len() <= 2 { pre_push(root,args.get(1) ?? "origin")?; return true }
+    if name == "selftest" && (args.len() == 1 || (args.len() == 3 && args[1] == "--case")) { selftest(root,args.get(2) ?? "")?; return true }
+    false
+}
+
 fn dispatch(name: str, args: Vec<str>) needs { std.sys.Process, std.sys.Env, std.sys.Fs, std.sys.Stdio, std.sys.Clock } fails { std.sys.IoError, Rejected, regex.Refused, std.Malformed, std.json.Bad } {
     if name == "commit-msg" && args.len() == 2 { signoff(Tree { root: "..", env: .None },args[1])?; return }
     let root = here()?
     if name == "shared" && (args.len() == 1 || (args.len() == 2 && args[1] == "--audit")) { std.sys.Stdio.write_out(shared_gate(root,args.len() == 2)?)?; return }
     if review_command(root,name,args)? { return }
-    if name == "pre-commit" && args.len() == 1 { pre_commit(root)?; return }
-    if name == "pre-push" && args.len() <= 2 { pre_push(root,args.get(1) ?? "origin")?; return }
-    if name == "selftest" && (args.len() == 1 || (args.len() == 3 && args[1] == "--case")) { selftest(root,args.get(2) ?? "")?; return }
-    if name == "ci" && args.len() <= 2 {
-        let base = ci_base(root,args.get(1) ?? "")?
-        let tip = std.text.trim_end(git(root,["rev-parse","HEAD"])?)
-        let _ = git(root,["-c","alias.vida-review=!bash .githooks/ui-review","vida-review","range",base.clone(),tip.clone()])?
-        signed_history(root,base)?
-        forbid(git(root,["diff","--no-renames","--name-only","-z",base.clone(),"HEAD"])?,git(root,["diff","-U0","--no-color",base.clone(),"HEAD"])?)?
-        if !git(root,["status","--porcelain","--untracked-files=all","--","blood/apps","blood/packages"])?.is_empty() {
-            fail Rejected { message: "SH1 CI requires clean apps and packages" }
-        }
-        checks(root,base,false)?
-        generated(root)?
-        let _ = run("C6 audit",tool(root,"verify",["audit"]))?
-        let _ = run("Blood WASM",tool(root,"web",[]))?
-        return
-    }
+    if hook_command(root,name,args)? { return }
+    if name == "ci" && args.len() <= 2 { ci_gate(root,args)?; return }
     fail Rejected { message: "vd gate --help" }
 }
 

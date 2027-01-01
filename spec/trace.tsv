@@ -42,7 +42,7 @@ APR-05	variant	—	—	APR-02	approval-process	—
 APR-06	layout	—	—	—	exclusive-authority	—
 APR-07	direct	states/STATE-R02@approved,states/STATE-R06@approved	states/help	—	—	sync-presence-status-model
 APR-08	layout	—	—	—	approval-process	—
-BKP-01	layout	—	—	—	persona-recovery	—
+BKP-01	variant	—	—	PRF-01	persona-recovery	—
 BKP-02	layout	—	—	—	persona-recovery, § Доповнення 2026-12-26	—
 BKP-03	layout	—	—	—	persona-recovery	—
 BKP-04	layout	—	—	—	persona-recovery, § Доповнення 2026-12-26	—
@@ -286,7 +286,7 @@ DEV-12	variant	—	—	DEV-05	persona-recovery	—
 DEV-13	direct	identity/REQ-ID-026@approved	—	—	persona-recovery	identity-domain-contract,persona-controller-recovery-wire-v1
 DEV-14	direct	native-client/REQ-CLIENT-030@review	identity/devices	DEV-02	§ Доповнення 2026-12-26	adaptive-layout,identity-domain-contract,persona-controller-recovery-wire-v1
 DEV-15	direct	identity/REQ-ID-026@approved	—	—	—	identity-domain-contract,persona-controller-recovery-wire-v1
-DEV-16	direct	identity/REQ-ID-025@approved,identity/REQ-ID-026@approved	—	—	—	identity-domain-contract,persona-controller-recovery-wire-v1
+DEV-16	direct	identity/REQ-ID-025@approved,identity/REQ-ID-026@approved	—	PRF-01	—	identity-domain-contract,persona-controller-recovery-wire-v1
 FILE-01	direct	resources/RES-R07@review	files/list,resources/files	—	files	blob-store-contract,platform-resource-conformance
 FILE-02	layout	—	—	—	messenger-forum	—
 FILE-03	layout	—	—	—	messenger-forum	—
@@ -605,11 +605,11 @@ SET-06	layout	—	—	—	first-run	—
 SET-07	layout	—	—	—	first-run	—
 SET-08	layout	—	—	—	first-run	—
 SET-09	direct	native-client/REQ-CLIENT-030@review	—	—	first-run, § Доповнення 2026-12-26	adaptive-layout
-SET-10	layout	—	—	—	messenger-forum	—
+SET-10	variant	—	—	SET-01	messenger-forum	—
 SET-11	direct	messenger/REQ-CHAT-017@review	messenger/set	—	messenger-forum	durable-delivery-contract,e2ee-calls-conformance
 SET-12	layout	—	—	—	messenger-forum	—
 SET-13	layout	—	—	—	app-packages, operation-envelope, release-compatibility, schema-evolution	—
-SET-14	direct	identity/REQ-ID-024@approved	—	—	§ Доповнення 2026-12-26	identity-domain-contract,persona-controller-recovery-wire-v1
+SET-14	direct	identity/REQ-ID-024@approved	—	SET-01	§ Доповнення 2026-12-26	identity-domain-contract,persona-controller-recovery-wire-v1
 SET-15	variant	—	—	SET-14	§ Доповнення 2026-12-26	—
 SET-16	variant	—	—	SET-14	§ Доповнення 2026-12-26	—
 SET-17	variant	—	—	SET-14	§ Доповнення 2026-12-26	—
@@ -620,7 +620,7 @@ SET-21	direct	localization/REQ-L10N-002@approved,localization/REQ-L10N-012@appro
 SET-22	group	—	localization/examples_en	SET-03	§ Доповнення 2026-12-26	localization-system
 SET-23	group	—	localization/examples_de	SET-03	§ Доповнення 2026-12-26	localization-system
 SET-24	direct	localization/REQ-L10N-004@approved	localization/examples_ar	SET-03	§ Доповнення 2026-12-26	localization-system
-SET-25	direct	downloads/REQ-DL-001@approved,downloads/REQ-DL-002@approved	downloads/settings	—	§ Доповнення 2026-12-26	blob-store-contract
+SET-25	direct	downloads/REQ-DL-001@approved,downloads/REQ-DL-002@approved	downloads/settings	SET-01	§ Доповнення 2026-12-26	blob-store-contract
 SET-26	direct	downloads/REQ-DL-004@approved	downloads/settings	SET-25	§ Доповнення 2026-12-26	blob-store-contract
 SET-27	direct	downloads/REQ-DL-007@approved	downloads/settings	SET-25	§ Доповнення 2026-12-26	blob-store-contract
 SET-28	direct	downloads/REQ-DL-002@approved	downloads/limit	—	§ Доповнення 2026-12-26	blob-store-contract
@@ -632,10 +632,10 @@ SET-34	direct	localization/REQ-L10N-012@approved	localization/settings	—	§ Д
 SET-35	direct	localization/REQ-L10N-012@approved	localization/settings	—	§ Доповнення 2026-12-26	localization-system
 SET-36	direct	privacy-compliance/REQ-PRIV-003@review,settings/REQ-SET-002@approved	settings/main	—	§ Доповнення 2026-12-26	privacy-release-evidence
 SET-37	direct	messenger/REQ-CHAT-039@review	—	—	—	durable-delivery-contract,e2ee-calls-conformance
-SET-38	direct	settings/REQ-SET-001@approved	settings/search	—	—	—
-SET-39	direct	settings/REQ-SET-002@approved	settings/help	—	—	—
-SET-40	direct	settings/REQ-SET-002@approved	settings/help	—	—	—
-SET-41	direct	settings/REQ-SET-002@approved	settings/help	—	—	—
+SET-38	direct	settings/REQ-SET-001@approved	settings/search	SET-01	—	—
+SET-39	direct	settings/REQ-SET-002@approved	settings/help	SET-01	—	—
+SET-40	direct	settings/REQ-SET-002@approved	settings/help	SET-01	—	—
+SET-41	direct	settings/REQ-SET-002@approved	settings/help	SET-01	—	—
 SPC-01	layout	—	—	—	first-run	—
 SPC-02	layout	—	—	—	app-packages	—
 SPC-03	direct	wording/WORD-R03@approved,wording/WORD-R04@approved	access/members,wording/examples	—	exclusive-authority, § Доповнення 2026-12-26	operation-finality-contract,space-membership-contract

@@ -17,8 +17,9 @@ fn put_file(path: str, data: str) needs { std.sys.Fs } fails { std.sys.IoError }
 }
 
 fn stage_dep(dir: str, repo: str, rev: str, paths: [str]) -> bool needs { std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
-    let marker = "$dir/ready-$rev"
-    if std.sys.Fs.exists(marker)? { return true }
+    // One marker per folder: going back to an older revision unpacks it again.
+    let marker = "$dir/ready"
+    if (std.sys.Fs.read_text(marker) ?? "") == rev { return true }
     if !exec_at(dir,"git",["init","-q","--bare","upstream.git"])? { return false }
     if !exec_at(dir,"git",["--git-dir=upstream.git","fetch","-q","--depth=1","https://github.com/$repo.git",rev.clone()])? { return false }
     let args: Vec<str> = ["--git-dir=upstream.git","archive","--output=source.tar",rev.clone()]
@@ -64,16 +65,24 @@ pub fn run_cli(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Pr
     if !valid_target(target) { return 2 }
     let start = if args.is_empty() || first.starts_with("-") { 0u64 } else { 1u64 }
     let data = ""
+    let sources = sources_id()?
     let options = Vec.new<str>()
     for arg in args.slice(start,args.len()) { if arg != "--no-delivery" { options.push(arg.clone()) } }
     if vida.tools.exporter.convert(true,options,mut data)? != 0 { return 1 }
-    let result = build_ir(data,target,args.contains("on"))?
+    let result = build_ir(data,target,args.contains("on"),sources)?
     if result != 0 { return result }
     deliver(target,if args.contains("--no-delivery") { .Skip } else { .Auto })?
 }
 
-pub fn build_ir(data: str, target: str, backend: bool) -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error } {
-    if !vida.design.check_icons()? { return 1 }
+// Every build reads the committed export, so a stale one must stop it.
+pub fn export_ready() -> bool needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    if vida.design.export_fresh()? { return true }
+    std.sys.Stdio.write_err_bytes(std.bytes.of_str("Експорт макета застарів. Виконайте: vd generate\n"))?
+    false
+}
+
+pub fn build_ir(data: str, target: str, backend: bool, sources: str) -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error } {
+    if !export_ready()? || !vida.design.check_icons()? { return 1 }
     if !valid_target(target) { return 2 }
     if !exec_at("..","git",["-c","alias.vida-review=!bash .githooks/ui-review","vida-review","check"])? { return 1 }
     let doc = std.json.Doc.parse(data)?
@@ -85,7 +94,14 @@ pub fn build_ir(data: str, target: str, backend: bool) -> u8 needs { std.sys.Fs,
     if pages.is_empty() { return 1 }
     let code = "$welcome${colors}${pages}pub const BACKEND_REQUIRED: bool = $backend\n"
     if target != "android" && !desktop(code)? { return 1 }
-    if target != "windows" && !android(code)? { return 1 }
+    if target != "windows" {
+        if !android(code,sources.clone())? { return 1 }
+        if sources_id()? != sources {
+            std.sys.Stdio.write_err_bytes(std.bytes.of_str("Джерела змінилися під час збірки. Зберіть знову.\n"))?
+            return 1
+        }
+        write_receipt(sources)?
+    }
     0
 }
 

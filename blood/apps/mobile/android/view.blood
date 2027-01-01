@@ -76,8 +76,16 @@ fn draw(s: vida.ui.State, mut v: ui.View<vida.ui.Msg>) {
     let doc = std.json.Doc.parse(data) ?? return
     let dict = doc.root()
     let rows = vida.ui.rows(s,dict)
+    if s.slot == vida.ui.SET_01 {
+        settings_page(p,s,dict,mut v)
+        return
+    }
+    if vida.ui.format_index(s.slot) < 4 {
+        format_sheet(p,s,rows,dict,mut v)
+        return
+    }
     if shell_slot(s.slot) {
-        profile_shell(p,s,mut v)
+        profile_shell(p,s,dict,mut v)
         return
     }
     if onboarding(p, s,rows,dict,mut v) { return }
@@ -113,14 +121,13 @@ fn draw(s: vida.ui.State, mut v: ui.View<vida.ui.Msg>) {
 }
 
 fn choices(p: vida.ui.Palette, rows: [vida.ui.Entry], s: vida.ui.State, mut v: ui.View<vida.ui.Msg>) {
-    let lang = if s.preference == 0 { s.system } else { s.preference }
-    let create = if lang == 1 { "Створити новий профіль" } else { rows[0].label }
-    let restore = if lang == 1 { "Відновити з файлу" } else { rows[2].label }
-    let link = if lang == 1 { "Під’єднати цей пристрій" } else { rows[4].label }
-    if s.slot == vida.ui.PRF_11 { caption(p,mut v,"titleAdd",if lang == 1 { "Додати профіль" } else { "Add profile" },26.0) }
-    tile(p, mut v,"create",create,rows[1].label,.Create)
-    tile(p, mut v,"restore",restore,rows[3].label,.Restore)
-    tile(p, mut v,"link",link,rows[5].label,.Link)
+    let data = vida.ui.dictionary(s)
+    let doc = std.json.Doc.parse(data) ?? return
+    let dict = doc.root()
+    if s.slot == vida.ui.PRF_11 { caption(p,mut v,"titleAdd",vida.ui.tr(dict,"nav.add_profile","Add profile"),26.0) }
+    tile(p, mut v,"create",rows[0].label,rows[1].label,.Create)
+    tile(p, mut v,"restore",rows[2].label,rows[3].label,.Restore)
+    tile(p, mut v,"link",rows[4].label,rows[5].label,.Link)
 }
 
 fn page_rows(p: vida.ui.Palette, s: vida.ui.State, rows: [vida.ui.Entry], mut v: ui.View<vida.ui.Msg>) {
@@ -148,107 +155,165 @@ fn page_rows(p: vida.ui.Palette, s: vida.ui.State, rows: [vida.ui.Entry], mut v:
 }
 
 
-fn shell_slot(id: u64) -> bool {
-    id == vida.ui.NAV_01 || id == vida.ui.NAV_28 || id == vida.ui.NAV_02 ||
-    id == vida.ui.NAV_03 || id == vida.ui.NAV_05 || id == vida.ui.NAV_10 || id == vida.ui.PRF_01
+fn format_sheet(p: vida.ui.Palette, s: vida.ui.State, rows: [vida.ui.Entry], dict: std.json.DocNode, mut v: ui.View<vida.ui.Msg>) {
+    let paper = v.style(ui.Style { bg: .Some(color(p.bg)) })
+    let card = v.style(ui.Style { bg: .Some(color(p.card)), radius: 16.0 })
+    let selected = v.style(ui.Style { color: .Some(color(p.primary)), font: ui.Font.sized(20.0,ui.FACE_REGULAR) })
+    let current = s.formats[vida.ui.format_index(s.slot)]
+    v.col("format",ui.Box { h: .Fill, justify: .End, gap: 8.0, style: paper, pad: ui.Insets { top: 48.0, bottom: 40.0, left: EDGE, right: EDGE } }) { mut v =>
+        let option = 0u64
+        for i in 0..rows.len() {
+            if rows[i].pattern != "option" {
+                caption(p,mut v,"heading",rows[i].label,TITLE)
+                continue
+            }
+            let index = option
+            option += 1
+            v.stack("option$i",ui.Box { min_h: 48.0 }) { mut v =>
+                v.button_box("select","",.Fill,.Fill,card,.Choose(index))
+                v.describe_label(if index == current { "✓ ${rows[i].label}" } else { rows[i].label.clone() })
+                v.row("face",ui.Box { min_h: 48.0, align: .Center, pad: ui.Insets.all(10.0), gap: 8.0 }) { mut v =>
+                    v.decorative()
+                    v.col("text",ui.Box { w: .Fill }) { mut v => caption(p,mut v,"name",rows[i].label,TITLE) }
+                    v.text_box("radio",if index == current { "◉" } else { "○" },.Hug,.Hug,selected)
+                }
+            }
+        }
+        button(p,mut v,"back",vida.ui.tr(dict,"button.back",vida.ui.BACK),.Back)
+    }
 }
 
-fn profile_shell(p: vida.ui.Palette, s: vida.ui.State, mut v: ui.View<vida.ui.Msg>) {
-    let uk = s.preference == 1 || (s.preference == 0 && s.system == 1)
+fn shell_slot(id: u64) -> bool {
+    id == vida.ui.NAV_01 || id == vida.ui.NAV_28 || id == vida.ui.NAV_02 ||
+    id == vida.ui.NAV_03 || id == vida.ui.NAV_10 || id == vida.ui.PRF_01
+}
+
+fn profile_shell(p: vida.ui.Palette, s: vida.ui.State, dict: std.json.DocNode, mut v: ui.View<vida.ui.Msg>) {
     let home = s.slot == vida.ui.NAV_01 || s.slot == vida.ui.NAV_28
     let paper = v.style(ui.Style { bg: .Some(color(p.bg)) })
     let accounts = std.json.decode<Vec<vida.ui.AccountItem>>(s.catalog) ?? []
-    let personal = if uk { "Особистий простір" } else { "Personal space" }
+    let personal = vida.ui.tr(dict,"list.personal","Personal")
     v.col("shell",ui.Box { h: .Fill, style: paper, pad: ui.Insets { top: 48.0, bottom: 40.0, left: EDGE, right: EDGE } }) { mut v =>
         if home {
             v.col("actions",ui.Box { h: .Fill, justify: .Center, gap: 8.0 }) { mut v =>
-                shell_row(p,mut v,"profile",if uk { "Профіль" } else { "Profile" },vida.ui.PRF_02)
-                shell_row(p,mut v,"devices",if uk { "Пристрої" } else { "Devices" },vida.ui.PRF_01)
+                shell_row(p,mut v,"profile",vida.ui.tr(dict,"prf.profile","Profile"),vida.ui.PRF_02)
+                shell_row(p,mut v,"devices",vida.ui.tr(dict,"nav.devices","Devices"),vida.ui.PRF_01)
             }
-            dock(p,accounts,uk,mut v)
+            dock(p,accounts,dict,mut v)
         } else if s.slot == vida.ui.NAV_03 && accounts.len() <= 3 && v.height() >= 640.0 {
             v.col("sheet",ui.Box { h: .Fill, justify: .End, gap: 10.0 }) { mut v =>
-                profile_panel(p,s,accounts,uk,personal,mut v)
-                button(p,mut v,"back",if uk { "Назад" } else { "Back" },.Back)
+                profile_panel(p,s,accounts,dict,personal,mut v)
+                button(p,mut v,"back",vida.ui.tr(dict,"button.back","Back"),.Back)
             }
         } else {
             v.scroll("panel",ui.Box { h: .Fill, gap: 10.0 }) { mut v =>
-                profile_panel(p,s,accounts,uk,personal,mut v)
+                profile_panel(p,s,accounts,dict,personal,mut v)
             }
-            button(p,mut v,"back",if uk { "Назад" } else { "Back" },.Back)
+            button(p,mut v,"back",vida.ui.tr(dict,"button.back","Back"),.Back)
         }
     }
 }
 
-fn profile_panel(p: vida.ui.Palette, s: vida.ui.State, accounts: [vida.ui.AccountItem], uk: bool, personal: str, mut v: ui.View<vida.ui.Msg>) {
+fn profile_panel(p: vida.ui.Palette, s: vida.ui.State, accounts: [vida.ui.AccountItem], dict: std.json.DocNode, personal: str, mut v: ui.View<vida.ui.Msg>) {
     let sheet = s.slot == vida.ui.NAV_03
     if sheet || s.slot == vida.ui.NAV_02 {
-        profile_choices(p,s,accounts,uk,personal,sheet,mut v)
+        profile_choices(p,s,accounts,dict,personal,sheet,mut v)
         if sheet { return }
     }
     if s.slot == vida.ui.PRF_01 {
         if !accounts.is_empty() { caption(p,mut v,"titleName",accounts[0].label,26.0) }
-        button(p,mut v,"edit",if uk { "Мій профіль" } else { "My profile" },.Go(vida.ui.PRF_02))
-        button(p,mut v,"link",if uk { "Під’єднати цей пристрій" } else { "Link this device" },.Link)
+        button(p,mut v,"edit",vida.ui.tr(dict,"prf.my_profile","My profile"),.Go(vida.ui.PRF_02))
+        button(p,mut v,"link",vida.ui.tr(dict,"prf.app_link_this_device","Link this device"),.Link)
         return
     }
     if s.slot == vida.ui.NAV_10 {
-        caption(p,mut v,"titleAccess",if uk { "Простір недоступний" } else { "Space unavailable" },26.0)
+        caption(p,mut v,"titleAccess",vida.ui.tr(dict,"prf.app_space_unavailable","Space unavailable"),26.0)
         button(p,mut v,"personal",personal,.Go(vida.ui.NAV_01))
         return
     }
-    button(p,mut v,"add",if uk { "+ Додати профіль" } else { "+ Add profile" },.Go(vida.ui.PRF_11))
+    button(p,mut v,"add",vida.ui.tr(dict,"prf.app_add_profile_plus","+ Add profile"),.Go(vida.ui.PRF_11))
 }
 
-fn profile_choices(p: vida.ui.Palette, s: vida.ui.State, accounts: [vida.ui.AccountItem], uk: bool, personal: str, sheet: bool, mut v: ui.View<vida.ui.Msg>) {
+fn profile_choices(p: vida.ui.Palette, s: vida.ui.State, accounts: [vida.ui.AccountItem], dict: std.json.DocNode, personal: str, sheet: bool, mut v: ui.View<vida.ui.Msg>) {
         if sheet {
             let add = v.style(ui.Style { bg: .Some(color(p.card)), radius: 24.0, color: .Some(color(p.fg)), font: ui.Font.sized(24.0,ui.FACE_REGULAR) })
             v.row("header",ui.Box { align: .Center, gap: 8.0 }) { mut v =>
-                caption(p,mut v,"spaces",if uk { "Простори" } else { "Spaces" },18.0)
+                caption(p,mut v,"spaces",vida.ui.tr(dict,"nav.spaces","Spaces"),18.0)
                 v.button_box("addProfile","+",.Fixed(48.0),.Fixed(48.0),add,.Go(vida.ui.PRF_11))
-                v.describe_label(if uk { "Додати профіль" } else { "Add profile" })
+                v.describe_label(vida.ui.tr(dict,"nav.add_profile","Add profile"))
             }
         }
-        caption(p,mut v,"title",if uk { "Профілі" } else { "Profiles" },if sheet { 14.0 } else { 26.0 })
+        caption(p,mut v,"title",vida.ui.tr(dict,"nav.profiles","Profiles"),if sheet { 14.0 } else { 26.0 })
         let current = if sheet { s.preview } else { 0u64 }
-        if sheet && accounts.len() <= 3 {
-            v.row("people",ui.Box { gap: 8.0 }) { mut v =>
-                profile_buttons(p,accounts,current,mut v)
-            }
-        } else { profile_buttons(p,accounts,current,mut v) }
         if sheet {
-            caption(p,mut v,"bodySpace",if uk { "Простір" } else { "Space" },14.0)
+            v.col("people",ui.Box { gap: 8.0 }) { mut v =>
+                profile_buttons(p,accounts,current,dict,mut v)
+            }
+        } else { profile_buttons(p,accounts,current,dict,mut v) }
+        if sheet {
+            caption(p,mut v,"bodySpace",vida.ui.tr(dict,"nav.space","Space"),14.0)
             if current < accounts.len() { shell_row(p,mut v,"personal",if current == 0 { "✓ $personal" } else { personal.clone() },vida.ui.NAV_01) }
         } else {
-            button(p,mut v,"manage",if uk { "Керувати активним профілем" } else { "Manage active profile" },.Go(vida.ui.PRF_02))
+            button(p,mut v,"manage",vida.ui.tr(dict,"prf.app_manage_active_profile","Manage active profile"),.Go(vida.ui.PRF_02))
         }
 }
 
-fn profile_buttons(p: vida.ui.Palette, accounts: [vida.ui.AccountItem], current: u64, mut v: ui.View<vida.ui.Msg>) {
+fn profile_buttons(p: vida.ui.Palette, accounts: [vida.ui.AccountItem], current: u64, dict: std.json.DocNode, mut v: ui.View<vida.ui.Msg>) {
     for i in 0..accounts.len() {
         let selected = i == current
         let name = accounts[i].label.clone()
-        let face = v.style(ui.Style { bg: .Some(color(if selected { p.primary } else { p.accent })), radius: 24.0 })
-        let ink = v.style(ui.Style { color: .Some(color(if selected { p.on_primary } else { p.fg })), text_align: .Some(.Center), font: ui.Font.sized(14.0,ui.FACE_SEMIBOLD) })
-        let label = v.style(ui.Style { color: .Some(color(p.fg)), text_align: .Some(.Center), font: ui.Font.sized(13.0,ui.FACE_REGULAR) })
-        let hit = v.style(ui.Style { bg: .Some(color(p.bg)) })
-        v.stack("profile$i",ui.Box { w: .Fill, min_h: 76.0 }) { mut v =>
+        let face = v.style(ui.Style { bg: .Some(color(if selected { p.card } else { p.accent })), radius: 23.0 })
+        let ink = v.style(ui.Style { color: .Some(color(p.primary)), text_align: .Some(.Center), font: ui.Font.sized(14.0,ui.FACE_SEMIBOLD) })
+        let hit = v.style(ui.Style { bg: .Some(color(if selected { p.accent } else { p.card })), radius: 16.0 })
+        let hint = vida.ui.tr(dict,"nav.current_profile_label","Current profile")
+        v.stack("profile$i",ui.Box { w: .Fill, min_h: 64.0 }) { mut v =>
             v.button_box("select","",.Fill,.Fill,hit,.Notice(20000+i))
-            v.describe_label(if selected { "✓ $name" } else { name.clone() })
-            v.col("person",ui.Box { align: .Center, gap: 4.0 }) { mut v =>
+            v.describe_label(if selected { "$name · $hint" } else { name.clone() })
+            v.row("person",ui.Box { min_h: 64.0, pad: ui.Insets.all(9.0), align: .Center, gap: 12.0 }) { mut v =>
                 v.decorative()
-                v.col("avatar",ui.Box { w: .Fixed(48.0), h: .Fixed(48.0), justify: .Center, style: face }) { mut v =>
+                v.col("avatar",ui.Box { w: .Fixed(46.0), h: .Fixed(46.0), justify: .Center, style: face }) { mut v =>
                     v.text_box("initials",initials(name),.Fill,.Hug,ink)
                 }
-                v.text_box("name",name,.Fill,.Hug,label)
+                v.col("copy",ui.Box { w: .Fill, gap: 3.0 }) { mut v =>
+                    caption(p,mut v,"name",name,TITLE)
+                    if selected { caption(p,mut v,"hint",hint,HINT) }
+                }
+                if selected { mark(p,mut v,"selected","check") }
             }
         }
+    }
+}
+
+fn settings_page(p: vida.ui.Palette, s: vida.ui.State, dict: std.json.DocNode, mut v: ui.View<vida.ui.Msg>) {
+    let accounts = std.json.decode<Vec<vida.ui.AccountItem>>(s.catalog) ?? []
+    let name = if accounts.is_empty() { s.name.clone() } else { accounts[0].label.clone() }
+    let paper = v.style(ui.Style { bg: .Some(color(p.bg)) })
+    v.scroll("settings",ui.Box { h: .Fill, style: paper, gap: 8.0, pad: ui.Insets { top: 32.0, bottom: 40.0, left: EDGE, right: EDGE } }) { mut v =>
+        v.stack("back",ui.Box { min_h: 48.0 }) { mut v =>
+            v.button_box("tap","",.Fill,.Fill,paper,.Back)
+            v.describe_label(vida.ui.tr(dict,"button.back","Back"))
+            v.row("context",ui.Box { min_h: 48.0, align: .Center, gap: 10.0 }) { mut v =>
+                v.decorative()
+                mark(p,mut v,"arrow","back")
+                caption(p,mut v,"hint",name,HINT)
+            }
+        }
+        caption(p,mut v,"heading",vida.ui.tr(dict,"set.set01.settings","Settings"),26.0)
+        detail_row(p,mut v,"profile",name,vida.ui.tr(dict,"prf.app_name_and_photo","Name and photo"),vida.ui.PRF_02)
+        shell_row(p,mut v,"devices",vida.ui.tr(dict,"nav.devices","Devices"),vida.ui.PRF_01)
+        detail_row(p,mut v,"theme",vida.ui.tr(dict,"set.set01.theme","Theme"),vida.ui.tr(dict,"set.set01.system_default","System"),0)
+        shell_row(p,mut v,"globe",vida.ui.tr(dict,"set.set01.language","Language"),vida.ui.SET_03)
+        shell_row(p,mut v,"saveProfile",vida.ui.tr(dict,"rcv.save_profile","Save profile"),vida.ui.RCV_01)
     }
 }
 
 fn shell_row(p: vida.ui.Palette, mut v: ui.View<vida.ui.Msg>, symbol: str, label: str, target: u64) {
+    detail_row(p,mut v,symbol,label,"",target)
+}
+
+fn detail_row(p: vida.ui.Palette, mut v: ui.View<vida.ui.Msg>, symbol: str, label: str, detail: str, target: u64) {
     let row = vida.ui.Entry { pattern: "row", key: "", args: "", notice: "", label: label.clone(), target, emphasis: false }
-    item(p,mut v,symbol,row,"")
+    item(p,mut v,symbol,row,detail)
 }
 
 fn initials(label: str) -> str {
@@ -263,17 +328,17 @@ fn initials(label: str) -> str {
     std.text.upper(result.finish())
 }
 
-fn dock(p: vida.ui.Palette, accounts: [vida.ui.AccountItem], uk: bool, mut v: ui.View<vida.ui.Msg>) {
+fn dock(p: vida.ui.Palette, accounts: [vida.ui.AccountItem], dict: std.json.DocNode, mut v: ui.View<vida.ui.Msg>) {
     let card = v.style(ui.Style { bg: .Some(color(p.card)), radius: 32.0 })
     let avatar = v.style(ui.Style { bg: .Some(color(p.primary)), radius: 14.0 })
     let ink = v.style(ui.Style { color: .Some(color(p.on_primary)), text_align: .Some(.Center), font: ui.Font.sized(12.0,ui.FACE_SEMIBOLD) })
     let text = v.style(ui.Style { color: .Some(color(p.fg)), text_align: .Some(.Center), font: ui.Font.sized(12.0,ui.FACE_REGULAR) })
     let name = if accounts.is_empty() { "" } else { accounts[0].label.clone() }
-    let space = if uk { "Особистий" } else { "Personal" }
-    let settings = if uk { "Налаштування" } else { "Settings" }
+    let space = vida.ui.tr(dict,"prf.profile","Profile")
+    let settings = vida.ui.tr(dict,"set.set01.settings","Settings")
     let targets = dock_targets()
     let symbols: Vec<str> = ["chats","notes","projects"]
-    let labels: Vec<str> = if uk { ["Чати","Нотатки","Проєкти"] } else { ["Chats","Notes","Projects"] }
+    let labels: Vec<str> = [vida.ui.tr(dict,"nav.chats","Chats"),vida.ui.tr(dict,"nav.notes","Notes"),vida.ui.tr(dict,"nav.projects","Projects")]
     let compact = targets[0] != 0 || targets[1] != 0 || targets[2] != 0
     v.row("dock",ui.Box { h: .Fixed(64.0), justify: .Center, gap: 12.0 }) { mut v =>
         for i in 0..targets.len() {
@@ -288,7 +353,7 @@ fn dock(p: vida.ui.Palette, accounts: [vida.ui.AccountItem], uk: bool, mut v: ui
             }
         }
         v.stack("settings",ui.Box { w: if compact { .Fill } else { .Fixed(134.0) }, h: .Fixed(64.0) }) { mut v =>
-            v.button_box("open","",.Fill,.Fill,card,.Go(vida.ui.PRF_02))
+            v.button_box("open","",.Fill,.Fill,card,.Go(vida.ui.SET_01))
             v.describe_label("$settings · $name")
             v.col("face",ui.Box { h: .Fill, justify: .Center, align: .Center, gap: 4.0 }) { mut v =>
                 v.decorative()

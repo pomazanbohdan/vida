@@ -4,7 +4,7 @@ struct Components { fig: Map<str,str>, frames: Map<str,str>, kits: Vec<str> }
 struct Layout { routes: Routes, active: Vec<str>, components: Components, lists: Map<str,Map<str,str>>, values: Set<str>, scale: Map<str,Vec<str>>, empty: Set<str> = Set.new<str>(), samples: Set<str> }
 
 fn load(path: str) -> yaml.Doc needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error } {
-    yaml.parse(std.sys.Fs.read_text("../spec/$path.yaml")?)?
+    yaml.Doc.parse(std.sys.Fs.read_text("../spec/$path.yaml")?)?
 }
 
 fn scalar(doc: yaml.Doc, node: yaml.NodeId, field: str) -> str {

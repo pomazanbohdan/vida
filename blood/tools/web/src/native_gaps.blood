@@ -4,6 +4,32 @@ struct NativeHost {
     name: str, path: str, source: str, pages: Vec<str>, symbols: Map<str,str>
 }
 
+fn host_source(doc: yaml.Doc, host: yaml.NodeId, path: str) -> str needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    let source = if std.sys.Fs.exists(path)? { std.sys.Fs.read_text(path)? } else { "" }
+    if doc.get(host,"parts") is .Some(parts) {
+        for i in 0..doc.child_count(parts) {
+            let .Some(id) = doc.at(parts,i) else { continue }
+            let part = doc.as_str(id) ?? ""
+            if part.starts_with("apps/") && !part.contains("..") && part.ends_with(".blood") && std.sys.Fs.exists(part)? {
+                source = "$source\n${std.sys.Fs.read_text(part)?}"
+            }
+        }
+    }
+    source
+}
+
+// Android ships the release registry. Only hand-picked hosts list pages in the spec.
+fn host_pages(doc: yaml.Doc, host: yaml.NodeId, name: str) -> Vec<str> {
+    if name == "android" { return vida.tools.native.release_pages() }
+    let pages = Vec.new<str>()
+    if doc.get(host,"pages") is .Some(ids) {
+        for i in 0..doc.child_count(ids) {
+            if doc.at(ids,i) is .Some(id) { pages.push(doc.as_str(id) ?? "") }
+        }
+    }
+    move pages
+}
+
 fn native_hosts(doc: yaml.Doc) -> Vec<NativeHost> needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
     let hosts = Vec.new<NativeHost>()
     let root = doc.root_id() ?? return hosts
@@ -13,22 +39,14 @@ fn native_hosts(doc: yaml.Doc) -> Vec<NativeHost> needs { std.sys.Fs } fails { s
         let .Some(file) = doc.get(host,"file") else { continue }
         let path = doc.as_str(file) ?? ""
         if !path.starts_with("apps/") || path.contains("..") || !path.ends_with(".blood") { continue }
-        let source = if std.sys.Fs.exists(path)? { std.sys.Fs.read_text(path)? } else { "" }
-        if doc.get(host,"parts") is .Some(parts) {
-            for i in 0..doc.child_count(parts) {
-                let .Some(id) = doc.at(parts,i) else { continue }
-                let part = doc.as_str(id) ?? ""
-                if part.starts_with("apps/") && !part.contains("..") && part.ends_with(".blood") && std.sys.Fs.exists(part)? {
-                    source = "$source\n${std.sys.Fs.read_text(part)?}"
-                }
-            }
-        }
-        let .Some(ids) = doc.get(host,"pages") else { continue }
+        let source = host_source(doc,host,path)?
         let .Some(map) = doc.get(host,"symbols") else { continue }
-        let pages: Vec<str> = []
+        let pages = host_pages(doc,host,name)
         let symbols = Map.new<str,str>()
-        for i in 0..doc.child_count(ids) {
-            if doc.at(ids,i) is .Some(id) { pages.push(doc.as_str(id) ?? "") }
+        if doc.get(host,"pages") is .Some(ids) {
+            for i in 0..doc.child_count(ids) {
+                if doc.at(ids,i) is .Some(id) { pages.push(doc.as_str(id) ?? "") }
+            }
         }
         for i in 0..(doc.child_count(map)/2) {
             let .Some(k) = doc.at(map,2*i) else { continue }

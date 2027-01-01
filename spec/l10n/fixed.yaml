@@ -54,3 +54,5 @@ numbers:
   task.once_a_day: ["1"]
   task.thirty_minutes_a_day: ["30"]
   task.shown_in_smart_lists: ["7"]
+  prf.app_rotate: ["90"]
+  prf.app_vdbn_unavailable: ["1"]

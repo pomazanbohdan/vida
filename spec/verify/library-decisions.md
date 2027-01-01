@@ -14,3 +14,11 @@
 - Старт профілю й навігація | blood-index search navigation | pulse-blood, ui.android | use ui.android | Чинний стек екранів і системне повернення Android.
 - Вибір маршрутів | blood-index search navigation | pulse-blood | own | Обхід у ширину на чинних Vec та Map для малого графа без додаткових залежностей.
 - Межі пакетів SH1 | blood-index search duplicate | datasketch-blood | own | Точні послідовності токенів на наявному regex без імовірнісного індексу.
+- Квитанція джерел APK | blood-index search receipt | Secret, bloodroute, tock | own | Кандидати про квитанції завдань, а не відбиток джерел збірки. Достатньо Git і std.crypto.
+- Ревізія Blood із lock | blood-index search lockfile | none | own | Кілька рядків розбору власного package.lock на std.text без нової залежності.
+- Ключ експорту без CRLF | blood-index search line endings | none | own | Одна заміна std.text перед std.crypto, зовнішній пакет не потрібен.
+- Хеші вхідних файлів | blood-index search file hash | ShareX-Blood | own | ShareX-Blood є набором окремих інструментів, а не бібліотекою. Вистачає std.crypto.
+- Запрошення пристрою | blood-index search invite | beichen-teams | own | Кандидат про команди Minecraft. Формат і строк дії перевіряються в vida.identity на std.enc.
+- Тексти й кольори для Java | blood-index search i18n | FernandoX7/blood-i18n | own | Таблиці генеруються з каталогу VIDA; бібліотека перекладів не читає цей каталог для Java-екранів.
+- preserve_tests | blood-index search test assertion diff | none | refactor | причини видалення тестів читаються з git diff локальним розбором
+- gone_transitions | blood-index search navigation diff | none | refactor | порівняння переходів екранів із записаними причинами, власні дані макета

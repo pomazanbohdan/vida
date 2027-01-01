@@ -7,10 +7,6 @@ fn join(base: str, file: str) -> str {
     std.path.join_in(std.path.host_flavor(),base,file)
 }
 
-fn enabled(name: str) -> bool needs { std.sys.Env } {
-    !(std.os.env(name) ?? "").is_empty()
-}
-
 fn command(tree: Tree, program: str, args: Vec<str>) -> std.sys.Command {
     let cmd = std.sys.command(program)
     cmd.cwd = tree.root.clone()

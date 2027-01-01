@@ -12,12 +12,21 @@ pair() {
   [[ $a == "$b" && $a =~ ^[0-9]+x[0-9]+$ && ${a%x*} -ge 160 && ${a#*x} -ge 160 ]] || die 'matching screen dimensions required'
   ffmpeg -v error -nostdin -y -protocol_whitelist file -i "$1" -protocol_whitelist file -i "$2" -filter_complex '[0:v]format=rgb24[l];[1:v]format=rgb24[r];[l][r]hstack=inputs=2' -frames:v 1 "$3"
 }
+# Local checkpoints only (check, index) reuse OpenPencil results for identical inputs.
+# CI, signing, range and delivery leave cache empty and recompute everything.
+cache=
+keep() { if [[ -n $2 ]]; then cp "$1" "$2.$$" && mv "$2.$$" "$2"; fi; }
 render_frame() {
   [[ $2 =~ ^[A-Z]+-[0-9]+$ ]] || die 'invalid template ID'
-  local code
+  local code key=
+  if [[ -n $cache ]]; then
+    key=$cache/frame-$2-$(digest < "$1")
+    if [[ -s $key ]]; then cp "$key" "$3"; return; fi
+  fi
   code='const id="'$2'"; const matches=figma.root.children.flatMap(p=>p.name.startsWith("00")?[]:p.findAll(n=>n.type==="FRAME"&&n.name.startsWith(id+" "))); if(matches.length!==1)throw Error("missing or ambiguous template "+id);const r=await matches[0].exportAsync({format:"PNG"});let s="";for(let i=0;i<r.length;i+=32768)s+=String.fromCharCode.apply(null,r.subarray(i,i+32768));return btoa(s)'
   openpencil eval "$1" -c "$code" --json | tr -d '"\r\n' | base64 -d > "$3"
   [[ -s $3 ]] || die 'empty template export'
+  keep "$3" "$key"
 }
 max_ui() {
   local skill="$HOME/.codex/skills/ui-ux-pro-max" query
@@ -30,7 +39,11 @@ max_ui() {
   done
 }
 layout_check() {
-  local code
+  local code key=
+  if [[ -n $cache ]]; then
+    key=$cache/layout-$1-$(digest < "$2")
+    if [[ -s $key ]]; then cp "$key" "$3"; return; fi
+  fi
   code='const id="'$1'";'
   code+=$(cat <<'JS'
 const frames=figma.root.children.filter(p=>!p.name.startsWith("00")).flatMap(p=>p.findAll(f=>f.type==="FRAME"&&/^[A-Z]+-\d+ /.test(f.name)))
@@ -67,6 +80,7 @@ JS
 )
   openpencil eval "$2" -c "$code" --json > "$3"
   grep -Eq '"frames"[[:space:]]*:[[:space:]]*[1-9]' "$3" || die 'Max UI geometry unavailable'
+  keep "$3" "$key"
 }
 case ${1:-help} in
   help|--help|-h) echo 'vd gate ui preview ID SCREEN PROPOSED.fig | pages | max-audit | plan | authorize | candidate | check | release ADDRESS
@@ -132,9 +146,14 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 trust=/etc/vida/allowed_signers
 case $(uname -s) in MINGW*|MSYS*) trust=/c/ProgramData/VIDA/allowed_signers;; esac
-roots=(blood design spec test-app .github .githooks vd vd.cmd AGENTS.md LICENSES .gitattributes .gitignore)
+roots=(blood design spec test-app .github .githooks vd vd.cmd AGENTS.md LICENSES .gitattributes .gitignore .toolchain)
 scope=("${roots[@]}" ':(exclude)spec/verify/**')
 mode=$1
+if [[ $mode == check || $mode == index ]]; then
+  # A new OpenPencil or a changed gate starts an empty cache.
+  cache=$PWD/build/review/cache/$({ openpencil --version 2>/dev/null || true; digest < "$0"; } | digest)
+  mkdir -p "$cache"
+fi
 if [[ $mode == deliver || $mode == release ]]; then
   [[ ${2:-} =~ ^100\.[0-9]+\.[0-9]+\.[0-9]+$ ]] || die 'invalid recipient'
   file=${4:-build/apps/android/VIDA-debug.apk}
@@ -220,6 +239,12 @@ if [[ ! -s $tmp/paths ]]; then
     index|range) exit 0;;
   esac
 fi
+# The same snapshot on the same base has already passed this local checkpoint.
+passed=
+if [[ -n $cache ]]; then
+  passed=$cache/pass-$mode-$tree-$base-$(git rev-parse HEAD)
+  if [[ -e $passed ]]; then exit 0; fi
+fi
 read_blob() {
   [[ $(git ls-tree "$tree" -- ".ui-review/$1" | cut -d' ' -f1) == 100644 ]] || die "missing regular .ui-review/$1"
   git cat-file blob "$tree:.ui-review/$1"
@@ -289,9 +314,10 @@ while read -r id path; do
   echo "$path" >> "$tmp/allowed"
 done < "$tmp/map"
 cat "$tmp/map" >> "$tmp/plan"
-while IFS= read -r -d '' file; do
-  [[ $file != *$'\n'* ]] && grep -Fxq -- "$file" "$tmp/allowed" || die "outside scope: $file"
-done < "$tmp/paths"
+# One pass for all paths: a process per file costs seconds on Windows.
+[[ $(tr -cd '\n' < "$tmp/paths" | wc -c) -eq 0 ]] || die 'outside scope: path with a newline'
+tr '\0' '\n' < "$tmp/paths" | { grep -Fxv -f "$tmp/allowed" || true; } > "$tmp/outside"
+[[ ! -s $tmp/outside ]] || die "outside scope: $(head -n 1 "$tmp/outside")"
 if grep -Fxq 'design/prototypes/screens.json' "$tmp/allowed"; then
   git diff --no-ext-diff --no-textconv --no-color -U0 "$base" "$tree" -- design/prototypes/screens.json > "$tmp/diff"
   while IFS= read -r line; do
@@ -308,8 +334,12 @@ if [[ $mode == authorize ]]; then
   git diff --cached --quiet HEAD -- "${scope[@]}" || die 'unapproved staged changes'
   exit 0
 fi
-if [[ $mode == check && -s $tmp/paths ]] && ! git diff --quiet HEAD "$tree" -- "${scope[@]}"; then exit 0; fi
+if [[ $mode == check && -s $tmp/paths ]] && ! git diff --quiet HEAD "$tree" -- "${scope[@]}"; then
+  if [[ -n $passed ]]; then touch "$passed"; fi
+  exit 0
+fi
 snapshot=$(git ls-tree -r "$tree" -- "${roots[@]}" | awk -F '\t' '$2 !~ /^spec\/verify\//' | digest)
 echo "$(digest < "$tmp/plan") $snapshot" > "$tmp/candidate"
 if [[ $mode == candidate ]]; then cat "$tmp/candidate"; exit 0; fi
 if $signed; then verify candidate; fi
+if [[ -n $passed ]]; then touch "$passed"; fi

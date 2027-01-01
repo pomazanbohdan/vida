@@ -2837,3 +2837,78 @@ fmt.month: {text: "{$month}", source: "63fbdb", state: machine}
 fmt.duration: {text: "{$h} 小时 {$m} 分钟", source: "9a5a30", state: machine}
 nav.devices: {text: "设备", source: "df485c", state: machine}
 rcv.save_profile: {text: "保存个人资料", source: "f597c0", state: machine}
+prf.invite_address: {text: "邀请地址", source: "a07f70", state: machine}
+prf.scan_new: {text: "在新设备上扫描二维码", source: "a424d3", state: machine}
+nav.current_profile_label: {text: "当前个人资料", source: "323e02", state: machine}
+prf.app_avatar_frame: {text: "头像取景框", source: "c54f3c", state: machine}
+prf.app_photo_zoom: {text: "照片缩放", source: "a25d18", state: machine}
+prf.app_profile_photo: {text: "个人头像", source: "33f385", state: machine}
+prf.app_anyone_with_link: {text: "任何有链接的人", source: "256709", state: machine}
+prf.app_nickname: {text: "昵称", source: "ce2bd9", state: machine}
+prf.app_generate_nickname: {text: "换个昵称", source: "8897a6", state: machine}
+prf.app_choose_photo: {text: "选择照片", source: "4a7ede", state: machine}
+prf.app_remove_photo: {text: "移除照片", source: "c8f5ed", state: machine}
+prf.app_visibility_local: {text: "可见性 · 本地设置。不会发布任何数据。", source: "9bdabc", state: machine}
+prf.app_name: {text: "姓名", source: "709a23", state: machine}
+prf.app_backup_name_photo: {text: "备份姓名和照片", source: "1cfcd3", state: machine}
+prf.app_save_failed: {text: "无法保存", source: "0a4444", state: machine}
+prf.app_change_visibility: {text: "更改可见性？", source: "588e09", state: machine}
+prf.app_future_sharing: {text: "此设置用于以后的分享。现在不会发送任何内容。", source: "da1c6d", state: machine}
+prf.app_link_device: {text: "关联设备", source: "1ca532", state: machine}
+prf.app_open_devices_hint: {text: "在受信任的设备上打开“设备”。", source: "e7bc74", state: machine}
+prf.app_own_invites_only: {text: "只使用你自己的邀请。信任验证尚不可用。", source: "7e7166", state: machine}
+prf.app_cannot_open_profile: {text: "无法打开个人资料", source: "30a76d", state: machine}
+prf.app_select_recovery_file: {text: "选择已保存的 .vida 文件。\n下一屏输入密码。", source: "7f65a6", state: machine}
+prf.app_no_compatible_app: {text: "没有兼容的应用。请选择文件或输入文本。", source: "8d45c8", state: machine}
+prf.app_enter_name: {text: "请输入名称", source: "7e5fe9", state: machine}
+prf.app_passwords_differ: {text: "密码不一致", source: "d69c3b", state: machine}
+prf.app_passwords_match: {text: "密码一致", source: "5e0655", state: machine}
+prf.app_common_password: {text: "常见密码，请换一个。", source: "e6fda6", state: machine}
+prf.app_password_list_unavailable: {text: "密码列表不可用", source: "214853", state: machine}
+prf.app_saving: {text: "正在保存…", source: "56a228", state: machine}
+prf.app_backup_failed: {text: "无法创建备份", source: "aa29ce", state: machine}
+prf.app_checking: {text: "正在检查…", source: "820d60", state: machine}
+prf.app_profile_exists: {text: "个人资料已存在", source: "e76cf3", state: machine}
+prf.app_add_local_profile: {text: "添加本地个人资料？", source: "9e4354", state: machine}
+prf.app_switch_profile: {text: "切换到该个人资料", source: "6f3751", state: machine}
+prf.app_wrong_password: {text: "密码错误或文件损坏", source: "70cef9", state: machine}
+prf.app_local_profile: {text: "本地个人资料", source: "52e2b3", state: machine}
+prf.app_invite_qr: {text: "邀请二维码", source: "c5b438", state: machine}
+prf.app_qr_error: {text: "二维码错误", source: "9361da", state: machine}
+prf.app_expires_in: {text: "剩余时间", source: "0a49c3", state: machine}
+prf.app_invite_expired: {text: "邀请已过期", source: "dbd76a", state: machine}
+prf.app_no_share_target: {text: "没有可分享的应用", source: "13aeb9", state: machine}
+prf.app_no_file_manager: {text: "没有文件管理器", source: "d3e0f3", state: machine}
+prf.app_write_failed: {text: "写入失败", source: "0a4444", state: machine}
+prf.app_invalid_invite: {text: "邀请无效", source: "f47b38", state: machine}
+prf.app_trust_unavailable: {text: "信任验证不可用。设备未关联。", source: "f469d9", state: machine}
+prf.app_missing_file: {text: "缺少文件", source: "1df0dc", state: machine}
+prf.app_anonymous: {text: "匿名", source: "9bed51", state: machine}
+prf.app_weak: {text: "弱", source: "8bfada", state: machine}
+prf.app_short: {text: "过短", source: "0fe7d8", state: machine}
+prf.app_strong: {text: "强", source: "cf8468", state: machine}
+prf.app_characters: {text: "个字符", source: "aa908a", state: machine}
+prf.app_backup_not_saved: {text: "备份未保存，请重试。", source: "500581", state: machine}
+prf.app_copy_on_device_only: {text: "备份仅在此设备上", source: "3111f9", state: machine}
+prf.app_replace_local_copy: {text: "替换本地副本？", source: "5a07df", state: machine}
+prf.app_old_copy_replaced: {text: "设备上原有的副本将被替换。", source: "7cfab1", state: machine}
+prf.app_replace: {text: "替换", source: "a7cf7b", state: machine}
+prf.app_copy_saved: {text: "副本已保存", source: "56fd65", state: machine}
+prf.app_crop_photo: {text: "裁剪照片", source: "93c698", state: machine}
+prf.app_rotate: {text: "旋转 90°", source: "eaa1ae", state: machine}
+prf.app_reset: {text: "重置", source: "44c57a", state: machine}
+prf.app_use_photo: {text: "使用照片", source: "a75e1e", state: machine}
+prf.app_vdbn_unavailable: {text: "VDBN1 格式。无法恢复密钥。", source: "10e71e", state: machine}
+prf.app_unsupported_file: {text: "不支持或已损坏的文件", source: "c63d82", state: machine}
+prf.app_qr_scanner: {text: "二维码扫描器", source: "b6d887", state: machine}
+prf.app_scan_hint: {text: "在受信任的设备上打开“个人资料 → 关联设备”，然后对准二维码。", source: "1700b3", state: machine}
+prf.app_camera_unavailable: {text: "相机不可用。请粘贴邀请或打开文件。", source: "f4f014", state: machine}
+prf.app_hide_password: {text: "隐藏密码", source: "e40123", state: machine}
+prf.app_profile_unavailable: {text: "个人资料不可用", source: "a71ecd", state: machine}
+prf.app_link_this_device: {text: "关联此设备", source: "bf5e5c", state: machine}
+prf.app_space_unavailable: {text: "空间不可用", source: "c29b2e", state: machine}
+prf.app_add_profile_plus: {text: "+ 添加个人资料", source: "ef0429", state: machine}
+prf.app_manage_active_profile: {text: "管理当前个人资料", source: "bbb94d", state: machine}
+prf.app_name_and_photo: {text: "姓名和照片", source: "4d17ec", state: machine}
+prf.app_link_hint: {text: "在受信任的设备上打开“个人资料 → 关联设备”。信任验证暂不可用。", source: "ffe89a", state: machine}
+prf.app_backup_name_photo_file: {text: "姓名和照片备份 · .vida", source: "d0ec13", state: machine}

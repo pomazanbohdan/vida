@@ -62,7 +62,7 @@ fn sync_ids() -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError,
     let exists = std.sys.Fs.exists(registry)?
     let previous = if exists { std.sys.Fs.read_text(registry)? } else { "" }
     if exists {
-        let doc = yaml.parse(previous)?
+        let doc = yaml.Doc.parse(previous)?
         if !load_registry(doc,mut issued,mut retired) {
             std.sys.Stdio.write_out("Некоректний реєстр екранів\n")?
             return 1

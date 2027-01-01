@@ -93,12 +93,54 @@ static jdouble vida_crop(JNIEnv *env, jclass cls, jdouble extent, jdouble side, 
     return vida_avatar_axis(extent,side,center);
 }
 
+extern uint64_t vida_text(uint32_t, const uint8_t *, size_t, uint8_t *, size_t);
+extern uint32_t vida_color(bool, const uint8_t *, size_t);
+extern uint64_t vida_invite_address(const uint8_t *, size_t, uint64_t, uint8_t *, size_t);
+extern uint32_t vida_invite_valid(const uint8_t *, size_t, uint64_t);
+static jsize vida_copy(JNIEnv *env, jbyteArray data, uint8_t *out, jsize cap) {
+    if (!data) return 0;
+    jsize len = (*env)->GetArrayLength(env, data);
+    if (len <= 0 || len > cap) return 0;
+    (*env)->GetByteArrayRegion(env, data, 0, len, (jbyte *)out);
+    return len;
+}
+static jbyteArray vida_bytes(JNIEnv *env, const uint8_t *data, uint64_t len) {
+    if (!len) return NULL;
+    jbyteArray result = (*env)->NewByteArray(env, (jsize)len);
+    if (result) (*env)->SetByteArrayRegion(env, result, 0, (jsize)len, (const jbyte *)data);
+    return result;
+}
+static jbyteArray vida_j_text(JNIEnv *env, jclass cls, jint lang, jbyteArray key) {
+    (void)cls;
+    uint8_t name[128], out[4096];
+    jsize len = vida_copy(env, key, name, sizeof name);
+    return len ? vida_bytes(env, out, vida_text((uint32_t)lang, name, (size_t)len, out, sizeof out)) : NULL;
+}
+static jint vida_j_color(JNIEnv *env, jclass cls, jboolean dark, jbyteArray token) {
+    (void)cls;
+    uint8_t name[64];
+    jsize len = vida_copy(env, token, name, sizeof name);
+    return len ? (jint)vida_color(dark == JNI_TRUE, name, (size_t)len) : 0;
+}
+static jbyteArray vida_j_invite(JNIEnv *env, jclass cls, jbyteArray nonce, jlong now) {
+    (void)cls;
+    uint8_t seed[32], out[128];
+    if (vida_copy(env, nonce, seed, sizeof seed) != 32 || now < 0) return NULL;
+    return vida_bytes(env, out, vida_invite_address(seed, sizeof seed, (uint64_t)now, out, sizeof out));
+}
+static jboolean vida_j_valid(JNIEnv *env, jclass cls, jbyteArray address, jlong now) {
+    (void)cls;
+    uint8_t text[128];
+    jsize len = vida_copy(env, address, text, sizeof text);
+    return len && now >= 0 && vida_invite_valid(text, (size_t)len, (uint64_t)now) ? JNI_TRUE : JNI_FALSE;
+}
+
 static void vida_bind_theme(BloodAndroidHost *host) {
     JNIEnv *env = host->activity->env;
     jobject activity = host->activity->clazz;
     jclass cls = (*env)->GetObjectClass(env, activity);
     if (!cls) return;
-    JNINativeMethod method[] = {{"systemTheme", "(JZ)V", (void *)vida_theme}, {"recoveryPolicy", "(IZLjava/nio/ByteBuffer;[B)I", (void *)vida_policy}, {"envelope", "([B)I", (void *)vida_classify}, {"avatarAxis","(DDD)D",(void *)vida_crop},{"avatarSide","(FFF)F",(void *)vida_side},{"qrRead","([BII)[B",(void *)vida_read_frame},{"pickMime","(I)Ljava/lang/String;",(void *)vida_mime},{"pickLimit","(I)I",(void *)vida_limit},{"avatarBounds","([BI)I",(void *)vida_bounds}};
+    JNINativeMethod method[] = {{"systemTheme", "(JZ)V", (void *)vida_theme}, {"recoveryPolicy", "(IZLjava/nio/ByteBuffer;[B)I", (void *)vida_policy}, {"envelope", "([B)I", (void *)vida_classify}, {"avatarAxis","(DDD)D",(void *)vida_crop},{"avatarSide","(FFF)F",(void *)vida_side},{"qrRead","([BII)[B",(void *)vida_read_frame},{"pickMime","(I)Ljava/lang/String;",(void *)vida_mime},{"pickLimit","(I)I",(void *)vida_limit},{"avatarBounds","([BI)I",(void *)vida_bounds},{"textNative","(I[B)[B",(void *)vida_j_text},{"colorNative","(Z[B)I",(void *)vida_j_color},{"inviteAddressNative","([BJ)[B",(void *)vida_j_invite},{"inviteValidNative","([BJ)Z",(void *)vida_j_valid}};
     jfieldID field = (*env)->GetFieldID(env, cls, "themeHost", "J");
     if (field && (*env)->RegisterNatives(env, cls, method, sizeof method / sizeof method[0]) == 0)
         (*env)->SetLongField(env, activity, field, (jlong)host->frame_token);

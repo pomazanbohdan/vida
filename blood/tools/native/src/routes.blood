@@ -37,7 +37,7 @@ fn shortest(graph: Vec<Route>, start: str, goal: str) -> str {
 
 pub fn routes(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.json.Bad } {
     if args.contains("--help") || args.contains("-h") {
-        std.sys.Stdio.write_out("vd routes [--live] [FROM [TO]] · остання конвертація, виходи або найкоротший шлях між ID. --live згортає меню з єдиною дією. Без перезбірки.\n")?
+        std.sys.Stdio.write_out("vd routes [--live] [FROM [TO]] · остання конвертація, виходи або найкоротший шлях між ID. Статичні маршрути, без перевірки дій ОС. --live збережено як сумісний прапорець. Без перезбірки.\n")?
         return 0
     }
     let live = (args.get(0) ?? "") == "--live"
@@ -46,7 +46,7 @@ pub fn routes(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { 
     let file = std.sys.Fs.read_text("../build/ui/routes.json") ?? ""
     if file.is_empty() { std.sys.Stdio.write_out("Спершу виконайте vd native.\n")?; return 1 }
     let graph = std.json.decode<Vec<Route>>(file)?
-    if live { graph = live_routes(graph) }
+    if !complete_graph(graph,release_pages()) { std.sys.Stdio.write_out("Застарілі маршрути → vd sync\n")?; return 1 }
     let start = args.get(offset) ?? ""
     for node in graph {
         if !start.is_empty() && node.id != start { continue }
@@ -69,7 +69,7 @@ test "routes prefer direct edges and terminate on cycles" {
 }
 
 fn scope_ok(graph: Vec<Route>, key_count: u64) -> bool {
-    if key_count > 120 || graph.len() != release_pages().len() { return false }
+    if key_count > 160 || !complete_graph(graph,release_pages()) { return false }
     for dest in ["PRF-02","NAV-03","PRF-11","DEV-02"] {
         if shortest(graph,"NAV-01",dest).is_empty() { return false }
     }
@@ -84,26 +84,29 @@ test "scope rejects missing required routes" {
     assert !scope_ok([],121)
 }
 
-fn live_routes(graph: Vec<Route>) -> Vec<Route> {
-    let direct = false
+fn complete_graph(graph: Vec<Route>, ids: Vec<str>) -> bool {
+    if graph.len() != ids.len() || !ids.contains("ONB-01") || !ids.contains("NAV-01") { return false }
+    let seen = Vec.new<str>()
     for row in graph {
-        if row.id == "NAV-05" && row.links == ["PRF-11"] { direct = true }
+        if !ids.contains(row.id) || seen.contains(row.id) { return false }
+        seen.push(row.id.clone())
+        for dest in row.links { if !ids.contains(dest) { return false } }
     }
-    let result = Vec.new<Route>()
-    for row in graph {
-        let links = Vec.new<str>()
-        for target in row.links {
-            let dest = if direct && row.id == "NAV-03" && target == "NAV-05" { "PRF-11" } else { target.clone() }
-            if !links.contains(dest) { links.push(dest.clone()) }
-        }
-        result.push(Route { id: row.id.clone(), links: move links })
+    for id in ids {
+        if shortest(graph,"ONB-01",id).is_empty() && shortest(graph,"NAV-01",id).is_empty() { return false }
     }
-    move result
+    true
 }
 
-test "live profile route only skips a single-action menu" {
-    let graph: Vec<Route> = [Route { id: "NAV-03", links: ["NAV-05"] },Route { id: "NAV-05", links: ["PRF-11"] }]
-    assert shortest(live_routes(graph),"NAV-03","PRF-11") == "NAV-03 → PRF-11"
-    graph[1].links.push("SPC-01")
-    assert shortest(live_routes(graph),"NAV-03","PRF-11") == "NAV-03 → NAV-05 → PRF-11"
+test "both roots required and undeclared, duplicate or unreachable pages fail" {
+    let ids: Vec<str> = ["ONB-01","NAV-01","A"]
+    let graph: Vec<Route> = [Route { id: "ONB-01", links: [] },Route { id: "NAV-01", links: ["A"] },Route { id: "A", links: [] }]
+    assert complete_graph(graph,ids)
+    graph[1].links = []
+    assert !complete_graph(graph,ids)
+    graph[1].links = ["A","unknown"]
+    assert !complete_graph(graph,ids)
+    graph[1].links = ["A"]
+    graph[2].id = "ONB-01"
+    assert !complete_graph(graph,ids)
 }

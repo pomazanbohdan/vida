@@ -1,0 +1,12 @@
+#!/bin/sh
+# One fingerprint of every build input, including uncommitted and untracked files.
+set -eu
+list=$(mktemp)
+trap 'rm -f "$list"' EXIT
+git -c core.quotepath=false ls-files --cached --others --exclude-standard -- \
+  blood design spec test-app LICENSES vd vd.cmd .toolchain ':(exclude)spec/verify' |
+  while IFS= read -r file; do
+    if [ -f "$file" ]; then printf '%s\n' "$file"; fi
+  done > "$list"
+[ -s "$list" ]
+{ cat "$list"; git -c core.safecrlf=false hash-object --stdin-paths < "$list"; } | git hash-object --stdin

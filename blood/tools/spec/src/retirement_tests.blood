@@ -3,7 +3,7 @@ namespace vida.audit.spec
 test "registry rejects a retired ID even when it is the only screen" {
     let issued = Map.new<str,u64>()
     let retired = Vec.new<str>()
-    assert load_registry(yaml.parse("issued: {ABC: 3}\nretired: [ABC-02]")?,mut issued,mut retired)
+    assert load_registry(yaml.Doc.parse("issued: {ABC: 3}\nretired: [ABC-02]")?,mut issued,mut retired)
     let doc = std.json.Doc.parse("{\"ABC-02\":{}}")?
     assert update(doc.root(),mut issued,mut retired).is_none()
 }
@@ -11,7 +11,7 @@ test "registry rejects a retired ID even when it is the only screen" {
 test "registry rejects a retired ID after a new high water mark" {
     let issued = Map.new<str,u64>()
     let retired = Vec.new<str>()
-    assert load_registry(yaml.parse("issued: {ABC: 3}\nretired: [ABC-02]")?,mut issued,mut retired)
+    assert load_registry(yaml.Doc.parse("issued: {ABC: 3}\nretired: [ABC-02]")?,mut issued,mut retired)
     let doc = std.json.Doc.parse("{\"ABC-999\":{},\"ABC-02\":{}}")?
     assert update(doc.root(),mut issued,mut retired).is_none()
 }
@@ -19,7 +19,7 @@ test "registry rejects a retired ID after a new high water mark" {
 test "retirement is exact across prefixes and neighboring numbers" {
     let issued = Map.new<str,u64>()
     let retired = Vec.new<str>()
-    assert load_registry(yaml.parse("issued: {ABC: 3}\nretired: [ABC-02]")?,mut issued,mut retired)
+    assert load_registry(yaml.Doc.parse("issued: {ABC: 3}\nretired: [ABC-02]")?,mut issued,mut retired)
     let doc = std.json.Doc.parse("{\"ABC-01\":{},\"ABC-03\":{},\"XYZ-02\":{}}")?
     assert (update(doc.root(),mut issued,mut retired) ?? "") == "{\"ABC\":3,\"XYZ\":2}"
     assert std.text.join(retired,",") == "ABC-02,XYZ-01"

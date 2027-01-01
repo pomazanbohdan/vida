@@ -59,7 +59,7 @@ pub fn run_cli(raw: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.C
     let option = args.get(1) ?? ""
     if !valid_options(mode,option,args.len(),limit,quiet) { return 2 }
     let cfg = config()
-    let spec = yaml.parse(std.sys.Fs.read_text("../spec/ui/states.yaml")?) catch {
+    let spec = yaml.Doc.parse(std.sys.Fs.read_text("../spec/ui/states.yaml")?) catch {
         yaml.Error { line, .. } => return error("Некоректний states.yaml, рядок $line")?,
         _ => ?,
     }

@@ -23,7 +23,7 @@ fn update(path: str, value: str, check: bool, mut issues: Vec<str>) needs { std.
 struct Options { refresh: bool, audit: bool, check: bool }
 
 fn generate(options: Options, mut issues: Vec<str>) -> Option<Summary> needs { std.sys.Fs, std.sys.Process, std.sys.Env, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
-    let doc = yaml.parse(std.sys.Fs.read_text("../spec/nav.yaml")?)?
+    let doc = yaml.Doc.parse(std.sys.Fs.read_text("../spec/nav.yaml")?)?
     let .Some(nav) = navigation(doc) else { issues.push("Перевірте структуру spec/nav.yaml"); return .None }
     let source = std.sys.Fs.read_text("../design/coverage/coverage.md")?
     let code = adapter()?

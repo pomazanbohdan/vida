@@ -15,7 +15,6 @@ final class InlineQr extends TextureView implements TextureView.SurfaceTextureLi
     final android.widget.FrameLayout frame;
     private final TextView status;
     private final Consumer<String> receive;
-    private final boolean uk;
     private final ExecutorService worker=Executors.newSingleThreadExecutor();
     private Camera camera;
     private boolean busy,asked,readingFile;
@@ -25,8 +24,8 @@ final class InlineQr extends TextureView implements TextureView.SurfaceTextureLi
     }
     private long next;
     private int frameWidth,frameHeight;
-    InlineQr(IdentityActivity a,TextView hint,boolean ukrainian,Consumer<String> onCode) {
-        super(a); owner=a; status=hint; receive=onCode; uk=ukrainian;
+    InlineQr(IdentityActivity a,TextView hint,Consumer<String> onCode) {
+        super(a); owner=a; status=hint; receive=onCode;
         setSurfaceTextureListener(this);
         frame=new android.widget.FrameLayout(a);
         frame.addView(this,-1,-2);
@@ -41,7 +40,7 @@ final class InlineQr extends TextureView implements TextureView.SurfaceTextureLi
             public void draw(Canvas c){
                 float x=getWidth()/2f, y=getHeight()/2f-owner.dp(12);
                 float edge=Math.min(getWidth(),getHeight())*.36f;
-                pen.setColor(0xff72d9d2);pen.setStrokeWidth(owner.dp(3));pen.setStrokeCap(Paint.Cap.ROUND);
+                pen.setColor(owner.accent);pen.setStrokeWidth(owner.dp(3));pen.setStrokeCap(Paint.Cap.ROUND);
                 for(int i : new int[]{-1,1}) for(int j : new int[]{-1,1}){
                     float u=x+i*edge,v=y+j*edge;
                     c.drawLine(u,v,u-i*owner.dp(26),v,pen);
@@ -52,7 +51,7 @@ final class InlineQr extends TextureView implements TextureView.SurfaceTextureLi
             public void setAlpha(int alpha){pen.setAlpha(alpha);}
             public void setColorFilter(ColorFilter filter){pen.setColorFilter(filter);}
         });
-        setContentDescription(uk?"Сканер QR":"QR scanner");
+        setContentDescription(VidaActivity.text(owner.lang,"prf.app_qr_scanner"));
     }
     @Override protected void onMeasure(int w,int h) {
         int width=MeasureSpec.getSize(w);
@@ -74,7 +73,7 @@ final class InlineQr extends TextureView implements TextureView.SurfaceTextureLi
                 scanFrame(bytes,source,size);
             });
             camera.startPreview();
-            status.setText(uk?"На довіреному пристрої відкрийте Профіль → Під’єднати пристрій. Наведіть камеру на QR-код.":"On your trusted device, open Profile → Link device. Aim at its QR code.");
+            status.setText(VidaActivity.text(owner.lang,"prf.app_scan_hint"));
         } catch (Exception e) { stop(); unavailable(); }
     }
     private void fit() {
@@ -85,7 +84,7 @@ final class InlineQr extends TextureView implements TextureView.SurfaceTextureLi
         setTransform(m);
     }
     private void unavailable() {
-        status.setText(uk?"Камера недоступна. Вставте текст або відкрийте файл запрошення.":"Camera unavailable. Paste an invitation or open a file.");
+        status.setText(VidaActivity.text(owner.lang,"prf.app_camera_unavailable"));
         setVisibility(GONE);
     }
     void stop() {

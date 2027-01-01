@@ -69,7 +69,7 @@ pub fn run_cli(raw: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { 
 struct Audit { g: Graph, policy: Policy, rooms: Rooms }
 fn load() -> Option<Audit> needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
     let rooms = read_rooms()?
-    let doc = yaml.parse(std.sys.Fs.read_text("../spec/access.yaml")?)?
+    let doc = yaml.Doc.parse(std.sys.Fs.read_text("../spec/access.yaml")?)?
     let .Some(policy) = parse(doc)? else {
         std.sys.Stdio.write_err_bytes(std.bytes.of_str("Некоректний spec/access.yaml\n"))?
         return .None

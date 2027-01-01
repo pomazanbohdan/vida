@@ -1,7 +1,7 @@
 namespace vida.audit.spec
 
 test "find is Unicode case insensitive and restricts hits" {
-    let doc = yaml.parse("id: demo\ntitle: Правила\nstatus: review\nrules:\n- {id: A, text: ФАЙЛ}\n- {id: B, text: Інше}\n")?
+    let doc = yaml.Doc.parse("id: demo\ntitle: Правила\nstatus: review\nrules:\n- {id: A, text: ФАЙЛ}\n- {id: B, text: Інше}\n")?
     let shown: u64 = 0
     let capped = feature(doc,"fixture","find","правила",1,mut shown)
     assert shown == 1 && capped.contains("A: ФАЙЛ") && !capped.contains("B:")
@@ -13,7 +13,7 @@ test "find is Unicode case insensitive and restricts hits" {
 }
 
 test "screen combines group and rule references, retaining general rules" {
-    let doc = yaml.parse("id: demo\nscreens: {group: [ABC-01]}\nrules:\n- {id: A, text: all}\n- {id: B, text: one, screens: [ABC-02]}\n")?
+    let doc = yaml.Doc.parse("id: demo\nscreens: {group: [ABC-01]}\nrules:\n- {id: A, text: all}\n- {id: B, text: one, screens: [ABC-02]}\n")?
     let shown: u64 = 0
     let first = feature(doc,"fixture","screen","ABC-01",0,mut shown)
     assert first.contains("A: all") && !first.contains("B: one")
@@ -24,7 +24,7 @@ test "screen combines group and rule references, retaining general rules" {
 test "registry retains high water marks and records gaps once" {
     let issued = Map.new<str,u64>()
     let retired = Vec.new<str>()
-    let reg = yaml.parse("issued: {ABC: 4, OLD: 1}\nretired: [ABC-02]")?
+    let reg = yaml.Doc.parse("issued: {ABC: 4, OLD: 1}\nretired: [ABC-02]")?
     assert load_registry(reg,mut issued,mut retired)
     let doc = std.json.Doc.parse("{\"ABC-01\":{},\"ABC-06\":{},\"ZZZ-03\":{}}")?
     for _ in 0..2 {

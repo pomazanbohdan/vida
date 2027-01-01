@@ -34,13 +34,31 @@ fn removed(tree: Tree) needs { std.sys.Fs, std.sys.Env, std.sys.Process } fails 
     }
     let old = edges(source)?
     let current = edges(std.sys.Fs.read_text(join(tree.root,path))?)?
-    let gone = Vec.new<str>()
+    let log = git(tree,["diff","--cached","--no-color","--no-renames","-U0","HEAD","--","spec/verify/test-changes.md"])?
+    gone_transitions(path,old,current,reasons(log))?
+}
+
+// A transition disappears only with a reason added by the same change:
+// "- design/prototypes/screens.json | FROM>TO | reason" in spec/verify/test-changes.md.
+fn gone_transitions(path: str, old: Map<str,u64>, current: Map<str,u64>, allowed: Map<str,bool>) fails { Rejected } {
+    let missing = Vec.new<str>()
     for key in old.keys() {
-        if (current.get(key) ?? 0) < (old.get(key) ?? 0) { gone.push(key.clone()) }
+        if (current.get(key) ?? 0) >= (old.get(key) ?? 0) { continue }
+        if !(allowed.get("$path | $key") ?? false) { missing.push("- $path | $key | причина") }
     }
-    if !gone.is_empty() && !enabled("VIDA_REMOVED_OK") {
-        fail Rejected { message: "C5 зникли переходи: ${std.text.join(gone,"\n")}" }
+    if !missing.is_empty() {
+        fail Rejected { message: "C5 зникли переходи. Поверніть їх або додайте в spec/verify/test-changes.md:\n${std.text.join(missing,"\n")}" }
     }
+}
+
+test "C5 drops a transition only with a reason for that transition" {
+    let old = Map.new<str,u64>()
+    old.insert("A>B",1)
+    gone_transitions("s.json",old,Map.new<str,u64>(),reasons("+- s.json | A>B | screen removed"))?
+    let blocked = try { gone_transitions("s.json",old,Map.new<str,u64>(),reasons("+- s.json | A>C | other"))?; false } catch {
+        Rejected { .. } => true,
+    }
+    assert blocked
 }
 
 fn generated(tree: Tree) needs { std.sys.Fs, std.sys.Process, std.sys.Env, std.sys.Stdio } fails { std.sys.IoError, Rejected, std.Malformed, std.json.Bad } {

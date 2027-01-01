@@ -1,8 +1,11 @@
 namespace vida.tools.exporter
 
+// Order is the language code used by every target: 1 uk, 2 en, 3 de, 4 es-419, 5 ar, 6 zh-Hans.
+pub fn locale_codes() -> Vec<str> { ["uk","en","de","es-419","ar","zh-Hans"] }
+
 pub fn translations() -> str needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error } {
     let locales = Vec.new<str>()
-    for lang in ["uk","en","de","es-419","ar","zh-Hans"] {
+    for lang in locale_codes() {
         let doc = load("l10n/$lang")?
         let .Some(root) = doc.root_id() else { return "" }
         let pairs = Vec.new<str>()

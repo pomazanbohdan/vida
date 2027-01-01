@@ -1,7 +1,7 @@
 namespace vida.tools.graph
 
 test "routes preserve desktop overrides, user actions and FAB sheets" {
-    let doc = yaml.parse("sheets: []\nstates: {}\nroutes: {ONB-01: {Go: 'done:ok>ONB-02'}}\nglobal_nav: {Tab: CHL-01}\ndesktop_nav: {Tab: WIN-02}\nglobal: {Close: back}\n")?
+    let doc = yaml.Doc.parse("sheets: []\nstates: {}\nroutes: {ONB-01: {Go: 'done:ok>ONB-02'}}\nglobal_nav: {Tab: CHL-01}\ndesktop_nav: {Tab: WIN-02}\nglobal: {Close: back}\n")?
     let nav = navigation(doc) ?? { assert false; return }
     let used = Set.new<str>()
     assert destination(nav,"ONB-01","button","Go",false,mut used) == "done:ok>ONB-02"
@@ -20,6 +20,8 @@ test "unknown action targets are rejected" {
     assert !valid_target("undo:ok>ONB-02",ids)
     assert !valid_target("ONB-03",ids)
     assert valid_target("back",ids)
+    assert valid_target("system:share",ids) && valid_target("system:save",ids)
+    assert !valid_target("system:other",ids)
 }
 
 test "overlay validates size and isolates ids" {

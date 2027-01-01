@@ -1,0 +1,50 @@
+namespace vida.tools.web
+
+fn scope_nodes(mut nodes: Vec<Element>, ids: Vec<str>, mut keys: Vec<str>) {
+    for i in 0..nodes.len() {
+        if !ids.contains(nodes[i].target) { nodes[i].target = "" }
+        for key in [nodes[i].key.clone(),nodes[i].labelKey.clone()] {
+            if key.is_empty() { continue }
+            if !keys.contains(key) { keys.push(key.clone()) }
+            if !keys.contains("$key.notice") { keys.push("$key.notice") }
+        }
+    }
+}
+
+fn scoped_mode(root: std.json.DocNode, ids: Vec<str>) -> str {
+    let empty = Vec.new<str>()
+    let backend = false
+    if root.get("conversion") is .Some(mode) {
+        if mode.get("backendRequired") is .Some(b) { backend = b.as_bool() ?? false }
+        if mode.get("emptyPages") is .Some(list) {
+            for i in 0..list.len() {
+                if list.at(i) is .Some(item) {
+                    let id = item.as_str() ?? ""
+                    if ids.contains(id) { empty.push(id.clone()) }
+                }
+            }
+        }
+    }
+    "{\"backendRequired\":${std.json.encode(backend)},\"emptyPages\":${std.json.encode(empty)}}"
+}
+
+fn scoped_locales(root: std.json.DocNode, keys: Vec<str>) -> str {
+    let locales = Vec.new<str>()
+    for lang in vida.tools.exporter.locale_codes() {
+        let .Some(words) = root.get(lang) else { return "" }
+        locales.push("\"$lang\":${vida.tools.native.scoped_words(words,keys)}")
+    }
+    "{${std.text.join(locales,",")}}"
+}
+
+test "web excludes draft destinations and data" {
+    let doc = std.json.Doc.parse(r#"{"conversion":{"emptyPages":["ONB-01","ACT-01"]},"action":{"type":"navigate","to":"ACT-01"}}"#)?
+    let nodes = Vec.new<Element>()
+    let keys = Vec.new<str>()
+    flatten(doc.root(),doc.root(),mut nodes)
+    let ids = vida.tools.native.release_pages()
+    scope_nodes(mut nodes,ids,mut keys)
+    assert nodes[0].target.is_empty()
+    let mode = scoped_mode(doc.root(),ids)
+    assert mode.contains("ONB-01") && !mode.contains("ACT-01")
+}

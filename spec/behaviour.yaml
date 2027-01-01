@@ -51,5 +51,5 @@ source_sha:
   design/prototypes/tools/dump-screens.js: "658f8d056c"
   blood/tools/graph/src/graph.blood: "1277ebae7e"
   blood/tools/graph/src/links.blood: "bc646a1f99"
-  blood/tools/graph/src/nav.blood: "6e6c35c7d0"
+  blood/tools/graph/src/nav.blood: "9460838aad"
   blood/tools/graph/src/svg.blood: "f5bec2247b"

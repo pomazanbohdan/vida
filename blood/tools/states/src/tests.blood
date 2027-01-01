@@ -27,10 +27,10 @@ test "scope merges different rules and rejects repeated or ambiguous entries" {
     let header = "kinds: {empty: {}}\nrules: {list: [empty], search: [empty]}\nexceptions: {}\nscope:\n"
     let cfg = config()
     let row = "  - {types: [list, search], screens: [AAA-01]}\n"
-    assert read_scope(yaml.parse("$header$row")?,mut cfg).is_empty()
+    assert read_scope(yaml.Doc.parse("$header$row")?,mut cfg).is_empty()
     assert std.text.join(cfg.types.get("AAA-01") ?? Vec.new<str>(),",") == "list,search"
     for bad in ["$row$row","${row}standalone: [{reason: other, screens: [AAA-01]}]","  - {types: [unknown], screens: [AAA-01]}","  - {types: [], screens: [AAA-01]}"] {
         let fresh = config()
-        assert !read_scope(yaml.parse("$header$bad")?,mut fresh).is_empty()
+        assert !read_scope(yaml.Doc.parse("$header$bad")?,mut fresh).is_empty()
     }
 }

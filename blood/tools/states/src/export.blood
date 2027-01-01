@@ -7,7 +7,7 @@ pub struct Export {
 
 pub fn begin_export() -> Option<Export> needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, yaml.Error } {
     let cfg = config()
-    let spec = yaml.parse(std.sys.Fs.read_text("../spec/ui/states.yaml")?)?
+    let spec = yaml.Doc.parse(std.sys.Fs.read_text("../spec/ui/states.yaml")?)?
     if !read_scope(spec,mut cfg).is_empty() { return .None }
     .Some(Export { cfg: move cfg, screens: [], variants: Map.new<str,Vec<str>>() })
 }
@@ -65,7 +65,7 @@ pub fn finish_export(mut report: Export, known: Set<str>, source: str, quiet: bo
     let issue = scope_error(report.cfg,known)
     if !issue.is_empty() { return error(issue)? }
     let data = std.json.Doc.parse(std.sys.Fs.read_text("../spec/ui/fixtures/scenarios.json")?)?
-    let demo = yaml.parse(std.sys.Fs.read_text("../spec/ui/fixtures/demo.yaml")?)?
+    let demo = yaml.Doc.parse(std.sys.Fs.read_text("../spec/ui/fixtures/demo.yaml")?)?
     let registry = Registry { rows: Map.new<str,Vec<Binding>>(), registered: 0 }
     let examples = Vec.new<Example>()
     let problem = bindings(data.root(),demo,known,mut registry,mut examples)

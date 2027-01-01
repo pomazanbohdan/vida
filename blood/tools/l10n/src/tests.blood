@@ -20,17 +20,17 @@ test "MF2 keeps multiline variants, deduplicates arguments and rejects bad heade
 
 test "catalog audit detects key, source, argument, plural, and fixture drift" {
     let p = patterns()?
-    let .Some(cfg) = fixed(yaml.parse("names: [Маяк]\nnumbers: {limit: [\"100\"]}")?) else {
+    let .Some(cfg) = fixed(yaml.Doc.parse("names: [Маяк]\nnumbers: {limit: [\"100\"]}")?) else {
         assert false
         return
     }
     let a = "a: {text: Save}\nb: {text: \"Hi {$$name}\"}\nc: {text: missing}\n"
     let b = "a: {text: Зберегти, source: efc007}\nb: {text: Привіт, source: old}\nd: {text: extra}\n"
-    let .Some(base) = catalog(yaml.parse(a)?,true,p)? else {
+    let .Some(base) = catalog(yaml.Doc.parse(a)?,true,p)? else {
         assert false
         return
     }
-    let .Some(other) = catalog(yaml.parse(b)?,false,p)? else {
+    let .Some(other) = catalog(yaml.Doc.parse(b)?,false,p)? else {
         assert false
         return
     }
@@ -51,11 +51,11 @@ test "plural source needs a selector and every locale category" {
     let p = patterns()?
     let cfg = Fixed { names: Vec.new<str>(), numbers: Map.new<str,Vec<str>>() }
     let plural = "\".input {$$n :integer}\\n.match $$n\\none {{file}}\\n* {{files}}\""
-    let .Some(base) = catalog(yaml.parse("a: {text: $plural}\nb: {text: $plural}")?,true,p)? else {
+    let .Some(base) = catalog(yaml.Doc.parse("a: {text: $plural}\nb: {text: $plural}")?,true,p)? else {
         assert false
         return
     }
-    let .Some(translated) = catalog(yaml.parse("a: {text: \"{$$n} файл\"}\nb: {text: $plural}")?,false,p)? else {
+    let .Some(translated) = catalog(yaml.Doc.parse("a: {text: \"{$$n} файл\"}\nb: {text: $plural}")?,false,p)? else {
         assert false
         return
     }

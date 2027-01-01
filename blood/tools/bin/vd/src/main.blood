@@ -140,10 +140,11 @@ fn dispatch_audit(name: str, args: Vec<str>) -> u8 needs { std.sys.Clock, std.sy
 
 fn ship(args: Vec<str>) -> u8 needs { std.sys.Clock, std.sys.Fs, std.sys.Stdio, std.sys.Env, std.sys.Process } fails { std.sys.IoError, std.sys.Nonzero, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
     if args.contains("--help") || args.contains("-h") {
-        std.sys.Stdio.write_out("vd ship android|windows [--no-delivery] · UI, graph, verify, quality, drift, native build and configured delivery\n")?
+        std.sys.Stdio.write_out("vd ship pages · GitHub Actions: Web + APK з чистого опублікованого main, потім Pages\nvd ship android|windows [--no-delivery] · UI, graph, verify, quality, drift, native build and configured delivery\n")?
         return 0
     }
     let target = args.get(0) ?? ""
+    if args == ["pages"] { return publish_pages()? }
     if target != "android" && target != "windows" { return 2 }
     if args.len() > 1 && !(args.len() == 2 && args[1] == "--no-delivery") { return 2 }
     if vida.tools.gate.run_cli(["ui","check"])? != 0 { return 1 }
@@ -169,4 +170,25 @@ test "preview keeps classification separate from UI comparison" {
     assert registry_route(["preview","ONB-01","a.PNG","b.png"])[0] == "gate"
     assert registry_route(["preview","ONB-01","a.png","b.jpg"])[0] == "invalid-preview-png"
     assert registry_route(["preview","ONB-01"]) == ["states","preview","ONB-01"]
+}
+
+fn publish_pages() -> u8 needs { std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
+    let git = std.sys.command("git")
+    git.args = ["status","--porcelain","--untracked-files=normal"]
+    let state = std.sys.Process.run_status(git)?
+    if state.status != (std.sys.Exit.Code { code: 0 }) || !state.stdout.is_empty() {
+        std.sys.Stdio.write_err_bytes(std.bytes.of_str("Спочатку перевірте й опублікуйте зміни в main.\n"))?
+        return 1
+    }
+    git.args = ["rev-parse","HEAD"]
+    let head = std.sys.Process.run_status(git)?
+    git.args = ["ls-remote","--exit-code","origin","refs/heads/main"]
+    let remote = std.sys.Process.run_status(git)?
+    if head.status != (std.sys.Exit.Code { code: 0 }) || remote.status != (std.sys.Exit.Code { code: 0 }) || !remote.stdout.starts_with("${std.text.trim_end(head.stdout)}\t") { return 1 }
+    let dispatch = std.sys.command("gh")
+    dispatch.args = ["workflow","run","ci.yml","--ref","main"]
+    let result = std.sys.Process.run_status(dispatch)?
+    std.sys.Stdio.write_out(result.stdout)?
+    std.sys.Stdio.write_err_bytes(std.bytes.of_str(result.stderr))?
+    if result.status == (std.sys.Exit.Code { code: 0 }) { 0u8 } else { 1u8 }
 }

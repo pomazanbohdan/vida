@@ -48,6 +48,8 @@ pub fn validate_modes(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } 
 }
 
 pub fn convert(quiet: bool, args: Vec<str>, mut data: str) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
+    // A clean checkout has no build folder yet. The state report and UX audit write there before the export.
+    std.sys.Fs.make_dir_all("../build/ui")?
     let .Some(cfg) = layout()? else { return reject("Перевірте реєстр екранів, компоненти та списки demo.yaml")? }
     let problem = modes(args,cfg.active,mut cfg.empty)
     if !problem.is_empty() { return reject(problem)? }
