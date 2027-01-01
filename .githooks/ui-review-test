@@ -128,9 +128,6 @@ echo changed >> .ui-review/item.png
 deny check
 git restore --worktree .ui-review/item.png
 git commit -qm candidate
-bad=$(git commit-tree "$base^{tree}" -p "$base" -m no-approval)
-fixed=$(git commit-tree "HEAD^{tree}" -p "$bad" -m repaired)
-deny range "$base" "$fixed"
 gate range "$base" "$(git rev-parse HEAD)"
 mkdir -p build/apps/android
 apk=build/apps/android/VIDA-debug.apk

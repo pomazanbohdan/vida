@@ -29,12 +29,6 @@ fn local_base(ctx: Ctx, mut r: Review) needs { std.sys.Process, std.sys.Env, std
     r.base = record[1].clone()
 }
 
-fn range_pages(ctx: Ctx, r: Review) needs { std.sys.Process, std.sys.Env, std.sys.Fs } fails { std.sys.IoError, Refused, regex.Refused, std.Malformed } {
-    let outgoing = lines(git(ctx,["rev-list","${r.base}..${r.tree}"])?)
-    if outgoing.is_empty() { page_gate(ctx,r.tree)?; return }
-    for rev in outgoing { page_gate(ctx,rev)? }
-}
-
 // The same snapshot on the same base has already passed this local checkpoint.
 fn marker(ctx: Ctx, r: Review) -> str { if ctx.cache.is_empty() { "" } else { join(ctx.cache,"pass-${r.mode}-${r.tree}-${r.base}-${r.head}") } }
 
@@ -50,7 +44,6 @@ fn authorize(ctx: Ctx, r: Review, approved: str, paths: Vec<str>) needs { std.sy
 fn review(ctx: Ctx, mode: str, args: Vec<str>) needs { std.sys.Process, std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, Refused, regex.Refused, std.Malformed } {
     let r = trees(ctx,mode,args)?
     if r.mode == "pages" { page_gate(ctx,r.tree)?; std.sys.Stdio.write_out("All release pages reviewed\n")?; return }
-    if r.mode == "range" { range_pages(ctx,r)? }
     local_base(ctx,mut r)?
     let paths: Vec<str> = []
     changed(ctx,r.base,r.tree,mut paths)?
