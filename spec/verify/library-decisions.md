@@ -23,3 +23,4 @@
 - preserve_tests | blood-index search test assertion diff | none | refactor | причини видалення тестів читаються з git diff локальним розбором
 - gone_transitions | blood-index search navigation diff | none | refactor | порівняння переходів екранів із записаними причинами, власні дані макета
 - claim release checkout | blood-index search temporary directory lock snapshot | none | refactor | сталий знімок гейта на std.sys.Fs і git read-tree
+- ui-review paths guard | blood-index search grep allowlist | none | refactor | порожній список шляхів створює порожній файл, щоб grep відхиляв усе

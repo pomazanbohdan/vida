@@ -12,7 +12,7 @@ screens:
   restore: [RCV-11, RCV-12, RCV-13, RCV-14, RCV-15, RCV-16]
   profile: [PRF-02, PRF-04, PRF-07]
 rules:
-  - {id: REQ-ID-001, text: "Автономне створення. Vida `MUST` дозволяти створити `LocalVault` і щонайменше одну Persona без phone, email, public handle або реєстрації на node.", screens: [ONB-01, ONB-02]}
+  - {id: REQ-ID-001, text: "Автономне створення. Vida `MUST` дозволяти створити `LocalVault` і щонайменше одну Persona без phone, email, public handle або реєстрації на node.", screens: [ONB-01]}
   - {id: REQ-ID-002, text: "Незалежні axes. Identity scope, hosting, discoverability, verification, network privacy та authorization `MUST` зберігатися як незалежні властивості. Взаємовиключний `AccountType = Anonymous | Federated | Public` `MUST NOT` бути canonical domain field."}
   - {id: REQ-ID-003, text: "Стабільна Persona. `PersonaId` `MUST` залишатися стабільним при зміні handle, device, endpoint або federated node, якщо користувач явно обрав identity continuity."}
   - {id: REQ-ID-004, text: "Контекстна приватність. Anonymous interactions `MUST` підтримувати pairwise/contextual identifiers and keys. Network data `MUST NOT` автоматично розкривати, що дві Persona або contexts належать одному `LocalVault`."}

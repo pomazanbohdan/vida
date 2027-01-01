@@ -309,6 +309,7 @@ while read -r id state hash reason; do
 done < "$tmp/scope"
 [[ $(wc -l < "$tmp/plan") -gt 1 ]] || die 'no feature'
 read_blob paths > "$tmp/map"
+: > "$tmp/allowed"
 while read -r id path; do
   [[ $id =~ ^[A-Za-z0-9_-]+$ && -f $tmp/seen-$id && -n $path ]] || die 'path without feature'
   echo "$path" >> "$tmp/allowed"
