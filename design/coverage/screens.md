@@ -74,7 +74,7 @@
 | PRF-16 | Поле: Відділ | 04 Профіль і Persona | — |
 | PRF-10 | Картка учасника | 04 Профіль і Persona | § Профіль — `identity-requirements` |
 | PRF-11 | Новий профіль | 04 Профіль і Persona | first-run, § Доповнення 2026-12-26 |
-| ONB-02 | Ім’я та фото | 04 Профіль і Persona | first-run, § Профіль — `identity-requirements` |
+| ONB-02 | Ім’я та фото | 04 Профіль і Persona | — |
 | DEV-01 | Запрошення пристрою | 05 Пристрої | persona-recovery |
 | DEV-02 | Відкрити запрошення | 05 Пристрої | persona-recovery |
 | DEV-04 | Текст запрошення | 05 Пристрої | persona-recovery |

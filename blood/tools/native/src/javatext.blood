@@ -2,15 +2,15 @@ namespace vida.tools.native
 
 // Java screens read texts and colors from Blood tables generated out of spec/l10n and palettes.json.
 fn quoted(value: str) -> str {
-    std.text.replace(std.json.encode(value),"$","\\$")
+    std.text.replace(std.json.encode(value),"$","$$$$")
 }
 
 // A key missing from the catalog stops the build.
-fn known_keys(src: str, texts: std.json.DocNode) -> bool needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+fn known_keys(src: str, texts: std.json.DocNode) -> bool needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, regex.Refused } {
     let .Some(english) = texts.get("en") else { return false }
     for entry in std.sys.Fs.list(src)? {
         if !entry.name.ends_with(".java") { continue }
-        for key in java_keys(std.sys.Fs.read_text("$src/${entry.name}")?) {
+        for key in java_keys(std.sys.Fs.read_text("$src/${entry.name}")?)? {
             if english.get(key).is_some() { continue }
             std.sys.Stdio.write_err_bytes(std.bytes.of_str("${entry.name}: немає тексту $key у spec/l10n\n"))?
             return false
@@ -89,7 +89,7 @@ fn color_table(palette: std.json.DocNode) -> str {
     "const COLOR_KEYS: [str;$count] = [${std.text.join(names,",")}]\nconst LIGHT: [u32;$count] = [${std.text.join(light,",")}]\nconst DARK: [u32;$count] = [${std.text.join(dim,",")}]\n\npub fn java_color(dark: bool, token: str) -> u32 {\n    for i in 0..${count}u64 {\n        if COLOR_KEYS[i] == token { return if dark { DARK[i] } else { LIGHT[i] } }\n    }\n    0u32\n}\n"
 }
 
-fn java_tables(dir: str, src: str) -> bool needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error } {
+fn java_tables(dir: str, src: str) -> bool needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
     let texts = vida.tools.exporter.translations()?
     if texts.is_empty() { return false }
     let doc = std.json.Doc.parse(texts)?
@@ -107,21 +107,23 @@ fn java_tables(dir: str, src: str) -> bool needs { std.sys.Fs, std.sys.Stdio } f
     true
 }
 
-// Catalog keys are the only quoted literals shaped like `prefix.name` passed to t() or text().
-fn java_keys(source: str) -> Vec<str> {
+// Keys of t("a.b") and text(lang,"a.b") calls, however the call is spaced or wrapped.
+fn java_keys(source: str) -> Vec<str> fails { regex.Refused } {
+    let call = regex.Matcher.compile("(\\bt\\(|\\b(lang|language)\\s*,)\\s*\"[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)+\"",regex.CompileOptions {})?
+    let spans = regex.find_all(call,source)
     let keys = Vec.new<str>()
-    for line in std.text.split(source,"\n") {
-        for marker in ["t(\"","lang,\"","language,\""] {
-            let parts = std.text.split(line,marker)
-            for i in 1..parts.len() {
-                let key = std.text.split(parts[i],"\"")[0]
-                if key.contains(".") && !key.contains(" ") { keys.push(key.clone()) }
-            }
-        }
+    for i in 0..spans.len() {
+        let span = spans.get(i)
+        let found = source[span.lo..span.hi].clone()
+        keys.push(std.text.split(found,"\"")[1].clone())
     }
     move keys
 }
 
 test "Java catalog keys are found in every call shape" {
-    assert java_keys("x(t(\"a.b\"),VidaActivity.text(o.lang,\"c.d\"),text(language,\"e.f\"))") == ["a.b","c.d","e.f"]
+    assert java_keys("x(t(\"a.b\"),VidaActivity.text(o.lang, \"c.d\"),text(language,\n    \"e.f\"))")? == ["a.b","c.d","e.f"]
+}
+
+test "a dollar in a catalog text stays a dollar in generated Blood" {
+    assert quoted("{$$x}") == "\"{$$$$x}\""
 }

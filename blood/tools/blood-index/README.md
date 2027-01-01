@@ -1,6 +1,6 @@
 # blood-index
 
-CLI на Blood 0.0.26 для локального пошуку в розділі `packages` [awesome-blood](https://github.com/monikalnbo/awesome-blood/blob/main/index.yaml).
+CLI на Blood із `.toolchain` для локального пошуку в розділі `packages` [awesome-blood](https://github.com/monikalnbo/awesome-blood/blob/main/index.yaml).
 
 ## Запуск
 

@@ -5,6 +5,8 @@ rules:
   - {path: "docs/03-architecture/decisions/**", fate: norm}
   - {path: "docs/04-specifications/**", fate: norm}
   - {path: "docs/06-engineering/**", fate: norm}
+  - {path: "docs/00-governance/refactoring-pwa-plan.md", fate: archive, note: "замінений"}
+  - {path: "docs/00-governance/spec-consolidation-plan.md", fate: archive, note: "чернетка зі скасованою частиною"}
   - {path: "docs/00-governance/**", fate: norm}
   - {path: "docs/01-product/feature-candidates.md", fate: archive, note: "невибрані можливості"}
   - {path: "docs/01-product/**", fate: norm}
@@ -26,7 +28,6 @@ rules:
   - {path: "spec/features/**", fate: norm, note: "Статус кожного правила визначає файл функції"}
   - {path: "spec/**", fate: keep}
   - {path: "blood/**", fate: keep}
-  - {path: "app/**", fate: keep, note: "Android Studio module"}
   - {path: "test-app/**", fate: keep}
   - {path: ".github/**", fate: keep}
   - {path: ".githooks/**", fate: keep}

@@ -22,6 +22,11 @@ fn stage_dep(dir: str, repo: str, rev: str, paths: [str]) -> bool needs { std.sy
     if (std.sys.Fs.read_text(marker) ?? "") == rev { return true }
     if !exec_at(dir,"git",["init","-q","--bare","upstream.git"])? { return false }
     if !exec_at(dir,"git",["--git-dir=upstream.git","fetch","-q","--depth=1","https://github.com/$repo.git",rev.clone()])? { return false }
+    // Files an older revision had and this one lacks must not stay in the build.
+    for path in paths {
+        let old = "$dir/$path"
+        if std.sys.Fs.exists(old)? { std.sys.Fs.remove_tree(old)? }
+    }
     let args: Vec<str> = ["--git-dir=upstream.git","archive","--output=source.tar",rev.clone()]
     for path in paths { args.push(path.clone()) }
     if !exec_at(dir,"git",args)? || !exec_at(dir,"tar",["-xf","source.tar"])? { return false }
@@ -81,7 +86,7 @@ pub fn export_ready() -> bool needs { std.sys.Fs, std.sys.Stdio } fails { std.sy
     false
 }
 
-pub fn build_ir(data: str, target: str, backend: bool, sources: str) -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error } {
+pub fn build_ir(data: str, target: str, backend: bool, sources: str) -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
     if !export_ready()? || !vida.design.check_icons()? { return 1 }
     if !valid_target(target) { return 2 }
     if !exec_at("..","git",["-c","alias.vida-review=!bash .githooks/ui-review","vida-review","check"])? { return 1 }

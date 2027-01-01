@@ -82,8 +82,8 @@ fn cleanup_failed(root: Tree, tree: Tree, tmp: str, kept: bool, linking: bool) n
 }
 
 fn snapshot(root: Tree, oid: str, base: str) needs { std.sys.Process, std.sys.Clock, std.sys.Fs, std.sys.Env, std.sys.Stdio } fails { std.sys.IoError, Rejected, regex.Refused, std.Malformed, std.json.Bad } {
-    let slug = std.text.replace(std.text.replace(std.text.replace(root.root,"\\","-"),"/","-"),":","")
-    let home = join(std.sys.temp_dir(),"vida-gate$slug")
+    let digest = std.crypto.sha256(std.bytes.of_str(root.root))
+    let home = join(std.sys.temp_dir(),"vida-gate-${std.enc.hex_str(digest[0..8])}")
     let kept = claim(home)?
     let tmp = if kept { move home } else { join(std.sys.temp_dir(),"vida-gate-${std.sys.Process.pid()}-${std.sys.Clock.now()}") }
     let dir = join(tmp,"tree")

@@ -10,7 +10,7 @@
 
 | Специфікація | Тека `materials/specs/` | Екрани |
 |---|---|---|
-| Перший запуск | [spec-vida-first-run](../../materials/specs/spec-vida-first-run/SPEC.md) | CON-17, CON-16, CON-23, NAV-02, NOTE-26, NOTE-22, NOTE-30, ONB-01, ONB-02, ONB-04, RCV-01, ONB-06, ONB-07, RCV-11, RCV-09, RCV-10, ONB-03, RCV-08, SET-01, SPC-01, APP-01, APP-11, APP-16 |
+| Перший запуск | [spec-vida-first-run](../../materials/specs/spec-vida-first-run/SPEC.md) | CON-17, CON-16, CON-23, NAV-02, NOTE-26, NOTE-22, NOTE-30, ONB-01, ONB-04, RCV-01, ONB-06, ONB-07, RCV-11, RCV-09, RCV-10, ONB-03, RCV-08, SET-01, SPC-01, APP-01, APP-11, APP-16 |
 | Відновлення Persona | [spec-vida-persona-recovery](../../materials/specs/spec-vida-persona-recovery/SPEC.md) | RCV-01, RCV-11, RCV-09, RCV-10, ONB-11, RCV-12, RCV-13, RCV-14, RCV-08, DEV-13, BKP-01, BKP-02, BKP-07, BKP-10, BKP-11, BKP-06, BKP-12, BKP-13, BKP-05, BKP-03, BKP-04 |
 | Підключення пристрою | [spec-vida-persona-recovery](../../materials/specs/spec-vida-persona-recovery/SPEC.md) | PRF-01, DEV-06, DEV-01, DEV-02, DEV-05, DEV-09, DEV-11, DEV-03, DEV-04, DEV-08, DEV-10, DEV-12, DEV-07, WEB-01, WEB-02, WEB-03, WEB-04 |
 | Доступність | [spec-vida-accessibility](../../materials/specs/spec-vida-accessibility/SPEC.md) | SET-03, WIN-01, WIN-02, WIN-03 |
@@ -48,7 +48,7 @@
 
 | Вимога | Сценарій | Екран / стан |
 |---|---|---|
-| ONB-F01 | Нова автономна Persona без акаунта | ONB-01, ONB-02 |
+| ONB-F01 | Нова автономна Persona без акаунта | ONB-01 |
 | ONB-F02 | Друга Persona, перемикання | NAV-02, ONB-01 |
 | ONB-F03 | Збереження секрету й пакета до активації | RCV-01, RCV-09, RCV-08 (лише експорт) |
 | ONB-F14 | Кроки позначаються самі, пакет зберігається з дотику | RCV-01, RCV-05, RCV-06, RCV-03, RCV-04 |
@@ -393,7 +393,7 @@
 
 | Вимога | Екран / стан |
 |---|---|
-| REQ-ID-019: профіль Persona, видимість, статус | PRF-02, PRF-04, PRF-05, PRF-06, PRF-03, ONB-02 |
+| REQ-ID-019: профіль Persona, видимість, статус | PRF-02, PRF-04, PRF-05, PRF-06, PRF-03 |
 | REQ-ID-020: профіль у Space | PRF-07 (із меню простору SPC-04) |
 | REQ-ID-021: робочі поля | PRF-07, PRF-08, PRF-09, PRF-10 |
 

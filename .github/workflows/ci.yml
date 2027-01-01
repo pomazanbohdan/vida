@@ -25,18 +25,20 @@ jobs:
           PIN: ${{ vars.VIDA_UI_GATE_SHA256 }}
         run: |
           set -euo pipefail
-          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then
-            if [[ "$GITHUB_REF" == refs/heads/main ]]; then
-              BASE=$(git rev-parse HEAD^)
-            else
-              BASE=$(git merge-base origin/main HEAD)
-            fi
+          # The trusted base comes from main only: an earlier commit of the same branch is not trusted.
+          if [[ "$GITHUB_EVENT_NAME" != pull_request && "$GITHUB_REF" != refs/heads/main ]]; then
+            BASE=$(git merge-base origin/main HEAD)
+          elif [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then
+            BASE=$(git rev-parse HEAD^)
           fi
           [[ "$BASE" =~ ^[0-9a-f]{40}$ ]] && git cat-file -e "$BASE^{commit}" || exit 1
           echo "base=$BASE" >> "$GITHUB_OUTPUT"
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg
-          npm install -g "@open-pencil/cli@$(cat blood/packages/design/openpencil.version)"
+          # The tool version comes from the trusted base, and npm runs outside the checkout (.npmrc).
+          version=$(git show "$BASE:blood/packages/design/openpencil.version" 2>/dev/null || cat blood/packages/design/openpencil.version)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          (cd "$RUNNER_TEMP" && npm install -g "@open-pencil/cli@$version")
           sudo install -d -m 755 /etc/vida
           printf '%s\n' "$SIGNERS" | sudo tee /etc/vida/allowed_signers >/dev/null
           if ! git show "$BASE:.githooks/ui-review" > "$RUNNER_TEMP/ui-review"; then
@@ -113,6 +115,6 @@ jobs:
     with:
       paths: ${{ needs.approval.outputs.paths }}
   native:
-    needs: approval
+    needs: [approval, gate]
     if: needs.approval.outputs.native == 'true'
     uses: ./.github/workflows/native.yml

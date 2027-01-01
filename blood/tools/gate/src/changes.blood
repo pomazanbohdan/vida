@@ -1,0 +1,11 @@
+namespace vida.tools.gate
+
+// Rules about what a change does, from a base commit to the checked out index.
+// pre-commit, pre-push and CI all reach them through checks(), so none of them can skip one.
+fn change_rules(tree: Tree, base: str) needs { std.sys.Process } fails { std.sys.IoError, Rejected, regex.Refused, std.Malformed, std.json.Bad } {
+    test_rules(tree,base)?
+    if base.is_empty() { return }
+    let _ = git(tree,["diff","--cached","--check",base.clone()])?
+    library_review(tree,base)?
+    removed(tree,base)?
+}

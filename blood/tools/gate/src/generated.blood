@@ -24,17 +24,12 @@ fn edges(source: str) -> Map<str,u64> fails { std.json.Bad, Rejected } {
     move totals
 }
 
-fn removed(tree: Tree) needs { std.sys.Fs, std.sys.Env, std.sys.Process } fails { std.sys.IoError, std.Malformed, Rejected, std.json.Bad } {
+fn removed(tree: Tree, base: str) needs { std.sys.Process } fails { std.sys.IoError, std.Malformed, Rejected, std.json.Bad } {
     let path = "design/prototypes/screens.json"
-    let source = if at(tree,"HEAD",path)? is .Some(s) { s.clone() } else {
-        let legacy = at(tree,"HEAD","design/prototypes/index.html")? ?? return
-        let start = std.text.split_once(legacy,"const SCREENS=") catch { std.NotFound { .. } => fail Rejected { message: "C5 немає SCREENS" }, }
-        let end = std.text.split_once(start.after,"};\n") catch { std.NotFound { .. } => fail Rejected { message: "C5 неповний SCREENS" }, }
-        "${end.before}}"
-    }
+    let source = at(tree,base,path)? ?? return
     let old = edges(source)?
-    let current = edges(std.sys.Fs.read_text(join(tree.root,path))?)?
-    let log = git(tree,["diff","--cached","--no-color","--no-renames","-U0","HEAD","--","spec/verify/test-changes.md"])?
+    let current = edges(git(tree,["show",":$path"])?)?
+    let log = git(tree,["diff","--cached","--no-color","--no-renames","-U0",base.clone(),"--","spec/verify/test-changes.md"])?
     gone_transitions(path,old,current,reasons(log))?
 }
 
@@ -74,7 +69,6 @@ fn generated(tree: Tree) needs { std.sys.Fs, std.sys.Process, std.sys.Env, std.s
     for line in std.text.split(drift,"\n") {
         if line.len() >= 2 && line.byte(1) != 32 { fail Rejected { message: "C5 застаріле згенероване: $line" } }
     }
-    removed(tree)?
 }
 
 test "C5 repeated destinations retain multiplicity" {

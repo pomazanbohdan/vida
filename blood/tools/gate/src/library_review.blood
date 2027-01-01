@@ -20,10 +20,11 @@ fn library_record(line: str) -> bool {
     choice.starts_with("use ") && choice.len() > 4 && fields[2] != "none"
 }
 
-fn library_review(tree: Tree, paths: str) needs { std.sys.Process } fails { std.sys.IoError, Rejected } {
+fn library_review(tree: Tree, base: str) needs { std.sys.Process } fails { std.sys.IoError, Rejected } {
+    let paths = git(tree,["diff","--cached","--name-only","--diff-filter=ACMR","-z",base.clone()])?
     if !needs_library_review(paths) { return }
     let log = "spec/verify/library-decisions.md"
-    let diff = git(tree,["diff","--cached","--no-ext-diff","--no-textconv","-U0","--",log.clone()])?
+    let diff = git(tree,["diff","--cached","--no-ext-diff","--no-textconv","-U0",base.clone(),"--",log.clone()])?
     for line in std.text.split(diff,"\n") {
         if library_record(line) { return }
     }

@@ -80,13 +80,14 @@ pub fn deliver(target: str, mode: Delivery) -> u8 needs { std.sys.Fs, std.sys.En
     }
     let receipt = "$dir/taildrop.sent"
     let stamp = "$address $id"
+    if !exec_at("..","git",["-c","alias.vida-review=!bash .githooks/ui-review","vida-review","deliver",address.clone(),id.clone()])? { return 1 }
+    // Delivery needs the same complexity gate as vd ship.
+    if !exec_at(".","blood",["run","--slot","git-gate","--frozen","vida.gate.main","--","quality"])? { return 1 }
+    // Only after the checks: a marker file never stands in for them.
     if (std.sys.Fs.read_text(receipt) ?? "") == stamp {
         std.sys.Stdio.write_out("Taildrop · APK уже доставлено\n")?
         return 0
     }
-    if !exec_at("..","git",["-c","alias.vida-review=!bash .githooks/ui-review","vida-review","deliver",address.clone(),id.clone()])? { return 1 }
-    // Delivery needs the same complexity gate as vd ship.
-    if !exec_at(".","blood",["run","--slot","git-gate","--frozen","vida.gate.main","--","quality"])? { return 1 }
     let name = "VIDA-${std.text.upper(std.enc.hex_str(hash[0..5]))}.apk"
     if !send(dir,address,name.clone())? { return 1 }
     std.sys.Fs.write_atomic(receipt,std.bytes.of_str(stamp))?

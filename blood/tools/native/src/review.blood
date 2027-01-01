@@ -133,7 +133,7 @@ fn load_graph(name: str, cache: str, design: std.json.DocNode, mut graph: Vec<Ro
 
 pub fn review(name: str, args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error } {
     if args.contains("--help") || args.contains("-h") {
-        std.sys.Stdio.write_out("vd $name [feature|ID] · ${registry_help(name)}\nonboarding profile recovery devices formats home\n")?
+        std.sys.Stdio.write_out("vd $name [feature|ID] · ${registry_help(name)}\nonboarding recovery devices formats home\n")?
         return 0
     }
     if args.len() > 1 { return 2 }

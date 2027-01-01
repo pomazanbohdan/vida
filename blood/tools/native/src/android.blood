@@ -64,7 +64,7 @@ fn sdk_paths() -> Vec<str> needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fail
     move paths
 }
 
-fn android(code: str, sources: str) -> bool needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error } {
+fn android(code: str, sources: str) -> bool needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad, yaml.Error, regex.Refused } {
     let dir = "../build/native/android"
     let src = "apps/mobile/android"
     if !window_tree(src)? { return false }

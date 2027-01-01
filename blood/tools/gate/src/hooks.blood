@@ -2,9 +2,7 @@ namespace vida.tools.gate
 
 fn pre_commit(tree: Tree) needs { std.sys.Fs, std.sys.Stdio, std.sys.Process, std.sys.Clock, std.sys.Env } fails { std.sys.IoError, Rejected, regex.Refused, std.Malformed, std.json.Bad } {
     let paths = git(tree,["diff","--cached","--name-only","--diff-filter=ACMR","-z"])?
-    library_review(tree,paths)?
     forbid(paths,git(tree,["diff","--cached","-U0","--no-color"])?)?
-    let _ = git(tree,["diff","--cached","--check"])?
     let _ = git(tree,["-c","alias.vida-review=!bash .githooks/ui-review","vida-review","index"])?
     snapshot(tree,"",if known(tree,"HEAD")? { "HEAD" } else { "" })?
 }

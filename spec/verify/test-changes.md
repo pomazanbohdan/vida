@@ -47,3 +47,10 @@
 - design/prototypes/screens.json | SET-01>SET-40 | екран налаштувань за порівнянням v4-SET-01 містить лише вибрані налаштування профілю
 - design/prototypes/screens.json | SET-01>SET-36 | екран налаштувань за порівнянням v4-SET-01 містить лише вибрані налаштування профілю
 - design/prototypes/screens.json | SET-01>SET-41 | екран налаштувань за порівнянням v4-SET-01 містить лише вибрані налаштування профілю
+- blood/tools/gate/src/test_rules.blood | test "C3 unrelated replacement cannot mask deletion" | тести C3 переписано на порівняння структури: "C3 keeps tests, asserts and their nesting" і "C3 accepts only a reasoned removal of the named item"
+- blood/tools/gate/src/test_rules.blood | assert blocked | тести C3 переписано на порівняння структури: "C3 keeps tests, asserts and their nesting" і "C3 accepts only a reasoned removal of the named item"
+- blood/tools/gate/src/test_rules.blood | test "C3 accepts only a reasoned removal of the named test" | тести C3 переписано на порівняння структури: "C3 keeps tests, asserts and their nesting" і "C3 accepts only a reasoned removal of the named item"
+- blood/tools/gate/src/test_rules.blood | assert preserve_tests(diff,both)? == 1 | тести C3 переписано на порівняння структури: "C3 keeps tests, asserts and their nesting" і "C3 accepts only a reasoned removal of the named item"
+- blood/tools/gate/src/test_rules.blood | assert blocked | тести C3 переписано на порівняння структури: "C3 keeps tests, asserts and their nesting" і "C3 accepts only a reasoned removal of the named item"
+- blood/tools/gate/src/test_rules.blood | test "C3 rejects assertion loss and cross-file substitutions" | тести C3 переписано на порівняння структури: "C3 keeps tests, asserts and their nesting" і "C3 accepts only a reasoned removal of the named item"
+- blood/tools/native/src/javatext.blood | assert java_keys("x(t(\"a.b\"),VidaActivity.text(o.lang,\"c.d\"),text(language,\"e.f\"))") == ["a.b","c.d","e.f"] | замінено тим самим тестом із пробілом і перенесенням рядка у виклику

@@ -548,7 +548,7 @@ NOTE-69	group	—	notes/project_access	—	—	crdt-editor-conformance
 NOTE-70	group	—	notes/project_access	—	—	crdt-editor-conformance
 NOTE-71	group	—	notes/project_access	—	—	crdt-editor-conformance
 ONB-01	direct	identity/REQ-ID-001@approved,identity/REQ-ID-028@approved,localization/REQ-L10N-013@approved	identity/onboarding,localization/welcome	—	first-run, § Доповнення 2026-12-26	identity-domain-contract,localization-system,persona-controller-recovery-wire-v1
-ONB-02	variant	—	—	PRF-11	first-run, § Профіль — `identity-requirements`	—
+ONB-02	variant	—	—	PRF-11	—	—
 ONB-03	variant	—	—	RCV-01	first-run	—
 ONB-04	layout	—	—	—	first-run, app-packages	—
 ONB-05	layout	—	—	—	first-run	—
