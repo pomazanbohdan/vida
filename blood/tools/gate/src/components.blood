@@ -14,12 +14,12 @@ fn native_proof(tree: Tree) needs { std.sys.Process } fails { std.sys.IoError, R
     for path in native_sources() { args.push(path.clone()) }
     let actual = std.text.split(std.text.trim(git(tree,args)?),"\n")
     let expected: Vec<str> = [
-        "9bb9905b0ea02cf696453c816f72ffe2cce28158",
+        "6169c77c90824a4641b8a7c18f268fbbc895ccb7",
         "2676bd889dc9e3e6375caa2e9ad75f74f7f371b3",
         "45c3e42ba91fffaf39e1ea0aff26e8d277608640",
         "567d409dbb3304a5766233e584b976e1866974cb",
         "bd38115df9d7091be59603e978e935b3346b9f50",
-        "71edafa9dc1796f37a23d8cfcb34ef3ffef73b43"
+        "7d524539fc68f844fafacc8456300763669e665a"
     ]
     if actual != expected { fail Rejected { message: "C8 native sources changed. Verify Android and Windows app/kit maps before renewing native_proof." } }
 }

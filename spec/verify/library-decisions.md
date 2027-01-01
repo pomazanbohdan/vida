@@ -29,3 +29,9 @@
 - UI gate без підписів | blood-index search git approval gate ssh signature | none | refactor | власник скасував підписи погоджень, з гейта прибрано ssh-перевірку й режим candidate
 - pages лише для релізу | blood-index search git range page gate | none | refactor | власник вимагає сторінки для релізу, з режиму range прибрано перевірку кожного коміту
 - погодження сторінки ONB-01 | blood-index search page approval receipt | none | own | докази погодження власника записано за форматом гейта сторінок
+- RCV-01 за шаблоном | blood-index search android password form | none | own | платформна форма Android: підказка, кнопка показу, попередження і кнопки внизу
+- RCV-15 один екран | blood-index search restore profile screen | none | refactor | Java-дубль екрана прибрано, лишився Blood-екран зі спільним пунктом списку
+- відбиток нативних файлів після RCV-15 | blood-index search native proof hash | none | refactor | оновлено після перевірки збірок Android і Windows
+- RCV-16 за шаблоном | blood-index search android password form | none | own | платформна форма Android: обраний файл, пароль, дії внизу
+- DEV-02 за шаблоном | blood-index search qr scanner link device screen | none | refactor | прибрано невживаний Blood-дубль, камера і дії лишаються платформною формою Android
+- DEV-04 за шаблоном | blood-index search text invitation form | none | own | повноекранна платформна форма замість аркуша, рішення власника

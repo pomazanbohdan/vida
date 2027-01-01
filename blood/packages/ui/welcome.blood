@@ -135,6 +135,13 @@ pub fn rows(s: State, dict: std.json.DocNode) -> Vec<Entry> {
     move items
 }
 
+test "restoring opens its own screen before any file picker" {
+    let s = State {}
+    assert profile_action(mut s,.Restore) == 0
+    update(mut s,.Restore)
+    assert s.slot == RCV_15
+}
+
 test "welcome navigation and back" {
     let s = State {}
     for action in [Msg.Create, Msg.Restore, Msg.Link, Msg.Language] {
@@ -268,7 +275,7 @@ test "switch cancel and current profile do not write" {
 }
 
 pub fn profile_action(mut s: State, msg: Msg) -> u32 {
-    let op = match msg { .Create => 8u32, .Restore => 3u32, .Link => 4u32, _ => 0u32 }
+    let op = match msg { .Create => 8u32, .Link => 4u32, _ => 0u32 }
     if op != 0 && s.slot == PRF_11 { navigate(mut s,0) }
     op
 }
@@ -280,7 +287,7 @@ test "switch cancellation returns to caller and storage failure stays closed" {
     s.slot = NAV_01
     update(mut s,.Go(NAV_03))
     update(mut s,.Go(PRF_11))
-    assert profile_action(mut s,.Restore) == 3 && s.slot == NAV_03
+    assert profile_action(mut s,.Link) == 4 && s.slot == NAV_03
     update(mut s,.Back)
     assert s.slot == NAV_01
 }

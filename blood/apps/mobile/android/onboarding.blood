@@ -119,24 +119,8 @@ fn locales(p: vida.ui.Palette, s: vida.ui.State, rows: [vida.ui.Entry], dict: st
     if rows.len() == 8 && query.is_empty() { item(p, mut v,"globe",rows[7],"") }
 }
 
-fn device(p: vida.ui.Palette, rows: [vida.ui.Entry], dict: std.json.DocNode, mut v: ui.View<vida.ui.Msg>) {
-    v.row("header",ui.Box { align: .Center, gap: 8.0 }) { mut v =>
-        header_action(p, mut v,"back",vida.ui.tr(dict,"button.back",vida.ui.BACK),.Back)
-        caption(p, mut v,"title",rows[3].label,26.0)
-    }
-    caption(p, mut v,"hint",vida.ui.tr(dict,"prf.app_link_hint","On your trusted device, open Profile → Link device. Trust verification is currently unavailable."),HINT)
-    item(p, mut v,"image",rows[6],"")
-    item(p, mut v,"copy",rows[7],"")
-    let warn = v.style(ui.Style { bg: .Some(color(p.warning_soft)), radius: 14.0 })
-    v.row("alert",ui.Box { pad: ui.Insets.all(9.0), gap: 8.0, align: .Center, style: warn }) { mut v =>
-        mark(p, mut v,"warning","alert")
-        caption(p, mut v,"body",rows[8].label,HINT)
-    }
-}
-
 fn onboarding(p: vida.ui.Palette, s: vida.ui.State, rows: [vida.ui.Entry], dict: std.json.DocNode, mut v: ui.View<vida.ui.Msg>) -> bool {
     let restore = s.slot == vida.ui.RCV_15
-    let link = s.slot == vida.ui.DEV_02
     if s.slot == vida.ui.SET_21 && rows.len() == 5 {
         let screen = v.style(ui.Style { bg: .Some(color(p.bg)) })
         v.scroll("formats",ui.Box { h: .Fill, style: screen, gap: 8.0, pad: ui.Insets { top: 48.0, left: EDGE, right: EDGE, bottom: 32.0 } }) { mut v =>
@@ -154,20 +138,17 @@ fn onboarding(p: vida.ui.Palette, s: vida.ui.State, rows: [vida.ui.Entry], dict:
     v.col("onboarding${s.slot}",ui.Box { h: .Fill, style: screen, pad: ui.Insets { top: 42.0, bottom: 32.0 } }) { mut v =>
         v.scroll("body",ui.Box { h: .Fill, pad, gap: 10.0 }) { mut v =>
             if restore {
-                v.row("header",ui.Box { align: .Center, gap: 8.0 }) { mut v =>
-                    header_action(p, mut v,"back",vida.ui.tr(dict,"button.back",vida.ui.BACK),.Back)
-                    caption(p, mut v,"title",rows[0].label,26.0)
-                }
-                item(p, mut v,"package",rows[1],vida.ui.tr(dict,"prf.app_backup_name_photo_file","Name and photo backup · .vida"))
-            } else if link { device(p, rows,dict,mut v) }
-            else { locales(p, s,rows,dict,mut v) }
+                caption(p, mut v,"heading",rows[0].label,26.0)
+                item(p, mut v,"package",rows[1],vida.ui.tr(dict,"rcv.vida_file_you_saved","The .vida file you saved"))
+            } else { locales(p, s,rows,dict,mut v) }
         }
+        // At startup after a lost profile there is nowhere to go back to.
+        if restore && s.depth > 0 { button(p, mut v,"back",vida.ui.tr(dict,"button.back",vida.ui.BACK),.Back) }
     }
     true
 }
 
 fn onboarding_shape(slot: u64, count: u64) -> bool {
     if slot == vida.ui.RCV_15 { return count == 3 }
-    if slot == vida.ui.DEV_02 { return count == 9 }
     slot == vida.ui.SET_03 && (count == 7 || count == 8)
 }

@@ -1,5 +1,6 @@
 package dev.vida.preview;
 
+import android.graphics.drawable.GradientDrawable;
 import android.app.*;
 import android.content.*;
 import android.content.ClipboardManager;
@@ -86,14 +87,12 @@ final class IdentityForms {
             && scanner!=null && scanner==a.scanner && !a.isDestroyed();
     }
     private void link() {
-        IdentityActivity.Page screen=page(t("prf.app_link_device"));
-        TextView hint=new TextView(a);
-        hint.setGravity(Gravity.CENTER);
-        hint.setTextColor(a.ink);
-        hint.setTextSize(16); hint.setPadding(dp(4),dp(12),dp(4),dp(12));
-        hint.setText(t("prf.app_open_devices_hint"));
+        IdentityActivity.Page screen=page(t("dev.link_device"));
+        TextView hint=small(t("dev.qr_profile_link_path"));
+        TextView status=small("");
+        status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         linkPage=screen;
-        InlineQr scanner=new InlineQr(a,hint,text->{
+        InlineQr scanner=new InlineQr(a,status,text->{
             if (screen.active() && screen==linkPage) invitation(text);
         });
         a.scanner=scanner;
@@ -102,18 +101,28 @@ final class IdentityForms {
             if (linkPage==screen) { readGeneration++; linkPage=null; }
             if (a.scanner==scanner) a.scanner=null;
         };
-        screen.body(hint).body(scanner.frame)
-            .choices(new String[]{t("dev.open_invite_file"),t("dev.paste_invite_text")},(v,i)->{
-                  readGeneration++;
-                scanner.reading(true);
-                if (i==0) { pick(5); return; }
-                ClipboardManager clipboard=a.getSystemService(ClipboardManager.class);
-                ClipData clip=null;
-                try { if (clipboard!=null) clip=clipboard.getPrimaryClip(); }
-                catch (SecurityException ignored) { /* Manual input remains available. */ }
-                CharSequence raw=clip==null || clip.getItemCount()==0?null:clip.getItemAt(0).getText();
-                invitation(raw==null || raw.length()>65536?"":raw.toString());
-            }).note(t("prf.app_own_invites_only")).navigate();
+        screen.context(t("onb.onb11.header")).body(hint).body(scanner.frame).body(status)
+            .submit(t("chat.chl09.scan_qr"),(d,i)->{ readGeneration++; scanner.scan(); })
+            .entry(t("dev.open_invite_file"),(d,i)->{ readGeneration++; scanner.reading(true); pick(5); })
+            .entry(t("dev.paste_invite_text"),(d,i)->{ readGeneration++; scanner.reading(true); paste(); })
+            .caution(t("dev.only_own_invite"));
+        // With the permission already given the camera scans at once; otherwise the button asks for it.
+        scanner.onScanning(()->screen.primary.setVisibility(View.GONE));
+        screen.navigate();
+    }
+    private TextView small(String text) {
+        TextView label=new TextView(a);
+        label.setText(text); label.setTextSize(14); label.setTextColor(a.muted);
+        label.setPadding(0,dp(4),0,dp(8));
+        return label;
+    }
+    private void paste() {
+        ClipboardManager clipboard=a.getSystemService(ClipboardManager.class);
+        ClipData clip=null;
+        try { if (clipboard!=null) clip=clipboard.getPrimaryClip(); }
+        catch (SecurityException ignored) { /* Manual input remains available. */ }
+        CharSequence raw=clip==null || clip.getItemCount()==0?null:clip.getItemAt(0).getText();
+        invitation(raw==null || raw.length()>65536?"":raw.toString());
     }
     boolean picking;
     static final class Export {
@@ -171,13 +180,6 @@ final class IdentityForms {
         if (op == 2) { protect(name); return; }
         if (op == 6) { invitation(""); return; }
 
-        if (op == 3) {
-            IdentityActivity.Page restore=page(t("web.restore_from_file")).emblem(false)
-                .note(t("prf.app_select_recovery_file"))
-                .submit(t("rcv.choose_recovery_file"),(d,i)->pick(3));
-            restore.navigate();
-            return;
-        }
         pick(op);
     }
     private void pick(int op) {
@@ -294,15 +296,13 @@ final class IdentityForms {
         count.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE); count.setTextSize(14); count.setTextColor(a.ink);
         count.setPadding(0,dp(6),0,0); box.addView(count);
         box.addView(confirmation,-1,-2);
-        CheckBox show=new CheckBox(a);
-        show.setText(t("bkp.show_password")); show.setTextColor(a.ink);
-        show.setMinHeight(dp(48)); show.setTextSize(16);
-        secret.bind(show); confirmation.bind(show);
-        show.setOnCheckedChangeListener((v,shown)->{secret.visible(shown);confirmation.visible(shown);});
-        box.addView(show);
-        IdentityActivity.Page d=page(t("rcv.save_profile")).emblem(true).body(box)
+        secret.hint(t("rcv.min_15_characters"));
+        IdentityActivity.Page d=page(t("rcv.save_profile")).body(box);
+        showBoth(d,box,secret,confirmation);
+        d.warning(t("rcv.forgotten_password_cannot_be_recovered"))
             .submit(t("rcv.save_profile"),null);
-        if (a.empty() && draft!=null && a.getIntent().getIntExtra("op",0)==8) d.secondary(t("button.not_now"),(p,i)->{
+        boolean firstRun = a.empty() && draft!=null && a.getIntent().getIntExtra("op",0)==8;
+        if (firstRun) d.secondary(t("button.not_now"),(p,i)->{
             if (!first.isEnabled() || a.isFinishing() || !d.active()) return;
             try { LocalAccount.create(a,draft); enterHome(); }
             catch(Exception ex) { error(t("prf.app_save_failed")); }
@@ -310,7 +310,7 @@ final class IdentityForms {
         repeat.setOnEditorActionListener((v,action,event)->{
             return confirmPassword(action,d,first,repeat,confirmation);
         });
-        d.navigate();
+        d.bottomActions(!firstRun).navigate();
         TextWatcher watch = new TextWatcher() {
             public void beforeTextChanged(CharSequence x,int i,int n,int b) {}
             public void onTextChanged(CharSequence x,int i,int n,int b) {}
@@ -321,6 +321,17 @@ final class IdentityForms {
         first.addTextChangedListener(watch); repeat.addTextChangedListener(watch); watch.afterTextChanged(null);
         d.primary.setOnClickListener(v -> sealProfile(name,d,secret,confirmation));
         d.cleanup = () -> { first.getText().clear(); repeat.getText().clear(); };
+    }
+    private void showBoth(IdentityActivity.Page d,LinearLayout box,PasswordField secret,PasswordField confirmation) {
+        Button show=d.button(t("bkp.show_password"),false);
+        show.setOnClickListener(v->{
+            boolean shown=!show.isSelected();
+            show.setSelected(shown);
+            show.setText(t(shown?"prf.app_hide_password":"bkp.show_password"));
+            secret.visible(shown); confirmation.visible(shown);
+        });
+        secret.bind(show); confirmation.bind(show);
+        box.addView(show,-1,-2);
     }
     private void store(byte[] sealed) throws IOException {
         synchronized (LocalAccount.class) {
@@ -350,14 +361,17 @@ final class IdentityForms {
                 catch(Exception ex) { error(t("prf.app_save_failed")); }
             }).navigate();
     }
-    private void unlock(byte[] sealed) {
+    private void unlock(byte[] sealed,String file) {
         if (a.isDestroyed() || a.isFinishing()) return;
         LinearLayout box = panel();
         PasswordField secret=new PasswordField(a,t("rcv.recovery_password"),false,false);
         box.addView(secret,-1,-2);
         EditText password=secret.input;
-        IdentityActivity.Page d = page(t("rcv.restore_profile")).body(box)
-            .submit(t("file.open"),null);
+        IdentityActivity.Page d = page(t("rcv.restore_profile"));
+        // Removing the chosen file goes back to choosing one.
+        d.chosen(file,t("rcv.file_selected"),t("button.cancel"),(p,i)->a.onBackPressed())
+            .body(box).submit(t("rcv.restore"),null)
+            .secondary(t("button.back"),(p,i)->a.onBackPressed()).topForm();
 
         d.cleanup=()->password.getText().clear();
         password.setOnEditorActionListener((field,action,key)->{
@@ -387,11 +401,11 @@ final class IdentityForms {
                         if (!d.active() || a.isDestroyed()) return;
                         d.clear();
                         secret.busy(false); v.setEnabled(true);
-                        d.primary.setText(t("file.open"));
+                        d.primary.setText(t("rcv.restore"));
                         confirmImport(sealed,importedId,name,avatar,duplicate);
                     });
                 } catch(Exception ex) {
-                    a.runOnUiThread(()->{ if (d.active()) { secret.busy(false); v.setEnabled(true); d.primary.setText(t("file.open")); secret.message(t("prf.app_wrong_password"),true); } });
+                    a.runOnUiThread(()->{ if (d.active()) { secret.busy(false); v.setEnabled(true); d.primary.setText(t("rcv.restore")); secret.message(t("prf.app_wrong_password"),true); } });
                 }
             }).start();
         });
@@ -509,13 +523,18 @@ final class IdentityForms {
         if (a.isDestroyed() || a.isFinishing()) return;
         if (a.scanner!=null) a.scanner.stop();
         LinearLayout box = panel();
-        EditText text = field(box,t("dev.invite_text"));
+        EditText text = field(box,t("dev.invitation"));
         text.setSingleLine(false);
         text.setMinLines(3); text.setMaxLines(6);
         text.setFilters(new InputFilter[]{new InputFilter.LengthFilter(65536)});
         text.setText(value);
-        IdentityActivity.Page d = page(t("dev.link_device")).body(box)
-            .submit(t("button.check"),null);
+        text.setHint("vida:enroll:\u2026"); text.setHintTextColor(a.muted); text.setTextColor(a.ink);
+        GradientDrawable frame=new GradientDrawable();
+        frame.setColor(a.card); frame.setCornerRadius(dp(14)); frame.setStroke(dp(1),a.muted);
+        text.setBackground(frame); text.setPadding(dp(12),dp(10),dp(12),dp(10));
+        IdentityActivity.Page d = page(t("dev.invite_text")).body(box)
+            .submit(t("dev.link"),null)
+            .secondary(t("button.back"),(p,i)->a.onBackPressed()).topForm();
         d.navigate();
         if (a.scanner!=null) a.scanner.reading(false);
         d.primary.setOnClickListener(v -> {
@@ -715,6 +734,14 @@ final class IdentityForms {
         });
     }
 
+    private String fileName(Uri uri) {
+        try (android.database.Cursor found = a.getContentResolver().query(uri,
+                new String[]{android.provider.OpenableColumns.DISPLAY_NAME},null,null,null)) {
+            if (found != null && found.moveToFirst() && found.getString(0) != null) return found.getString(0);
+        }
+        return "vida-recovery.vida";
+    }
+
     private void readDocument(Uri uri, int op, IdentityActivity.Page origin, InlineQr scanner, long generation) throws IOException {
         try (InputStream stream = a.getContentResolver().openInputStream(uri)) {
             if (stream == null) throw new IOException();
@@ -728,7 +755,8 @@ final class IdentityForms {
             byte[] data = out.toByteArray();
             int format = op == 3 ? VidaActivity.envelope(data) : 0;
             if (op == 3 && format == 1) {
-                a.runOnUiThread(()->unlock(data));
+                String file = fileName(uri);
+                a.runOnUiThread(()->unlock(data,file));
             } else if (op == 3) {
                 if (format != 2) throw new IOException();
                 a.runOnUiThread(()->error(t("prf.app_vdbn_unavailable")));

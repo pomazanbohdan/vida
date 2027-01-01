@@ -56,7 +56,7 @@ final class PasswordField extends LinearLayout {
         input.addTextChangedListener(new TextWatcher(){
             public void beforeTextChanged(CharSequence s,int i,int n,int b){}
             public void onTextChanged(CharSequence s,int i,int n,int b){}
-            public void afterTextChanged(Editable e){ if(eye.shown && e.length()==0) visible(false); if(invalid) message("",false); }
+            public void afterTextChanged(Editable e){ if(shared==null && eye.shown && e.length()==0) visible(false); if(invalid) message("",false); }
         });
         visible(false); frame();
     }
@@ -78,10 +78,12 @@ final class PasswordField extends LinearLayout {
         shape.setStroke(host.dp(invalid||input.hasFocus()?2:1),invalid?danger:input.hasFocus()?host.accent:muted);
         outline.setBackground(shape);
     }
-    private CheckBox shared;
-    void bind(CheckBox toggle) { shared=toggle; eye.setVisibility(GONE); }
+    private android.widget.Button shared;
+    // One text button shows both fields; its selected state says whether they are shown.
+    void bind(android.widget.Button toggle) { shared=toggle; eye.setVisibility(GONE); }
+    void hint(String text) { input.setHint(text); input.setHintTextColor(muted); }
     void visible(boolean show) {
-        if (!show && shared!=null && shared.isChecked()) shared.setChecked(false);
+        if (!show && shared!=null && shared.isSelected()) shared.performClick();
         removeCallbacks(conceal);
         eye.shown=show;
         int start=input.getSelectionStart(),end=input.getSelectionEnd();

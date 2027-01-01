@@ -17,7 +17,10 @@ final class InlineQr extends TextureView implements TextureView.SurfaceTextureLi
     private final Consumer<String> receive;
     private final ExecutorService worker=Executors.newSingleThreadExecutor();
     private Camera camera;
-    private boolean busy,asked,readingFile;
+    private boolean busy,asked,wanted,readingFile;
+    private Runnable scanning;
+    void onScanning(Runnable started) { scanning=started; }
+    void scan() { wanted=true; asked=false; readingFile=false; start(); }
     void reading(boolean value) {
         readingFile=value;
         if (value) stop(); else start();
@@ -29,6 +32,7 @@ final class InlineQr extends TextureView implements TextureView.SurfaceTextureLi
         setSurfaceTextureListener(this);
         frame=new android.widget.FrameLayout(a);
         frame.addView(this,-1,-2);
+        frame.setBackgroundColor(a.accent & 0x00ffffff | 0x0f000000);
         frame.setClipToOutline(true);
         frame.setOutlineProvider(new ViewOutlineProvider(){
             public void getOutline(View view,Outline outline) {
@@ -62,6 +66,7 @@ final class InlineQr extends TextureView implements TextureView.SurfaceTextureLi
             setVisibility(VISIBLE);
         if (readingFile || !isAvailable() || !isAttachedToWindow() || !owner.foreground || camera!=null || worker.isShutdown()) return;
         if (owner.checkSelfPermission(Manifest.permission.CAMERA)!=PackageManager.PERMISSION_GRANTED) {
+            if (!wanted) return;
             if (!asked) { asked=true; owner.requestPermissions(new String[]{Manifest.permission.CAMERA},91); }
             else unavailable();
             return;
@@ -73,6 +78,7 @@ final class InlineQr extends TextureView implements TextureView.SurfaceTextureLi
                 scanFrame(bytes,source,size);
             });
             camera.startPreview();
+            if (scanning!=null) scanning.run();
             status.setText(VidaActivity.text(owner.lang,"prf.app_scan_hint"));
         } catch (Exception e) { stop(); unavailable(); }
     }
