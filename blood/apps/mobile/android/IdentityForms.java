@@ -352,14 +352,17 @@ final class IdentityForms {
                 catch(Exception ex) { error(t("prf.app_save_failed")); }
             }).navigate();
     }
-    private void unlock(byte[] sealed) {
+    private void unlock(byte[] sealed,String file) {
         if (a.isDestroyed() || a.isFinishing()) return;
         LinearLayout box = panel();
         PasswordField secret=new PasswordField(a,t("rcv.recovery_password"),false,false);
         box.addView(secret,-1,-2);
         EditText password=secret.input;
-        IdentityActivity.Page d = page(t("rcv.restore_profile")).body(box)
-            .submit(t("file.open"),null);
+        IdentityActivity.Page d = page(t("rcv.restore_profile"));
+        // Removing the chosen file goes back to choosing one.
+        d.chosen(file,t("rcv.file_selected"),t("button.cancel"),(p,i)->a.onBackPressed())
+            .body(box).submit(t("rcv.restore"),null)
+            .secondary(t("button.back"),(p,i)->a.onBackPressed()).topForm();
 
         d.cleanup=()->password.getText().clear();
         password.setOnEditorActionListener((field,action,key)->{
@@ -389,11 +392,11 @@ final class IdentityForms {
                         if (!d.active() || a.isDestroyed()) return;
                         d.clear();
                         secret.busy(false); v.setEnabled(true);
-                        d.primary.setText(t("file.open"));
+                        d.primary.setText(t("rcv.restore"));
                         confirmImport(sealed,importedId,name,avatar,duplicate);
                     });
                 } catch(Exception ex) {
-                    a.runOnUiThread(()->{ if (d.active()) { secret.busy(false); v.setEnabled(true); d.primary.setText(t("file.open")); secret.message(t("prf.app_wrong_password"),true); } });
+                    a.runOnUiThread(()->{ if (d.active()) { secret.busy(false); v.setEnabled(true); d.primary.setText(t("rcv.restore")); secret.message(t("prf.app_wrong_password"),true); } });
                 }
             }).start();
         });
@@ -717,6 +720,14 @@ final class IdentityForms {
         });
     }
 
+    private String fileName(Uri uri) {
+        try (android.database.Cursor found = a.getContentResolver().query(uri,
+                new String[]{android.provider.OpenableColumns.DISPLAY_NAME},null,null,null)) {
+            if (found != null && found.moveToFirst() && found.getString(0) != null) return found.getString(0);
+        }
+        return "vida-recovery.vida";
+    }
+
     private void readDocument(Uri uri, int op, IdentityActivity.Page origin, InlineQr scanner, long generation) throws IOException {
         try (InputStream stream = a.getContentResolver().openInputStream(uri)) {
             if (stream == null) throw new IOException();
@@ -730,7 +741,8 @@ final class IdentityForms {
             byte[] data = out.toByteArray();
             int format = op == 3 ? VidaActivity.envelope(data) : 0;
             if (op == 3 && format == 1) {
-                a.runOnUiThread(()->unlock(data));
+                String file = fileName(uri);
+                a.runOnUiThread(()->unlock(data,file));
             } else if (op == 3) {
                 if (format != 2) throw new IOException();
                 a.runOnUiThread(()->error(t("prf.app_vdbn_unavailable")));

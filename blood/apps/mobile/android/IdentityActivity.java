@@ -213,6 +213,39 @@ public final class IdentityActivity extends Activity {
             content.addView(new View(IdentityActivity.this),content.indexOfChild(primary),new LinearLayout.LayoutParams(0,0,1));
             return this;
         }
+        // The chosen file with a way to drop it.
+        Page chosen(String name,String detail,String close,Action action) {
+            LinearLayout row = new LinearLayout(IdentityActivity.this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(dp(12),dp(10),dp(4),dp(10));
+            GradientDrawable back = new GradientDrawable();
+            back.setColor(card); back.setCornerRadius(dp(18));
+            row.setBackground(back);
+            row.addView(mark(false),dp(40),dp(40));
+            LinearLayout texts = column();
+            texts.setPadding(dp(12),0,0,0);
+            texts.addView(line(name,16,ink));
+            texts.addView(line(detail,14,muted));
+            row.addView(texts,new LinearLayout.LayoutParams(0,-2,1));
+            Button drop = button("\u2715",false);
+            drop.setContentDescription(close);
+            drop.setOnClickListener(v->action.run(this,0));
+            row.addView(drop,dp(48),dp(48));
+            return body(row);
+        }
+        private TextView line(String text,int size,int colour) {
+            TextView label = new TextView(IdentityActivity.this);
+            label.setText(text); label.setTextSize(size); label.setTextColor(colour);
+            return label;
+        }
+        // Title at the start, the form under it and the actions at the bottom.
+        Page topForm() {
+            head.setVisibility(View.GONE);
+            ((TextView)content.getChildAt(0)).setGravity(Gravity.START);
+            content.setGravity(Gravity.CENTER_HORIZONTAL);
+            content.addView(new View(IdentityActivity.this),content.indexOfChild(primary),new LinearLayout.LayoutParams(0,0,1));
+            return this;
+        }
         Page note(String text) {
             TextView label = new TextView(IdentityActivity.this);
             label.setText(text); label.setTextSize(16); label.setTextColor(ink);
