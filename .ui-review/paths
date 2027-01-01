@@ -246,3 +246,13 @@ v4-SET-01 docs/04-specifications/localization-system.md
 v4-SET-01 spec/verify/feature-registry.md
 v4-SET-01 spec/verify/quality-gates.md
 v4-SET-01 blood/tools/gate/src/changes.blood
+v4-SET-01 .githooks/ui-review-test
+v4-SET-01 blood/tools/bin/review/package.blood
+v4-SET-01 blood/tools/bin/review/src/main.blood
+v4-SET-01 blood/tools/review/package.blood
+v4-SET-01 blood/tools/review/src/approval.blood
+v4-SET-01 blood/tools/review/src/cli.blood
+v4-SET-01 blood/tools/review/src/gate.blood
+v4-SET-01 blood/tools/review/src/images.blood
+v4-SET-01 blood/tools/review/src/modes.blood
+v4-SET-01 blood/tools/review/src/sys.blood

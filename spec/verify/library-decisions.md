@@ -25,3 +25,4 @@
 - claim release checkout | blood-index search temporary directory lock snapshot | none | refactor | сталий знімок гейта на std.sys.Fs і git read-tree
 - ui-review paths guard | blood-index search grep allowlist | none | refactor | порожній список шляхів створює порожній файл, щоб grep відхиляв усе
 - change_rules changed_sources promises | blood-index search test assertion diff | none | refactor | спільні правила про зміни від бази до індексу, локальний розбір тестів
+- UI approval gate on Blood (vida.tools.review) | blood-index search git approval gate ssh signature | none | own | у реєстрі немає гейта погоджень: перенесено власний bash-скрипт, зовнішні git, ssh-keygen, ffmpeg і openpencil лишаються процесами

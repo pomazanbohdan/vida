@@ -1,0 +1,84 @@
+namespace vida.tools.review
+
+// Templates are exported and checked by OpenPencil; PNGs are compared by decoded pixels.
+
+const LAYOUT: str = "const frames=figma.root.children.filter(p=>!p.name.startsWith(\"00\")).flatMap(p=>p.findAll(f=>f.type===\"FRAME\"&&/^[A-Z]+-\\d+ /.test(f.name)))\nconst selected=id===\"all\"?frames:frames.filter(f=>f.name.split(\" \")[0]===id)\nif(!selected.length||id!==\"all\"&&selected.length!==1)throw Error(\"missing or ambiguous frame \"+id)\nconst failures=[]\nfor(const f of selected){\n const issue=(n,why)=>failures.push(f.name.split(\" \")[0]+\" \"+n.name+\" \"+why)\n const mobile=f.width<600\n function walk(n,x){\n  const kids=(n.children||[]).filter(c=>c.visible)\n  const targets=kids.filter(c=>/^(Button |Row |Tab |Switcher$$|Bottom nav$$|Field$$)/.test(c.name))\n  for(const t of targets){\n   if(x+t.x<-.5||x+t.x+t.width>f.width+.5)issue(t,\"outside width\")\n   if(mobile&&Math.min(t.width,t.height)<48)issue(t,\"target under 48\")\n  }\n  for(let i=0;i<targets.length;i++)for(const a of targets.slice(i+1)){\n   const b=targets[i],dx=Math.max(a.x-b.x-b.width,b.x-a.x-a.width),dy=Math.max(a.y-b.y-b.height,b.y-a.y-a.height)\n   if(dx<0&&dy<0)issue(a,\"overlap\")\n   else if(mobile&&Math.max(dx,dy)<7.99)issue(a,\"gap under 8\")\n  }\n  if(n.name===\"Dock\"&&targets.length===2){\n   const [a,b]=targets\n   if(Math.abs(a.y+a.height/2-b.y-b.height/2)>1)issue(n,\"vertical alignment\")\n   if(Math.abs(a.x-(n.width-b.x-b.width))>2)issue(n,\"unbalanced margins\")\n  }\n  for(const c of kids)if(c.type!==\"INSTANCE\"||c.name===\"Bottom nav\")walk(c,x+c.x)\n }\n walk(f,0)\n}\nif(id!==\"all\"&&failures.length)throw Error(failures.slice(0,6).join(\", \"))\nreturn {frames:selected.length,issues:failures}"
+
+const EXPORT: str = "const matches=figma.root.children.flatMap(p=>p.name.startsWith(\"00\")?[]:p.findAll(n=>n.type===\"FRAME\"&&n.name.startsWith(id+\" \"))); if(matches.length!==1)throw Error(\"missing or ambiguous template \"+id);const r=await matches[0].exportAsync({format:\"PNG\"});let s=\"\";for(let i=0;i<r.length;i+=32768)s+=String.fromCharCode.apply(null,r.subarray(i,i+32768));return btoa(s)"
+
+fn pencil(ctx: Ctx, file: str, code: str) -> str needs { std.sys.Process, std.sys.Env } fails { std.sys.IoError, Refused } {
+    let argv = openpencil()
+    for a in ["eval",file.clone(),"-c",code.clone(),"--json"] { argv.push(a.clone()) }
+    text(ctx,argv)?
+}
+
+fn cached(ctx: Ctx, name: str, source: str) -> str needs { std.sys.Fs } fails { std.sys.IoError } {
+    if ctx.cache.is_empty() { return "" }
+    join(ctx.cache,"$name-${sha_file(source)?}")
+}
+
+fn hit(key: str, out: str) -> bool needs { std.sys.Fs } fails { std.sys.IoError } {
+    if key.is_empty() || size(key)? == 0 { return false }
+    copy(key,out)?
+    true
+}
+
+fn keep(made: str, key: str) needs { std.sys.Fs, std.sys.Process } fails { std.sys.IoError } {
+    if key.is_empty() { return }
+    let part = "$key.${std.sys.Process.pid()}"
+    copy(made,part)?
+    std.sys.Fs.rename(part,key)?
+}
+
+fn render_frame(ctx: Ctx, file: str, id: str, out: str) needs { std.sys.Process, std.sys.Env, std.sys.Fs } fails { std.sys.IoError, Refused, regex.Refused, std.Malformed } {
+    if !like("^[A-Z]+-[0-9]+$$",id)? { die("invalid template ID")? }
+    let key = cached(ctx,"frame-$id",at_root(ctx,file))?
+    if hit(key,out)? { return }
+    let reply = pencil(ctx,file,"const id=\"$id\"; $EXPORT")?
+    let clean = std.text.replace(std.text.replace(std.text.replace(reply,"\"",""),"\r",""),"\n","")
+    let image = std.enc.base64_decode_vec(std.bytes.of_str(clean),.Standard)?
+    if image.is_empty() { die("empty template export")? }
+    std.sys.Fs.write(out,image)?
+    keep(out,key)?
+}
+
+fn layout_check(ctx: Ctx, id: str, file: str, out: str) needs { std.sys.Process, std.sys.Env, std.sys.Fs } fails { std.sys.IoError, Refused, regex.Refused } {
+    let key = cached(ctx,"layout-$id",at_root(ctx,file))?
+    if hit(key,out)? { return }
+    let report = pencil(ctx,file,"const id=\"$id\";$LAYOUT")?
+    write(out,report)?
+    if !like("\"frames\"\\s*:\\s*[1-9]",report)? { die("Max UI geometry unavailable")? }
+    keep(out,key)?
+}
+
+fn pixels(ctx: Ctx, image: str) -> str needs { std.sys.Process, std.sys.Env } fails { std.sys.IoError, Refused } {
+    text(ctx,["ffmpeg","-nostdin","-v","error","-protocol_whitelist","file","-i",image.clone(),"-frames:v","1","-pix_fmt","rgb24","-f","hash","-hash","sha256","-"])?
+}
+
+fn dimensions(ctx: Ctx, image: str) -> str needs { std.sys.Process, std.sys.Env } fails { std.sys.IoError, Refused } {
+    let reply = text(ctx,["ffprobe","-v","error","-protocol_whitelist","file","-select_streams","v:0","-show_entries","stream=width,height","-of","csv=p=0:s=x",image.clone()])?
+    std.text.trim(reply).clone()
+}
+
+fn pair(ctx: Ctx, before: str, after: str, out: str) needs { std.sys.Process, std.sys.Env } fails { std.sys.IoError, Refused, regex.Refused } {
+    let a = dimensions(ctx,before)?
+    let b = dimensions(ctx,after)?
+    if a != b || !like("^(1[6-9][0-9]|[2-9][0-9]{2}|[1-9][0-9]{3,})x(1[6-9][0-9]|[2-9][0-9]{2}|[1-9][0-9]{3,})$$",a)? { die("matching screen dimensions required")? }
+    let _ = text(ctx,["ffmpeg","-v","error","-nostdin","-y","-protocol_whitelist","file","-i",before.clone(),"-protocol_whitelist","file","-i",after.clone(),"-filter_complex","[0:v]format=rgb24[l];[1:v]format=rgb24[r];[l][r]hstack=inputs=2","-frames:v","1",out.clone()])?
+}
+
+// The Max UI skill must be present and answer; its guidance is recorded with the template digest.
+fn max_ui(ctx: Ctx, screen: str, file: str) -> str needs { std.sys.Process, std.sys.Env, std.sys.Fs } fails { std.sys.IoError, Refused } {
+    let home = std.os.env("HOME") ?? std.os.env("USERPROFILE") ?? ""
+    let skill = "$home/.codex/skills/ui-ux-pro-max"
+    for need in ["SKILL.md","references/pro-rules.md","scripts/search.py"] {
+        if size("$skill/$need")? == 0 { die("UI UX Pro Max required")? }
+    }
+    let out = "MaxUI-v1 $screen ${sha_file(at_root(ctx,file))?} ${sha_file("$skill/SKILL.md")?} ${sha_file("$skill/references/pro-rules.md")?}\n"
+    for query in ["mobile navigation spacing touch targets","accessibility contrast focus forms error feedback","layout alignment responsive safe area"] {
+        let reply = text(ctx,shell("PYTHONUTF8=1 python \"$$1\" \"$$2\" --domain ux -n 4",["$skill/scripts/search.py",query.clone()]))?
+        if !reply.starts_with("### Result 1") && !reply.contains("\n### Result 1") { die("no Max UI guidance for $query")? }
+        out = "$out${std.text.replace(reply,"\r","")}"
+    }
+    move out
+}

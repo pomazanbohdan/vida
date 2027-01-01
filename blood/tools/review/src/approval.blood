@@ -1,0 +1,149 @@
+namespace vida.tools.review
+
+// A file of the approval package as recorded in the checked tree.
+fn approval(ctx: Ctx, tree: str, name: str) -> str needs { std.sys.Process, std.sys.Env, std.sys.Fs } fails { std.sys.IoError, Refused } {
+    let entry = git(ctx,["ls-tree",tree.clone(),"--",".ui-review/$name"])?
+    // Kept apart from rendered files: a feature ID must not name one of them.
+    let folder = join(ctx.tmp,"approval")
+    std.sys.Fs.make_dir_all(folder)?
+    let out = join(folder,name)
+    if !entry.starts_with("100644 ") || !blob(ctx,"$tree:.ui-review/$name",out)? { die("missing regular .ui-review/$name")? }
+    move out
+}
+
+fn signature(ctx: Ctx, tree: str, name: str, signed: str) needs { std.sys.Process, std.sys.Env, std.sys.Fs } fails { std.sys.IoError, Refused } {
+    let trust = trust_store()
+    if size(trust)? == 0 { die("missing owner trust store $trust")? }
+    let sig = approval(ctx,tree,"$name.sig")?
+    let argv = shell("ssh-keygen -q -Y verify -f \"$$1\" -I vida-owner -n \"vida-ui-$$2\" -s \"$$3\" < \"$$4\"",[trust.clone(),name.clone(),sig.clone(),signed.clone()])
+    if !succeeds(ctx,argv)? { die("$name signature refused")? }
+}
+
+// The base the owner approved, and every scoped path that differs from it.
+fn approved_base(ctx: Ctx, mut r: Review, mut paths: Vec<str>) -> str needs { std.sys.Process, std.sys.Env, std.sys.Fs } fails { std.sys.IoError, Refused, regex.Refused, std.Malformed } {
+    let approved = std.text.trim(std.sys.Fs.read_text(approval(ctx,r.tree,"base")?)?).clone()
+    if !like("^[0-9a-f]{40}$$",approved)? { die("invalid approved base")? }
+    if !r.local.is_empty() {
+        if approved != r.head { die("wrong local approval base")? }
+    } else if !succeeds(ctx,["git","merge-base","--is-ancestor",approved.clone(),r.base.clone()])? {
+        die("stale or divergent approval")?
+    }
+    if r.local.is_empty() && approved != r.base {
+        changed(ctx,approved,r.tree,mut paths)?
+        r.base = approved.clone()
+    }
+    move approved
+}
+
+fn changed(ctx: Ctx, from: str, to: str, mut paths: Vec<str>) needs { std.sys.Process, std.sys.Env } fails { std.sys.IoError, Refused } {
+    let argv = scoped(["diff","--no-renames","--name-only","-z",from.clone(),to.clone()])
+    for path in std.text.split(git(ctx,argv)?,"\0") {
+        if !path.is_empty() { paths.push(path.clone()) }
+    }
+}
+
+struct Feature { id: str, state: str, hash: str, reason: str }
+
+fn feature_line(line: str) -> Feature fails { Refused, regex.Refused } {
+    let parts = words(line)
+    if parts.len() < 4 { die("invalid scope")? }
+    let reason: Vec<str> = []
+    for i in 3..parts.len() { reason.push(parts[i].clone()) }
+    if !like("^[A-Za-z0-9_-]+$$",parts[0])? || !like("^[A-Za-z0-9_./:-]+$$",parts[1])? || !like("^[a-f0-9]{64}$$",parts[2])? { die("invalid scope")? }
+    Feature { id: parts[0].clone(), state: parts[1].clone(), hash: parts[2].clone(), reason: std.text.join(reason," ") }
+}
+
+// Checks one compared feature against the templates and returns its plan line.
+fn feature(ctx: Ctx, r: Review, f: Feature, screen: str) -> str needs { std.sys.Process, std.sys.Env, std.sys.Fs } fails { std.sys.IoError, Refused, regex.Refused, std.Malformed } {
+    let id = f.id
+    let record = first_line(approval(ctx,r.tree,"$id.source")?)?
+    if record.len() != 5 || record[0] != screen || record[3] != f.hash { die("wrong template receipt $id")? }
+    let base = join(ctx.tmp,"base.fig")
+    let proposed = join(ctx.tmp,"proposed.fig")
+    if !std.sys.Fs.exists(base)? {
+        if !blob(ctx,"${r.base}:design/screens/vida.fig",base)? { die("stale template $id")? }
+        copy(approval(ctx,r.tree,"proposed.fig")?,proposed)?
+        if !blob(ctx,"${r.tree}:design/screens/vida.fig",join(ctx.tmp,"current.fig"))? { die("stale template $id")? }
+    }
+    if sha_file(base)? != record[1] || sha_file(proposed)? != record[2] { die("stale template $id")? }
+    let proof = approval(ctx,r.tree,"$id.max-ui")?
+    if sha_file(proof)? != record[4] { die("missing Max UI proof $id")? }
+    if !std.sys.Fs.read_text(proof)?.contains("MaxUI-v1 $screen ${record[2]} ") { die("wrong Max UI frame $id")? }
+    layout_check(ctx,screen,proposed,join(ctx.tmp,"layout"))?
+    compare(ctx,r,f,screen)?
+    "$screen ${record[1]} ${record[2]} ${record[3]} ${record[4]}"
+}
+
+// The shown PNGs must be exactly what the templates export.
+fn compare(ctx: Ctx, r: Review, f: Feature, screen: str) needs { std.sys.Process, std.sys.Env, std.sys.Fs } fails { std.sys.IoError, Refused, regex.Refused, std.Malformed } {
+    let id = f.id
+    let image = approval(ctx,r.tree,"$id.png")?
+    let before = approval(ctx,r.tree,"$id.before.png")?
+    let after = approval(ctx,r.tree,"$id.after.png")?
+    let from = join(ctx.tmp,"from.png")
+    let to = join(ctx.tmp,"to.png")
+    render_frame(ctx,join(ctx.tmp,"base.fig"),screen,from)?
+    render_frame(ctx,join(ctx.tmp,"proposed.fig"),screen,to)?
+    if pixels(ctx,from)? != pixels(ctx,before)? || pixels(ctx,to)? != pixels(ctx,after)? { die("PNG outside template $id")? }
+    if pixels(ctx,from)? == pixels(ctx,to)? { die("unchanged template $id")? }
+    if r.mode != "plan" && r.mode != "authorize" { current_frame(ctx,screen,to)? }
+    let both = join(ctx.tmp,"pair.png")
+    pair(ctx,before,after,both)?
+    if pixels(ctx,both)? != pixels(ctx,image)? { die("comparison differs from sources")? }
+    let data = std.sys.Fs.read(image)?
+    if sha(data[0..data.len()]) != f.hash || data.len() < 8 || std.enc.hex_str(data[0..8]) != "89504e470d0a1a0a" { die("invalid comparison $id")? }
+}
+
+fn current_frame(ctx: Ctx, screen: str, approved: str) needs { std.sys.Process, std.sys.Env, std.sys.Fs } fails { std.sys.IoError, Refused, regex.Refused, std.Malformed } {
+    let current = join(ctx.tmp,"current.fig")
+    if sha_file(current)? == sha_file(join(ctx.tmp,"proposed.fig"))? { return }
+    let shot = join(ctx.tmp,"current.png")
+    render_frame(ctx,current,screen,shot)?
+    if pixels(ctx,shot)? != pixels(ctx,approved)? { die("unapproved frame $screen")? }
+}
+
+struct Plan { text: str, screens: Vec<str>, ids: Vec<str> }
+
+fn features(ctx: Ctx, r: Review) -> Plan needs { std.sys.Process, std.sys.Env, std.sys.Fs } fails { std.sys.IoError, Refused, regex.Refused, std.Malformed } {
+    let plan = Plan { text: "vida-ui-v1 ${r.base}\n", screens: [], ids: [] }
+    for line in lines(std.sys.Fs.read_text(approval(ctx,r.tree,"scope")?)?) {
+        let f = feature_line(line)?
+        if plan.ids.contains(f.id) { die("duplicate feature")? }
+        plan.ids.push(f.id.clone())
+        let screen = std.text.split(f.state,"/")[0].clone()
+        plan.screens.push(screen.clone())
+        let sources = feature(ctx,r,f,screen)?
+        plan.text = "${plan.text}$sources\n${f.id} ${f.state} ${f.hash} ${f.reason}\n"
+    }
+    if plan.ids.is_empty() { die("no feature")? }
+    move plan
+}
+
+// Every changed path belongs to a feature, and every changed screen was compared.
+fn in_scope(ctx: Ctx, r: Review, mut plan: Plan, paths: Vec<str>) needs { std.sys.Process, std.sys.Env, std.sys.Fs } fails { std.sys.IoError, Refused, regex.Refused, std.Malformed } {
+    let map = std.sys.Fs.read_text(approval(ctx,r.tree,"paths")?)?
+    let allowed = Set.new<str>()
+    for line in lines(map) {
+        let parts = std.text.split(std.text.trim(line)," ")
+        let id = parts[0]
+        let path = std.text.trim(std.text.strip_prefix(std.text.trim(line),id) ?? "")
+        if !plan.ids.contains(id) || path.is_empty() { die("path without feature")? }
+        let _ = allowed.insert(path.clone())
+    }
+    plan.text = "${plan.text}$map"
+    for path in paths {
+        if path.contains("\n") { die("outside scope: path with a newline")? }
+        if !allowed.contains(path) { die("outside scope: $path")? }
+    }
+    if allowed.contains("design/prototypes/screens.json") { compared_screens(ctx,r,plan)? }
+}
+
+fn compared_screens(ctx: Ctx, r: Review, plan: Plan) needs { std.sys.Process, std.sys.Env } fails { std.sys.IoError, Refused, regex.Refused } {
+    let diff = git(ctx,["diff","--no-ext-diff","--no-textconv","--no-color","-U0",r.base.clone(),r.tree.clone(),"--","design/prototypes/screens.json"])?
+    for line in lines(diff) {
+        if line.starts_with("+++") || line.starts_with("---") || !(line.starts_with("+") || line.starts_with("-")) { continue }
+        if !like("^[+-]\"[A-Z0-9-]+\":\\{",line)? { die("unknown screen format")? }
+        let screen = std.text.split(line,"\"")[1]
+        if !plan.screens.contains(screen) { die("unapproved screen $screen")? }
+    }
+}

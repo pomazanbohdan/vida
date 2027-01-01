@@ -1,0 +1,138 @@
+namespace vida.tools.review
+
+// index, candidate, check, plan, authorize, pages, range and ci: one comparison of trees.
+
+const ROOTS: [str;12] = ["blood","design","spec","test-app",".github",".githooks","vd","vd.cmd","AGENTS.md","LICENSES",".gitattributes",".gitignore"]
+
+const NOTES: str = ":(exclude)spec/verify/**"
+
+// mode: what is being checked. tree and base: the trees compared. signed: owner signatures required.
+struct Review { mode: str, tree: str, base: str, local: str, head: str, signed: bool }
+
+fn roots() -> Vec<str> {
+    let out = Vec.new<str>()
+    for name in ROOTS { out.push(name.clone()) }
+    out.push(".toolchain")
+    move out
+}
+
+fn git_paths(head: Vec<str>) -> Vec<str> {
+    let argv = head.clone()
+    argv.push("--")
+    for root in roots() { argv.push(root.clone()) }
+    move argv
+}
+
+fn scoped(head: Vec<str>) -> Vec<str> {
+    let argv = git_paths(head)
+    argv.push(NOTES.clone())
+    move argv
+}
+
+fn revision(ctx: Ctx, rev: str) -> str needs { std.sys.Process, std.sys.Env } fails { std.sys.IoError, Refused } {
+    std.text.trim(git(ctx,["rev-parse","--verify","$rev^{commit}"])?).clone()
+}
+
+fn head_commit(ctx: Ctx) -> str needs { std.sys.Process, std.sys.Env } fails { std.sys.IoError, Refused } {
+    std.text.trim(git(ctx,["rev-parse","HEAD"])?).clone()
+}
+
+fn write_tree(ctx: Ctx) -> str needs { std.sys.Process, std.sys.Env } fails { std.sys.IoError, Refused } {
+    std.text.trim(git(ctx,["write-tree"])?).clone()
+}
+
+// The working tree as a commit would record it, built in a private index.
+fn work_tree(ctx: Ctx) -> str needs { std.sys.Process, std.sys.Env } fails { std.sys.IoError, Refused } {
+    let private = Ctx { root: ctx.root.clone(), index: join(ctx.tmp,"index"), tmp: ctx.tmp.clone(), cache: "" }
+    let _ = git(private,["read-tree","HEAD"])?
+    let list = join(ctx.tmp,"files")
+    let head: Vec<str> = ["git","ls-files","-z","--cached","--others","--exclude-standard","--",".ui-review"]
+    for root in roots() { head.push(root.clone()) }
+    save(private,head,list)?
+    let _ = text(private,shell("git -c core.safecrlf=false update-index --add --remove -z --stdin < \"$$1\"",[list.clone()]))?
+    write_tree(private)?
+}
+
+// The release registry selects pages. A feature stage never grants page approval.
+fn required_pages(registry: str) -> Vec<str> fails { Refused, regex.Refused } {
+    let row = "^ +Feature \\{ name: \"[^\"]+\", spec: \"[^\"]+\", prefix: \"[^\"]+\", stage: \\.(Approved|Released|Development|Design|Planned), screens: \\[\"[A-Z0-9]+-[0-9]+\"(,\"[A-Z0-9]+-[0-9]+\")*\\] \\},?$$"
+    let pages = Vec.new<str>()
+    let inside = false
+    let starts: u64 = 0
+    for line in lines(registry) {
+        if line == "fn registry() -> Vec<Feature> {" { inside = true; starts += 1; continue }
+        if inside && line == "}" { inside = false; continue }
+        let bare = std.text.trim(line)
+        if !inside || bare == "[" || bare == "]" { continue }
+        if !like(row,line)? { die("invalid or ambiguous release registry")? }
+        add_released(line,mut pages)?
+    }
+    if inside || starts != 1 || pages.is_empty() { die("invalid or ambiguous release registry")? }
+    move pages
+}
+
+fn add_released(line: str, mut pages: Vec<str>) fails { Refused } {
+    if !line.contains("stage: .Approved,") && !line.contains("stage: .Released,") { return }
+    let parts = std.text.split(line,"screens: [")
+    let quoted = std.text.split(std.text.split(parts[1],"]")[0],"\"")
+    for i in 0..quoted.len() {
+        if i % 2 == 0 { continue }
+        if pages.contains(quoted[i]) { die("invalid or ambiguous release registry")? }
+        pages.push(quoted[i].clone())
+    }
+}
+
+fn blob(ctx: Ctx, name: str, out: str) -> bool needs { std.sys.Process, std.sys.Env } fails { std.sys.IoError } {
+    try { save(ctx,["git","cat-file","blob",name.clone()],out)?; true } catch { Refused { .. } => false, _ => ?, }
+}
+
+// One page: the owner's decision, the baseline it was made on and the device evidence for this runtime.
+fn page_ready(ctx: Ctx, rev: str, id: str, runtime: str) -> bool needs { std.sys.Process, std.sys.Env, std.sys.Fs } fails { std.sys.IoError, Refused, regex.Refused, std.Malformed } {
+    let record = "spec/ui-approvals/$id"
+    let receipt = join(ctx.tmp,"receipt")
+    if !blob(ctx,"$rev:$record/receipt",receipt)? { return false }
+    let content = std.sys.Fs.read_text(receipt)?
+    if lines(content).len() != 1 || !content.ends_with("\n") { die("$id missing owner decision")? }
+    let fields = words(lines(content)[0])
+    if fields.len() != 5 || fields[0] != "reviewed" || fields[1] != "owner-approved" || !like("^[A-Za-z0-9:_-]{8,}$$",fields[2])? { die("$id missing owner decision")? }
+    let frames: Vec<str> = []
+    for line in lines(std.sys.Fs.read_text(join(ctx.tmp,"shots"))?) {
+        if line.contains("{\"key\":\"$id\",") { frames.push("$line\n") }
+    }
+    if frames.is_empty() { die("$id absent from baseline")? }
+    if frames.len() != 1 || sha_text(frames[0]) != fields[3] { die("$id stale baseline")? }
+    evidence(ctx,rev,id,runtime,fields[4])?
+    true
+}
+
+fn evidence(ctx: Ctx, rev: str, id: str, runtime: str, proof: str) needs { std.sys.Process, std.sys.Env, std.sys.Fs } fails { std.sys.IoError, Refused, std.Malformed } {
+    let record = "spec/ui-approvals/$id"
+    let shot = join(ctx.tmp,"runtime.png")
+    let audit = join(ctx.tmp,"audit")
+    if !blob(ctx,"$rev:$record/android.png",shot)? { die("$id missing device evidence")? }
+    let codec = text(ctx,["ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=codec_name","-of","csv=p=0",shot.clone()])?
+    if std.text.trim(codec) != "png" { die("$id invalid screenshot")? }
+    if !blob(ctx,"$rev:$record/max-ui",audit)? { die("$id missing Max UI")? }
+    let guidance = std.sys.Fs.read_text(audit)?
+    if !guidance.starts_with("MaxUI-v1 $id ") && !guidance.contains("\nMaxUI-v1 $id ") { die("$id incorrect audit")? }
+    let all = Vec.new<u8>()
+    for byte in std.bytes.of_str("$id $runtime\n") { all.push(byte) }
+    for part in [shot.clone(),audit.clone()] {
+        let data = std.sys.Fs.read(part)?
+        for byte in data[0..data.len()] { all.push(byte) }
+    }
+    if sha(all[0..all.len()]) != proof { die("$id stale runtime or evidence ($runtime)")? }
+}
+
+fn page_gate(ctx: Ctx, rev: str) needs { std.sys.Process, std.sys.Env, std.sys.Fs } fails { std.sys.IoError, Refused, regex.Refused, std.Malformed } {
+    let registry = join(ctx.tmp,"features")
+    if !blob(ctx,"$rev:blood/tools/native/src/features.blood",registry)? { die("missing release registry $rev")? }
+    let required = required_pages(std.sys.Fs.read_text(registry)?)?
+    if !blob(ctx,"$rev:spec/baseline/screens.jsonl",join(ctx.tmp,"shots"))? { die("no screen baseline")? }
+    let runtime = sha_text(git(ctx,["ls-tree","-r",rev.clone(),"--","blood/apps/mobile/android","blood/packages/ui","blood/tools/native/src"])?)
+    let missing: Vec<str> = []
+    for id in required {
+        if !page_ready(ctx,rev,id,runtime)? { missing.push(id.clone()) }
+    }
+    if !missing.is_empty() { die("unreviewed pages ($rev): ${std.text.join(missing," ")}")? }
+}

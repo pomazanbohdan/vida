@@ -3,10 +3,19 @@ set -euo pipefail
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
-cp "${1:-.githooks/ui-review}" "$tmp/fixture"
-cd "$tmp"
-# Replace only the trust anchor in the disposable copy. Production has no override.
-sed -i '/^case .*uname/a trust="$PWD/signers"' fixture
+blood=$(command -v blood)
+# A disposable copy of the gate. Production has no override of its trust anchor or exporter.
+mkdir -p "$tmp/gate/tools/bin" "$tmp/repo"
+cp -r blood/tools/review "$tmp/gate/tools/review"
+cp -r blood/tools/bin/review "$tmp/gate/tools/bin/review"
+cp blood/package.lock "$tmp/gate/package.lock"
+echo 'Workspace { members: ["tools/bin/review", "tools/review"] }' > "$tmp/gate/workspace.blood"
+cd "$tmp/repo"
+signers=$(cygpath -m "$PWD/signers" 2>/dev/null || echo "$PWD/signers")
+source=../gate/tools/review/src/sys.blood
+sed -i "s|^fn trust_store() -> str .*|fn trust_store() -> str { \"$signers\" }|" "$source"
+sed -i 's|^fn openpencil() -> Vec<str> .*|fn openpencil() -> Vec<str> { ["git","-c","alias.fake=!bin/openpencil","fake"] }|' "$source"
+(cd ../gate && "$blood" build vida.review.main -o "$tmp/review.exe" >"$tmp/build.log" 2>&1) || { cat "$tmp/build.log" >&2; exit 1; }
 git init -q
 git config user.name test
 git config user.email test@example.invalid
@@ -28,7 +37,7 @@ echo '{"key":"ONB-01","png":"abc"}' > spec/baseline/screens.jsonl
 git add design vd blood spec
 git commit -qm base
 base=$(git rev-parse HEAD)
-gate() { bash fixture "$@"; }
+gate() { "$tmp/review.exe" "$@" --root .; }
 deny() { if gate "$@" >out 2>&1; then echo "unexpected success $*" >&2; exit 1; fi; }
 deny check
 echo "$base" > .ui-review/base
@@ -58,7 +67,6 @@ if [[ $4 == *"const failures="* ]]; then echo '{"frames":1,"issues":[]}'; exit 0
 base64 < "$(cat "$2").png" | tr -d '\n'
 EOF
 chmod +x bin/openpencil
-export PATH="$PWD/bin:$PATH"
 echo blue > .ui-review/proposed.fig
 (export HOME="$tmp/absent"; deny preview item ONB-01 .ui-review/proposed.fig)
 gate preview item ONB-01 .ui-review/proposed.fig
@@ -68,7 +76,6 @@ echo 'item design/screens/vida.fig' >> .ui-review/paths
 cp .ui-review/proposed.fig design/screens/vida.fig
 cp build/review/*.png .ui-review/
 echo "item ONB-01/guest $(sha256sum .ui-review/item.png | cut -d' ' -f1) update label only" > .ui-review/scope
-if grep -q '^page_gate()' fixture; then
 deny pages
 d=spec/ui-approvals/ONB-01
 cp blue.png "$d/android.png"
@@ -90,7 +97,6 @@ deny pages
 sed -i s/pending/owner-approved/ "$d/receipt"
 for f in receipt android.png max-ui; do echo "item $d/$f" >> .ui-review/paths; done
 git add spec
-fi
 gate check
 sign plan
 echo altered >> .ui-review/item.max-ui
@@ -100,11 +106,11 @@ echo red > .ui-review/proposed.fig
 deny check
 git restore .ui-review/proposed.fig
 deny authorize
-if grep -q '^page_gate()' fixture; then mv spec/ui-approvals saved-approvals; fi
+mv spec/ui-approvals saved-approvals
 git add -u spec
 git restore --staged --worktree --source=HEAD design/page design/screens/vida.fig
 gate authorize
-if [[ -d saved-approvals ]]; then mv saved-approvals spec/ui-approvals; fi
+mv saved-approvals spec/ui-approvals
 git add spec
 cp .ui-review/proposed.fig design/screens/vida.fig
 git add design/screens/vida.fig
@@ -137,7 +143,7 @@ git add design
 git commit -qm candidate
 bad=$(git commit-tree "$base^{tree}" -p "$base" -m no-approval)
 fixed=$(git commit-tree "HEAD^{tree}" -p "$bad" -m repaired)
-if grep -q '^page_gate()' fixture; then deny range "$base" "$fixed"; fi
+deny range "$base" "$fixed"
 gate range "$base" "$(git rev-parse HEAD)"
 gate ci "$base" "$(git rev-parse HEAD)"
 mkdir -p build/apps/android

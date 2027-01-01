@@ -1,0 +1,136 @@
+namespace vida.tools.review
+
+// Owner UI approval. CI runs the copy of this package from the trusted base commit,
+// so it depends on nothing else in the workspace.
+
+struct Refused { message: str }
+
+// root: the repository under review. index: a private Git index, or empty for the real one.
+struct Ctx { root: str, index: str, tmp: str, cache: str }
+
+fn die(message: str) fails { Refused } { fail Refused { message: message.clone() } }
+
+// The owner trust anchor. There is no override: tests change this line in a disposable copy.
+fn trust_store() -> str { if std.os.windows() { "C:/ProgramData/VIDA/allowed_signers" } else { "/etc/vida/allowed_signers" } }
+
+fn openpencil() -> Vec<str> { ["openpencil"] }
+
+fn like(pattern: str, value: str) -> bool fails { regex.Refused } {
+    regex.is_match(regex.Matcher.compile(pattern,regex.CompileOptions {})?,value)
+}
+
+fn join(base: str, file: str) -> str { std.path.join_in(std.path.host_flavor(),base,file) }
+
+fn at_root(ctx: Ctx, path: str) -> str {
+    if path.starts_with("/") || (path.len() > 1 && path.byte(1) == 58u8) { path.clone() } else { join(ctx.root,path) }
+}
+
+fn environment(ctx: Ctx) -> Vec<str> needs { std.sys.Env } {
+    let env = Vec.new<str>()
+    for pair in std.sys.Env.vars() {
+        let (name,value) = pair
+        let upper = std.text.upper(name)
+        if upper == "LC_ALL" || upper == "GIT_NO_REPLACE_OBJECTS" || (upper == "GIT_INDEX_FILE" && !ctx.index.is_empty()) { continue }
+        env.push("$name=$value")
+    }
+    env.push("LC_ALL=C")
+    env.push("GIT_NO_REPLACE_OBJECTS=1")
+    if !ctx.index.is_empty() && ctx.index != "-" { env.push("GIT_INDEX_FILE=${ctx.index}") }
+    move env
+}
+
+fn command(ctx: Ctx, argv: Vec<str>) -> std.sys.Command needs { std.sys.Env } {
+    let cmd = std.sys.command(argv[0].clone())
+    cmd.cwd = ctx.root.clone()
+    cmd.env = .Some(environment(ctx))
+    for i in 1..argv.len() { cmd.args.push(argv[i].clone()) }
+    cmd
+}
+
+fn ok(output: std.sys.Output) -> bool { output.status == std.sys.Exit.Code { code: 0 } }
+
+fn checked(argv: Vec<str>, output: std.sys.Output) -> str fails { Refused } {
+    if !ok(output) { fail Refused { message: "${argv[0]} failed: ${std.text.trim(output.stderr)}" } }
+    output.stdout.clone()
+}
+
+fn text(ctx: Ctx, argv: Vec<str>) -> str needs { std.sys.Process, std.sys.Env } fails { std.sys.IoError, Refused } {
+    checked(argv,std.sys.Process.run_status(command(ctx,argv))?)?
+}
+
+// Binary output goes straight to a file: images and templates are not text.
+fn save(ctx: Ctx, argv: Vec<str>, path: str) needs { std.sys.Process, std.sys.Env } fails { std.sys.IoError, Refused } {
+    let cmd = command(ctx,argv)
+    cmd.stdout = .File { path: path.clone() }
+    let _ = checked(argv,std.sys.Process.run_status(cmd)?)?
+}
+
+fn succeeds(ctx: Ctx, argv: Vec<str>) -> bool needs { std.sys.Process, std.sys.Env } fails { std.sys.IoError } {
+    ok(std.sys.Process.run_status(command(ctx,argv))?)
+}
+
+fn git(ctx: Ctx, args: Vec<str>) -> str needs { std.sys.Process, std.sys.Env } fails { std.sys.IoError, Refused } {
+    let argv: Vec<str> = ["git"]
+    for a in args { argv.push(a.clone()) }
+    text(ctx,argv)?
+}
+
+// Git's own shell, for the few steps that need input redirection. Arguments arrive as $$1, $$2…
+fn shell(script: str, args: Vec<str>) -> Vec<str> {
+    let argv: Vec<str> = ["git","-c","alias.vida-sh=!f() { $script; }; f","vida-sh"]
+    for a in args { argv.push(a.clone()) }
+    move argv
+}
+
+fn sha(data: [u8]) -> str {
+    let digest = std.crypto.sha256(data)
+    std.enc.hex_str(digest[0..digest.len()])
+}
+
+fn sha_text(value: str) -> str { sha(std.bytes.of_str(value)) }
+
+fn sha_file(path: str) -> str needs { std.sys.Fs } fails { std.sys.IoError } {
+    let data = std.sys.Fs.read(path)?
+    sha(data[0..data.len()])
+}
+
+fn write(path: str, value: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Fs.write(path,std.bytes.of_str(value))?
+}
+
+fn copy(from: str, to: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let _ = std.sys.Fs.copy_file(from,to)?
+}
+
+fn size(path: str) -> u64 needs { std.sys.Fs } fails { std.sys.IoError } {
+    if !std.sys.Fs.exists(path)? { return 0 }
+    std.sys.Fs.read(path)?.len()
+}
+
+// Whitespace-separated words, as a shell `read` sees one line.
+fn words(line: str) -> Vec<str> {
+    let out = Vec.new<str>()
+    for part in std.text.split(std.text.replace(line,"\t"," ")," ") {
+        let word = std.text.trim(part)
+        if !word.is_empty() { out.push(word.clone()) }
+    }
+    move out
+}
+
+fn lines(value: str) -> Vec<str> {
+    let out = Vec.new<str>()
+    for line in std.text.split(value,"\n") { out.push(line.clone()) }
+    if out.len() > 0 && out[out.len()-1].is_empty() { out.truncate(out.len()-1) }
+    move out
+}
+
+fn first_line(path: str) -> Vec<str> needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    let all = lines(std.sys.Fs.read_text(path)?)
+    if all.is_empty() { return Vec.new<str>() }
+    words(all[0])
+}
+
+test "words follow shell splitting" {
+    assert words("  a\t b  c ") == ["a","b","c"]
+    assert lines("a\nb\n") == ["a","b"]
+}

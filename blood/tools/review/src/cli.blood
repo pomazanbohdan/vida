@@ -1,0 +1,162 @@
+namespace vida.tools.review
+
+const HELP: str = "vd gate ui preview ID SCREEN PROPOSED.fig | pages | max-audit | plan | authorize | candidate | check | release ADDRESS\npreview produces build/review/ID.png. See docs/00-governance/ui-review.md for external signatures.\n"
+
+// The tree and base a mode compares.
+fn trees(ctx: Ctx, mode: str, args: Vec<str>) -> Review needs { std.sys.Process, std.sys.Env, std.sys.Fs } fails { std.sys.IoError, Refused, regex.Refused } {
+    let r = Review { mode: mode.clone(), tree: "", base: "HEAD", local: "", head: head_commit(ctx)?, signed: mode == "ci" }
+    if mode == "ci" { r.mode = "range" }
+    if r.mode == "index" || r.mode == "candidate" {
+        r.tree = write_tree(ctx)?
+    } else if r.mode == "range" {
+        if args.len() < 2 || !like("^[a-f0-9]{40}$$",args[0])? || !like("^[a-f0-9]{40}$$",args[1])? { die("unknown range")? }
+        r.base = args[0].clone()
+        r.tree = args[1].clone()
+        if !succeeds(ctx,["git","merge-base","--is-ancestor",r.base.clone(),r.tree.clone()])? { die("unknown or divergent base")? }
+    } else if r.mode == "pages" || r.mode == "plan" || r.mode == "authorize" || r.mode == "check" {
+        r.tree = work_tree(ctx)?
+    } else { die("unknown operation")? }
+    move r
+}
+
+// A local snapshot taken instead of HEAD as the base of check, plan and authorize.
+fn local_base(ctx: Ctx, mut r: Review) needs { std.sys.Process, std.sys.Env, std.sys.Fs } fails { std.sys.IoError, Refused, regex.Refused, std.Malformed } {
+    r.base = revision(ctx,r.base)?
+    let file = at_root(ctx,"build/review/local-base")
+    if !(r.mode == "check" || r.mode == "authorize" || r.mode == "plan") || !std.sys.Fs.exists(file)? { return }
+    let record = first_line(file)?
+    if record.len() != 2 || record[0] != r.base || !like("^[a-f0-9]{40}$$",record[1])? || std.text.trim(git(ctx,["cat-file","-t",record[1].clone()])?) != "tree" { die("stale local snapshot")? }
+    r.local = record[1].clone()
+    r.base = record[1].clone()
+}
+
+fn range_pages(ctx: Ctx, r: Review) needs { std.sys.Process, std.sys.Env, std.sys.Fs } fails { std.sys.IoError, Refused, regex.Refused, std.Malformed } {
+    let outgoing = lines(git(ctx,["rev-list","${r.base}..${r.tree}"])?)
+    if outgoing.is_empty() { page_gate(ctx,r.tree)?; return }
+    for rev in outgoing { page_gate(ctx,rev)? }
+}
+
+// The same snapshot on the same base has already passed this local checkpoint.
+fn marker(ctx: Ctx, r: Review) -> str { if ctx.cache.is_empty() { "" } else { join(ctx.cache,"pass-${r.mode}-${r.tree}-${r.base}-${r.head}") } }
+
+fn pass(file: str) needs { std.sys.Fs } fails { std.sys.IoError } { if !file.is_empty() { write(file,"")? } }
+
+fn authorize(ctx: Ctx, r: Review, approved: str, paths: Vec<str>) needs { std.sys.Process, std.sys.Env } fails { std.sys.IoError, Refused } {
+    if approved != r.head || !paths.is_empty() { die("start from the approved base")? }
+    let real = Ctx { root: ctx.root.clone(), index: "-", tmp: ctx.tmp.clone(), cache: "" }
+    let argv = scoped(["git","diff","--cached","--quiet","HEAD"])
+    if !succeeds(real,argv)? { die("unapproved staged changes")? }
+}
+
+// The signed record of the whole candidate: the plan and every scoped blob.
+fn candidate(ctx: Ctx, r: Review, plan: str) -> str needs { std.sys.Process, std.sys.Env, std.sys.Fs } fails { std.sys.IoError, Refused } {
+    let listing = git(ctx,git_paths(["ls-tree","-r",r.tree.clone()]))?
+    let kept: Vec<str> = []
+    for line in lines(listing) {
+        let parts = std.text.split(line,"\t")
+        if parts.len() < 2 || !parts[1].starts_with("spec/verify/") { kept.push("$line\n") }
+    }
+    let file = join(ctx.tmp,"candidate")
+    write(file,"${sha_text(plan)} ${sha_text(std.text.join(kept,""))}\n")?
+    move file
+}
+
+fn review(ctx: Ctx, mode: str, args: Vec<str>) needs { std.sys.Process, std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, Refused, regex.Refused, std.Malformed } {
+    let r = trees(ctx,mode,args)?
+    if r.mode == "pages" { page_gate(ctx,r.tree)?; std.sys.Stdio.write_out("All release pages reviewed\n")?; return }
+    if r.mode == "range" { range_pages(ctx,r)? }
+    local_base(ctx,mut r)?
+    let paths: Vec<str> = []
+    changed(ctx,r.base,r.tree,mut paths)?
+    if paths.is_empty() && (r.mode == "index" || r.mode == "range") { return }
+    let passed = marker(ctx,r)
+    if !passed.is_empty() && std.sys.Fs.exists(passed)? { return }
+    let approved = approved_base(ctx,mut r,mut paths)?
+    let plan = features(ctx,r)?
+    in_scope(ctx,r,mut plan,paths)?
+    finish(ctx,r,plan.text,approved,paths,passed)?
+}
+
+fn finish(ctx: Ctx, r: Review, plan: str, approved: str, paths: Vec<str>, passed: str) needs { std.sys.Process, std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, Refused, std.Malformed } {
+    if r.mode == "plan" { std.sys.Stdio.write_out(plan)?; return }
+    let file = join(ctx.tmp,"plan")
+    write(file,plan)?
+    if r.signed { signature(ctx,r.tree,"plan",file)? }
+    if r.mode == "authorize" { authorize(ctx,r,approved,paths)?; return }
+    if r.mode == "check" && !paths.is_empty() && !succeeds(ctx,scoped(["git","diff","--quiet","HEAD",r.tree.clone()]))? { pass(passed)?; return }
+    let signed = candidate(ctx,r,plan)?
+    if r.mode == "candidate" { std.sys.Stdio.write_out(std.sys.Fs.read_text(signed)?)?; return }
+    if r.signed { signature(ctx,r.tree,"candidate",signed)? }
+    pass(passed)?
+}
+
+// Local checkpoints only (check, index) reuse OpenPencil results for identical inputs.
+// A new OpenPencil or a changed gate starts an empty cache.
+fn cache_dir(ctx: Ctx) -> str needs { std.sys.Process, std.sys.Env, std.sys.Fs } fails { std.sys.IoError } {
+    let argv = openpencil()
+    argv.push("--version")
+    let seed = text(ctx,argv) ?? ""
+    // The gate runs from its own workspace; without its sources there is nothing to key a cache on.
+    let sources = "tools/review/src"
+    if !std.sys.Fs.exists(sources)? { return "" }
+    let names: Vec<str> = []
+    for entry in std.sys.Fs.list(sources)? { names.push(entry.name.clone()) }
+    names.sort()
+    for name in names { seed = "$seed$name ${sha_file(join(sources,name))?}\n" }
+    let dir = join(ctx.root,"build/review/cache/${sha_text(seed)}")
+    std.sys.Fs.make_dir_all(dir)?
+    move dir
+}
+
+fn dispatch(mut ctx: Ctx, mode: str, args: Vec<str>) needs { std.sys.Process, std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, Refused, regex.Refused, std.Malformed } {
+    if mode == "max-audit" { max_audit(ctx)? }
+    else if mode == "derived" { derived(ctx)? }
+    else if mode == "organize" { organize(ctx,args)? }
+    else if mode == "preview" { preview(ctx,args)? }
+    else if mode == "deliver" || mode == "release" { ship(ctx,mode,args)? }
+    else {
+        if mode == "check" || mode == "index" { ctx.cache = cache_dir(ctx)? }
+        review(ctx,mode,args)?
+    }
+}
+
+// --root DIR names the repository under review; the default is the one holding this workspace.
+fn arguments(raw: Vec<str>) -> (str, Vec<str>) {
+    let root = ".."
+    let rest = Vec.new<str>()
+    let i: u64 = 0
+    while i < raw.len() {
+        if raw[i] == "--root" && i+1 < raw.len() { root = raw[i+1].clone(); i += 2; continue }
+        rest.push(raw[i].clone())
+        i += 1
+    }
+    (move root, move rest)
+}
+
+pub fn run_cli(raw: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Env, std.sys.Clock, std.sys.Process } fails { std.sys.IoError } {
+    let (root,args) = arguments(raw)
+    let mode = args.get(0) ?? "help"
+    if mode == "help" || mode == "--help" || mode == "-h" { std.sys.Stdio.write_out(HELP)?; return 0 }
+    let rest = Vec.new<str>()
+    for i in 1..args.len() { rest.push(args[i].clone()) }
+    let tmp = join(std.sys.temp_dir(),"vida-review-${std.sys.Process.pid()}-${std.sys.Clock.now()}")
+    std.sys.Fs.make_dir_all(tmp)?
+    let ctx = Ctx { root: move root, index: "", tmp: tmp.clone(), cache: "" }
+    let message = try { dispatch(mut ctx,mode,rest)?; "" } catch {
+        Refused { message } => message.clone(),
+        std.Malformed { .. } => "unreadable text",
+        regex.Refused { .. } => "invalid check pattern",
+        std.sys.IoError { path, .. } => "cannot read or write $path",
+    }
+    std.sys.Fs.remove_tree(tmp)?
+    if message.is_empty() { return 0 }
+    std.sys.Stdio.write_err_bytes(std.bytes.of_str("UI approval: $message\n"))?
+    1
+}
+
+test "release registry selects approved and released pages only" {
+    let row = "    Feature {{ name: \"a\", spec: \"a\", prefix: \"A-\", stage:"
+    let source = "fn registry() -> Vec<Feature> {\n    [\n$row .Approved, screens: [\"A-1\",\"A-2\"] }},\n$row .Design, screens: [\"A-3\"] }}\n    ]\n}\n"
+    let text = std.text.replace(std.text.replace(source,"{{","{"),"}}","}")
+    assert required_pages(text)? == ["A-1","A-2"]
+}

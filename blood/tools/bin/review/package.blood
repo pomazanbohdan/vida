@@ -1,0 +1,1 @@
+Package { name: "vida.review", entry: "vida.review.main", deps: [Dep { name: "vida.tools.review" }] }

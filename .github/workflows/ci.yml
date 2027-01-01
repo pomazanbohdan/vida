@@ -41,18 +41,33 @@ jobs:
           (cd "$RUNNER_TEMP" && npm install -g "@open-pencil/cli@$version")
           sudo install -d -m 755 /etc/vida
           printf '%s\n' "$SIGNERS" | sudo tee /etc/vida/allowed_signers >/dev/null
-          if ! git show "$BASE:.githooks/ui-review" > "$RUNNER_TEMP/ui-review"; then
+          # Approval is judged by the base's gate, never by the candidate's.
+          trusted="$RUNNER_TEMP/trusted"
+          if git cat-file -e "$BASE:blood/tools/review/src/sys.blood" 2>/dev/null; then
+            git worktree add --detach "$trusted" "$BASE"
+          elif git cat-file -e "$BASE:.githooks/ui-review" 2>/dev/null; then
+            git show "$BASE:.githooks/ui-review" > "$RUNNER_TEMP/ui-review"
+            bash "$RUNNER_TEMP/ui-review" ci "$BASE" "$GITHUB_SHA"
+            exit 0
+          else
+            # No gate in the base yet: the owner pins the reviewed gate sources.
             [[ "$PIN" =~ ^[0-9a-f]{64}$ ]]
-            cp .githooks/ui-review "$RUNNER_TEMP/ui-review"
-            echo "$PIN  $RUNNER_TEMP/ui-review" | sha256sum -c -
+            [[ "$(git ls-tree -r HEAD -- blood/tools/review blood/tools/bin/review .toolchain | sha256sum | cut -d' ' -f1)" == "$PIN" ]]
+            git worktree add --detach "$trusted" HEAD
           fi
-          bash "$RUNNER_TEMP/ui-review" ci "$BASE" "$GITHUB_SHA"
+          . "$trusted/.toolchain"
+          mkdir "$RUNNER_TEMP/trusted-blood"
+          cd "$RUNNER_TEMP/trusted-blood"
+          curl -fsSL --retry 3 "https://github.com/anomalyco/blood/releases/download/v$VERSION/blood-$VERSION-linux-x86_64.tar.gz" -o blood.tar.gz
+          echo "$LINUX_SHA256  blood.tar.gz" | sha256sum -c -
+          tar -xzf blood.tar.gz
+          cd "$trusted/blood"
+          "$RUNNER_TEMP/trusted-blood/blood" pkg fetch
+          git diff --exit-code -- package.lock
+          "$RUNNER_TEMP/trusted-blood/blood" run --frozen vida.review.main -- ci "$BASE" "$GITHUB_SHA" --root "$GITHUB_WORKSPACE"
+      - uses: ./.github/actions/blood
       - name: Test approval policy in a disposable repository
-        run: |
-          bash .githooks/ui-review-test "$RUNNER_TEMP/ui-review"
-          if ! cmp -s "$RUNNER_TEMP/ui-review" .githooks/ui-review; then
-            bash .githooks/ui-review-test
-          fi
+        run: bash .githooks/ui-review-test
       - id: scope
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
