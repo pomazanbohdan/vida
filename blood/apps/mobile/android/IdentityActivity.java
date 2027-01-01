@@ -103,6 +103,7 @@ public final class IdentityActivity extends Activity {
         final LinearLayout root = column(), content = column();
         final Button primary = button("",true);
         Runnable cleanup;
+        private LinearLayout head;
         LinearLayout column() {
             LinearLayout box = new LinearLayout(IdentityActivity.this);
             box.setOrientation(LinearLayout.VERTICAL);
@@ -129,7 +130,7 @@ public final class IdentityActivity extends Activity {
                         insets.getSystemWindowInsetRight()+dp(16),insets.getSystemWindowInsetBottom());
                 return insets;
             });
-            LinearLayout head = new LinearLayout(IdentityActivity.this);
+            head = new LinearLayout(IdentityActivity.this);
             head.setGravity(Gravity.CENTER_VERTICAL);
             Button back = button("←",false);
             back.setTextSize(26); back.setPadding(0,0,0,0);
@@ -159,8 +160,8 @@ public final class IdentityActivity extends Activity {
             root.addView(body,new LinearLayout.LayoutParams(-1,0,1));
         }
         Page body(View view) { content.addView(view,-1,-2); return this; }
-        Page emblem(boolean shield) {
-            View icon=new View(IdentityActivity.this) {
+        private View mark(boolean shield) {
+            return new View(IdentityActivity.this) {
                 @Override protected void onDraw(android.graphics.Canvas c) {
                     c.scale(getWidth()/64f,getHeight()/64f);
                     android.graphics.Paint p=new android.graphics.Paint(1);
@@ -180,8 +181,36 @@ public final class IdentityActivity extends Activity {
                     c.drawPath(line,p);
                 }
             };
+        }
+        Page emblem(boolean shield) {
+            View icon=mark(shield);
             int size=dp(shield?64:80);
             content.addView(icon,0,new LinearLayout.LayoutParams(size,size));
+            return this;
+        }
+        // The emblem shield and one sentence on a tinted pill.
+        Page warning(String text) {
+            LinearLayout pill = new LinearLayout(IdentityActivity.this);
+            pill.setGravity(Gravity.CENTER_VERTICAL);
+            pill.setPadding(dp(12),dp(6),dp(12),dp(6));
+            GradientDrawable back = new GradientDrawable();
+            back.setColor(accent & 0x00ffffff | 0x0f000000); back.setCornerRadius(dp(18));
+            pill.setBackground(back);
+            pill.addView(mark(true),dp(24),dp(24));
+            TextView label = new TextView(IdentityActivity.this);
+            label.setText(text); label.setTextSize(14); label.setTextColor(ink);
+            label.setPadding(dp(8),0,0,0);
+            pill.addView(label,new LinearLayout.LayoutParams(0,-2,1));
+            LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(-1,-2);
+            params.topMargin=dp(16);
+            content.addView(pill,params); return this;
+        }
+        // Keeps the actions at the bottom and centres the form in the room above them.
+        Page bottomActions(boolean back) {
+            if (!back) head.setVisibility(View.GONE);
+            content.setGravity(Gravity.CENTER_HORIZONTAL);
+            content.addView(new View(IdentityActivity.this),0,new LinearLayout.LayoutParams(0,0,1));
+            content.addView(new View(IdentityActivity.this),content.indexOfChild(primary),new LinearLayout.LayoutParams(0,0,1));
             return this;
         }
         Page note(String text) {

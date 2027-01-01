@@ -294,15 +294,13 @@ final class IdentityForms {
         count.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE); count.setTextSize(14); count.setTextColor(a.ink);
         count.setPadding(0,dp(6),0,0); box.addView(count);
         box.addView(confirmation,-1,-2);
-        CheckBox show=new CheckBox(a);
-        show.setText(t("bkp.show_password")); show.setTextColor(a.ink);
-        show.setMinHeight(dp(48)); show.setTextSize(16);
-        secret.bind(show); confirmation.bind(show);
-        show.setOnCheckedChangeListener((v,shown)->{secret.visible(shown);confirmation.visible(shown);});
-        box.addView(show);
-        IdentityActivity.Page d=page(t("rcv.save_profile")).emblem(true).body(box)
+        secret.hint(t("rcv.min_15_characters"));
+        IdentityActivity.Page d=page(t("rcv.save_profile")).body(box);
+        showBoth(d,box,secret,confirmation);
+        d.warning(t("rcv.forgotten_password_cannot_be_recovered"))
             .submit(t("rcv.save_profile"),null);
-        if (a.empty() && draft!=null && a.getIntent().getIntExtra("op",0)==8) d.secondary(t("button.not_now"),(p,i)->{
+        boolean firstRun = a.empty() && draft!=null && a.getIntent().getIntExtra("op",0)==8;
+        if (firstRun) d.secondary(t("button.not_now"),(p,i)->{
             if (!first.isEnabled() || a.isFinishing() || !d.active()) return;
             try { LocalAccount.create(a,draft); enterHome(); }
             catch(Exception ex) { error(t("prf.app_save_failed")); }
@@ -310,7 +308,7 @@ final class IdentityForms {
         repeat.setOnEditorActionListener((v,action,event)->{
             return confirmPassword(action,d,first,repeat,confirmation);
         });
-        d.navigate();
+        d.bottomActions(!firstRun).navigate();
         TextWatcher watch = new TextWatcher() {
             public void beforeTextChanged(CharSequence x,int i,int n,int b) {}
             public void onTextChanged(CharSequence x,int i,int n,int b) {}
@@ -321,6 +319,17 @@ final class IdentityForms {
         first.addTextChangedListener(watch); repeat.addTextChangedListener(watch); watch.afterTextChanged(null);
         d.primary.setOnClickListener(v -> sealProfile(name,d,secret,confirmation));
         d.cleanup = () -> { first.getText().clear(); repeat.getText().clear(); };
+    }
+    private void showBoth(IdentityActivity.Page d,LinearLayout box,PasswordField secret,PasswordField confirmation) {
+        Button show=d.button(t("bkp.show_password"),false);
+        show.setOnClickListener(v->{
+            boolean shown=!show.isSelected();
+            show.setSelected(shown);
+            show.setText(t(shown?"prf.app_hide_password":"bkp.show_password"));
+            secret.visible(shown); confirmation.visible(shown);
+        });
+        secret.bind(show); confirmation.bind(show);
+        box.addView(show,-1,-2);
     }
     private void store(byte[] sealed) throws IOException {
         synchronized (LocalAccount.class) {
