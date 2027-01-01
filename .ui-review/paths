@@ -243,3 +243,4 @@ v4-SET-01 spec/verify/test-changes.md
 v4-SET-01 docs/00-governance/precommit-gates.md
 v4-SET-01 blood/tools/gate/src/generated.blood
 v4-SET-01 blood/tools/gate/src/process.blood
+v4-SET-01 blood/tools/gate/src/selftest.blood

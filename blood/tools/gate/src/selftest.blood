@@ -72,7 +72,7 @@ fn selftest(root: Tree, selected: str) needs { std.sys.Fs, std.sys.Stdio, std.sy
         suite(tree,selected)?
     } catch {
         e => {
-            cleanup_failed(root,tree,tmp,linking)?
+            cleanup_failed(root,tree,tmp,false,linking)?
             fail e
         },
     }

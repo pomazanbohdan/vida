@@ -22,3 +22,4 @@
 - Тексти й кольори для Java | blood-index search i18n | FernandoX7/blood-i18n | own | Таблиці генеруються з каталогу VIDA; бібліотека перекладів не читає цей каталог для Java-екранів.
 - preserve_tests | blood-index search test assertion diff | none | refactor | причини видалення тестів читаються з git diff локальним розбором
 - gone_transitions | blood-index search navigation diff | none | refactor | порівняння переходів екранів із записаними причинами, власні дані макета
+- claim release checkout | blood-index search temporary directory lock snapshot | none | refactor | сталий знімок гейта на std.sys.Fs і git read-tree
