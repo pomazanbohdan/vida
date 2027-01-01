@@ -53,6 +53,13 @@ for color in red blue; do
   ffmpeg -v error -f lavfi -i "color=$color:s=200x320" -threads 1 -frames:v 1 "$color.png"
 done
 deny preview item red.png blue.png
+# The real Max UI skill belongs to the developer machine; the test brings its own.
+export HOME="$tmp/home"
+skill="$HOME/.codex/skills/ui-ux-pro-max"
+mkdir -p "$skill/references" "$skill/scripts"
+echo skill > "$skill/SKILL.md"
+echo rules > "$skill/references/pro-rules.md"
+echo 'print("### Result 1")' > "$skill/scripts/search.py"
 mkdir bin
 cat > bin/openpencil <<'EOF'
 #!/usr/bin/env bash
