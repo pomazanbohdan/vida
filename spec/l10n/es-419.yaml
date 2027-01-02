@@ -2912,3 +2912,14 @@ prf.app_manage_active_profile: {text: "Gestionar el perfil activo", source: "bbb
 prf.app_name_and_photo: {text: "Nombre y foto", source: "4d17ec", state: machine}
 prf.app_link_hint: {text: "En tu dispositivo de confianza, abre Perfil → Vincular dispositivo. La verificación de confianza aún no está disponible.", source: "ffe89a", state: machine}
 prf.app_backup_name_photo_file: {text: "Copia del nombre y la foto · .vida", source: "d0ec13", state: machine}
+data.relay_default_section: {text: "PREDETERMINADO", source: "c18920", state: machine}
+data.relay_vida_enabled: {text: "VIDA · activado", source: "c75d9c", state: machine}
+data.relay_vida_keeps_no_messages: {text: "Relé de VIDA · no guarda mensajes", source: "7c3851", state: machine}
+data.chats_notes_calls: {text: "Chats, notas, llamadas", source: "2fbb3f", state: machine}
+data.or_enter_address: {text: "O ESCRIBE UNA DIRECCIÓN", source: "420a02", state: machine}
+data.relay_address: {text: "Dirección del relé", source: "36fe02", state: machine}
+data.token_if_needed: {text: "Token, si se necesita", source: "e07228", state: machine}
+data.paste_token: {text: "Pega el token", source: "5ff176", state: machine}
+data.check_and_add: {text: "Comprobar y agregar", source: "f0f0e6", state: machine}
+data.checked_now_ms: {text: "Comprobado ahora · respuesta {$n} ms", source: "537bb3", state: machine}
+data.token_accepted: {text: "Token aceptado", source: "3f7e21", state: machine}

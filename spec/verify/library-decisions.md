@@ -35,3 +35,4 @@
 - RCV-16 за шаблоном | blood-index search android password form | none | own | платформна форма Android: обраний файл, пароль, дії внизу
 - DEV-02 за шаблоном | blood-index search qr scanner link device screen | none | refactor | прибрано невживаний Blood-дубль, камера і дії лишаються платформною формою Android
 - DEV-04 за шаблоном | blood-index search text invitation form | none | own | повноекранна платформна форма замість аркуша, рішення власника
+- код служби з власною збіркою образу поза картою компілятора | blood-index search compiler map gate | none | own | правило C8 гейта для deploy/relay, рішення власника 2027-01-02

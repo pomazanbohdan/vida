@@ -9,9 +9,7 @@ docs/00-governance/open-items-2026-12-28.md
 docs/00-governance/open-questions.md
 docs/00-governance/precommit-gates.md
 docs/00-governance/quality-refactoring.md
-docs/00-governance/refactoring-pwa-plan.md
 docs/00-governance/research-traceability.md
-docs/00-governance/spec-consolidation-plan.md
 docs/00-governance/ui-review.md
 docs/00-governance/working-agreement.md
 docs/01-product/composable-workspace-model.md

@@ -24,6 +24,12 @@ fn native_proof(tree: Tree) needs { std.sys.Process } fails { std.sys.IoError, R
     if actual != expected { fail Rejected { message: "C8 native sources changed. Verify Android and Windows app/kit maps before renewing native_proof." } }
 }
 
+// A deployed service is compiled by its own image build, not by this workspace.
+// It is covered only while that build and the workflow running it are present.
+fn service_source(path: str, build: str, workflow: str) -> bool {
+    path.starts_with("deploy/relay/src/") && build.contains("blood build vida.main") && workflow.contains("deploy/relay/**")
+}
+
 fn adapter(path: str) -> bool {
     for suffix in [".java",".kt",".kts",".c",".h",".cpp",".hpp",".js",".mjs",".ts",".tsx",".jsx",".rs",".swift",".go",".py"] {
         if path.ends_with(suffix) { return true }
@@ -31,17 +37,25 @@ fn adapter(path: str) -> bool {
     false
 }
 
+fn text_or_empty(tree: Tree, path: str) -> str needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    let full = join(tree.root,path)
+    if !std.sys.Fs.exists(full)? { return "" }
+    std.sys.Fs.read_text(full)?
+}
+
 fn component_files(tree: Tree, mapped: Set<str>) -> Vec<str> needs { std.sys.Process, std.sys.Fs } fails { std.sys.IoError, Rejected, std.Malformed, std.json.Bad } {
     let files = Vec.new<str>()
     let tests = compiled_tests(tree)?
     let native = native_sources()
     let staged = false
+    let build = text_or_empty(tree,"deploy/relay/Dockerfile")?
+    let workflow = text_or_empty(tree,".github/workflows/relay.yml")?
     let list = git(tree,["ls-files","-z","--cached","--others","--exclude-standard"])?
     for path in std.text.split(list,"\0") {
         if path.is_empty() || path.starts_with(".agents/") || path.starts_with(".claude/") { continue }
         if adapter(std.text.lower(path)) { files.push(path.clone()); continue }
         if native.contains(path) { staged = true; continue }
-        if !path.ends_with(".blood") || mapped.contains(path) || tests.contains(path) { continue }
+        if !path.ends_with(".blood") || mapped.contains(path) || tests.contains(path) || service_source(path,build,workflow) { continue }
         let source = strip_literals(std.sys.Fs.read_text(join(tree.root,path))?)?
         if source.contains("fn ") || source.contains("layer ") {
             fail Rejected { message: "C8 outside compiler map: $path" }
@@ -160,4 +174,13 @@ fn compiled_tests(tree: Tree) -> Set<str> needs { std.sys.Process } fails { std.
         if file.ends_with("/tests.blood") || file.ends_with("_tests.blood") { let _ = paths.insert("blood/$file") }
     }
     move paths
+}
+
+test "only a service with its own image build escapes the compiler map" {
+    let build = "RUN blood build vida.main -o /relay"
+    let workflow = "paths: [deploy/relay/**]"
+    assert service_source("deploy/relay/src/main.blood",build,workflow)
+    assert !service_source("deploy/relay/src/main.blood","",workflow)
+    assert !service_source("deploy/relay/src/main.blood",build,"")
+    assert !service_source("deploy/other/src/main.blood",build,workflow)
 }

@@ -30,6 +30,7 @@ rules:
   - {path: "blood/**", fate: keep}
   - {path: "test-app/**", fate: keep}
   - {path: ".github/**", fate: keep}
+  - {path: "deploy/**", fate: keep, note: "Розгортання ретранслятора"}
   - {path: ".githooks/**", fate: keep}
   - {path: ".ui-review/**", fate: keep, note: "Погоджені порівняння UI та відокремлені підписи власника"}
   - {path: ".agents/**", fate: keep}
