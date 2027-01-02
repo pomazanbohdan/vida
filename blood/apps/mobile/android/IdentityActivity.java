@@ -77,7 +77,9 @@ public final class IdentityActivity extends Activity {
         super.onActivityResult(request,result,data);
         if (forms != null) {
             forms.picking = false;
-            forms.receive(request,result == RESULT_OK ? data : null);
+            Intent answer = result == RESULT_OK ? data : null;
+            if (request==IdentityForms.RELAY_FILE) forms.relayPicked(answer);
+            else forms.receive(request,answer);
         }
         if (result != RESULT_OK && history.isEmpty()) finish();
     }

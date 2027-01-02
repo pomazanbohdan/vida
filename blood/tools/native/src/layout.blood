@@ -49,7 +49,7 @@ fn android_layout(screen: std.json.DocNode, icons: std.json.DocNode) -> str {
         out.push_str("const ${names[i]}: f32 = $dimension\n")
     }
     if !row_glyphs(group,icons,mut out) { return "" }
-    let symbols: Vec<str> = ["package","image","copy","globe","triangle-alert","arrow-left","wifi","search","notebook-pen","folder-kanban","monitor","user-plus","users","message-circle","notebook-text","check-check","ellipsis","user-round","monitor-smartphone","settings","lock","sun-moon","download","check"]
+    let symbols: Vec<str> = ["package","image","copy","globe","triangle-alert","arrow-left","wifi","search","notebook-pen","folder-kanban","monitor","user-plus","users","message-circle","notebook-text","check-check","ellipsis","user-round","monitor-smartphone","settings","lock","sun-moon","download","check","route"]
     for i in 0..symbols.len() {
         let body = vector(vida.ir.text(icons,symbols[i]))
         if body.is_empty() { return "" }

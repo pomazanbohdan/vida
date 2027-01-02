@@ -1,0 +1,422 @@
+namespace vida.android
+
+// DATA-08 network and the screens inside it: one relay, adding, confirming, removal and state.
+const R_LIST: u32 = 0u32
+const R_CARD: u32 = 1u32
+const R_ADD: u32 = 2u32
+const R_CONFIRM: u32 = 3u32
+const R_REMOVE: u32 = 4u32
+const R_STATE: u32 = 5u32
+
+// Requests the platform serves for these screens.
+const OP_SAVE: u32 = 14u32
+const OP_CHECK: u32 = 15u32
+const OP_SCAN: u32 = 16u32
+const OP_FILE: u32 = 17u32
+
+// Keeps the stored list, sealed tokens included, within the buffer that carries it to Java.
+const RELAY_LIMIT: u64 = 12u64
+
+fn relay_host(url: str) -> str { std.text.strip_prefix(url,"https://") ?? url.clone() }
+
+fn relay_at(s: vida.ui.State, url: str) -> Option<u64> {
+    for i in 0..s.relays.list.len() {
+        if s.relays.list[i].url == url { return .Some(i) }
+    }
+    .None
+}
+
+fn relay_enabled(s: vida.ui.State, url: str) -> bool {
+    match relay_at(s,url) { .Some(i) => s.relays.list[i].on, .None => true }
+}
+
+fn relay_sealed(s: vida.ui.State, url: str) -> str {
+    match relay_at(s,url) { .Some(i) => s.relays.list[i].token.clone(), .None => "" }
+}
+
+// An entry for `url`, made when there is none. Ours gets one only to remember its switch.
+fn relay_entry(mut s: vida.ui.State, url: str) -> u64 {
+    if relay_at(s,url) is .Some(i) { return i }
+    s.relays.list.push(vida.ui.RelayItem { url: url.clone(), on: true, token: "" })
+    s.relays.list.len() - 1u64
+}
+
+fn relay_save(mut s: vida.ui.State) {
+    s.relay_job = std.json.encode(s.relays)
+    s.request = OP_SAVE
+}
+
+fn relay_open(mut s: vida.ui.State, view: u32) {
+    s.relay_view = view
+    s.relay_note = ""
+    s.relay_check = 0
+}
+
+// `kind` says whether the token is as typed or already sealed.
+fn relay_ask_platform(mut s: vida.ui.State, url: str, kind: str, token: str) {
+    if s.relay_check == 1 { return }
+    s.relay_check = 1
+    s.relay_seq += 1
+    s.relay_note = ""
+    s.relay_job = "$url\n$kind\n$token\n${s.relay_seq}"
+    s.request = OP_CHECK
+}
+
+fn relay_check_current(mut s: vida.ui.State) {
+    let url = s.relay_url.clone()
+    let typed = std.text.trim(s.relay_token).clone()
+    if !typed.is_empty() && s.relay_view != R_STATE { relay_ask_platform(mut s,url,"plain",typed) }
+    else { let sealed = relay_sealed(s,url); relay_ask_platform(mut s,url,"sealed",sealed) }
+}
+
+// A scanned or opened value leads to the confirmation, never straight into the list.
+fn relay_offer(mut s: vida.ui.State, value: str) {
+    match vida.identity.relay_address(value) {
+        // Nothing typed or sealed for another relay may travel with this one.
+        .Some(url) => { s.relay_url = url.clone(); s.relay_token = ""; s.relay_address = ""; s.relay_sealed = ""; relay_open(mut s,R_CONFIRM) }
+        .None => { s.relay_note = "data.relay_not_responding" }
+    }
+}
+
+fn relay_check_and_add(mut s: vida.ui.State) {
+    // One check at a time: a second tap must not change whom the first one asked.
+    if s.relay_check == 1 { return }
+    s.relay_sealed = ""
+    match vida.identity.relay_address(s.relay_address) {
+        .Some(url) => { s.relay_url = url.clone(); relay_check_current(mut s) }
+        .None => { s.relay_note = "data.relay_not_responding" }
+    }
+}
+
+fn relay_store(mut s: vida.ui.State, url: str, sealed: str) {
+    if url == vida.identity.DEFAULT_RELAY { return }
+    let known = relay_at(s,url) is .Some(_)
+    let full = !known && s.relays.list.len() >= RELAY_LIMIT
+    if full { s.relay_note = "data.relay_not_responding"; return }
+    let i = relay_entry(mut s,url)
+    // A link or a QR carries no token: adding a known relay again keeps the one it has.
+    if !sealed.is_empty() { s.relays.list[i].token = sealed.clone() }
+    relay_save(mut s)
+}
+
+// The platform's answer: milliseconds, the sealed token and the address asked.
+fn relay_answer(mut s: vida.ui.State, answer: str) {
+    let parts = std.text.split(answer,"\n")
+    if parts.len() != 4 || s.relay_check != 1 || parts[2] != s.relay_url || parts[3] != "${s.relay_seq}" { return }
+    let ms = std.num.parse_i64(parts[0]) ?? -1i64
+    s.relay_ms = ms
+    s.relay_check = 2
+    if s.relay_view == R_STATE { return }
+    if ms < 0 { s.relay_note = "data.relay_not_responding"; return }
+    if s.relay_view == R_ADD {
+        // The check passed: the person confirms, and the sealed token waits for that.
+        s.relay_token = ""
+        s.relay_sealed = parts[1].clone()
+        relay_open(mut s,R_CONFIRM)
+    } else if s.relay_view == R_CONFIRM {
+        let url = s.relay_url.clone()
+        let sealed = parts[1].clone()
+        relay_open(mut s,R_LIST)
+        s.relay_address = ""
+        s.relay_note = "data.relay_added"
+        relay_store(mut s,url,sealed)
+    }
+}
+
+fn relay_back(mut s: vida.ui.State) -> bool {
+    if s.slot != vida.ui.DATA_08 || s.relay_view == R_LIST { return false }
+    let view = match s.relay_view {
+        R_CONFIRM => R_ADD
+        R_REMOVE | R_STATE => R_CARD
+        _ => R_LIST
+    }
+    relay_open(mut s,view)
+    true
+}
+
+fn relay_remove_current(mut s: vida.ui.State) {
+    let kept = Vec.new<vida.ui.RelayItem>()
+    for i in 0..s.relays.list.len() {
+        if s.relays.list[i].url != s.relay_url { kept.push(s.relays.list[i].clone()) }
+    }
+    s.relays.list = move kept
+    relay_open(mut s,R_LIST)
+    s.relay_note = "data.relay_removed"
+    relay_save(mut s)
+}
+
+fn relay_toggle(mut s: vida.ui.State, action: str) {
+    if action == "use" { s.relays.off = !s.relays.off }
+    else if action == "calls" { s.relays.calls = !s.relays.calls }
+    else {
+        let i = relay_entry(mut s,s.relay_url)
+        s.relays.list[i].on = !s.relays.list[i].on
+    }
+    relay_save(mut s)
+}
+
+fn relay_tap(mut s: vida.ui.State, action: str) {
+    if action.starts_with("open ") {
+        s.relay_url = std.text.strip_prefix(action,"open ") ?? ""
+        relay_open(mut s,R_CARD)
+        return
+    }
+    match action {
+        "use" | "calls" | "on" => relay_toggle(mut s,action)
+        "add" => { s.relay_address = ""; s.relay_token = ""; s.relay_sealed = ""; relay_open(mut s,R_ADD) }
+        "state" => { relay_open(mut s,R_STATE); relay_check_current(mut s) }
+        "remove" => relay_open(mut s,R_REMOVE)
+        "removed" => relay_remove_current(mut s)
+        "check" => relay_check_current(mut s)
+        "submit" => relay_check_and_add(mut s)
+        "connect" => relay_confirm(mut s)
+        "scan" => { s.request = OP_SCAN }
+        "file" => { s.request = OP_FILE }
+        "back" => { let _ = relay_back(mut s) }
+        _ => {}
+    }
+}
+
+// The confirmation checks once more, with the token typed a moment ago or the one kept for this relay.
+fn relay_confirm(mut s: vida.ui.State) {
+    let url = s.relay_url.clone()
+    let sealed = if s.relay_sealed.is_empty() { relay_sealed(s,url) } else { s.relay_sealed.clone() }
+    relay_ask_platform(mut s,url,"sealed",sealed)
+}
+
+fn relay_update(mut s: vida.ui.State, msg: vida.ui.Msg) -> bool {
+    match msg {
+        .Relay(action) => relay_tap(mut s,action)
+        .RelayAddress(value) => { s.relay_address = value.clone(); s.relay_note = "" }
+        .RelayToken(value) => { s.relay_token = value.clone(); s.relay_note = "" }
+        _ => return false
+    }
+    true
+}
+
+fn relay_address_changed(move value: str) -> vida.ui.Msg { .RelayAddress(move value) }
+fn relay_token_changed(move value: str) -> vida.ui.Msg { .RelayToken(move value) }
+
+fn relay_row(p: vida.ui.Palette, mut v: ui.View<vida.ui.Msg>, key: str, title: str, detail: str, action: str) {
+    let card = v.style(ui.Style { bg: .Some(color(p.card)), radius: 16.0 })
+    v.stack(key, ui.Box { min_h: 58.0 }) { mut v =>
+        let tappable = !action.is_empty()
+        if tappable {
+            v.button_box("open","",.Fill,.Fill,card,.Relay(action.clone()))
+            v.describe_label(if detail.is_empty() { title.clone() } else { "$title. $detail" })
+        } else {
+            v.col("card",ui.Box { h: .Fill, style: card }) { mut v => v.decorative() }
+        }
+        v.row("face",ui.Box { min_h: 58.0, pad: ui.Insets.all(12.0), gap: 10.0, align: .Center }) { mut v =>
+            if tappable { v.decorative() }
+            v.col("copy",ui.Box { gap: 3.0 }) { mut v =>
+                caption(p,mut v,"heading",title,TITLE)
+                if !detail.is_empty() { caption(p,mut v,"hint",detail,HINT) }
+            }
+            if tappable { mark(p,mut v,"end","next") }
+        }
+    }
+}
+
+fn relay_switch(p: vida.ui.Palette, mut v: ui.View<vida.ui.Msg>, key: str, title: str, detail: str, on: bool, action: str) {
+    let card = v.style(ui.Style { bg: .Some(color(p.card)), radius: 16.0 })
+    let track = v.style(ui.Style { bg: .Some(color(if on { p.primary } else { p.muted })), radius: 14.0 })
+    let knob = v.style(ui.Style { bg: .Some(color(if on { p.on_primary } else { p.card })), radius: 11.0 })
+    v.stack(key, ui.Box { min_h: 58.0 }) { mut v =>
+        v.button_box("flip","",.Fill,.Fill,card,.Relay(action.clone()))
+        v.describe_label("$title ${if on { "✓" } else { "○" }} $detail")
+        v.row("face",ui.Box { min_h: 58.0, pad: ui.Insets.all(12.0), gap: 10.0, align: .Center }) { mut v =>
+            v.decorative()
+            v.col("copy",ui.Box { gap: 3.0 }) { mut v =>
+                caption(p,mut v,"heading",title,TITLE)
+                if !detail.is_empty() { caption(p,mut v,"hint",detail,HINT) }
+            }
+            v.col("track",ui.Box { w: .Fixed(48.0), h: .Fixed(28.0), style: track, pad: ui.Insets.all(3.0), align: if on { .End } else { .Start } }) { mut v =>
+                v.col("knob",ui.Box { w: .Fixed(22.0), h: .Fixed(22.0), style: knob }) { mut _v => }
+            }
+        }
+    }
+}
+
+fn relay_button(p: vida.ui.Palette, mut v: ui.View<vida.ui.Msg>, key: str, title: str, action: str) {
+    let fill = v.style(ui.Style { bg: .Some(color(p.primary)), radius: BUTTON_R })
+    let text = v.style(ui.Style { color: .Some(color(p.on_primary)), font: ui.Font.sized(TITLE,ui.FACE_SEMIBOLD), text_align: .Some(.Center) })
+    v.stack(key, ui.Box { min_h: BUTTON_H }) { mut v =>
+        v.button_box("action","",.Fill,.Fill,fill,.Relay(action.clone()))
+        v.describe_label(title)
+        v.col("label", ui.Box { h: .Fill, justify: .Center, align: .Center }) { mut v =>
+            v.decorative()
+            v.text_box("text",title,.Fill,.Hug,text)
+        }
+    }
+}
+
+// A token shows as dots; the field under them keeps the real text out of sight.
+fn relay_input(p: vida.ui.Palette, mut v: ui.View<vida.ui.Msg>, key: str, label: str, value: str, secret: bool) {
+    caption(p,mut v,"${key}label",label,HINT)
+    let style = v.style(ui.Style { bg: .Some(color(p.card)), color: .Some(color(if secret { p.card } else { p.fg })),
+        border: .Some(color(p.muted)), border_w: 1.0, radius: 14.0, font: ui.Font.sized(TITLE,ui.FACE_REGULAR) })
+    let spec = ui.FieldSpec { h: .Fixed(52.0), style }
+    v.stack(key, ui.Box { min_h: 52.0 }) { mut v =>
+        if secret { v.field("input","",value,spec,relay_token_changed) } else { v.field("input","",value,spec,relay_address_changed) }
+        v.describe_label(label)
+        if secret && !value.is_empty() {
+            let dots = std.text.Builder.new()
+            let count = 0u64
+            for _ in value.chars() { if count < 32 { dots.push_str("•") }; count += 1 }
+            v.col("mask",ui.Box { h: .Fill, justify: .Center, pad: ui.Insets.all(12.0) }) { mut v =>
+                v.decorative()
+                caption(p,mut v,"dots",dots.finish(),TITLE)
+            }
+        }
+    }
+}
+
+fn relay_state_line(s: vida.ui.State, dict: std.json.DocNode, url: str) -> str {
+    let on = relay_enabled(s,url) && !s.relays.off
+    if !on { return vida.ui.tr(dict,"data.disabled","Disabled") }
+    if url == vida.identity.DEFAULT_RELAY { return vida.ui.tr(dict,"data.relay_vida_enabled","Enabled") }
+    vida.ui.tr(dict,"data.enabled","Enabled")
+}
+
+fn relay_list(p: vida.ui.Palette, s: vida.ui.State, dict: std.json.DocNode, mut v: ui.View<vida.ui.Msg>) {
+    caption(p,mut v,"body",vida.ui.tr(dict,"data.relays_deliver_and_help_find_channels",""),HINT)
+    relay_switch(p,mut v,"use",vida.ui.tr(dict,"data.use_relays","Use relays"),"",!s.relays.off,"use")
+    relay_switch(p,mut v,"calls",vida.ui.tr(dict,"data.calls_always_via_relay","Calls always via relay"),
+        vida.ui.tr(dict,"data.other_party_cant_see_your_ip",""),s.relays.calls,"calls")
+    caption(p,mut v,"default",vida.ui.tr(dict,"data.relay_default_section","Default"),HINT)
+    let ours = vida.identity.DEFAULT_RELAY
+    relay_row(p,mut v,"ours",relay_host(ours),relay_state_line(s,dict,ours),"open $ours")
+    let headed = false
+    for i in 0..s.relays.list.len() {
+        let url = s.relays.list[i].url.clone()
+        if url == ours { continue }
+        if !headed { caption(p,mut v,"mine",vida.ui.tr(dict,"data.heading_my_space","My space"),HINT); headed = true }
+        relay_row(p,mut v,"relay$i",relay_host(url),relay_state_line(s,dict,url),"open $url")
+    }
+    relay_button(p,mut v,"add",vida.ui.tr(dict,"button.add_relay","Add relay"),"add")
+}
+
+fn relay_card(p: vida.ui.Palette, s: vida.ui.State, dict: std.json.DocNode, mut v: ui.View<vida.ui.Msg>) {
+    let ours = s.relay_url == vida.identity.DEFAULT_RELAY
+    if ours { caption(p,mut v,"body",vida.ui.tr(dict,"data.relay_vida_keeps_no_messages",""),HINT) }
+    relay_switch(p,mut v,"on",vida.ui.tr(dict,"data.enabled","Enabled"),"",relay_enabled(s,s.relay_url),"on")
+    relay_row(p,mut v,"through",vida.ui.tr(dict,"data.what_goes_through_relay",""),vida.ui.tr(dict,"data.chats_notes_calls",""),"")
+    relay_row(p,mut v,"state",vida.ui.tr(dict,"data.state","State"),"","state")
+    if !ours { relay_row(p,mut v,"remove",vida.ui.tr(dict,"inf.remove_relay","Remove relay"),"","remove") }
+}
+
+fn relay_adding(p: vida.ui.Palette, s: vida.ui.State, dict: std.json.DocNode, mut v: ui.View<vida.ui.Msg>) {
+    caption(p,mut v,"body",vida.ui.tr(dict,"chat.chl23.qr_file_or_link",""),HINT)
+    relay_row(p,mut v,"scan",vida.ui.tr(dict,"chat.chl09.scan_qr","Scan QR"),"","scan")
+    relay_row(p,mut v,"file",vida.ui.tr(dict,"chat.chl09.open_a_file_with_a","Open a file"),"","file")
+    caption(p,mut v,"manual",vida.ui.tr(dict,"data.or_enter_address",""),HINT)
+    relay_input(p,mut v,"address",vida.ui.tr(dict,"data.relay_address","Address"),s.relay_address,false)
+    relay_input(p,mut v,"token",vida.ui.tr(dict,"data.token_if_needed","Token"),s.relay_token,true)
+    relay_button(p,mut v,"submit",vida.ui.tr(dict,"data.check_and_add","Check and add"),"submit")
+}
+
+fn relay_status(p: vida.ui.Palette, s: vida.ui.State, dict: std.json.DocNode, mut v: ui.View<vida.ui.Msg>) {
+    caption(p,mut v,"body",relay_host(s.relay_url),HINT)
+    if s.relay_check == 2 && s.relay_ms < 0 {
+        relay_row(p,mut v,"down",vida.ui.tr(dict,"data.relay_unavailable","Unavailable"),"","")
+    } else if s.relay_check == 2 {
+        let dollar = "$"
+        let line = std.text.replace(vida.ui.tr(dict,"data.checked_now_ms","{$$n} ms"),"{${dollar}n}","${s.relay_ms}")
+        relay_row(p,mut v,"works",vida.ui.tr(dict,"status.works","Works"),line,"")
+        if s.relay_url == vida.identity.DEFAULT_RELAY || !relay_sealed(s,s.relay_url).is_empty() {
+            relay_row(p,mut v,"access",vida.ui.tr(dict,"dev.access","Access"),vida.ui.tr(dict,"data.token_accepted",""),"")
+        }
+    }
+    relay_button(p,mut v,"check",vida.ui.tr(dict,"button.check","Check"),"check")
+}
+
+fn relay_title(s: vida.ui.State, dict: std.json.DocNode) -> str {
+    match s.relay_view {
+        R_CARD => relay_host(s.relay_url)
+        R_ADD => vida.ui.tr(dict,"button.add_relay","Add relay")
+        R_CONFIRM => vida.ui.tr(dict,"data.connect_relay","Connect relay")
+        R_REMOVE => vida.ui.tr(dict,"inf.remove_relay_question","Remove relay?")
+        R_STATE => vida.ui.tr(dict,"data.relay_status","Relay status")
+        _ => vida.ui.tr(dict,"set.set01.network","Network")
+    }
+}
+
+fn relay_screen(p: vida.ui.Palette, s: vida.ui.State, dict: std.json.DocNode, mut v: ui.View<vida.ui.Msg>) {
+    let screen = v.style(ui.Style { bg: .Some(color(p.bg)) })
+    v.scroll("relays${s.relay_view}",ui.Box { h: .Fill, style: screen, gap: 10.0, pad: ui.Insets { top: 48.0, left: EDGE, right: EDGE, bottom: 32.0 } }) { mut v =>
+        v.row("header",ui.Box { gap: 8.0, align: .Center }) { mut v =>
+            let back = if s.relay_view == R_LIST { vida.ui.Msg.Back } else { vida.ui.Msg.Relay("back") }
+            header_action(p,mut v,"back",vida.ui.tr(dict,"button.back",vida.ui.BACK),back)
+            caption(p,mut v,"heading",relay_title(s,dict),22.0)
+        }
+        if !s.relay_note.is_empty() { caption(p,mut v,"body-note",vida.ui.tr(dict,s.relay_note,s.relay_note),HINT) }
+        match s.relay_view {
+            R_CARD => relay_card(p,s,dict,mut v)
+            R_ADD => relay_adding(p,s,dict,mut v)
+            R_CONFIRM => {
+                caption(p,mut v,"body",relay_host(s.relay_url),HINT)
+                relay_button(p,mut v,"connect",vida.ui.tr(dict,"data.connect_relay","Connect relay"),"connect")
+            }
+            R_REMOVE => {
+                caption(p,mut v,"body",relay_host(s.relay_url),HINT)
+                relay_button(p,mut v,"removed",vida.ui.tr(dict,"inf.remove_relay","Remove relay"),"removed")
+            }
+            R_STATE => relay_status(p,s,dict,mut v)
+            _ => relay_list(p,s,dict,mut v)
+        }
+    }
+}
+
+test "a relay is added only after a check and a confirmation" {
+    let s = vida.ui.State { slot: vida.ui.DATA_08 }
+    relay_tap(mut s,"add")
+    s.relay_address = "Relay.Example.org"
+    relay_tap(mut s,"submit")
+    assert s.request == OP_CHECK && s.relay_job == "https://relay.example.org\nsealed\n\n1"
+    relay_answer(mut s,"-1\n\nhttps://relay.example.org\n1")
+    assert s.relay_view == R_ADD && s.relays.list.is_empty() && s.relay_note == "data.relay_not_responding"
+    s.relay_token = "secret"
+    relay_tap(mut s,"submit")
+    assert s.relay_job == "https://relay.example.org\nplain\nsecret\n2"
+    relay_answer(mut s,"12\nb2xk\nhttps://relay.example.org\n1")
+    assert s.relay_check == 1
+    relay_answer(mut s,"12\nc2VhbGVk\nhttps://relay.example.org\n2")
+    assert s.relay_view == R_CONFIRM && s.relay_token.is_empty() && s.relays.list.is_empty()
+    relay_tap(mut s,"connect")
+    assert s.relay_job == "https://relay.example.org\nsealed\nc2VhbGVk\n3"
+    relay_answer(mut s,"15\nc2VhbGVk\nhttps://relay.example.org\n3")
+    assert s.request == OP_SAVE && s.relay_view == R_LIST && s.relays.list.len() == 1
+    assert s.relays.list[0].token == "c2VhbGVk"
+}
+
+test "a token sealed for one relay never travels to another" {
+    let s = vida.ui.State { slot: vida.ui.DATA_08 }
+    relay_tap(mut s,"add")
+    s.relay_address = "a.example"
+    s.relay_token = "secret"
+    relay_tap(mut s,"submit")
+    s.relay_address = "b.example"
+    relay_tap(mut s,"submit")
+    assert s.relay_url == "https://a.example"
+    relay_answer(mut s,"5\nsealed-a\nhttps://a.example\n1")
+    assert s.relay_view == R_CONFIRM && relay_back(mut s)
+    relay_offer(mut s,"https://b.example")
+    relay_tap(mut s,"connect")
+    assert s.relay_job == "https://b.example\nsealed\n\n2"
+}
+
+test "a scanned relay keeps its kept token and ours is never removed" {
+    let s = vida.ui.State { slot: vida.ui.DATA_08 }
+    relay_store(mut s,"https://a.example","kept")
+    relay_offer(mut s,"https://a.example")
+    assert s.relay_view == R_CONFIRM
+    relay_tap(mut s,"connect")
+    assert s.relay_job == "https://a.example\nsealed\nkept\n1"
+    relay_store(mut s,vida.identity.DEFAULT_RELAY,"x")
+    assert s.relays.list.len() == 1
+    s.relay_url = vida.identity.DEFAULT_RELAY
+    relay_tap(mut s,"on")
+    assert !relay_enabled(s,vida.identity.DEFAULT_RELAY)
+    assert relay_back(mut s) && s.relay_view == R_ADD && relay_back(mut s) && !relay_back(mut s)
+}

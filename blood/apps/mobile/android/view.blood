@@ -80,6 +80,10 @@ fn draw(s: vida.ui.State, mut v: ui.View<vida.ui.Msg>) {
         settings_page(p,s,dict,mut v)
         return
     }
+    if s.slot == vida.ui.DATA_08 {
+        relay_screen(p,s,dict,mut v)
+        return
+    }
     if vida.ui.format_index(s.slot) < 4 {
         format_sheet(p,s,rows,dict,mut v)
         return
@@ -303,6 +307,7 @@ fn settings_page(p: vida.ui.Palette, s: vida.ui.State, dict: std.json.DocNode, m
         shell_row(p,mut v,"devices",vida.ui.tr(dict,"nav.devices","Devices"),vida.ui.PRF_01)
         detail_row(p,mut v,"theme",vida.ui.tr(dict,"set.set01.theme","Theme"),vida.ui.tr(dict,"set.set01.system_default","System"),0)
         shell_row(p,mut v,"globe",vida.ui.tr(dict,"set.set01.language","Language"),vida.ui.SET_03)
+        detail_row(p,mut v,"route",vida.ui.tr(dict,"set.set01.network","Network"),"relay.pomazan.xyz",vida.ui.DATA_08)
         shell_row(p,mut v,"saveProfile",vida.ui.tr(dict,"rcv.save_profile","Save profile"),vida.ui.RCV_01)
     }
 }

@@ -243,7 +243,7 @@ DATA-04	layout	—	—	—	portable-export	—
 DATA-05	variant	—	—	SET-01	storage-provider	—
 DATA-06	variant	—	—	SET-01	signed-log-engine, storage-provider	—
 DATA-07	variant	—	—	SET-01	storage-provider	—
-DATA-08	direct	messenger/REQ-CHAT-029@review	messenger/data	—	messenger-forum, § Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
+DATA-08	direct	messenger/REQ-CHAT-029@review,settings/REQ-SET-003@approved	messenger/data	—	messenger-forum, § Доповнення 2026-12-26	durable-delivery-contract,e2ee-calls-conformance
 DATA-09	layout	—	—	—	messenger-forum	—
 DATA-10	layout	—	—	—	tor-network-mode	—
 DATA-11	layout	—	—	—	tor-network-mode	—

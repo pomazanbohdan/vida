@@ -42,7 +42,7 @@ final class LocalAccount {
         if (!java.util.Arrays.equals(bytes,f.readFully())) throw new IOException();
     }
     private static final String INDEX="profiles.v2";
-    private static byte[] crypt(byte[] data,boolean seal) throws Exception {
+    static byte[] crypt(byte[] data,boolean seal) throws Exception {
         Cipher cipher=Cipher.getInstance("AES/GCM/NoPadding");
         if (seal) cipher.init(Cipher.ENCRYPT_MODE,key(true));
         else cipher.init(Cipher.DECRYPT_MODE,key(false),new GCMParameterSpec(128,data,0,12));

@@ -9,11 +9,14 @@ Package {
         Dep { name: "blood_android_fs", allow_ffi: true },
         Dep { name: "i18n" },
         Dep { name: "vida.ui" },
+        Dep { name: "iroh", caps: [.Clock, .Net, .Random] },
+        Dep { name: "iroh.live", caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler], allow_ffi: true },
+        Dep { name: "bquic.native", source: .Git { url: "https://github.com/pomazanbohdan/bquic.git", rev: "4e9261fb1095f23e757df07d1e1fa897faee16e6", path: "pkg/bquic/native" }, allow_ffi: true },
         Dep { name: "ui", source: .Blood, allow_ffi: true, allow_callbacks: ["blood_ui_live_relayout_cb"] },
         Dep { name: "ui.android", source: .Blood, allow_ffi: true },
     ]
     ffi: .Some { value: Ffi {
-        symbols: ["blood_android_open", "blood_android_close", "blood_android_event", "blood_android_snapshot", "vida_recovery_policy", "vida_envelope", "vida_avatar_axis", "vida_qr_read", "vida_avatar_side", "vida_pick_options", "vida_avatar_bounds", "vida_invite_address", "vida_invite_valid", "vida_text", "vida_color"]
+        symbols: ["blood_android_open", "blood_android_close", "blood_android_event", "blood_android_snapshot", "vida_recovery_policy", "vida_envelope", "vida_avatar_axis", "vida_qr_read", "vida_avatar_side", "vida_pick_options", "vida_avatar_bounds", "vida_invite_address", "vida_invite_valid", "vida_text", "vida_color", "vida_relay_check"]
         common: Link {
             c_sources: [
                 "android/host/native_activity.c",

@@ -1,4 +1,5 @@
-v4-NAV-01 NAV-01/profile 8b32d96b48b8f15f357bf75854fc1437846366a8f3e6005773ae1bee85d9b4a0 Fixed Profile label and settings route
-v4-NAV-03 NAV-03/profile b9e950cb7cec7a5e28be0e5e4d20dfbac431acee306b4d536e65216b8bffb5f8 Full width profile rows with active check
-v4-PRF-01 PRF-01/profile 2173c177a43688a1ca54bf18ea40d11dcfaf6512dcba0b36114179982ad87122 QR before device list and invitation address share
-v4-SET-01 SET-01/profile dfcae3056c835bcefc031bf23ceeda86dc98b57033a21ebf30909b9d58bd7bfa Selected profile settings
+relay-entry SET-01/profile ee124156e019dc5529fd019a63adfbb901b583380b4e8daf4e7644d7913ee8c0 Row Network opens DATA-08
+relay-list DATA-08/relays 27c71ff593657df54c39dfcf4d4f9533d753e8b1d217b7c736a99694bd6c7261 VIDA relay listed as default
+relay-card DATA-18/vida d61e061e6ab9acf7a24b59fb7b717593d648a9040fda2cae494453703cc7f9d5 VIDA relay card without storage and removal
+relay-add DATA-09/address b69bee2bf68bc3dc5e7ecc244defd80f398674f27043966a678fc0c941ad807e Add relay by HTTPS address and hidden token
+relay-test DATA-29/vida c09f66963bb88a041e9e2318d620ca0d2303fcedce186731398bff5cbeb0d2e6 Real relay check with DATA-30 on failure

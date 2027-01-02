@@ -2912,3 +2912,17 @@ prf.app_manage_active_profile: {text: "Керувати активним про�
 prf.app_name_and_photo: {text: "Ім’я і фото", source: "4d17ec", state: machine}
 prf.app_link_hint: {text: "На довіреному пристрої відкрийте Профіль → Під’єднати пристрій. Перевірка довіри поки недоступна.", source: "ffe89a", state: machine}
 prf.app_backup_name_photo_file: {text: "Копія імені й фото · .vida", source: "d0ec13", state: machine}
+data.relay_default_section: {text: "ЗА ЗАМОВЧУВАННЯМ", source: "c18920", state: reviewed}
+data.relay_vida_enabled: {text: "VIDA · увімкнений", source: "c75d9c", state: reviewed}
+data.relay_vida_keeps_no_messages: {text: "Релей VIDA · повідомлень не зберігає", source: "7c3851", state: reviewed}
+data.chats_notes_calls: {text: "Чати, нотатки, дзвінки", source: "2fbb3f", state: reviewed}
+data.or_enter_address: {text: "АБО ВПИСАТИ АДРЕСУ", source: "420a02", state: reviewed}
+data.relay_address: {text: "Адреса релея", source: "36fe02", state: reviewed}
+data.token_if_needed: {text: "Токен, якщо потрібен", source: "e07228", state: reviewed}
+data.paste_token: {text: "Вставте токен", source: "5ff176", state: reviewed}
+data.check_and_add: {text: "Перевірити й додати", source: "f0f0e6", state: reviewed}
+data.checked_now_ms: {text: "Перевірено щойно · відповідь {$n} мс", source: "537bb3", state: reviewed}
+data.token_accepted: {text: "Токен прийнято", source: "3f7e21", state: reviewed}
+data.relay_not_responding: {text: "Релей не відповідає", source: "fea363", state: reviewed}
+data.relay_added: {text: "Релей додано", source: "73993c", state: reviewed}
+data.relay_removed: {text: "Релей прибрано", source: "62fc0a", state: reviewed}

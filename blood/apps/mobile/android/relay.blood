@@ -1,0 +1,53 @@
+namespace vida.android
+
+// Answers of a relay check besides the milliseconds it took.
+const RELAY_SILENT: i64 = -1i64
+const RELAY_DENIED: i64 = -2i64
+
+/// Milliseconds until the relay at `url` took us, or a negative answer. The token of VIDA's own relay is built
+/// in and never crosses to Java.
+@export("vida_relay_check")
+pub fn relay_check(url: [u8], token: [u8]) -> i64 {
+    let address = url.to_str() catch { _ => return RELAY_SILENT }
+    let given = token.to_str() catch { _ => return RELAY_DENIED }
+    // Our relays are reached over https only.
+    if !address.starts_with("https://") { return RELAY_SILENT }
+    let secret = relay_secret(address,given)
+    provide { std.os.Libc, std.sys.Host, std.tasks.PoolTasks, bquic.native.Native, iroh.live.Live, iroh.live.Admission.Unlisted([]) } {
+        relay_ask(address.clone(),secret) catch { _ => RELAY_SILENT }
+    }
+}
+
+fn relay_secret(address: str, given: str) -> str {
+    if given.is_empty() && address == vida.identity.DEFAULT_RELAY { return default_relay_token() }
+    given.clone()
+}
+
+fn relay_denied(why: str) -> i64 {
+    if why.contains("denied access") { RELAY_DENIED } else { RELAY_SILENT }
+}
+
+priv fn relay_ask(url: str, token: str) -> i64 needs { iroh.Endpoint, std.sys.Random } fails { iroh.Error, std.os.Errno, std.Malformed } {
+    // A key of this check only: the relay learns nothing about the profile.
+    let key = iroh.SecretKey.generate()?
+    defer key.wipe()
+    let secret: Option<str> = if token.is_empty() { .None } else { .Some(token.clone()) }
+    let started = std.perf.now_ns()
+    let at = iroh.Endpoint.bind(key,iroh.Config { alpns: ["vida/relay-check/1"], relay: .Some(iroh.Relay { url: url.clone(), token: secret }), roots: .Some(iroh.MOZILLA_ROOTS), listen: [std.sys.SocketAddr.parse("0.0.0.0:0")?] })?
+    defer iroh.Endpoint.close(at) ?? ()
+    while std.perf.now_ns() - started < 10_000_000_000u64 {
+        match iroh.Endpoint.next(at,50)? {
+            .Some(.Address(mine)) => if mine.relay is .Some(_) { return ((std.perf.now_ns() - started) / 1_000_000u64).to_i64() },
+            .Some(.RelayFailed { why, .. }) => return relay_denied(why),
+            _ => {},
+        }
+    }
+    RELAY_SILENT
+}
+
+test "a relay is checked over https only and our token stays inside" {
+    assert relay_check(std.bytes.of_str("http://relay.example.org").as_slice(),[]) == -1
+    assert relay_secret("https://relay.example.org","mine") == "mine"
+    assert relay_secret(vida.identity.DEFAULT_RELAY,"") == default_relay_token()
+    assert relay_denied("the relay denied access: not admitted") == -2 && relay_denied("timed out") == -1
+}

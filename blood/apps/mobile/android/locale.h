@@ -48,6 +48,24 @@ static uint32_t vida_profile_status(ANativeActivity *activity) {
     return (uint32_t)(*env)->GetIntField(env,activity->clazz,field);
 }
 
+uint32_t blood_android_event(uint64_t, uint32_t, uint32_t, int32_t, int32_t, uint64_t, bool, bool, const uint8_t *, size_t);
+// The stored relays, handed to the screens right after they open.
+static void vida_relays_load(ANativeActivity *activity, uint64_t handle, bool night) {
+    JNIEnv *env=activity->env;
+    jclass cls=(*env)->GetObjectClass(env,activity->clazz);
+    jfieldID field=(*env)->GetFieldID(env,cls,"relayData","[B");
+    jbyteArray data=(jbyteArray)(*env)->GetObjectField(env,activity->clazz,field);
+    (*env)->DeleteLocalRef(env,cls);
+    if(!data)return;
+    jsize n=(*env)->GetArrayLength(env,data);
+    jbyte *bytes=n>0?(*env)->GetByteArrayElements(env,data,NULL):NULL;
+    if(bytes){
+        (void)blood_android_event(handle,0x56494442u,0,0,0,0,false,night,(const uint8_t *)bytes,(size_t)n);
+        (*env)->ReleaseByteArrayElements(env,data,bytes,JNI_ABORT);
+    }
+    (*env)->DeleteLocalRef(env,data);
+}
+
 static uint8_t *vida_catalog(ANativeActivity *activity,const uint8_t *settings,size_t *length) {
     JNIEnv *env=activity->env;
     jclass cls=(*env)->GetObjectClass(env,activity->clazz);

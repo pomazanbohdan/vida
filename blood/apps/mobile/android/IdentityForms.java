@@ -172,6 +172,8 @@ final class IdentityForms {
     }
     void open(int op,int lang,String name) {
         this.lang = lang;
+        if (op == 14) { relayScan(); return; }
+        if (op == 15) { relayPick(); return; }
         if (op == 10) { devices(); return; }
         if (op == 7 || op == 8 || op == 11) {
             loadProfile(op); return;
@@ -565,6 +567,57 @@ final class IdentityForms {
         } catch (IOException | RuntimeException ex) {
             readFailure(op,origin,scanner,generation);
         }
+    }
+    // A relay address from a QR goes back to the screens that asked for it.
+    static final int RELAY_FILE=14;
+    private void relayFound(String value) {
+        a.setResult(android.app.Activity.RESULT_OK,new Intent().putExtra("relay",value));
+        a.finish();
+    }
+    private void relayScan() {
+        IdentityActivity.Page screen=page(t("chat.chl09.scan_qr"));
+        TextView status=small("");
+        status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        InlineQr scanner=new InlineQr(a,status,value->{ if (screen.active()) relayFound(value); });
+        a.scanner=scanner;
+        screen.cleanup=()->{ scanner.close(); if (a.scanner==scanner) a.scanner=null; };
+        screen.body(scanner.frame).body(status).navigate();
+        scanner.scan();
+    }
+    private void relayPick() {
+        try { a.startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*"),RELAY_FILE); picking=true; }
+        catch (ActivityNotFoundException | SecurityException e) { error(t("prf.app_no_compatible_app")); }
+    }
+    void relayPicked(Intent result) {
+        android.net.Uri uri=result==null?null:result.getData();
+        if (uri==null || !"content".equals(uri.getScheme())) { a.finish(); return; }
+        new Thread(()->{
+            String value=pictureQr(uri);
+            a.runOnUiThread(()->{
+                if (a.isFinishing() || a.isDestroyed()) return;
+                if (value!=null) { relayFound(value); return; }
+                error(t("prf.app_unsupported_file"));
+                a.finish();
+            });
+        }).start();
+    }
+    private String pictureQr(android.net.Uri uri) {
+        android.graphics.BitmapFactory.Options bounds=new android.graphics.BitmapFactory.Options();
+        bounds.inJustDecodeBounds=true;
+        try {
+            try (InputStream in=a.getContentResolver().openInputStream(uri)) { android.graphics.BitmapFactory.decodeStream(in,null,bounds); }
+            if (bounds.outWidth<=0 || bounds.outHeight<=0) return null;
+            bounds.inSampleSize=Math.max(1,Math.max(bounds.outWidth,bounds.outHeight)/1600);
+            bounds.inJustDecodeBounds=false;
+            android.graphics.Bitmap image;
+            try (InputStream in=a.getContentResolver().openInputStream(uri)) { image=android.graphics.BitmapFactory.decodeStream(in,null,bounds); }
+            if (image==null) return null;
+            int w=image.getWidth(), h=image.getHeight();
+            int[] pixels=new int[w*h];
+            image.getPixels(pixels,0,w,0,0,w,h);
+            return new com.google.zxing.qrcode.QRCodeReader().decode(new com.google.zxing.BinaryBitmap(
+                new com.google.zxing.common.HybridBinarizer(new com.google.zxing.RGBLuminanceSource(w,h,pixels)))).getText();
+        } catch (IOException | com.google.zxing.ReaderException | RuntimeException unreadable) { return null; }
     }
     void receive(int op,Intent result) {
         if(op==12){writeAddress(result);return;}
