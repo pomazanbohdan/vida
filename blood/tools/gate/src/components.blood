@@ -2,7 +2,7 @@ namespace vida.tools.gate
 
 fn native_sources() -> Vec<str> {
     let files = Vec.new<str>()
-    for file in ["apps/mobile/android/onboarding.blood","apps/mobile/android/view.blood","apps/mobile/android/surface.blood","apps/desktop/windows/main.blood","apps/desktop/windows/main_tests.blood","packages/ui/welcome.blood"] {
+    for file in ["apps/mobile/android/onboarding.blood","apps/mobile/android/view.blood","apps/mobile/android/surface.blood","apps/mobile/android/relay.blood","apps/mobile/android/relay_view.blood","apps/desktop/windows/main.blood","apps/desktop/windows/main_tests.blood","packages/ui/welcome.blood"] {
         files.push("blood/$file")
     }
     move files
@@ -14,12 +14,14 @@ fn native_proof(tree: Tree) needs { std.sys.Process } fails { std.sys.IoError, R
     for path in native_sources() { args.push(path.clone()) }
     let actual = std.text.split(std.text.trim(git(tree,args)?),"\n")
     let expected: Vec<str> = [
-        "6169c77c90824a4641b8a7c18f268fbbc895ccb7",
-        "2676bd889dc9e3e6375caa2e9ad75f74f7f371b3",
-        "45c3e42ba91fffaf39e1ea0aff26e8d277608640",
+        "d577007283b0792c6e38ac42533e648fa02dea6a",
+        "aa5d535eb00811ce45276852f9bda934be36a586",
+        "63718b057133c63cf5def2c3f723009214a4715a",
+        "92b21e24c68c2bb625563fd6edfc71b1add508fb",
+        "54db474e4e1a7fdc767ba3b2f50593deef22bf7b",
         "567d409dbb3304a5766233e584b976e1866974cb",
         "bd38115df9d7091be59603e978e935b3346b9f50",
-        "7d524539fc68f844fafacc8456300763669e665a"
+        "b73372f0a973f522d3e98abb90b15dc6b65608a8"
     ]
     if actual != expected { fail Rejected { message: "C8 native sources changed. Verify Android and Windows app/kit maps before renewing native_proof." } }
 }

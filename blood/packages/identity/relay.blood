@@ -1,0 +1,47 @@
+namespace vida.identity
+
+pub const DEFAULT_RELAY: str = "https://relay.pomazan.xyz"
+
+fn host_byte(b: u8) -> bool {
+    (b >= 97u8 && b <= 122u8) || (b >= 48u8 && b <= 57u8) || b == 45u8 || b == 46u8
+}
+
+fn host_name(host: str) -> bool {
+    if host.is_empty() { return false }
+    let bytes = std.bytes.of_str(host)
+    for i in 0..bytes.len() {
+        if !host_byte(bytes[i]) { return false }
+    }
+    true
+}
+
+fn port_number(text: str) -> bool {
+    let value = std.num.parse_u64(text) ?? 0u64
+    value > 0u64 && value <= 65535u64
+}
+
+// A host, perhaps with a port; no user, path, query or fragment.
+fn authority(text: str) -> bool {
+    let parts = std.text.split(text,":")
+    if parts.len() == 1 { return host_name(parts[0]) }
+    parts.len() == 2 && host_name(parts[0]) && port_number(parts[1])
+}
+
+/// What a person typed or scanned, as the https address of a relay. `.None` for anything else.
+pub fn relay_address(typed: str) -> Option<str> {
+    let text = std.text.trim(typed).lower()
+    if text.len() > 200 { return .None }
+    let bare = std.text.strip_prefix(text,"https://") ?? text.clone()
+    let rest = std.text.strip_suffix(bare,"/") ?? bare.clone()
+    let origin = std.text.strip_suffix(rest,":443") ?? rest.clone()
+    if !authority(origin) { return .None }
+    .Some("https://$origin")
+}
+
+test "a relay address is https, a host and perhaps a port" {
+    assert relay_address("  HTTPS://Relay.Example.org:443/ ") == .Some("https://relay.example.org")
+    assert relay_address("relay.example.org:8443") == .Some("https://relay.example.org:8443")
+    for bad in ["","http://relay.example.org","user@relay.example.org","relay.example.org/x","relay.example.org?t=1","relay.example.org:0","vida:enroll:abc"] {
+        assert relay_address(bad) == .None
+    }
+}

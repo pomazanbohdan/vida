@@ -2923,3 +2923,6 @@ data.paste_token: {text: "粘贴令牌", source: "5ff176", state: machine}
 data.check_and_add: {text: "检查并添加", source: "f0f0e6", state: machine}
 data.checked_now_ms: {text: "刚刚检查 · 响应 {$n} 毫秒", source: "537bb3", state: machine}
 data.token_accepted: {text: "令牌已接受", source: "3f7e21", state: machine}
+data.relay_not_responding: {text: "中继无响应", source: "fea363", state: machine}
+data.relay_added: {text: "已添加中继", source: "73993c", state: machine}
+data.relay_removed: {text: "已移除中继", source: "62fc0a", state: machine}

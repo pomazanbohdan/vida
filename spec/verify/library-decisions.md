@@ -36,3 +36,6 @@
 - DEV-02 за шаблоном | blood-index search qr scanner link device screen | none | refactor | прибрано невживаний Blood-дубль, камера і дії лишаються платформною формою Android
 - DEV-04 за шаблоном | blood-index search text invitation form | none | own | повноекранна платформна форма замість аркуша, рішення власника
 - код служби з власною збіркою образу поза картою компілятора | blood-index search compiler map gate | none | own | правило C8 гейта для deploy/relay, рішення власника 2027-01-02
+
+- перевірка релея з пристрою | blood-index search iroh relay quic | biroh, bquic | use biroh | транспорт із ADR-0005; bquic лінкує офіційно вживану ним OpenSSL, власник дозволив її 2027-01-02 за ADR-0022
+- екрани релеїв на Android і відбиток нативних файлів | blood-index search android settings form | none | own | платформні форми за погодженими DATA-08, DATA-09, DATA-18, DATA-29; оновлено після збірок Android і Windows

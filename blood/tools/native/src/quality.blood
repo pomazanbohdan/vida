@@ -3,7 +3,7 @@ namespace vida.tools.native
 fn native_files(android: bool) -> Vec<str> {
     let files: Vec<str> = ["kit/generated.blood","kit/welcome.blood"]
     if android {
-        for path in ["app/onboarding.blood","app/surface.blood","app/view.blood","app/layout.blood"] { files.push(path.clone()) }
+        for path in ["app/onboarding.blood","app/surface.blood","app/view.blood","app/relay.blood","app/relay_view.blood","app/layout.blood"] { files.push(path.clone()) }
     } else { files.push("app/main.blood") }
     move files
 }

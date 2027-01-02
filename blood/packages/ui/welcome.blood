@@ -1,7 +1,14 @@
 namespace vida.ui
 
 @derive(Eq, std.Json)
-pub enum Msg { Create, Restore, Link, Language, Back, Go(u64), Locale(u64), Notice(u64), Name(str), Search(str), Choose(u64) }
+pub enum Msg { Create, Restore, Link, Language, Back, Go(u64), Locale(u64), Notice(u64), Name(str), Search(str), Choose(u64), Relay(str), RelayAddress(str), RelayToken(str) }
+
+// The relays of this device; `token` is what Android Keystore sealed.
+@derive(Eq, std.Json)
+pub struct RelayItem { url: str, on: bool, token: str }
+
+@derive(Eq, std.Json)
+pub struct Relays { off: bool, calls: bool, list: Vec<RelayItem> }
 
 @derive(Eq)
 pub struct State {
@@ -21,6 +28,23 @@ pub struct State {
     preference: u64 = 0
     // Selected option of SET-32..35: date, time, first weekday, units.
     formats: [u64; 4] = [0u64; 4]
+    relays: Relays = Relays { off: false, calls: false, list: [] }
+    // Screen inside DATA-08: list, relay, add, confirm, removal, state.
+    relay_view: u32 = 0
+    relay_url: str = ""
+    relay_address: str = ""
+    relay_token: str = ""
+    // Catalog key of the line that says what happened.
+    relay_note: str = ""
+    relay_ms: i64 = 0
+    // 0 idle, 1 asking, 2 answered.
+    relay_check: u32 = 0
+    // Number of the latest check: an answer to an older one is dropped.
+    relay_seq: u64 = 0
+    // Token sealed by a passed check of `relay_url`, waiting for the confirmation.
+    relay_sealed: str = ""
+    // Bytes the platform takes along with the current request.
+    relay_job: str = ""
 }
 
 // Unknown values from storage or input fall back to the first option.
@@ -82,7 +106,8 @@ pub fn update(mut s: State, move msg: Msg) {
         .Language => SET_03
         .Go(id) => id
         .Locale(lang) => { if lang <= 6 { s.preference = lang }; 0u64 }
-        .Back => 0u64
+        // Back. Relay messages are handled by the Android screens of DATA-08 and never get here.
+        _ => 0u64
     }
     navigate(mut s,dest)
 

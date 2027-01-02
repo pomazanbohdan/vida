@@ -2923,3 +2923,6 @@ data.paste_token: {text: "Вставте токен", source: "5ff176", state: r
 data.check_and_add: {text: "Перевірити й додати", source: "f0f0e6", state: reviewed}
 data.checked_now_ms: {text: "Перевірено щойно · відповідь {$n} мс", source: "537bb3", state: reviewed}
 data.token_accepted: {text: "Токен прийнято", source: "3f7e21", state: reviewed}
+data.relay_not_responding: {text: "Релей не відповідає", source: "fea363", state: reviewed}
+data.relay_added: {text: "Релей додано", source: "73993c", state: reviewed}
+data.relay_removed: {text: "Релей прибрано", source: "62fc0a", state: reviewed}

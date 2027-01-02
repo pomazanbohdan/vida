@@ -135,12 +135,40 @@ static jboolean vida_j_valid(JNIEnv *env, jclass cls, jbyteArray address, jlong 
     return len && now >= 0 && vida_invite_valid(text, (size_t)len, (uint64_t)now) ? JNI_TRUE : JNI_FALSE;
 }
 
+extern int64_t vida_relay_check(const uint8_t *, size_t, const uint8_t *, size_t);
+// Called on a thread of its own: the check waits for the relay.
+static jlong vida_j_relay(JNIEnv *env, jclass cls, jbyteArray url, jbyteArray token) {
+    (void)cls;
+    uint8_t address[512], secret[512];
+    jsize len = vida_copy(env, url, address, sizeof address);
+    jsize size = vida_copy(env, token, secret, sizeof secret);
+    // A token that does not fit is refused, never dropped: an open relay would answer as if it were taken.
+    if (token && !size && (*env)->GetArrayLength(env, token) > 0) return -2;
+    return len ? (jlong)vida_relay_check(address, (size_t)len, secret, (size_t)size) : -1;
+}
+
+// A check's answer or a scanned value, handed to the screens on the UI thread.
+static void vida_j_event(JNIEnv *env, jclass cls, jlong token, jint kind, jbyteArray data) {
+    (void)cls;
+    BloodAndroidHost *host = blood_android_host_from_token((uint64_t)token);
+    if (!host || host->destroyed || !host->handle || !data || kind < 0x56494443 || kind > 0x56494444) return;
+    jsize n = (*env)->GetArrayLength(env, data);
+    if (n <= 0 || n > 4096) return;
+    jbyte *bytes = (*env)->GetByteArrayElements(env, data, NULL);
+    if (!bytes) return;
+    blood_android_pin(host);
+    (void)blood_android_dispatch_pinned(host, (uint32_t)kind, 0, 0, 0,
+        blood_android_mono_ns(), (const uint8_t *)bytes, (size_t)n, false);
+    (void)blood_android_unpin(host);
+    (*env)->ReleaseByteArrayElements(env, data, bytes, JNI_ABORT);
+}
+
 static void vida_bind_theme(BloodAndroidHost *host) {
     JNIEnv *env = host->activity->env;
     jobject activity = host->activity->clazz;
     jclass cls = (*env)->GetObjectClass(env, activity);
     if (!cls) return;
-    JNINativeMethod method[] = {{"systemTheme", "(JZ)V", (void *)vida_theme}, {"recoveryPolicy", "(IZLjava/nio/ByteBuffer;[B)I", (void *)vida_policy}, {"envelope", "([B)I", (void *)vida_classify}, {"avatarAxis","(DDD)D",(void *)vida_crop},{"avatarSide","(FFF)F",(void *)vida_side},{"qrRead","([BII)[B",(void *)vida_read_frame},{"pickMime","(I)Ljava/lang/String;",(void *)vida_mime},{"pickLimit","(I)I",(void *)vida_limit},{"avatarBounds","([BI)I",(void *)vida_bounds},{"textNative","(I[B)[B",(void *)vida_j_text},{"colorNative","(Z[B)I",(void *)vida_j_color},{"inviteAddressNative","([BJ)[B",(void *)vida_j_invite},{"inviteValidNative","([BJ)Z",(void *)vida_j_valid}};
+    JNINativeMethod method[] = {{"systemTheme", "(JZ)V", (void *)vida_theme}, {"recoveryPolicy", "(IZLjava/nio/ByteBuffer;[B)I", (void *)vida_policy}, {"envelope", "([B)I", (void *)vida_classify}, {"avatarAxis","(DDD)D",(void *)vida_crop},{"avatarSide","(FFF)F",(void *)vida_side},{"qrRead","([BII)[B",(void *)vida_read_frame},{"pickMime","(I)Ljava/lang/String;",(void *)vida_mime},{"pickLimit","(I)I",(void *)vida_limit},{"avatarBounds","([BI)I",(void *)vida_bounds},{"textNative","(I[B)[B",(void *)vida_j_text},{"colorNative","(Z[B)I",(void *)vida_j_color},{"inviteAddressNative","([BJ)[B",(void *)vida_j_invite},{"inviteValidNative","([BJ)Z",(void *)vida_j_valid},{"relayCheck","([B[B)J",(void *)vida_j_relay},{"relayEvent","(JI[B)V",(void *)vida_j_event}};
     jfieldID field = (*env)->GetFieldID(env, cls, "themeHost", "J");
     if (field && (*env)->RegisterNatives(env, cls, method, sizeof method / sizeof method[0]) == 0)
         (*env)->SetLongField(env, activity, field, (jlong)host->frame_token);
@@ -153,8 +181,9 @@ static void vida_action(BloodAndroidHost *host, uint32_t flags) {
     jclass cls = (*env)->GetObjectClass(env, activity);
     if (!cls) return;
     jmethodID method = (*env)->GetMethodID(env, cls, "identity", "(II[B)V");
-    uint8_t name[4096];
-    size_t size = ((flags >> 24) == 2 || (flags >> 24) == 9) ? blood_android_snapshot(host->handle, name, sizeof name) : 0;
+    uint8_t name[16384];
+    uint32_t op = flags >> 24;
+    size_t size = (op == 2 || op == 9 || op == 14 || op == 15) ? blood_android_snapshot(host->handle, name, sizeof name) : 0;
     jbyteArray bytes = (*env)->NewByteArray(env, (jsize)size);
     if (method && bytes) {
         if (size) (*env)->SetByteArrayRegion(env, bytes, 0, (jsize)size, (const jbyte *)name);

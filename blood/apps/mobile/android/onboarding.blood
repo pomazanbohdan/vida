@@ -10,6 +10,7 @@ fn mark(p: vida.ui.Palette, mut v: ui.View<vida.ui.Msg>, key: str, symbol: str) 
             "globe" => glyph7(mut c,ink,SIDE)
             "alert" => glyph8(mut c,ink,SIDE)
             "back" => glyph9(mut c,ink,SIDE)
+            "route" => glyph28(mut c,ink,SIDE)
             "search" => glyph11(mut c,ink,SIDE)
             _ => navigation_glyph(mut c,ink,symbol)
         }

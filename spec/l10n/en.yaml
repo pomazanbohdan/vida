@@ -2923,3 +2923,6 @@ data.paste_token: {text: "Paste the token"}
 data.check_and_add: {text: "Check and add"}
 data.checked_now_ms: {text: "Checked just now · response {$n} ms"}
 data.token_accepted: {text: "Token accepted"}
+data.relay_not_responding: {text: "Relay does not respond"}
+data.relay_added: {text: "Relay added"}
+data.relay_removed: {text: "Relay removed"}

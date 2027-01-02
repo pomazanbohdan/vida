@@ -19,7 +19,8 @@ fn registry() -> Vec<Feature> {
         Feature { name: "recovery", spec: "identity", prefix: "RCV-", stage: .Approved, screens: ["RCV-01","RCV-15","RCV-16"] },
         Feature { name: "devices", spec: "identity", prefix: "DEV-", stage: .Approved, screens: ["DEV-02","DEV-04","DEV-05"] },
         Feature { name: "formats", spec: "localization", prefix: "SET-", stage: .Approved, screens: ["SET-01","SET-03","SET-21","SET-32","SET-33","SET-34","SET-35"] },
-        Feature { name: "home", spec: "identity", prefix: "NAV-", stage: .Approved, screens: ["NAV-01","NAV-03","NAV-02","PRF-01","PRF-02","PRF-11","NAV-28","NAV-10"] }
+        Feature { name: "home", spec: "identity", prefix: "NAV-", stage: .Approved, screens: ["NAV-01","NAV-03","NAV-02","PRF-01","PRF-02","PRF-11","NAV-28","NAV-10"] },
+        Feature { name: "relays", spec: "settings", prefix: "DATA-", stage: .Approved, screens: ["DATA-08"] }
     ]
 }
 

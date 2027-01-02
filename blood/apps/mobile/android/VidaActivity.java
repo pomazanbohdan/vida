@@ -1,5 +1,7 @@
 package dev.vida.preview;
 
+import android.util.Base64;
+
 import android.app.NativeActivity;
 import android.os.Bundle;
 import android.content.res.Configuration;
@@ -57,6 +59,8 @@ public final class VidaActivity extends NativeActivity {
     @Override protected void onActivityResult(int request,int result,android.content.Intent data) {
         super.onActivityResult(request,result,data);
         if (request==41) { if(result==RESULT_OK) recreate(); else switching=false; }
+        String value=request==42 && result==RESULT_OK && data!=null ? data.getStringExtra("relay") : null;
+        if (value!=null) offered=value.getBytes(StandardCharsets.UTF_8);
     }
     private void identity(int op, int language, byte[] name) {
         if(switching || isFinishing() || isDestroyed())return;
@@ -65,6 +69,7 @@ public final class VidaActivity extends NativeActivity {
             catch(android.content.ActivityNotFoundException ex) { startActivity(new android.content.Intent(android.provider.Settings.ACTION_SETTINGS)); }
             return;
         }
+        if(relay(op,language,name))return;
         switching=true;
         if(op==9){switchProfile(name,language);return;}
         startActivityForResult(new android.content.Intent(this,IdentityActivity.class)
@@ -73,6 +78,56 @@ public final class VidaActivity extends NativeActivity {
     private long session;
     private long themeHost;
     static native int envelope(byte[] data);
+    static native long relayCheck(byte[] url,byte[] token);
+    private static native void relayEvent(long host,int kind,byte[] data);
+    private static final int CHECKED=0x56494443, OFFERED=0x56494444;
+    // Read by the native host when it opens the screens.
+    private byte[] relayData = new byte[0];
+    private byte[] offered;
+
+    // url, then "plain" or "sealed", then the token. A typed token is sealed before it goes back to be kept.
+    private void checkRelay(String job) {
+        String[] part=job.split("\n",-1);
+        if (part.length!=4) return;
+        new Thread(()->{
+            long ms=-1;
+            String sealed="";
+            try {
+                byte[] token=new byte[0];
+                if (part[1].equals("plain")) {
+                    token=part[2].getBytes(StandardCharsets.UTF_8);
+                    sealed=Base64.encodeToString(LocalAccount.crypt(token,true),Base64.NO_WRAP);
+                } else if (!part[2].isEmpty()) {
+                    token=LocalAccount.crypt(Base64.decode(part[2],Base64.NO_WRAP),false);
+                    sealed=part[2];
+                }
+                ms=relayCheck(part[0].getBytes(StandardCharsets.UTF_8),token);
+            } catch (Exception unreadable) { ms=-1; }
+            String answer=ms+"\n"+sealed+"\n"+part[0]+"\n"+part[3];
+            runOnUiThread(()->{
+                if (!isDestroyed()) relayEvent(themeHost,CHECKED,answer.getBytes(StandardCharsets.UTF_8));
+            });
+        }).start();
+    }
+    private boolean relay(int op,int language,byte[] data) {
+        if (op==14) {
+            relayData=data;
+            getSharedPreferences("relays",MODE_PRIVATE).edit().putString("data",new String(data,StandardCharsets.UTF_8)).apply();
+        } else if (op==15) checkRelay(new String(data,StandardCharsets.UTF_8));
+        else if (op==16 || op==17) startActivityForResult(new android.content.Intent(this,IdentityActivity.class)
+            .putExtra("op",op-2).putExtra("lang",language),42);
+        else return false;
+        return true;
+    }
+    // The window is back: a scanned value can reach the screens.
+    @Override public void onWindowFocusChanged(boolean focused) {
+        super.onWindowFocusChanged(focused);
+        if (focused && offered!=null) {
+            byte[] value=offered;
+            offered=null;
+            getWindow().getDecorView().post(()->relayEvent(themeHost,OFFERED,value));
+        }
+    }
     static native int recoveryPolicy(int count, boolean same, java.nio.ByteBuffer table, byte[] digest);
     private static native void systemTheme(long host, boolean dark);
     private View editor;
@@ -84,6 +139,7 @@ public final class VidaActivity extends NativeActivity {
             try { profileList=LocalAccount.catalog(this); }
             catch(Exception e) { profileStatus=2; }
         }
+        relayData=getSharedPreferences("relays",MODE_PRIVATE).getString("data","").getBytes(StandardCharsets.UTF_8);
         super.onCreate(state);
         nativeReady = true;
         applySystemBars(getResources().getConfiguration());
@@ -92,7 +148,8 @@ public final class VidaActivity extends NativeActivity {
             @Override public InputConnection onCreateInputConnection(EditorInfo info) {
                 if (session == 0) return null;
                 info.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS;
-                info.imeOptions = EditorInfo.IME_ACTION_DONE | EditorInfo.IME_FLAG_NO_EXTRACT_UI;
+                info.imeOptions = EditorInfo.IME_ACTION_DONE | EditorInfo.IME_FLAG_NO_EXTRACT_UI
+                    | EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING;
                 return new Connection(this, session);
             }
         };

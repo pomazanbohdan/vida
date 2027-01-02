@@ -57,3 +57,4 @@
 - blood/packages/ui/welcome.blood | assert profile_action(mut s,.Restore) == 3 && s.slot == NAV_03 | відновлення тепер відкриває власний екран RCV-15, а не одразу вибір файлу; ту саму поведінку перевірено через Link
 - design/prototypes/screens.json | DATA-18>DATA-36 | DATA-18 тепер картка релея VIDA, «Стан» веде на перевірку DATA-29 (погоджено власником 2027-01-02)
 - design/prototypes/screens.json | DATA-18>confirm:Прибрати релей relay.vida.example? Повідомлення через нього не надходитимуть.|Прибрати релей|done:Релей прибрано>DATA-08 | релей VIDA не можна прибрати, лише вимкнути (погоджено власником 2027-01-02)
+- design/prototypes/screens.json | DATA-09>DATA-28 | прибрано «Вставити посилання»: адресу вводять у полі на тому самому екрані (погоджено власником 2027-01-02)

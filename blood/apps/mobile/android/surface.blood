@@ -106,6 +106,8 @@ fn identity_route(dest: u64) -> u32 {
 }
 
 priv fn on(mut state: vida.ui.State, move msg: vida.ui.Msg, move cmds: ui.Cmds<vida.ui.Msg>) -> ui.Cmds<vida.ui.Msg> {
+    if relay_update(mut state,msg) { return move cmds }
+    if msg is .Go(dest) && dest == vida.ui.DATA_08 { relay_open(mut state,R_LIST) }
     let operation = vida.ui.profile_action(mut state,msg)
     if operation != 0 { state.request = operation; return move cmds }
     if msg is .Notice(action) && action >= 20000 {
@@ -187,13 +189,7 @@ pub fn event(handle: u64, kind: u32, mods: u32, a: i32, b: i32, now: u64, reduce
     let formats = session.state.formats
     let ev = ui.engine.HostEvent { kind, mods, a, b, t_ns: now }
     let back = (kind == ui.android.EV_BACK || (kind == 7 && a == 27)) && !at_root(session.state)
-    if kind == 0x56494441 {
-        handle_ime(mut session,a,text)
-    } else if back {
-        vida.ui.update(mut session.state,.Back)
-        session.surface.inner.window.invalidate()
-    }
-    else if kind != 0x56494454 { ui.android.route_with(mut session.surface.inner.window, mut session.state, ev, draw, on) }
+    apply_event(mut session,ev,back,text)
     provide { ui.WindowHost } {
         session.surface.frame_with(session.state, handle, draw)
     }
@@ -220,7 +216,10 @@ pub fn snapshot_surface(handle: u64, mut out: [u8]) -> u64 {
         for i in 0..4 { out[i+1] = session.state.formats[i].to_u8() }
         SETTINGS
     } else if out.len() > 1 {
-        let bytes = std.bytes.of_str(std.text.trim(session.state.name))
+        let job = !session.state.relay_job.is_empty()
+        let value = if job { session.state.relay_job.clone() } else { std.text.trim(session.state.name).clone() }
+        if job { session.state.relay_job = "" }
+        let bytes = std.bytes.of_str(value)
         if bytes.len() <= out.len() {
             for i in 0..bytes.len() { out[i] = bytes[i] }
             bytes.len()
@@ -228,6 +227,38 @@ pub fn snapshot_surface(handle: u64, mut out: [u8]) -> u64 {
     } else { 0u64 }
     std.hot.box_put(handle, move session)
     size
+}
+
+// An IME commit, a message of the platform, Back or an ordinary input event.
+fn apply_event(mut session: Session, ev: ui.engine.HostEvent, back: bool, text: [u8]) {
+    if ev.kind == 0x56494441 {
+        handle_ime(mut session,ev.a,text)
+    } else if relay_event(mut session.state,ev.kind,text) {
+        session.surface.inner.window.invalidate()
+    } else if back {
+        if !relay_back(mut session.state) { vida.ui.update(mut session.state,.Back) }
+        session.surface.inner.window.invalidate()
+    }
+    else if ev.kind != 0x56494454 { ui.android.route_with(mut session.surface.inner.window, mut session.state, ev, draw, on) }
+}
+
+// What the platform tells the relay screens: the stored list, a check's answer, a scanned value.
+fn relay_event(mut state: vida.ui.State, kind: u32, text: [u8]) -> bool {
+    let value = text.to_str() ?? ""
+    match kind {
+        0x56494442u32 => { state.relays = std.json.decode<vida.ui.Relays>(value) ?? return true }
+        0x56494443u32 => relay_answer(mut state,value)
+        0x56494444u32 => {
+            // A recreated activity starts at home: the scanned relay still gets its confirmation.
+            if state.slot != vida.ui.DATA_08 {
+                vida.ui.update(mut state,.Go(vida.ui.SET_01))
+                vida.ui.update(mut state,.Go(vida.ui.DATA_08))
+            }
+            relay_offer(mut state,value)
+        }
+        _ => return false
+    }
+    true
 }
 
 fn handle_ime(mut session: Session, a: i32, text: [u8]) {

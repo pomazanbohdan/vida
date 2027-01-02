@@ -2923,3 +2923,6 @@ data.paste_token: {text: "الصق الرمز", source: "5ff176", state: machine
 data.check_and_add: {text: "تحقّق وأضف", source: "f0f0e6", state: machine}
 data.checked_now_ms: {text: "تم التحقق الآن · الاستجابة {$n} مللي ثانية", source: "537bb3", state: machine}
 data.token_accepted: {text: "تم قبول الرمز", source: "3f7e21", state: machine}
+data.relay_not_responding: {text: "المُرحِّل لا يستجيب", source: "fea363", state: machine}
+data.relay_added: {text: "تمت إضافة المُرحِّل", source: "73993c", state: machine}
+data.relay_removed: {text: "تمت إزالة المُرحِّل", source: "62fc0a", state: machine}

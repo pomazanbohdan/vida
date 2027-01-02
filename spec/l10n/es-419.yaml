@@ -2923,3 +2923,6 @@ data.paste_token: {text: "Pega el token", source: "5ff176", state: machine}
 data.check_and_add: {text: "Comprobar y agregar", source: "f0f0e6", state: machine}
 data.checked_now_ms: {text: "Comprobado ahora · respuesta {$n} ms", source: "537bb3", state: machine}
 data.token_accepted: {text: "Token aceptado", source: "3f7e21", state: machine}
+data.relay_not_responding: {text: "El relé no responde", source: "fea363", state: machine}
+data.relay_added: {text: "Relé agregado", source: "73993c", state: machine}
+data.relay_removed: {text: "Relé quitado", source: "62fc0a", state: machine}
